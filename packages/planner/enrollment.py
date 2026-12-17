@@ -85,6 +85,7 @@ class Registration(Course):
     rule: Predicate
     source_id: Identifier
     locator: str
+    supplemental: list[Identifier] = Field(default_factory=list)
     coverage: Literal["current", "prior_edition", "unconfirmed"]
     note: str = ""
 
@@ -103,6 +104,8 @@ class Rulebook(Model):
         for code, entry in self.courses.items():
             if code != entry.code or entry.id in ids or entry.source_id not in self.sources:
                 raise ValueError("Invalid registration entry or source")
+            if set(entry.supplemental) - self.sources.keys():
+                raise ValueError("Missing supplemental registration source")
             source = self.sources[entry.source_id]
             if entry.coverage == "current" and (
                 source.edition != self.edition or source.review_state != "checked"
@@ -203,6 +206,7 @@ class Evidence(Model):
     used: list[CourseCode]
     notes: list[str]
     source: Source | None
+    supplemental: list[Source] = Field(default_factory=list)
 
 
 def enrollment_check(
@@ -305,4 +309,5 @@ def enrollment_check(
         used=list(dict.fromkeys(used)),
         notes=notes,
         source=rulebook().sources.get(entry.source_id),
+        supplemental=[rulebook().sources[key] for key in entry.supplemental],
     )

@@ -127,6 +127,13 @@ function Detail({
           </a>
         </p>
       )}
+      {proof.supplemental?.map((source) => (
+        <p key={source.source_id}>
+          <a href={source.url} target="_blank" rel="noreferrer">
+            {source.locator} <ExternalLink size={14} />
+          </a>
+        </p>
+      ))}
       {select && (
         <button
           className="line-btn"

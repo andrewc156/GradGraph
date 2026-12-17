@@ -40,6 +40,45 @@
       "format": "rendered text",
       "finding": "Core choices supply identity only. The registration details need confirmation."
     },
+    "ccse.internship": {
+      "source_id": "ccse.internship",
+      "url": "https://campus.kennesaw.edu/offices-services/careers/students/internship-co-op-support/college-information.php",
+      "edition": "2026-2027",
+      "locator": "College Information / Computer Science / CSE 4983",
+      "retrieved_at": "2026-12-17T23:44:11.990482+00:00",
+      "content_hash": "e42c1d262fe208fa53b500606deb4610d1cd10f881c4993d413e44b73af5afc4",
+      "effective_from": "Not stated",
+      "effective_until": "Not stated",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Verify good standing and a 2.5 GPA, 30 completed major credits and a 150-hour placement with CCSE before registration."
+    },
+    "standing": {
+      "source_id": "standing",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9270",
+      "edition": "2026-2027",
+      "locator": "Registration / 2.16 Enrollment Classification",
+      "retrieved_at": "2026-12-17T22:38:43.552414+00:00",
+      "content_hash": "bf80e150a585aa2feb505fb0636bead5eb52ebbd53c3282cf8819373da936d8d",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Senior classification starts at 90 earned institutional hours."
+    },
+    "current.AI3642": {
+      "source_id": "current.AI3642",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=136124",
+      "edition": "2026-2027",
+      "locator": "AI 3642 / course detail",
+      "retrieved_at": "2026-12-17T23:44:27.580064+00:00",
+      "content_hash": "b7c9a4e5fb4a19be21839101494c61af9e3f5c79d198494917bbfbf86941eef2",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
     "current.CS3305": {
       "source_id": "current.CS3305",
       "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135898",
@@ -222,6 +261,19 @@
       "format": "rendered text",
       "finding": "Checked prerequisites and concurrent enrollment conditions."
     },
+    "current.CSE4983": {
+      "source_id": "current.CSE4983",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=136125",
+      "edition": "2026-2027",
+      "locator": "CSE 4983 / course detail",
+      "retrieved_at": "2026-12-17T23:42:25.820467+00:00",
+      "content_hash": "c898f0a908a18b7cd0eb0e165a827c9752a14495404d03cc70da1b030c14c9bd",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
     "current.MATH2202": {
       "source_id": "current.MATH2202",
       "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135063",
@@ -360,13 +412,21 @@
       "title": "Artificial Intelligence",
       "credits": 3,
       "rule": {
-        "operator": "all_of",
-        "children": []
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "CS 3305"
+          },
+          {
+            "operator": "prior",
+            "course": "AI 2000"
+          }
+        ]
       },
-      "coverage": "unconfirmed",
-      "source_id": "program",
-      "locator": "AI 3642",
-      "note": "Confirm the registration conditions and credits before relying on this selection."
+      "coverage": "current",
+      "source_id": "current.AI3642",
+      "locator": "AI 3642 / course detail"
     },
     "AI 4267": {
       "code": "AI 4267",
@@ -2028,15 +2088,19 @@
           },
           {
             "operator": "permission",
-            "note": "Verify the internship and department approval."
+            "note": "Document CCSE internship clearance including the GPA, prior major hours and work-site requirements."
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CSE 4983 / PDF p. 905",
-      "note": "Senior standing uses earned institutional hours. Verify term-specific internship permission.",
-      "permission": true
+      "coverage": "current",
+      "source_id": "current.CSE4983",
+      "locator": "CSE 4983 / course detail",
+      "note": "CCSE checks good standing, a 2.5 GPA, 30 completed major credits and 150 hours at the site. Confirm all four with the internship coordinator. No repeat credit.",
+      "permission": true,
+      "supplemental": [
+        "ccse.internship",
+        "standing"
+      ]
     },
     "DANC 1107": {
       "code": "DANC 1107",
@@ -3835,5 +3899,5 @@
       "locator": "WLC 2209 / PDF p. 1083"
     }
   },
-  "version": "4ef87ad77065bae1"
+  "version": "fb8e38f3faf237cd"
 }

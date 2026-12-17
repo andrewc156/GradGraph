@@ -1667,6 +1667,13 @@
                 "type": "null"
               }
             ]
+          },
+          "supplemental": {
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "type": "array",
+            "title": "Supplemental"
           }
         },
         "additionalProperties": false,
@@ -2998,6 +3005,14 @@
           "locator": {
             "type": "string",
             "title": "Locator"
+          },
+          "supplemental": {
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_.:-]{1,80}$"
+            },
+            "type": "array",
+            "title": "Supplemental"
           },
           "coverage": {
             "type": "string",

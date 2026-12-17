@@ -635,6 +635,8 @@ export interface components {
             /** Notes */
             notes: string[];
             source: components["schemas"]["Source"] | null;
+            /** Supplemental */
+            supplemental?: components["schemas"]["Source"][];
         };
         /** FixedWork */
         FixedWork: {
@@ -1104,6 +1106,8 @@ export interface components {
             source_id: string;
             /** Locator */
             locator: string;
+            /** Supplemental */
+            supplemental?: string[];
             /**
              * Coverage
              * @enum {string}

@@ -102,3 +102,26 @@ def test_distinguish_permitted_concurrency_and_strict_cycles():
         children=[courses["CSE 1321"].rule, Predicate(operator="prior", course="CS 3305")],
     )
     assert not strict_cycles(courses)
+
+
+def test_current_ai_entry_accepts_an_alternative_without_rewriting_the_degree():
+    for code in ("AI 2000", "CS 3305"):
+        proof = check("AI 3642", record(code))
+        assert proof.qualified and proof.used == [code]
+        assert proof.source.url.endswith("coid=136124")
+    assert not check("AI 3642", record("CS 3642")).qualified
+
+
+def test_internship_needs_standing_and_documented_eligibility():
+    rows = record(*(f"CS {i}" for i in range(3100, 3130)))
+    ex = Approval(
+        kind="permission",
+        courses=["CSE 4983"],
+        status="documented",
+        evidence="Synthetic department clearance",
+    )
+    assert not check("CSE 4983", rows).qualified
+    assert not check("CSE 4983", rows[:-1], [ex]).qualified
+    evidence = check("CSE 4983", rows, [ex])
+    assert evidence.qualified and len(evidence.supplemental) == 2
+    assert "2.5 GPA" in evidence.notes[0] and "150 hours" in evidence.notes[0]

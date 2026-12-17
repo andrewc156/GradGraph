@@ -52,8 +52,12 @@ def report() -> str:
             condition = "No modeled prerequisites. Confirm the current entry"
         if entry.note:
             condition += ". " + entry.note
+        extra = "".join(
+            f" · [{book.sources[key].locator}]({book.sources[key].url})"
+            for key in entry.supplemental
+        )
         lines.append(
-            f"| {code} | {hours} | {entry.coverage.replace('_', ' ')} | {condition} | [{entry.locator}]({src.url}) · {src.retrieved_at[:10]} |"
+            f"| {code} | {hours} | {entry.coverage.replace('_', ' ')} | {condition} | [{entry.locator}]({src.url}) · {src.retrieved_at[:10]}{extra} |"
         )
     unmodeled = sorted(
         {
