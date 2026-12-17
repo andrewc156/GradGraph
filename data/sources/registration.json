@@ -1,0 +1,3646 @@
+{
+  "edition": "2026-2027",
+  "sources": {
+    "archive": {
+      "source_id": "archive",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2024-2025-undergrad-catalog.pdf",
+      "edition": "2024-2025",
+      "locator": "Undergraduate course descriptions / individual PDF pages",
+      "retrieved_at": "2026-12-17T22:30:20.263951+00:00",
+      "content_hash": "0cbada67be9b1e03bcb26380a4f0e62215c00d7509ae0330882fada7df59ac43",
+      "effective_from": "Fall 2024",
+      "effective_until": "Summer 2025",
+      "review_state": "partial",
+      "format": "PDF",
+      "finding": "Historical fallback for registration research only. Confirm any rule before reliance."
+    },
+    "program": {
+      "source_id": "program",
+      "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=84&poid=11680&returnto=9371",
+      "edition": "2026-2027",
+      "locator": "BSCS requirements and concentrations",
+      "retrieved_at": "2026-12-17T22:32:51.229428+00:00",
+      "content_hash": "113b5d4184247881f704fc5f76c4972ed11bf818d95843d51dd5f49f9ea3d114",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "partial",
+      "format": "rendered text",
+      "finding": "Degree choices supply identity only. The registration details need confirmation."
+    },
+    "core": {
+      "source_id": "core",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9311",
+      "edition": "2026-2027",
+      "locator": "Core IMPACTS / course choices",
+      "retrieved_at": "2026-12-17T22:34:38.059870+00:00",
+      "content_hash": "f1009c9ce2796966a3429fcab1e7bf9aa7361bbd2023faee480046ae7bf4e046",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "partial",
+      "format": "rendered text",
+      "finding": "Core choices supply identity only. The registration details need confirmation."
+    },
+    "current.CS3305": {
+      "source_id": "current.CS3305",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135898",
+      "edition": "2026-2027",
+      "locator": "CS 3305 / course detail",
+      "retrieved_at": "2026-12-17T22:50:50.665201+00:00",
+      "content_hash": "4b8c5248c3ddc95d1d4862fbefb8ad3550d708c101e1bdf2d3a1b64777f87c9b",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "current.CS3502": {
+      "source_id": "current.CS3502",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135969",
+      "edition": "2026-2027",
+      "locator": "CS 3502 / course detail",
+      "retrieved_at": "2026-12-17T22:53:29.854339+00:00",
+      "content_hash": "9480e7f094972e3cda8a36c4c2bbbc5186060355ec263bc60a5f97f8c1aa372a",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "current.CS3622": {
+      "source_id": "current.CS3622",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=136758",
+      "edition": "2026-2027",
+      "locator": "CS 3622 / course detail",
+      "retrieved_at": "2026-12-17T23:14:38.600463+00:00",
+      "content_hash": "ee54ee03d02fec3deeca5af72bf631110a05429418d8f4c6be52ebd3017bcf0c",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "current.CS4306": {
+      "source_id": "current.CS4306",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135894",
+      "edition": "2026-2027",
+      "locator": "CS 4306 / course detail",
+      "retrieved_at": "2026-12-17T23:12:36.676245+00:00",
+      "content_hash": "d49fe751dca2282626c88beabda137aa593affef68cb04694f6943efb4b247a8",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "current.CS4504": {
+      "source_id": "current.CS4504",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135882",
+      "edition": "2026-2027",
+      "locator": "CS 4504 / course detail",
+      "retrieved_at": "2026-12-17T22:56:22.745807+00:00",
+      "content_hash": "ab63b9baf52ac908694e648585f7126256806a9dc1b17147f28656755506b730",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "current.CS4850": {
+      "source_id": "current.CS4850",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=134566",
+      "edition": "2026-2027",
+      "locator": "CS 4850 / course detail",
+      "retrieved_at": "2026-12-17T22:58:24.512259+00:00",
+      "content_hash": "1aaaf19044821fd1415848bddf41c80c4915fcc3c2f7fb88bd66269d53326df0",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "current.CSE1321": {
+      "source_id": "current.CSE1321",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=136675",
+      "edition": "2026-2027",
+      "locator": "CSE 1321 / course detail",
+      "retrieved_at": "2026-12-17T23:00:26.377716+00:00",
+      "content_hash": "47348492c281426efa62f20482ac88db68b4f60dd39a3dff83f64cc1ac348234",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "current.CSE1321L": {
+      "source_id": "current.CSE1321L",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=136668",
+      "edition": "2026-2027",
+      "locator": "CSE 1321L / course detail",
+      "retrieved_at": "2026-12-17T23:04:30.085828+00:00",
+      "content_hash": "9f9ed61da80e5f1c11787447b9521d2aae047c846eae925837facbfd68123754",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "current.CSE1322": {
+      "source_id": "current.CSE1322",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=136676",
+      "edition": "2026-2027",
+      "locator": "CSE 1322 / course detail",
+      "retrieved_at": "2026-12-17T23:02:28.315963+00:00",
+      "content_hash": "853a72836e04741eab550ecd5e7dedda5e74053f2cac5b5c9ffa850ebd4cad51",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "current.CSE1322L": {
+      "source_id": "current.CSE1322L",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=136669",
+      "edition": "2026-2027",
+      "locator": "CSE 1322L / course detail",
+      "retrieved_at": "2026-12-17T23:06:30.969747+00:00",
+      "content_hash": "4ff7d473ab474c87ece2bb449f13483bbf64f8ffa1259272a2875945a4f4c846",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "current.CSE3801": {
+      "source_id": "current.CSE3801",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135880",
+      "edition": "2026-2027",
+      "locator": "CSE 3801 / course detail",
+      "retrieved_at": "2026-12-17T23:16:40.399577+00:00",
+      "content_hash": "4fb53a04cd45d4dac86c40befeeb9d7c5f522252bebe83d13545ab16d8963de5",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "current.MATH2202": {
+      "source_id": "current.MATH2202",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135063",
+      "edition": "2026-2027",
+      "locator": "MATH 2202 / course detail",
+      "retrieved_at": "2026-12-17T23:08:32.755121+00:00",
+      "content_hash": "72f71a966b86a4fc7c279ea57b90289c5df68896f54646ea64ee4c311d365353",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "current.MATH2345": {
+      "source_id": "current.MATH2345",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135840",
+      "edition": "2026-2027",
+      "locator": "MATH 2345 / course detail",
+      "retrieved_at": "2026-12-17T23:10:34.855373+00:00",
+      "content_hash": "5a73a5994f4bc965b0d4e674a29946bb0aaf90de106afa01012fd58bfca40430",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "current.TCOM2010": {
+      "source_id": "current.TCOM2010",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=136333",
+      "edition": "2026-2027",
+      "locator": "TCOM 2010 / course detail",
+      "retrieved_at": "2026-12-17T23:18:42.338189+00:00",
+      "content_hash": "93f57280a102648d731802266079e4dfb7410c10a77513521591731eeeb2a01b",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    }
+  },
+  "courses": {
+    "AI 3642": {
+      "code": "AI 3642",
+      "id": "registration.2026-27.AI3642",
+      "title": "Artificial Intelligence",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "unconfirmed",
+      "source_id": "program",
+      "locator": "AI 3642",
+      "note": "Confirm the registration conditions and credits before relying on this selection."
+    },
+    "AI 4267": {
+      "code": "AI 4267",
+      "id": "registration.2026-27.AI4267",
+      "title": "Machine Learning",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "unconfirmed",
+      "source_id": "program",
+      "locator": "AI 4267",
+      "note": "Confirm the registration conditions and credits before relying on this selection."
+    },
+    "AI 4277": {
+      "code": "AI 4277",
+      "id": "registration.2026-27.AI4277",
+      "title": "Deep Learning",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "unconfirmed",
+      "source_id": "program",
+      "locator": "AI 4277",
+      "note": "Confirm the registration conditions and credits before relying on this selection."
+    },
+    "AI 4732": {
+      "code": "AI 4732",
+      "id": "registration.2026-27.AI4732",
+      "title": "Machine Vision",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "unconfirmed",
+      "source_id": "program",
+      "locator": "AI 4732",
+      "note": "Confirm the registration conditions and credits before relying on this selection."
+    },
+    "AI 4742": {
+      "code": "AI 4742",
+      "id": "registration.2026-27.AI4742",
+      "title": "Natural Language Processing",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "unconfirmed",
+      "source_id": "program",
+      "locator": "AI 4742",
+      "note": "Confirm the registration conditions and credits before relying on this selection."
+    },
+    "AMST 1102": {
+      "code": "AMST 1102",
+      "id": "registration.2026-27.AMST1102",
+      "title": "American Identities",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "AMST 1102 / PDF p. 732"
+    },
+    "ANTH 1102": {
+      "code": "ANTH 1102",
+      "id": "registration.2026-27.ANTH1102",
+      "title": "Introduction to Anthropology",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "ANTH 1102 / PDF p. 736"
+    },
+    "ANTH 1105": {
+      "code": "ANTH 1105",
+      "id": "registration.2026-27.ANTH1105",
+      "title": "Introduction to Biological Anthropology",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "ANTH 1105 / PDF p. 736"
+    },
+    "ARAB 1001": {
+      "code": "ARAB 1001",
+      "id": "registration.2026-27.ARAB1001",
+      "title": "Elementary Arabic I",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "unconfirmed",
+      "source_id": "core",
+      "locator": "ARAB 1001",
+      "note": "Confirm the registration conditions and credits before relying on this selection."
+    },
+    "ARAB 1002": {
+      "code": "ARAB 1002",
+      "id": "registration.2026-27.ARAB1002",
+      "title": "Elementary Arabic II",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "unconfirmed",
+      "source_id": "core",
+      "locator": "ARAB 1002",
+      "note": "Confirm the registration conditions and credits before relying on this selection."
+    },
+    "ARCH 1000": {
+      "code": "ARCH 1000",
+      "id": "registration.2026-27.ARCH1000",
+      "title": "Introduction to Architecture",
+      "credits": 2,
+      "rule": {
+        "operator": "permission",
+        "note": "Architecture major or minor restriction."
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "ARCH 1000 / PDF p. 752"
+    },
+    "ART 1107": {
+      "code": "ART 1107",
+      "id": "registration.2026-27.ART1107",
+      "title": "Art in Society",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "ART 1107 / PDF p. 767"
+    },
+    "ASIA 1102": {
+      "code": "ASIA 1102",
+      "id": "registration.2026-27.ASIA1102",
+      "title": "Introduction to Asian Cultures",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "ASIA 1102 / PDF p. 806"
+    },
+    "ASL 1001": {
+      "code": "ASL 1001",
+      "id": "registration.2026-27.ASL1001",
+      "title": "Elementary American Sign Language I",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "unconfirmed",
+      "source_id": "core",
+      "locator": "ASL 1001",
+      "note": "Confirm the registration conditions and credits before relying on this selection."
+    },
+    "ASL 1002": {
+      "code": "ASL 1002",
+      "id": "registration.2026-27.ASL1002",
+      "title": "Elementary American Sign Language II",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "unconfirmed",
+      "source_id": "core",
+      "locator": "ASL 1002",
+      "note": "Confirm the registration conditions and credits before relying on this selection."
+    },
+    "BIOL 1107": {
+      "code": "BIOL 1107",
+      "id": "registration.2026-27.BIOL1107",
+      "title": "Principles of Biology I",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "BIOL 1107 / PDF p. 812"
+    },
+    "BIOL 1107L": {
+      "code": "BIOL 1107L",
+      "id": "registration.2026-27.BIOL1107L",
+      "title": "Principles of Biology I Laboratory",
+      "credits": 1,
+      "rule": {
+        "operator": "prior_or_same",
+        "course": "BIOL 1107"
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "BIOL 1107L / PDF p. 812"
+    },
+    "BIOL 1108": {
+      "code": "BIOL 1108",
+      "id": "registration.2026-27.BIOL1108",
+      "title": "Principles of Biology II",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "BIOL 1108 / PDF p. 812"
+    },
+    "BIOL 1108L": {
+      "code": "BIOL 1108L",
+      "id": "registration.2026-27.BIOL1108L",
+      "title": "Principles of Biology II Laboratory",
+      "credits": 1,
+      "rule": {
+        "operator": "prior_or_same",
+        "course": "BIOL 1108"
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "BIOL 1108L / PDF p. 813"
+    },
+    "BLCK 1102": {
+      "code": "BLCK 1102",
+      "id": "registration.2026-27.BLCK1102",
+      "title": "Issues in Black Studies",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "BLCK 1102 / PDF p. 726"
+    },
+    "CHEM 1151": {
+      "code": "CHEM 1151",
+      "id": "registration.2026-27.CHEM1151",
+      "title": "Survey of Chemistry I",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CHEM 1151 / PDF p. 836"
+    },
+    "CHEM 1151L": {
+      "code": "CHEM 1151L",
+      "id": "registration.2026-27.CHEM1151L",
+      "title": "Survey of Chemistry Laboratory I",
+      "credits": 1,
+      "rule": {
+        "operator": "prior_or_same",
+        "course": "CHEM 1151"
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CHEM 1151L / PDF p. 836"
+    },
+    "CHEM 1152": {
+      "code": "CHEM 1152",
+      "id": "registration.2026-27.CHEM1152",
+      "title": "Survey of Chemistry II",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "CHEM 1151"
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CHEM 1152 / PDF p. 837"
+    },
+    "CHEM 1152L": {
+      "code": "CHEM 1152L",
+      "id": "registration.2026-27.CHEM1152L",
+      "title": "Survey of Chemistry Laboratory II",
+      "credits": 1,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "CHEM 1151L"
+          },
+          {
+            "operator": "prior_or_same",
+            "course": "CHEM 1152"
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CHEM 1152L / PDF p. 837"
+    },
+    "CHEM 1211": {
+      "code": "CHEM 1211",
+      "id": "registration.2026-27.CHEM1211",
+      "title": "Principles of Chemistry I",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior_or_same",
+            "course": "MATH 1111"
+          },
+          {
+            "operator": "prior_or_same",
+            "course": "MATH 1113"
+          },
+          {
+            "operator": "prior_or_same",
+            "course": "MATH 1190"
+          },
+          {
+            "operator": "prior_or_same",
+            "course": "MATH 1179"
+          },
+          {
+            "operator": "prior_or_same",
+            "course": "MATH 2202"
+          },
+          {
+            "operator": "permission",
+            "note": "Document qualifying placement or an approved equivalent."
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CHEM 1211 / PDF p. 837"
+    },
+    "CHEM 1211L": {
+      "code": "CHEM 1211L",
+      "id": "registration.2026-27.CHEM1211L",
+      "title": "Principles of Chemistry Laboratory I",
+      "credits": 1,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior_or_same",
+            "course": "CHEM 1211"
+          },
+          {
+            "operator": "any_of",
+            "children": [
+              {
+                "operator": "prior_or_same",
+                "course": "MATH 1111"
+              },
+              {
+                "operator": "prior_or_same",
+                "course": "MATH 1113"
+              },
+              {
+                "operator": "prior_or_same",
+                "course": "MATH 1190"
+              },
+              {
+                "operator": "prior_or_same",
+                "course": "MATH 1179"
+              },
+              {
+                "operator": "prior_or_same",
+                "course": "MATH 2202"
+              },
+              {
+                "operator": "permission",
+                "note": "Document qualifying placement or an approved equivalent."
+              }
+            ]
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CHEM 1211L / PDF p. 837"
+    },
+    "CHEM 1212": {
+      "code": "CHEM 1212",
+      "id": "registration.2026-27.CHEM1212",
+      "title": "Principles of Chemistry II",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "CHEM 1211"
+          },
+          {
+            "operator": "any_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "MATH 1111"
+              },
+              {
+                "operator": "prior",
+                "course": "MATH 1113"
+              },
+              {
+                "operator": "prior",
+                "course": "MATH 1190"
+              },
+              {
+                "operator": "prior",
+                "course": "MATH 1179"
+              },
+              {
+                "operator": "prior",
+                "course": "MATH 2202"
+              },
+              {
+                "operator": "permission",
+                "note": "Document qualifying placement or an approved equivalent."
+              }
+            ]
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CHEM 1212 / PDF p. 837"
+    },
+    "CHEM 1212L": {
+      "code": "CHEM 1212L",
+      "id": "registration.2026-27.CHEM1212L",
+      "title": "Principles of Chemistry Laboratory II",
+      "credits": 1,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "CHEM 1211"
+          },
+          {
+            "operator": "prior",
+            "course": "CHEM 1211L"
+          },
+          {
+            "operator": "prior_or_same",
+            "course": "CHEM 1212"
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CHEM 1212L / PDF p. 838"
+    },
+    "CHIN 1001": {
+      "code": "CHIN 1001",
+      "id": "registration.2026-27.CHIN1001",
+      "title": "Elementary Chinese I",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CHIN 1001 / PDF p. 848"
+    },
+    "CHIN 1002": {
+      "code": "CHIN 1002",
+      "id": "registration.2026-27.CHIN1002",
+      "title": "Elementary Chinese II",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "CHIN 1001"
+          },
+          {
+            "operator": "permission",
+            "note": "Document qualifying placement or an approved equivalent."
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CHIN 1002 / PDF p. 848"
+    },
+    "COMM 1100": {
+      "code": "COMM 1100",
+      "id": "registration.2026-27.COMM1100",
+      "title": "Human Communication",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "COMM 1100 / PDF p. 861"
+    },
+    "CPE 3000": {
+      "code": "CPE 3000",
+      "id": "registration.2026-27.CPE3000",
+      "title": "Computer Organization and Interfacing",
+      "credits": 4,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "MATH 1190"
+          },
+          {
+            "operator": "prior",
+            "course": "CPE 2200"
+          },
+          {
+            "operator": "all_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "CSE 1321"
+              },
+              {
+                "operator": "prior",
+                "course": "CSE 1321L"
+              }
+            ]
+          },
+          {
+            "operator": "permission",
+            "note": "Engineering standing required."
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CPE 3000 / PDF p. 882"
+    },
+    "CRJU 1101": {
+      "code": "CRJU 1101",
+      "id": "registration.2026-27.CRJU1101",
+      "title": "Foundations of Criminal Justice",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CRJU 1101 / PDF p. 919"
+    },
+    "CS 3305": {
+      "code": "CS 3305",
+      "id": "registration.2026-27.CS3305",
+      "title": "Data Structures",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "any_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "MATH 2345"
+              },
+              {
+                "operator": "prior",
+                "course": "CSE 2300"
+              }
+            ]
+          },
+          {
+            "operator": "any_of",
+            "children": [
+              {
+                "operator": "all_of",
+                "children": [
+                  {
+                    "operator": "prior",
+                    "course": "CSE 1322"
+                  },
+                  {
+                    "operator": "prior",
+                    "course": "CSE 1322L"
+                  }
+                ]
+              },
+              {
+                "operator": "prior",
+                "course": "MTRE 2710",
+                "minimum_grade": "B"
+              },
+              {
+                "operator": "prior",
+                "course": "CPE 3000",
+                "minimum_grade": "B"
+              }
+            ]
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "current.CS3305",
+      "locator": "CS 3305 / course detail"
+    },
+    "CS 3410": {
+      "code": "CS 3410",
+      "id": "registration.2026-27.CS3410",
+      "title": "Introduction to Database Systems",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "CSE 1322"
+          },
+          {
+            "operator": "prior",
+            "course": "CSE 1322L"
+          }
+        ]
+      },
+      "coverage": "unconfirmed",
+      "source_id": "program",
+      "locator": "CS 3410 / BSCS entry",
+      "note": "The earlier edition explicitly specified B. Confirm the course-level minimum against the registration term."
+    },
+    "CS 3502": {
+      "code": "CS 3502",
+      "id": "registration.2026-27.CS3502",
+      "title": "Operating Systems",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "CS 3305"
+          },
+          {
+            "operator": "prior",
+            "course": "CS 3503"
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "current.CS3502",
+      "locator": "CS 3502 / course detail"
+    },
+    "CS 3503": {
+      "code": "CS 3503",
+      "id": "registration.2026-27.CS3503",
+      "title": "Computer Organization and Architecture",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "CSE 1322"
+          },
+          {
+            "operator": "prior",
+            "course": "CSE 1322L"
+          }
+        ]
+      },
+      "coverage": "unconfirmed",
+      "source_id": "program",
+      "locator": "CS 3503 / BSCS entry",
+      "note": "The earlier edition explicitly specified B. Confirm the course-level minimum against the registration term."
+    },
+    "CS 3622": {
+      "code": "CS 3622",
+      "id": "registration.2026-27.CS3622",
+      "title": "Fundamentals of Data Communications",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "CSE 1322",
+            "minimum_grade": "B"
+          },
+          {
+            "operator": "prior",
+            "course": "CSE 1322L",
+            "minimum_grade": "B"
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "current.CS3622",
+      "locator": "CS 3622 / course detail",
+      "note": "The current course entry retains B in both CSE 1322 and its lab even though the 2026–27 degree has no special B progression rule."
+    },
+    "CS 3626": {
+      "code": "CS 3626",
+      "id": "registration.2026-27.CS3626",
+      "title": "Cryptography",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "any_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "MATH 2345"
+              },
+              {
+                "operator": "prior",
+                "course": "CSE 2300"
+              }
+            ]
+          },
+          {
+            "operator": "prior_or_same",
+            "course": "CS 3305"
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CS 3626 / PDF p. 893"
+    },
+    "CS 3642": {
+      "code": "CS 3642",
+      "id": "registration.2026-27.CS3642",
+      "title": "Artificial Intelligence",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "CS 3305"
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CS 3642 / PDF p. 893"
+    },
+    "CS 4265": {
+      "code": "CS 4265",
+      "id": "registration.2026-27.CS4265",
+      "title": "Big Data Analytics",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "CS 3305"
+          },
+          {
+            "operator": "any_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "CS 3410"
+              },
+              {
+                "operator": "prior",
+                "course": "CSE 3153"
+              }
+            ]
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CS 4265 / PDF p. 894"
+    },
+    "CS 4267": {
+      "code": "CS 4267",
+      "id": "registration.2026-27.CS4267",
+      "title": "Machine Learning",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "CS 3642"
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CS 4267 / PDF p. 894"
+    },
+    "CS 4270": {
+      "code": "CS 4270",
+      "id": "registration.2026-27.CS4270",
+      "title": "Intelligent Systems in Bioinformatics",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "CS 3305"
+          },
+          {
+            "operator": "any_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "CS 3410"
+              },
+              {
+                "operator": "prior",
+                "course": "CSE 3153"
+              }
+            ]
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CS 4270 / PDF p. 894"
+    },
+    "CS 4277": {
+      "code": "CS 4277",
+      "id": "registration.2026-27.CS4277",
+      "title": "Deep Learning",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "CS 3642"
+          },
+          {
+            "operator": "prior_or_same",
+            "course": "CS 4267"
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CS 4277 / PDF p. 895"
+    },
+    "CS 4306": {
+      "code": "CS 4306",
+      "id": "registration.2026-27.CS4306",
+      "title": "Algorithm Analysis",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "CS 3305"
+      },
+      "coverage": "current",
+      "source_id": "current.CS4306",
+      "locator": "CS 4306 / course detail"
+    },
+    "CS 4308": {
+      "code": "CS 4308",
+      "id": "registration.2026-27.CS4308",
+      "title": "Concepts of Programming Languages",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "CS 3305"
+          },
+          {
+            "operator": "prior",
+            "course": "CS 3503"
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CS 4308 / PDF p. 896"
+    },
+    "CS 4322": {
+      "code": "CS 4322",
+      "id": "registration.2026-27.CS4322",
+      "title": "Mobile Software Development",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "all_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "CS 3305"
+              },
+              {
+                "operator": "any_of",
+                "children": [
+                  {
+                    "operator": "prior",
+                    "course": "CS 3410"
+                  },
+                  {
+                    "operator": "prior",
+                    "course": "CSE 3153"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "operator": "prior",
+            "course": "SWE 3313"
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CS 4322 / PDF p. 896"
+    },
+    "CS 4400": {
+      "code": "CS 4400",
+      "id": "registration.2026-27.CS4400",
+      "title": "Directed Studies",
+      "credits": 3,
+      "rule": {
+        "operator": "permission",
+        "note": "Document instructor, major committee and department chair approval."
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CS 4400 / PDF p. 896",
+      "variable": [
+        1,
+        2,
+        3
+      ],
+      "permission": true
+    },
+    "CS 4412": {
+      "code": "CS 4412",
+      "id": "registration.2026-27.CS4412",
+      "title": "Data Mining",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "CS 3305"
+          },
+          {
+            "operator": "any_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "CS 3410"
+              },
+              {
+                "operator": "prior",
+                "course": "CSE 3153"
+              }
+            ]
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CS 4412 / PDF p. 896"
+    },
+    "CS 4422": {
+      "code": "CS 4422",
+      "id": "registration.2026-27.CS4422",
+      "title": "Information Retrieval",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "CS 3305"
+          },
+          {
+            "operator": "any_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "CS 3410"
+              },
+              {
+                "operator": "prior",
+                "course": "CSE 3153"
+              }
+            ]
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CS 4422 / PDF p. 897"
+    },
+    "CS 4491": {
+      "code": "CS 4491",
+      "id": "registration.2026-27.CS4491",
+      "title": "Advanced Topics in Computer Science",
+      "credits": 3,
+      "rule": {
+        "operator": "permission",
+        "note": "Verify topic-specific prerequisites and any required approval."
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CS 4491 / PDF p. 897",
+      "permission": true
+    },
+    "CS 4492": {
+      "code": "CS 4492",
+      "id": "registration.2026-27.CS4492",
+      "title": "Undergraduate Research",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "permission",
+            "note": "Obtain department permission."
+          },
+          {
+            "operator": "any_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "CS 4265"
+              },
+              {
+                "operator": "prior",
+                "course": "CS 4267"
+              },
+              {
+                "operator": "prior",
+                "course": "CS 4270"
+              },
+              {
+                "operator": "prior",
+                "course": "CS 4322"
+              },
+              {
+                "operator": "prior",
+                "course": "CS 4412"
+              },
+              {
+                "operator": "prior",
+                "course": "CS 4504"
+              },
+              {
+                "operator": "prior",
+                "course": "CS 4512"
+              },
+              {
+                "operator": "prior",
+                "course": "CS 4514"
+              },
+              {
+                "operator": "prior",
+                "course": "CS 4522"
+              },
+              {
+                "operator": "prior",
+                "course": "CS 4523"
+              },
+              {
+                "operator": "prior",
+                "course": "CS 4524"
+              },
+              {
+                "operator": "prior",
+                "course": "CS 4612"
+              },
+              {
+                "operator": "prior",
+                "course": "CS 4622"
+              },
+              {
+                "operator": "prior",
+                "course": "CS 4632"
+              },
+              {
+                "operator": "prior",
+                "course": "CS 4712"
+              },
+              {
+                "operator": "prior",
+                "course": "CS 4720"
+              },
+              {
+                "operator": "prior",
+                "course": "CS 4722"
+              },
+              {
+                "operator": "prior",
+                "course": "CS 4732"
+              }
+            ]
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CS 4492 / PDF p. 897",
+      "permission": true
+    },
+    "CS 4504": {
+      "code": "CS 4504",
+      "id": "registration.2026-27.CS4504",
+      "title": "Parallel and Distributed Computing",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "CS 3305"
+          },
+          {
+            "operator": "prior",
+            "course": "CS 3503"
+          },
+          {
+            "operator": "prior_or_same",
+            "course": "CS 3502"
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "current.CS4504",
+      "locator": "CS 4504 / course detail"
+    },
+    "CS 4522": {
+      "code": "CS 4522",
+      "id": "registration.2026-27.CS4522",
+      "title": "HPC & Parallel Programming",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "CS 4504"
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CS 4522 / PDF p. 898"
+    },
+    "CS 4523": {
+      "code": "CS 4523",
+      "id": "registration.2026-27.CS4523",
+      "title": "Programming Massively Parallel Processors",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "CS 3305"
+          },
+          {
+            "operator": "prior",
+            "course": "CS 3502"
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CS 4523 / PDF p. 899"
+    },
+    "CS 4524": {
+      "code": "CS 4524",
+      "id": "registration.2026-27.CS4524",
+      "title": "Cloud Computing",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "CS 4504"
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CS 4524 / PDF p. 899"
+    },
+    "CS 4612": {
+      "code": "CS 4612",
+      "id": "registration.2026-27.CS4612",
+      "title": "Software Security",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "CS 3502"
+          },
+          {
+            "operator": "prior",
+            "course": "CS 3626"
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CS 4612 / PDF p. 899"
+    },
+    "CS 4622": {
+      "code": "CS 4622",
+      "id": "registration.2026-27.CS4622",
+      "title": "Computer Networks",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "CS 3503"
+          },
+          {
+            "operator": "prior",
+            "course": "CS 3622"
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CS 4622 / PDF p. 899"
+    },
+    "CS 4626": {
+      "code": "CS 4626",
+      "id": "registration.2026-27.CS4626",
+      "title": "Computer and Network Security",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "CS 3626"
+          },
+          {
+            "operator": "prior",
+            "course": "CS 4622"
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CS 4626 / PDF p. 900"
+    },
+    "CS 4632": {
+      "code": "CS 4632",
+      "id": "registration.2026-27.CS4632",
+      "title": "Modeling and Simulation",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "CS 3305"
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CS 4632 / PDF p. 900"
+    },
+    "CS 4712": {
+      "code": "CS 4712",
+      "id": "registration.2026-27.CS4712",
+      "title": "User Interface Engineering",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "CSE 1322"
+          },
+          {
+            "operator": "prior",
+            "course": "CSE 1322L"
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CS 4712 / PDF p. 900"
+    },
+    "CS 4720": {
+      "code": "CS 4720",
+      "id": "registration.2026-27.CS4720",
+      "title": "Internet Programming",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "CS 3305"
+          },
+          {
+            "operator": "any_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "CS 3410"
+              },
+              {
+                "operator": "prior",
+                "course": "CSE 3153"
+              }
+            ]
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CS 4720 / PDF p. 901"
+    },
+    "CS 4722": {
+      "code": "CS 4722",
+      "id": "registration.2026-27.CS4722",
+      "title": "Computer Graphics and Multimedia",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "CS 3305"
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CS 4722 / PDF p. 901"
+    },
+    "CS 4732": {
+      "code": "CS 4732",
+      "id": "registration.2026-27.CS4732",
+      "title": "Machine Vision",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "CS 3642"
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CS 4732 / PDF p. 901"
+    },
+    "CS 4742": {
+      "code": "CS 4742",
+      "id": "registration.2026-27.CS4742",
+      "title": "Natural Language Processing",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "CS 3642"
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CS 4742 / PDF p. 902"
+    },
+    "CS 4850": {
+      "code": "CS 4850",
+      "id": "registration.2026-27.CS4850",
+      "title": "Computer Science Senior Project",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "CS 3502"
+          },
+          {
+            "operator": "prior",
+            "course": "SWE 3313"
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "current.CS4850",
+      "locator": "CS 4850 / course detail"
+    },
+    "CSE 1300": {
+      "code": "CSE 1300",
+      "id": "registration.2026-27.CSE1300",
+      "title": "Introduction to Computing Principles",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CSE 1300 / PDF p. 903"
+    },
+    "CSE 1321": {
+      "code": "CSE 1321",
+      "id": "registration.2026-27.CSE1321",
+      "title": "Programming and Problem Solving I",
+      "credits": 3,
+      "rule": {
+        "operator": "prior_or_same",
+        "course": "CSE 1321L"
+      },
+      "coverage": "current",
+      "source_id": "current.CSE1321",
+      "locator": "CSE 1321 / course detail"
+    },
+    "CSE 1321L": {
+      "code": "CSE 1321L",
+      "id": "registration.2026-27.CSE1321L",
+      "title": "Programming and Problem Solving I Laboratory",
+      "credits": 1,
+      "rule": {
+        "operator": "prior_or_same",
+        "course": "CSE 1321"
+      },
+      "coverage": "current",
+      "source_id": "current.CSE1321L",
+      "locator": "CSE 1321L / course detail"
+    },
+    "CSE 1322": {
+      "code": "CSE 1322",
+      "id": "registration.2026-27.CSE1322",
+      "title": "Programming and Problem Solving II",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "all_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "CSE 1321"
+              },
+              {
+                "operator": "prior",
+                "course": "CSE 1321L"
+              }
+            ]
+          },
+          {
+            "operator": "prior_or_same",
+            "course": "CSE 1322L"
+          },
+          {
+            "operator": "any_of",
+            "children": [
+              {
+                "operator": "prior_or_same",
+                "course": "MATH 1113"
+              },
+              {
+                "operator": "prior_or_same",
+                "course": "MATH 1190"
+              },
+              {
+                "operator": "prior_or_same",
+                "course": "MATH 1179"
+              },
+              {
+                "operator": "prior_or_same",
+                "course": "MATH 2202"
+              }
+            ]
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "current.CSE1322",
+      "locator": "CSE 1322 / course detail"
+    },
+    "CSE 1322L": {
+      "code": "CSE 1322L",
+      "id": "registration.2026-27.CSE1322L",
+      "title": "Programming and Problem Solving II Laboratory",
+      "credits": 1,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "all_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "CSE 1321"
+              },
+              {
+                "operator": "prior",
+                "course": "CSE 1321L"
+              }
+            ]
+          },
+          {
+            "operator": "prior_or_same",
+            "course": "CSE 1322"
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "current.CSE1322L",
+      "locator": "CSE 1322L / course detail"
+    },
+    "CSE 2300": {
+      "code": "CSE 2300",
+      "id": "registration.2026-27.CSE2300",
+      "title": "Discrete Structures for Computing",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "CSE 1321",
+            "minimum_grade": "B"
+          },
+          {
+            "operator": "prior",
+            "course": "CSE 1321L",
+            "minimum_grade": "B"
+          },
+          {
+            "operator": "any_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "MATH 1113"
+              },
+              {
+                "operator": "prior",
+                "course": "MATH 1190"
+              },
+              {
+                "operator": "prior",
+                "course": "MATH 1179"
+              }
+            ]
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CSE 2300 / PDF p. 904"
+    },
+    "CSE 3153": {
+      "code": "CSE 3153",
+      "id": "registration.2026-27.CSE3153",
+      "title": "Database Systems",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "all_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "CSE 1322"
+              },
+              {
+                "operator": "prior",
+                "course": "CSE 1322L"
+              }
+            ]
+          },
+          {
+            "operator": "prior",
+            "course": "IT 1113"
+          },
+          {
+            "operator": "all_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "IT 1114"
+              },
+              {
+                "operator": "prior",
+                "course": "IT 1114L"
+              }
+            ]
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CSE 3153 / PDF p. 904"
+    },
+    "CSE 3801": {
+      "code": "CSE 3801",
+      "id": "registration.2026-27.CSE3801",
+      "title": "Professional Practices and Ethics",
+      "credits": 2,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "all_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "CSE 1322"
+              },
+              {
+                "operator": "prior",
+                "course": "CSE 1322L"
+              }
+            ]
+          },
+          {
+            "operator": "prior_or_same",
+            "course": "IT 3123"
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "current.CSE3801",
+      "locator": "CSE 3801 / course detail",
+      "note": "The concurrent exception is applied to the IT 3123 alternative."
+    },
+    "CSE 4983": {
+      "code": "CSE 4983",
+      "id": "registration.2026-27.CSE4983",
+      "title": "CSE Computing Internship",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "standing",
+            "hours": 90
+          },
+          {
+            "operator": "permission",
+            "note": "Verify the internship and department approval."
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CSE 4983 / PDF p. 905",
+      "note": "Senior standing uses earned institutional hours. Verify term-specific internship permission.",
+      "permission": true
+    },
+    "DANC 1107": {
+      "code": "DANC 1107",
+      "id": "registration.2026-27.DANC1107",
+      "title": "Dance in Society",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "DANC 1107 / PDF p. 944"
+    },
+    "DATA 1501": {
+      "code": "DATA 1501",
+      "id": "registration.2026-27.DATA1501",
+      "title": "Introduction to Data Science",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "DATA 1501 / PDF p. 954"
+    },
+    "ECON 1000": {
+      "code": "ECON 1000",
+      "id": "registration.2026-27.ECON1000",
+      "title": "Contemporary Economic Issues",
+      "credits": 2,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "ECON 1000 / PDF p. 976"
+    },
+    "ECON 2105": {
+      "code": "ECON 2105",
+      "id": "registration.2026-27.ECON2105",
+      "title": "Principles of Macroeconomics",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "MATH 1101"
+          },
+          {
+            "operator": "prior",
+            "course": "MATH 1111"
+          },
+          {
+            "operator": "prior",
+            "course": "MATH 1113"
+          },
+          {
+            "operator": "prior",
+            "course": "MATH 1179"
+          },
+          {
+            "operator": "prior",
+            "course": "MATH 1190"
+          },
+          {
+            "operator": "prior",
+            "course": "MATH 2202"
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "ECON 2105 / PDF p. 977"
+    },
+    "ECON 2106": {
+      "code": "ECON 2106",
+      "id": "registration.2026-27.ECON2106",
+      "title": "Principles of Microeconomics",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "MATH 1101"
+          },
+          {
+            "operator": "prior",
+            "course": "MATH 1111"
+          },
+          {
+            "operator": "prior",
+            "course": "MATH 1113"
+          },
+          {
+            "operator": "prior",
+            "course": "MATH 1179"
+          },
+          {
+            "operator": "prior",
+            "course": "MATH 1190"
+          },
+          {
+            "operator": "prior",
+            "course": "MATH 2202"
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "ECON 2106 / PDF p. 977"
+    },
+    "ENGL 1101": {
+      "code": "ENGL 1101",
+      "id": "registration.2026-27.ENGL1101",
+      "title": "English Composition I",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "ENGL 1101 / PDF p. 1034"
+    },
+    "ENGL 1102": {
+      "code": "ENGL 1102",
+      "id": "registration.2026-27.ENGL1102",
+      "title": "English Composition II",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "ENGL 1101"
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "ENGL 1102 / PDF p. 1034"
+    },
+    "ENGL 2110": {
+      "code": "ENGL 2110",
+      "id": "registration.2026-27.ENGL2110",
+      "title": "World Literature",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "ENGL 1101"
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "ENGL 2110 / PDF p. 1034"
+    },
+    "ENGL 2120": {
+      "code": "ENGL 2120",
+      "id": "registration.2026-27.ENGL2120",
+      "title": "British Literature",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "ENGL 1101"
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "ENGL 2120 / PDF p. 1035"
+    },
+    "ENGL 2130": {
+      "code": "ENGL 2130",
+      "id": "registration.2026-27.ENGL2130",
+      "title": "American Literature",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "ENGL 1101"
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "ENGL 2130 / PDF p. 1035"
+    },
+    "ENGL 2140": {
+      "code": "ENGL 2140",
+      "id": "registration.2026-27.ENGL2140",
+      "title": "African American Literature",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "ENGL 1101"
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "ENGL 2140 / PDF p. 1036"
+    },
+    "ES 2300": {
+      "code": "ES 2300",
+      "id": "registration.2026-27.ES2300",
+      "title": "Medical Terminology",
+      "credits": 2,
+      "rule": {
+        "operator": "permission",
+        "note": "Verify eligibility for this major-restricted course."
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "ES 2300 / PDF p. 1063"
+    },
+    "FREN 1001": {
+      "code": "FREN 1001",
+      "id": "registration.2026-27.FREN1001",
+      "title": "Elementary French I",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "FREN 1001 / PDF p. 1088"
+    },
+    "FREN 1002": {
+      "code": "FREN 1002",
+      "id": "registration.2026-27.FREN1002",
+      "title": "Elementary French II",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "FREN 1001"
+          },
+          {
+            "operator": "permission",
+            "note": "Document qualifying placement or an approved equivalent."
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "FREN 1002 / PDF p. 1088"
+    },
+    "GEOG 1101": {
+      "code": "GEOG 1101",
+      "id": "registration.2026-27.GEOG1101",
+      "title": "Introduction to Human Geography",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "GEOG 1101 / PDF p. 1099"
+    },
+    "GEOG 1110": {
+      "code": "GEOG 1110",
+      "id": "registration.2026-27.GEOG1110",
+      "title": "The Digital Earth",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "GEOG 1110 / PDF p. 1099"
+    },
+    "GEOG 1112K": {
+      "code": "GEOG 1112K",
+      "id": "registration.2026-27.GEOG1112K",
+      "title": "Introduction to Weather and Climate",
+      "credits": 4,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "GEOG 1112K / PDF p. 1099"
+    },
+    "GEOG 1113K": {
+      "code": "GEOG 1113K",
+      "id": "registration.2026-27.GEOG1113K",
+      "title": "Introduction to Landforms",
+      "credits": 4,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "GEOG 1113K / PDF p. 1100"
+    },
+    "GEOG 1125": {
+      "code": "GEOG 1125",
+      "id": "registration.2026-27.GEOG1125",
+      "title": "Resources, Society, and the Environment",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "GEOG 1125 / PDF p. 1100"
+    },
+    "GRMN 1001": {
+      "code": "GRMN 1001",
+      "id": "registration.2026-27.GRMN1001",
+      "title": "Elementary German I",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "GRMN 1001 / PDF p. 1128"
+    },
+    "GRMN 1002": {
+      "code": "GRMN 1002",
+      "id": "registration.2026-27.GRMN1002",
+      "title": "Elementary German II",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "GRMN 1001"
+          },
+          {
+            "operator": "permission",
+            "note": "Document qualifying placement or an approved equivalent."
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "GRMN 1002 / PDF p. 1129"
+    },
+    "GWST 1102": {
+      "code": "GWST 1102",
+      "id": "registration.2026-27.GWST1102",
+      "title": "Love and Sex",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "GWST 1102 / PDF p. 1092"
+    },
+    "HEBR 1001": {
+      "code": "HEBR 1001",
+      "id": "registration.2026-27.HEBR1001",
+      "title": "Elementary Hebrew I",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "HEBR 1001 / PDF p. 1082"
+    },
+    "HEBR 1002": {
+      "code": "HEBR 1002",
+      "id": "registration.2026-27.HEBR1002",
+      "title": "Elementary Hebrew II",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "HEBR 1001"
+          },
+          {
+            "operator": "permission",
+            "note": "Document qualifying placement or an approved equivalent."
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "HEBR 1002 / PDF p. 1082"
+    },
+    "HIST 1100": {
+      "code": "HIST 1100",
+      "id": "registration.2026-27.HIST1100",
+      "title": "Survey of World History",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "HIST 1100 / PDF p. 1166"
+    },
+    "HIST 1111": {
+      "code": "HIST 1111",
+      "id": "registration.2026-27.HIST1111",
+      "title": "Survey of World History I",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "HIST 1111 / PDF p. 1166"
+    },
+    "HIST 1112": {
+      "code": "HIST 1112",
+      "id": "registration.2026-27.HIST1112",
+      "title": "Survey of World History II",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "HIST 1112 / PDF p. 1166"
+    },
+    "HIST 2111": {
+      "code": "HIST 2111",
+      "id": "registration.2026-27.HIST2111",
+      "title": "Survey of U.S. History I",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "HIST 2111 / PDF p. 1166"
+    },
+    "HIST 2112": {
+      "code": "HIST 2112",
+      "id": "registration.2026-27.HIST2112",
+      "title": "Survey of U.S. History II",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "HIST 2112 / PDF p. 1167"
+    },
+    "HPAL 1010": {
+      "code": "HPAL 1010",
+      "id": "registration.2026-27.HPAL1010",
+      "title": "Beginning Flag Football",
+      "credits": 1,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "HPAL 1010 / PDF p. 1134"
+    },
+    "HPAL 2020": {
+      "code": "HPAL 2020",
+      "id": "registration.2026-27.HPAL2020",
+      "title": "Adventure Education and Facilitation",
+      "credits": 2,
+      "rule": {
+        "operator": "permission",
+        "note": "Verify HPAL major eligibility."
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "HPAL 2020 / PDF p. 1148"
+    },
+    "ISD 2700": {
+      "code": "ISD 2700",
+      "id": "registration.2026-27.ISD2700",
+      "title": "Perspectives on the World of Work",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "ISD 2700 / PDF p. 1412"
+    },
+    "IT 4823": {
+      "code": "IT 4823",
+      "id": "registration.2026-27.IT4823",
+      "title": "Information Security Administration & Privacy",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "any_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "CSE 2300"
+              },
+              {
+                "operator": "prior",
+                "course": "MATH 2345"
+              }
+            ]
+          },
+          {
+            "operator": "any_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "IT 3123"
+              },
+              {
+                "operator": "prior",
+                "course": "CS 3503"
+              }
+            ]
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "IT 4823 / PDF p. 1256"
+    },
+    "IT 4833": {
+      "code": "IT 4833",
+      "id": "registration.2026-27.IT4833",
+      "title": "Wireless Security",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "IT 4323"
+          },
+          {
+            "operator": "prior",
+            "course": "ECET 3400"
+          },
+          {
+            "operator": "prior",
+            "course": "CS 4622"
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "IT 4833 / PDF p. 1256"
+    },
+    "IT 4843": {
+      "code": "IT 4843",
+      "id": "registration.2026-27.IT4843",
+      "title": "Ethical Hacking for Effective Defense",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "IT 4323"
+          },
+          {
+            "operator": "prior",
+            "course": "ECET 3400"
+          },
+          {
+            "operator": "prior",
+            "course": "CS 4622"
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "IT 4843 / PDF p. 1257"
+    },
+    "IT 4853": {
+      "code": "IT 4853",
+      "id": "registration.2026-27.IT4853",
+      "title": "Computer Forensics",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "IT 4323"
+          },
+          {
+            "operator": "prior",
+            "course": "ECET 3400"
+          },
+          {
+            "operator": "prior",
+            "course": "CS 4622"
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "IT 4853 / PDF p. 1257"
+    },
+    "IT 4883": {
+      "code": "IT 4883",
+      "id": "registration.2026-27.IT4883",
+      "title": "Infrastructure Defense",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "IT 4323"
+          },
+          {
+            "operator": "prior",
+            "course": "ECET 3400"
+          },
+          {
+            "operator": "prior",
+            "course": "CS 4622"
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "IT 4883 / PDF p. 1257"
+    },
+    "ITAL 1001": {
+      "code": "ITAL 1001",
+      "id": "registration.2026-27.ITAL1001",
+      "title": "Elementary Italian I",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "ITAL 1001 / PDF p. 1278"
+    },
+    "ITAL 1002": {
+      "code": "ITAL 1002",
+      "id": "registration.2026-27.ITAL1002",
+      "title": "Elementary Italian II",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "ITAL 1001"
+          },
+          {
+            "operator": "permission",
+            "note": "Document qualifying placement or an approved equivalent."
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "ITAL 1002 / PDF p. 1278"
+    },
+    "JAPN 1001": {
+      "code": "JAPN 1001",
+      "id": "registration.2026-27.JAPN1001",
+      "title": "Elementary Japanese I",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "JAPN 1001 / PDF p. 1282"
+    },
+    "JAPN 1002": {
+      "code": "JAPN 1002",
+      "id": "registration.2026-27.JAPN1002",
+      "title": "Elementary Japanese II",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "JAPN 1001"
+          },
+          {
+            "operator": "permission",
+            "note": "Document qualifying placement or an approved equivalent."
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "JAPN 1002 / PDF p. 1282"
+    },
+    "KOR 1001": {
+      "code": "KOR 1001",
+      "id": "registration.2026-27.KOR1001",
+      "title": "Elementary Korean I",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "KOR 1001 / PDF p. 1283"
+    },
+    "KOR 1002": {
+      "code": "KOR 1002",
+      "id": "registration.2026-27.KOR1002",
+      "title": "Elementary Korean II",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "KOR 1001"
+          },
+          {
+            "operator": "permission",
+            "note": "Document qualifying placement or an approved equivalent."
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "KOR 1002 / PDF p. 1284"
+    },
+    "LALS 1102": {
+      "code": "LALS 1102",
+      "id": "registration.2026-27.LALS1102",
+      "title": "Understanding Latin America",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "LALS 1102 / PDF p. 1287"
+    },
+    "LATN 1001": {
+      "code": "LATN 1001",
+      "id": "registration.2026-27.LATN1001",
+      "title": "Elementary Latin I",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "LATN 1001 / PDF p. 1285"
+    },
+    "LATN 1002": {
+      "code": "LATN 1002",
+      "id": "registration.2026-27.LATN1002",
+      "title": "Elementary Latin II",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "LATN 1001"
+          },
+          {
+            "operator": "permission",
+            "note": "Document qualifying placement or an approved equivalent."
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "LATN 1002 / PDF p. 1285"
+    },
+    "LDRS 2300": {
+      "code": "LDRS 2300",
+      "id": "registration.2026-27.LDRS2300",
+      "title": "Leadership & Intercultural Competence",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "LDRS 2300 / PDF p. 1289"
+    },
+    "MATH 1001": {
+      "code": "MATH 1001",
+      "id": "registration.2026-27.MATH1001",
+      "title": "Quantitative Reasoning",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "MATH 1001 / PDF p. 1312"
+    },
+    "MATH 1101": {
+      "code": "MATH 1101",
+      "id": "registration.2026-27.MATH1101",
+      "title": "Introduction to Mathematical Modeling",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "MATH 1101 / PDF p. 1312"
+    },
+    "MATH 1111": {
+      "code": "MATH 1111",
+      "id": "registration.2026-27.MATH1111",
+      "title": "College Algebra",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "MATH 1111 / PDF p. 1313"
+    },
+    "MATH 1113": {
+      "code": "MATH 1113",
+      "id": "registration.2026-27.MATH1113",
+      "title": "Precalculus",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "MATH 1111"
+          },
+          {
+            "operator": "permission",
+            "note": "Document qualifying placement or an approved equivalent."
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "MATH 1113 / PDF p. 1313"
+    },
+    "MATH 1160": {
+      "code": "MATH 1160",
+      "id": "registration.2026-27.MATH1160",
+      "title": "Elementary Applied Calculus",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "MATH 1111"
+          },
+          {
+            "operator": "prior",
+            "course": "MATH 1113"
+          },
+          {
+            "operator": "permission",
+            "note": "Document qualifying placement or an approved equivalent."
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "MATH 1160 / PDF p. 1313"
+    },
+    "MATH 1179": {
+      "code": "MATH 1179",
+      "id": "registration.2026-27.MATH1179",
+      "title": "Calculus I for Life Sciences",
+      "credits": 4,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "MATH 1113"
+          },
+          {
+            "operator": "permission",
+            "note": "Document qualifying placement or an approved equivalent."
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "MATH 1179 / PDF p. 1314"
+    },
+    "MATH 1189": {
+      "code": "MATH 1189",
+      "id": "registration.2026-27.MATH1189",
+      "title": "Bridge to Calculus II",
+      "credits": 1,
+      "rule": {
+        "operator": "prior",
+        "course": "MATH 1179"
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "MATH 1189 / PDF p. 1314"
+    },
+    "MATH 1190": {
+      "code": "MATH 1190",
+      "id": "registration.2026-27.MATH1190",
+      "title": "Calculus I",
+      "credits": 4,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "MATH 1113"
+          },
+          {
+            "operator": "permission",
+            "note": "Document qualifying placement or an approved equivalent."
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "MATH 1190 / PDF p. 1314"
+    },
+    "MATH 2202": {
+      "code": "MATH 2202",
+      "id": "registration.2026-27.MATH2202",
+      "title": "Calculus II",
+      "credits": 4,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "MATH 1190"
+          },
+          {
+            "operator": "all_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "MATH 1179"
+              },
+              {
+                "operator": "prior",
+                "course": "MATH 1189"
+              }
+            ]
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "current.MATH2202",
+      "locator": "MATH 2202 / course detail"
+    },
+    "MATH 2203": {
+      "code": "MATH 2203",
+      "id": "registration.2026-27.MATH2203",
+      "title": "Calculus III",
+      "credits": 4,
+      "rule": {
+        "operator": "prior",
+        "course": "MATH 2202"
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "MATH 2203 / PDF p. 1315"
+    },
+    "MATH 2306": {
+      "code": "MATH 2306",
+      "id": "registration.2026-27.MATH2306",
+      "title": "Ordinary Differential Equations",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "MATH 2202"
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "MATH 2306 / PDF p. 1316"
+    },
+    "MATH 2345": {
+      "code": "MATH 2345",
+      "id": "registration.2026-27.MATH2345",
+      "title": "Discrete Mathematics",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "MATH 1113"
+          },
+          {
+            "operator": "prior",
+            "course": "MATH 1190"
+          },
+          {
+            "operator": "prior",
+            "course": "MATH 1179"
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "current.MATH2345",
+      "locator": "MATH 2345 / course detail"
+    },
+    "MATH 3260": {
+      "code": "MATH 3260",
+      "id": "registration.2026-27.MATH3260",
+      "title": "Linear Algebra I",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "MATH 1190"
+          },
+          {
+            "operator": "all_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "MATH 1179"
+              },
+              {
+                "operator": "prior",
+                "course": "MATH 1189"
+              }
+            ]
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "MATH 3260 / PDF p. 1317"
+    },
+    "MTRE 2710": {
+      "code": "MTRE 2710",
+      "id": "registration.2026-27.MTRE2710",
+      "title": "Intermediate Programming for Mechatronics",
+      "credits": 2,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "MATH 1190"
+          },
+          {
+            "operator": "any_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "CSE 1321"
+              },
+              {
+                "operator": "prior",
+                "course": "ME 1311"
+              }
+            ]
+          },
+          {
+            "operator": "prior",
+            "course": "CSE 1321L"
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "MTRE 2710 / PDF p. 1346"
+    },
+    "MUSI 1107": {
+      "code": "MUSI 1107",
+      "id": "registration.2026-27.MUSI1107",
+      "title": "Music in Society",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "MUSI 1107 / PDF p. 1362"
+    },
+    "MUSI 1110": {
+      "code": "MUSI 1110",
+      "id": "registration.2026-27.MUSI1110",
+      "title": "Introduction to World Music",
+      "credits": 2,
+      "rule": {
+        "operator": "prior",
+        "course": "MUSI 1121"
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "MUSI 1110 / PDF p. 1362"
+    },
+    "PAX 1102": {
+      "code": "PAX 1102",
+      "id": "registration.2026-27.PAX1102",
+      "title": "Understanding Peace and Conflict",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "PAX 1102 / PDF p. 1410"
+    },
+    "PHIL 2010": {
+      "code": "PHIL 2010",
+      "id": "registration.2026-27.PHIL2010",
+      "title": "Introduction to Philosophy",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "PHIL 2010 / PDF p. 1412"
+    },
+    "PHYS 1111": {
+      "code": "PHYS 1111",
+      "id": "registration.2026-27.PHYS1111",
+      "title": "Introductory Physics I",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "MATH 1113"
+          },
+          {
+            "operator": "prior",
+            "course": "MATH 1190"
+          },
+          {
+            "operator": "prior",
+            "course": "MATH 1179"
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "PHYS 1111 / PDF p. 1417"
+    },
+    "PHYS 1111L": {
+      "code": "PHYS 1111L",
+      "id": "registration.2026-27.PHYS1111L",
+      "title": "Introductory Physics Laboratory I",
+      "credits": 1,
+      "rule": {
+        "operator": "same_term",
+        "course": "PHYS 1111"
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "PHYS 1111L / PDF p. 1418"
+    },
+    "PHYS 1112": {
+      "code": "PHYS 1112",
+      "id": "registration.2026-27.PHYS1112",
+      "title": "Introductory Physics II",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "any_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "PHYS 1111"
+              },
+              {
+                "operator": "prior",
+                "course": "PHYS 2211"
+              }
+            ]
+          },
+          {
+            "operator": "any_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "MATH 1113"
+              },
+              {
+                "operator": "prior",
+                "course": "MATH 1190"
+              },
+              {
+                "operator": "prior",
+                "course": "MATH 1179"
+              }
+            ]
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "PHYS 1112 / PDF p. 1418"
+    },
+    "PHYS 1112L": {
+      "code": "PHYS 1112L",
+      "id": "registration.2026-27.PHYS1112L",
+      "title": "Introductory Physics Laboratory II",
+      "credits": 1,
+      "rule": {
+        "operator": "same_term",
+        "course": "PHYS 1112"
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "PHYS 1112L / PDF p. 1418"
+    },
+    "PHYS 2211": {
+      "code": "PHYS 2211",
+      "id": "registration.2026-27.PHYS2211",
+      "title": "Principles of Physics I",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "MATH 1190"
+          },
+          {
+            "operator": "all_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "MATH 1179"
+              },
+              {
+                "operator": "prior",
+                "course": "MATH 1189"
+              }
+            ]
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "PHYS 2211 / PDF p. 1419"
+    },
+    "PHYS 2211L": {
+      "code": "PHYS 2211L",
+      "id": "registration.2026-27.PHYS2211L",
+      "title": "Principles of Physics Laboratory I",
+      "credits": 1,
+      "rule": {
+        "operator": "same_term",
+        "course": "PHYS 2211"
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "PHYS 2211L / PDF p. 1419"
+    },
+    "PHYS 2212": {
+      "code": "PHYS 2212",
+      "id": "registration.2026-27.PHYS2212",
+      "title": "Principles of Physics II",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "MATH 2202"
+          },
+          {
+            "operator": "prior",
+            "course": "PHYS 2211"
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "PHYS 2212 / PDF p. 1420"
+    },
+    "PHYS 2212L": {
+      "code": "PHYS 2212L",
+      "id": "registration.2026-27.PHYS2212L",
+      "title": "Principles of Physics Laboratory II",
+      "credits": 1,
+      "rule": {
+        "operator": "same_term",
+        "course": "PHYS 2212"
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "PHYS 2212L / PDF p. 1420"
+    },
+    "POLS 1101": {
+      "code": "POLS 1101",
+      "id": "registration.2026-27.POLS1101",
+      "title": "American Government",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "POLS 1101 / PDF p. 1428"
+    },
+    "POLS 2401": {
+      "code": "POLS 2401",
+      "id": "registration.2026-27.POLS2401",
+      "title": "Global Issues",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "POLS 2401 / PDF p. 1431"
+    },
+    "PORT 1001": {
+      "code": "PORT 1001",
+      "id": "registration.2026-27.PORT1001",
+      "title": "Elementary Portuguese I",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "PORT 1001 / PDF p. 1449"
+    },
+    "PORT 1002": {
+      "code": "PORT 1002",
+      "id": "registration.2026-27.PORT1002",
+      "title": "Elementary Portuguese II",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "PORT 1001"
+          },
+          {
+            "operator": "permission",
+            "note": "Document qualifying placement or an approved equivalent."
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "PORT 1002 / PDF p. 1449"
+    },
+    "PSYC 1101": {
+      "code": "PSYC 1101",
+      "id": "registration.2026-27.PSYC1101",
+      "title": "Introduction to General Psychology",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "PSYC 1101 / PDF p. 1450"
+    },
+    "RELS 1102": {
+      "code": "RELS 1102",
+      "id": "registration.2026-27.RELS1102",
+      "title": "Introduction to Religion",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "RELS 1102 / PDF p. 1466"
+    },
+    "RUSS 1001": {
+      "code": "RUSS 1001",
+      "id": "registration.2026-27.RUSS1001",
+      "title": "Elementary Russian I",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "RUSS 1001 / PDF p. 1468"
+    },
+    "RUSS 1002": {
+      "code": "RUSS 1002",
+      "id": "registration.2026-27.RUSS1002",
+      "title": "Elementary Russian II",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "RUSS 1001"
+          },
+          {
+            "operator": "permission",
+            "note": "Document qualifying placement or an approved equivalent."
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "RUSS 1002 / PDF p. 1468"
+    },
+    "SCI 1101K": {
+      "code": "SCI 1101K",
+      "id": "registration.2026-27.SCI1101K",
+      "title": "Science, Society, and the Environment I",
+      "credits": 4,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "unconfirmed",
+      "source_id": "core",
+      "locator": "SCI 1101K",
+      "note": "Confirm the registration conditions and credits before relying on this selection."
+    },
+    "SCI 1102": {
+      "code": "SCI 1102",
+      "id": "registration.2026-27.SCI1102",
+      "title": "Science, Society and the Environment II",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "SCI 1101"
+          },
+          {
+            "operator": "permission",
+            "note": "Confirm the equivalent for SCI 1101."
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "SCI 1102 / PDF p. 1469"
+    },
+    "SOCI 1101": {
+      "code": "SOCI 1101",
+      "id": "registration.2026-27.SOCI1101",
+      "title": "Introduction to Sociology",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "SOCI 1101 / PDF p. 1477"
+    },
+    "SPAN 1001": {
+      "code": "SPAN 1001",
+      "id": "registration.2026-27.SPAN1001",
+      "title": "Elementary Spanish I",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "SPAN 1001 / PDF p. 1491"
+    },
+    "SPAN 1002": {
+      "code": "SPAN 1002",
+      "id": "registration.2026-27.SPAN1002",
+      "title": "Elementary Spanish II",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "SPAN 1001"
+          },
+          {
+            "operator": "permission",
+            "note": "Document qualifying placement or an approved equivalent."
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "SPAN 1002 / PDF p. 1491"
+    },
+    "STAT 1401": {
+      "code": "STAT 1401",
+      "id": "registration.2026-27.STAT1401",
+      "title": "Elementary Statistics",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "STAT 1401 / PDF p. 1504"
+    },
+    "STAT 2332": {
+      "code": "STAT 2332",
+      "id": "registration.2026-27.STAT2332",
+      "title": "Probability and Data Analysis",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "MATH 1190"
+          },
+          {
+            "operator": "prior",
+            "course": "MATH 1179"
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "STAT 2332 / PDF p. 1504"
+    },
+    "STS 1101": {
+      "code": "STS 1101",
+      "id": "registration.2026-27.STS1101",
+      "title": "Science, Technology, and Society",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "STS 1101 / PDF p. 1274"
+    },
+    "SWE 3313": {
+      "code": "SWE 3313",
+      "id": "registration.2026-27.SWE3313",
+      "title": "Introduction to Software Engineering",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "CSE 1322"
+          },
+          {
+            "operator": "prior",
+            "course": "CSE 1322L"
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "SWE 3313 / PDF p. 1487"
+    },
+    "SWE 3633": {
+      "code": "SWE 3633",
+      "id": "registration.2026-27.SWE3633",
+      "title": "Software Architecture and Design",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "SWE 3313"
+          },
+          {
+            "operator": "prior",
+            "course": "CPE 3000"
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "SWE 3633 / PDF p. 1487"
+    },
+    "SWE 3643": {
+      "code": "SWE 3643",
+      "id": "registration.2026-27.SWE3643",
+      "title": "Software Testing & Quality Assurance",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "SWE 3313"
+          },
+          {
+            "operator": "prior",
+            "course": "CPE 3000"
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "SWE 3643 / PDF p. 1488"
+    },
+    "SWE 3683": {
+      "code": "SWE 3683",
+      "id": "registration.2026-27.SWE3683",
+      "title": "Embedded Systems Analysis and Design",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "CS 3305"
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "SWE 3683 / PDF p. 1488"
+    },
+    "SWE 4633": {
+      "code": "SWE 4633",
+      "id": "registration.2026-27.SWE4633",
+      "title": "Cloud Software Development",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "CS 3305"
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "SWE 4633 / PDF p. 1489"
+    },
+    "TCOM 2010": {
+      "code": "TCOM 2010",
+      "id": "registration.2026-27.TCOM2010",
+      "title": "Technical Writing",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "ENGL 1102"
+      },
+      "coverage": "current",
+      "source_id": "current.TCOM2010",
+      "locator": "TCOM 2010 / course detail"
+    },
+    "TPS 1107": {
+      "code": "TPS 1107",
+      "id": "registration.2026-27.TPS1107",
+      "title": "Theatre in Society",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "TPS 1107 / PDF p. 1519"
+    },
+    "WLC 1001": {
+      "code": "WLC 1001",
+      "id": "registration.2026-27.WLC1001",
+      "title": "Elementary Foreign Language and Culture I",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "unconfirmed",
+      "source_id": "core",
+      "locator": "WLC 1001",
+      "note": "Confirm the registration conditions and credits before relying on this selection."
+    },
+    "WLC 1002": {
+      "code": "WLC 1002",
+      "id": "registration.2026-27.WLC1002",
+      "title": "Elementary World Language and Culture II",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "FL 1001"
+          },
+          {
+            "operator": "permission",
+            "note": "Document qualifying placement or an approved equivalent."
+          }
+        ]
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "WLC 1002 / PDF p. 1083"
+    },
+    "WLC 2209": {
+      "code": "WLC 2209",
+      "id": "registration.2026-27.WLC2209",
+      "title": "World Languages and Cultures",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "WLC 2209 / PDF p. 1083"
+    }
+  },
+  "version": "068ac2ba519c25a4"
+}
