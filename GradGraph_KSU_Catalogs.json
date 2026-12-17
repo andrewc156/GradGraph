@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "project": "GradGraph",
+  "institution": "Kennesaw State University",
+  "program": "Computer Science, B.S.",
+  "level": "Undergraduate",
+  "snapshot_date": "2026-12-17",
+  "purpose": "Source discovery and regression checks only. No completed rule sets or student records. Read the linked pages and review extracted rules independently before enabling each edition.",
+  "coverage": "Ten preceding academic years plus the 2026-2027 edition. Edition order is chronological. PDF pointers are optional backups. Program pages and general education link targets come from the KSU catalog.",
+  "terms_in_academic_year": [
+    "fall",
+    "spring",
+    "summer"
+  ],
+  "sources": {
+    "catalog_archive": "https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9307",
+    "academic_affairs_archive": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/archived-catalogs.php",
+    "bs_cs_advising": "https://campus.kennesaw.edu/current-students/academics/academic-advising/explore-majors/computer-science.php",
+    "ccse_curriculum_sheets": "https://campus.kennesaw.edu/colleges-departments/ccse/advising/resources/curriculum-sheets.php",
+    "registration_2026_27": "https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9270",
+    "grading_2026_27": "https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9271",
+    "graduation_2026_27": "https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9273",
+    "ccse_registration": "https://campus.kennesaw.edu/colleges-departments/ccse/first-year-experience/registration.php",
+    "forecast": "https://campus.kennesaw.edu/current-students/academics/academic-advising/resources/course-forecasts-1.php",
+    "registrar_schedule": "https://campus.kennesaw.edu/current-students/registrar/registration/",
+    "legislative_requirements": "https://campus.kennesaw.edu/current-students/registrar/student-resources/academic-records/legislative-requirements.php",
+    "degree_works_guidance": "https://campus.kennesaw.edu/current-students/registrar/student-resources/academic-records/degree-works.php"
+  },
+  "catalogs": [
+    {
+      "academic_year": "2016-2017",
+      "catoid": 29,
+      "poid": 3354,
+      "bs_cs_url": "https://catalog.kennesaw.edu/preview_program.php?catoid=29&poid=3354&returnto=2354",
+      "general_education_url": "https://catalog.kennesaw.edu/preview_program.php?catoid=29&poid=3434",
+      "academic_policies_index_url": "https://catalog.kennesaw.edu/content.php?catoid=29&navoid=2345",
+      "pdf_fallback": {
+        "url": "https://soar.kennesaw.edu/bitstream/handle/11360/7084/ksu-24-01-001_2016-2017.pdf?isAllowed=y&sequence=1#page=179",
+        "bs_cs_pdf_pages_1_based_inclusive": [
+          179,
+          181
+        ]
+      },
+      "expected_general_education_framework": "areas_a_to_e",
+      "expected_program_hours": 120,
+      "expected_bucket_hours": {
+        "general_education": 42,
+        "field": 18,
+        "major": 31,
+        "additional": 12,
+        "major_electives": 12,
+        "free": 5
+      },
+      "review_checkpoint": "Look for CS 1301, 1302, 3304, 3501 and 4305. CS 4472 is in the major elective list. Preserve the upper-level math choice."
+    },
+    {
+      "academic_year": "2017-2018",
+      "catoid": 34,
+      "poid": 3897,
+      "bs_cs_url": "https://catalog.kennesaw.edu/preview_program.php?catoid=34&poid=3897&returnto=2697",
+      "general_education_url": "https://catalog.kennesaw.edu/preview_program.php?catoid=34&poid=3977",
+      "academic_policies_index_url": "https://catalog.kennesaw.edu/content.php?catoid=34&navoid=2688",
+      "pdf_fallback": {
+        "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf#page=158",
+        "bs_cs_pdf_pages_1_based_inclusive": [
+          158,
+          159
+        ]
+      },
+      "expected_general_education_framework": "areas_a_to_e",
+      "expected_program_hours": 120,
+      "expected_bucket_hours": {
+        "general_education": 42,
+        "field": 18,
+        "major": 31,
+        "additional": 12,
+        "major_electives": 12,
+        "free": 5
+      },
+      "review_checkpoint": "The older CS course sequence remains. Check the 12-hour major elective list independently. CS 4472 is absent from this list."
+    },
+    {
+      "academic_year": "2018-2019",
+      "catoid": 38,
+      "poid": 4678,
+      "bs_cs_url": "https://catalog.kennesaw.edu/preview_program.php?catoid=38&poid=4678&returnto=3040",
+      "general_education_url": "https://catalog.kennesaw.edu/preview_program.php?catoid=38&poid=4757",
+      "academic_policies_index_url": "https://catalog.kennesaw.edu/content.php?catoid=38&navoid=3032",
+      "pdf_fallback": {
+        "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=172",
+        "bs_cs_pdf_pages_1_based_inclusive": [
+          172,
+          175
+        ]
+      },
+      "expected_general_education_framework": "areas_a_to_e",
+      "expected_program_hours": 120,
+      "expected_bucket_hours": {
+        "general_education": 42,
+        "field": 18,
+        "major": 31,
+        "additional": 12,
+        "major_electives": 12,
+        "free": 5
+      },
+      "review_checkpoint": "Check CSE 1321 and 1322 with labs, the B admission rule for 1322 and its lab, CS 3305L, CS 3503L and SWE 3313."
+    },
+    {
+      "academic_year": "2019-2020",
+      "catoid": 44,
+      "poid": 5173,
+      "bs_cs_url": "https://catalog.kennesaw.edu/preview_program.php?catoid=44&poid=5173&returnto=3189",
+      "general_education_url": "https://catalog.kennesaw.edu/preview_program.php?catoid=44&poid=5249",
+      "academic_policies_index_url": "https://catalog.kennesaw.edu/content.php?catoid=44&navoid=3181",
+      "pdf_fallback": {
+        "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2019-2020-undergrad-catalog.pdf#page=247",
+        "bs_cs_pdf_pages_1_based_inclusive": [
+          247,
+          250
+        ]
+      },
+      "expected_general_education_framework": "areas_a_to_e",
+      "expected_program_hours": 120,
+      "expected_bucket_hours": {
+        "general_education": 42,
+        "field": 18,
+        "major": 31,
+        "additional": 12,
+        "major_electives": 12,
+        "free": 5
+      },
+      "review_checkpoint": "Check science sequence and carryover to Area F, separate upper CS labs, MATH 3332 and the CS 4504 or CS 4720 choice. Prevent reuse of that choice as an elective."
+    },
+    {
+      "academic_year": "2020-2021",
+      "catoid": 51,
+      "poid": 5943,
+      "bs_cs_url": "https://catalog.kennesaw.edu/preview_program.php?catoid=51&poid=5943&returnto=3722",
+      "general_education_url": "https://catalog.kennesaw.edu/preview_program.php?catoid=51&poid=6018",
+      "academic_policies_index_url": "https://catalog.kennesaw.edu/content.php?catoid=51&navoid=3714",
+      "pdf_fallback": {
+        "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2020-2021-undergrad-catalog.pdf#page=251",
+        "bs_cs_pdf_pages_1_based_inclusive": [
+          251,
+          256
+        ]
+      },
+      "expected_general_education_framework": "areas_a_to_e",
+      "expected_program_hours": 120,
+      "expected_bucket_hours": {
+        "general_education": 42,
+        "field": 18,
+        "major": 40,
+        "major_electives_or_concentration": 15,
+        "free": 5
+      },
+      "review_checkpoint": "Check the 40-hour major core, MATH 2332, 15 hours of major electives or a concentration and introductory programming progression."
+    },
+    {
+      "academic_year": "2021-2022",
+      "catoid": 54,
+      "poid": 6193,
+      "bs_cs_url": "https://catalog.kennesaw.edu/preview_program.php?catoid=54&poid=6193&returnto=3995",
+      "general_education_url": "https://catalog.kennesaw.edu/preview_program.php?catoid=54&poid=6268",
+      "academic_policies_index_url": "https://catalog.kennesaw.edu/content.php?catoid=54&navoid=3985",
+      "pdf_fallback": {
+        "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2021-2022-undergrad-catalog.pdf#page=122",
+        "bs_cs_pdf_pages_1_based_inclusive": [
+          122,
+          125
+        ]
+      },
+      "expected_general_education_framework": "areas_a_to_e",
+      "expected_program_hours": 120,
+      "expected_bucket_hours": {
+        "general_education": 42,
+        "field": 18,
+        "major": 40,
+        "major_electives_or_concentration": 15,
+        "free": 5
+      },
+      "review_checkpoint": "Check STAT 2332, the Area D math and science rules and the separate concentration choices. Do not infer an equivalency from the shared number 2332."
+    },
+    {
+      "academic_year": "2022-2023",
+      "catoid": 60,
+      "poid": 6727,
+      "bs_cs_url": "https://catalog.kennesaw.edu/preview_program.php?catoid=60&poid=6727&returnto=4533",
+      "general_education_url": "https://catalog.kennesaw.edu/content.php?catoid=60&navoid=4670",
+      "academic_policies_index_url": "https://catalog.kennesaw.edu/content.php?catoid=60&navoid=4510",
+      "pdf_fallback": {
+        "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2022-2023-undergrad-catalog.pdf#page=151",
+        "bs_cs_pdf_pages_1_based_inclusive": [
+          151,
+          155
+        ]
+      },
+      "expected_general_education_framework": "areas_a_to_e",
+      "expected_program_hours": 120,
+      "expected_bucket_hours": {
+        "general_education": 42,
+        "field": 18,
+        "major": 40,
+        "major_electives_or_concentration": 15,
+        "free": 5
+      },
+      "review_checkpoint": "Area D1 specifies MATH 1190 or higher. Check Area A2 separately. Programming progression and the 15-hour choice are separate rules."
+    },
+    {
+      "academic_year": "2023-2024",
+      "catoid": 68,
+      "poid": 8282,
+      "bs_cs_url": "https://catalog.kennesaw.edu/preview_program.php?catoid=68&poid=8282&returnto=5468",
+      "general_education_url": "https://catalog.kennesaw.edu/content.php?catoid=68&navoid=5466",
+      "academic_policies_index_url": "https://catalog.kennesaw.edu/content.php?catoid=68&navoid=5849",
+      "pdf_fallback": {
+        "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2023-2024-undergrad-catalog.pdf#page=139",
+        "bs_cs_pdf_pages_1_based_inclusive": [
+          139,
+          142
+        ]
+      },
+      "expected_general_education_framework": "areas_a_to_e",
+      "expected_program_hours": 120,
+      "expected_bucket_hours": {
+        "general_education": 42,
+        "field": 18,
+        "major": 40,
+        "major_electives_or_concentration": 15,
+        "free": 5
+      },
+      "review_checkpoint": "Area D1 specifies MATH 1179 or higher. Check the distinct Area A2 condition. Retain the Areas A through E framework."
+    },
+    {
+      "academic_year": "2024-2025",
+      "catoid": 72,
+      "poid": 9573,
+      "bs_cs_url": "https://catalog.kennesaw.edu/preview_program.php?catoid=72&poid=9573&returnto=6894",
+      "general_education_url": "https://catalog.kennesaw.edu/content.php?catoid=72&navoid=6731",
+      "academic_policies_index_url": "https://catalog.kennesaw.edu/content.php?catoid=72&navoid=6885",
+      "pdf_fallback": {
+        "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2024-2025-undergrad-catalog.pdf#page=162",
+        "bs_cs_pdf_pages_1_based_inclusive": [
+          162,
+          166
+        ]
+      },
+      "expected_general_education_framework": "core_impacts",
+      "expected_program_hours": 120,
+      "expected_bucket_hours": {
+        "general_education": 42,
+        "field": 18,
+        "major": 40,
+        "major_electives_or_concentration": 15,
+        "free": 5
+      },
+      "review_checkpoint": "Check Core IMPACTS, the two one-hour carryovers and the published B progression condition. Compare the ethics course prefix across sources."
+    },
+    {
+      "academic_year": "2025-2026",
+      "catoid": 79,
+      "poid": 10777,
+      "bs_cs_url": "https://catalog.kennesaw.edu/preview_program.php?catoid=79&poid=10777&returnto=8280",
+      "general_education_url": "https://catalog.kennesaw.edu/content.php?catoid=79&navoid=8105",
+      "academic_policies_index_url": "https://catalog.kennesaw.edu/content.php?catoid=79&navoid=8259",
+      "pdf_fallback": null,
+      "expected_general_education_framework": "core_impacts",
+      "expected_program_hours": 120,
+      "expected_bucket_hours": {
+        "general_education": 42,
+        "field": 18,
+        "major": 40,
+        "major_electives_or_concentration": 15,
+        "free": 5
+      },
+      "review_checkpoint": "Check B progression and field-of-study language for all four programming components. AI concentration uses CS-prefixed courses."
+    },
+    {
+      "academic_year": "2026-2027",
+      "catoid": 84,
+      "poid": 11680,
+      "bs_cs_url": "https://catalog.kennesaw.edu/preview_program.php?catoid=84&poid=11680&returnto=9371",
+      "general_education_url": "https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9311",
+      "academic_policies_index_url": "https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9340",
+      "pdf_fallback": null,
+      "expected_general_education_framework": "core_impacts",
+      "expected_program_hours": 120,
+      "expected_bucket_hours": {
+        "general_education": 42,
+        "field": 18,
+        "major": 40,
+        "major_electives_or_concentration": 15,
+        "free": 5
+      },
+      "review_checkpoint": "Check the removal of the special B wording from the program page against current graduation and prerequisite rules. AI concentration uses AI-prefixed courses."
+    }
+  ]
+}
