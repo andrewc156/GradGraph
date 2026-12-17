@@ -1,0 +1,238 @@
+.record-editor {
+  container-type: inline-size;
+  width: 100%;
+  display: grid;
+  gap: 16px;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.record-editor .row,
+.record-editor label:not(.stack) {
+  flex-wrap: wrap;
+}
+
+.record-editor h2 span {
+  font:
+    650 0.82rem "DM Sans Variable",
+    sans-serif;
+  background: var(--soft);
+  color: var(--dim);
+  border-radius: 20px;
+  padding: 3px 9px;
+}
+
+.record-editor .plain {
+  padding: 8px;
+  font-size: 0.87rem;
+}
+
+.record-editor label {
+  font-size: 0.84rem;
+  font-weight: 620;
+  min-width: 0;
+}
+
+.record-editor .stack {
+  min-width: 0;
+}
+
+.record-editor :is(select, input, textarea) {
+  font-weight: 450;
+}
+
+.record-import,
+.record-extra,
+.record-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+.record-import,
+.record-editor .record-compose {
+  background: #faf9f5;
+  border-radius: 12px;
+  padding: 16px;
+  gap: 12px;
+}
+
+.record-import {
+  gap: 24px;
+}
+
+.record-import a {
+  font-weight: 620;
+  align-self: start;
+  padding-block: 4px;
+}
+
+.record-import textarea {
+  resize: vertical;
+}
+
+.record-fields {
+  grid-template-columns: 2fr 1.3fr 0.75fr 0.95fr 1fr 1.2fr;
+  gap: 10px;
+}
+
+.record-editor [aria-invalid="true"] {
+  border-color: #af4f20;
+}
+
+.record-error {
+  color: #913711;
+  font-size: 0.85rem;
+}
+
+.record-matches,
+.record-review,
+.record-list {
+  max-height: 21rem;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  padding: 5px;
+}
+
+.record-matches,
+.record-review {
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  max-height: 10rem;
+}
+
+.record-matches button,
+.record-review button {
+  width: 100%;
+  text-align: left;
+  padding: 9px;
+  border-radius: 6px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  justify-content: start;
+}
+
+.record-matches b {
+  flex-shrink: 0;
+}
+
+.record-review button {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr auto;
+}
+
+.record-matches button:hover,
+.record-review button:hover,
+.record-list summary:hover {
+  background: var(--soft);
+}
+
+.record-review button[aria-pressed="true"] {
+  background: #fff3cf;
+  box-shadow: inset 3px 0 var(--gold);
+  font-weight: 660;
+}
+
+.record-list details {
+  padding: 0;
+}
+
+.record-list summary {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) 110px 56px 86px 94px 28px;
+  padding: 12px 6px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.record-list summary::before {
+  color: var(--dim);
+}
+
+.record-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.record-name b {
+  display: inline-block;
+  min-width: 105px;
+  margin-right: 8px;
+}
+
+.record-list details[open] summary {
+  background: #fff7e1;
+}
+
+.record-list details[open] .record-name {
+  white-space: normal;
+}
+
+.record-detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 10px 14px 30px;
+  gap: 12px;
+  color: var(--dim);
+  font-size: 0.87rem;
+}
+
+@container (max-width: 820px) {
+  .record-fields {
+    grid-template-columns: 1.2fr 1fr 1fr;
+  }
+  .record-course {
+    grid-column: 1/-1;
+  }
+  .record-list summary {
+    grid-template-columns: 14px minmax(0, 1fr) auto auto;
+    row-gap: 4px;
+  }
+  .record-name {
+    grid-column: 2 / -1;
+  }
+  .record-list summary span:nth-child(2) {
+    grid-column: 2;
+  }
+  .record-list summary span:nth-child(5) {
+    grid-column: 2 / 4;
+  }
+  .record-list summary > b {
+    text-align: right;
+  }
+}
+
+@container (max-width: 580px) {
+  .record-import,
+  .record-extra {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .record-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .record-fields label:last-child {
+    grid-column: 1 / -1;
+  }
+  .record-editor .actions {
+    gap: 6px;
+  }
+  .record-editor .line-btn,
+  .record-editor .primary {
+    padding: 8px 10px;
+    font-size: 0.84rem;
+  }
+  .record-review button {
+    grid-template-columns: 1fr auto;
+  }
+  .record-review button span:first-child {
+    grid-column: 1 / -1;
+  }
+  .record-detail {
+    padding: 12px 6px;
+  }
+}

@@ -1,0 +1,625 @@
+import { useState } from "react";
+import {
+  BookOpen,
+  Download,
+  FileUp,
+  Pencil,
+  Plus,
+  Trash2,
+  Undo2,
+} from "lucide-react";
+import {
+  attemptSchema,
+  grades,
+  normalizeCode,
+  origins,
+  statuses,
+  type Attempt,
+  type Courses,
+} from "./recordTypes";
+import {
+  draft,
+  importRows,
+  matches,
+  maxAttempts,
+  readCSV,
+  review,
+  template,
+  type Draft,
+} from "./recordImport";
+import "./record.css";
+
+export { attemptSchema, type Attempt } from "./recordTypes";
+
+type Props = {
+  attempts: Attempt[];
+  onChange: (next: Attempt[]) => void;
+  courses: Courses;
+  notes?: Record<string, string>;
+};
+
+type Editor =
+  { kind: "import" } | { kind: "add" | "edit" | "review"; rows: Draft[] };
+
+function display(value: string) {
+  return value.charAt(0).toUpperCase() + value.slice(1).replaceAll("_", " ");
+}
+
+function ImportSource({
+  courses,
+  preview,
+}: {
+  courses: Courses;
+  preview: (rows: Draft[]) => void;
+}) {
+  const [text, setText] = useState("");
+  const [term, setTerm] = useState("");
+  const [error, setError] = useState("");
+  const [reading, setReading] = useState(false);
+  async function load(file?: File) {
+    setReading(true);
+    try {
+      if (file) preview(importRows(await readCSV(file), courses, "csv"));
+      else
+        preview(
+          importRows(text, courses, text.includes(",") ? "csv" : "codes", term),
+        );
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Could not read the courses.");
+    } finally {
+      setReading(false);
+    }
+  }
+  return (
+    <>
+      <div className="record-import">
+        <div className="stack">
+          <label className="stack">
+            Paste course codes or CSV
+            <textarea
+              autoFocus
+              rows={3}
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              placeholder={"CSE 1321\nCSE 1321L"}
+            />
+          </label>
+          <div className="actions">
+            {!text.includes(",") && (
+              <label>
+                Term for pasted codes
+                <input
+                  placeholder="Fall 2026"
+                  value={term}
+                  onChange={(e) => setTerm(e.target.value)}
+                />
+              </label>
+            )}
+            <button
+              className="dark-btn"
+              disabled={reading || !text.trim()}
+              onClick={() => load()}
+            >
+              Review courses
+            </button>
+          </div>
+        </div>
+        <div className="stack">
+          <label className="stack">
+            Import a CSV file
+            <input
+              type="file"
+              accept=".csv,text/csv"
+              disabled={reading}
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                e.target.value = "";
+                if (file) load(file);
+              }}
+            />
+          </label>
+          <a
+            download="gradgraph-courses.csv"
+            href={"data:text/csv;charset=utf-8," + encodeURIComponent(template)}
+          >
+            <Download size={15} />
+            Download CSV template
+          </a>
+          <small>
+            Use one course per line or the template. Limit 300 rows and 256 KiB.
+            Leave out names and student IDs.
+          </small>
+        </div>
+      </div>
+      {error && (
+        <p role="alert" className="record-error">
+          {error}
+        </p>
+      )}
+    </>
+  );
+}
+
+type FieldsProps = {
+  row: Draft;
+  courses: Courses;
+  errors: Record<string, string>;
+  update: (change: Partial<Draft>) => void;
+};
+
+function Fields({ row, courses, errors, update }: FieldsProps) {
+  const code = normalizeCode(row.course);
+  const suggestions = matches(row.course, courses);
+  const outside =
+    !courses[code] && attemptSchema.shape.course.safeParse(code).success;
+  function choose(course: string) {
+    const match = courses[normalizeCode(course)];
+    update({
+      course,
+      unmatched: false,
+      credits: match ? String(match.credits) : row.credits,
+    });
+  }
+  function select(field: "origin" | "grade" | "status", values: string[]) {
+    const current = row[field];
+    return (
+      <label className="stack">
+        {display(field)}
+        <select
+          value={current}
+          aria-invalid={!!errors[field]}
+          onChange={(e) => {
+            const value = e.target.value;
+            update(
+              field === "origin"
+                ? {
+                    origin: value,
+                    accepted: null,
+                    original_course: value === "KSU" ? "" : row.original_course,
+                  }
+                : { [field]: value },
+            );
+          }}
+        >
+          {field === "grade" && <option value="">No grade</option>}
+          {current && !values.includes(current) && (
+            <option disabled value={current}>
+              {current}
+            </option>
+          )}
+          {values.map((value) => (
+            <option key={value} value={value}>
+              {display(value)}
+            </option>
+          ))}
+        </select>
+      </label>
+    );
+  }
+  return (
+    <>
+      <div className="record-fields">
+        <label className="stack record-course">
+          Course code or title
+          <input
+            autoFocus
+            placeholder="Search courses"
+            value={row.course}
+            aria-invalid={!!errors.course}
+            onChange={(e) => choose(e.target.value)}
+          />
+        </label>
+        <label className="stack">
+          Term
+          <input
+            placeholder="Fall 2026"
+            value={row.term}
+            aria-invalid={!!errors.term}
+            onChange={(e) => update({ term: e.target.value })}
+          />
+        </label>
+        <label className="stack">
+          Credits
+          <input
+            inputMode="numeric"
+            value={row.credits}
+            aria-invalid={!!errors.credits}
+            onChange={(e) => update({ credits: e.target.value })}
+          />
+        </label>
+        {select("grade", grades.options)}
+        {select("origin", origins.options)}
+        {select("status", statuses.options)}
+      </div>
+      {courses[code] && <small>{courses[code].title}</small>}
+      {!!suggestions.length && (
+        <div className="record-matches">
+          {suggestions.map((course) => (
+            <button key={course.code} onClick={() => choose(course.code)}>
+              <b>{course.code}</b> {course.title} · {course.credits} cr
+            </button>
+          ))}
+        </div>
+      )}
+      {outside && (
+        <label>
+          <input
+            type="checkbox"
+            checked={row.unmatched}
+            onChange={(e) => update({ unmatched: e.target.checked })}
+          />
+          Keep {code} as an unmatched course
+        </label>
+      )}
+      {row.origin !== "KSU" && (
+        <div className="record-extra">
+          <label className="stack">
+            Original course or exam
+            <input
+              value={row.original_course}
+              onChange={(e) => update({ original_course: e.target.value })}
+            />
+          </label>
+          <label className="stack">
+            KSU acceptance
+            <select
+              value={String(row.accepted)}
+              onChange={(e) =>
+                update({
+                  accepted:
+                    e.target.value === "null"
+                      ? null
+                      : e.target.value === "true",
+                })
+              }
+            >
+              <option value="null">Unconfirmed</option>
+              <option value="true">Accepted</option>
+              <option value="false">Not accepted</option>
+            </select>
+          </label>
+        </div>
+      )}
+      <details
+        open={
+          !!(
+            row.topic ||
+            row.evidence ||
+            row.repeatable ||
+            row.renewal ||
+            row.approved ||
+            errors.topic ||
+            errors.evidence
+          )
+        }
+      >
+        <summary>Topic, evidence and exceptions</summary>
+        <div className="record-extra">
+          <label className="stack">
+            Topic
+            <input
+              value={row.topic}
+              aria-invalid={!!errors.topic}
+              onChange={(e) => update({ topic: e.target.value })}
+            />
+          </label>
+          <label className="stack">
+            Evidence
+            <input
+              placeholder="Policy or approval reference"
+              value={row.evidence}
+              aria-invalid={!!errors.evidence}
+              onChange={(e) => update({ evidence: e.target.value })}
+            />
+          </label>
+        </div>
+        <div className="actions">
+          <label>
+            <input
+              type="checkbox"
+              checked={row.repeatable}
+              onChange={(e) => update({ repeatable: e.target.checked })}
+            />
+            Repeatable credit
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={row.renewal}
+              onChange={(e) => update({ renewal: e.target.checked })}
+            />
+            Academic renewal
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={row.approved}
+              onChange={(e) => update({ approved: e.target.checked })}
+            />
+            Approved
+          </label>
+        </div>
+      </details>
+      {!!Object.keys(errors).length && (
+        <div role="alert">
+          {Object.entries(errors).map(([key, message]) => (
+            <div className="record-error" key={key}>
+              {display(key)} · {message}
+            </div>
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
+
+function Attempts({
+  attempts,
+  onChange,
+  courses,
+  notes,
+  edit,
+}: Props & { edit: (row: Attempt) => void }) {
+  return (
+    <div className="record-list">
+      {attempts.map((row) => {
+        const course = courses[row.course];
+        const external = row.origin !== "KSU";
+        return (
+          <details key={row.id}>
+            <summary>
+              <span className="record-name">
+                <b>{row.course}</b> {course?.title ?? "Unmatched course"}
+              </span>
+              <span>{row.term}</span>
+              <span>{row.credits} cr</span>
+              <span>{display(row.origin)}</span>
+              <span>{display(row.status)}</span>
+              <b>{row.grade ?? "—"}</b>
+            </summary>
+            <div className="record-detail">
+              <div className="stack">
+                {!course && (
+                  <strong>Check this course against the catalog.</strong>
+                )}
+                {external && (
+                  <strong>
+                    {row.original_course && row.original_course + " · "}
+                    {row.accepted === null
+                      ? "KSU acceptance unconfirmed"
+                      : row.accepted
+                        ? "Accepted by KSU"
+                        : "Not accepted by KSU"}
+                  </strong>
+                )}
+                {row.topic && <div>Topic · {row.topic}</div>}
+                {row.evidence && <div>Evidence · {row.evidence}</div>}
+                {row.repeatable && <div>Repeatable credit</div>}
+                {row.renewal && <div>Academic renewal</div>}
+                {row.approved && <div>Approved</div>}
+                {external && (
+                  <span>External credit does not affect your KSU GPA.</span>
+                )}
+                {row.status !== "completed" && (
+                  <span>No earned credit or posted GPA yet.</span>
+                )}
+                <span>
+                  {(notes && Object.hasOwn(notes, row.id)
+                    ? notes[row.id]
+                    : undefined) ??
+                    "GPA treatment and credit use await the audit."}
+                </span>
+              </div>
+              <div className="actions">
+                <button className="line-btn" onClick={() => edit(row)}>
+                  <Pencil size={14} />
+                  Edit
+                </button>
+                <button
+                  className="plain"
+                  onClick={() =>
+                    onChange(attempts.filter((a) => a.id !== row.id))
+                  }
+                >
+                  <Trash2 size={14} />
+                  Remove
+                </button>
+              </div>
+            </div>
+          </details>
+        );
+      })}
+    </div>
+  );
+}
+
+export function RecordEditor({ attempts, onChange, courses, notes }: Props) {
+  const [editor, setEditor] = useState<Editor | null>(null);
+  const [undo, setUndo] = useState<{ before: Attempt[]; after: Attempt[] }>();
+  const [active, setActive] = useState(0);
+  const [showErrors, setShowErrors] = useState(false);
+  const close = () => {
+    setEditor(null);
+    setShowErrors(false);
+    setActive(0);
+  };
+  function commit(next: Attempt[]) {
+    setUndo({ before: attempts, after: next });
+    onChange(next);
+    close();
+  }
+  const rows = editor && editor.kind !== "import" ? editor.rows : [];
+  const checks = rows.map((row) => review(row, courses));
+  const ready = checks.flatMap((check) => check.attempt ?? []);
+  const firstIssue = checks.findIndex((check) => !check.attempt);
+  const overLimit =
+    (editor?.kind === "edit" ? 0 : rows.length) + attempts.length > maxAttempts;
+  const reviewing = editor?.kind === "review";
+  const current = rows[active];
+  function save() {
+    if (firstIssue >= 0) {
+      setActive(firstIssue);
+      setShowErrors(true);
+      return;
+    }
+    commit(
+      editor?.kind === "edit"
+        ? attempts.map((a) => (a.id === current.id ? ready[0] : a))
+        : [...attempts, ...ready],
+    );
+  }
+  return (
+    <section className="record-editor panel" aria-label="Academic record">
+      <div className="row">
+        <h2>
+          <BookOpen />
+          Academic record <span>{attempts.length}</span>
+        </h2>
+        {!editor ? (
+          <div className="actions">
+            <button
+              className="plain"
+              disabled={undo?.after !== attempts}
+              onClick={() => {
+                if (undo) {
+                  onChange(undo.before);
+                  setUndo(undefined);
+                }
+              }}
+            >
+              <Undo2 size={16} />
+              Undo
+            </button>
+            <button
+              className="line-btn"
+              onClick={() => setEditor({ kind: "import" })}
+            >
+              <FileUp size={16} />
+              Paste or import CSV
+            </button>
+            <button
+              className="primary"
+              onClick={() => setEditor({ kind: "add", rows: [draft()] })}
+            >
+              <Plus size={17} />
+              Add course
+            </button>
+          </div>
+        ) : (
+          <button className="plain" onClick={close}>
+            Cancel
+          </button>
+        )}
+      </div>
+      {!editor && !attempts.length && (
+        <p>Add a course or paste your transcript to start your record.</p>
+      )}
+      {!editor && !!attempts.length && (
+        <Attempts
+          attempts={attempts}
+          courses={courses}
+          notes={notes}
+          onChange={commit}
+          edit={(row) => setEditor({ kind: "edit", rows: [draft(row)] })}
+        />
+      )}
+      {editor?.kind === "import" && (
+        <ImportSource
+          courses={courses}
+          preview={(rows) =>
+            setEditor((current) =>
+              current === editor ? { kind: "review", rows } : current,
+            )
+          }
+        />
+      )}
+      {editor && editor.kind !== "import" && (
+        <div className="record-compose stack">
+          {reviewing && (
+            <>
+              <h3 aria-live="polite">
+                Review import · {ready.length} of {rows.length} ready
+              </h3>
+              <div
+                className="record-review"
+                aria-label="Imported courses"
+                role="group"
+              >
+                {rows.map((row, i) => (
+                  <button
+                    key={row.id}
+                    aria-pressed={i === active}
+                    onClick={() => setActive(i)}
+                  >
+                    <span>
+                      {i + 1}. {row.course || "Missing code"}
+                    </span>
+                    <span>
+                      {row.term} {row.grade} · {row.credits || "?"} cr ·{" "}
+                      {display(row.origin)}
+                    </span>
+                    {checks[i].attempt ? "Ready" : "Needs review"}
+                  </button>
+                ))}
+              </div>
+              <div className="row">
+                <b>Row {active + 1}</b>
+                {rows.length > 1 && (
+                  <button
+                    className="plain"
+                    onClick={() => {
+                      setEditor({
+                        kind: "review",
+                        rows: rows.filter((_, i) => i !== active),
+                      });
+                      setActive(Math.min(active, rows.length - 2));
+                    }}
+                  >
+                    Skip row
+                  </button>
+                )}
+              </div>
+            </>
+          )}
+          <Fields
+            key={current.id}
+            row={current}
+            courses={courses}
+            errors={reviewing || showErrors ? checks[active].errors : {}}
+            update={(change) =>
+              setEditor({
+                ...editor,
+                rows: rows.map((row, i) =>
+                  i === active ? { ...row, ...change } : row,
+                ),
+              })
+            }
+          />
+          {overLimit && (
+            <div className="record-error" role="alert">
+              Keep at most {maxAttempts} attempts in your record.
+            </div>
+          )}
+          <div className="actions">
+            <button
+              className="dark-btn"
+              disabled={overLimit || (reviewing && firstIssue >= 0)}
+              onClick={save}
+            >
+              {reviewing
+                ? "Apply import"
+                : editor.kind === "edit"
+                  ? "Save changes"
+                  : "Save course"}
+            </button>
+            {reviewing && firstIssue >= 0 && firstIssue !== active && (
+              <button className="plain" onClick={() => setActive(firstIssue)}>
+                Find first issue
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
