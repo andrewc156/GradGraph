@@ -1,0 +1,52 @@
+{
+  "source": "Synthetic lecture and lab",
+  "snapshot_date": "2026-12-17",
+  "synthetic": true,
+  "coverage": [
+    {"term": "Spring 2027", "subject": "CSE", "course": "CSE 1321", "complete": true},
+    {"term": "Spring 2027", "subject": "CSE", "course": "CSE 1321L", "complete": true}
+  ],
+  "sections": [
+    {
+      "term": "Spring 2027",
+      "course": "CSE 1321",
+      "crn": "10001",
+      "status": "open",
+      "delivery": "in_person",
+      "part_of_term": "Full term",
+      "credits": 3,
+      "links": {"CSE 1321L": ["10002"]},
+      "meetings": [
+        {
+          "days": [0, 2],
+          "first": "2027-01-11",
+          "last": "2027-05-03",
+          "exceptions": ["2027-01-18"],
+          "campus": "Marietta",
+          "start": 540,
+          "end": 615
+        }
+      ]
+    },
+    {
+      "term": "Spring 2027",
+      "course": "CSE 1321L",
+      "crn": "10002",
+      "status": "open",
+      "delivery": "in_person",
+      "part_of_term": "Full term",
+      "credits": 1,
+      "links": {"CSE 1321": ["10001"]},
+      "meetings": [
+        {
+          "days": [4],
+          "first": "2027-01-15",
+          "last": "2027-04-30",
+          "campus": "Marietta",
+          "start": 600,
+          "end": 710
+        }
+      ]
+    }
+  ]
+}

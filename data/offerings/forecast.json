@@ -1,0 +1,965 @@
+{
+  "version": "797e05badf29b176bb5fc897a309982f78fda8adcd7c31d479a82f3e2eaedb28",
+  "snapshot_date": "2026-12-17",
+  "formats": {
+    "F": "in_person",
+    "H": "hybrid",
+    "O(S)": "synchronous",
+    "O(A)": "asynchronous",
+    "O": "online",
+    "*": "unknown"
+  },
+  "construction": [
+    "Fall 2028",
+    "Spring 2029",
+    "Summer 2029"
+  ],
+  "complete": {
+    "AAE": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "ACCT": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "AI": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "AMST": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "ANIM": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "ANTH": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "ARCH": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "ARED": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "ARH": [],
+    "ART": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "ASIA": [],
+    "ASTR": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "BIOL": [
+      "Fall 2026",
+      "Spring 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "BLAW": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "BLCK": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "BUSA": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "CE": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "CGDD": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "CHEM": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "CHIN": [],
+    "CM": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "COMM": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Summer 2028"
+    ],
+    "CPE": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "CRJU": [],
+    "CS": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "CSCH": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "CSE": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "CYBR": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "DANC": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "DATA": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027"
+    ],
+    "ECE": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "ECET": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "ECON": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "ECPN": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "EDG": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "EDMG": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "EDRD": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "EDSM": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "EDUC": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "EE": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "ENED": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "ENGL": [],
+    "ENGR": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "ENGT": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "ENTR": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "ENVS": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "ES": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "EURO": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "FILM": [],
+    "FIN": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "FIS": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "FREN": [],
+    "FTA": [
+      "Fall 2026",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "GEOG": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "GEOL": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "GIS": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "GRMN": [],
+    "GWST": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "HEBR": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "HHS": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "HIED": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "HIST": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "HMGT": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "HON": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "HPAL": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "HPE": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "HS": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "IAD": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "IET": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "IHS": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "INED": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "INS": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "IPE": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "IS": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "ISCI": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "ISD": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "ISYE": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "IT": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "ITAL": [],
+    "ITEC": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "JAPN": [],
+    "JOUR": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "KOR": [],
+    "LALS": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "LATN": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "LDRS": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "LDT": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "LING": [],
+    "MAED": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "MATH": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "ME": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "MEBU": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "MENT": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "MET": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "MGT": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "MILS": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "MKTG": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "MTRE": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "MUAP": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "MUED": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "MUSI": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "NURS": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "ORGC": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "PAX": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "PH": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "PHIL": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "PHYS": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "POLS": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "PORT": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "PR": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "PSYC": [],
+    "RE": [
+      "Summer 2026",
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "RELS": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "RUSS": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "SCED": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "SCI": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "SCM": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "SM": [
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "SOCI": [],
+    "SPAN": [],
+    "STAT": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "STS": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "SURV": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "SWE": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "TCID": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "TCOM": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "TPS": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "WELL": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "WLC": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "WLED": [
+      "Fall 2026",
+      "Spring 2027",
+      "Summer 2027",
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "WMBA": [
+      "Fall 2027",
+      "Spring 2028",
+      "Summer 2028"
+    ],
+    "WRIT": []
+  },
+  "flags": {
+    "note": 1245,
+    "blank": 68,
+    "group": 738,
+    "F/O(A": 1,
+    "(": 6,
+    "OH": 1,
+    "F/HO": 3,
+    "OF(FA)/HF": 1,
+    "F/0": 1
+  }
+}

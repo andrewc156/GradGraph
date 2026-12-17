@@ -1,0 +1,5 @@
+source,snapshot_date,synthetic,kind,term,subject,course,complete,crn,status,delivery,part_of_term,credits,links,meetings
+Synthetic lecture and lab,2026-12-17,true,coverage,Spring 2027,CSE,CSE 1321,true,,,,,,,
+Synthetic lecture and lab,2026-12-17,true,coverage,Spring 2027,CSE,CSE 1321L,true,,,,,,,
+Synthetic lecture and lab,2026-12-17,true,section,Spring 2027,,CSE 1321,,10001,open,in_person,Full term,3,"{""CSE 1321L"":[""10002""]}","[{""days"":[0,2],""first"":""2027-01-11"",""last"":""2027-05-03"",""exceptions"":[""2027-01-18""],""campus"":""Marietta"",""start"":540,""end"":615}]"
+Synthetic lecture and lab,2026-12-17,true,section,Spring 2027,,CSE 1321L,,10002,open,in_person,Full term,1,"{""CSE 1321"":[""10001""]}","[{""days"":[4],""first"":""2027-01-15"",""last"":""2027-04-30"",""campus"":""Marietta"",""start"":600,""end"":710}]"

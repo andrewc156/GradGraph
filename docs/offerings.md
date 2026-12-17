@@ -1,0 +1,100 @@
+# Course forecasts and public section files
+
+## Check a course
+
+The December 17, 2026 [KSU course forecast](https://campus.kennesaw.edu/current-students/academics/academic-advising/resources/course-forecasts-1.php)
+shows a dash for CS 4850 in Summer 2027. A later public schedule can change the result.
+
+```python
+from pathlib import Path
+from packages.planner.offerings import ImportRequest, availability, import_sections
+
+assert availability("CS 4850", "Summer 2027").state == "not_expected"
+request = ImportRequest(format="csv", content=Path("fixtures/sections.csv").read_text())
+snapshot = import_sections(request)
+assert availability("CSE 1321", "Spring 2027", snapshot).state == "scheduled"
+```
+
+A non-canceled section takes precedence over the forecast. A scheduled course can have full or closed sections.
+Check seats and times separately. A schedule with no active section rules out the course only if
+the file declares complete coverage for that course or its subject in that term.
+A course declaration takes precedence over a subject declaration. A partial declaration or only canceled
+sections leave availability unknown. Queries outside the supplied sections and coverage use the forecast.
+
+## Prepare a public schedule
+
+Use only public information from the [Registrar's Schedule of Classes](https://campus.kennesaw.edu/current-students/registrar/registration/).
+Omit student details and credentials. The [CSV](../fixtures/sections.csv) and [JSON](../fixtures/sections.json)
+examples describe the same synthetic Spring 2027 lecture and linked lab. Both formats use the
+[section schema](../packages/planner/schedule.py).
+
+Use UTF-8 and at most 1,000,000 bytes, 2,500 sections and 500 coverage records.
+The importer rejects the entire file on errors. It rejects duplicate fields, conflicting CRNs,
+unrecognized fields, unsafe labels and invalid dates or times.
+
+- Give the file a `source` and a `snapshot_date` in YYYY-MM-DD format. Set `synthetic` to true for test data.
+- In JSON, put the records in `sections` and `coverage` arrays. In CSV, use a header and one record per row.
+  Set `kind` to `section` or `coverage`. The default is `section`. Repeat the same file metadata on each row.
+  Leave unused columns empty. Encode arrays, objects, integers and booleans as JSON inside CSV fields.
+  Quote fields that contain commas and double each internal quote.
+- Each coverage record needs a `term` and `subject`. Add `course` to restrict its scope.
+  Use `complete: true` only if the file includes every section in that scope, even when there are none.
+  The default is partial. An individual section never establishes subject coverage.
+- Each section needs `term`, `course`, `crn` as a string, `status` and `delivery`.
+  Set status to `open`, `waitlisted`, `full`, `closed`, `canceled`, `permission` or `unknown`.
+  Use `in_person`, `hybrid`, `synchronous`, `asynchronous`, `online` or `unknown` for delivery.
+  Use `online` when meeting requirements remain unclear. Reserve `asynchronous` for confirmed sections without meetings.
+- Keep all `meetings` for one CRN in the same record. Use Monday 0 through Sunday 6 in `days`.
+  Use minutes after midnight in America/New_York for `start` and `end`. Include `campus`,
+  inclusive `first` and `last` dates, and any `exceptions`. Mark unscheduled required components with `arranged`.
+  Use `links` to map another course to its compatible CRNs.
+
+## Interpret the dated forecast
+
+The [source record](../data/sources/forecast.json) retains the URL, capture time, SHA-256 digests,
+legend, construction notice terms and corrected headers. The [course rows](../data/offerings/2026-12-17.csv)
+retain courses below 1000 and fifth-year Architecture courses for review. The planner accepts 1000 through 4999.
+The [coverage index](../data/offerings/forecast.json) lists the complete terms for each subject.
+
+| Forecast code | Meaning |
+|---|---|
+| F | In person |
+| H | Hybrid |
+| O(S) | Online with scheduled meetings |
+| O(A) | Online without scheduled meetings |
+| O | Online with timing unspecified |
+| * | Expected, format unknown |
+| - | No expected offering in a complete forecast |
+
+Slashes separate possible formats. A trailing asterisk adds an unknown format.
+The extract normalizes lowercase codes and doubled dashes. An empty CSV cell means the source table
+omits that term. The markers `blank`, `note` and `group` identify empty source cells, referrals to notes
+and courses offered as a group with no individual commitment. Those markers and malformed codes leave
+the subject and term incomplete. Header corrections follow adjacent terms and also mark coverage partial.
+
+KSU marked Fall 2028, Spring 2029 and Summer 2029 under construction. Positive entries remain forecasts.
+In partial terms, a dash or missing course leaves availability unknown. In complete terms, a missing
+course in a covered subject means KSU currently expects no offering. Never infer a weekly schedule from a forecast.
+
+## Rebuild offline
+
+Run these commands at the repository root. The first command verifies the normalized CSV digest
+and rebuilds the coverage index. The second checks for drift without writing.
+
+```sh
+uv run python -m scripts.forecast
+uv run python -m scripts.forecast --check
+```
+
+To review a new capture, use a local HTML file and a metadata JSON object with `url`, `retrieved_at`
+as an ISO timestamp and `content_hash` as the lowercase SHA-256 of the HTML bytes.
+Choose a new directory for each candidate.
+
+```sh
+uv run python -m scripts.forecast --html forecast.html --meta forecast.meta --candidate review
+```
+
+The extractor verifies the digest and writes only the dated CSV and source metadata to the review directory.
+Check the legend meanings, absence rule, construction notice, header corrections and unusual cells against the page.
+After review, put the CSV in `data/offerings/`, replace `data/sources/forecast.json` with the candidate metadata
+and rebuild the index. Restart the planner to load the new snapshot.

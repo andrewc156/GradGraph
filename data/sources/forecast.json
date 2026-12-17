@@ -1,0 +1,36 @@
+{
+  "url": "https://campus.kennesaw.edu/current-students/academics/academic-advising/resources/course-forecasts-1.php",
+  "retrieved_at": "2026-12-17T22:30:13.553511+00:00",
+  "content_hash": "8eb9c22d7c0f33afada6763aefe6c961ab662d6f17919bf1b91a2f6c76c1d766",
+  "facts_hash": "065f18684a4c2870dce69d451b338cece5e78012167dd399b2e5e12b815dae6e",
+  "snapshot_date": "2026-12-17",
+  "legend": {
+    "F": "in_person",
+    "H": "hybrid",
+    "O(S)": "synchronous",
+    "O(A)": "asynchronous",
+    "O": "online",
+    "*": "unknown",
+    "-": "not_expected",
+    "FA": "Fall",
+    "SP": "Spring",
+    "SU": "Summer"
+  },
+  "absent_in_complete_forecast": "not_expected",
+  "construction": [
+    "Fall 2028",
+    "Spring 2029",
+    "Summer 2029"
+  ],
+  "header_corrections": {
+    "MUAP": {
+      "SP92": "Spring 2029"
+    },
+    "COMM": {
+      "SP2O(A)": "Spring 2028"
+    },
+    "MTRE": {
+      "SP-29": "Spring 2029"
+    }
+  }
+}
