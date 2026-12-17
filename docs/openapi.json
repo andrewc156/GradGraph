@@ -112,7 +112,15 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CatalogComparison"
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/CatalogComparison"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ScenarioComparison"
+                  }
+                ],
+                "title": "Request"
               }
             }
           },
@@ -124,7 +132,53 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ComparisonResult"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ComparisonResult"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ComparedPlans"
+                    }
+                  ],
+                  "title": "Response Compare Compare Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/explain": {
+      "post": {
+        "summary": "Explanation",
+        "operationId": "explanation_explain_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExplainRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Explanation"
                 }
               }
             }
@@ -345,6 +399,34 @@
           "applied_as"
         ],
         "title": "Allocation"
+      },
+      "Alternative": {
+        "properties": {
+          "variant": {
+            "$ref": "#/components/schemas/Variant"
+          },
+          "result": {
+            "$ref": "#/components/schemas/PlanResult"
+          },
+          "delta": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlanDelta"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "variant",
+          "result",
+          "delta"
+        ],
+        "title": "Alternative"
       },
       "Approval": {
         "properties": {
@@ -939,6 +1021,26 @@
               }
             ],
             "title": "Pair"
+          },
+          "settings": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlanSettings"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "snapshot": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SectionSnapshot"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,
@@ -1144,6 +1246,35 @@
         ],
         "title": "Check"
       },
+      "ComparedPlans": {
+        "properties": {
+          "reference": {
+            "$ref": "#/components/schemas/PlanResult"
+          },
+          "alternatives": {
+            "items": {
+              "$ref": "#/components/schemas/Alternative"
+            },
+            "type": "array",
+            "title": "Alternatives"
+          },
+          "duplicates": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Duplicates"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "reference",
+          "alternatives",
+          "duplicates"
+        ],
+        "title": "ComparedPlans"
+      },
       "ComparisonResult": {
         "properties": {
           "current": {
@@ -1291,6 +1422,81 @@
               }
             ],
             "title": "Finish"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "optimal",
+                  "feasible",
+                  "infeasible",
+                  "incomplete",
+                  "invalid",
+                  "timeout",
+                  "error"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "validated": {
+            "type": "boolean",
+            "title": "Validated",
+            "default": false
+          },
+          "version_used": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SolveVersion"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "conditional_terms": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Conditional Terms"
+          },
+          "remaining_load": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Remaining Load"
+          },
+          "seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seconds"
           }
         },
         "additionalProperties": false,
@@ -1346,6 +1552,78 @@
           "credits"
         ],
         "title": "Course"
+      },
+      "CourseChange": {
+        "properties": {
+          "course": {
+            "type": "string",
+            "title": "Course"
+          },
+          "topic": {
+            "type": "string",
+            "title": "Topic",
+            "default": ""
+          },
+          "before": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Before"
+          },
+          "after": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "After"
+          },
+          "prior_section": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prior Section"
+          },
+          "next_section": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Section"
+          },
+          "hours_change": {
+            "type": "integer",
+            "title": "Hours Change"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "course",
+          "before",
+          "after",
+          "prior_section",
+          "next_section",
+          "hours_change"
+        ],
+        "title": "CourseChange"
       },
       "CourseTerm": {
         "properties": {
@@ -1691,6 +1969,206 @@
           "source"
         ],
         "title": "Evidence"
+      },
+      "ExplainRequest": {
+        "properties": {
+          "scenario": {
+            "$ref": "#/components/schemas/PlanRequest"
+          },
+          "course": {
+            "type": "string",
+            "title": "Course"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "why",
+              "why_not",
+              "delay",
+              "forbid",
+              "move"
+            ],
+            "title": "Action",
+            "default": "why"
+          },
+          "term": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Term"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scenario",
+          "course"
+        ],
+        "title": "ExplainRequest"
+      },
+      "Explanation": {
+        "properties": {
+          "course": {
+            "type": "string",
+            "title": "Course"
+          },
+          "action": {
+            "type": "string",
+            "title": "Action"
+          },
+          "baseline_status": {
+            "type": "string",
+            "enum": [
+              "optimal",
+              "feasible",
+              "infeasible",
+              "incomplete",
+              "invalid",
+              "timeout",
+              "error"
+            ],
+            "title": "Baseline Status"
+          },
+          "baseline_finish": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline Finish"
+          },
+          "proposed": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proposed"
+          },
+          "term": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Term"
+          },
+          "enrollment": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Evidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "offering": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Availability"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "issues": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Issues"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "change": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change"
+          },
+          "settings": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlanSettings"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlanResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "delta": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlanDelta"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bottleneck": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bottleneck"
+          },
+          "chain": {
+            "items": {
+              "$ref": "#/components/schemas/Link"
+            },
+            "type": "array",
+            "title": "Chain"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "course",
+          "action",
+          "baseline_status",
+          "baseline_finish",
+          "proposed",
+          "summary"
+        ],
+        "title": "Explanation"
       },
       "FixedWork": {
         "properties": {
@@ -2223,6 +2701,45 @@
         ],
         "title": "ImportRequest"
       },
+      "Link": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "target": {
+            "type": "string",
+            "title": "Target"
+          },
+          "rule_id": {
+            "type": "string",
+            "title": "Rule Id"
+          },
+          "timing": {
+            "type": "string",
+            "title": "Timing"
+          },
+          "before": {
+            "type": "string",
+            "title": "Before"
+          },
+          "after": {
+            "type": "string",
+            "title": "After"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "target",
+          "rule_id",
+          "timing",
+          "before",
+          "after"
+        ],
+        "title": "Link"
+      },
       "Meeting": {
         "properties": {
           "days": {
@@ -2378,6 +2895,94 @@
           "warnings"
         ],
         "title": "Placement"
+      },
+      "PlanDelta": {
+        "properties": {
+          "terms": {
+            "type": "integer",
+            "title": "Terms"
+          },
+          "credits": {
+            "type": "integer",
+            "title": "Credits"
+          },
+          "summer_credits": {
+            "type": "integer",
+            "title": "Summer Credits"
+          },
+          "peak": {
+            "type": "integer",
+            "title": "Peak"
+          },
+          "campus_days": {
+            "type": "integer",
+            "title": "Campus Days"
+          },
+          "campus_changes": {
+            "type": "integer",
+            "title": "Campus Changes"
+          },
+          "idle_minutes": {
+            "type": "integer",
+            "title": "Idle Minutes"
+          },
+          "meeting_days": {
+            "type": "integer",
+            "title": "Meeting Days"
+          },
+          "changes": {
+            "items": {
+              "$ref": "#/components/schemas/CourseChange"
+            },
+            "type": "array",
+            "title": "Changes"
+          },
+          "shifts_added": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Shifts Added"
+          },
+          "shifts_removed": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Shifts Removed"
+          },
+          "timing_complete": {
+            "type": "boolean",
+            "title": "Timing Complete"
+          },
+          "finish_proven": {
+            "type": "boolean",
+            "title": "Finish Proven"
+          },
+          "tradeoff": {
+            "type": "string",
+            "title": "Tradeoff"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "terms",
+          "credits",
+          "summer_credits",
+          "peak",
+          "campus_days",
+          "campus_changes",
+          "idle_minutes",
+          "meeting_days",
+          "changes",
+          "shifts_added",
+          "shifts_removed",
+          "timing_complete",
+          "finish_proven",
+          "tradeoff"
+        ],
+        "title": "PlanDelta"
       },
       "PlanRequest": {
         "properties": {
@@ -3455,6 +4060,35 @@
         ],
         "title": "SampleResult"
       },
+      "ScenarioComparison": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "scenarios",
+            "title": "Kind"
+          },
+          "scenario": {
+            "$ref": "#/components/schemas/PlanRequest"
+          },
+          "alternatives": {
+            "items": {
+              "$ref": "#/components/schemas/Variant"
+            },
+            "type": "array",
+            "maxItems": 3,
+            "minItems": 1,
+            "title": "Alternatives"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "scenario",
+          "alternatives"
+        ],
+        "title": "ScenarioComparison"
+      },
       "Section": {
         "properties": {
           "term": {
@@ -3912,6 +4546,26 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "Variant": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Label"
+          },
+          "settings": {
+            "$ref": "#/components/schemas/PlanSettings"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "label",
+          "settings"
+        ],
+        "title": "Variant"
       },
       "Week": {
         "properties": {

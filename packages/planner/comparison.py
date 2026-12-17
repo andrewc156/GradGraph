@@ -9,7 +9,11 @@ from .audit_types import AuditRequest
 from .catalog import YEARS, Branch, catalog
 from .history import Difference, Eligibility, Timeline, difference, eligibility
 from .library import library
+from .outcome import SolveVersion, Status
 from .records import Model
+from .scenario import PlanRequest, PlanSettings
+from .schedule import SectionSnapshot
+from .solve import solve_plan
 
 
 class CatalogComparison(Model):
@@ -18,6 +22,8 @@ class CatalogComparison(Model):
     timeline: Timeline = Field(default_factory=Timeline)
     general_if_missing: bool = False
     pair: tuple[str, str] | None = None
+    settings: PlanSettings | None = None
+    snapshot: SectionSnapshot | None = None
 
 
 class ComparisonRow(Model):
@@ -34,6 +40,13 @@ class ComparisonRow(Model):
     unused: list[str] = Field(default_factory=list)
     evidence: str
     finish: str | None = None
+    status: Status | None = None
+    label: str | None = None
+    validated: bool = False
+    version_used: SolveVersion | None = None
+    conditional_terms: list[str] = Field(default_factory=list)
+    remaining_load: int | None = None
+    seconds: float | None = None
 
 
 class ComparisonResult(Model):
@@ -95,6 +108,31 @@ def compare_catalogs(req: CatalogComparison) -> ComparisonResult:
         row.applied = view.applied
         if view.complete:
             row.finish = "Coursework complete"
+        if req.settings is not None:
+            proposal = PlanRequest(record=scenario, settings=req.settings, snapshot=req.snapshot)
+            plan = solve_plan(proposal, repairs=False)
+            row.status = plan.status
+            row.label = plan.label
+            row.validated = plan.validated
+            row.version_used = plan.version
+            row.seconds = plan.solve_seconds
+            row.finish = None
+            if plan.validated:
+                row.finish = plan.finish or "Coursework complete"
+                row.remaining_load = sum(plan.loads.values())
+                row.conditional_terms = [
+                    t for t, hours in plan.loads.items() if hours and t not in plan.complete_weeks
+                ]
+                row.questions.extend(c.detail for c in plan.checks if c.state != "met")
+                row.questions.extend(
+                    f"Confirm registration for {r.attempt.course}."
+                    for r in plan.assignments
+                    if r.enrollment.coverage != "current"
+                )
+            else:
+                row.questions.extend(plan.conflicts)
+            row.questions.extend(plan.limits)
+            row.questions = list(dict.fromkeys(row.questions))
     baseline = next(r for r in rows if r.eligibility.year == record.year)
     if baseline.applied is not None:
         for row in rows:
@@ -105,6 +143,10 @@ def compare_catalogs(req: CatalogComparison) -> ComparisonResult:
         "Each audit uses the same posted attempts and approvals. Credit changes are relative to the catalog on record.",
         "This screen applies 2026–27 graduation policy §5.4. Ask advising to confirm eligibility before requesting a change.",
     ]
+    if req.settings is not None:
+        notes.append(
+            "Each projection uses the same horizon, grades, schedule, job and credit limits. The rows remain in edition order. A projected date cannot establish eligibility."
+        )
     if req.pair:
         if all(r.version for r in rows if r.eligibility.year in req.pair):
             changes = difference(*(catalog(year) for year in req.pair))

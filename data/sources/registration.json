@@ -79,6 +79,19 @@
       "format": "rendered text",
       "finding": "Checked prerequisites and concurrent enrollment conditions."
     },
+    "current.AI4267": {
+      "source_id": "current.AI4267",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=136679",
+      "edition": "2026-2027",
+      "locator": "AI 4267 / course detail",
+      "retrieved_at": "2026-12-17T23:46:29.336415+00:00",
+      "content_hash": "c9cbedbe95c8de422eefb7d8ee31aa944124ee9425f76d5bd58e026e3f65a4e3",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
     "current.CS3305": {
       "source_id": "current.CS3305",
       "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135898",
@@ -434,13 +447,12 @@
       "title": "Machine Learning",
       "credits": 3,
       "rule": {
-        "operator": "all_of",
-        "children": []
+        "operator": "prior",
+        "course": "AI 3642"
       },
-      "coverage": "unconfirmed",
-      "source_id": "program",
-      "locator": "AI 4267",
-      "note": "Confirm the registration conditions and credits before relying on this selection."
+      "coverage": "current",
+      "source_id": "current.AI4267",
+      "locator": "AI 4267 / course detail"
     },
     "AI 4277": {
       "code": "AI 4277",
@@ -3899,5 +3911,5 @@
       "locator": "WLC 2209 / PDF p. 1083"
     }
   },
-  "version": "fb8e38f3faf237cd"
+  "version": "92aa9cc634d99620"
 }

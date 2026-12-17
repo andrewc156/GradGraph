@@ -6,10 +6,12 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
+from packages.planner.alternatives import ComparedPlans, ScenarioComparison, compare_plans
 from packages.planner.audit import AuditRequest, AuditResult, audit
 from packages.planner.catalog import Edition, catalog
 from packages.planner.comparison import CatalogComparison, ComparisonResult, compare_catalogs
 from packages.planner.enrollment import Rulebook, rulebook
+from packages.planner.explain import ExplainRequest, Explanation, explain
 from packages.planner.gpa import GpaRequest, GpaResult, compute_gpa
 from packages.planner.library import CatalogSummary, library
 from packages.planner.offerings import ImportRequest, import_sections
@@ -76,8 +78,15 @@ def evaluate(request: AuditRequest) -> AuditResult:
 
 
 @app.post("/compare")
-def compare(request: CatalogComparison) -> ComparisonResult:
+def compare(request: CatalogComparison | ScenarioComparison) -> ComparisonResult | ComparedPlans:
+    if isinstance(request, ScenarioComparison):
+        return compare_plans(request)
     return compare_catalogs(request)
+
+
+@app.post("/explain")
+def explanation(request: ExplainRequest) -> Explanation:
+    return explain(request)
 
 
 @app.post("/gpa")

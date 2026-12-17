@@ -1,6 +1,6 @@
 # Registration evidence
 
-Revision `fb8e38f3faf237cd` contains 179 course records. 26 have a checked 2026-2027 entry, 143 use a provisional older description and 10 have incomplete evidence. Confirm all provisional requirements, permissions and offerings before relying on a plan. The current snapshot is projected into later terms.
+Revision `92aa9cc634d99620` contains 179 course records. 27 have a checked 2026-2027 entry, 143 use a provisional older description and 9 have incomplete evidence. Confirm all provisional requirements, permissions and offerings before relying on a plan. The current snapshot is projected into later terms.
 
 The [reviewed facts](../data/sources/registration.json) contain the expression trees, section restrictions and original source digests. A prior course must be completed successfully. A concurrent course may be completed before or alongside the target. A same-term requirement needs both in that term. Documented exceptions are scoped separately for the degree and for registration.
 
@@ -9,7 +9,7 @@ The [enrollment suite](../tests/test_enrollment.py) checks timing and grades. [R
 | Course | Hours | Coverage | Enrollment conditions | Evidence |
 |---|---:|---|---|---|
 | AI 3642 | 3 | current | CS 3305 (C or better) before this course or AI 2000 (C or better) before this course | [AI 3642 / course detail](https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=136124) · 2026-12-17 |
-| AI 4267 | 3 | unconfirmed | No modeled prerequisites. Confirm the current entry. Confirm the registration conditions and credits before relying on this selection. | [AI 4267](https://catalog.kennesaw.edu/preview_program.php?catoid=84&poid=11680&returnto=9371) · 2026-12-17 |
+| AI 4267 | 3 | current | AI 3642 (C or better) before this course | [AI 4267 / course detail](https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=136679) · 2026-12-17 |
 | AI 4277 | 3 | unconfirmed | No modeled prerequisites. Confirm the current entry. Confirm the registration conditions and credits before relying on this selection. | [AI 4277](https://catalog.kennesaw.edu/preview_program.php?catoid=84&poid=11680&returnto=9371) · 2026-12-17 |
 | AI 4732 | 3 | unconfirmed | No modeled prerequisites. Confirm the current entry. Confirm the registration conditions and credits before relying on this selection. | [AI 4732](https://catalog.kennesaw.edu/preview_program.php?catoid=84&poid=11680&returnto=9371) · 2026-12-17 |
 | AI 4742 | 3 | unconfirmed | No modeled prerequisites. Confirm the current entry. Confirm the registration conditions and credits before relying on this selection. | [AI 4742](https://catalog.kennesaw.edu/preview_program.php?catoid=84&poid=11680&returnto=9371) · 2026-12-17 |

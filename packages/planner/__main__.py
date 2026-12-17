@@ -5,8 +5,10 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
+from .alternatives import ScenarioComparison, compare_plans
 from .audit import AuditRequest, audit
 from .comparison import CatalogComparison, compare_catalogs
+from .explain import ExplainRequest, explain
 from .gpa import GpaRequest, compute_gpa
 from .library import library
 from .offerings import ImportRequest, import_sections
@@ -20,6 +22,10 @@ def run(command: str, data: dict):
         return [edition.model_dump(mode="json") for edition in library()]
     if command == "audit":
         return audit(AuditRequest.model_validate(data)).model_dump(mode="json")
+    if command == "explain":
+        return explain(ExplainRequest.model_validate(data)).model_dump(mode="json")
+    if command == "compare" and data.get("kind") == "scenarios":
+        return compare_plans(ScenarioComparison.model_validate(data)).model_dump(mode="json")
     if command == "compare":
         return compare_catalogs(CatalogComparison.model_validate(data)).model_dump(mode="json")
     if command == "gpa":
@@ -36,7 +42,8 @@ def run(command: str, data: dict):
 def main():
     parser = argparse.ArgumentParser(prog="gradgraph")
     parser.add_argument(
-        "command", choices=["sample", "plans", "sections", "catalogs", "audit", "gpa", "compare"]
+        "command",
+        choices=["sample", "plans", "sections", "catalogs", "audit", "gpa", "compare", "explain"],
     )
     parser.add_argument("input", nargs="?", type=Path)
     args = parser.parse_args()
