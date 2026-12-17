@@ -26,16 +26,20 @@ def report() -> str:
     lines = [
         "# BSCS catalog coverage",
         "",
-        "The degree and general education entries were checked separately in all eleven editions. "
-        "The archived KSU undergraduate PDFs supply the program and core for 2017–18 through 2024–25. "
-        "For the other three years the sources are the rendered program and core entries. "
-        "Each revision has a content digest and source ledger in its [source file](../data/sources/editions). "
-        "A catalog on record stays visible even if attendance appears inconsistent.",
+        (
+            "The degree and general education entries were checked separately in all eleven editions. "
+            "The archived KSU undergraduate PDFs supply the program and core for 2017–18 through 2024–25. "
+            "For the other three years the sources are the rendered program and core entries. "
+            "Each revision has a content digest and source ledger in its [source file](../data/sources/editions). "
+            "A catalog on record stays visible even if attendance appears inconsistent."
+        ),
         "",
-        "Checked means the published block was transcribed and tested with the cases below. Partial means a decision can still require confirmation. "
-        "Current projection means the university's 2026–27 graduation rules apply for planning. "
-        "Review [the policy ledger](../data/sources/policy.json) for dates and scopes. "
-        "The [original index](../GradGraph_KSU_Catalogs.json) supplies discovery links and cross-checks.",
+        (
+            "Checked means the published block was transcribed and tested with the cases below. Partial means a decision can still require confirmation. "
+            "Current projection means the university's 2026–27 graduation rules apply for planning. "
+            "Review [the policy ledger](../data/sources/policy.json) for dates and scopes. "
+            "The [original index](../GradGraph_KSU_Catalogs.json) supplies discovery links and cross-checks."
+        ),
         "",
         "| Edition | Paths | " + " | ".join(k.title() for k in keys) + " |",
         "|---|---:|" + "---|" * len(keys),
@@ -51,10 +55,12 @@ def report() -> str:
             "",
             "## Tests and interpretation",
             "",
-            "The [32 passing ledgers](../fixtures/transcripts.py) are specified independently of the catalog compiler. "
-            "They demonstrate allocation, without claiming the historical sections ran. "
-            "[Edition tests](../tests/test_editions.py) require 120 hours with no unused credit in every pathway. "
-            "Each year also faces an unrelated replacement for CS 4850 and a grade immediately below its published threshold.",
+            (
+                "The [32 passing ledgers](../fixtures/transcripts.py) are specified independently of the catalog compiler. "
+                "They demonstrate allocation, without claiming the historical sections ran. "
+                "[Edition tests](../tests/test_editions.py) require 120 hours with no unused credit in every pathway. "
+                "Each year also faces an unrelated replacement for CS 4850 and a grade immediately below its published threshold."
+            ),
             "",
             "| Check | Example | Evidence |",
             "|---|---|---|",
