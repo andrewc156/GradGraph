@@ -1,0 +1,322 @@
+"""Build, solve, and independently verify a degree scenario before releasing any placement."""
+
+from collections import Counter, defaultdict
+from hashlib import sha256
+from time import perf_counter
+
+from .audit import ledger_view, recognized
+from .domain import domain
+from .enrollment import enrollment_check
+from .model import PlanningModel
+from .optimize import Search, conflict_set, optimize
+from .outcome import Placement, PlanResult, Repair
+from .plan_check import check_plan
+from .planning_data import projected_checks, projected_record, versions
+from .scenario import PlanRequest, credit_limit
+
+LABELS = {
+    "optimal": "Earliest under these assumptions",
+    "feasible": "Best plan found",
+    "infeasible": "No feasible plan inside this horizon",
+    "incomplete": "More evidence needed",
+    "invalid": "Check the scenario inputs",
+    "timeout": "Time limit reached without a result",
+    "error": "Plan withheld after a solver or verification failure",
+}
+
+
+def _windows(req: PlanRequest):
+    """Partition finish dates where the degree approvals differ. Never extend an expired approval."""
+    approvals = [x for x in req.record.approvals if x.kind in {"degree", "progression", "waiver"}]
+    start, previous = 0, None
+    for i, term in enumerate([req.record.as_of, *req.settings.calendar]):
+        current = tuple(x.active(term) for x in approvals)
+        if i and current != previous:
+            yield start, i - 1
+            start = i
+        previous = current
+    yield start, req.settings.terms
+
+
+def _search(req, data, stop):
+    best = None
+    uncertain = False
+    instance = None
+    for window in _windows(req):
+        instance = PlanningModel(req, data, window)
+        search = optimize(instance, stop)
+        if search.status == "error":
+            return instance, search
+        if search.status == "infeasible":
+            continue
+        if search.solver is None:
+            uncertain = True
+            break
+        if best is None or tuple(s.value for s in search.stages) < tuple(
+            s.value for s in best[1].stages
+        ):
+            best = instance, search
+        if req.settings.objective == "earliest":
+            break
+        uncertain |= search.status != "optimal"
+    if best:
+        instance, search = best
+        if uncertain:
+            search.status = "feasible"
+            for stage in search.stages:
+                stage.proven, stage.bound = False, 0
+        return instance, search
+    return instance, Search("timeout" if uncertain else "infeasible")
+
+
+def _read(instance: PlanningModel, search: Search) -> PlanResult:
+    req, data, solver = instance.request, instance.data, search.solver
+    prefs = req.settings
+    terms = prefs.calendar
+    weeks = [w.read(solver) for w in instance.sections.weeks]
+    selected = {(s.term, s.course): s for w in weeks for s in w.sections}
+    existing = {r.id: r for r in req.record.attempts}
+    rows = []
+    for opt in data.options:
+        for i, x in instance.placements[opt.row.id].items():
+            if solver.value(x):
+                status = existing[opt.row.id].status if opt.fixed else "planned"
+                row = opt.row.model_copy(update={"term": terms[i], "status": status})
+                rows.append((i, row, opt))
+    rows.sort(key=lambda x: (x[0], x[1].course, x[1].id))
+    projected = projected_record(req, [row for _, row, _ in rows])
+    progress = instance.allocation.read(solver)
+    audit = ledger_view(projected, progress, search.status, *recognized(projected, data.degree))
+    applied = defaultdict(list)
+    for p in progress:
+        for unit in p.evidence:
+            if p.rule.id not in applied[unit.attempt_id]:
+                applied[unit.attempt_id].append(p.rule.id)
+    assignments = []
+    used = defaultdict(list)
+    for i, row, opt in rows:
+        section = selected.get((row.term, row.course))
+        available = instance.sections.offerings[row.course, i]
+        proof = enrollment_check(
+            row.course, row.term, projected.attempts, req.record.approvals, opt.entry, row.topic
+        )
+        for prior in proof.used:
+            used[prior].append(row.course)
+        warnings = list(proof.notes)
+        if not section:
+            warnings.append(available.detail)
+            warnings.append(
+                "No verified meeting schedule. Check the timetable against work and travel."
+            )
+        else:
+            if section.status != "open":
+                warnings.append(f"Registration is conditional. Section status is {section.status}.")
+            if not section.timing_known:
+                warnings.append("Meeting time or location is incomplete. Check for conflicts.")
+            if req.snapshot.synthetic:
+                warnings.append("Synthetic schedule for demonstration only.")
+        reasons = []
+        if opt.fixed:
+            reasons.append("Existing commitment")
+        if row.course in prefs.pins:
+            reasons.append("Pinned term")
+        if row.course in prefs.requested:
+            reasons.append("Requested course")
+        if any(a.course == row.course for a in data.earlier):
+            reasons.append("Repeat attempt")
+        if applied[row.id]:
+            reasons.append("Degree requirement")
+        assignments.append(
+            Placement(
+                attempt=row,
+                title=opt.entry.title,
+                requirements=applied[row.id],
+                reason=" · ".join(reasons),
+                offering=available,
+                enrollment=proof,
+                crn=section.crn if section else None,
+                warnings=warnings,
+            )
+        )
+    for item in assignments:
+        if used[item.attempt.course]:
+            reason = "Required for " + ", ".join(used[item.attempt.course])
+            item.reason = " · ".join(filter(None, [item.reason, reason]))
+        if not item.reason:
+            item.reason = "Active-term minimum"
+    counts = Counter(r.term for _, r, _ in rows)
+    complete = [
+        w.term
+        for w in weeks
+        if counts[w.term]
+        and len(w.sections) == counts[w.term]
+        and all(s.timing_known and s.status == "open" for s in w.sections)
+    ]
+    finish = solver.value(instance.finish)
+    label = LABELS[search.status]
+    if search.status == "optimal":
+        label = {
+            "balanced": "Lowest peak within the deadline",
+            "trips": "Fewest campus days within the deadline",
+        }.get(prefs.objective, label)
+        if not finish:
+            label = "Coursework already covered"
+    assumptions = [
+        f"Unposted grades use {prefs.grade} unless a course grade is specified. Credit is conditional.",
+        "Registration and graduation use the 2026–27 policy snapshot. Confirm future changes.",
+        "A scheduled section is a dated listing. Seats and registration are not guaranteed.",
+    ]
+    if any(a.offering.state == "unknown" for a in assignments):
+        assumptions.append(
+            "Unknown offerings are allowed. Confirm the highlighted courses before relying on this finish."
+        )
+    if any(a.offering.state == "assumed" for a in assignments):
+        assumptions.append("Some offerings were assumed for this scenario.")
+    if any(a.enrollment.coverage != "current" for a in assignments):
+        assumptions.append(
+            "Some enrollment rules use older or incomplete sources. Review each course with advising."
+        )
+    if any(w.travel_shortfall for w in weeks):
+        assumptions.append("The proposed week misses a preferred travel buffer.")
+    return PlanResult(
+        status=search.status,
+        label=label,
+        version=versions(req),
+        assignments=assignments,
+        complete_weeks=complete,
+        weeks=weeks,
+        finish=terms[finish - 1] if finish else None,
+        finish_index=finish - 1 if finish else None,
+        loads={t: solver.value(x) for t, x in zip(terms, instance.loads, strict=True)},
+        audit=audit,
+        checks=projected_checks(projected, progress),
+        objectives=search.stages,
+        assumptions=assumptions,
+        limits=data.limits + data.gaps,
+    )
+
+
+def _proposals(req: PlanRequest):
+    prefs = req.settings
+    if prefs.hard_start and prefs.earliest_start:
+        yield "Prefer later starts without a hard cutoff", {"hard_start": False}
+    if prefs.deadline and prefs.objective == "earliest":
+        yield "Remove the deadline within this horizon", {"deadline": None}
+    if not prefs.summer:
+        yield "Allow summers", {"summer": True}
+    if prefs.minimum:
+        yield "Remove the active-term minimum", {"minimum": 0}
+    if prefs.cap < 18:
+        yield "Raise the regular-term limit to 18", {"cap": 18}
+    if prefs.summer and prefs.summer_cap < 13:
+        yield "Raise the summer limit to 13", {"summer_cap": 13}
+    if prefs.terms < 21 and not prefs.deadline:
+        limit = min(21, prefs.terms + 3)
+        yield f"Extend the horizon to {limit} terms", {"terms": limit}
+
+
+def _repairs(req: PlanRequest, stop: float):
+    found = []
+    for change, changes in _proposals(req):
+        if len(found) >= 2 or stop - perf_counter() < 0.08:
+            break
+        settings = req.settings.model_dump() | changes
+        settings["time_limit"] = min(req.settings.time_limit, 1.25, stop - perf_counter())
+        try:
+            alt = PlanRequest.model_validate(req.model_dump() | {"settings": settings})
+        except ValueError:
+            continue
+        trial = solve_plan(alt, repairs=False)
+        if trial.validated:
+            found.append(
+                Repair(change=change, settings=changes, finish=trial.finish, status=trial.status)
+            )
+    return found
+
+
+def _missing_schedule(req, data, instance, stop):
+    if not instance.sections.unavailable:
+        return False
+    # This diagnostic relaxation cannot supply a recommendation or a suggested repair.
+    if stop - perf_counter() < 0.1:
+        return True
+    trial = req.model_copy(
+        update={
+            "settings": req.settings.model_copy(update={"strict_terms": [], "allow_unknown": True})
+        }
+    )
+    _, result = _search(trial, data, min(stop, perf_counter() + 0.8))
+    return result.status != "infeasible"
+
+
+def _failure(req, data, instance, status, repairs, stop):
+    conflicts = []
+    limits = data.limits + data.gaps
+    prefs = req.settings
+    if status == "infeasible":
+        due = prefs.calendar.index(prefs.deadline) + 1 if prefs.deadline else prefs.terms
+        total = sum(credit_limit(req, t) for t in prefs.calendar[:due])
+        need = 120 - sum(r.credits for r in data.earned)
+        if total < need:
+            conflicts.append(
+                f"At least {need} more hours are needed. These terms allow at most {total}."
+            )
+        else:
+            partial = _missing_schedule(req, data, instance, stop)
+            if data.gaps or partial:
+                status = "incomplete"
+                if partial:
+                    limits.append(
+                        "Some terms require sections or offering evidence that is missing. Import a fuller schedule."
+                    )
+            if instance and len(list(_windows(req))) == 1:
+                conflicts.extend(conflict_set(instance, min(0.75, stop - perf_counter())))
+                if conflicts:
+                    limits.append(
+                        "These constraints suffice for a conflict together with the academic and timetable rules. A smaller set may also conflict."
+                    )
+            if not conflicts:
+                conflicts.append(
+                    "Review required courses, grades, permissions, offerings and time conflicts within this horizon."
+                )
+    suggestions = _repairs(req, stop) if repairs and status in {"infeasible", "incomplete"} else []
+    return PlanResult(
+        status=status,
+        label=LABELS[status],
+        version=versions(req),
+        conflicts=conflicts,
+        repairs=suggestions,
+        limits=limits,
+    )
+
+
+def _withheld(req, problems):
+    revision = versions(req)
+    key = sha256((revision.model_dump_json() + repr(problems)).encode()).hexdigest()[:16]
+    return PlanResult(
+        status="error",
+        label=LABELS["error"],
+        version=revision,
+        diagnostic=f"Verification {key}. Reproduce locally with the same input and revision.",
+    )
+
+
+def solve_plan(request: PlanRequest, *, repairs: bool = True) -> PlanResult:
+    start = perf_counter()
+    stop = start + request.settings.time_limit
+    data = domain(request)
+    instance, search = _search(request, data, stop)
+    if search.solver is None:
+        result = _failure(request, data, instance, search.status, repairs, stop)
+    else:
+        try:
+            result = _read(instance, search)
+            errors = check_plan(request, result.model_dump(mode="json"))
+            if errors:
+                result = _withheld(request, errors)
+            else:
+                result.validated = True
+        except (ValueError, KeyError, IndexError, TypeError, OverflowError) as error:
+            result = _withheld(request, [type(error).__name__])
+    result.solve_seconds = round(perf_counter() - start, 4)
+    return result

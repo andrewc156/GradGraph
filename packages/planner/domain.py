@@ -1,0 +1,136 @@
+"""The finite set of attempt slots that can take part in a solve."""
+
+from collections import defaultdict
+from dataclasses import dataclass
+
+from .catalog import Edition, catalog, upper_cs
+from .enrollment import Predicate, Registration, rulebook
+from .offerings import forecast_courses
+from .planning_data import earned_rows, history, projected_attempt
+from .records import POINTS, Attempt
+from .scenario import PlanRequest
+
+
+def registration(code: str, degree: Edition) -> Registration | None:
+    entry = rulebook().courses.get(code)
+    if entry:
+        return entry
+    spec = degree.courses.get(code)
+    if not spec:
+        return None
+    return Registration(
+        **spec.model_dump(),
+        id="unconfirmed." + code.replace(" ", ""),
+        source_id="program",
+        locator=code,
+        coverage="unconfirmed",
+        rule=Predicate(operator="all_of"),
+        note="Historical course. Verify that an active section can still meet these requirements.",
+    )
+
+
+@dataclass(frozen=True)
+class Option:
+    row: Attempt
+    entry: Registration
+    fixed: bool
+
+    @property
+    def code(self):
+        return self.row.course
+
+
+@dataclass
+class Domain:
+    degree: Edition
+    earlier: list[Attempt]
+    earned: list[Attempt]
+    options: list[Option]
+    limits: list[str]
+    gaps: list[str]
+
+
+def domain(request: PlanRequest) -> Domain:
+    req, prefs = request.record, request.settings
+    degree = catalog(req.year)
+    rules = degree.requirements(req.branch)
+    levels = defaultdict(int)
+    entries = rulebook().courses
+    known = forecast_courses()
+    choices = {code for r in rules for code in r.candidates}
+    explicit = {
+        *prefs.requested,
+        *prefs.pins,
+        *(r.course for r in req.attempts if r.status != "completed"),
+    }
+    choices.update(explicit)
+    choices.update(code for ex in req.approvals for code in ex.courses)
+    # Free electives are open-ended. Only the finite reviewed course registry is searchable.
+    choices.update(entries.keys() & known)
+    for r in rules:
+        for c in r.candidates:
+            levels[c] = max(levels[c], POINTS[r.grade])
+    pending = list(choices)
+    while pending:
+        code = pending.pop()
+        if code not in entries:
+            continue
+        for leaf in entries[code].rule.leaves():
+            if leaf.course:
+                levels[leaf.course] = max(levels[leaf.course], POINTS[leaf.minimum_grade])
+                if leaf.course not in choices:
+                    choices.add(leaf.course)
+                    pending.append(leaf.course)
+    earlier = history(request)
+    earned = earned_rows(earlier)
+    earned_by_code = {a.course: a for a in earned}
+    occupied = {r.id for r in req.attempts}
+    fixed = defaultdict(list)
+    for r in req.attempts:
+        if r.status != "completed" and r.term in prefs.calendar:
+            fixed[r.course].append(r)
+    limits = [
+        "The search covers degree choices, modeled prerequisites, and electives with course details in the local registry. Other free or open-list electives could change the result."
+    ]
+    gaps = []
+    options = []
+    assumed = {x.course for x in prefs.assume_offered}
+    imported = {s.course for s in request.snapshot.sections} if request.snapshot else set()
+    for code in sorted(choices):
+        spec = registration(code, degree)
+        if not spec:
+            if code in explicit:
+                gaps.append(f"{code} has no reviewed credit value or registration entry.")
+            continue
+        if fixed[code]:
+            for commitment in fixed[code]:
+                if commitment.credits not in [spec.credits, *spec.variable]:
+                    raise ValueError("Check the credit value on a planned or in-progress course")
+                options.append(Option(projected_attempt(request, commitment), spec, True))
+            continue
+        if code in earned_by_code and code not in explicit:
+            past = earned_by_code[code]
+            level = max(levels[code], 2 if upper_cs(code) else 1)
+            if POINTS.get(past.grade, 4 if past.approved else 0) >= level:
+                continue
+        if code not in entries and code not in known | assumed | imported:
+            if code in explicit or any(r.courses == [code] for r in rules):
+                gaps.append(
+                    f"{code} has no current offering evidence. Ask which current course KSU accepts for {code}."
+                )
+            continue
+        if (
+            code not in known | assumed | imported
+            and code not in explicit
+            and not any(code in r.candidates for r in rules)
+        ):
+            continue
+        grade = prefs.grades.get(code, prefs.grade)
+        for hours in sorted({spec.credits, *spec.variable}):
+            key = "gg." + code.replace(" ", "") + "." + str(hours)
+            while key in occupied:
+                key = "x" + key
+            occupied.add(key)
+            row = Attempt(id=key, course=code, credits=hours, term=prefs.start, grade=grade)
+            options.append(Option(row, spec, False))
+    return Domain(degree, earlier, earned, options, limits, gaps)

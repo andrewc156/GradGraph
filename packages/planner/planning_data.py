@@ -1,0 +1,106 @@
+"""Dated planning inputs and conditional credit. No optimization decisions here."""
+
+import hashlib
+import json
+from collections import Counter
+
+import ortools
+
+from .audit_types import AuditRequest
+from .catalog import catalog, policy_sources
+from .enrollment import rulebook
+from .gpa import NON_INSTRUCTION, GpaRequest, compute_gpa
+from .graduation import graduation_checks
+from .offerings import availability, version
+from .outcome import SolveVersion
+from .records import POINTS, Attempt, term_number
+from .scenario import PlanRequest
+from .schedule import Availability
+
+
+def versions(request: PlanRequest) -> SolveVersion:
+    def digest(obj):
+        return hashlib.sha256(json.dumps(obj, sort_keys=True).encode()).hexdigest()[:16]
+
+    return SolveVersion(
+        degree=catalog(request.record.year).version,
+        forecast=version(),
+        registration=rulebook().version,
+        sections=digest(request.snapshot.model_dump(mode="json")) if request.snapshot else None,
+        policies=digest([s.model_dump(mode="json") for s in policy_sources()]),
+        solver="OR-Tools " + ortools.__version__,
+        seed=request.settings.seed,
+        time_limit=request.settings.time_limit,
+    )
+
+
+def offering(request: PlanRequest, course: str, term: str) -> Availability:
+    found = availability(course, term, request.snapshot)
+    if (
+        found.state != "scheduled"
+        and not (request.snapshot and found.complete and found.source == request.snapshot.source)
+        and any(s.term == term and s.course == course for s in request.settings.assume_offered)
+    ):
+        return Availability(
+            state="assumed",
+            source="Student scenario",
+            snapshot_date=None,
+            complete=False,
+            detail="Explicitly assumed for comparison. " + found.detail,
+        )
+    return found
+
+
+def projected_attempt(req: PlanRequest, row: Attempt) -> Attempt:
+    if row.status == "completed":
+        return row
+    grade = req.settings.grades.get(
+        row.course, row.grade if row.grade in POINTS else req.settings.grade
+    )
+    return row.model_copy(update={"grade": grade, "status": "completed"})
+
+
+def history(req: PlanRequest) -> list[Attempt]:
+    return [
+        projected_attempt(req, row)
+        for row in req.record.attempts
+        if term_number(row.term) < term_number(req.settings.start)
+    ]
+
+
+def projected_record(req: PlanRequest, future: list[Attempt]) -> AuditRequest:
+    rows = history(req) + [projected_attempt(req, row) for row in future]
+    as_of = max((a.term for a in future), key=term_number, default=req.record.as_of)
+    return req.record.model_copy(update={"attempts": rows, "as_of": as_of})
+
+
+def earned_rows(rows: list[Attempt]) -> list[Attempt]:
+    ids = {
+        r.attempt_id for r in compute_gpa(GpaRequest(attempts=rows)).posted.ledger if r.earned_hours
+    }
+    return [a for a in rows if a.id in ids]
+
+
+def attempts_so_far(rows: list[Attempt], course: str) -> int:
+    return sum(
+        1
+        for r in rows
+        if r.course == course
+        and r.resident
+        and not r.repeatable
+        and r.grade not in NON_INSTRUCTION
+        and r.grade != "V"
+    )
+
+
+def projected_checks(record: AuditRequest, progress):
+    major = Counter()
+    for p in progress:
+        if p.rule.group in ("major", "electives"):
+            for a in p.evidence:
+                major[a.attempt_id] += a.hours
+    degree = catalog(record.year)
+    program = next(s.url for s in degree.sources if s.source_id == "degree." + record.year)
+    return graduation_checks(
+        record, major, record.as_of, program_source=program if degree.cumulative_minimum else None
+    )

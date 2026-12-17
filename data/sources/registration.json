@@ -53,6 +53,19 @@
       "format": "rendered text",
       "finding": "Checked prerequisites and concurrent enrollment conditions."
     },
+    "current.CS3410": {
+      "source_id": "current.CS3410",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135783",
+      "edition": "2026-2027",
+      "locator": "CS 3410 / course detail",
+      "retrieved_at": "2026-12-17T23:24:46.134492+00:00",
+      "content_hash": "7b2125db04fa6d083776302b2ff397a60cd4c845fd4500ea24fe32fdb53b9fc5",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
     "current.CS3502": {
       "source_id": "current.CS3502",
       "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135969",
@@ -60,6 +73,19 @@
       "locator": "CS 3502 / course detail",
       "retrieved_at": "2026-12-17T22:53:29.854339+00:00",
       "content_hash": "9480e7f094972e3cda8a36c4c2bbbc5186060355ec263bc60a5f97f8c1aa372a",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "current.CS3503": {
+      "source_id": "current.CS3503",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=136677",
+      "edition": "2026-2027",
+      "locator": "CS 3503 / course detail",
+      "retrieved_at": "2026-12-17T23:20:44.124975+00:00",
+      "content_hash": "773ec59567ba8026a8ce2e1a73c52b73c0044e65e42b4142ad243fae85e06408",
       "effective_from": "Fall 2026",
       "effective_until": "Summer 2027",
       "review_state": "checked",
@@ -86,6 +112,19 @@
       "locator": "CS 4306 / course detail",
       "retrieved_at": "2026-12-17T23:12:36.676245+00:00",
       "content_hash": "d49fe751dca2282626c88beabda137aa593affef68cb04694f6943efb4b247a8",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "current.CS4308": {
+      "source_id": "current.CS4308",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135782",
+      "edition": "2026-2027",
+      "locator": "CS 4308 / course detail",
+      "retrieved_at": "2026-12-17T23:28:14.358057+00:00",
+      "content_hash": "7b93729a7e7641af9ac7bad2efd3f0007ad150418095abd7de7cd1096032458f",
       "effective_from": "Fall 2026",
       "effective_until": "Summer 2027",
       "review_state": "checked",
@@ -203,6 +242,45 @@
       "locator": "MATH 2345 / course detail",
       "retrieved_at": "2026-12-17T23:10:34.855373+00:00",
       "content_hash": "5a73a5994f4bc965b0d4e674a29946bb0aaf90de106afa01012fd58bfca40430",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "current.MATH3260": {
+      "source_id": "current.MATH3260",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135065",
+      "edition": "2026-2027",
+      "locator": "MATH 3260 / course detail",
+      "retrieved_at": "2026-12-17T23:32:18.291214+00:00",
+      "content_hash": "6039dc72bc6a71b30b0f93d843e2a081bb4bc3016e57588089e0bc119b2f5014",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "current.STAT2332": {
+      "source_id": "current.STAT2332",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135631",
+      "edition": "2026-2027",
+      "locator": "STAT 2332 / course detail",
+      "retrieved_at": "2026-12-17T23:30:16.428564+00:00",
+      "content_hash": "fab7c838097a1f71c7529e9d5e126ff4c8ae3551f92c57c9a486a8d4f961c5dd",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "current.SWE3313": {
+      "source_id": "current.SWE3313",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135987",
+      "edition": "2026-2027",
+      "locator": "SWE 3313 / course detail",
+      "retrieved_at": "2026-12-17T23:22:45.037273+00:00",
+      "content_hash": "4d6322fc7cb0e52fde611ade3918df80ee86959ffeb55a1f07b62e117bf17f01",
       "effective_from": "Fall 2026",
       "effective_until": "Summer 2027",
       "review_state": "checked",
@@ -747,6 +825,19 @@
       "source_id": "archive",
       "locator": "CHIN 1002 / PDF p. 848"
     },
+    "CM 1000": {
+      "code": "CM 1000",
+      "id": "registration.2026-27.CM1000",
+      "title": "Orientation to Construction and Development",
+      "credits": 2,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "CM 1000 / PDF p. 905"
+    },
     "COMM 1100": {
       "code": "COMM 1100",
       "id": "registration.2026-27.COMM1100",
@@ -885,10 +976,9 @@
           }
         ]
       },
-      "coverage": "unconfirmed",
-      "source_id": "program",
-      "locator": "CS 3410 / BSCS entry",
-      "note": "The earlier edition explicitly specified B. Confirm the course-level minimum against the registration term."
+      "coverage": "current",
+      "source_id": "current.CS3410",
+      "locator": "CS 3410 / course detail"
     },
     "CS 3502": {
       "code": "CS 3502",
@@ -930,10 +1020,9 @@
           }
         ]
       },
-      "coverage": "unconfirmed",
-      "source_id": "program",
-      "locator": "CS 3503 / BSCS entry",
-      "note": "The earlier edition explicitly specified B. Confirm the course-level minimum against the registration term."
+      "coverage": "current",
+      "source_id": "current.CS3503",
+      "locator": "CS 3503 / course detail"
     },
     "CS 3622": {
       "code": "CS 3622",
@@ -1132,9 +1221,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CS 4308 / PDF p. 896"
+      "coverage": "current",
+      "source_id": "current.CS4308",
+      "locator": "CS 4308 / course detail"
     },
     "CS 4322": {
       "code": "CS 4322",
@@ -1910,6 +1999,32 @@
       "source_id": "archive",
       "locator": "DANC 1107 / PDF p. 944"
     },
+    "DANC 2100": {
+      "code": "DANC 2100",
+      "id": "registration.2026-27.DANC2100",
+      "title": "African Dance Technique",
+      "credits": 2,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "DANC 2100 / PDF p. 945"
+    },
+    "DANC 2200": {
+      "code": "DANC 2200",
+      "id": "registration.2026-27.DANC2200",
+      "title": "Tap Dance Technique I",
+      "credits": 2,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "DANC 2200 / PDF p. 945"
+    },
     "DATA 1501": {
       "code": "DATA 1501",
       "id": "registration.2026-27.DATA1501",
@@ -2363,6 +2478,32 @@
       "coverage": "prior_edition",
       "source_id": "archive",
       "locator": "HPAL 1010 / PDF p. 1134"
+    },
+    "HPAL 1030": {
+      "code": "HPAL 1030",
+      "id": "registration.2026-27.HPAL1030",
+      "title": "Aerobic Conditioning/Weight Training",
+      "credits": 1,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "HPAL 1030 / PDF p. 1135"
+    },
+    "HPAL 1075": {
+      "code": "HPAL 1075",
+      "id": "registration.2026-27.HPAL1075",
+      "title": "Beginning Basketball",
+      "credits": 1,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "prior_edition",
+      "source_id": "archive",
+      "locator": "HPAL 1075 / PDF p. 1135"
     },
     "HPAL 2020": {
       "code": "HPAL 2020",
@@ -2954,9 +3095,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "MATH 3260 / PDF p. 1317"
+      "coverage": "current",
+      "source_id": "current.MATH3260",
+      "locator": "MATH 3260 / course detail"
     },
     "MTRE 2710": {
       "code": "MTRE 2710",
@@ -3457,9 +3598,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "STAT 2332 / PDF p. 1504"
+      "coverage": "current",
+      "source_id": "current.STAT2332",
+      "locator": "STAT 2332 / course detail"
     },
     "STS 1101": {
       "code": "STS 1101",
@@ -3492,9 +3633,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "SWE 3313 / PDF p. 1487"
+      "coverage": "current",
+      "source_id": "current.SWE3313",
+      "locator": "SWE 3313 / course detail"
     },
     "SWE 3633": {
       "code": "SWE 3633",
@@ -3642,5 +3783,5 @@
       "locator": "WLC 2209 / PDF p. 1083"
     }
   },
-  "version": "068ac2ba519c25a4"
+  "version": "04c49a2f8f4928ea"
 }

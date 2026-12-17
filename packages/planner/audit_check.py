@@ -6,7 +6,7 @@ from pydantic import ValidationError
 
 from .audit_types import AuditRequest, AuditView
 from .catalog import catalog, upper_cs
-from .credits import credit_options, waived
+from .credits import credit_options, requirements, waived
 from .gpa import GpaRequest, compute_gpa
 from .records import POINTS, term_number
 
@@ -17,7 +17,7 @@ def check_audit(request: AuditRequest, payload: dict) -> list[str]:
     except ValidationError:
         return ["Invalid audit structure"]
     edition = catalog(request.year)
-    expected = {r.id: r for r in edition.requirements(request.branch)}
+    expected = {r.id: r for r in requirements(request, edition)}
     progress = {p.rule.id: p for p in view.progress}
     if len(view.progress) != len(expected) or progress.keys() != expected.keys():
         return ["Missing or duplicate requirement"]

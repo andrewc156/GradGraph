@@ -1,0 +1,221 @@
+"""Independently replay a serialized plan. This module never builds a CP model."""
+
+from collections import Counter, defaultdict
+
+from pydantic import ValidationError
+
+from .audit_check import check_audit
+from .catalog import catalog
+from .domain import registration
+from .enrollment import enrollment_check, permitted
+from .outcome import PlanResult
+from .planning_data import (
+    attempts_so_far,
+    history,
+    offering,
+    projected_attempt,
+    projected_checks,
+    projected_record,
+    versions,
+)
+from .records import term_number
+from .scenario import PlanRequest, credit_limit
+from .week_check import check_weeks
+
+
+def _metrics(req: PlanRequest, plan: PlanResult):
+    prefs = req.settings
+    soft = sum(w.travel_shortfall for w in plan.weeks)
+    for w in plan.weeks:
+        if prefs.avoid_summer and w.term.startswith("Summer") and plan.loads[w.term]:
+            soft += 1
+        for section in w.sections:
+            if prefs.preferred_delivery and prefs.preferred_delivery != section.delivery:
+                soft += 1
+            for interval in section.meetings:
+                if prefs.earliest_start > interval.start:
+                    soft += 1
+                if (
+                    prefs.preferred_campus
+                    and interval.campus in {"Kennesaw", "Marietta"}
+                    and interval.campus != prefs.preferred_campus
+                ):
+                    soft += 1
+                soft += len(set(interval.days) & set(prefs.avoid_days))
+    return {
+        "finish": (plan.finish_index if plan.finish_index is not None else -1) + 1,
+        "enrolled_hours": sum(plan.loads.values()),
+        "preference_cost": soft,
+        "peak": max(plan.loads.values()),
+        "idle_minutes": sum(w.gaps for w in plan.weeks),
+        "campus_days": sum(w.campus_days for w in plan.weeks),
+        "campus_changes": sum(w.changes for w in plan.weeks),
+    }
+
+
+def check_plan(req: PlanRequest, payload: dict) -> list[str]:
+    try:
+        result = PlanResult.model_validate(payload)
+        return _replay(req, result)
+    except (ValidationError, ValueError, KeyError, IndexError, TypeError, OverflowError):
+        return ["Invalid plan structure or academic evidence"]
+
+
+def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
+    errors = []
+    prefs = req.settings
+    terms = prefs.calendar
+    if plan.status not in {"optimal", "feasible"} or not plan.audit or not plan.audit.complete:
+        return ["No complete recommendation to verify"]
+    if versions(req) != plan.version:
+        errors.append("Input snapshot or solver version differs")
+    future = [item.attempt for item in plan.assignments]
+    before = history(req)
+    existing = {a.id: a for a in req.record.attempts}
+    seen = {a.id for a in before}
+    slots = set()
+    credits = Counter()
+    course_terms = defaultdict(list)
+    for row in future:
+        if row.id in seen or (row.course, row.term) in slots:
+            return ["Duplicate attempt or course in one term"]
+        slots.add((row.course, row.term))
+        seen.add(row.id)
+        if row.term not in terms:
+            return ["Placement outside the planning horizon"]
+        if row.id in existing:
+            if row.status != existing[row.id].status or projected_attempt(
+                req, existing[row.id]
+            ) != row.model_copy(update={"status": "completed"}):
+                errors.append("Existing commitment changed")
+        elif (
+            not row.resident
+            or row.approved
+            or row.renewal
+            or row.repeatable
+            or row.topic
+            or row.evidence
+            or row.original_course
+            or row.accepted is not None
+            or row.grade != prefs.grades.get(row.course, prefs.grade)
+        ):
+            errors.append("New attempt has an unauthorized grade, origin or approval")
+        if row.status not in {"planned", "in_progress"} or (
+            row.status == "in_progress" and row.id not in existing
+        ):
+            errors.append("Projected work cannot be posted")
+        course_terms[row.course].append(row.term)
+        credits[row.term] += row.credits
+    if set(existing) - seen:
+        errors.append("Plan omitted a fixed commitment")
+    if any(count > 1 for count in Counter(a.key for a in future).values()):
+        errors.append("Unexpected repeated degree credit")
+    if any((p.course, p.term) in slots for p in prefs.forbidden):
+        errors.append("Excluded placement")
+    if any(t not in course_terms[c] for c, t in prefs.pins.items()):
+        errors.append("Course pin violated")
+    if set(prefs.excluded) & {r.course for r in future} or set(prefs.requested) - {
+        r.course for r in future
+    }:
+        errors.append("Explicit course constraint violated")
+    if plan.loads != {t: credits[t] for t in terms}:
+        return ["Term load mismatch"]
+    for term in terms:
+        load = credits[term]
+        if load > credit_limit(req, term) or (load and load < prefs.minimum):
+            errors.append("Term cap or active minimum violated")
+    last = max((terms.index(r.term) for r in future), default=-1)
+    if last >= 0 and prefs.deadline and last > terms.index(prefs.deadline):
+        errors.append("Finish after deadline")
+    if plan.finish_index != (last if last >= 0 else None) or plan.finish != (
+        terms[last] if last >= 0 else None
+    ):
+        errors.append("Finish does not match the last placement")
+    errors.extend(check_weeks(req, future, plan.weeks))
+    projected = projected_record(req, future)
+    ledger = defaultdict(set)
+    for p in plan.audit.progress:
+        for unit in p.evidence:
+            ledger[unit.attempt_id].add(p.rule.id)
+    degree = catalog(req.record.year)
+    crns = {(s.course, s.term): s.crn for w in plan.weeks for s in w.sections}
+    used = set()
+    for item in plan.assignments:
+        row = item.attempt
+        earlier = [a for a in projected.attempts if term_number(a.term) < term_number(row.term)]
+        entry = registration(row.course, degree)
+        if (
+            not entry
+            or row.credits not in [entry.credits, *entry.variable]
+            or item.title != entry.title
+        ):
+            errors.append("Missing registration detail or unsupported credit value")
+            continue
+        if (
+            row.status != "in_progress"
+            and not row.repeatable
+            and attempts_so_far(earlier, row.course) >= 2
+            and not permitted(req.record.approvals, "repeat", row.course, row.term, row.topic)
+        ):
+            errors.append("Third KSU attempt without permission")
+        evidence = enrollment_check(
+            row.course, row.term, projected.attempts, req.record.approvals, entry, row.topic
+        )
+        if not evidence.qualified or item.enrollment != evidence:
+            errors.append("Missing or incorrect registration evidence")
+        used.update(evidence.used)
+        available = offering(req, row.course, row.term)
+        if (
+            available.state == "not_expected"
+            or (available.state == "unknown" and not prefs.allow_unknown)
+            or item.offering != available
+        ):
+            errors.append("Unsupported offering")
+        if item.crn != crns.get((row.course, row.term)):
+            errors.append("Section identifier mismatch")
+        if set(item.requirements) != ledger[row.id]:
+            errors.append("Incorrect applied requirements")
+    for row in future:
+        if not (
+            ledger[row.id]
+            or row.course in used
+            or row.id in existing
+            or row.course in prefs.pins
+            or row.course in prefs.requested
+            or (prefs.minimum and credits[row.term] - row.credits < prefs.minimum)
+        ):
+            errors.append("Unexplained extra enrollment")
+    expected_weeks = [
+        w.term
+        for w in plan.weeks
+        if credits[w.term]
+        and w.sections
+        and all(s.timing_known and s.status == "open" for s in w.sections)
+        and len(w.sections) == sum(a.term == w.term for a in future)
+    ]
+    if expected_weeks != plan.complete_weeks:
+        errors.append("Unverified weekly coverage")
+    errors.extend(check_audit(projected, plan.audit.model_dump(mode="json")))
+    checks = projected_checks(projected, plan.audit.progress)
+    if checks != plan.checks:
+        errors.append("Graduation check mismatch")
+    if any(
+        c.state != "met"
+        for c in checks
+        if c.id in {"earned_hours", "upper_division", "residence", "major_residence"}
+    ):
+        errors.append("Graduation hour, level or residence failure")
+    expected = _metrics(req, plan)
+    if (
+        len(plan.objectives) != len(expected)
+        or {o.metric: o.value for o in plan.objectives} != expected
+    ):
+        errors.append("Objective totals mismatch")
+    if any(
+        o.bound > o.value + 1e-6 or (o.proven and abs(o.bound - o.value) > 1e-6)
+        for o in plan.objectives
+    ):
+        errors.append("Inconsistent objective bound")
+    if plan.status == "optimal" and not all(o.proven for o in plan.objectives):
+        errors.append("Incorrect proof status")
+    return errors

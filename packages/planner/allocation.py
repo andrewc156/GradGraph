@@ -7,7 +7,7 @@ from ortools.sat.python import cp_model
 
 from .audit_types import Allocation, AuditRequest, Progress
 from .catalog import Edition, Rule, upper_cs
-from .credits import Credit, credit_options, waived
+from .credits import Credit, credit_options, requirements, waived
 from .records import POINTS, Attempt
 
 
@@ -55,6 +55,9 @@ def _match(
     model.add(used == rule.hours).only_enforce_if(met)
     if rule.operator in {"course", "any_of"}:
         model.add(count <= 1)
+    if rule.operator == "credits_from":
+        for choice in choices:
+            model.add(amount - choice.credit.hours < rule.hours).only_enforce_if(choice.take)
     if rule.count:
         model.add(count <= rule.count)
         model.add(count == rule.count).only_enforce_if(met)
@@ -90,7 +93,7 @@ class AllocationModel:
         optional: dict[str, cp_model.IntVar] | None = None,
         require_all: bool = False,
     ):
-        self.rules = edition.requirements(req.branch)
+        self.rules = requirements(req, edition)
         self.matches: dict[str, Match] = {}
         optional = optional or {}
         options = list(credit_options(rows, edition, req))
@@ -123,7 +126,11 @@ class AllocationModel:
                             pins[row.id].append(take)
                         if row.level >= 3000:
                             self.upper.append(hours * take)
-                            if row.resident and rule.group in {"major", "electives"}:
+                            if (
+                                row.resident
+                                and row.grade not in {"K", "EX", "T"}
+                                and rule.group in {"major", "electives"}
+                            ):
                                 self.major.append(hours * take)
             donor = self.matches[rule.donor] if rule.donor else None
             match = _match(model, req, rule, choices, donor)

@@ -188,7 +188,15 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/SamplePlan"
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/SamplePlan"
+                  },
+                  {
+                    "$ref": "#/components/schemas/PlanRequest"
+                  }
+                ],
+                "title": "Request"
               }
             }
           },
@@ -200,7 +208,71 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SampleResult"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/SampleResult"
+                    },
+                    {
+                      "$ref": "#/components/schemas/PlanResult"
+                    }
+                  ],
+                  "title": "Response Plans Plans Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/registration": {
+      "get": {
+        "summary": "Enrollment Rules",
+        "operationId": "enrollment_rules_registration_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Rulebook"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sections/import": {
+      "post": {
+        "summary": "Sections",
+        "operationId": "sections_sections_import_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SectionSnapshot"
                 }
               }
             }
@@ -764,6 +836,70 @@
         ],
         "title": "AuditView"
       },
+      "Availability": {
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "scheduled",
+              "forecast",
+              "not_expected",
+              "unknown",
+              "assumed"
+            ],
+            "title": "State"
+          },
+          "formats": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "in_person",
+                "hybrid",
+                "synchronous",
+                "asynchronous",
+                "online",
+                "unknown"
+              ]
+            },
+            "type": "array",
+            "title": "Formats"
+          },
+          "complete": {
+            "type": "boolean",
+            "title": "Complete"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "snapshot_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snapshot Date"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "state",
+          "complete",
+          "source",
+          "snapshot_date",
+          "detail"
+        ],
+        "title": "Availability"
+      },
       "CatalogComparison": {
         "properties": {
           "kind": {
@@ -1211,6 +1347,61 @@
         ],
         "title": "Course"
       },
+      "CourseTerm": {
+        "properties": {
+          "course": {
+            "type": "string",
+            "title": "Course"
+          },
+          "term": {
+            "type": "string",
+            "title": "Term"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "course",
+          "term"
+        ],
+        "title": "CourseTerm"
+      },
+      "Coverage": {
+        "properties": {
+          "term": {
+            "type": "string",
+            "title": "Term"
+          },
+          "subject": {
+            "type": "string",
+            "pattern": "^[A-Z]{2,6}$",
+            "title": "Subject"
+          },
+          "course": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Course"
+          },
+          "complete": {
+            "type": "boolean",
+            "title": "Complete",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "term",
+          "subject"
+        ],
+        "title": "Coverage"
+      },
       "Difference": {
         "properties": {
           "before": {
@@ -1414,6 +1605,222 @@
           "reasons"
         ],
         "title": "Eligibility"
+      },
+      "Evidence": {
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "title": "Rule Id"
+          },
+          "course": {
+            "type": "string",
+            "title": "Course"
+          },
+          "term": {
+            "type": "string",
+            "title": "Term"
+          },
+          "qualified": {
+            "type": "boolean",
+            "title": "Qualified"
+          },
+          "coverage": {
+            "type": "string",
+            "enum": [
+              "current",
+              "prior_edition",
+              "unconfirmed"
+            ],
+            "title": "Coverage"
+          },
+          "condition": {
+            "type": "string",
+            "title": "Condition"
+          },
+          "unmet": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unmet"
+          },
+          "used": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Used"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Source"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "rule_id",
+          "course",
+          "term",
+          "qualified",
+          "coverage",
+          "condition",
+          "unmet",
+          "used",
+          "notes",
+          "source"
+        ],
+        "title": "Evidence"
+      },
+      "FixedWork": {
+        "properties": {
+          "term": {
+            "type": "string",
+            "title": "Term"
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 48,
+            "minLength": 1,
+            "title": "Label",
+            "default": "Work"
+          },
+          "meeting": {
+            "$ref": "#/components/schemas/Meeting"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "term",
+          "meeting"
+        ],
+        "title": "FixedWork"
+      },
+      "FlexibleWork": {
+        "properties": {
+          "days": {
+            "items": {
+              "type": "integer",
+              "maximum": 6.0,
+              "minimum": 0.0
+            },
+            "type": "array",
+            "maxItems": 7,
+            "minItems": 1,
+            "title": "Days"
+          },
+          "first": {
+            "type": "string",
+            "format": "date",
+            "title": "First"
+          },
+          "last": {
+            "type": "string",
+            "format": "date",
+            "title": "Last"
+          },
+          "exceptions": {
+            "items": {
+              "type": "string",
+              "format": "date"
+            },
+            "type": "array",
+            "maxItems": 180,
+            "title": "Exceptions"
+          },
+          "campus": {
+            "type": "string",
+            "enum": [
+              "Marietta",
+              "Kennesaw",
+              "Online",
+              "Other",
+              "TBA"
+            ],
+            "title": "Campus"
+          },
+          "term": {
+            "type": "string",
+            "title": "Term"
+          },
+          "earliest": {
+            "type": "integer",
+            "maximum": 1440.0,
+            "minimum": 0.0,
+            "title": "Earliest"
+          },
+          "latest": {
+            "type": "integer",
+            "maximum": 1440.0,
+            "minimum": 0.0,
+            "title": "Latest"
+          },
+          "target_minutes": {
+            "type": "integer",
+            "maximum": 10080.0,
+            "minimum": 1.0,
+            "title": "Target Minutes"
+          },
+          "min_minutes": {
+            "type": "integer",
+            "maximum": 1440.0,
+            "minimum": 15.0,
+            "title": "Min Minutes"
+          },
+          "max_minutes": {
+            "type": "integer",
+            "maximum": 1440.0,
+            "minimum": 15.0,
+            "title": "Max Minutes"
+          },
+          "max_days": {
+            "type": "integer",
+            "maximum": 7.0,
+            "minimum": 1.0,
+            "title": "Max Days"
+          },
+          "grid": {
+            "type": "integer",
+            "enum": [
+              15,
+              20,
+              30,
+              60
+            ],
+            "title": "Grid",
+            "default": 30
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "days",
+          "first",
+          "last",
+          "campus",
+          "term",
+          "earliest",
+          "latest",
+          "target_minutes",
+          "min_minutes",
+          "max_minutes",
+          "max_days"
+        ],
+        "title": "FlexibleWork"
       },
       "GpaLine": {
         "properties": {
@@ -1784,6 +2191,714 @@
         "type": "object",
         "title": "HTTPValidationError"
       },
+      "ImportRequest": {
+        "properties": {
+          "format": {
+            "type": "string",
+            "enum": [
+              "csv",
+              "json"
+            ],
+            "title": "Format"
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 1000000,
+            "minLength": 1,
+            "title": "Content"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "format",
+          "content"
+        ],
+        "title": "ImportRequest"
+      },
+      "Meeting": {
+        "properties": {
+          "days": {
+            "items": {
+              "type": "integer",
+              "maximum": 6.0,
+              "minimum": 0.0
+            },
+            "type": "array",
+            "maxItems": 7,
+            "minItems": 1,
+            "title": "Days"
+          },
+          "first": {
+            "type": "string",
+            "format": "date",
+            "title": "First"
+          },
+          "last": {
+            "type": "string",
+            "format": "date",
+            "title": "Last"
+          },
+          "exceptions": {
+            "items": {
+              "type": "string",
+              "format": "date"
+            },
+            "type": "array",
+            "maxItems": 180,
+            "title": "Exceptions"
+          },
+          "campus": {
+            "type": "string",
+            "enum": [
+              "Marietta",
+              "Kennesaw",
+              "Online",
+              "Other",
+              "TBA"
+            ],
+            "title": "Campus"
+          },
+          "start": {
+            "type": "integer",
+            "maximum": 1440.0,
+            "minimum": 0.0,
+            "title": "Start"
+          },
+          "end": {
+            "type": "integer",
+            "maximum": 1440.0,
+            "minimum": 0.0,
+            "title": "End"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "days",
+          "first",
+          "last",
+          "campus",
+          "start",
+          "end"
+        ],
+        "title": "Meeting"
+      },
+      "ObjectiveResult": {
+        "properties": {
+          "metric": {
+            "type": "string",
+            "title": "Metric"
+          },
+          "value": {
+            "type": "integer",
+            "title": "Value"
+          },
+          "bound": {
+            "type": "number",
+            "title": "Bound"
+          },
+          "proven": {
+            "type": "boolean",
+            "title": "Proven"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "metric",
+          "value",
+          "bound",
+          "proven"
+        ],
+        "title": "ObjectiveResult"
+      },
+      "Placement": {
+        "properties": {
+          "attempt": {
+            "$ref": "#/components/schemas/Attempt"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "requirements": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Requirements"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "offering": {
+            "$ref": "#/components/schemas/Availability"
+          },
+          "enrollment": {
+            "$ref": "#/components/schemas/Evidence"
+          },
+          "crn": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Crn"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "attempt",
+          "title",
+          "requirements",
+          "reason",
+          "offering",
+          "enrollment",
+          "crn",
+          "warnings"
+        ],
+        "title": "Placement"
+      },
+      "PlanRequest": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "degree",
+            "title": "Kind",
+            "default": "degree"
+          },
+          "record": {
+            "$ref": "#/components/schemas/AuditRequest"
+          },
+          "settings": {
+            "$ref": "#/components/schemas/PlanSettings"
+          },
+          "snapshot": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SectionSnapshot"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "record"
+        ],
+        "title": "PlanRequest"
+      },
+      "PlanResult": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "optimal",
+              "feasible",
+              "infeasible",
+              "incomplete",
+              "invalid",
+              "timeout",
+              "error"
+            ],
+            "title": "Status"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "version": {
+            "$ref": "#/components/schemas/SolveVersion"
+          },
+          "validated": {
+            "type": "boolean",
+            "title": "Validated",
+            "default": false
+          },
+          "complete_weeks": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Complete Weeks"
+          },
+          "finish": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finish"
+          },
+          "finish_index": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finish Index"
+          },
+          "assignments": {
+            "items": {
+              "$ref": "#/components/schemas/Placement"
+            },
+            "type": "array",
+            "title": "Assignments"
+          },
+          "weeks": {
+            "items": {
+              "$ref": "#/components/schemas/Week"
+            },
+            "type": "array",
+            "title": "Weeks"
+          },
+          "loads": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Loads"
+          },
+          "audit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AuditView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/Check"
+            },
+            "type": "array",
+            "title": "Checks"
+          },
+          "assumptions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Assumptions"
+          },
+          "limits": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limits"
+          },
+          "objectives": {
+            "items": {
+              "$ref": "#/components/schemas/ObjectiveResult"
+            },
+            "type": "array",
+            "title": "Objectives"
+          },
+          "conflicts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Conflicts"
+          },
+          "repairs": {
+            "items": {
+              "$ref": "#/components/schemas/Repair"
+            },
+            "type": "array",
+            "title": "Repairs"
+          },
+          "diagnostic": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Diagnostic"
+          },
+          "solve_seconds": {
+            "type": "number",
+            "title": "Solve Seconds",
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "label",
+          "version"
+        ],
+        "title": "PlanResult"
+      },
+      "PlanSettings": {
+        "properties": {
+          "start": {
+            "type": "string",
+            "title": "Start",
+            "default": "Spring 2027"
+          },
+          "terms": {
+            "type": "integer",
+            "maximum": 21.0,
+            "minimum": 1.0,
+            "title": "Terms",
+            "default": 12
+          },
+          "cap": {
+            "type": "integer",
+            "maximum": 30.0,
+            "minimum": 1.0,
+            "title": "Cap",
+            "default": 18
+          },
+          "summer_cap": {
+            "type": "integer",
+            "maximum": 30.0,
+            "minimum": 1.0,
+            "title": "Summer Cap",
+            "default": 13
+          },
+          "minimum": {
+            "type": "integer",
+            "maximum": 30.0,
+            "minimum": 0.0,
+            "title": "Minimum",
+            "default": 0
+          },
+          "summer": {
+            "type": "boolean",
+            "title": "Summer",
+            "default": true
+          },
+          "caps": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "maxProperties": 21,
+            "title": "Caps"
+          },
+          "blocked": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 21,
+            "title": "Blocked"
+          },
+          "deadline": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deadline"
+          },
+          "objective": {
+            "type": "string",
+            "enum": [
+              "earliest",
+              "balanced",
+              "trips"
+            ],
+            "title": "Objective",
+            "default": "earliest"
+          },
+          "pins": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "maxProperties": 80,
+            "title": "Pins"
+          },
+          "excluded": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "title": "Excluded"
+          },
+          "forbidden": {
+            "items": {
+              "$ref": "#/components/schemas/CourseTerm"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "title": "Forbidden"
+          },
+          "requested": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 80,
+            "title": "Requested"
+          },
+          "assume_offered": {
+            "items": {
+              "$ref": "#/components/schemas/CourseTerm"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "title": "Assume Offered"
+          },
+          "strict_terms": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 21,
+            "title": "Strict Terms"
+          },
+          "waitlist": {
+            "type": "boolean",
+            "title": "Waitlist",
+            "default": false
+          },
+          "allow_unknown": {
+            "type": "boolean",
+            "title": "Allow Unknown",
+            "default": true
+          },
+          "grade": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "F"
+            ],
+            "title": "Grade",
+            "default": "B"
+          },
+          "grades": {
+            "additionalProperties": {
+              "type": "string",
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "F"
+              ]
+            },
+            "type": "object",
+            "maxProperties": 100,
+            "title": "Grades"
+          },
+          "section_locks": {
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_.:-]{1,80}$"
+            },
+            "type": "object",
+            "maxProperties": 100,
+            "title": "Section Locks"
+          },
+          "fixed": {
+            "items": {
+              "$ref": "#/components/schemas/FixedWork"
+            },
+            "type": "array",
+            "maxItems": 60,
+            "title": "Fixed"
+          },
+          "flexible": {
+            "items": {
+              "$ref": "#/components/schemas/FlexibleWork"
+            },
+            "type": "array",
+            "maxItems": 21,
+            "title": "Flexible"
+          },
+          "travel": {
+            "$ref": "#/components/schemas/Travel"
+          },
+          "earliest_start": {
+            "type": "integer",
+            "maximum": 1440.0,
+            "minimum": 0.0,
+            "title": "Earliest Start",
+            "default": 0
+          },
+          "hard_start": {
+            "type": "boolean",
+            "title": "Hard Start",
+            "default": false
+          },
+          "avoid_days": {
+            "items": {
+              "type": "integer",
+              "maximum": 6.0,
+              "minimum": 0.0
+            },
+            "type": "array",
+            "maxItems": 7,
+            "title": "Avoid Days"
+          },
+          "preferred_campus": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Kennesaw",
+                  "Marietta"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preferred Campus"
+          },
+          "preferred_delivery": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "in_person",
+                  "hybrid",
+                  "synchronous",
+                  "asynchronous",
+                  "online",
+                  "unknown"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preferred Delivery"
+          },
+          "avoid_summer": {
+            "type": "boolean",
+            "title": "Avoid Summer",
+            "default": false
+          },
+          "time_limit": {
+            "type": "number",
+            "maximum": 60.0,
+            "minimum": 0.001,
+            "title": "Time Limit",
+            "default": 6
+          },
+          "seed": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "PlanSettings"
+      },
+      "Predicate": {
+        "properties": {
+          "operator": {
+            "type": "string",
+            "enum": [
+              "all_of",
+              "any_of",
+              "prior",
+              "prior_or_same",
+              "same_term",
+              "permission",
+              "standing"
+            ],
+            "title": "Operator"
+          },
+          "children": {
+            "items": {
+              "$ref": "#/components/schemas/Predicate"
+            },
+            "type": "array",
+            "title": "Children"
+          },
+          "course": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Course"
+          },
+          "minimum_grade": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "title": "Minimum Grade",
+            "default": "C"
+          },
+          "hours": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 150.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hours"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "operator"
+        ],
+        "title": "Predicate"
+      },
       "Progress": {
         "properties": {
           "rule": {
@@ -1833,6 +2948,146 @@
           "issues"
         ],
         "title": "Progress"
+      },
+      "Registration": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "credits": {
+            "type": "integer",
+            "maximum": 18.0,
+            "minimum": 1.0,
+            "title": "Credits"
+          },
+          "variable": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Variable"
+          },
+          "permission": {
+            "type": "boolean",
+            "title": "Permission",
+            "default": false
+          },
+          "repeatable": {
+            "type": "boolean",
+            "title": "Repeatable",
+            "default": false
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.:-]{1,80}$",
+            "title": "Id"
+          },
+          "rule": {
+            "$ref": "#/components/schemas/Predicate"
+          },
+          "source_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.:-]{1,80}$",
+            "title": "Source Id"
+          },
+          "locator": {
+            "type": "string",
+            "title": "Locator"
+          },
+          "coverage": {
+            "type": "string",
+            "enum": [
+              "current",
+              "prior_edition",
+              "unconfirmed"
+            ],
+            "title": "Coverage"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "title",
+          "credits",
+          "id",
+          "rule",
+          "source_id",
+          "locator",
+          "coverage"
+        ],
+        "title": "Registration"
+      },
+      "Repair": {
+        "properties": {
+          "change": {
+            "type": "string",
+            "title": "Change"
+          },
+          "finish": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finish"
+          },
+          "settings": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Settings"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "optimal",
+              "feasible",
+              "infeasible",
+              "incomplete",
+              "invalid",
+              "timeout",
+              "error"
+            ],
+            "title": "Status"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "change",
+          "finish",
+          "settings",
+          "status"
+        ],
+        "title": "Repair"
       },
       "ReviewLead": {
         "properties": {
@@ -2004,6 +3259,43 @@
         ],
         "title": "Rule"
       },
+      "Rulebook": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "edition": {
+            "type": "string",
+            "title": "Edition"
+          },
+          "courses": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Registration"
+            },
+            "type": "object",
+            "title": "Courses"
+          },
+          "sources": {
+            "patternProperties": {
+              "^[a-zA-Z0-9_.:-]{1,80}$": {
+                "$ref": "#/components/schemas/Source"
+              }
+            },
+            "type": "object",
+            "title": "Sources"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "version",
+          "edition",
+          "courses",
+          "sources"
+        ],
+        "title": "Rulebook"
+      },
       "SamplePlan": {
         "properties": {
           "summer": {
@@ -2147,6 +3439,212 @@
           "explanation"
         ],
         "title": "SampleResult"
+      },
+      "Section": {
+        "properties": {
+          "term": {
+            "type": "string",
+            "title": "Term"
+          },
+          "course": {
+            "type": "string",
+            "title": "Course"
+          },
+          "crn": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.:-]{1,80}$",
+            "title": "Crn"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "waitlisted",
+              "full",
+              "closed",
+              "canceled",
+              "permission",
+              "unknown"
+            ],
+            "title": "Status"
+          },
+          "delivery": {
+            "type": "string",
+            "enum": [
+              "in_person",
+              "hybrid",
+              "synchronous",
+              "asynchronous",
+              "online",
+              "unknown"
+            ],
+            "title": "Delivery"
+          },
+          "meetings": {
+            "items": {
+              "$ref": "#/components/schemas/Meeting"
+            },
+            "type": "array",
+            "maxItems": 16,
+            "title": "Meetings"
+          },
+          "part_of_term": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Part Of Term",
+            "default": ""
+          },
+          "arranged": {
+            "type": "boolean",
+            "title": "Arranged",
+            "default": false
+          },
+          "links": {
+            "additionalProperties": {
+              "items": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_.:-]{1,80}$"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "maxProperties": 8,
+            "title": "Links"
+          },
+          "credits": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 18.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Credits"
+          },
+          "topic": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Topic",
+            "default": ""
+          },
+          "permission": {
+            "type": "boolean",
+            "title": "Permission",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "term",
+          "course",
+          "crn",
+          "status",
+          "delivery"
+        ],
+        "title": "Section"
+      },
+      "SectionSnapshot": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "maxLength": 240,
+            "minLength": 1,
+            "title": "Source"
+          },
+          "snapshot_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Snapshot Date"
+          },
+          "sections": {
+            "items": {
+              "$ref": "#/components/schemas/Section"
+            },
+            "type": "array",
+            "maxItems": 2500,
+            "title": "Sections"
+          },
+          "coverage": {
+            "items": {
+              "$ref": "#/components/schemas/Coverage"
+            },
+            "type": "array",
+            "maxItems": 500,
+            "title": "Coverage"
+          },
+          "synthetic": {
+            "type": "boolean",
+            "title": "Synthetic",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "snapshot_date"
+        ],
+        "title": "SectionSnapshot"
+      },
+      "SolveVersion": {
+        "properties": {
+          "degree": {
+            "type": "string",
+            "title": "Degree"
+          },
+          "registration": {
+            "type": "string",
+            "title": "Registration"
+          },
+          "forecast": {
+            "type": "string",
+            "title": "Forecast"
+          },
+          "sections": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sections"
+          },
+          "policies": {
+            "type": "string",
+            "title": "Policies"
+          },
+          "solver": {
+            "type": "string",
+            "title": "Solver"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed"
+          },
+          "time_limit": {
+            "type": "number",
+            "title": "Time Limit"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "degree",
+          "registration",
+          "forecast",
+          "sections",
+          "policies",
+          "solver",
+          "seed",
+          "time_limit"
+        ],
+        "title": "SolveVersion"
       },
       "Source": {
         "properties": {
@@ -2309,6 +3807,32 @@
         "title": "Timeline",
         "description": "Complete means all KSU attendance and latest program events through as_of are known."
       },
+      "Travel": {
+        "properties": {
+          "between": {
+            "type": "integer",
+            "maximum": 300.0,
+            "minimum": 0.0,
+            "title": "Between",
+            "default": 0
+          },
+          "local": {
+            "type": "integer",
+            "maximum": 120.0,
+            "minimum": 0.0,
+            "title": "Local",
+            "default": 0
+          },
+          "hard": {
+            "type": "boolean",
+            "title": "Hard",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Travel"
+      },
       "Unused": {
         "properties": {
           "attempt_id": {
@@ -2373,6 +3897,64 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "Week": {
+        "properties": {
+          "term": {
+            "type": "string",
+            "title": "Term"
+          },
+          "sections": {
+            "items": {
+              "$ref": "#/components/schemas/Section"
+            },
+            "type": "array",
+            "title": "Sections"
+          },
+          "fixed": {
+            "items": {
+              "$ref": "#/components/schemas/FixedWork"
+            },
+            "type": "array",
+            "title": "Fixed"
+          },
+          "shifts": {
+            "items": {
+              "$ref": "#/components/schemas/Meeting"
+            },
+            "type": "array",
+            "title": "Shifts"
+          },
+          "campus_days": {
+            "type": "integer",
+            "title": "Campus Days"
+          },
+          "changes": {
+            "type": "integer",
+            "title": "Changes"
+          },
+          "gaps": {
+            "type": "integer",
+            "title": "Gaps"
+          },
+          "travel_shortfall": {
+            "type": "integer",
+            "title": "Travel Shortfall"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "term",
+          "sections",
+          "fixed",
+          "shifts",
+          "campus_days",
+          "changes",
+          "gaps",
+          "travel_shortfall"
+        ],
+        "title": "Week"
       }
     }
   }

@@ -106,6 +106,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/registration": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Enrollment Rules */
+        get: operations["enrollment_rules_registration_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sections/import": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sections */
+        post: operations["sections_sections_import_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -312,6 +346,24 @@ export interface components {
             /** Review */
             review: string[];
         };
+        /** Availability */
+        Availability: {
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "scheduled" | "forecast" | "not_expected" | "unknown" | "assumed";
+            /** Formats */
+            formats?: ("in_person" | "hybrid" | "synchronous" | "asynchronous" | "online" | "unknown")[];
+            /** Complete */
+            complete: boolean;
+            /** Source */
+            source: string;
+            /** Snapshot Date */
+            snapshot_date: string | null;
+            /** Detail */
+            detail: string;
+        };
         /** CatalogComparison */
         CatalogComparison: {
             /**
@@ -459,6 +511,27 @@ export interface components {
              */
             repeatable: boolean;
         };
+        /** CourseTerm */
+        CourseTerm: {
+            /** Course */
+            course: string;
+            /** Term */
+            term: string;
+        };
+        /** Coverage */
+        Coverage: {
+            /** Term */
+            term: string;
+            /** Subject */
+            subject: string;
+            /** Course */
+            course?: string | null;
+            /**
+             * Complete
+             * @default false
+             */
+            complete: boolean;
+        };
         /** Difference */
         Difference: {
             /** Before */
@@ -537,6 +610,84 @@ export interface components {
             label: "Current record" | "Potentially eligible" | "Needs confirmation" | "Hypothetical only";
             /** Reasons */
             reasons: string[];
+        };
+        /** Evidence */
+        Evidence: {
+            /** Rule Id */
+            rule_id: string;
+            /** Course */
+            course: string;
+            /** Term */
+            term: string;
+            /** Qualified */
+            qualified: boolean;
+            /**
+             * Coverage
+             * @enum {string}
+             */
+            coverage: "current" | "prior_edition" | "unconfirmed";
+            /** Condition */
+            condition: string;
+            /** Unmet */
+            unmet: string[];
+            /** Used */
+            used: string[];
+            /** Notes */
+            notes: string[];
+            source: components["schemas"]["Source"] | null;
+        };
+        /** FixedWork */
+        FixedWork: {
+            /** Term */
+            term: string;
+            /**
+             * Label
+             * @default Work
+             */
+            label: string;
+            meeting: components["schemas"]["Meeting"];
+        };
+        /** FlexibleWork */
+        FlexibleWork: {
+            /** Days */
+            days: number[];
+            /**
+             * First
+             * Format: date
+             */
+            first: string;
+            /**
+             * Last
+             * Format: date
+             */
+            last: string;
+            /** Exceptions */
+            exceptions?: string[];
+            /**
+             * Campus
+             * @enum {string}
+             */
+            campus: "Marietta" | "Kennesaw" | "Online" | "Other" | "TBA";
+            /** Term */
+            term: string;
+            /** Earliest */
+            earliest: number;
+            /** Latest */
+            latest: number;
+            /** Target Minutes */
+            target_minutes: number;
+            /** Min Minutes */
+            min_minutes: number;
+            /** Max Minutes */
+            max_minutes: number;
+            /** Max Days */
+            max_days: number;
+            /**
+             * Grid
+             * @default 30
+             * @enum {integer}
+             */
+            grid: 15 | 20 | 30 | 60;
         };
         /** GpaLine */
         GpaLine: {
@@ -638,6 +789,277 @@ export interface components {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
         };
+        /** ImportRequest */
+        ImportRequest: {
+            /**
+             * Format
+             * @enum {string}
+             */
+            format: "csv" | "json";
+            /** Content */
+            content: string;
+        };
+        /** Meeting */
+        Meeting: {
+            /** Days */
+            days: number[];
+            /**
+             * First
+             * Format: date
+             */
+            first: string;
+            /**
+             * Last
+             * Format: date
+             */
+            last: string;
+            /** Exceptions */
+            exceptions?: string[];
+            /**
+             * Campus
+             * @enum {string}
+             */
+            campus: "Marietta" | "Kennesaw" | "Online" | "Other" | "TBA";
+            /** Start */
+            start: number;
+            /** End */
+            end: number;
+        };
+        /** ObjectiveResult */
+        ObjectiveResult: {
+            /** Metric */
+            metric: string;
+            /** Value */
+            value: number;
+            /** Bound */
+            bound: number;
+            /** Proven */
+            proven: boolean;
+        };
+        /** Placement */
+        Placement: {
+            attempt: components["schemas"]["Attempt"];
+            /** Title */
+            title: string;
+            /** Requirements */
+            requirements: string[];
+            /** Reason */
+            reason: string;
+            offering: components["schemas"]["Availability"];
+            enrollment: components["schemas"]["Evidence"];
+            /** Crn */
+            crn: string | null;
+            /** Warnings */
+            warnings: string[];
+        };
+        /** PlanRequest */
+        PlanRequest: {
+            /**
+             * Kind
+             * @default degree
+             * @constant
+             */
+            kind: "degree";
+            record: components["schemas"]["AuditRequest"];
+            settings?: components["schemas"]["PlanSettings"];
+            snapshot?: components["schemas"]["SectionSnapshot"] | null;
+        };
+        /** PlanResult */
+        PlanResult: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "optimal" | "feasible" | "infeasible" | "incomplete" | "invalid" | "timeout" | "error";
+            /** Label */
+            label: string;
+            version: components["schemas"]["SolveVersion"];
+            /**
+             * Validated
+             * @default false
+             */
+            validated: boolean;
+            /** Complete Weeks */
+            complete_weeks?: string[];
+            /** Finish */
+            finish?: string | null;
+            /** Finish Index */
+            finish_index?: number | null;
+            /** Assignments */
+            assignments?: components["schemas"]["Placement"][];
+            /** Weeks */
+            weeks?: components["schemas"]["Week"][];
+            /** Loads */
+            loads?: {
+                [key: string]: number;
+            };
+            audit?: components["schemas"]["AuditView"] | null;
+            /** Checks */
+            checks?: components["schemas"]["Check"][];
+            /** Assumptions */
+            assumptions?: string[];
+            /** Limits */
+            limits?: string[];
+            /** Objectives */
+            objectives?: components["schemas"]["ObjectiveResult"][];
+            /** Conflicts */
+            conflicts?: string[];
+            /** Repairs */
+            repairs?: components["schemas"]["Repair"][];
+            /** Diagnostic */
+            diagnostic?: string | null;
+            /**
+             * Solve Seconds
+             * @default 0
+             */
+            solve_seconds: number;
+        };
+        /** PlanSettings */
+        PlanSettings: {
+            /**
+             * Start
+             * @default Spring 2027
+             */
+            start: string;
+            /**
+             * Terms
+             * @default 12
+             */
+            terms: number;
+            /**
+             * Cap
+             * @default 18
+             */
+            cap: number;
+            /**
+             * Summer Cap
+             * @default 13
+             */
+            summer_cap: number;
+            /**
+             * Minimum
+             * @default 0
+             */
+            minimum: number;
+            /**
+             * Summer
+             * @default true
+             */
+            summer: boolean;
+            /** Caps */
+            caps?: {
+                [key: string]: number;
+            };
+            /** Blocked */
+            blocked?: string[];
+            /** Deadline */
+            deadline?: string | null;
+            /**
+             * Objective
+             * @default earliest
+             * @enum {string}
+             */
+            objective: "earliest" | "balanced" | "trips";
+            /** Pins */
+            pins?: {
+                [key: string]: string;
+            };
+            /** Excluded */
+            excluded?: string[];
+            /** Forbidden */
+            forbidden?: components["schemas"]["CourseTerm"][];
+            /** Requested */
+            requested?: string[];
+            /** Assume Offered */
+            assume_offered?: components["schemas"]["CourseTerm"][];
+            /** Strict Terms */
+            strict_terms?: string[];
+            /**
+             * Waitlist
+             * @default false
+             */
+            waitlist: boolean;
+            /**
+             * Allow Unknown
+             * @default true
+             */
+            allow_unknown: boolean;
+            /**
+             * Grade
+             * @default B
+             * @enum {string}
+             */
+            grade: "A" | "B" | "C" | "D" | "F";
+            /** Grades */
+            grades?: {
+                [key: string]: "A" | "B" | "C" | "D" | "F";
+            };
+            /** Section Locks */
+            section_locks?: {
+                [key: string]: string;
+            };
+            /** Fixed */
+            fixed?: components["schemas"]["FixedWork"][];
+            /** Flexible */
+            flexible?: components["schemas"]["FlexibleWork"][];
+            travel?: components["schemas"]["Travel"];
+            /**
+             * Earliest Start
+             * @default 0
+             */
+            earliest_start: number;
+            /**
+             * Hard Start
+             * @default false
+             */
+            hard_start: boolean;
+            /** Avoid Days */
+            avoid_days?: number[];
+            /** Preferred Campus */
+            preferred_campus?: ("Kennesaw" | "Marietta") | null;
+            /** Preferred Delivery */
+            preferred_delivery?: ("in_person" | "hybrid" | "synchronous" | "asynchronous" | "online" | "unknown") | null;
+            /**
+             * Avoid Summer
+             * @default false
+             */
+            avoid_summer: boolean;
+            /**
+             * Time Limit
+             * @default 6
+             */
+            time_limit: number;
+            /**
+             * Seed
+             * @default 0
+             */
+            seed: number;
+        };
+        /** Predicate */
+        Predicate: {
+            /**
+             * Operator
+             * @enum {string}
+             */
+            operator: "all_of" | "any_of" | "prior" | "prior_or_same" | "same_term" | "permission" | "standing";
+            /** Children */
+            children?: components["schemas"]["Predicate"][];
+            /** Course */
+            course?: string | null;
+            /**
+             * Minimum Grade
+             * @default C
+             * @enum {string}
+             */
+            minimum_grade: "A" | "B" | "C" | "D";
+            /** Hours */
+            hours?: number | null;
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+        };
         /** Progress */
         Progress: {
             rule: components["schemas"]["Rule"];
@@ -654,6 +1076,60 @@ export interface components {
             evidence: components["schemas"]["Allocation"][];
             /** Issues */
             issues: string[];
+        };
+        /** Registration */
+        Registration: {
+            /** Code */
+            code: string;
+            /** Title */
+            title: string;
+            /** Credits */
+            credits: number;
+            /** Variable */
+            variable?: number[];
+            /**
+             * Permission
+             * @default false
+             */
+            permission: boolean;
+            /**
+             * Repeatable
+             * @default false
+             */
+            repeatable: boolean;
+            /** Id */
+            id: string;
+            rule: components["schemas"]["Predicate"];
+            /** Source Id */
+            source_id: string;
+            /** Locator */
+            locator: string;
+            /**
+             * Coverage
+             * @enum {string}
+             */
+            coverage: "current" | "prior_edition" | "unconfirmed";
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+        };
+        /** Repair */
+        Repair: {
+            /** Change */
+            change: string;
+            /** Finish */
+            finish: string | null;
+            /** Settings */
+            settings: {
+                [key: string]: string | number | boolean | null;
+            };
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "optimal" | "feasible" | "infeasible" | "incomplete" | "invalid" | "timeout" | "error";
         };
         /** ReviewLead */
         ReviewLead: {
@@ -710,6 +1186,21 @@ export interface components {
             source_id: string;
             /** Locator */
             locator: string;
+        };
+        /** Rulebook */
+        Rulebook: {
+            /** Version */
+            version: string;
+            /** Edition */
+            edition: string;
+            /** Courses */
+            courses: {
+                [key: string]: components["schemas"]["Registration"];
+            };
+            /** Sources */
+            sources: {
+                [key: string]: components["schemas"]["Source"];
+            };
         };
         /** SamplePlan */
         SamplePlan: {
@@ -772,6 +1263,91 @@ export interface components {
              */
             fixture_version: string;
         };
+        /** Section */
+        Section: {
+            /** Term */
+            term: string;
+            /** Course */
+            course: string;
+            /** Crn */
+            crn: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "open" | "waitlisted" | "full" | "closed" | "canceled" | "permission" | "unknown";
+            /**
+             * Delivery
+             * @enum {string}
+             */
+            delivery: "in_person" | "hybrid" | "synchronous" | "asynchronous" | "online" | "unknown";
+            /** Meetings */
+            meetings?: components["schemas"]["Meeting"][];
+            /**
+             * Part Of Term
+             * @default
+             */
+            part_of_term: string;
+            /**
+             * Arranged
+             * @default false
+             */
+            arranged: boolean;
+            /** Links */
+            links?: {
+                [key: string]: string[];
+            };
+            /** Credits */
+            credits?: number | null;
+            /**
+             * Topic
+             * @default
+             */
+            topic: string;
+            /**
+             * Permission
+             * @default false
+             */
+            permission: boolean;
+        };
+        /** SectionSnapshot */
+        SectionSnapshot: {
+            /** Source */
+            source: string;
+            /**
+             * Snapshot Date
+             * Format: date
+             */
+            snapshot_date: string;
+            /** Sections */
+            sections?: components["schemas"]["Section"][];
+            /** Coverage */
+            coverage?: components["schemas"]["Coverage"][];
+            /**
+             * Synthetic
+             * @default false
+             */
+            synthetic: boolean;
+        };
+        /** SolveVersion */
+        SolveVersion: {
+            /** Degree */
+            degree: string;
+            /** Registration */
+            registration: string;
+            /** Forecast */
+            forecast: string;
+            /** Sections */
+            sections: string | null;
+            /** Policies */
+            policies: string;
+            /** Solver */
+            solver: string;
+            /** Seed */
+            seed: number;
+            /** Time Limit */
+            time_limit: number;
+        };
         /** Source */
         Source: {
             /** Source Id */
@@ -828,6 +1404,24 @@ export interface components {
              */
             terminated: boolean | null;
         };
+        /** Travel */
+        Travel: {
+            /**
+             * Between
+             * @default 0
+             */
+            between: number;
+            /**
+             * Local
+             * @default 0
+             */
+            local: number;
+            /**
+             * Hard
+             * @default true
+             */
+            hard: boolean;
+        };
         /** Unused */
         Unused: {
             /** Attempt Id */
@@ -849,6 +1443,25 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /** Week */
+        Week: {
+            /** Term */
+            term: string;
+            /** Sections */
+            sections: components["schemas"]["Section"][];
+            /** Fixed */
+            fixed: components["schemas"]["FixedWork"][];
+            /** Shifts */
+            shifts: components["schemas"]["Meeting"][];
+            /** Campus Days */
+            campus_days: number;
+            /** Changes */
+            changes: number;
+            /** Gaps */
+            gaps: number;
+            /** Travel Shortfall */
+            travel_shortfall: number;
         };
     };
     responses: never;
@@ -1018,7 +1631,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["SamplePlan"];
+                "application/json": components["schemas"]["SamplePlan"] | components["schemas"]["PlanRequest"];
             };
         };
         responses: {
@@ -1028,7 +1641,60 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["SampleResult"];
+                    "application/json": components["schemas"]["SampleResult"] | components["schemas"]["PlanResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    enrollment_rules_registration_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Rulebook"];
+                };
+            };
+        };
+    };
+    sections_sections_import_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SectionSnapshot"];
                 };
             };
             /** @description Validation Error */

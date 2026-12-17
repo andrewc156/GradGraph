@@ -9,7 +9,10 @@ from .audit import AuditRequest, audit
 from .comparison import CatalogComparison, compare_catalogs
 from .gpa import GpaRequest, compute_gpa
 from .library import library
+from .offerings import ImportRequest, import_sections
 from .sample import SampleRequest, solve_sample
+from .scenario import PlanRequest
+from .solve import solve_plan
 
 
 def run(command: str, data: dict):
@@ -21,6 +24,10 @@ def run(command: str, data: dict):
         return compare_catalogs(CatalogComparison.model_validate(data)).model_dump(mode="json")
     if command == "gpa":
         return compute_gpa(GpaRequest.model_validate(data)).model_dump(mode="json")
+    if command == "plans" and data.get("kind") != "sample":
+        return solve_plan(PlanRequest.model_validate(data)).model_dump(mode="json")
+    if command == "sections":
+        return import_sections(ImportRequest.model_validate(data)).model_dump(mode="json")
     if data.get("kind") == "sample":
         data = {k: v for k, v in data.items() if k != "kind"}
     return solve_sample(SampleRequest.model_validate(data)).model_dump(mode="json")
@@ -28,7 +35,9 @@ def run(command: str, data: dict):
 
 def main():
     parser = argparse.ArgumentParser(prog="gradgraph")
-    parser.add_argument("command", choices=["sample", "catalogs", "audit", "gpa", "compare"])
+    parser.add_argument(
+        "command", choices=["sample", "plans", "sections", "catalogs", "audit", "gpa", "compare"]
+    )
     parser.add_argument("input", nargs="?", type=Path)
     args = parser.parse_args()
     try:

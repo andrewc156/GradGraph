@@ -1,0 +1,221 @@
+"""A single enrollment, allocation, section and work model."""
+
+from collections import defaultdict
+
+from ortools.sat.python import cp_model
+
+from .allocation import AllocationModel
+from .domain import Domain
+from .enrollment import permitted
+from .planning_data import attempts_so_far
+from .predicates import EnrollmentModel
+from .records import POINTS
+from .scenario import PlanRequest, credit_limit
+from .section_model import SectionModel
+
+
+class PlanningModel:
+    def __init__(
+        self, req: PlanRequest, data: Domain, window: tuple[int, int] | None = None, explain=False
+    ):
+        self.model = model = cp_model.CpModel()
+        self.labels = {}
+        self.flags = {}
+        self.explain = explain
+        self.request = req
+        self.data = data
+        prefs = req.settings
+        terms = prefs.calendar
+        start, end = window or (0, len(terms))
+        self.placements = {}
+        self.selected = {}
+        by_code = defaultdict(list)
+        term_codes = defaultdict(list)
+        loads = defaultdict(list)
+        by_identity = defaultdict(list)
+        self.finish = model.new_int_var(start, end, "finish")
+        self.active = []
+        for opt in data.options:
+            row, code = opt.row, opt.code
+            present = model.new_bool_var("selected." + row.id)
+            self.selected[row.id] = present
+            by_code[code].append(present)
+            by_identity[row.key].append(present)
+            placements = {}
+            attempts = attempts_so_far(data.earlier, code)
+            for i, term in enumerate(terms):
+                if opt.fixed and term != row.term:
+                    continue
+                if i >= end:
+                    continue
+                if opt.entry.permission and not permitted(
+                    req.record.approvals, "permission", code, term, row.topic, opt.entry.id
+                ):
+                    continue
+                if (
+                    attempts >= 2
+                    and not any(
+                        a.id == row.id and a.status == "in_progress" for a in req.record.attempts
+                    )
+                    and not row.repeatable
+                    and not permitted(req.record.approvals, "repeat", code, term, row.topic)
+                ):
+                    continue
+                x = model.new_bool_var(f"{row.id}@{i}")
+                placements[i] = x
+                loads[i].append(x * row.credits)
+                term_codes[code, i].append(x)
+                if any(block.course == code and block.term == term for block in prefs.forbidden):
+                    model.add(x == 0).only_enforce_if(
+                        self.assumption("Excluded placement for " + code)
+                    )
+            self.placements[row.id] = placements
+            model.add(sum(placements.values()) == present)
+            if code in prefs.excluded:
+                model.add(present == 0).only_enforce_if(self.assumption("Excluded " + code))
+            if opt.fixed:
+                model.add(present == 1)
+        for slots in by_identity.values():
+            model.add_at_most_one(slots)
+        for slots in term_codes.values():
+            model.add_at_most_one(slots)
+        for course, term in prefs.pins.items():
+            model.add(sum(term_codes[course, terms.index(term)]) == 1).only_enforce_if(
+                self.assumption(f"Keep {course} in {term}")
+            )
+        for course in prefs.requested:
+            model.add(sum(by_code[course]) >= 1).only_enforce_if(
+                self.assumption("Include " + course)
+            )
+
+        self.loads = []
+        for i, term in enumerate(terms):
+            load = model.new_int_var(0, 30, "load")
+            self.loads.append(load)
+            model.add(load == sum(loads[i]))
+            active = model.new_bool_var("active")
+            self.active.append(active)
+            model.add(load >= 1).only_enforce_if(active)
+            model.add(load == 0).only_enforce_if(~active)
+            cap = credit_limit(req, term)
+            model.add(load <= cap).only_enforce_if(self.assumption(f"{term} cap of {cap}"))
+            if prefs.minimum:
+                model.add(load >= prefs.minimum).only_enforce_if(
+                    [active, self.assumption("Active-term minimum")]
+                )
+        model.add_max_equality(self.finish, [(i + 1) * x for i, x in enumerate(self.active)])
+        if prefs.deadline:
+            model.add(self.finish <= terms.index(prefs.deadline) + 1).only_enforce_if(
+                self.assumption("Finish by " + prefs.deadline)
+            )
+
+        self.enrollment = EnrollmentModel(model, req, data, self.placements)
+        self.sections = SectionModel(model, req, data, self.placements, self.assumption)
+        self._credits(terms[end - 1] if end else req.record.as_of)
+        self._objectives()
+
+    def assumption(self, label):
+        if label not in self.flags:
+            if self.explain:
+                flag = self.model.new_bool_var("user")
+                self.model.add_assumption(flag)
+                self.labels[flag.index] = label
+            else:
+                flag = self.model.new_constant(1)
+            self.flags[label] = flag
+        return self.flags[label]
+
+    def _credits(self, as_of):
+        model, data, req = self.model, self.data, self.request
+        prefs = req.settings
+        earlier = {a.key: a for a in data.earned}
+        keys = {a.course for a in data.earned}
+        replacement = defaultdict(list)
+        earning = {}
+        future = []
+        for opt in data.options:
+            row = opt.row
+            if not row.earned:
+                continue
+            past = earlier.get(row.key)
+            if past and POINTS.get(past.grade, 0) > POINTS.get(row.grade, 0):
+                continue
+            earning[row.id] = self.selected[row.id]
+            future.append(row)
+            if past:
+                replacement[past.id].append(self.selected[row.id])
+        for row in data.earned:
+            if row.id in replacement:
+                stays = model.new_bool_var("prior_credit")
+                model.add(stays + sum(replacement[row.id]) == 1)
+                earning[row.id] = stays
+        for a, b in data.degree.exclusions:
+            a_base, b_base = a.removesuffix("L"), b.removesuffix("L")
+            if a != a_base:
+                continue
+            left = {a_base, a_base + "L"}
+            right = {b_base, b_base + "L"}
+            branch = model.new_bool_var("physics_track")
+            if keys & left:
+                model.add(branch == 1)
+            if keys & right:
+                model.add(branch == 0)
+            for option in data.options:
+                if option.code in left | right:
+                    model.add(branch == int(option.code in left)).only_enforce_if(
+                        self.selected[option.row.id]
+                    )
+        eligible = data.earned + future
+        req_at_finish = req.record.model_copy(update={"as_of": as_of})
+        allocation = AllocationModel(
+            model, req_at_finish, data.degree, eligible, earning, require_all=True
+        )
+        self.allocation = allocation
+        model.add(sum(allocation.major) >= 21)
+
+        def quantity(condition):
+            return sum(r.credits * earning.get(r.id, 1) for r in eligible if condition(r))
+
+        model.add(quantity(lambda r: r.level >= 3000) >= 39)
+        model.add(quantity(lambda r: r.resident and r.grade not in {"K", "T", "EX"}) >= 30)
+        model.add(quantity(lambda r: True) >= 120)
+        for opt in data.options:
+            row = opt.row
+            if opt.fixed or opt.code in prefs.pins or opt.code in prefs.requested:
+                continue
+            uses = allocation.consumed[row.id] + self.enrollment.support[row.id]
+            if prefs.minimum:
+                for i, x in self.placements[row.id].items():
+                    needed = model.new_bool_var("load_support")
+                    model.add(needed <= x)
+                    model.add(self.loads[i] - row.credits < prefs.minimum).only_enforce_if(needed)
+                    uses.append(needed)
+            model.add(self.selected[row.id] <= sum(uses))
+        # Tight lower bound on remaining hours also improves proof on a full first-year record.
+        model.add(sum(self.loads) >= 120 - sum(r.credits for r in data.earned))
+
+    def _objectives(self):
+        model = self.model
+        prefs = self.request.settings
+        section = self.sections
+        self.peak = model.new_int_var(0, 30, "peak")
+        model.add_max_equality(self.peak, self.loads)
+        summer = sum(
+            x for t, x in zip(prefs.calendar, self.active, strict=True) if t.startswith("Summer")
+        )
+        soft = sum(section.penalty) + section.travel + int(prefs.avoid_summer) * summer
+        priorities = {
+            "finish": self.finish,
+            "enrolled_hours": sum(self.loads),
+            "preference_cost": soft,
+            "peak": self.peak,
+            "idle_minutes": section.gaps,
+            "campus_days": section.campus_days,
+            "campus_changes": section.changes,
+        }
+        first = {
+            "earliest": ["finish"],
+            "balanced": ["peak"],
+            "trips": ["campus_days", "campus_changes"],
+        }[prefs.objective]
+        self.objectives = {key: priorities[key] for key in dict.fromkeys([*first, *priorities])}

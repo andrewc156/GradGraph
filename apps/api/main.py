@@ -9,9 +9,15 @@ from fastapi.staticfiles import StaticFiles
 from packages.planner.audit import AuditRequest, AuditResult, audit
 from packages.planner.catalog import Edition, catalog
 from packages.planner.comparison import CatalogComparison, ComparisonResult, compare_catalogs
+from packages.planner.enrollment import Rulebook, rulebook
 from packages.planner.gpa import GpaRequest, GpaResult, compute_gpa
 from packages.planner.library import CatalogSummary, library
+from packages.planner.offerings import ImportRequest, import_sections
+from packages.planner.outcome import PlanResult
 from packages.planner.sample import SampleRequest, SampleResult, solve_sample
+from packages.planner.scenario import PlanRequest
+from packages.planner.schedule import SectionSnapshot
+from packages.planner.solve import solve_plan
 
 
 class SamplePlan(SampleRequest):
@@ -80,8 +86,20 @@ def grades(request: GpaRequest) -> GpaResult:
 
 
 @app.post("/plans")
-def plans(request: SamplePlan) -> SampleResult:
-    return solve_sample(request)
+def plans(request: SamplePlan | PlanRequest) -> SampleResult | PlanResult:
+    if isinstance(request, SamplePlan):
+        return solve_sample(request)
+    return solve_plan(request)
+
+
+@app.get("/registration")
+def enrollment_rules() -> Rulebook:
+    return rulebook()
+
+
+@app.post("/sections/import")
+def sections(request: ImportRequest) -> SectionSnapshot:
+    return import_sections(request)
 
 
 web = Path(__file__).resolve().parents[1] / "web" / "dist"

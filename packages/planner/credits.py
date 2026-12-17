@@ -112,3 +112,22 @@ def waived(request: AuditRequest, rule: Rule) -> bool:
         ex.kind == "waiver" and ex.rule == rule.id and ex.active(request.as_of)
         for ex in request.approvals
     )
+
+
+def requirements(request: AuditRequest, edition: Edition) -> list[Rule]:
+    rules = edition.requirements(request.branch)
+    replacements = [
+        Rule(
+            id="minimum." + rule.id,
+            group="free",
+            title=f"Hours toward 120 after waiver of {rule.title}",
+            hours=rule.hours,
+            operator="credits_from",
+            grade="D",
+            source_id=rule.source_id,
+            locator="Program total / 120 hours",
+        )
+        for rule in rules
+        if waived(request, rule)
+    ]
+    return rules + replacements

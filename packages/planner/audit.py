@@ -138,6 +138,10 @@ def allocate(req: AuditRequest) -> AuditView:
         )
     else:
         review.append("Allocation did not finish. No credit recommendation is available.")
+    return ledger_view(req, progress, state, rows, gpa, review)
+
+
+def ledger_view(req, progress, state, rows, gpa, review) -> AuditView:
     applied = Counter()
     for item in progress:
         for allocation_row in item.evidence:

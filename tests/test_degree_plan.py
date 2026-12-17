@@ -1,0 +1,276 @@
+"""Public scenario tests use individual posted credits and independently replay the result."""
+
+import json
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+from pydantic import ValidationError
+
+from apps.api.main import app
+from fixtures.transcripts import passing_record
+from packages.planner.__main__ import run
+from packages.planner.plan_check import check_plan
+from packages.planner.records import Approval, Attempt
+from packages.planner.scenario import PlanRequest
+from packages.planner.solve import solve_plan
+
+
+def demo(**settings):
+    payload = json.loads(Path("fixtures/degree.json").read_text())
+    payload["settings"].update(settings)
+    return PlanRequest.model_validate(payload)
+
+
+def near(*missing, **settings):
+    record = passing_record("2026-2027")
+    record.attempts = [a for a in record.attempts if a.course not in missing]
+    return PlanRequest(record=record, settings={"start": "Fall 2030", "terms": 3, **settings})
+
+
+def proof(req):
+    result = solve_plan(req, repairs=False)
+    assert result.validated, (result.status, result.diagnostic, result.conflicts)
+    assert result.audit.validated and result.audit.applied == 120
+    assert not check_plan(req, result.model_dump(mode="json"))
+    return result
+
+
+def terms(result):
+    return {item.attempt.course: item.attempt.term for item in result.assignments}
+
+
+def test_full_profile_around_work_and_timed_sections():
+    req = demo()
+    assert sum(x.credits for x in req.record.attempts) == 93
+    result = proof(req)
+    assert result.status == "optimal"
+    assert result.label == "Earliest under these assumptions"
+    assert result.finish == "Fall 2027"
+    assert result.complete_weeks == ["Spring 2027"]
+    assert result.loads == dict(zip(req.settings.calendar, [3, 12, 12, 0], strict=True))
+    assert result.assignments[0].crn == "SYN-01"
+    assert result.assignments[0].offering.state == "scheduled"
+    assert all(x.crn is None for x in result.assignments[1:])
+    assert terms(result)["CS 3502"] == "Summer 2027"
+    assert terms(result)["CS 4850"] == "Fall 2027"
+    assert all(stage.proven for stage in result.objectives)
+    assert all(item.reason for item in result.assignments)
+    assert all(row.status == "completed" for row in req.record.attempts)
+
+
+def test_real_deadline_infeasible_and_repairs_are_proven():
+    req = demo(hard_start=True, deadline="Fall 2027")
+    before = req.model_dump()
+    failure = solve_plan(req)
+    assert failure.status == "infeasible"
+    assert not failure.validated and not failure.assignments
+    assert "Hard start-time limit" in failure.conflicts
+    assert {repair.finish for repair in failure.repairs} == {"Spring 2028", "Fall 2027"}
+    for repair in failure.repairs:
+        assert proof(demo(**(before["settings"] | repair.settings))).finish == repair.finish
+    assert req.model_dump() == before
+
+
+def test_changing_only_work_changes_section_and_finish():
+    hard = demo(hard_start=True)
+    result = proof(hard)
+    assert terms(result)["CS 3305"] == "Summer 2027"
+    assert terms(result)["CS 3502"] == "Fall 2027"
+    assert terms(result)["CS 4850"] == "Spring 2028"
+    assert not result.complete_weeks
+    no_job = proof(demo(hard_start=True, fixed=[]))
+    assert no_job.assignments[0].crn == "SYN-02" and no_job.finish == "Fall 2027"
+
+
+def test_disallowed_sections_and_explicit_waitlist_are_distinct():
+    req = demo(strict_terms=[], pins={"CS 3305": "Spring 2027"})
+    req.snapshot.sections[0].status = "waitlisted"
+    assert solve_plan(req, repairs=False).status == "infeasible"
+    req.settings.waitlist = True
+    result = proof(req)
+    assert result.assignments[0].crn == "SYN-01"
+    assert result.complete_weeks == []
+    assert "waitlisted" in " ".join(result.assignments[0].warnings)
+
+
+def test_lock_checks_section_identity_and_work():
+    pinned = {"CS 3305": "Spring 2027"}
+    with pytest.raises(ValidationError, match="No matching section"):
+        demo(pins=pinned, section_locks={"CS 3305": "X"})
+    req = demo(pins=pinned, section_locks={"CS 3305": "SYN-02"})
+    result = solve_plan(req, repairs=False)
+    assert result.status == "infeasible" and "Section lock for CS 3305" in result.conflicts
+
+
+def test_strict_evidence_missing_is_inconclusive():
+    req = near("CS 4850", terms=1, strict_terms=["Fall 2030"])
+    result = solve_plan(req, repairs=False)
+    assert result.status == "incomplete" and not result.validated
+    assert any("schedule" in item for item in result.limits)
+    req.settings.strict_terms = []
+    plan = proof(req)
+    assert plan.assignments[0].offering.state == "unknown" and not plan.complete_weeks
+
+
+def test_elective_identity_and_course_credit_are_separate():
+    result = proof(near("CS 4504", "CS 3502", terms=1))
+    assert set(terms(result)) == {"CS 3502", "CS 4504"}
+    assert terms(result)["CS 4504"] == terms(result)["CS 3502"]
+    strict = near("CS 4850", "CS 3502", terms=1)
+    assert solve_plan(strict, repairs=False).status == "infeasible"
+
+
+def test_zero_is_a_proven_finish_with_no_placements():
+    result = proof(near())
+    assert result.status == "optimal" and result.finish is None and result.finish_index is None
+    assert not result.assignments and not sum(result.loads.values())
+
+
+def test_repeat_when_course_grade_exceeds_the_degree_minimum():
+    req = near("CS 3622")
+    next(a for a in req.record.attempts if a.course == "CSE 1322L").grade = "C"
+    result = proof(req)
+    assert terms(result) == {"CSE 1322L": "Fall 2030", "CS 3622": "Spring 2031"}
+    assert sum(result.loads.values()) == 4
+    assert result.audit.earned == 120
+    assert "CSE 1322L" in result.assignments[-1].enrollment.used
+
+
+def test_withdrawal_counts_before_third_enrollment_and_permission_has_an_end():
+    req = near("CS 4850")
+    req.record.attempts.extend(
+        [
+            Attempt(id=f"x{i}", course="CS 4850", credits=3, term=term, grade=g)
+            for i, (term, g) in enumerate([("Fall 2029", "W"), ("Spring 2030", "F")])
+        ]
+    )
+    assert solve_plan(req, repairs=False).status == "infeasible"
+    req.record.approvals.append(
+        Approval(
+            kind="repeat",
+            courses=["CS 4850"],
+            status="documented",
+            evidence="Synthetic approval",
+            start="Spring 2031",
+            until="Spring 2031",
+        )
+    )
+    assert proof(req).finish == "Spring 2031"
+
+
+def test_dated_approval_applies_at_finish_and_never_invents_credit():
+    req = near("CS 4850", terms=3, excluded=["CS 4850"])
+    req.record.attempts.append(
+        Attempt(id="external", course="CS 3999", term="Fall 2029", credits=3, grade="B")
+    )
+    ex = Approval(
+        kind="degree",
+        courses=["CS 3999"],
+        substitutes_for=["CS 4850"],
+        status="documented",
+        evidence="Synthetic ruling",
+        until=req.record.as_of,
+    )
+    req.record.approvals.append(ex)
+    assert not proof(req).assignments
+    req.settings.requested = ["POLS 2401"]
+    assert solve_plan(req, repairs=False).status == "infeasible"
+    ex.until = "Spring 2031"
+    ex.start = "Spring 2031"
+    assert proof(req).finish == "Spring 2031"
+
+
+def test_unknown_request_needs_evidence():
+    result = solve_plan(near("CS 4850", requested=["ZZ 4000"]), repairs=False)
+    assert result.status == "incomplete"
+    assert "ZZ 4000" in " ".join(result.limits)
+
+
+@pytest.mark.parametrize("setting", [{"minimum": 6}, {"requested": ["HIST 2112"]}])
+def test_explicit_reason_for_extra_work(setting):
+    result = proof(near("CS 4850", **setting))
+    assert sum(result.loads.values()) == 6
+    assert all(a.reason for a in result.assignments)
+
+
+def test_first_year_joint_allocation_covers_prerequisites_and_calendar():
+    req = PlanRequest(record={}, settings={"time_limit": 12})
+    result = proof(req)
+    assert result.finish_index >= 7
+    assert sum(result.loads.values()) >= 120
+    assert terms(result)["CSE 1321"] == terms(result)["CSE 1321L"]
+    assert terms(result)["CSE 1322"] == terms(result)["CSE 1322L"]
+    assert all(
+        load <= (13 if term.startswith("Summer") else 18) for term, load in result.loads.items()
+    )
+    assert len({p.attempt.key for p in result.assignments}) == len(result.assignments)
+
+
+def test_no_incumbent_is_not_infeasible():
+    result = solve_plan(PlanRequest(record={}, settings={"time_limit": 0.001}))
+    assert result.status == "timeout" and not result.assignments and not result.validated
+
+
+def test_all_objectives_are_recomputed_after_serialization():
+    req = demo(objective="balanced", deadline="Spring 2028")
+    result = proof(req)
+    assert result.objectives[0].metric == "peak" and max(result.loads.values()) == 9
+    assert result.finish == "Spring 2028"
+    fewer = proof(demo(objective="trips", deadline="Spring 2028"))
+    assert fewer.objectives[0].metric == "campus_days"
+    assert fewer.objectives[0].value == 2
+    assert fewer.label == "Fewest campus days within the deadline"
+
+
+def test_api_and_cli_share_the_projection_and_import_contract():
+    client = TestClient(app)
+    request = demo().model_dump(mode="json")
+    response = client.post("/plans", json=request)
+    assert response.status_code == 200
+    result = response.json()
+    cli = run("plans", request)
+    assert result.pop("solve_seconds") > 0 and cli.pop("solve_seconds") > 0
+    assert cli == result
+    assert client.get("/registration").json()["version"] == result["version"]["registration"]
+    sections = {"format": "json", "content": Path("fixtures/sections.json").read_text()}
+    assert client.post("/sections/import", json=sections).json() == run("sections", sections)
+    request["settings"]["start"] = "Fall 2024"
+    assert client.post("/plans", json=request).status_code == 422
+
+
+def test_independent_replay_refuses_silent_changes():
+    req = demo()
+    result = proof(req)
+    for keys, value in [
+        (["assignments", 0, "attempt", "grade"], "A"),
+        (["assignments", 0, "attempt", "status"], "completed"),
+        (["assignments", 0, "attempt", "term"], "Spring 2028"),
+        (["assignments", 0, "requirements"], []),
+        (["assignments", 0, "enrollment", "used"], []),
+        (["assignments", 0, "offering", "state"], "unknown"),
+        (["weeks", 0, "sections", 0, "meetings", 0, "days"], [1, 3]),
+        (["weeks", 0, "fixed"], []),
+        (["audit", "applied"], 121),
+        (["audit", "progress", 0, "evidence", 0, "hours"], 9),
+        (["objectives", 0, "value"], 0),
+        (["checks"], []),
+        (["version", "forecast"], "stale"),
+        (["complete_weeks"], req.settings.calendar),
+    ]:
+        witness = result.model_dump(mode="json")
+        target = witness
+        for key in keys[:-1]:
+            target = target[key]
+        target[keys[-1]] = value
+        assert check_plan(req, witness), keys
+
+
+def test_fail_closed_diagnostic_has_no_user_input(monkeypatch):
+    req = near("CS 4850")
+    req.record.attempts[0].evidence = "PRIVATE_TEST_MARKER"
+    monkeypatch.setattr("packages.planner.solve.check_plan", lambda *_: ["PRIVATE_TEST_MARKER"])
+    result = solve_plan(req)
+    assert result.status == "error" and result.diagnostic
+    assert "PRIVATE_TEST_MARKER" not in result.model_dump_json()
+    assert not result.assignments and not result.weeks and not result.audit

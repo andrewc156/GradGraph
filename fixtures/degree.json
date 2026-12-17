@@ -1,0 +1,348 @@
+{
+  "kind": "degree",
+  "record": {
+    "year": "2026-2027",
+    "branch": "general",
+    "as_of": "Fall 2026",
+    "attempts": [
+      {
+        "id": "a1",
+        "course": "ENGL 1101",
+        "term": "Fall 2022",
+        "grade": "B",
+        "credits": 3
+      },
+      {
+        "id": "a2",
+        "course": "MATH 1113",
+        "term": "Fall 2022",
+        "grade": "A",
+        "credits": 3
+      },
+      {
+        "id": "a3",
+        "course": "CSE 1321",
+        "term": "Fall 2022",
+        "grade": "B",
+        "credits": 3
+      },
+      {
+        "id": "a4",
+        "course": "CSE 1321L",
+        "term": "Fall 2022",
+        "grade": "A",
+        "credits": 1
+      },
+      {
+        "id": "a5",
+        "course": "POLS 1101",
+        "term": "Fall 2022",
+        "grade": "C",
+        "credits": 3
+      },
+      {
+        "id": "a6",
+        "course": "ECON 1000",
+        "term": "Fall 2022",
+        "grade": "B",
+        "credits": 2
+      },
+      {
+        "id": "b1",
+        "course": "ENGL 1102",
+        "term": "Spring 2023",
+        "grade": "B",
+        "credits": 3
+      },
+      {
+        "id": "b2",
+        "course": "MATH 1190",
+        "term": "Spring 2023",
+        "grade": "A",
+        "credits": 4
+      },
+      {
+        "id": "b3",
+        "course": "CSE 1322",
+        "term": "Spring 2023",
+        "grade": "B",
+        "credits": 3
+      },
+      {
+        "id": "b4",
+        "course": "CSE 1322L",
+        "term": "Spring 2023",
+        "grade": "B",
+        "credits": 1
+      },
+      {
+        "id": "b5",
+        "course": "HIST 2111",
+        "term": "Spring 2023",
+        "grade": "B",
+        "credits": 3
+      },
+      {
+        "id": "c1",
+        "course": "MATH 2345",
+        "term": "Summer 2023",
+        "grade": "A",
+        "credits": 3
+      },
+      {
+        "id": "c2",
+        "course": "COMM 1100",
+        "term": "Summer 2023",
+        "grade": "A",
+        "credits": 3
+      },
+      {
+        "id": "d1",
+        "course": "MATH 2202",
+        "term": "Fall 2023",
+        "grade": "B",
+        "credits": 4
+      },
+      {
+        "id": "d3",
+        "course": "CS 3503",
+        "term": "Fall 2023",
+        "grade": "A",
+        "credits": 3
+      },
+      {
+        "id": "d4",
+        "course": "BIOL 1107",
+        "term": "Fall 2023",
+        "grade": "C",
+        "credits": 3
+      },
+      {
+        "id": "d5",
+        "course": "BIOL 1107L",
+        "term": "Fall 2023",
+        "grade": "C",
+        "credits": 1
+      },
+      {
+        "id": "e1",
+        "course": "BIOL 1108",
+        "term": "Spring 2024",
+        "grade": "B",
+        "credits": 3
+      },
+      {
+        "id": "e2",
+        "course": "BIOL 1108L",
+        "term": "Spring 2024",
+        "grade": "A",
+        "credits": 1
+      },
+      {
+        "id": "e4",
+        "course": "SWE 3313",
+        "term": "Spring 2024",
+        "grade": "B",
+        "credits": 3
+      },
+      {
+        "id": "e5",
+        "course": "CS 3410",
+        "term": "Spring 2024",
+        "grade": "B",
+        "credits": 3
+      },
+      {
+        "id": "e6",
+        "course": "TCOM 2010",
+        "term": "Spring 2024",
+        "grade": "B",
+        "credits": 3
+      },
+      {
+        "id": "f1",
+        "course": "HIST 1111",
+        "term": "Summer 2024",
+        "grade": "B",
+        "credits": 3
+      },
+      {
+        "id": "f2",
+        "course": "ART 1107",
+        "term": "Summer 2024",
+        "grade": "B",
+        "credits": 3
+      },
+      {
+        "id": "g2",
+        "course": "CS 3622",
+        "term": "Fall 2024",
+        "grade": "B",
+        "credits": 3
+      },
+      {
+        "id": "g3",
+        "course": "STAT 2332",
+        "term": "Fall 2024",
+        "grade": "A",
+        "credits": 3
+      },
+      {
+        "id": "g4",
+        "course": "MATH 3260",
+        "term": "Fall 2024",
+        "grade": "A",
+        "credits": 3
+      },
+      {
+        "id": "g5",
+        "course": "CSE 3801",
+        "term": "Fall 2024",
+        "grade": "A",
+        "credits": 2
+      },
+      {
+        "id": "h3",
+        "course": "PHIL 2010",
+        "term": "Spring 2025",
+        "grade": "B",
+        "credits": 3
+      },
+      {
+        "id": "h4",
+        "course": "ECON 2105",
+        "term": "Spring 2025",
+        "grade": "B",
+        "credits": 3
+      },
+      {
+        "id": "i3",
+        "course": "SWE 3633",
+        "term": "Fall 2025",
+        "grade": "B",
+        "credits": 3
+      },
+      {
+        "id": "i4",
+        "course": "PSYC 1101",
+        "term": "Fall 2025",
+        "grade": "A",
+        "credits": 3
+      },
+      {
+        "id": "j3",
+        "course": "SWE 3643",
+        "term": "Spring 2026",
+        "grade": "C",
+        "credits": 3
+      },
+      {
+        "id": "j4",
+        "course": "CM 1000",
+        "term": "Spring 2026",
+        "grade": "A",
+        "credits": 2
+      }
+    ]
+  },
+  "settings": {
+    "start": "Spring 2027",
+    "terms": 4,
+    "cap": 12,
+    "summer_cap": 12,
+    "earliest_start": 600,
+    "fixed": [
+      {
+        "label": "Marietta job",
+        "term": "Spring 2027",
+        "meeting": {
+          "campus": "Marietta",
+          "first": "2027-01-11",
+          "last": "2027-05-03",
+          "exceptions": [
+            "2027-03-08",
+            "2027-03-09",
+            "2027-03-10",
+            "2027-03-11"
+          ],
+          "days": [
+            1,
+            3
+          ],
+          "start": 720,
+          "end": 1020
+        }
+      }
+    ],
+    "strict_terms": [
+      "Spring 2027"
+    ]
+  },
+  "snapshot": {
+    "source": "GradGraph timing demonstration",
+    "snapshot_date": "2026-12-17",
+    "synthetic": true,
+    "sections": [
+      {
+        "course": "CS 3305",
+        "crn": "SYN-01",
+        "status": "open",
+        "term": "Spring 2027",
+        "delivery": "in_person",
+        "meetings": [
+          {
+            "campus": "Marietta",
+            "first": "2027-01-11",
+            "last": "2027-05-03",
+            "exceptions": [
+              "2027-03-08",
+              "2027-03-09",
+              "2027-03-10",
+              "2027-03-11"
+            ],
+            "days": [
+              0,
+              2
+            ],
+            "start": 540,
+            "end": 615
+          }
+        ]
+      },
+      {
+        "course": "CS 3305",
+        "crn": "SYN-02",
+        "status": "open",
+        "term": "Spring 2027",
+        "delivery": "in_person",
+        "meetings": [
+          {
+            "campus": "Marietta",
+            "first": "2027-01-11",
+            "last": "2027-05-03",
+            "exceptions": [
+              "2027-03-08",
+              "2027-03-09",
+              "2027-03-10",
+              "2027-03-11"
+            ],
+            "days": [
+              1,
+              3
+            ],
+            "start": 780,
+            "end": 855
+          }
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "subject": "CS",
+        "course": "CS 3305",
+        "term": "Spring 2027",
+        "complete": true
+      }
+    ]
+  }
+}
