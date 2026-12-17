@@ -7,7 +7,7 @@ from ortools.sat.python import cp_model
 from .allocation import AllocationModel
 from .audit_check import check_audit
 from .audit_types import AuditRequest, AuditView, Progress, Unused
-from .catalog import Edition, Source, catalog
+from .catalog import Edition, Source, catalog, policy_sources
 from .gpa import GpaRequest, compute_gpa
 from .graduation import Check, graduation_checks
 from .records import POINTS, Model, term_number
@@ -65,10 +65,14 @@ def recognized(req: AuditRequest, edition: Edition):
     return rows, gpa, issues
 
 
-def _trace(progress: Progress, req: AuditRequest):
+def _trace(progress: Progress, req: AuditRequest, edition: Edition):
     rule = progress.rule
     if progress.state not in ("unmet", "review"):
         return
+    for lead in edition.review_leads:
+        if lead.rule == rule.id and any(a.course in lead.courses for a in req.attempts):
+            progress.state = "review"
+            progress.issues.append(lead.question)
     for a in req.attempts:
         if a.course in rule.candidates:
             if not a.recognized and a.accepted is None:
@@ -127,7 +131,7 @@ def allocate(req: AuditRequest) -> AuditView:
     if state in ("optimal", "feasible"):
         progress = allocation.read(solver)
         for item in progress:
-            _trace(item, req)
+            _trace(item, req, edition)
     elif state == "infeasible":
         review.append(
             "No allocation satisfies the requested locks. Check the attempt, grade and requirement."
@@ -206,7 +210,16 @@ def audit(req: AuditRequest) -> AuditResult:
         version=degree.version,
         posted=posted,
         conditional=conditional,
-        checks=graduation_checks(req, major, req.as_of),
+        checks=graduation_checks(
+            req,
+            major,
+            req.as_of,
+            program_source=next(
+                s.url for s in degree.sources if s.source_id == "degree." + degree.year
+            )
+            if degree.cumulative_minimum
+            else None,
+        ),
         notes=notes,
-        sources=degree.sources,
+        sources=[*degree.sources, *policy_sources()],
     )

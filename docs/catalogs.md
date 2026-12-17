@@ -1,0 +1,488 @@
+# BSCS catalog coverage
+
+The degree and general education entries were checked separately in all eleven editions. The archived KSU undergraduate PDFs supply the program and core for 2017–18 through 2024–25. For the other three years the sources are the rendered program and core entries. Each revision has a content digest and source ledger in its [source file](../data/sources/editions). A catalog on record stays visible even if attendance appears inconsistent.
+
+Checked means the published block was transcribed and tested with the cases below. Partial means a decision can still require confirmation. Current projection means the university's 2026–27 graduation rules apply for planning. Review [the policy ledger](../data/sources/policy.json) for dates and scopes. The [original index](../GradGraph_KSU_Catalogs.json) supplies discovery links and cross-checks.
+
+| Edition | Paths | Core | Field | Major | Electives | Grades | Prerequisites | Equivalents | Graduation | Offerings |
+|---|---:|---|---|---|---|---|---|---|---|---|
+| [2016-2017](https://catalog.kennesaw.edu/preview_program.php?catoid=29&poid=3354&returnto=2354) | 1 | checked | partial | checked | checked | partial | partial | partial | current projection | partial |
+| [2017-2018](https://catalog.kennesaw.edu/preview_program.php?catoid=34&poid=3897&returnto=2697) | 1 | checked | partial | checked | checked | checked | partial | partial | current projection | partial |
+| [2018-2019](https://catalog.kennesaw.edu/preview_program.php?catoid=38&poid=4678&returnto=3040) | 1 | checked | partial | checked | checked | checked | partial | partial | current projection | partial |
+| [2019-2020](https://catalog.kennesaw.edu/preview_program.php?catoid=44&poid=5173&returnto=3189) | 1 | checked | partial | checked | checked | checked | partial | partial | current projection | partial |
+| [2020-2021](https://catalog.kennesaw.edu/preview_program.php?catoid=51&poid=5943&returnto=3722) | 4 | checked | checked | checked | checked | checked | partial | partial | current projection | partial |
+| [2021-2022](https://catalog.kennesaw.edu/preview_program.php?catoid=54&poid=6193&returnto=3995) | 4 | checked | checked | checked | checked | checked | partial | partial | current projection | partial |
+| [2022-2023](https://catalog.kennesaw.edu/preview_program.php?catoid=60&poid=6727&returnto=4533) | 4 | checked | checked | checked | checked | checked | partial | partial | current projection | partial |
+| [2023-2024](https://catalog.kennesaw.edu/preview_program.php?catoid=68&poid=8282&returnto=5468) | 4 | checked | checked | checked | checked | checked | partial | partial | current projection | partial |
+| [2024-2025](https://catalog.kennesaw.edu/preview_program.php?catoid=72&poid=9573&returnto=6894) | 4 | checked | checked | checked | checked | checked | partial | partial | current projection | partial |
+| [2025-2026](https://catalog.kennesaw.edu/preview_program.php?catoid=79&poid=10777&returnto=8280) | 4 | checked | checked | checked | checked | checked | partial | partial | current projection | partial |
+| [2026-2027](https://catalog.kennesaw.edu/preview_program.php?catoid=84&poid=11680&returnto=9371) | 4 | checked | checked | checked | checked | checked | partial | partial | current projection | partial |
+
+## Tests and interpretation
+
+The [32 passing ledgers](../fixtures/transcripts.py) are specified independently of the catalog compiler. They demonstrate allocation, without claiming the historical sections ran. [Edition tests](../tests/test_editions.py) require 120 hours with no unused credit in every pathway. Each year also faces an unrelated replacement for CS 4850 and a grade immediately below its published threshold.
+
+| Check | Example | Evidence |
+|---|---|---|
+| Prerequisites versus admission | The 2018–19 admission threshold covers the second pair. The 2025–26 progression condition covers all four. | [Edition boundaries](../tests/test_editions.py) |
+| Math, science, field and carryovers | Reject missing labs, missing surplus and invented credit. | [Allocation](../tests/test_audit.py), [tampering](../tests/test_audit_extra.py) |
+| Major, additional and electives | No credit reuse. Check the CS quota, the upper math choice, retired labs and all three concentrations. | [Year-specific ledgers](../tests/test_editions.py) |
+| Equivalence | A shared number cannot authorize a prefix substitution. Scope and date limit each decision. | [Approval cases](../tests/test_audit.py) |
+| Catalog status | A qualifying summer counts. A missed academic year, major change or readmission limits the window. | [Eligibility](../tests/test_history.py), [comparison](../tests/test_compare.py) |
+| Graduation | Verify residence, level, institutional and cumulative GPAs, and the four legislative requirements. | [Checks](../tests/test_graduation.py), [GPA](../tests/test_gpa.py) |
+
+## Dated university policies
+
+- [Grading §§3.3, 3.7](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9271) · 2026-12-17. Keep posted grades, institutional repeat treatment and cumulative attempts distinct.
+- [Program Requirements and Graduation §§5.1–5.6, 5.9, 5.11](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9273) · 2026-12-17. University GPA, residence, upper division credit, grade floors, writing, continuous enrollment, duplicate credit and legislation.
+- [Registration §§2.8, 2.18 and term load limits](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9270) · 2026-12-17. C is the default prerequisite minimum. Check third-attempt permission and approved overloads.
+- [Registrar / State legislative requirements](https://campus.kennesaw.edu/current-students/registrar/student-resources/academic-records/legislative-requirements.php) · 2026-12-17. U.S. and Georgia history and constitution are four distinct requirements. Exam clearance adds no course credit.
+- [CCSE / first-year registration](https://campus.kennesaw.edu/colleges-departments/ccse/first-year-experience/registration.php) · 2026-12-17. Initial lecture and lab registration and exceptions for a previously completed component.
+- [Registrar / Degree Works](https://campus.kennesaw.edu/current-students/registrar/student-resources/academic-records/degree-works.php) · 2026-12-17. Use the catalog and approved exceptions recorded in the official audit.
+
+## 2016-2017
+
+Revision [a3de57e68c290c80](../data/sources/editions/2016-2017.json). Options include General electives.
+
+- [Computer Science B.S. / program requirements through program total](https://catalog.kennesaw.edu/preview_program.php?catoid=29&poid=3354&returnto=2354) · 2026-12-17 · checked. The program lists CS 1301, 1302, 3304, 3501 and 4305. The revised curriculum sheet uses newer codes. Ask CCSE to document any substitution and its scope before applying it.
+- [General education / Areas A–E](https://catalog.kennesaw.edu/preview_program.php?catoid=29&poid=3434) · 2026-12-17 · checked. 42 applied core hours. Science and math choices are restricted by the program and science-major instructions.
+- [CCSE curriculum sheet / general education and major](https://campus.kennesaw.edu/colleges-departments/ccse/advising/resources/docs/curriculum-sheets/bscs-2016.pdf) · 2026-12-17 · conflict. Later sheets name CSE lecture/lab replacements and higher programming grades. The published degree controls. Verify any substitutions individually.
+- [BSCS course descriptions / CS 1301, 1302, 3304, 3501 and 4400](https://soar.kennesaw.edu/bitstream/handle/11360/7084/ksu-24-01-001_2016-2017.pdf?isAllowed=y&sequence=1) · 2026-12-17 · checked. The four legacy courses have four credits each. CS 4400 permits one to three hours.
+
+- The core allows STEM carryover to Area F. One surplus hour each from D1 and D2 is the advising-sheet route. Other science or math credit needs confirmation.
+- The Area F science elective uses a separate four-hour lecture and lab from the science choices on the CCSE sheet. Confirm other selections.
+- A different 3000- or 4000-level math course needs advising confirmation before replacing a listed math elective.
+- The 2016–17 BSCS and core entries were checked directly. The historical university grade policy remains unconfirmed. Grade floors use the 2026–27 graduation projection.
+- The four-hour Area F elective has no exhaustive BSCS list. The advising sheet points to a different Area D lecture and lab. Confirm the choice, especially PHYS 1111 or 1112, before enrollment.
+- Revised CCSE sheets apply B to both CSE pairs, list CS 4265, 4267, 4270, 4523 and 4720 as electives, and omit SWE 3843 and CS 4472. The original program has no published B rule for CS 1301 or 1302.
+- The advising sheet recommends COM 1100, MATH 1112 or 1113, and a science sequence. Check the course prerequisites before using a different A2 option.
+
+## 2017-2018
+
+Revision [d4a2b8f2e3ccae79](../data/sources/editions/2017-2018.json). Options include General electives.
+
+- [Computer Science B.S. / program requirements through program total / PDF pp. 158–159](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf) · 2026-12-17 · checked. The program lists CS 1301, 1302, 3304, 3501 and 4305. The revised curriculum sheet uses newer codes. Ask CCSE to document any substitution and its scope before applying it.
+- [General education / Areas A–E / PDF pp. 93–96](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf) · 2026-12-17 · checked. 42 applied core hours. Science and math choices are restricted by the program and science-major instructions.
+- [CCSE curriculum sheet / general education and major](https://campus.kennesaw.edu/colleges-departments/ccse/advising/resources/docs/curriculum-sheets/bscs-2017.pdf) · 2026-12-17 · conflict. Later sheets name CSE lecture/lab replacements and higher programming grades. The published degree controls. Verify any substitutions individually.
+- [Graduation requirements / PDF p. 51](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf) · 2026-12-17 · checked. The archived policy confirms C in both compositions, the major and lower-division major or field courses. Current graduation checks are separate.
+
+- The core allows STEM carryover to Area F. One surplus hour each from D1 and D2 is the advising-sheet route. Other science or math credit needs confirmation.
+- The core describes K credit for MATH 1113 after qualifying first math credit in MATH 1190. Add only credit officially posted by KSU.
+- The Area F science elective uses a separate four-hour lecture and lab from the science choices on the CCSE sheet. Confirm other selections.
+- A different 3000- or 4000-level math course needs advising confirmation before replacing a listed math elective.
+- The four-hour Area F elective has no exhaustive BSCS list. The advising sheet points to a different Area D lecture and lab. Confirm the choice, especially PHYS 1111 or 1112, before enrollment.
+- Revised CCSE sheets apply B to both CSE pairs, list CS 4265, 4267, 4270, 4523 and 4720 as electives, and omit SWE 3843. The original program has no published B rule for CS 1301 or 1302.
+- The advising sheet recommends COM 1100, MATH 1112 or 1113, and a science sequence. Check the course prerequisites before using a different A2 option.
+
+## 2018-2019
+
+Revision [8a5a70f2c53bfeaf](../data/sources/editions/2018-2019.json). Options include General electives.
+
+- [Computer Science B.S. / program requirements through program total / PDF pp. 172–174](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf) · 2026-12-17 · checked. BSCS admission requires B or higher in CSE 1322 and its lab. The degree specifies MATH 1113 in A2, MATH 1190 in D1, and a matched science sequence in D2.
+- [General education / Areas A–E / PDF pp. 100–103](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf) · 2026-12-17 · checked. 42 applied core hours. Science and math choices are restricted by the program and science-major instructions.
+- [CCSE curriculum sheet / general education and major](https://campus.kennesaw.edu/colleges-departments/ccse/advising/resources/docs/curriculum-sheets/bscs-2018.pdf) · 2026-12-17 · conflict. The sheet permits MATH 1112 at A2 and shows B for both programming pairs. The BSCS entry names MATH 1113 and places the B admission rule on the second pair.
+- [Graduation requirements / PDF p. 54](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf) · 2026-12-17 · checked. The archived policy confirms C in both compositions, the major and lower-division major or field courses. Current graduation checks are separate.
+
+- The catalog assigns two Area D hours to Area F. The CCSE sheet specifies one surplus hour each from D1 and D2. The separate upper-level CS labs remain required.
+- The Area F science elective uses a separate four-hour lecture and lab from the science choices on the CCSE sheet. Confirm other selections.
+- A different 3000- or 4000-level math course needs advising confirmation before replacing a listed math elective.
+- The four-hour Area F elective has no exhaustive BSCS list. The advising sheet points to a different Area D lecture and lab. Confirm the choice, especially PHYS 1111 or 1112, before enrollment.
+- The degree and course entry use CS 4365 for Big Data Analytics. The advising sheet uses CS 4265. Confirm the number with CCSE.
+
+## 2019-2020
+
+Revision [dd014dbb30fc4113](../data/sources/editions/2019-2020.json). Options include General electives.
+
+- [Computer Science B.S. / program requirements through program total / PDF pp. 247–250](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2019-2020-undergrad-catalog.pdf) · 2026-12-17 · checked. BSCS admission requires B or higher in CSE 1322 and its lab. The degree specifies MATH 1113 in A2, MATH 1190 in D1, and a matched science sequence in D2.
+- [General education / Areas A–E / PDF pp. 149–153](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2019-2020-undergrad-catalog.pdf) · 2026-12-17 · checked. 42 applied core hours. Science and math choices are restricted by the program and science-major instructions.
+- [CCSE curriculum sheet / general education and major](https://campus.kennesaw.edu/colleges-departments/ccse/advising/resources/docs/curriculum-sheets/bscs-2019-2020.pdf) · 2026-12-17 · conflict. The sheet permits MATH 1112 at A2 and shows B for both programming pairs. The BSCS entry names MATH 1113 and places the B admission rule on the second pair.
+- [Graduation requirements / PDF p. 84](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2019-2020-undergrad-catalog.pdf) · 2026-12-17 · checked. The archived policy confirms C in both compositions, the major and lower-division major or field courses. Current graduation checks are separate.
+
+- The catalog assigns two Area D hours to Area F. The CCSE sheet specifies one surplus hour each from D1 and D2. The separate upper-level CS labs remain required.
+- The Area F science elective uses a separate four-hour lecture and lab from the science choices on the CCSE sheet. Confirm other selections.
+- A different 3000- or 4000-level math course needs advising confirmation before replacing a listed math elective.
+- The four-hour Area F elective has no exhaustive BSCS list. The advising sheet points to a different Area D lecture and lab. Confirm the choice, especially PHYS 1111 or 1112, before enrollment.
+
+## 2020-2021
+
+Revision [0403e999411d200e](../data/sources/editions/2020-2021.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+
+- [Computer Science B.S. / program requirements through program total / PDF pp. 251–256](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2020-2021-undergrad-catalog.pdf) · 2026-12-17 · checked. Published progression requires B or higher in all four introductory programming components. Check any later cohort-specific exception with advising.
+- [General education / Areas A–E / PDF pp. 128–132](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2020-2021-undergrad-catalog.pdf) · 2026-12-17 · checked. 42 applied core hours. Science and math choices are restricted by the program and science-major instructions.
+- [CCSE curriculum sheet / general education and major](https://campus.kennesaw.edu/colleges-departments/ccse/advising/resources/docs/curriculum-sheets/bscs-2020.pdf) · 2026-12-17 · partial. The degree governs when a recommended sequence differs from the published requirements.
+- [Graduation requirements / PDF p. 71](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2020-2021-undergrad-catalog.pdf) · 2026-12-17 · checked. The archived policy confirms C in both compositions, the major and lower-division major or field courses. Current graduation checks are separate.
+
+- Use two distinct approved laboratory sciences. Overlapping physics sets cannot both count. Each major carryover requires a real surplus.
+- Check topics and permissions for research, special topics and internships. No automatic equivalence is inferred from a changed prefix.
+
+## 2021-2022
+
+Revision [119621fa43075513](../data/sources/editions/2021-2022.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+
+- [Computer Science B.S. / program requirements through program total / PDF pp. 122–125](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2021-2022-undergrad-catalog.pdf) · 2026-12-17 · checked. Published progression requires B or higher in all four introductory programming components. Check any later cohort-specific exception with advising.
+- [General education / Areas A–E / PDF pp. 71–74](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2021-2022-undergrad-catalog.pdf) · 2026-12-17 · checked. 42 applied core hours. Science and math choices are restricted by the program and science-major instructions.
+- [CCSE curriculum sheet / general education and major](https://campus.kennesaw.edu/colleges-departments/ccse/advising/resources/docs/curriculum-sheets/bscs-2021.pdf) · 2026-12-17 · partial. The degree governs when a recommended sequence differs from the published requirements.
+- [Graduation requirements / PDF p. 63](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2021-2022-undergrad-catalog.pdf) · 2026-12-17 · checked. The archived policy confirms C in both compositions, the major and lower-division major or field courses. Current graduation checks are separate.
+
+- Use two distinct approved laboratory sciences. Overlapping physics sets cannot both count. Each major carryover requires a real surplus.
+- Check topics and permissions for research, special topics and internships. No automatic equivalence is inferred from a changed prefix.
+
+## 2022-2023
+
+Revision [748fdd038eee70d8](../data/sources/editions/2022-2023.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+
+- [Computer Science B.S. / program requirements through program total / PDF pp. 151–155](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2022-2023-undergrad-catalog.pdf) · 2026-12-17 · checked. Published progression requires B or higher in all four introductory programming components. Check any later cohort-specific exception with advising.
+- [General education / Areas A–E / PDF pp. 92–99](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2022-2023-undergrad-catalog.pdf) · 2026-12-17 · checked. 42 applied core hours. Science and math choices are restricted by the program and science-major instructions.
+- [CCSE curriculum sheet / general education and major](https://campus.kennesaw.edu/colleges-departments/ccse/advising/resources/docs/curriculum-sheets/bscs-2022.pdf) · 2026-12-17 · partial. The degree governs when a recommended sequence differs from the published requirements.
+- [Graduation requirements / PDF p. 82](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2022-2023-undergrad-catalog.pdf) · 2026-12-17 · checked. The archived policy confirms C in both compositions, the major and lower-division major or field courses. Current graduation checks are separate.
+
+- Use two distinct approved laboratory sciences. Overlapping physics sets cannot both count. Each major carryover requires a real surplus.
+- The BSCS entry permits MATH 1113 or higher for A2. The general science note names MATH 1113. Confirm a higher placement before relying on that option.
+- Check topics and permissions for research, special topics and internships. No automatic equivalence is inferred from a changed prefix.
+
+## 2023-2024
+
+Revision [767a151b7bff7de2](../data/sources/editions/2023-2024.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+
+- [Computer Science B.S. / program requirements through program total / PDF pp. 139–142](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2023-2024-undergrad-catalog.pdf) · 2026-12-17 · checked. Published progression requires B or higher in all four introductory programming components. Check any later cohort-specific exception with advising.
+- [General education / Areas A–E / PDF pp. 76–83](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2023-2024-undergrad-catalog.pdf) · 2026-12-17 · checked. 42 applied core hours. Science and math choices are restricted by the program and science-major instructions.
+- [CCSE curriculum sheet / general education and major](https://campus.kennesaw.edu/colleges-departments/ccse/advising/resources/docs/curriculum-sheets/bscs-2023.pdf) · 2026-12-17 · partial. The degree governs when a recommended sequence differs from the published requirements.
+- [Graduation requirements / PDF p. 61](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2023-2024-undergrad-catalog.pdf) · 2026-12-17 · checked. The archived policy confirms C in both compositions, the major and lower-division major or field courses. Current graduation checks are separate.
+
+- Use two distinct approved laboratory sciences. Overlapping physics sets cannot both count. Each major carryover requires a real surplus.
+- The BSCS entry permits MATH 1113 or higher for A2. The general science note names MATH 1113. Confirm a higher placement before relying on that option.
+- Check topics and permissions for research, special topics and internships. No automatic equivalence is inferred from a changed prefix.
+
+## 2024-2025
+
+Revision [2ca1ce3d0e4868b2](../data/sources/editions/2024-2025.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+
+- [Computer Science B.S. / program requirements through program total / PDF pp. 162–166](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2024-2025-undergrad-catalog.pdf) · 2026-12-17 · checked. Published progression requires B or higher in all four introductory programming components. Check any later cohort-specific exception with advising.
+- [Core IMPACTS / I, M, P, A, C, T and S / PDF pp. 90–98](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2024-2025-undergrad-catalog.pdf) · 2026-12-17 · checked. 42 applied core hours. Science and math choices are restricted by the program and science-major instructions.
+- [CCSE curriculum sheet / general education and major](https://campus.kennesaw.edu/colleges-departments/ccse/advising/resources/docs/curriculum-sheets/bscs_2024.pdf) · 2026-12-17 · partial. The degree governs when a recommended sequence differs from the published requirements.
+- [Graduation requirements / PDF p. 73](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2024-2025-undergrad-catalog.pdf) · 2026-12-17 · checked. The archived policy confirms C in both compositions, the major and lower-division major or field courses. Current graduation checks are separate.
+
+- Use two distinct approved laboratory sciences. Overlapping physics sets cannot both count. Each major carryover requires a real surplus.
+- The archived BSCS entry, course description and CCSE sheet all list CSE 3801. Verify a different prefix with advising. The C field minimum and B progression rule are separate checks.
+- Check topics and permissions for research, special topics and internships. No automatic equivalence is inferred from a changed prefix.
+
+## 2025-2026
+
+Revision [f5eb821744e637d1](../data/sources/editions/2025-2026.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+
+- [Computer Science, B.S. / Admission, progression and program course requirements](https://catalog.kennesaw.edu/preview_program.php?catoid=79&poid=10777&returnto=8280) · 2026-12-17 · checked. The published field and progression rules require B grades in both programming lectures and labs. Confirm any documented exception with advising.
+- [General Education Core IMPACTS / I, M, P, A, C, T and S](https://catalog.kennesaw.edu/content.php?catoid=79&navoid=8105) · 2026-12-17 · checked. 42 hours across seven areas. A course can apply only once.
+- [BSCS advising sheet / core and major](https://www.kennesaw.edu/ccse/advising/resources/docs/curriculum-sheets/bscs-2025.pdf) · 2026-12-17 · partial. Cross-check only. The published degree controls.
+
+- A three-hour math course or a seven-hour science block can satisfy the core without generating its major carryover. Confirm any replacement for missing surplus.
+- Only documented substitutions can change course identity. A shared number is insufficient.
+- Confirm special topics, research and internship approval. CS 4491 and CSE 4983 require concentration-specific work when applied to a concentration.
+- The program’s university electives section separately specifies D and a cumulative GPA of 2.00.
+- KSU recommends MATH 1113 or higher for mathematics and MATH 1179 or higher for applied mathematics.
+- The program recommends two four-hour labs in biology, chemistry or physics. Confirm alternative science choices with advising.
+
+## 2026-2027
+
+Revision [7517972b9e466e23](../data/sources/editions/2026-2027.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+
+- [Computer Science, B.S. / Admission, progression and program course requirements](https://catalog.kennesaw.edu/preview_program.php?catoid=84&poid=11680&returnto=9371) · 2026-12-17 · checked. The program lists no special B progression condition. The current university C floor applies to field and major courses.
+- [General Education Core IMPACTS / I, M, P, A, C, T and S](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9311) · 2026-12-17 · checked. 42 hours across seven areas. A course can apply only once.
+- [Recommended IMPACTS courses](https://campus.kennesaw.edu/current-students/academics/academic-advising/explore-majors/computer-science.php) · 2026-12-17 · partial. Cross-check only. The published degree controls.
+
+- A three-hour math course or a seven-hour science block can satisfy the core without generating its major carryover. Confirm any replacement for missing surplus.
+- Only documented substitutions can change course identity. A shared number is insufficient.
+- Confirm special topics, research and internship approval. CS 4491 and CSE 4983 require concentration-specific work when applied to a concentration.
+- The program’s university electives section separately specifies D and a cumulative GPA of 2.00.
+- KSU recommends MATH 1113 or higher for mathematics and MATH 1179 or higher for applied mathematics.
+- The program recommends two four-hour labs in biology, chemistry or physics. Confirm alternative science choices with advising.
+
+## Adjacent changes
+
+For lists, the two sides are removed and added choices. See Compare in the app for every individual sequence and course title. Every inferred prefix lead needs verification.
+
+### 2016-2017 → 2017-2018
+
+- **CHNS 1002 · course**. FL 1002 option · CHNS 1002 (confirm catalog title) · 3 credits → Introduction to Chinese Language and Culture II · 3 credits
+- **CS 3501 · course**. Computer Organization, Architecture, and Communications · 4 credits → Computer Organization and Architecture · 4 credits
+- **FREN 1002 · course**. FL 1002 option · FREN 1002 (confirm catalog title) · 3 credits → Introduction to French Language and Culture II · 3 credits
+- **GRMN 1002 · course**. FL 1002 option · GRMN 1002 (confirm catalog title) · 3 credits → Introduction to German Language and Culture II · 3 credits
+- **ITAL 1002 · course**. FL 1002 option · ITAL 1002 (confirm catalog title) · 3 credits → Introduction to Italian Language and Culture II · 3 credits
+- **JPN 1002 · course**. FL 1002 option · JPN 1002 (confirm catalog title) · 3 credits → Introduction to Japanese Language and Culture II · 3 credits
+- **KOR 1002 · course**. FL 1002 option · KOR 1002 (confirm catalog title) · 3 credits → Introduction to Korean Language and Culture II · 3 credits
+- **LATN 1002 · course**. FL 1002 option · LATN 1002 (confirm catalog title) · 3 credits → Introduction to Latin Language and Culture II · 3 credits
+- **PORT 1002 · course**. FL 1002 option · PORT 1002 (confirm catalog title) · 3 credits → Introduction to Portuguese Language and Lusophone Cultures · 3 credits
+- **RUSS 1002 · course**. FL 1002 option · RUSS 1002 (confirm catalog title) · 3 credits → Introduction to Russian Language and Culture II · 3 credits
+- **SPAN 1002 · course**. FL 1002 option · SPAN 1002 (confirm catalog title) · 3 credits → Introduction to Spanish Language and Culture II · 3 credits
+- **Area B2 · Institutional option · candidates**. — → HEBR 1002
+- **CS 3501 · Computer Organization and Architecture · rule**. CS 3501 · Computer Organization, Architecture, and Communications · major · required course · 4 hours · minimum grade C → CS 3501 · Computer Organization and Architecture · major · required course · 4 hours · minimum grade C
+- **Major electives · general · candidates**. CS 4472 → —
+
+### 2017-2018 → 2018-2019
+
+- **B progression requirement · progression**. — → CSE 1322, CSE 1322L
+- **CS 4732 · course**. Digital Image Processing · 3 credits → Machine Vision · 3 credits
+- **LATN 1002 · course**. Introduction to Latin Language and Culture II · 3 credits → FL 1002 option · LATN 1002 (confirm catalog title) · 3 credits
+- **PORT 1002 · course**. Introduction to Portuguese Language and Lusophone Cultures · 3 credits → Introduction to Portuguese Language and Lusophone · 3 credits
+- **RELS 1102 · course**. Understanding Religious Studies · 3 credits → Introduction to Religion · 3 credits
+- **Area D1 · Applied mathematics · rule**. Area D1 · Applied mathematics · core · choose one · 3 hours · minimum grade D → Area D1 · Applied mathematics · core · required course · 3 hours · minimum grade D
+- **Area D1 · Applied mathematics · candidates**. MATH 2202 → —
+- **Area B2 · Institutional option · candidates**. — → LDRS 2300
+- **Area A2 · Mathematics and quantitative skills · rule**. Area A2 · Mathematics and quantitative skills · core · choose one · 3 hours · minimum grade D → Area A2 · Mathematics and quantitative skills · core · required course · 3 hours · minimum grade D
+- **Area A2 · Mathematics and quantitative skills · candidates**. MATH 1101, MATH 1111, MATH 1112, MATH 1190 → —
+- **Area D2 · Lab sciences · candidates**. PHYS 1111, PHYS 1111L, PHYS 1112, PHYS 1112L → —
+- **Area D2 · Lab sciences · sequence**. 1 combinations → 0 combinations
+- **CS 1301 · Programming Principles I · rule**. CS 1301 · Programming Principles I · field · required course · 4 hours · minimum grade C → —
+- **CS 1301 · Programming Principles I · candidates**. CS 1301 → —
+- **CS 1302 · Programming Principles II · rule**. CS 1302 · Programming Principles II · field · required course · 4 hours · minimum grade C → —
+- **CS 1302 · Programming Principles II · candidates**. CS 1302 → —
+- **CSE 1321 · Programming and Problem Solving I · rule**. — → CSE 1321 · Programming and Problem Solving I · field · required course · 3 hours · minimum grade C
+- **CSE 1321 · Programming and Problem Solving I · candidates**. — → CSE 1321
+- **CSE 1321L · Programming and Problem Solving I Laboratory · rule**. — → CSE 1321L · Programming and Problem Solving I Laboratory · field · required course · 1 hour · minimum grade C
+- **CSE 1321L · Programming and Problem Solving I Laboratory · candidates**. — → CSE 1321L
+- **CSE 1322 · Programming and Problem Solving II · rule**. — → CSE 1322 · Programming and Problem Solving II · field · required course · 3 hours · minimum grade B
+- **CSE 1322 · Programming and Problem Solving II · candidates**. — → CSE 1322
+- **CSE 1322L · Programming and Problem Solving II Laboratory · rule**. — → CSE 1322L · Programming and Problem Solving II Laboratory · field · required course · 1 hour · minimum grade B
+- **CSE 1322L · Programming and Problem Solving II Laboratory · candidates**. — → CSE 1322L
+- **CS 3304 · Data Structures · rule**. CS 3304 · Data Structures · major · required course · 4 hours · minimum grade C → —
+- **CS 3304 · Data Structures · candidates**. CS 3304 → —
+- **CS 3305 · Data Structures · rule**. — → CS 3305 · Data Structures · major · required course · 3 hours · minimum grade C
+- **CS 3305 · Data Structures · candidates**. — → CS 3305
+- **CS 3305L · Data Structures Lab · rule**. — → CS 3305L · Data Structures Lab · major · required course · 1 hour · minimum grade C
+- **CS 3305L · Data Structures Lab · candidates**. — → CS 3305L
+- **CS 3501 · Computer Organization and Architecture · rule**. CS 3501 · Computer Organization and Architecture · major · required course · 4 hours · minimum grade C → —
+- **CS 3501 · Computer Organization and Architecture · candidates**. CS 3501 → —
+- **CS 3503 · Computer Organization and Architecture · rule**. — → CS 3503 · Computer Organization and Architecture · major · required course · 3 hours · minimum grade C
+- **CS 3503 · Computer Organization and Architecture · candidates**. — → CS 3503
+- **CS 3503L · Computer Organization and Architecture Lab · rule**. — → CS 3503L · Computer Organization and Architecture Lab · major · required course · 1 hour · minimum grade C
+- **CS 3503L · Computer Organization and Architecture Lab · candidates**. — → CS 3503L
+- **CS 4305 · Software Engineering · rule**. CS 4305 · Software Engineering · major · required course · 3 hours · minimum grade C → —
+- **CS 4305 · Software Engineering · candidates**. CS 4305 → —
+- **SWE 3313 · Introduction to Software Engineering · rule**. — → SWE 3313 · Introduction to Software Engineering · major · required course · 3 hours · minimum grade C
+- **SWE 3313 · Introduction to Software Engineering · candidates**. — → SWE 3313
+- **Major electives · general · candidates**. SWE 3843 → CS 4267, CS 4270, CS 4365, CS 4504, CS 4523, CS 4720
+
+### 2018-2019 → 2019-2020
+
+- **JPN 1002 · course**. Introduction to Japanese Language and Culture II · 3 credits → FL 1002 option · JPN 1002 (confirm catalog title) · 3 credits
+- **LATN 1002 · course**. FL 1002 option · LATN 1002 (confirm catalog title) · 3 credits → Introduction to Latin Language and Culture II · 3 credits
+- **PORT 1002 · course**. Introduction to Portuguese Language and Lusophone · 3 credits → Introduction to Portuguese Language and Lusophone Cultures · 3 credits
+- **Area B2 · Institutional option · candidates**. CHNS 1002, HEBR 1002 → CHIN 1002
+- **Major electives · general · candidates**. CS 4365 → CS 4265
+- **Shared number only. Equivalence unconfirmed. · prefix**. CHNS 1002 → CHIN 1002
+- **Shared number only. Equivalence unconfirmed. · prefix**. HEBR 1002 → CHIN 1002
+
+### 2019-2020 → 2020-2021
+
+- **B progression requirement · progression**. — → CSE 1321, CSE 1321L
+- **CHEM 1211 · course**. General Chemistry I · 3 credits → Principles of Chemistry I · 3 credits
+- **CHEM 1211L · course**. General Chemistry I Laboratory · 1 credit → Principles of Chemistry Laboratory I · 1 credit
+- **CHEM 1212 · course**. General Chemistry II · 3 credits → Principles of Chemistry II · 3 credits
+- **CHEM 1212L · course**. General Chemistry II Laboratory · 1 credit → Principles of Chemistry Laboratory II · 1 credit
+- **CS 4504 · course**. Distributed Computing · 3 credits → Parallel and Distributed Computing · 3 credits
+- **CS 4612 · course**. Secure Software Development · 3 credits → Software Security · 3 credits
+- **SWE 4633 · course**. Component-Based Software Development · 3 credits → Cloud Software Development · 3 credits
+- **Additional hours · group**. 12 → 0
+- **Major hours · group**. 31 → 40
+- **MATH 2345 · Discrete Mathematics · rule**. MATH 2345 · Discrete Mathematics · additional · required course · 3 hours · minimum grade C → —
+- **MATH 2345 · Discrete Mathematics · candidates**. MATH 2345 → —
+- **MATH 3332 · Probability and Inference · rule**. MATH 3332 · Probability and Inference · additional · required course · 3 hours · minimum grade C → —
+- **MATH 3332 · Probability and Inference · candidates**. MATH 3332 → —
+- **TCOM 2010 · Technical Writing · rule**. TCOM 2010 · Technical Writing · additional · required course · 3 hours · minimum grade C → —
+- **TCOM 2010 · Technical Writing · candidates**. TCOM 2010 → —
+- **Upper-division mathematics · rule**. Upper-division mathematics · additional · choose one · 3 hours · minimum grade C → —
+- **Upper-division mathematics · candidates**. MATH 3260, MATH 3261, MATH 3272 → —
+- **Mathematics surplus · rule**. Mathematics surplus · field · carryover · 1 hour · minimum grade C · from core.applied → Mathematics surplus · major · carryover · 1 hour · minimum grade C · from core.applied
+- **Laboratory science surplus · rule**. Laboratory science surplus · field · carryover · 1 hour · minimum grade C · from core.science → Laboratory science surplus · major · carryover · 1 hour · minimum grade C · from core.science
+- **Area B2 · Institutional option · candidates**. — → PERS 2700
+- **Area C1 · Humanities · candidates**. — → PHIL 2010
+- **Area D2 · Lab sciences · candidates**. — → PHYS 1111, PHYS 1111L, PHYS 1112, PHYS 1112L
+- **Area D2 · Lab sciences · sequence**. 0 combinations → 23 combinations
+- **Area E4 · Social sciences · candidates**. ECON 2100 → ECON 2106
+- **CSE 1321 · Programming and Problem Solving I · rule**. CSE 1321 · Programming and Problem Solving I · field · required course · 3 hours · minimum grade C → CSE 1321 · Programming and Problem Solving I · field · required course · 3 hours · minimum grade B
+- **CSE 1321L · Programming and Problem Solving I Laboratory · rule**. CSE 1321L · Programming and Problem Solving I Laboratory · field · required course · 1 hour · minimum grade C → CSE 1321L · Programming and Problem Solving I Laboratory · field · required course · 1 hour · minimum grade B
+- **MATH 2345 · Discrete Mathematics · rule**. — → MATH 2345 · Discrete Mathematics · field · required course · 3 hours · minimum grade C
+- **MATH 2345 · Discrete Mathematics · candidates**. — → MATH 2345
+- **TCOM 2010 · Technical Writing · rule**. — → TCOM 2010 · Technical Writing · field · required course · 3 hours · minimum grade C
+- **TCOM 2010 · Technical Writing · candidates**. — → TCOM 2010
+- **Additional science elective · rule**. Additional science elective · field · sequence · 4 hours · minimum grade C → —
+- **Additional science elective · candidates**. BIOL 1107, BIOL 1107L, BIOL 1108, BIOL 1108L, CHEM 1211, CHEM 1211L, CHEM 1212, CHEM 1212L, PHYS 1111, PHYS 1111L, PHYS 1112, PHYS 1112L, PHYS 2211, PHYS 2211L, PHYS 2212, PHYS 2212L → —
+- **Additional science elective · sequence**. 8 combinations → 0 combinations
+- **CS 3305L · Data Structures Lab · rule**. CS 3305L · Data Structures Lab · major · required course · 1 hour · minimum grade C → —
+- **CS 3305L · Data Structures Lab · candidates**. CS 3305L → —
+- **CS 3503L · Computer Organization and Architecture Lab · rule**. CS 3503L · Computer Organization and Architecture Lab · major · required course · 1 hour · minimum grade C → —
+- **CS 3503L · Computer Organization and Architecture Lab · candidates**. CS 3503L → —
+- **CS 3622 · Fundamentals of Data Communications · rule**. — → CS 3622 · Fundamentals of Data Communications · major · required course · 3 hours · minimum grade C
+- **CS 3622 · Fundamentals of Data Communications · candidates**. — → CS 3622
+- **CS 4504 · Parallel and Distributed Computing · rule**. — → CS 4504 · Parallel and Distributed Computing · major · required course · 3 hours · minimum grade C
+- **CS 4504 · Parallel and Distributed Computing · candidates**. — → CS 4504
+- **MATH 2332 · Probability and Data Analysis · rule**. — → MATH 2332 · Probability and Data Analysis · major · required course · 3 hours · minimum grade C
+- **MATH 2332 · Probability and Data Analysis · candidates**. — → MATH 2332
+- **MATH 3260 · Linear Algebra I · rule**. — → MATH 3260 · Linear Algebra I · major · required course · 3 hours · minimum grade C
+- **MATH 3260 · Linear Algebra I · candidates**. — → MATH 3260
+- **Major course choice · rule**. Major course choice · major · choose one · 3 hours · minimum grade C → —
+- **Major course choice · candidates**. CS 4504, CS 4720 → —
+- **Artificial Intelligence · ai · pathway**. — → Available
+- **Electives hours · ai · group**. 0 → 15
+- **CS 3642 · Artificial Intelligence · ai · rule**. — → CS 3642 · Artificial Intelligence · electives · required course · 3 hours · minimum grade C
+- **CS 3642 · Artificial Intelligence · ai · candidates**. — → CS 3642
+- **CS 4267 · Machine Learning · ai · rule**. — → CS 4267 · Machine Learning · electives · required course · 3 hours · minimum grade C
+- **CS 4267 · Machine Learning · ai · candidates**. — → CS 4267
+- **CS 4732 · Machine Vision · ai · rule**. — → CS 4732 · Machine Vision · electives · required course · 3 hours · minimum grade C
+- **CS 4732 · Machine Vision · ai · candidates**. — → CS 4732
+- **CS 4742 · Natural Language Processing · ai · rule**. — → CS 4742 · Natural Language Processing · electives · required course · 3 hours · minimum grade C
+- **CS 4742 · Natural Language Processing · ai · candidates**. — → CS 4742
+- **Concentration elective · ai · rule**. — → Concentration elective · electives · choose one · 3 hours · minimum grade C · pathway topic required for CS 4491, CSE 4983
+- **Concentration elective · ai · candidates**. — → CS 4277, CS 4491, CS 4492, CSE 4983
+- **Cyber and Network Security · cyber · pathway**. — → Available
+- **Electives hours · cyber · group**. 0 → 15
+- **CS 3626 · Cryptography · cyber · rule**. — → CS 3626 · Cryptography · electives · required course · 3 hours · minimum grade C
+- **CS 3626 · Cryptography · cyber · candidates**. — → CS 3626
+- **CS 4612 · Software Security · cyber · rule**. — → CS 4612 · Software Security · electives · required course · 3 hours · minimum grade C
+- **CS 4612 · Software Security · cyber · candidates**. — → CS 4612
+- **CS 4622 · Computer Networks · cyber · rule**. — → CS 4622 · Computer Networks · electives · required course · 3 hours · minimum grade C
+- **CS 4622 · Computer Networks · cyber · candidates**. — → CS 4622
+- **CS 4626 · Computer and Network Security · cyber · rule**. — → CS 4626 · Computer and Network Security · electives · required course · 3 hours · minimum grade C
+- **CS 4626 · Computer and Network Security · cyber · candidates**. — → CS 4626
+- **Concentration elective · cyber · rule**. — → Concentration elective · electives · choose one · 3 hours · minimum grade C · pathway topic required for CS 4491, CSE 4983
+- **Concentration elective · cyber · candidates**. — → CS 4491, CS 4492, CSE 4983, IT 4823, IT 4833, IT 4843, IT 4853, IT 4883
+- **Data Science · data · pathway**. — → Available
+- **Electives hours · data · group**. 0 → 15
+- **CS 4265 · Big Data Analytics · data · rule**. — → CS 4265 · Big Data Analytics · electives · required course · 3 hours · minimum grade C
+- **CS 4265 · Big Data Analytics · data · candidates**. — → CS 4265
+- **CS 4412 · Data Mining · data · rule**. — → CS 4412 · Data Mining · electives · required course · 3 hours · minimum grade C
+- **CS 4412 · Data Mining · data · candidates**. — → CS 4412
+- **CS 4422 · Information Retrieval · data · rule**. — → CS 4422 · Information Retrieval · electives · required course · 3 hours · minimum grade C
+- **CS 4422 · Information Retrieval · data · candidates**. — → CS 4422
+- **CS 4522 · HPC & Parallel Programming · data · rule**. — → CS 4522 · HPC & Parallel Programming · electives · required course · 3 hours · minimum grade C
+- **CS 4522 · HPC & Parallel Programming · data · candidates**. — → CS 4522
+- **Concentration elective · data · rule**. — → Concentration elective · electives · choose one · 3 hours · minimum grade C · pathway topic required for CS 4491, CSE 4983
+- **Concentration elective · data · candidates**. — → CS 4491, CS 4492, CS 4524, CS 4722, CSE 4983
+- **Electives hours · general · group**. 12 → 15
+- **Major electives · general · rule**. Major electives · electives · credits from eligible courses · 12 hours · minimum grade C · 4 courses → Major electives · electives · credits from eligible courses · 15 hours · minimum grade C · at least 9 upper-level CS hours · at most 6 other hours
+- **Major electives · general · candidates**. CGDD 4203, CS 4242, CS 4265, CS 4267, CS 4270, CS 4322, CS 4400, CS 4412, CS 4491, CS 4504, CS 4512, CS 4514, CS 4522, CS 4523, CS 4524, CS 4612, CS 4622, CS 4632, CS 4712, CS 4720, CS 4722, CS 4732 → CSE 4983
+
+### 2020-2021 → 2021-2022
+
+- **JPN 1002 · course**. FL 1002 option · JPN 1002 (confirm catalog title) · 3 credits → Introduction to Japanese Language and Culture II · 3 credits
+- **PORT 1002 · course**. Introduction to Portuguese Language and Lusophone Cultures · 3 credits → FL 1002 option · PORT 1002 (confirm catalog title) · 3 credits
+- **Area D1 · Applied mathematics · rule**. Area D1 · Applied mathematics · core · required course · 3 hours · minimum grade D → Area D1 · Applied mathematics · core · choose one · 3 hours · minimum grade D
+- **Area D1 · Applied mathematics · candidates**. — → MATH 2202
+- **Area B2 · Institutional option · candidates**. PHIL 2200 → —
+- **Area C1 · Humanities · candidates**. ENGL 2111, ENGL 2112, ENGL 2121, ENGL 2122, ENGL 2131, ENGL 2132 → —
+- **Area A2 · Mathematics and quantitative skills · rule**. Area A2 · Mathematics and quantitative skills · core · required course · 3 hours · minimum grade D → Area A2 · Mathematics and quantitative skills · core · choose one · 3 hours · minimum grade D
+- **Area A2 · Mathematics and quantitative skills · candidates**. — → MATH 1190
+- **MATH 2332 · Probability and Data Analysis · rule**. MATH 2332 · Probability and Data Analysis · major · required course · 3 hours · minimum grade C → —
+- **MATH 2332 · Probability and Data Analysis · candidates**. MATH 2332 → —
+- **STAT 2332 · Probability and Data Analysis · rule**. — → STAT 2332 · Probability and Data Analysis · major · required course · 3 hours · minimum grade C
+- **STAT 2332 · Probability and Data Analysis · candidates**. — → STAT 2332
+- **Shared number only. Equivalence unconfirmed. · prefix**. MATH 2332 → STAT 2332
+
+### 2021-2022 → 2022-2023
+
+- **AADS 1102 · course**. Issues in African and African Diaspora Studies · 3 credits → Issues in Africa and African Diaspora Studies · 3 credits
+- **BIOL 1107 · course**. Biological Principles I · 3 credits → Principles of Biology I · 3 credits
+- **BIOL 1107L · course**. Biological Principles I Laboratory · 1 credit → Principles of Biology I Laboratory · 1 credit
+- **CHIN 1002 · course**. Introduction to Chinese Language and Culture II · 3 credits → Elementary Chinese II · 3 credits
+- **ENGL 1101 · course**. Composition I · 3 credits → English Composition I · 3 credits
+- **ENGL 1102 · course**. Composition II · 3 credits → English Composition II · 3 credits
+- **ENGL 2300 · course**. African-American Literature · 3 credits → African American Literature · 3 credits
+- **FL 1002 · course**. Introduction to Foreign Language and Culture II · 3 credits → Elementary Foreign Language and Culture II · 3 credits
+- **FREN 1002 · course**. Introduction to French Language and Culture II · 3 credits → Elementary French II · 3 credits
+- **GRMN 1002 · course**. Introduction to German Language and Culture II · 3 credits → Elementary German II · 3 credits
+- **HIST 1100 · course**. Introduction to World History · 3 credits → Survey of World History · 3 credits
+- **HIST 1111 · course**. Pre-Modern World History · 3 credits → Survey of World History I · 3 credits
+- **HIST 1112 · course**. Modern World History · 3 credits → Survey of World History II · 3 credits
+- **HIST 2111 · course**. United States History to 1877 · 3 credits → Survey of U.S. History I · 3 credits
+- **HIST 2112 · course**. United States History Since 1877 · 3 credits → Survey of U.S. History II · 3 credits
+- **ITAL 1002 · course**. Introduction to Italian Language and Culture II · 3 credits → Elementary Italian II · 3 credits
+- **KOR 1002 · course**. Introduction to Korean Language and Culture II · 3 credits → Elementary Korean II · 3 credits
+- **LATN 1002 · course**. Introduction to Latin Language and Culture II · 3 credits → Elementary Latin II · 3 credits
+- **PERS 2700 · course**. Perspectives on the World of Work · 3 credits → Perspectives of the World of Work · 3 credits
+- **PHYS 1112L · course**. Introductory Physics Laboratory II · 1 credit → Introductory Physic is Laboratory II · 1 credit
+- **PHYS 2211L · course**. Principles of Physics Laboratory I · 1 credit → Principles of Physics Laboratory II · 1 credit
+- **PHYS 2212L · course**. Principles of Physics Laboratory II · 1 credit → Principles of Physic is Laboratory II · 1 credit
+- **PORT 1002 · course**. FL 1002 option · PORT 1002 (confirm catalog title) · 3 credits → Elementary Portuguese II · 3 credits
+- **RUSS 1002 · course**. Introduction to Russian Language and Culture II · 3 credits → Elementary Russian II · 3 credits
+- **SPAN 1002 · course**. Introduction to Spanish Language and Culture II · 3 credits → Elementary Spanish II · 3 credits
+- **Area B2 · Institutional option · candidates**. COM 1100, JPN 1002 → COMM 1100, JAPN 1002
+- **Shared number only. Equivalence unconfirmed. · prefix**. COM 1100 → COMM 1100
+- **Shared number only. Equivalence unconfirmed. · prefix**. JPN 1002 → JAPN 1002
+
+### 2022-2023 → 2023-2024
+
+- **PHYS 2212L · course**. Principles of Physic is Laboratory II · 1 credit → Principles of Physics Laboratory II · 1 credit
+- **Area D1 · Applied mathematics · candidates**. — → MATH 1179
+- **Area B2 · Institutional option · candidates**. AADS 1102 → BLCK 1102
+- **Area C1 · Humanities · candidates**. ENGL 2300 → ENGL 2140
+- **Shared number only. Equivalence unconfirmed. · prefix**. AADS 1102 → BLCK 1102
+
+### 2023-2024 → 2024-2025
+
+- **General education · framework**. Areas A through E → Core IMPACTS
+- **BIOL 1108 · course**. Biological Principles II · 3 credits → Principles of Biology II · 3 credits
+- **BIOL 1108L · course**. Biological Principles II Laboratory · 1 credit → Principles of Biology II Laboratory · 1 credit
+- **BLCK 1102 · course**. Issues in Africa and African Diaspora Studies · 3 credits → Issues in Black Studies · 3 credits
+- **MATH 1179 · course**. Calculus for Life Science · 4 credits → Calculus I for Life Sciences · 4 credits
+- **PHYS 1112L · course**. Introductory Physic is Laboratory II · 1 credit → Introductory Physics Laboratory II · 1 credit
+- **PHYS 2211L · course**. Principles of Physics Laboratory II · 1 credit → Principles of Physics Laboratory I · 1 credit
+- **T · Applied mathematics · rule**. Area D1 · Applied mathematics · core · choose one · 3 hours · minimum grade D → T · Applied mathematics · core · choose one · 3 hours · minimum grade D
+- **A · Fine arts · rule**. Area C2 · Fine arts · core · choose one · 3 hours · minimum grade D → A · Fine arts · core · choose one · 3 hours · minimum grade D
+- **I · Critical thinking 2 · rule**. Area B2 · Institutional option · core · choose one · 3 hours · minimum grade D → I · Critical thinking 2 · core · choose one · 3 hours · minimum grade D
+- **I · Critical thinking 2 · candidates**. CHIN 1002, FL 1002, FREN 1002, GRMN 1002, ITAL 1002, JAPN 1002, KOR 1002, LATN 1002, PERS 2700, PORT 1002, RUSS 1002, SPAN 1002 → ISD 2700
+- **P · American government · rule**. Area E1 · American government · core · required course · 3 hours · minimum grade D → P · American government · core · required course · 3 hours · minimum grade D
+- **C · Composition I · rule**. Area A1 · Composition I · core · required course · 3 hours · minimum grade C → C · Composition I · core · required course · 3 hours · minimum grade C
+- **C · Composition II · rule**. Area A1 · Composition II · core · required course · 3 hours · minimum grade C → C · Composition II · core · required course · 3 hours · minimum grade C
+- **A · Humanities · rule**. Area C1 · Humanities · core · choose one · 3 hours · minimum grade D → A · Humanities · core · choose one · 3 hours · minimum grade D
+- **A · Humanities · candidates**. — → CHIN 1001, CHIN 1002, FREN 1001, FREN 1002, GRMN 1001, GRMN 1002, HEBR 1001, HEBR 1002, ITAL 1001, ITAL 1002, JAPN 1001, JAPN 1002, KOR 1001, KOR 1002, LATN 1001, LATN 1002, PORT 1001, PORT 1002, RUSS 1001, RUSS 1002, SPAN 1001, SPAN 1002, WLC 1002, WLC 2209
+- **I · Critical thinking 1 · rule**. Area B1 · Institutional option · core · required course · 2 hours · minimum grade D → I · Critical thinking 1 · core · required course · 2 hours · minimum grade D
+- **M · Mathematics and quantitative skills · rule**. Area A2 · Mathematics and quantitative skills · core · choose one · 3 hours · minimum grade D → M · Mathematics and quantitative skills · core · choose one · 3 hours · minimum grade D
+- **T · Technology and science · rule**. Area D2 · Lab sciences · core · sequence · 7 hours · minimum grade D → T · Technology and science · core · sequence · 7 hours · minimum grade D
+- **S · Social sciences · rule**. Area E4 · Social sciences · core · choose one · 3 hours · minimum grade D → S · Social sciences · core · choose one · 3 hours · minimum grade D
+- **P · U.S. history · rule**. Area E2 · U.S. history · core · choose one · 3 hours · minimum grade D → P · U.S. history · core · choose one · 3 hours · minimum grade D
+- **S · World history · rule**. Area E3 · World history · core · choose one · 3 hours · minimum grade D → S · World history · core · choose one · 3 hours · minimum grade D
+- **Shared number only. Equivalence unconfirmed. · prefix**. FL 1002 → HEBR 1002
+- **Shared number only. Equivalence unconfirmed. · prefix**. FL 1002 → WLC 1002
+- **Shared number only. Equivalence unconfirmed. · prefix**. PERS 2700 → ISD 2700
+
+### 2024-2025 → 2025-2026
+
+- **KOR 1001 · course**. Introduction to Korean Language and Culture I · 3 credits → Elementary Korean I · 3 credits
+- **T · Applied mathematics · candidates**. — → DATA 1501, MATH 1113, MATH 1160, STAT 1401
+- **A · Humanities · candidates**. — → WLC 1001
+- **M · Mathematics and quantitative skills · candidates**. — → MATH 1001, MATH 1111, STAT 1401
+- **T · Technology and science · candidates**. — → ANTH 1105, CHEM 1151, CHEM 1151L, CHEM 1152, CHEM 1152L, GEOG 1110, GEOG 1112K, GEOG 1113K, GEOG 1125, SCI 1101, SCI 1102
+- **T · Technology and science · sequence**. 0 combinations → 218 combinations
+- **S · Social sciences · candidates**. — → ECON 2105
+
+### 2025-2026 → 2026-2027
+
+- **B progression requirement · progression**. CSE 1321, CSE 1321L, CSE 1322, CSE 1322L → —
+- **A · Humanities · candidates**. — → ARAB 1001, ARAB 1002, ASL 1001, ASL 1002
+- **T · Technology and science · candidates**. SCI 1101 → CSE 1321, CSE 1321L, SCI 1101K
+- **T · Technology and science · sequence**. 26 combinations → 66 combinations
+- **CSE 1321 · Programming and Problem Solving I · rule**. CSE 1321 · Programming and Problem Solving I · field · required course · 3 hours · minimum grade B → CSE 1321 · Programming and Problem Solving I · field · required course · 3 hours · minimum grade C
+- **CSE 1321L · Programming and Problem Solving I Laboratory · rule**. CSE 1321L · Programming and Problem Solving I Laboratory · field · required course · 1 hour · minimum grade B → CSE 1321L · Programming and Problem Solving I Laboratory · field · required course · 1 hour · minimum grade C
+- **CSE 1322 · Programming and Problem Solving II · rule**. CSE 1322 · Programming and Problem Solving II · field · required course · 3 hours · minimum grade B → CSE 1322 · Programming and Problem Solving II · field · required course · 3 hours · minimum grade C
+- **CSE 1322L · Programming and Problem Solving II Laboratory · rule**. CSE 1322L · Programming and Problem Solving II Laboratory · field · required course · 1 hour · minimum grade B → CSE 1322L · Programming and Problem Solving II Laboratory · field · required course · 1 hour · minimum grade C
+- **AI 3642 · Artificial Intelligence · ai · rule**. — → AI 3642 · Artificial Intelligence · electives · required course · 3 hours · minimum grade C
+- **AI 3642 · Artificial Intelligence · ai · candidates**. — → AI 3642
+- **AI 4267 · Machine Learning · ai · rule**. — → AI 4267 · Machine Learning · electives · required course · 3 hours · minimum grade C
+- **AI 4267 · Machine Learning · ai · candidates**. — → AI 4267
+- **AI 4732 · Machine Vision · ai · rule**. — → AI 4732 · Machine Vision · electives · required course · 3 hours · minimum grade C
+- **AI 4732 · Machine Vision · ai · candidates**. — → AI 4732
+- **AI 4742 · Natural Language Processing · ai · rule**. — → AI 4742 · Natural Language Processing · electives · required course · 3 hours · minimum grade C
+- **AI 4742 · Natural Language Processing · ai · candidates**. — → AI 4742
+- **CS 3642 · Artificial Intelligence · ai · rule**. CS 3642 · Artificial Intelligence · electives · required course · 3 hours · minimum grade C → —
+- **CS 3642 · Artificial Intelligence · ai · candidates**. CS 3642 → —
+- **CS 4267 · Machine Learning · ai · rule**. CS 4267 · Machine Learning · electives · required course · 3 hours · minimum grade C → —
+- **CS 4267 · Machine Learning · ai · candidates**. CS 4267 → —
+- **CS 4732 · Machine Vision · ai · rule**. CS 4732 · Machine Vision · electives · required course · 3 hours · minimum grade C → —
+- **CS 4732 · Machine Vision · ai · candidates**. CS 4732 → —
+- **CS 4742 · Natural Language Processing · ai · rule**. CS 4742 · Natural Language Processing · electives · required course · 3 hours · minimum grade C → —
+- **CS 4742 · Natural Language Processing · ai · candidates**. CS 4742 → —
+- **Concentration elective · ai · candidates**. CS 4277 → AI 4277
+- **Shared number only. Equivalence unconfirmed. · prefix**. CS 3642 → AI 3642
+- **Shared number only. Equivalence unconfirmed. · prefix**. CS 4267 → AI 4267
+- **Shared number only. Equivalence unconfirmed. · prefix**. CS 4277 → AI 4277
+- **Shared number only. Equivalence unconfirmed. · prefix**. CS 4732 → AI 4732
+- **Shared number only. Equivalence unconfirmed. · prefix**. CS 4742 → AI 4742

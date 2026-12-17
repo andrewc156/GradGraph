@@ -174,6 +174,14 @@
     [
       "PHYS 2212",
       "PHYS 2212L"
+    ],
+    [
+      "PHYS 1111",
+      "PHYS 1111L"
+    ],
+    [
+      "PHYS 1112",
+      "PHYS 1112L"
     ]
   ],
   "field": [
@@ -315,17 +323,17 @@
     "STS 1101": "Science, Technology, and Society",
     "ANTH 1102": "Introduction to Anthropology",
     "ECON 2100": "Principles of Microeconomics",
-    "CHNS 1002": "CHNS · Foreign language and culture II",
-    "FREN 1002": "FREN · Foreign language and culture II",
-    "GRMN 1002": "GRMN · Foreign language and culture II",
-    "HEBR 1002": "HEBR · Foreign language and culture II",
-    "ITAL 1002": "ITAL · Foreign language and culture II",
-    "JPN 1002": "JPN · Foreign language and culture II",
-    "KOR 1002": "KOR · Foreign language and culture II",
-    "LATN 1002": "LATN · Foreign language and culture II",
-    "PORT 1002": "PORT · Foreign language and culture II",
-    "RUSS 1002": "RUSS · Foreign language and culture II",
-    "SPAN 1002": "SPAN · Foreign language and culture II",
+    "CHNS 1002": "Introduction to Chinese Language and Culture II",
+    "FREN 1002": "Introduction to French Language and Culture II",
+    "GRMN 1002": "Introduction to German Language and Culture II",
+    "HEBR 1002": "Introduction to Hebrew Language and Culture II",
+    "ITAL 1002": "Introduction to Italian Language and Culture II",
+    "JPN 1002": "Introduction to Japanese Language and Culture II",
+    "KOR 1002": "Introduction to Korean Language and Culture II",
+    "LATN 1002": "Introduction to Latin Language and Culture II",
+    "PORT 1002": "Introduction to Portuguese Language and Lusophone Cultures",
+    "RUSS 1002": "Introduction to Russian Language and Culture II",
+    "SPAN 1002": "Introduction to Spanish Language and Culture II",
     "CS 1301": "Programming Principles I",
     "CS 1302": "Programming Principles II",
     "CS 3304": "Data Structures",
@@ -427,7 +435,20 @@
       "effective_until": "Summer 2018",
       "review_state": "conflict",
       "format": "PDF",
-      "finding": "The program lists CS 1301, 1302, 3304, 3501 and 4305. The revised curriculum sheet uses newer codes. Ask CCSE to document any substitution and its scope before applying it."
+      "finding": "Later sheets name CSE lecture/lab replacements and higher programming grades. The published degree controls. Verify any substitutions individually."
+    },
+    {
+      "source_id": "historical.grades.2017-2018",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf",
+      "edition": "2017-2018",
+      "locator": "Graduation requirements / PDF p. 51",
+      "retrieved_at": "2026-12-17T22:30:33.981461+00:00",
+      "content_hash": "9d45e842deb4d38dc28808b2207d6928de5d277b39d1905d85d2618a6f212b0b",
+      "effective_from": "Fall 2017",
+      "effective_until": "Summer 2018",
+      "review_state": "checked",
+      "format": "PDF",
+      "finding": "The archived policy confirms C in both compositions, the major and lower-division major or field courses. Current graduation checks are separate."
     }
   ],
   "notes": [
@@ -435,7 +456,9 @@
     "The core allows STEM carryover to Area F. One surplus hour each from D1 and D2 is the advising-sheet route. Other science or math credit needs confirmation.",
     "The core describes K credit for MATH 1113 after qualifying first math credit in MATH 1190. Add only credit officially posted by KSU.",
     "The Area F science elective uses a separate four-hour lecture and lab from the science choices on the CCSE sheet. Confirm other selections.",
-    "A different 3000- or 4000-level math course needs advising confirmation before replacing a listed math elective."
+    "A different 3000- or 4000-level math course needs advising confirmation before replacing a listed math elective.",
+    "The four-hour Area F elective has no exhaustive BSCS list. The advising sheet points to a different Area D lecture and lab. Confirm the choice, especially PHYS 1111 or 1112, before enrollment.",
+    "Revised CCSE sheets apply B to both CSE pairs, list CS 4265, 4267, 4270, 4523 and 4720 as electives, and omit SWE 3843. The original program has no published B rule for CS 1301 or 1302."
   ],
   "recommendations": [
     "The advising sheet recommends COM 1100, MATH 1112 or 1113, and a science sequence. Check the course prerequisites before using a different A2 option."
@@ -450,5 +473,79 @@
     "equivalents": "partial",
     "graduation": "current projection",
     "offerings": "partial"
-  }
+  },
+  "cumulative_minimum": false,
+  "variable_credits": {
+    "CS 4400": [
+      1,
+      2,
+      3
+    ]
+  },
+  "review_leads": [
+    {
+      "courses": [
+        "MATH 3324"
+      ],
+      "rule": "additional.choice",
+      "source_id": "advising.2017-2018",
+      "question": "The advising sheet includes MATH 3324. Has the program approved this upper-division math choice for your catalog?"
+    },
+    {
+      "courses": [
+        "CSE 1321",
+        "CSE 1321L"
+      ],
+      "rule": "field.CS1301",
+      "source_id": "advising.2017-2018",
+      "question": "Will CCSE accept CSE 1321 and CSE 1321L for CS1301 in 2017-2018? Confirm hours, grades and the separate prerequisite decision."
+    },
+    {
+      "courses": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "rule": "field.CS1302",
+      "source_id": "advising.2017-2018",
+      "question": "Will CCSE accept CSE 1322 and CSE 1322L for CS1302 in 2017-2018? Confirm hours, grades and the separate prerequisite decision."
+    },
+    {
+      "courses": [
+        "CS 3305",
+        "CS 3305L"
+      ],
+      "rule": "major.CS3304",
+      "source_id": "advising.2017-2018",
+      "question": "Will CCSE accept CS 3305 and CS 3305L for CS3304 in 2017-2018? Confirm hours, grades and the separate prerequisite decision."
+    },
+    {
+      "courses": [
+        "CS 3503",
+        "CS 3503L"
+      ],
+      "rule": "major.CS3501",
+      "source_id": "advising.2017-2018",
+      "question": "Will CCSE accept CS 3503 and CS 3503L for CS3501 in 2017-2018? Confirm hours, grades and the separate prerequisite decision."
+    },
+    {
+      "courses": [
+        "SWE 3313"
+      ],
+      "rule": "major.CS4305",
+      "source_id": "advising.2017-2018",
+      "question": "Will CCSE accept SWE 3313 for CS4305 in 2017-2018? Confirm hours, grades and the separate prerequisite decision."
+    },
+    {
+      "courses": [
+        "CS 4265",
+        "CS 4267",
+        "CS 4270",
+        "CS 4523",
+        "CS 4720"
+      ],
+      "rule": "electives.general",
+      "source_id": "advising.2017-2018",
+      "question": "The updated CCSE list differs from the original. Which specific elective substitutions has advising approved?"
+    }
+  ]
 }

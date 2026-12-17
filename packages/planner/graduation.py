@@ -130,7 +130,13 @@ def _registration(record: Record, as_of: str) -> list[Check]:
     ]
 
 
-def graduation_checks(record: Record, major_hours: dict[str, int], as_of: str) -> list[Check]:
+def graduation_checks(
+    record: Record,
+    major_hours: dict[str, int],
+    as_of: str,
+    *,
+    program_source: str | None = PROGRAM,
+) -> list[Check]:
     """major_hours maps attempt IDs to hours allocated to the major and its electives."""
     as_of = normalize_term(as_of)
     snapshot = compute_gpa(GpaRequest(attempts=record.attempts, as_of=as_of)).posted
@@ -179,17 +185,19 @@ def graduation_checks(record: Record, major_hours: dict[str, int], as_of: str) -
         "BSCS cumulative GPA",
         snapshot.cumulative,
         "University electives require D or better and the BSCS cumulative minimum.",
-        PROGRAM,
+        program_source or GRADUATION,
     )
-    checks.extend((general, program))
-    if general.state != program.state:
+    checks.append(general)
+    if program_source:
+        checks.append(program)
+    if program_source and general.state != program.state:
         checks.append(
             _check(
                 "gpa_conflict",
                 "Different GPA outcomes",
                 "review",
                 "Ask your advisor to reconcile the university and BSCS rules.",
-                PROGRAM,
+                program_source,
             )
         )
     if snapshot.ambiguities:

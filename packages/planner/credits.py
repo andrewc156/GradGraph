@@ -62,7 +62,7 @@ def credit_options(rows: list[Attempt], edition: Edition, request: AuditRequest)
     sources = defaultdict(list)
     for row in rows:
         spec = edition.courses.get(row.course)
-        if spec and row.credits not in [spec.credits, *spec.variable] and not row.approved:
+        if spec and row.credits not in [spec.credits, *spec.variable]:
             continue
         sources[row.course].append(row)
         yield Credit(row.course, ((row, row.credits),))

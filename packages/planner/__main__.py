@@ -6,6 +6,7 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from .audit import AuditRequest, audit
+from .comparison import CatalogComparison, compare_catalogs
 from .gpa import GpaRequest, compute_gpa
 from .library import library
 from .sample import SampleRequest, solve_sample
@@ -16,6 +17,8 @@ def run(command: str, data: dict):
         return [edition.model_dump(mode="json") for edition in library()]
     if command == "audit":
         return audit(AuditRequest.model_validate(data)).model_dump(mode="json")
+    if command == "compare":
+        return compare_catalogs(CatalogComparison.model_validate(data)).model_dump(mode="json")
     if command == "gpa":
         return compute_gpa(GpaRequest.model_validate(data)).model_dump(mode="json")
     if data.get("kind") == "sample":
@@ -25,7 +28,7 @@ def run(command: str, data: dict):
 
 def main():
     parser = argparse.ArgumentParser(prog="gradgraph")
-    parser.add_argument("command", choices=["sample", "catalogs", "audit", "gpa"])
+    parser.add_argument("command", choices=["sample", "catalogs", "audit", "gpa", "compare"])
     parser.add_argument("input", nargs="?", type=Path)
     args = parser.parse_args()
     try:

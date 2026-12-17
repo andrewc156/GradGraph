@@ -8,6 +8,7 @@ from fastapi.staticfiles import StaticFiles
 
 from packages.planner.audit import AuditRequest, AuditResult, audit
 from packages.planner.catalog import Edition, catalog
+from packages.planner.comparison import CatalogComparison, ComparisonResult, compare_catalogs
 from packages.planner.gpa import GpaRequest, GpaResult, compute_gpa
 from packages.planner.library import CatalogSummary, library
 from packages.planner.sample import SampleRequest, SampleResult, solve_sample
@@ -66,6 +67,11 @@ def edition(year: str) -> Edition:
 @app.post("/audit")
 def evaluate(request: AuditRequest) -> AuditResult:
     return audit(request)
+
+
+@app.post("/compare")
+def compare(request: CatalogComparison) -> ComparisonResult:
+    return compare_catalogs(request)
 
 
 @app.post("/gpa")

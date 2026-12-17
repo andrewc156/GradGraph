@@ -121,6 +121,8 @@ def check_audit(request: AuditRequest, payload: dict) -> list[str]:
         consumed = {expected[key].donor or key for key in used_by[attempt_id]}
         if len(consumed) > 1 and routes[attempt_id] == {0}:
             errors.append("Unapproved credit split")
+    if any(set(pair) <= used_codes.keys() for pair in edition.exclusions):
+        errors.append("Mutually excluded courses applied in different requirements")
     if any(len(bucket) > 1 for bucket in used_codes.values()):
         errors.append("Repeated degree credit")
     if any(rule_id not in used_by[key] for key, rule_id in request.allocation_pins.items()):

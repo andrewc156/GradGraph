@@ -156,6 +156,14 @@
     [
       "PHYS 2212",
       "PHYS 2212L"
+    ],
+    [
+      "PHYS 1111",
+      "PHYS 1111L"
+    ],
+    [
+      "PHYS 1112",
+      "PHYS 1112L"
     ]
   ],
   "field": [
@@ -303,17 +311,17 @@
     "STS 1101": "Science, Technology, and Society",
     "ANTH 1102": "Introduction to Anthropology",
     "ECON 2100": "Principles of Microeconomics",
-    "CHNS 1002": "CHNS · Foreign language and culture II",
-    "FREN 1002": "FREN · Foreign language and culture II",
-    "GRMN 1002": "GRMN · Foreign language and culture II",
-    "HEBR 1002": "HEBR · Foreign language and culture II",
-    "ITAL 1002": "ITAL · Foreign language and culture II",
-    "JPN 1002": "JPN · Foreign language and culture II",
-    "KOR 1002": "KOR · Foreign language and culture II",
-    "LATN 1002": "LATN · Foreign language and culture II",
-    "PORT 1002": "PORT · Foreign language and culture II",
-    "RUSS 1002": "RUSS · Foreign language and culture II",
-    "SPAN 1002": "SPAN · Foreign language and culture II",
+    "CHNS 1002": "Introduction to Chinese Language and Culture II",
+    "FREN 1002": "Introduction to French Language and Culture II",
+    "GRMN 1002": "Introduction to German Language and Culture II",
+    "HEBR 1002": "Introduction to Hebrew Language and Culture II",
+    "ITAL 1002": "Introduction to Italian Language and Culture II",
+    "JPN 1002": "Introduction to Japanese Language and Culture II",
+    "KOR 1002": "Introduction to Korean Language and Culture II",
+    "LATN 1002": "FL 1002 option · LATN 1002 (confirm catalog title)",
+    "PORT 1002": "Introduction to Portuguese Language and Lusophone",
+    "RUSS 1002": "Introduction to Russian Language and Culture II",
+    "SPAN 1002": "Introduction to Spanish Language and Culture II",
     "CSE 1321": "Programming and Problem Solving I",
     "CSE 1321L": "Programming and Problem Solving I Laboratory",
     "CSE 1322": "Programming and Problem Solving II",
@@ -360,7 +368,11 @@
     "SWE 3683": "Embedded Systems Analysis and Design",
     "SWE 4633": "Component-Based Software Development",
     "CS 4491": "Advanced Topics in Computer Science",
-    "CS 4400": "Directed Studies"
+    "CS 4400": "Directed Studies",
+    "PHYS 1111": "Introductory Physics I",
+    "PHYS 1111L": "Introductory Physics Laboratory I",
+    "PHYS 1112": "Introductory Physics II",
+    "PHYS 1112L": "Introductory Physics Laboratory II"
   },
   "credit_overrides": {
     "MATH 1190": 4,
@@ -376,7 +388,9 @@
     "CSE 1322L": 1,
     "CS 3305L": 1,
     "CS 3503L": 1,
-    "CSE 3801": 2
+    "CSE 3801": 2,
+    "PHYS 1111L": 1,
+    "PHYS 1112L": 1
   },
   "permissions": [
     "CS 4400",
@@ -418,16 +432,32 @@
       "content_hash": "5ef55a9d8b312355d9bd9487d9a070d4c3b696ffeae737e6c88a9cf3ff987852",
       "effective_from": "Fall 2018",
       "effective_until": "Summer 2019",
-      "review_state": "partial",
+      "review_state": "conflict",
       "format": "PDF",
-      "finding": "The degree governs when a recommended sequence differs from the published requirements."
+      "finding": "The sheet permits MATH 1112 at A2 and shows B for both programming pairs. The BSCS entry names MATH 1113 and places the B admission rule on the second pair."
+    },
+    {
+      "source_id": "historical.grades.2018-2019",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf",
+      "edition": "2018-2019",
+      "locator": "Graduation requirements / PDF p. 54",
+      "retrieved_at": "2026-12-17T22:30:31.753931+00:00",
+      "content_hash": "5c10ca4a102a785429563506460db4e2b4b7bc4d10ee7f43f4e9afc21f3b61b4",
+      "effective_from": "Fall 2018",
+      "effective_until": "Summer 2019",
+      "review_state": "checked",
+      "format": "PDF",
+      "finding": "The archived policy confirms C in both compositions, the major and lower-division major or field courses. Current graduation checks are separate."
     }
   ],
   "notes": [
     "BSCS admission requires B or higher in CSE 1322 and its lab. The degree specifies MATH 1113 in A2, MATH 1190 in D1, and a matched science sequence in D2.",
-    "One extra hour each from D1 and D2 supplies two Area F credits. The separate upper-level CS labs remain required.",
+    "The catalog assigns two Area D hours to Area F. The CCSE sheet specifies one surplus hour each from D1 and D2. The separate upper-level CS labs remain required.",
     "The Area F science elective uses a separate four-hour lecture and lab from the science choices on the CCSE sheet. Confirm other selections.",
-    "A different 3000- or 4000-level math course needs advising confirmation before replacing a listed math elective."
+    "A different 3000- or 4000-level math course needs advising confirmation before replacing a listed math elective.",
+    "The four-hour Area F elective has no exhaustive BSCS list. The advising sheet points to a different Area D lecture and lab. Confirm the choice, especially PHYS 1111 or 1112, before enrollment.",
+    "The sheet permits MATH 1112 at A2 and shows B for both programming pairs. The BSCS entry names MATH 1113 and places the B admission rule on the second pair.",
+    "The degree and course entry use CS 4365 for Big Data Analytics. The advising sheet uses CS 4265. Confirm the number with CCSE."
   ],
   "recommendations": [],
   "coverage": {
@@ -440,5 +470,40 @@
     "equivalents": "partial",
     "graduation": "current projection",
     "offerings": "partial"
-  }
+  },
+  "cumulative_minimum": false,
+  "variable_credits": {
+    "CS 4400": [
+      1,
+      2,
+      3
+    ]
+  },
+  "review_leads": [
+    {
+      "courses": [
+        "MATH 3324"
+      ],
+      "rule": "additional.choice",
+      "source_id": "advising.2018-2019",
+      "question": "The advising sheet includes MATH 3324. Has the program approved this upper-division math choice for your catalog?"
+    },
+    {
+      "courses": [
+        "MATH 1112",
+        "MATH 1190"
+      ],
+      "rule": "core.math",
+      "source_id": "advising.2018-2019",
+      "question": "Did KSU post MATH 1113 credit or approve an A2 alternative? The degree specifically names MATH 1113."
+    },
+    {
+      "courses": [
+        "CS 4265"
+      ],
+      "rule": "electives.general",
+      "source_id": "advising.2018-2019",
+      "question": "Can CS 4265 replace CS 4365 for Big Data Analytics on the 2018–19 audit? The curriculum sheet uses CS 4265."
+    }
+  ]
 }

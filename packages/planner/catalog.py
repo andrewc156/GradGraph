@@ -51,6 +51,13 @@ class Course(Model):
     repeatable: bool = False
 
 
+class ReviewLead(Model):
+    courses: list[CourseCode] = Field(min_length=1)
+    rule: Identifier
+    source_id: Identifier
+    question: str
+
+
 class Rule(Model):
     id: Identifier
     group: Group
@@ -110,6 +117,8 @@ class Edition(Model):
     coverage: dict[str, str]
     progression: list[CourseCode]
     recommendations: list[str]
+    review_leads: list[ReviewLead] = Field(default_factory=list)
+    cumulative_minimum: bool = False
 
     def requirements(self, path: Branch) -> list[Rule]:
         if path not in self.pathways:
@@ -119,6 +128,12 @@ class Edition(Model):
     @model_validator(mode="after")
     def consistency(self) -> Self:
         source_ids = {s.source_id for s in self.sources}
+        if len(source_ids) != len(self.sources):
+            raise ValueError("Duplicate evidence identifier")
+        rule_ids = {r.id for path in self.pathways for r in self.requirements(path)}
+        for lead in self.review_leads:
+            if lead.rule not in rule_ids or lead.source_id not in source_ids:
+                raise ValueError("Review question needs a valid rule and source")
         if self.year not in YEARS or "general" not in self.pathways:
             raise ValueError("Unrecognized BSCS edition")
         if any(code != v.code for code, v in self.courses.items()):
@@ -148,3 +163,11 @@ def catalog(year: str) -> Edition:
     if data.year != year:
         raise ValueError("Wrong edition in catalog file")
     return data
+
+
+@lru_cache(maxsize=1)
+def policy_sources() -> tuple[Source, ...]:
+    import json
+
+    policies = json.loads((DATA / "sources" / "policy.json").read_text())
+    return tuple(Source.model_validate(item) for item in policies)

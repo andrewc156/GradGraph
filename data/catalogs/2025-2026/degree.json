@@ -1,5 +1,5 @@
 {
-  "version": "c5f2dc8c82a4268e",
+  "version": "f5eb821744e637d1",
   "year": "2025-2026",
   "program": "Computer Science, B.S.",
   "institution": "Kennesaw State University",
@@ -3522,7 +3522,8 @@
     "A three-hour math course or a seven-hour science block can satisfy the core without generating its major carryover. Confirm any replacement for missing surplus.",
     "Only documented substitutions can change course identity. A shared number is insufficient.",
     "Confirm special topics, research and internship approval. CS 4491 and CSE 4983 require concentration-specific work when applied to a concentration.",
-    "The published field and progression rules require B grades in both programming lectures and labs. Confirm any documented exception with advising."
+    "The published field and progression rules require B grades in both programming lectures and labs. Confirm any documented exception with advising.",
+    "The program’s university electives section separately specifies D and a cumulative GPA of 2.00."
   ],
   "coverage": {
     "core": "checked",
@@ -3544,5 +3545,7 @@
   "recommendations": [
     "KSU recommends MATH 1113 or higher for mathematics and MATH 1179 or higher for applied mathematics.",
     "The program recommends two four-hour labs in biology, chemistry or physics. Confirm alternative science choices with advising."
-  ]
+  ],
+  "review_leads": [],
+  "cumulative_minimum": true
 }

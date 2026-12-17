@@ -516,7 +516,8 @@
     "A three-hour math course or a seven-hour science block can satisfy the core without generating its major carryover. Confirm any replacement for missing surplus.",
     "Only documented substitutions can change course identity. A shared number is insufficient.",
     "Confirm special topics, research and internship approval. CS 4491 and CSE 4983 require concentration-specific work when applied to a concentration.",
-    "The program lists no special B progression condition. The current university C floor applies to field and major courses."
+    "The program lists no special B progression condition. The current university C floor applies to field and major courses.",
+    "The program’s university electives section separately specifies D and a cumulative GPA of 2.00."
   ],
   "recommendations": [
     "KSU recommends MATH 1113 or higher for mathematics and MATH 1179 or higher for applied mathematics.",
@@ -532,5 +533,8 @@
     "equivalents": "partial",
     "graduation": "current projection",
     "offerings": "partial"
-  }
+  },
+  "cumulative_minimum": true,
+  "variable_credits": {},
+  "review_leads": []
 }

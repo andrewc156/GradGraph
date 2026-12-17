@@ -1,5 +1,5 @@
 {
-  "version": "147c7e3795b7f65b",
+  "version": "a3de57e68c290c80",
   "year": "2016-2017",
   "program": "Computer Science, B.S.",
   "institution": "Kennesaw State University",
@@ -680,6 +680,14 @@
         [
           "PHYS 2212",
           "PHYS 2212L"
+        ],
+        [
+          "PHYS 1111",
+          "PHYS 1111L"
+        ],
+        [
+          "PHYS 1112",
+          "PHYS 1112L"
         ]
       ],
       "donor": null,
@@ -1293,7 +1301,7 @@
     },
     "CHNS 1002": {
       "code": "CHNS 1002",
-      "title": "CHNS · Foreign language and culture II",
+      "title": "FL 1002 option · CHNS 1002 (confirm catalog title)",
       "credits": 3,
       "variable": [],
       "permission": false,
@@ -1301,7 +1309,7 @@
     },
     "FREN 1002": {
       "code": "FREN 1002",
-      "title": "FREN · Foreign language and culture II",
+      "title": "FL 1002 option · FREN 1002 (confirm catalog title)",
       "credits": 3,
       "variable": [],
       "permission": false,
@@ -1309,7 +1317,7 @@
     },
     "GRMN 1002": {
       "code": "GRMN 1002",
-      "title": "GRMN · Foreign language and culture II",
+      "title": "FL 1002 option · GRMN 1002 (confirm catalog title)",
       "credits": 3,
       "variable": [],
       "permission": false,
@@ -1317,7 +1325,7 @@
     },
     "ITAL 1002": {
       "code": "ITAL 1002",
-      "title": "ITAL · Foreign language and culture II",
+      "title": "FL 1002 option · ITAL 1002 (confirm catalog title)",
       "credits": 3,
       "variable": [],
       "permission": false,
@@ -1325,7 +1333,7 @@
     },
     "JPN 1002": {
       "code": "JPN 1002",
-      "title": "JPN · Foreign language and culture II",
+      "title": "FL 1002 option · JPN 1002 (confirm catalog title)",
       "credits": 3,
       "variable": [],
       "permission": false,
@@ -1333,7 +1341,7 @@
     },
     "KOR 1002": {
       "code": "KOR 1002",
-      "title": "KOR · Foreign language and culture II",
+      "title": "FL 1002 option · KOR 1002 (confirm catalog title)",
       "credits": 3,
       "variable": [],
       "permission": false,
@@ -1341,7 +1349,7 @@
     },
     "LATN 1002": {
       "code": "LATN 1002",
-      "title": "LATN · Foreign language and culture II",
+      "title": "FL 1002 option · LATN 1002 (confirm catalog title)",
       "credits": 3,
       "variable": [],
       "permission": false,
@@ -1349,7 +1357,7 @@
     },
     "PORT 1002": {
       "code": "PORT 1002",
-      "title": "PORT · Foreign language and culture II",
+      "title": "FL 1002 option · PORT 1002 (confirm catalog title)",
       "credits": 3,
       "variable": [],
       "permission": false,
@@ -1357,7 +1365,7 @@
     },
     "RUSS 1002": {
       "code": "RUSS 1002",
-      "title": "RUSS · Foreign language and culture II",
+      "title": "FL 1002 option · RUSS 1002 (confirm catalog title)",
       "credits": 3,
       "variable": [],
       "permission": false,
@@ -1365,7 +1373,7 @@
     },
     "SPAN 1002": {
       "code": "SPAN 1002",
-      "title": "SPAN · Foreign language and culture II",
+      "title": "FL 1002 option · SPAN 1002 (confirm catalog title)",
       "credits": 3,
       "variable": [],
       "permission": false,
@@ -1695,7 +1703,11 @@
       "code": "CS 4400",
       "title": "Directed Studies",
       "credits": 3,
-      "variable": [],
+      "variable": [
+        1,
+        2,
+        3
+      ],
       "permission": true,
       "repeatable": false
     }
@@ -1756,21 +1768,37 @@
       "effective_until": "Summer 2017",
       "review_state": "conflict",
       "format": "PDF",
-      "finding": "The program lists CS 1301, 1302, 3304, 3501 and 4305. The revised curriculum sheet uses newer codes. Ask CCSE to document any substitution and its scope before applying it."
+      "finding": "Later sheets name CSE lecture/lab replacements and higher programming grades. The published degree controls. Verify any substitutions individually."
+    },
+    {
+      "source_id": "historical.hours.2016-2017",
+      "url": "https://soar.kennesaw.edu/bitstream/handle/11360/7084/ksu-24-01-001_2016-2017.pdf?isAllowed=y&sequence=1",
+      "edition": "2016-2017",
+      "locator": "BSCS course descriptions / CS 1301, 1302, 3304, 3501 and 4400",
+      "retrieved_at": "2026-12-17T23:07:45.770869+00:00",
+      "content_hash": "6fe0a225390557f5168ac432dcf8ed83b95444c63063ab718243ef5223cd1ae4",
+      "effective_from": "Fall 2016",
+      "effective_until": "Summer 2017",
+      "review_state": "checked",
+      "format": "PDF course and credit lines",
+      "finding": "The four legacy courses have four credits each. CS 4400 permits one to three hours."
     }
   ],
   "notes": [
     "The program lists CS 1301, 1302, 3304, 3501 and 4305. The revised curriculum sheet uses newer codes. Ask CCSE to document any substitution and its scope before applying it.",
     "The core allows STEM carryover to Area F. One surplus hour each from D1 and D2 is the advising-sheet route. Other science or math credit needs confirmation.",
     "The Area F science elective uses a separate four-hour lecture and lab from the science choices on the CCSE sheet. Confirm other selections.",
-    "A different 3000- or 4000-level math course needs advising confirmation before replacing a listed math elective."
+    "A different 3000- or 4000-level math course needs advising confirmation before replacing a listed math elective.",
+    "The 2016–17 BSCS and core entries were checked directly. The historical university grade policy remains unconfirmed. Grade floors use the 2026–27 graduation projection.",
+    "The four-hour Area F elective has no exhaustive BSCS list. The advising sheet points to a different Area D lecture and lab. Confirm the choice, especially PHYS 1111 or 1112, before enrollment.",
+    "Revised CCSE sheets apply B to both CSE pairs, list CS 4265, 4267, 4270, 4523 and 4720 as electives, and omit SWE 3843 and CS 4472. The original program has no published B rule for CS 1301 or 1302."
   ],
   "coverage": {
     "core": "checked",
     "field": "partial",
     "major": "checked",
     "electives": "checked",
-    "grades": "checked",
+    "grades": "partial",
     "prerequisites": "partial",
     "equivalents": "partial",
     "graduation": "current projection",
@@ -1779,5 +1807,72 @@
   "progression": [],
   "recommendations": [
     "The advising sheet recommends COM 1100, MATH 1112 or 1113, and a science sequence. Check the course prerequisites before using a different A2 option."
-  ]
+  ],
+  "review_leads": [
+    {
+      "courses": [
+        "MATH 3324"
+      ],
+      "rule": "additional.choice",
+      "source_id": "advising.2016-2017",
+      "question": "The advising sheet includes MATH 3324. Has the program approved this upper-division math choice for your catalog?"
+    },
+    {
+      "courses": [
+        "CSE 1321",
+        "CSE 1321L"
+      ],
+      "rule": "field.CS1301",
+      "source_id": "advising.2016-2017",
+      "question": "Will CCSE accept CSE 1321 and CSE 1321L for CS1301 in 2016-2017? Confirm hours, grades and the separate prerequisite decision."
+    },
+    {
+      "courses": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "rule": "field.CS1302",
+      "source_id": "advising.2016-2017",
+      "question": "Will CCSE accept CSE 1322 and CSE 1322L for CS1302 in 2016-2017? Confirm hours, grades and the separate prerequisite decision."
+    },
+    {
+      "courses": [
+        "CS 3305",
+        "CS 3305L"
+      ],
+      "rule": "major.CS3304",
+      "source_id": "advising.2016-2017",
+      "question": "Will CCSE accept CS 3305 and CS 3305L for CS3304 in 2016-2017? Confirm hours, grades and the separate prerequisite decision."
+    },
+    {
+      "courses": [
+        "CS 3503",
+        "CS 3503L"
+      ],
+      "rule": "major.CS3501",
+      "source_id": "advising.2016-2017",
+      "question": "Will CCSE accept CS 3503 and CS 3503L for CS3501 in 2016-2017? Confirm hours, grades and the separate prerequisite decision."
+    },
+    {
+      "courses": [
+        "SWE 3313"
+      ],
+      "rule": "major.CS4305",
+      "source_id": "advising.2016-2017",
+      "question": "Will CCSE accept SWE 3313 for CS4305 in 2016-2017? Confirm hours, grades and the separate prerequisite decision."
+    },
+    {
+      "courses": [
+        "CS 4265",
+        "CS 4267",
+        "CS 4270",
+        "CS 4523",
+        "CS 4720"
+      ],
+      "rule": "electives.general",
+      "source_id": "advising.2016-2017",
+      "question": "The updated CCSE list differs from the original. Which specific elective substitutions has advising approved?"
+    }
+  ],
+  "cumulative_minimum": false
 }

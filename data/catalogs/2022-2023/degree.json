@@ -1,5 +1,5 @@
 {
-  "version": "835364f73e0ee422",
+  "version": "748fdd038eee70d8",
   "year": "2022-2023",
   "program": "Computer Science, B.S.",
   "institution": "Kennesaw State University",
@@ -2175,6 +2175,19 @@
       "review_state": "partial",
       "format": "PDF",
       "finding": "The degree governs when a recommended sequence differs from the published requirements."
+    },
+    {
+      "source_id": "historical.grades.2022-2023",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2022-2023-undergrad-catalog.pdf",
+      "edition": "2022-2023",
+      "locator": "Graduation requirements / PDF p. 82",
+      "retrieved_at": "2026-12-17T22:30:24.073025+00:00",
+      "content_hash": "3c95ddf73b9eeb8ededab94200515054dce08c7eba4b75ca953ab790f06ecf72",
+      "effective_from": "Fall 2022",
+      "effective_until": "Summer 2023",
+      "review_state": "checked",
+      "format": "PDF",
+      "finding": "The archived policy confirms C in both compositions, the major and lower-division major or field courses. Current graduation checks are separate."
     }
   ],
   "notes": [
@@ -2200,5 +2213,7 @@
     "CSE 1322",
     "CSE 1322L"
   ],
-  "recommendations": []
+  "recommendations": [],
+  "review_leads": [],
+  "cumulative_minimum": false
 }

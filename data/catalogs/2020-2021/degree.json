@@ -1,5 +1,5 @@
 {
-  "version": "a857e49c3895cd2a",
+  "version": "0403e999411d200e",
   "year": "2020-2021",
   "program": "Computer Science, B.S.",
   "institution": "Kennesaw State University",
@@ -1732,7 +1732,7 @@
     },
     "CHIN 1002": {
       "code": "CHIN 1002",
-      "title": "CHIN · Foreign language and culture II",
+      "title": "Introduction to Chinese Language and Culture II",
       "credits": 3,
       "variable": [],
       "permission": false,
@@ -1740,7 +1740,7 @@
     },
     "FREN 1002": {
       "code": "FREN 1002",
-      "title": "FREN · Foreign language and culture II",
+      "title": "Introduction to French Language and Culture II",
       "credits": 3,
       "variable": [],
       "permission": false,
@@ -1748,7 +1748,7 @@
     },
     "GRMN 1002": {
       "code": "GRMN 1002",
-      "title": "GRMN · Foreign language and culture II",
+      "title": "Introduction to German Language and Culture II",
       "credits": 3,
       "variable": [],
       "permission": false,
@@ -1756,7 +1756,7 @@
     },
     "ITAL 1002": {
       "code": "ITAL 1002",
-      "title": "ITAL · Foreign language and culture II",
+      "title": "Introduction to Italian Language and Culture II",
       "credits": 3,
       "variable": [],
       "permission": false,
@@ -1764,7 +1764,7 @@
     },
     "JPN 1002": {
       "code": "JPN 1002",
-      "title": "JPN · Foreign language and culture II",
+      "title": "FL 1002 option · JPN 1002 (confirm catalog title)",
       "credits": 3,
       "variable": [],
       "permission": false,
@@ -1772,7 +1772,7 @@
     },
     "KOR 1002": {
       "code": "KOR 1002",
-      "title": "KOR · Foreign language and culture II",
+      "title": "Introduction to Korean Language and Culture II",
       "credits": 3,
       "variable": [],
       "permission": false,
@@ -1780,7 +1780,7 @@
     },
     "LATN 1002": {
       "code": "LATN 1002",
-      "title": "LATN · Foreign language and culture II",
+      "title": "Introduction to Latin Language and Culture II",
       "credits": 3,
       "variable": [],
       "permission": false,
@@ -1788,7 +1788,7 @@
     },
     "PORT 1002": {
       "code": "PORT 1002",
-      "title": "PORT · Foreign language and culture II",
+      "title": "Introduction to Portuguese Language and Lusophone Cultures",
       "credits": 3,
       "variable": [],
       "permission": false,
@@ -1796,7 +1796,7 @@
     },
     "RUSS 1002": {
       "code": "RUSS 1002",
-      "title": "RUSS · Foreign language and culture II",
+      "title": "Introduction to Russian Language and Culture II",
       "credits": 3,
       "variable": [],
       "permission": false,
@@ -1804,7 +1804,7 @@
     },
     "SPAN 1002": {
       "code": "SPAN 1002",
-      "title": "SPAN · Foreign language and culture II",
+      "title": "Introduction to Spanish Language and Culture II",
       "credits": 3,
       "variable": [],
       "permission": false,
@@ -2236,6 +2236,19 @@
       "review_state": "partial",
       "format": "PDF",
       "finding": "The degree governs when a recommended sequence differs from the published requirements."
+    },
+    {
+      "source_id": "historical.grades.2020-2021",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2020-2021-undergrad-catalog.pdf",
+      "edition": "2020-2021",
+      "locator": "Graduation requirements / PDF p. 71",
+      "retrieved_at": "2026-12-17T22:30:27.788092+00:00",
+      "content_hash": "fd63f5b8ab70ba2221f41b0551e328002f211d48b73322059746384118bf2305",
+      "effective_from": "Fall 2020",
+      "effective_until": "Summer 2021",
+      "review_state": "checked",
+      "format": "PDF",
+      "finding": "The archived policy confirms C in both compositions, the major and lower-division major or field courses. Current graduation checks are separate."
     }
   ],
   "notes": [
@@ -2260,5 +2273,7 @@
     "CSE 1322",
     "CSE 1322L"
   ],
-  "recommendations": []
+  "recommendations": [],
+  "review_leads": [],
+  "cumulative_minimum": false
 }

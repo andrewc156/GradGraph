@@ -1,0 +1,204 @@
+from collections import Counter
+from itertools import pairwise
+
+import pytest
+
+from fixtures.transcripts import CASES, PATHS, passing_record
+from packages.planner.audit import audit
+from packages.planner.audit_check import check_audit
+from packages.planner.catalog import YEARS, catalog
+from packages.planner.history import difference
+from packages.planner.records import Approval
+
+PATHWAYS = [
+    (year, path)
+    for year in CASES
+    for path in (["general"] if year < "2020" else ["general", *PATHS])
+]
+
+
+@pytest.mark.parametrize(("year", "path"), PATHWAYS)
+def test_independent_transcript_has_all_120_applied_hours(year, path):
+    req = passing_record(year, path)
+    view = audit(req).posted
+    assert view.complete and view.validated
+    assert view.earned == view.applied == 120 and not view.unused
+    assert not check_audit(req, view.model_dump(mode="json"))
+    hours = Counter()
+    for line in view.progress:
+        assert line.state == "met" and not line.missing
+        hours[line.rule.group] += sum(a.hours for a in line.evidence)
+    classic = year < "2020"
+    assert hours == Counter(
+        core=42,
+        field=18,
+        major=31 if classic else 40,
+        additional=12 if classic else 0,
+        electives=12 if classic else 15,
+        free=5,
+    )
+
+
+@pytest.mark.parametrize("year", CASES)
+def test_missing_senior_project_is_never_repaired_with_unrelated_hours(year):
+    req = passing_record(year)
+    next(a for a in req.attempts if a.course == "CS 4850").course = "HIST 2112"
+    view = audit(req).posted
+    assert view.earned == 120 and view.remaining == 3 and not view.complete
+    assert [p.rule.id for p in view.progress if p.state == "unmet"] == ["major.CS4850"]
+
+
+@pytest.mark.parametrize("year", CASES)
+def test_grade_exactly_at_and_below_published_minimum(year):
+    req = passing_record(year)
+    choice = "CS 1302" if year < "2018" else "CSE 1322L"
+    course = next(a for a in req.attempts if a.course == choice)
+    course.grade = CASES[year][-1]
+    assert audit(req).posted.complete
+    course.grade = "C" if course.grade == "B" else "D"
+    assert not audit(req).posted.complete
+    intro = next(
+        a for a in req.attempts if a.course == ("CS 1301" if year < "2018" else "CSE 1321")
+    )
+    course.grade = "B"
+    intro.grade = "C"
+    assert audit(req).posted.complete is not ("2020" <= year < "2026")
+
+
+@pytest.mark.parametrize("year", CASES)
+def test_original_edition_anchors(year):
+    degree = catalog(year)
+    expected = {"general"} if year < "2020" else {"general", *PATHS}
+    assert set(degree.pathways) == expected
+    assert (degree.framework == "core_impacts") is (year >= "2024")
+    assert all(s.edition == year and s.content_hash and s.retrieved_at for s in degree.sources)
+    rules = {r.id: r for r in degree.rules}
+    assert ("MATH 1179" in rules["core.applied"].courses) is (year >= "2023")
+    assert rules["carry.applied"].group == ("field" if year < "2020" else "major")
+    assert ("CS 4472" in degree.pathways["general"][0].courses) is (year == "2016-2017")
+    assert ("major.CS3305L" in rules) is ("2018" <= year < "2020")
+    assert ("additional.choice" in rules) is (year < "2020")
+    assert bool(degree.progression) is ("2018" <= year < "2026")
+    if "2018" <= year < "2021":
+        assert rules["core.math"].courses == ["MATH 1113"]
+        assert rules["core.applied"].courses == ["MATH 1190"]
+
+
+@pytest.mark.parametrize("year", list(CASES)[:4])
+def test_science_sequence_and_additional_science_are_distinct(year):
+    req = passing_record(year)
+    for row in req.attempts:
+        if row.course.startswith("BIOL 1108"):
+            row.course = row.course.replace("BIOL 1108", "PHYS 2212")
+    assert not audit(req).posted.complete
+    req = passing_record(year)
+    req.attempts = [a for a in req.attempts if not a.course.startswith("CHEM")]
+    view = audit(req).posted
+    assert not view.complete and view.remaining == 4
+
+
+def test_major_choice_cannot_also_inflate_elective_count():
+    req = passing_record("2019-2020")
+    next(a for a in req.attempts if a.course == "CS 4265").course = "GEOG 1110"
+    assert not audit(req).posted.complete
+    next(a for a in req.attempts if a.course == "GEOG 1110").course = "CS 4720"
+    view = audit(req).posted
+    assert view.complete
+    allocated = [a.attempt_id for p in view.progress for a in p.evidence]
+    assert allocated.count("CS4504") == allocated.count("CS4265") == 1
+
+
+def test_2025_progression_can_only_be_changed_by_scoped_decision():
+    req = passing_record("2025-2026")
+    next(a for a in req.attempts if a.course == "CSE 1321").grade = "C"
+    ex = Approval(kind="progression", courses=["CSE 1321"], evidence="Synthetic approval")
+    req.approvals = [ex]
+    assert not audit(req).posted.complete
+    ex.status = "documented"
+    assert audit(req).posted.complete
+    ex.until = "Spring 2026"
+    assert not audit(req).posted.complete
+    assert catalog(req.year).progression[0] == "CSE 1321"
+
+
+def test_mathematics_and_statistics_are_not_interchangeable_by_number():
+    req = passing_record("2021-2022")
+    next(a for a in req.attempts if a.course == "STAT 2332").course = "MATH 2332"
+    result = audit(req).posted
+    assert not result.complete
+    assert any(p.state == "review" and p.rule.id == "major.STAT2332" for p in result.progress)
+
+
+def test_adjacent_changes_cover_all_ten_transitions():
+    assert YEARS == tuple(CASES)
+    changes = [difference(catalog(a), catalog(b)).changes for a, b in pairwise(YEARS)]
+    assert all(changes)
+    assert any(d.subject == "CS 4472" and d.after is None for d in changes[0])
+    assert any(
+        d.subject == "Additional hours" and d.before == "12" and d.after == "0" for d in changes[3]
+    )
+    assert any(d.kind == "framework" for d in changes[7])
+    assert any(
+        d.kind == "prefix" and d.before == "CS 3642" and d.after == "AI 3642" for d in changes[-1]
+    )
+    assert any(d.kind == "progression" and d.after is None for d in changes[-1])
+
+
+@pytest.mark.parametrize("year", list(CASES)[:4])
+def test_field_accepts_an_unused_introductory_physics_pair_with_review(year):
+    req = passing_record(year)
+    for row in req.attempts:
+        if row.course.startswith("CHEM 1211"):
+            row.course = row.course.replace("CHEM 1211", "PHYS 1111")
+    result = audit(req)
+    assert result.posted.complete
+    assert any("PHYS 1111" in n for n in result.notes)
+
+
+@pytest.mark.parametrize("year", list(CASES)[:4])
+def test_directed_studies_credits_can_be_free_but_one_is_not_a_three_hour_course(year):
+    req = passing_record(year)
+    short = next(a for a in req.attempts if a.course == "ARCH 1000")
+    short.course = "CS 4400"
+    assert audit(req).posted.complete
+    required = next(a for a in req.attempts if a.course == "CS 4412")
+    required.course = "ARCH 1000"
+    required.credits = 2
+    assert not audit(req).posted.complete
+
+
+@pytest.mark.parametrize(
+    "year,original,new,slot",
+    [
+        ("2016-2017", "CS 1301", "CSE 1321", "field.CS1301"),
+        ("2017-2018", "CS 3304", "CS 3305", "major.CS3304"),
+        ("2018-2019", "CS 4365", "CS 4265", "electives.general"),
+        ("2019-2020", "MATH 1113", "MATH 1112", "core.math"),
+    ],
+)
+def test_uncertain_matches_show_questions_instead_of_posting_credit(year, original, new, slot):
+    req = passing_record(year)
+    changed = next(a for a in req.attempts if a.course == original)
+    changed.course = new
+    changed.credits = 3
+    result = audit(req).posted
+    rule = next(s for s in result.progress if s.rule.id == slot)
+    assert rule.state == "review" and rule.issues
+    assert not result.complete
+
+
+@pytest.mark.parametrize("year", CASES)
+def test_check_graduation_policy_and_specific_cumulative_language_separately(year):
+    result = audit(passing_record(year))
+    by_id = {c.id: c for c in result.checks}
+    assert ("program_gpa" in by_id) == (year >= "2024")
+    assert "university_gpa" in by_id
+    assert any(s.source_id == "graduation.2026-2027" for s in result.sources)
+
+
+@pytest.mark.parametrize("year", CASES)
+def test_reviewed_facts_match_the_edition_url_and_locators(year):
+    from scripts.catalogs import SOURCES
+    from scripts.import_catalog import validate_facts
+
+    assert validate_facts((SOURCES / (year + ".json")).read_bytes(), year).year == year

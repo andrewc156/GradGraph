@@ -22,3 +22,12 @@ test:
 
 e2e: build
 	$(WEB) run e2e
+
+.PHONY: catalogs rebuild
+catalogs:
+	uv run python -m scripts.catalogs --check
+	uv run python -m scripts.coverage_report --check
+
+rebuild:
+	uv run python -m scripts.catalogs
+	uv run python -m scripts.coverage_report

@@ -296,16 +296,16 @@
     "STS 1101": "Science, Technology, and Society",
     "ANTH 1102": "Introduction to Anthropology",
     "ECON 2106": "Principles of Microeconomics",
-    "CHIN 1002": "CHIN · Foreign language and culture II",
-    "FREN 1002": "FREN · Foreign language and culture II",
-    "GRMN 1002": "GRMN · Foreign language and culture II",
-    "ITAL 1002": "ITAL · Foreign language and culture II",
-    "JPN 1002": "JPN · Foreign language and culture II",
-    "KOR 1002": "KOR · Foreign language and culture II",
-    "LATN 1002": "LATN · Foreign language and culture II",
-    "PORT 1002": "PORT · Foreign language and culture II",
-    "RUSS 1002": "RUSS · Foreign language and culture II",
-    "SPAN 1002": "SPAN · Foreign language and culture II",
+    "CHIN 1002": "Introduction to Chinese Language and Culture II",
+    "FREN 1002": "Introduction to French Language and Culture II",
+    "GRMN 1002": "Introduction to German Language and Culture II",
+    "ITAL 1002": "Introduction to Italian Language and Culture II",
+    "JPN 1002": "Introduction to Japanese Language and Culture II",
+    "KOR 1002": "Introduction to Korean Language and Culture II",
+    "LATN 1002": "Introduction to Latin Language and Culture II",
+    "PORT 1002": "FL 1002 option · PORT 1002 (confirm catalog title)",
+    "RUSS 1002": "Introduction to Russian Language and Culture II",
+    "SPAN 1002": "Introduction to Spanish Language and Culture II",
     "CSE 1321": "Programming and Problem Solving I",
     "CSE 1321L": "Programming and Problem Solving I Laboratory",
     "CSE 1322": "Programming and Problem Solving II",
@@ -413,6 +413,19 @@
       "review_state": "partial",
       "format": "PDF",
       "finding": "The degree governs when a recommended sequence differs from the published requirements."
+    },
+    {
+      "source_id": "historical.grades.2021-2022",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2021-2022-undergrad-catalog.pdf",
+      "edition": "2021-2022",
+      "locator": "Graduation requirements / PDF p. 63",
+      "retrieved_at": "2026-12-17T22:30:25.828737+00:00",
+      "content_hash": "b27e794665e079c1bd175341509a0e950dd89c1b01cad5717dbae0c186b89068",
+      "effective_from": "Fall 2021",
+      "effective_until": "Summer 2022",
+      "review_state": "checked",
+      "format": "PDF",
+      "finding": "The archived policy confirms C in both compositions, the major and lower-division major or field courses. Current graduation checks are separate."
     }
   ],
   "notes": [
@@ -431,5 +444,8 @@
     "equivalents": "partial",
     "graduation": "current projection",
     "offerings": "partial"
-  }
+  },
+  "cumulative_minimum": false,
+  "variable_credits": {},
+  "review_leads": []
 }

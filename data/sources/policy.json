@@ -1,0 +1,80 @@
+[
+  {
+    "source_id": "grading.2026-2027",
+    "url": "https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9271",
+    "edition": "2026-2027",
+    "locator": "Grading §§3.3, 3.7",
+    "retrieved_at": "2026-12-17T22:40:41.374342+00:00",
+    "content_hash": "480cc46ab414306d36a4562e727b82731d0a3ab2df1d9b7ff8ddf77d46f9b7fe",
+    "effective_from": "Fall 2026",
+    "effective_until": "Summer 2027",
+    "review_state": "checked",
+    "format": "rendered text",
+    "finding": "Keep posted grades, institutional repeat treatment and cumulative attempts distinct."
+  },
+  {
+    "source_id": "graduation.2026-2027",
+    "url": "https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9273",
+    "edition": "2026-2027",
+    "locator": "Program Requirements and Graduation §§5.1–5.6, 5.9, 5.11",
+    "retrieved_at": "2026-12-17T22:36:39.070286+00:00",
+    "content_hash": "ae00f3bfc28a8856878872b23ef3fed4a0e405ad6d096d708a2925d87a7ce38f",
+    "effective_from": "Fall 2026",
+    "effective_until": "Summer 2027",
+    "review_state": "checked",
+    "format": "rendered text",
+    "finding": "University GPA, residence, upper division credit, grade floors, writing, continuous enrollment, duplicate credit and legislation."
+  },
+  {
+    "source_id": "registration.2026-2027",
+    "url": "https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9270",
+    "edition": "2026-2027",
+    "locator": "Registration §§2.8, 2.18 and term load limits",
+    "retrieved_at": "2026-12-17T22:38:43.552414+00:00",
+    "content_hash": "bf80e150a585aa2feb505fb0636bead5eb52ebbd53c3282cf8819373da936d8d",
+    "effective_from": "Fall 2026",
+    "effective_until": "Summer 2027",
+    "review_state": "checked",
+    "format": "rendered text",
+    "finding": "C is the default prerequisite minimum. Check third-attempt permission and approved overloads."
+  },
+  {
+    "source_id": "legislative_requirements.2026-2027",
+    "url": "https://campus.kennesaw.edu/current-students/registrar/student-resources/academic-records/legislative-requirements.php",
+    "edition": "2026-2027",
+    "locator": "Registrar / State legislative requirements",
+    "retrieved_at": "2026-12-17T22:30:16.216773+00:00",
+    "content_hash": "a08ac081dfea9e0deb4a7d7554077700d101bda9936fd5519004c35782ba6995",
+    "effective_from": "Public guidance captured 2026-12-17",
+    "effective_until": "Confirm at registration or graduation",
+    "review_state": "checked",
+    "format": "HTML",
+    "finding": "U.S. and Georgia history and constitution are four distinct requirements. Exam clearance adds no course credit."
+  },
+  {
+    "source_id": "ccse_registration.2026-2027",
+    "url": "https://campus.kennesaw.edu/colleges-departments/ccse/first-year-experience/registration.php",
+    "edition": "2026-2027",
+    "locator": "CCSE / first-year registration",
+    "retrieved_at": "2026-12-17T22:30:11.853587+00:00",
+    "content_hash": "690f9f357ec948499baf7981bd8f0c980598aaa2197cf56724930721ddb2428b",
+    "effective_from": "Public guidance captured 2026-12-17",
+    "effective_until": "Confirm at registration or graduation",
+    "review_state": "checked",
+    "format": "HTML",
+    "finding": "Initial lecture and lab registration and exceptions for a previously completed component."
+  },
+  {
+    "source_id": "degree_works_guidance.2026-2027",
+    "url": "https://campus.kennesaw.edu/current-students/registrar/student-resources/academic-records/degree-works.php",
+    "edition": "2026-2027",
+    "locator": "Registrar / Degree Works",
+    "retrieved_at": "2026-12-17T22:30:17.595931+00:00",
+    "content_hash": "a6c9733caceb87418d6fcc3e3b5597f85a374273f165128a75cd00e40f969a87",
+    "effective_from": "Public guidance captured 2026-12-17",
+    "effective_until": "Confirm at registration or graduation",
+    "review_state": "checked",
+    "format": "HTML",
+    "finding": "Use the catalog and approved exceptions recorded in the official audit."
+  }
+]

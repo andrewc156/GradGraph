@@ -55,6 +55,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/compare": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Compare */
+        post: operations["compare_compare_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/gpa": {
         parameters: {
             query?: never;
@@ -295,6 +312,27 @@ export interface components {
             /** Review */
             review: string[];
         };
+        /** CatalogComparison */
+        CatalogComparison: {
+            /**
+             * Kind
+             * @default catalogs
+             * @constant
+             */
+            kind: "catalogs";
+            record: components["schemas"]["AuditRequest"];
+            timeline?: components["schemas"]["Timeline"];
+            /**
+             * General If Missing
+             * @default false
+             */
+            general_if_missing: boolean;
+            /** Pair */
+            pair?: [
+                string,
+                string
+            ] | null;
+        };
         /** CatalogSummary */
         CatalogSummary: {
             /** Year */
@@ -320,6 +358,27 @@ export interface components {
             /** Sources */
             sources: components["schemas"]["Source"][];
         };
+        /**
+         * Change
+         * @description For a set change, before lists removals and after lists additions.
+         */
+        Change: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "framework" | "group" | "pathway" | "progression" | "exclusions" | "course" | "rule" | "candidates" | "sequence" | "prefix";
+            /** Subject */
+            subject: string;
+            /** Before */
+            before: string | null;
+            /** After */
+            after: string | null;
+            /** Branch */
+            branch?: ("general" | "ai" | "data" | "cyber") | null;
+            /** Rule Id */
+            rule_id?: string | null;
+        };
         /** Check */
         Check: {
             /** Id */
@@ -335,6 +394,49 @@ export interface components {
             detail: string;
             /** Source */
             source: string;
+        };
+        /** ComparisonResult */
+        ComparisonResult: {
+            /** Current */
+            current: string;
+            /** Rows */
+            rows: components["schemas"]["ComparisonRow"][];
+            difference: components["schemas"]["Difference"] | null;
+            /** Notes */
+            notes: string[];
+        };
+        /** ComparisonRow */
+        ComparisonRow: {
+            eligibility: components["schemas"]["Eligibility"];
+            /** Branch */
+            branch?: ("general" | "ai" | "data" | "cyber") | null;
+            /**
+             * Alternate
+             * @default false
+             */
+            alternate: boolean;
+            /** Version */
+            version: string | null;
+            /** Coverage */
+            coverage: {
+                [key: string]: string;
+            };
+            /** Url */
+            url: string;
+            /** Applied */
+            applied?: number | null;
+            /** Delta */
+            delta?: number | null;
+            /** Unresolved */
+            unresolved?: string[];
+            /** Questions */
+            questions?: string[];
+            /** Unused */
+            unused?: string[];
+            /** Evidence */
+            evidence: string;
+            /** Finish */
+            finish?: string | null;
         };
         /** Course */
         Course: {
@@ -356,6 +458,15 @@ export interface components {
              * @default false
              */
             repeatable: boolean;
+        };
+        /** Difference */
+        Difference: {
+            /** Before */
+            before: string;
+            /** After */
+            after: string;
+            /** Changes */
+            changes: components["schemas"]["Change"][];
         };
         /** Edition */
         Edition: {
@@ -407,6 +518,25 @@ export interface components {
             progression: string[];
             /** Recommendations */
             recommendations: string[];
+            /** Review Leads */
+            review_leads?: components["schemas"]["ReviewLead"][];
+            /**
+             * Cumulative Minimum
+             * @default false
+             */
+            cumulative_minimum: boolean;
+        };
+        /** Eligibility */
+        Eligibility: {
+            /** Year */
+            year: string;
+            /**
+             * Label
+             * @enum {string}
+             */
+            label: "Current record" | "Potentially eligible" | "Needs confirmation" | "Hypothetical only";
+            /** Reasons */
+            reasons: string[];
         };
         /** GpaLine */
         GpaLine: {
@@ -524,6 +654,17 @@ export interface components {
             evidence: components["schemas"]["Allocation"][];
             /** Issues */
             issues: string[];
+        };
+        /** ReviewLead */
+        ReviewLead: {
+            /** Courses */
+            courses: string[];
+            /** Rule */
+            rule: string;
+            /** Source Id */
+            source_id: string;
+            /** Question */
+            question: string;
         };
         /** Rule */
         Rule: {
@@ -659,6 +800,34 @@ export interface components {
             /** Finding */
             finding: string;
         };
+        /**
+         * Timeline
+         * @description Complete means all KSU attendance and latest program events through as_of are known.
+         */
+        Timeline: {
+            /** Attended */
+            attended?: string[];
+            /**
+             * Complete
+             * @default false
+             */
+            complete: boolean;
+            /** Major Change */
+            major_change?: string | null;
+            /** Readmission */
+            readmission?: string | null;
+            /** Reinstatement */
+            reinstatement?: string | null;
+            /** Exceptions */
+            exceptions?: {
+                [key: string]: string;
+            };
+            /**
+             * Terminated
+             * @default false
+             */
+            terminated: boolean | null;
+        };
         /** Unused */
         Unused: {
             /** Attempt Id */
@@ -761,6 +930,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AuditResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    compare_compare_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CatalogComparison"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComparisonResult"];
                 };
             };
             /** @description Validation Error */

@@ -2,6 +2,7 @@ import { useState } from "react";
 import {
   BookOpenCheck,
   Files,
+  Columns2,
   GraduationCap,
   NotebookTabs,
 } from "lucide-react";
@@ -17,10 +18,13 @@ import {
   type Profile,
   type Schema,
 } from "./profile";
+import { Compare } from "./Compare";
+import { timelineSchema } from "./timeline";
 import "./workspace.css";
 
 export function Workspace() {
   const [profile, set] = useState<Profile>(emptyProfile);
+  const [timeline, setTimeline] = useState(() => timelineSchema.parse({}));
   const [tab, setTab] = useState("record");
   const options = useApi<Schema["CatalogSummary"][]>("/catalogs");
   const degree = useApi<Schema["Edition"]>("/catalogs/" + profile.year);
@@ -68,6 +72,7 @@ export function Workspace() {
         {[
           { id: "record", label: "Record", icon: NotebookTabs },
           { id: "audit", label: "Audit", icon: BookOpenCheck },
+          { id: "compare", label: "Compare", icon: Columns2 },
         ].map(({ id, label, icon: Icon }) => (
           <button key={id} aria-pressed={tab === id} onClick={() => setTab(id)}>
             <Icon size={17} />
@@ -191,6 +196,14 @@ export function Workspace() {
                 notes={notes}
               />
             </>
+          )}
+          {tab === "compare" && options.state === "ready" && (
+            <Compare
+              profile={profile}
+              timeline={timeline}
+              onTimeline={setTimeline}
+              catalogs={options.value}
+            />
           )}
           {tab === "audit" &&
             (result.state === "ready" ? (

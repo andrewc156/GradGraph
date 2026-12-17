@@ -8,7 +8,17 @@ from typing import Literal
 
 from pydantic import Field
 
-from packages.planner.catalog import DATA, ROOT, YEARS, Branch, Course, Edition, Rule, Source
+from packages.planner.catalog import (
+    DATA,
+    ROOT,
+    YEARS,
+    Branch,
+    Course,
+    Edition,
+    ReviewLead,
+    Rule,
+    Source,
+)
 from packages.planner.records import CourseCode, Model
 
 INDEX = json.loads((ROOT / "GradGraph_KSU_Catalogs.json").read_text())
@@ -46,6 +56,9 @@ class Facts(Model):
     exclusions: list[list[CourseCode]]
     titles: dict[CourseCode, str]
     credit_overrides: dict[CourseCode, int]
+    variable_credits: dict[CourseCode, list[int]] = Field(default_factory=dict)
+    review_leads: list[ReviewLead] = Field(default_factory=list)
+    cumulative_minimum: bool = False
     permissions: list[CourseCode]
     sources: list[Source]
     notes: list[str]
@@ -122,6 +135,7 @@ def compile_edition(f: Facts) -> Edition:
             code=code,
             title=title,
             credits=f.credit_overrides.get(code, 3),
+            variable=f.variable_credits.get(code, []),
             permission=code in f.permissions,
         )
         for code, title in f.titles.items()
@@ -294,6 +308,8 @@ def compile_edition(f: Facts) -> Edition:
         coverage=f.coverage,
         progression=f.progression,
         recommendations=f.recommendations,
+        review_leads=f.review_leads,
+        cumulative_minimum=f.cumulative_minimum,
     )
     for key, hours in entry["expected_bucket_hours"].items():
         group = {
