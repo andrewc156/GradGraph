@@ -1,0 +1,120 @@
+.plan-controls {
+  grid-column: 1 / -1;
+  container-type: inline-size;
+  min-width: 0;
+  font-size: 0.87rem;
+  overflow-wrap: anywhere;
+}
+.plan-controls details {
+  padding: 0;
+}
+.plan-controls summary {
+  min-height: 48px;
+  gap: 9px;
+}
+.plan-controls summary::before {
+  width: 20px;
+  height: 20px;
+  text-align: center;
+  line-height: 20px;
+  border-radius: 6px;
+  background: var(--soft);
+}
+.plan-controls details[open] > summary::before {
+  background: var(--gold);
+}
+.plan-controls summary:hover::before {
+  box-shadow: 0 0 0 2px #e3b542;
+}
+.plan-controls .tag {
+  margin-left: auto;
+}
+.plan-controls details > fieldset,
+.plan-controls .work-editor,
+.plan-controls .work-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 12px;
+  padding-bottom: 17px;
+}
+.plan-controls label {
+  margin: 0;
+  min-width: 0;
+  min-height: 32px;
+}
+.plan-controls .stack {
+  gap: 5px;
+}
+.plan-controls .stack input,
+.plan-controls select {
+  width: 100%;
+  min-height: 38px;
+  padding: 7px;
+}
+.plan-controls .plan-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 8px;
+  align-items: end;
+}
+.plan-controls fieldset.plan-days {
+  grid-template-columns: repeat(auto-fit, minmax(58px, 1fr));
+  gap: 4px;
+}
+.plan-controls .plan-days legend {
+  display: block;
+  margin-bottom: 5px;
+}
+.plan-controls .plan-days label {
+  gap: 5px;
+  cursor: pointer;
+}
+.plan-controls .work-item {
+  background: var(--soft);
+  padding: 10px;
+  border-radius: 10px;
+  gap: 4px;
+}
+.plan-controls .work-editor {
+  padding-bottom: 0;
+}
+.plan-controls small {
+  display: block;
+}
+.plan-controls [role="alert"],
+.plan-controls [role="status"] {
+  padding: 9px;
+  background: #fff4cf;
+  color: #654b0a;
+  border-radius: 8px;
+}
+.plan-controls button {
+  min-height: 34px;
+  font-size: 0.85rem;
+  text-align: left;
+}
+.plan-controls .line-btn,
+.plan-controls .primary {
+  padding: 8px 11px;
+}
+.plan-controls button[aria-pressed="true"] {
+  background: var(--soft);
+  box-shadow: inset 4px 0 #e3b542;
+}
+@container (max-width: 200px) {
+  .plan-controls .plan-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 925px) {
+  .plan-controls label,
+  .plan-controls button {
+    min-height: 44px;
+  }
+  .plan-controls .stack input,
+  .plan-controls select {
+    min-height: 44px;
+    font-size: 1rem;
+  }
+}
