@@ -14,7 +14,7 @@ type Props = {
   plan: Schema["PlanResult"];
   settings: Settings;
   snapshot: Schema["SectionSnapshot"] | null;
-  onChange: (settings: Settings) => void;
+  onChange?: (settings: Settings) => void;
 };
 type Section = Schema["Section"];
 type Week = Schema["Week"];
@@ -283,7 +283,7 @@ function SectionChoice({
         </h3>
         <SectionInfo section={section} />
       </div>
-      {options.length > 0 && (
+      {onChange && options.length > 0 && (
         <div className="week-info">
           <label>
             CRN for {course}

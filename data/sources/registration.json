@@ -287,6 +287,58 @@
       "format": "rendered text",
       "finding": "Checked prerequisites and concurrent enrollment conditions."
     },
+    "current.SWE3633": {
+      "source_id": "current.SWE3633",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135989",
+      "edition": "2026-2027",
+      "locator": "SWE 3633 / course detail",
+      "retrieved_at": "2026-12-17T23:34:20.292103+00:00",
+      "content_hash": "d77886886c7a001e2d8cc2f7dec6903d70ec9a01425fe8ae7f207bd592b452e9",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "current.SWE3643": {
+      "source_id": "current.SWE3643",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135990",
+      "edition": "2026-2027",
+      "locator": "SWE 3643 / course detail",
+      "retrieved_at": "2026-12-17T23:36:22.138048+00:00",
+      "content_hash": "c9d3cb660bd639603d1d53c118ac501678ef166391644b80172ace7e850d1104",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "current.SWE3683": {
+      "source_id": "current.SWE3683",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135991",
+      "edition": "2026-2027",
+      "locator": "SWE 3683 / course detail",
+      "retrieved_at": "2026-12-17T23:38:23.036924+00:00",
+      "content_hash": "0fdcc0931de71782c84312e18ff4cbf49eddcfae469ee229903afda0fb5b2f64",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "current.SWE4633": {
+      "source_id": "current.SWE4633",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135992",
+      "edition": "2026-2027",
+      "locator": "SWE 4633 / course detail",
+      "retrieved_at": "2026-12-17T23:40:23.810396+00:00",
+      "content_hash": "85d163fad72a1a913d854a2c339d565a65819a3887ea985be7dbc1449fcc724c",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
     "current.TCOM2010": {
       "source_id": "current.TCOM2010",
       "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=136333",
@@ -3655,9 +3707,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "SWE 3633 / PDF p. 1487"
+      "coverage": "current",
+      "source_id": "current.SWE3633",
+      "locator": "SWE 3633 / course detail"
     },
     "SWE 3643": {
       "code": "SWE 3643",
@@ -3677,9 +3729,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "SWE 3643 / PDF p. 1488"
+      "coverage": "current",
+      "source_id": "current.SWE3643",
+      "locator": "SWE 3643 / course detail"
     },
     "SWE 3683": {
       "code": "SWE 3683",
@@ -3690,9 +3742,9 @@
         "operator": "prior",
         "course": "CS 3305"
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "SWE 3683 / PDF p. 1488"
+      "coverage": "current",
+      "source_id": "current.SWE3683",
+      "locator": "SWE 3683 / course detail"
     },
     "SWE 4633": {
       "code": "SWE 4633",
@@ -3703,9 +3755,9 @@
         "operator": "prior",
         "course": "CS 3305"
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "SWE 4633 / PDF p. 1489"
+      "coverage": "current",
+      "source_id": "current.SWE4633",
+      "locator": "SWE 4633 / course detail"
     },
     "TCOM 2010": {
       "code": "TCOM 2010",
@@ -3783,5 +3835,5 @@
       "locator": "WLC 2209 / PDF p. 1083"
     }
   },
-  "version": "04c49a2f8f4928ea"
+  "version": "4ef87ad77065bae1"
 }

@@ -1,0 +1,91 @@
+"""Validate enrollment evidence and render its review scope offline."""
+
+import argparse
+from collections import Counter
+
+from packages.planner.catalog import CURRENT, ROOT, catalog
+from packages.planner.enrollment import rulebook, strict_cycles
+
+OUTPUT = ROOT / "docs" / "registration.md"
+
+
+def report() -> str:
+    book = rulebook()
+    degree = catalog(CURRENT)
+    missing = degree.courses.keys() - book.courses.keys()
+    if missing:
+        raise ValueError(f"Untracked degree options {sorted(missing)}")
+    if loops := strict_cycles(book.courses):
+        raise ValueError(f"Mandatory prerequisite cycle {loops}")
+    counts = Counter(e.coverage for e in book.courses.values())
+    lines = [
+        "# Registration evidence",
+        "",
+        (
+            f"Revision `{book.version}` contains {len(book.courses)} course records. "
+            f"{counts['current']} have a checked {CURRENT} entry, {counts['prior_edition']} use a provisional older description and {counts['unconfirmed']} have incomplete evidence. "
+            "Confirm all provisional requirements, permissions and offerings before relying on a plan. The current snapshot is projected into later terms."
+        ),
+        "",
+        (
+            "The [reviewed facts](../data/sources/registration.json) contain the expression trees, section restrictions and original source digests. "
+            "A prior course must be completed successfully. A concurrent course may be completed before or alongside the target. A same-term requirement needs both in that term. "
+            "Documented exceptions are scoped separately for the degree and for registration."
+        ),
+        "",
+        (
+            "The [enrollment suite](../tests/test_enrollment.py) checks timing and grades. "
+            "[Random curricula](../tests/test_random_curricula.py) compare the real solver with exhaustive assignments under two sets of credit caps. "
+            "The [integrated plan suite](../tests/test_degree_plan.py) replays eligibility and actual credit use."
+        ),
+        "",
+        "| Course | Hours | Coverage | Enrollment conditions | Evidence |",
+        "|---|---:|---|---|---|",
+    ]
+    for code, entry in sorted(book.courses.items()):
+        src = book.sources[entry.source_id]
+        if entry.coverage == "current" and (src.edition != CURRENT or code not in src.locator):
+            raise ValueError(f"Check course source for {code}")
+        hours = ", ".join(map(str, entry.variable)) if entry.variable else str(entry.credits)
+        condition = entry.rule.describe()
+        if entry.coverage != "current" and not list(entry.rule.leaves()):
+            condition = "No modeled prerequisites. Confirm the current entry"
+        if entry.note:
+            condition += ". " + entry.note
+        lines.append(
+            f"| {code} | {hours} | {entry.coverage.replace('_', ' ')} | {condition} | [{entry.locator}]({src.url}) · {src.retrieved_at[:10]} |"
+        )
+    unmodeled = sorted(
+        {
+            p.course
+            for e in book.courses.values()
+            for p in e.rule.leaves()
+            if p.course and p.course not in book.courses
+        }
+    )
+    if unmodeled:
+        lines.extend(
+            [
+                "",
+                "The following additional prerequisites can be matched on the transcript. Their own registration details are absent, so the planner does not schedule these alternatives automatically.",
+                "",
+                ", ".join(unmodeled) + ".",
+            ]
+        )
+    return "\n".join(lines) + "\n"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    text = report()
+    if args.check:
+        if not OUTPUT.is_file() or OUTPUT.read_text() != text:
+            parser.error("Registration report is stale. Run make rebuild.")
+    else:
+        OUTPUT.write_text(text)
+
+
+if __name__ == "__main__":
+    main()

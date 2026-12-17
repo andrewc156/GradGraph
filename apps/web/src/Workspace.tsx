@@ -6,6 +6,7 @@ import {
   GraduationCap,
   NotebookTabs,
   CalendarRange,
+  CalendarDays,
 } from "lucide-react";
 import { useApi } from "./client";
 import { RecordEditor } from "./RecordEditor";
@@ -23,6 +24,7 @@ import {
 import { Compare } from "./Compare";
 import { timelineSchema } from "./timeline";
 import { Approvals } from "./ApprovalEditor";
+import { WeekView } from "./WeekView";
 import { PlanDesk } from "./PlanDesk";
 import { parseSections } from "./SectionImport";
 import { settingsSchema } from "./settings";
@@ -45,7 +47,7 @@ export function Workspace() {
     settings,
     snapshot,
   };
-  const planning = tab === "plan";
+  const planning = tab === "plan" || tab === "week";
   const planner = usePlan(inputs, planning);
   function setInputs(input: Inputs) {
     set(input.record);
@@ -147,6 +149,7 @@ export function Workspace() {
           { id: "record", label: "Record", icon: NotebookTabs },
           { id: "audit", label: "Audit", icon: BookOpenCheck },
           { id: "plan", label: "Plan", icon: CalendarRange },
+          { id: "week", label: "Week", icon: CalendarDays },
           { id: "compare", label: "Compare", icon: Columns2 },
         ].map(({ id, label, icon: Icon }) => (
           <button key={id} aria-pressed={tab === id} onClick={() => setTab(id)}>
@@ -163,7 +166,18 @@ export function Workspace() {
             degree={degree.value}
             remaining={view?.remaining}
             onInputs={setInputs}
-          />
+          >
+            {tab === "week"
+              ? ({ plan, inputs, change, frozen }) => (
+                  <WeekView
+                    plan={plan}
+                    snapshot={inputs.snapshot}
+                    settings={inputs.settings}
+                    onChange={frozen ? undefined : change}
+                  />
+                )
+              : undefined}
+          </PlanDesk>
         ) : (
           <p role="status">
             {degree.state === "error" ? degree.message : "Loading degree…"}
