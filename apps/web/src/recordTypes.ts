@@ -18,6 +18,7 @@ export const grades = z.enum([
   "I",
   "IP",
   "NR",
+  "NA",
   "S",
   "U",
   "V",

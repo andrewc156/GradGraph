@@ -1,0 +1,536 @@
+{
+  "year": "2026-2027",
+  "title": "Computer Science, B.S.",
+  "university": "Kennesaw State University",
+  "level": "Undergraduate",
+  "total": 120,
+  "framework": "core_impacts",
+  "core": {
+    "intro": [
+      "ECON 1000"
+    ],
+    "choice": [
+      "AMST 1102",
+      "ASIA 1102",
+      "BLCK 1102",
+      "COMM 1100",
+      "GWST 1102",
+      "ISD 2700",
+      "LALS 1102",
+      "LDRS 2300",
+      "PAX 1102",
+      "POLS 2401",
+      "RELS 1102"
+    ],
+    "math": [
+      "MATH 1001",
+      "MATH 1111",
+      "MATH 1113",
+      "MATH 1190",
+      "STAT 1401"
+    ],
+    "civics": [
+      "POLS 1101"
+    ],
+    "us": [
+      "HIST 2111",
+      "HIST 2112"
+    ],
+    "humanities": [
+      "ARAB 1001",
+      "ARAB 1002",
+      "ASL 1001",
+      "ASL 1002",
+      "CHIN 1001",
+      "CHIN 1002",
+      "ENGL 2110",
+      "ENGL 2120",
+      "ENGL 2130",
+      "ENGL 2140",
+      "FREN 1001",
+      "FREN 1002",
+      "GRMN 1001",
+      "GRMN 1002",
+      "HEBR 1001",
+      "HEBR 1002",
+      "ITAL 1001",
+      "ITAL 1002",
+      "JAPN 1001",
+      "JAPN 1002",
+      "KOR 1001",
+      "KOR 1002",
+      "LATN 1001",
+      "LATN 1002",
+      "PHIL 2010",
+      "PORT 1001",
+      "PORT 1002",
+      "RUSS 1001",
+      "RUSS 1002",
+      "SPAN 1001",
+      "SPAN 1002",
+      "WLC 1001",
+      "WLC 1002",
+      "WLC 2209"
+    ],
+    "arts": [
+      "ART 1107",
+      "DANC 1107",
+      "MUSI 1107",
+      "TPS 1107"
+    ],
+    "applied": [
+      "DATA 1501",
+      "MATH 1113",
+      "MATH 1160",
+      "MATH 1179",
+      "MATH 1190",
+      "MATH 2202",
+      "STAT 1401"
+    ],
+    "world": [
+      "HIST 1100",
+      "HIST 1111",
+      "HIST 1112"
+    ],
+    "social": [
+      "ANTH 1102",
+      "CRJU 1101",
+      "ECON 2105",
+      "ECON 2106",
+      "GEOG 1101",
+      "PSYC 1101",
+      "SOCI 1101",
+      "STS 1101"
+    ],
+    "engl1": [
+      "ENGL 1101"
+    ],
+    "engl2": [
+      "ENGL 1102"
+    ]
+  },
+  "science_pairs": [
+    [
+      "BIOL 1107",
+      "BIOL 1107L"
+    ],
+    [
+      "BIOL 1108",
+      "BIOL 1108L"
+    ],
+    [
+      "CHEM 1151",
+      "CHEM 1151L"
+    ],
+    [
+      "CHEM 1152",
+      "CHEM 1152L"
+    ],
+    [
+      "CHEM 1211",
+      "CHEM 1211L"
+    ],
+    [
+      "CHEM 1212",
+      "CHEM 1212L"
+    ],
+    [
+      "CSE 1321",
+      "CSE 1321L"
+    ],
+    [
+      "GEOG 1112K"
+    ],
+    [
+      "GEOG 1113K"
+    ],
+    [
+      "PHYS 1111",
+      "PHYS 1111L"
+    ],
+    [
+      "PHYS 1112",
+      "PHYS 1112L"
+    ],
+    [
+      "PHYS 2211",
+      "PHYS 2211L"
+    ],
+    [
+      "PHYS 2212",
+      "PHYS 2212L"
+    ],
+    [
+      "SCI 1101K"
+    ]
+  ],
+  "science_extra": [
+    "ANTH 1105",
+    "BIOL 1107",
+    "BIOL 1108",
+    "CHEM 1151",
+    "CHEM 1152",
+    "CHEM 1211",
+    "CHEM 1212",
+    "CSE 1321",
+    "GEOG 1110",
+    "GEOG 1125",
+    "PHYS 1111",
+    "PHYS 1112",
+    "PHYS 2211",
+    "PHYS 2212",
+    "SCI 1102"
+  ],
+  "field": [
+    "CSE 1321",
+    "CSE 1321L",
+    "CSE 1322",
+    "CSE 1322L",
+    "MATH 2202",
+    "MATH 2345",
+    "TCOM 2010"
+  ],
+  "major": [
+    "CS 3305",
+    "CS 3503",
+    "CS 3502",
+    "SWE 3313",
+    "CS 3410",
+    "CS 4306",
+    "CS 3622",
+    "CS 4504",
+    "CS 4308",
+    "CSE 3801",
+    "CS 4850",
+    "STAT 2332",
+    "MATH 3260"
+  ],
+  "transfer_to": "major",
+  "progression": [],
+  "elective_list": [
+    "SWE 3633",
+    "SWE 3643",
+    "SWE 3683",
+    "SWE 4633",
+    "CSE 4983"
+  ],
+  "min_cs": 9,
+  "concentrations": {
+    "ai": {
+      "required": [
+        "AI 3642",
+        "AI 4267",
+        "AI 4732",
+        "AI 4742"
+      ],
+      "choice": [
+        "AI 4277",
+        "CS 4491",
+        "CS 4492",
+        "CSE 4983"
+      ],
+      "topic_for": [
+        "CS 4491",
+        "CSE 4983"
+      ]
+    },
+    "data": {
+      "required": [
+        "CS 4265",
+        "CS 4412",
+        "CS 4422",
+        "CS 4522"
+      ],
+      "choice": [
+        "CS 4524",
+        "CS 4722",
+        "CS 4491",
+        "CS 4492",
+        "CSE 4983"
+      ],
+      "topic_for": [
+        "CS 4491",
+        "CSE 4983"
+      ]
+    },
+    "cyber": {
+      "required": [
+        "CS 3626",
+        "CS 4612",
+        "CS 4622",
+        "CS 4626"
+      ],
+      "choice": [
+        "CS 4491",
+        "CS 4492",
+        "CSE 4983",
+        "IT 4823",
+        "IT 4833",
+        "IT 4843",
+        "IT 4853",
+        "IT 4883"
+      ],
+      "topic_for": [
+        "CS 4491",
+        "CSE 4983"
+      ]
+    }
+  },
+  "exclusions": [
+    [
+      "PHYS 1111",
+      "PHYS 2211"
+    ],
+    [
+      "PHYS 1111L",
+      "PHYS 2211L"
+    ],
+    [
+      "PHYS 1112",
+      "PHYS 2212"
+    ],
+    [
+      "PHYS 1112L",
+      "PHYS 2212L"
+    ]
+  ],
+  "titles": {
+    "CSE 1321": "Programming and Problem Solving I",
+    "CSE 1321L": "Programming and Problem Solving I Laboratory",
+    "CSE 1322": "Programming and Problem Solving II",
+    "CSE 1322L": "Programming and Problem Solving II Laboratory",
+    "MATH 2202": "Calculus II",
+    "MATH 2345": "Discrete Mathematics",
+    "TCOM 2010": "Technical Writing",
+    "CS 3305": "Data Structures",
+    "CS 3503": "Computer Organization and Architecture",
+    "CS 3502": "Operating Systems",
+    "SWE 3313": "Introduction to Software Engineering",
+    "CS 3410": "Introduction to Database Systems",
+    "CS 4306": "Algorithm Analysis",
+    "CS 3622": "Fundamentals of Data Communications",
+    "CS 4504": "Parallel and Distributed Computing",
+    "CS 4308": "Concepts of Programming Languages",
+    "CSE 3801": "Professional Practices and Ethics",
+    "CS 4850": "Computer Science Senior Project",
+    "STAT 2332": "Probability and Data Analysis",
+    "MATH 3260": "Linear Algebra I",
+    "SWE 3633": "Software Architecture and Design",
+    "SWE 3643": "Software Testing & Quality Assurance",
+    "SWE 3683": "Embedded Systems Analysis and Design",
+    "SWE 4633": "Cloud Software Development",
+    "CSE 4983": "CSE Computing Internship",
+    "AI 3642": "Artificial Intelligence",
+    "AI 4267": "Machine Learning",
+    "AI 4732": "Machine Vision",
+    "AI 4742": "Natural Language Processing",
+    "AI 4277": "Deep Learning",
+    "CS 4491": "Advanced Topics in Computer Science",
+    "CS 4492": "Undergraduate Research",
+    "CS 4265": "Big Data Analytics",
+    "CS 4412": "Data Mining",
+    "CS 4422": "Information Retrieval",
+    "CS 4522": "HPC & Parallel Programming",
+    "CS 4524": "Cloud Computing",
+    "CS 4722": "Computer Graphics and Multimedia",
+    "CS 3626": "Cryptography",
+    "CS 4612": "Software Security",
+    "CS 4622": "Computer Networks",
+    "CS 4626": "Computer and Network Security",
+    "IT 4823": "Information Security Administration & Privacy",
+    "IT 4833": "Wireless Security",
+    "IT 4843": "Ethical Hacking for Effective Defense",
+    "IT 4853": "Computer Forensics",
+    "IT 4883": "Infrastructure Defense",
+    "ECON 1000": "Contemporary Economic Issues",
+    "AMST 1102": "American Identities",
+    "ASIA 1102": "Introduction to Asian Cultures",
+    "BLCK 1102": "Issues in Black Studies",
+    "COMM 1100": "Human Communication",
+    "GWST 1102": "Love and Sex",
+    "ISD 2700": "Perspectives on the World of Work",
+    "LALS 1102": "Understanding Latin America",
+    "LDRS 2300": "Leadership & Intercultural Competence",
+    "PAX 1102": "Understanding Peace and Conflict",
+    "POLS 2401": "Global Issues",
+    "RELS 1102": "Introduction to Religion",
+    "MATH 1001": "Quantitative Reasoning",
+    "MATH 1111": "College Algebra",
+    "MATH 1113": "Precalculus",
+    "MATH 1190": "Calculus I",
+    "STAT 1401": "Elementary Statistics",
+    "POLS 1101": "American Government",
+    "HIST 2111": "Survey of U.S. History I",
+    "HIST 2112": "Survey of U.S. History II",
+    "ARAB 1001": "Elementary Arabic I",
+    "ARAB 1002": "Elementary Arabic II",
+    "ASL 1001": "Elementary American Sign Language I",
+    "ASL 1002": "Elementary American Sign Language II",
+    "CHIN 1001": "Elementary Chinese I",
+    "CHIN 1002": "Elementary Chinese II",
+    "ENGL 2110": "World Literature",
+    "ENGL 2120": "British Literature",
+    "ENGL 2130": "American Literature",
+    "ENGL 2140": "African American Literature",
+    "FREN 1001": "Elementary French I",
+    "FREN 1002": "Elementary French II",
+    "GRMN 1001": "Elementary German I",
+    "GRMN 1002": "Elementary German II",
+    "HEBR 1001": "Elementary Hebrew I",
+    "HEBR 1002": "Elementary Hebrew II",
+    "ITAL 1001": "Elementary Italian I",
+    "ITAL 1002": "Elementary Italian II",
+    "JAPN 1001": "Elementary Japanese I",
+    "JAPN 1002": "Elementary Japanese II",
+    "KOR 1001": "Elementary Korean I",
+    "KOR 1002": "Elementary Korean II",
+    "LATN 1001": "Elementary Latin I",
+    "LATN 1002": "Elementary Latin II",
+    "PHIL 2010": "Introduction to Philosophy",
+    "PORT 1001": "Elementary Portuguese I",
+    "PORT 1002": "Elementary Portuguese II",
+    "RUSS 1001": "Elementary Russian I",
+    "RUSS 1002": "Elementary Russian II",
+    "SPAN 1001": "Elementary Spanish I",
+    "SPAN 1002": "Elementary Spanish II",
+    "WLC 1001": "Elementary Foreign Language and Culture I",
+    "WLC 1002": "Elementary World Language and Culture II",
+    "WLC 2209": "World Languages and Cultures",
+    "ART 1107": "Art in Society",
+    "DANC 1107": "Dance in Society",
+    "MUSI 1107": "Music in Society",
+    "TPS 1107": "Theatre in Society",
+    "ENGL 1101": "English Composition I",
+    "ENGL 1102": "English Composition II",
+    "DATA 1501": "Introduction to Data Science",
+    "MATH 1160": "Elementary Applied Calculus",
+    "MATH 1179": "Calculus I for Life Sciences",
+    "BIOL 1107": "Principles of Biology I",
+    "BIOL 1107L": "Principles of Biology I Laboratory",
+    "BIOL 1108": "Principles of Biology II",
+    "BIOL 1108L": "Principles of Biology II Laboratory",
+    "CHEM 1151": "Survey of Chemistry I",
+    "CHEM 1151L": "Survey of Chemistry Laboratory I",
+    "CHEM 1152": "Survey of Chemistry II",
+    "CHEM 1152L": "Survey of Chemistry Laboratory II",
+    "CHEM 1211": "Principles of Chemistry I",
+    "CHEM 1211L": "Principles of Chemistry Laboratory I",
+    "CHEM 1212": "Principles of Chemistry II",
+    "CHEM 1212L": "Principles of Chemistry Laboratory II",
+    "GEOG 1112K": "Introduction to Weather and Climate",
+    "GEOG 1113K": "Introduction to Landforms",
+    "PHYS 1111": "Introductory Physics I",
+    "PHYS 1111L": "Introductory Physics Laboratory I",
+    "PHYS 1112": "Introductory Physics II",
+    "PHYS 1112L": "Introductory Physics Laboratory II",
+    "PHYS 2211": "Principles of Physics I",
+    "PHYS 2211L": "Principles of Physics Laboratory I",
+    "PHYS 2212": "Principles of Physics II",
+    "PHYS 2212L": "Principles of Physics Laboratory II",
+    "SCI 1101K": "Science, Society, and the Environment I",
+    "ANTH 1105": "Introduction to Biological Anthropology",
+    "GEOG 1110": "The Digital Earth",
+    "GEOG 1125": "Resources, Society, and the Environment",
+    "SCI 1102": "Science, Society and the Environment II",
+    "HIST 1100": "Survey of World History",
+    "HIST 1111": "Survey of World History I",
+    "HIST 1112": "Survey of World History II",
+    "ANTH 1102": "Introduction to Anthropology",
+    "CRJU 1101": "Foundations of Criminal Justice",
+    "ECON 2105": "Principles of Macroeconomics",
+    "ECON 2106": "Principles of Microeconomics",
+    "GEOG 1101": "Introduction to Human Geography",
+    "PSYC 1101": "Introduction to General Psychology",
+    "SOCI 1101": "Introduction to Sociology",
+    "STS 1101": "Science, Technology, and Society"
+  },
+  "credit_overrides": {
+    "MATH 1190": 4,
+    "MATH 1179": 4,
+    "MATH 2202": 4,
+    "CSE 3801": 2,
+    "ECON 1000": 2,
+    "CSE 1321L": 1,
+    "CSE 1322L": 1,
+    "BIOL 1107L": 1,
+    "BIOL 1108L": 1,
+    "CHEM 1151L": 1,
+    "CHEM 1152L": 1,
+    "CHEM 1211L": 1,
+    "CHEM 1212L": 1,
+    "GEOG 1112K": 4,
+    "GEOG 1113K": 4,
+    "PHYS 1111L": 1,
+    "PHYS 1112L": 1,
+    "PHYS 2211L": 1,
+    "PHYS 2212L": 1,
+    "SCI 1101K": 4
+  },
+  "permissions": [
+    "CS 4491",
+    "CS 4492",
+    "CSE 4983"
+  ],
+  "sources": [
+    {
+      "source_id": "degree.2026-2027",
+      "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=84&poid=11680&returnto=9371",
+      "edition": "2026-2027",
+      "locator": "Computer Science, B.S. / Admission, progression and program course requirements",
+      "retrieved_at": "2026-12-17T22:32:51.229428+00:00",
+      "content_hash": "113b5d4184247881f704fc5f76c4972ed11bf818d95843d51dd5f49f9ea3d114",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "The program lists no special B progression condition. The current university C floor applies to field and major courses."
+    },
+    {
+      "source_id": "core.2026-2027",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9311",
+      "edition": "2026-2027",
+      "locator": "General Education Core IMPACTS / I, M, P, A, C, T and S",
+      "retrieved_at": "2026-12-17T22:34:38.059870+00:00",
+      "content_hash": "f1009c9ce2796966a3429fcab1e7bf9aa7361bbd2023faee480046ae7bf4e046",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "42 hours across seven areas. A course can apply only once."
+    },
+    {
+      "source_id": "advising.2026-2027",
+      "url": "https://campus.kennesaw.edu/current-students/academics/academic-advising/explore-majors/computer-science.php",
+      "edition": "2026-2027",
+      "locator": "Recommended IMPACTS courses",
+      "retrieved_at": "2026-12-17T22:30:09.207688+00:00",
+      "content_hash": "a82266f7263219b1b33232100b68fa044ed166b94acbe181a2a18694409ed33a",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Cross-check only. The published degree controls."
+    }
+  ],
+  "notes": [
+    "A three-hour math course or a seven-hour science block can satisfy the core without generating its major carryover. Confirm any replacement for missing surplus.",
+    "Only documented substitutions can change course identity. A shared number is insufficient.",
+    "Confirm special topics, research and internship approval. CS 4491 and CSE 4983 require concentration-specific work when applied to a concentration.",
+    "The program lists no special B progression condition. The current university C floor applies to field and major courses."
+  ],
+  "recommendations": [
+    "KSU recommends MATH 1113 or higher for mathematics and MATH 1179 or higher for applied mathematics.",
+    "The program recommends two four-hour labs in biology, chemistry or physics. Confirm alternative science choices with advising."
+  ],
+  "coverage": {
+    "core": "checked",
+    "field": "checked",
+    "major": "checked",
+    "electives": "checked",
+    "grades": "checked",
+    "prerequisites": "partial",
+    "equivalents": "partial",
+    "graduation": "current projection",
+    "offerings": "partial"
+  }
+}

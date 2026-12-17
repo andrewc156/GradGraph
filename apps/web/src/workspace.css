@@ -1,0 +1,142 @@
+.tabbar {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 22px;
+  overflow-x: auto;
+}
+.tabbar button {
+  padding: 13px 16px;
+  white-space: nowrap;
+  font-size: 0.91rem;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+}
+.tabbar button[aria-pressed="true"] {
+  border-color: #d49904;
+}
+.tabbar button:hover {
+  background: #f2f1eb;
+}
+.tabbar button:focus-visible {
+  outline-offset: -4px;
+}
+.personal .panel p,
+.personal .notice,
+.trace,
+.personal details {
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.personal .panel p {
+  margin: 10px 0;
+}
+.notice,
+.note {
+  background: #fff4cf;
+  border-radius: 9px;
+  padding: 12px 16px;
+  color: #654b0a;
+}
+.summary-total {
+  font-size: 0.96rem;
+  margin: 20px 0 6px;
+}
+.summary-total b {
+  font: 800 1.7rem var(--heading);
+  letter-spacing: -0.05em;
+}
+progress {
+  display: block;
+  accent-color: #b3840b;
+  width: 100%;
+  height: 12px;
+}
+.mini-audit {
+  display: grid;
+  gap: 6px;
+}
+.mini-audit button {
+  justify-content: start;
+  font-size: 0.84rem;
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 18px 0;
+}
+.facts > div {
+  display: grid;
+  gap: 1px;
+  flex: 1;
+  font-size: 0.84rem;
+  color: var(--dim);
+}
+.facts b {
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+.requirement {
+  margin-top: 13px;
+}
+.requirement summary {
+  display: flex;
+  gap: 14px;
+}
+.requirement summary span:first-child {
+  flex: 1;
+}
+.requirement b {
+  white-space: nowrap;
+}
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #665340;
+  font-size: 0.79rem;
+  min-width: 82px;
+}
+.state.met {
+  color: #176542;
+}
+.state.review {
+  color: #805100;
+}
+.state svg {
+  width: 16px;
+  height: 16px;
+}
+.trace {
+  padding: 10px 18px 10px 25px;
+  overflow-wrap: anywhere;
+}
+.trace a,
+.personal .panel a {
+  font-weight: 600;
+  color: #55572e;
+  text-align: left;
+}
+.options {
+  max-height: 240px;
+  overflow: auto;
+}
+@media (max-width: 620px) {
+  .requirement summary {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .requirement summary span:first-child {
+    flex-basis: 75%;
+  }
+  .state {
+    margin-left: auto;
+  }
+  .trace {
+    padding: 8px 0;
+  }
+  .facts {
+    gap: 10px;
+  }
+}

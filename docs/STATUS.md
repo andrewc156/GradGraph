@@ -12,3 +12,8 @@ Start at 449da43. The repository has a source index and a specification. There i
 The same typed request drives the CLI and HTTP API. The solver chooses assignments. A separate checker reconstructs their consequences from the serialized result. A completed-only audit stays independent of planned grades. For future plans, the optimizer can reassign earned credit while selecting new courses. Freezing the first feasible audit would hide faster paths.
 
 Each milestone must leave the sample runnable. The decision log records checks and changes. An edition needs its own evidence and passing boundaries before release. Missing evidence stays visible.
+
+## Verified checkpoints
+
+1. The CLI, browser and independent checker agree on each of the five sample scenarios and the no-delay control. The exhaustive placement counts are 60, 6, 6, 6 and 0.
+2. The current degree and core were checked against the 2026–27 program and Core IMPACTS entries. All four branches pass complete and near-miss audits. After correcting overclaimed credit and adding residence replay, 93 Python, 12 web unit and 3 browser tests passed. In the web app, choose New plan, load the complete synthetic record and change its pathway to see the gaps.

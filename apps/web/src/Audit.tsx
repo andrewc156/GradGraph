@@ -1,0 +1,246 @@
+import { useState } from "react";
+import {
+  BookOpenCheck,
+  ExternalLink,
+  CircleCheck,
+  CircleDashed,
+  CircleHelp,
+} from "lucide-react";
+import type { Schema } from "./profile";
+
+const groups: Record<Schema["Rule"]["group"], string> = {
+  core: "General education",
+  field: "Field of study",
+  major: "Major requirements",
+  additional: "Additional requirements",
+  electives: "Major electives or concentration",
+  free: "Free electives",
+};
+
+function State({ state }: { state: string }) {
+  const icon =
+    state === "met" ? (
+      <CircleCheck />
+    ) : state === "review" ? (
+      <CircleHelp />
+    ) : (
+      <CircleDashed />
+    );
+  return (
+    <span className={"state " + state}>
+      {icon}
+      {state === "met"
+        ? "Met"
+        : state === "unmet"
+          ? "Missing"
+          : state === "review"
+            ? "Review"
+            : "Waived"}
+    </span>
+  );
+}
+
+export function Requirement({
+  item,
+  sources,
+}: {
+  item: Schema["Progress"];
+  sources: Schema["Source"][];
+}) {
+  const rule = item.rule;
+  const source = sources.find((s) => s.source_id === rule.source_id);
+  const bundles = rule.bundles ?? [];
+  const choices = rule.courses ?? [];
+  return (
+    <details className="requirement">
+      <summary>
+        <span>{rule.title}</span>
+        <b>
+          {item.applied} / {rule.hours} cr
+        </b>
+        <State state={item.state} />
+      </summary>
+      <div className="trace">
+        <p>
+          Minimum grade {rule.grade}.{" "}
+          {rule.count && "Choose " + rule.count + " courses."}{" "}
+          {rule.min_cs > 0 &&
+            "At least " +
+              rule.min_cs +
+              " upper-level CS hours. Up to " +
+              rule.max_other +
+              " other approved hours."}
+          {rule.donor && "Use only real surplus from " + rule.donor + "."}
+          {rule.group === "free" &&
+            "Eligible courses at the 1000 to 4000 level."}
+        </p>
+        {choices.length > 1 && <p>Options · {choices.join(", ")}</p>}
+        {bundles.length > 0 && (
+          <details>
+            <summary>Approved combinations ({bundles.length})</summary>
+            <ul className="options">
+              {bundles.map((b, i) => (
+                <li key={i}>{b.join(" + ")}</li>
+              ))}
+            </ul>
+          </details>
+        )}
+        {!!rule.topic_for?.length && (
+          <p>
+            Document the concentration topic for {rule.topic_for.join(" and ")}.
+          </p>
+        )}
+        {item.evidence.map((a, i) => (
+          <p key={i}>
+            <b>{a.course}</b>
+            {a.applied_as !== a.course && " as " + a.applied_as} · {a.hours} cr
+            · {a.reason}
+            {a.authorization && " · " + a.authorization}
+          </p>
+        ))}
+        {item.issues.map((issue, i) => (
+          <p className="note" key={i}>
+            {issue}
+          </p>
+        ))}
+        {source && (
+          <a href={source.url} target="_blank" rel="noreferrer">
+            {source.edition} · {rule.locator}
+            <ExternalLink size={14} />
+          </a>
+        )}
+      </div>
+    </details>
+  );
+}
+
+export function Audit({ result }: { result: Schema["AuditResult"] }) {
+  const [project, setProject] = useState(false);
+  const view =
+    project && result.conditional ? result.conditional : result.posted;
+  return (
+    <div className="results">
+      <section className="panel">
+        <div className="row">
+          <h2>
+            <BookOpenCheck />
+            Degree audit
+          </h2>
+          {result.conditional && (
+            <label>
+              <input
+                type="checkbox"
+                checked={project}
+                onChange={(e) => setProject(e.target.checked)}
+              />
+              Include projected work
+            </label>
+          )}
+        </div>
+        <div className="summary-total" aria-live="polite">
+          <b>{view.applied} / 120</b> credits applied ·{" "}
+          {view.complete
+            ? "Coursework complete"
+            : view.remaining + " credits remaining"}
+        </div>
+        <progress max="120" value={view.applied} aria-label="Credits applied" />
+        <div className="facts">
+          {Object.entries({
+            Attempted: view.attempted,
+            Earned: view.earned,
+            "In progress": view.in_progress,
+            Resident: view.resident,
+            Unused: view.unused.reduce((n, x) => n + x.hours, 0),
+          }).map(([label, n]) => (
+            <div key={label}>
+              <b>{n}</b>
+              {label}
+            </div>
+          ))}
+        </div>
+        {view === result.conditional && (
+          <p className="note">
+            Conditional only. Ungraded courses assume B. Graduation checks below
+            use posted work.
+          </p>
+        )}
+        {!view.validated && (
+          <p role="alert">
+            No validated allocation. Check the record and any locks.
+          </p>
+        )}
+        {view.review.map((x, i) => (
+          <p className="note" key={i}>
+            {x}
+          </p>
+        ))}
+        {view.unused.length > 0 && (
+          <details>
+            <summary>Unused credit</summary>
+            {view.unused.map((x) => (
+              <p key={x.attempt_id}>
+                {x.attempt_id} · {x.hours} cr · {x.reason}
+              </p>
+            ))}
+          </details>
+        )}
+      </section>
+      {Object.entries(groups).map(([group, title]) => {
+        const rows = view.progress.filter((p) => p.rule.group === group);
+        if (!rows.length) return null;
+        return (
+          <section className="panel" key={group}>
+            <div className="row">
+              <h2>{title}</h2>
+              <span className="tag">
+                {rows.reduce((t, r) => t + r.applied, 0)} /{" "}
+                {rows.reduce((t, r) => t + r.rule.hours, 0)} cr
+              </span>
+            </div>
+            {rows.map((r) => (
+              <Requirement key={r.rule.id} item={r} sources={result.sources} />
+            ))}
+          </section>
+        );
+      })}
+      <section className="panel">
+        <h2>Graduation checks</h2>
+        <p>
+          Projected under the 2026-2027 policy. Confirm graduation with KSU.
+        </p>
+        {result.checks.map((c) => (
+          <details key={c.id} className="requirement">
+            <summary>
+              <span>{c.title}</span>
+              <State state={c.state} />
+            </summary>
+            <div className="trace">
+              <p>{c.detail}</p>
+              <a href={c.source} target="_blank" rel="noreferrer">
+                KSU policy <ExternalLink size={14} />
+              </a>
+            </div>
+          </details>
+        ))}
+      </section>
+      <section className="panel">
+        <h2>Sources and assumptions</h2>
+        {result.notes.map((n, i) => (
+          <p key={i}>{n}</p>
+        ))}
+        <p>Degree revision {result.version}</p>
+        {result.sources.map((s) => (
+          <p key={s.source_id}>
+            <a href={s.url} target="_blank" rel="noreferrer">
+              {s.locator}
+              <ExternalLink size={14} />
+            </a>{" "}
+            · {s.retrieved_at?.slice(0, 10)}
+            <br />
+            {s.finding}
+          </p>
+        ))}
+      </section>
+    </div>
+  );
+}

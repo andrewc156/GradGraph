@@ -11,6 +11,7 @@ import {
   Network,
   X,
 } from "lucide-react";
+import { Workspace } from "./Workspace";
 import { Sample } from "./Sample";
 import { useApi } from "./client";
 import type { components } from "./api.generated";
@@ -125,7 +126,9 @@ function Start({ start, move }: { start: () => void; move: () => void }) {
 }
 
 export function App() {
-  const [sample, setSample] = useState<"baseline" | "move" | null>(null);
+  const [sample, setSample] = useState<"baseline" | "move" | "personal" | null>(
+    null,
+  );
   const [info, setInfo] = useState(false);
   return (
     <>
@@ -137,6 +140,14 @@ export function App() {
               <CircleHelp size={17} />
               How it works
             </button>
+            {!sample && (
+              <button
+                className="dark-btn"
+                onClick={() => setSample("personal")}
+              >
+                New plan <ArrowRight size={16} />
+              </button>
+            )}
             {sample && (
               <button className="line-btn" onClick={() => setSample(null)}>
                 Start over
@@ -146,7 +157,9 @@ export function App() {
         </div>
       </header>
       <div className="wrap">
-        {sample ? (
+        {sample === "personal" ? (
+          <Workspace />
+        ) : sample ? (
           <Sample moved={sample === "move"} />
         ) : (
           <Start

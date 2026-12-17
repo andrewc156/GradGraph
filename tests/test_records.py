@@ -1,6 +1,7 @@
 import pytest
 from pydantic import ValidationError
-from packages.planner.records import Attempt, Record, academic_year, term_number, term_at, Approval
+
+from packages.planner.records import Approval, Attempt, Record, academic_year, term_at, term_number
 
 
 def test_record():

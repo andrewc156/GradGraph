@@ -3,7 +3,7 @@
 import re
 from typing import Annotated, Literal, Self
 
-from pydantic import BaseModel, ConfigDict, Field, BeforeValidator, model_validator
+from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, model_validator
 
 SEASONS = ("Spring", "Summer", "Fall")
 
@@ -37,6 +37,7 @@ Grade = Literal[
     "I",
     "IP",
     "NR",
+    "NA",
     "S",
     "U",
     "V",

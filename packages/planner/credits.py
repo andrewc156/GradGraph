@@ -1,0 +1,114 @@
+"""Credit identities and scoped substitutions shared by audit and enrollment."""
+
+from collections import defaultdict
+from dataclasses import dataclass
+from itertools import product
+
+from .audit_types import AuditRequest
+from .catalog import PATHS, Edition, Rule
+from .records import POINTS, Attempt
+
+
+@dataclass(frozen=True)
+class Credit:
+    code: str
+    parts: tuple[tuple[Attempt, int], ...]
+    authorization: str | None = None
+    route: int = 0
+    scope: str = ""
+
+    @property
+    def hours(self):
+        return sum(amount for _, amount in self.parts)
+
+    def eligible(self, rule: Rule, request: AuditRequest) -> bool:
+        if self.scope and self.scope != rule.id:
+            return False
+        if not rule.accepts(self.code):
+            return False
+        if rule.operator == "course" and self.hours < rule.hours:
+            return False
+        if rule.count and self.hours != 3:
+            return False
+        if rule.operator == "any_of" and self.hours < rule.hours:
+            return False
+        for row, _ in self.parts:
+            minimum = rule.grade
+            if minimum == "B" and any(
+                ex.kind == "progression"
+                and self.code in ex.courses
+                and (not ex.rule or ex.rule == rule.id)
+                and ex.active(request.as_of)
+                for ex in request.approvals
+            ):
+                minimum = "C"
+            approved_pass = row.grade in ("K", "S", "EX", "T", "P") and (
+                row.approved or self.authorization
+            )
+            if (
+                POINTS.get(row.grade, 1 if row.earned else 0) < POINTS[minimum]
+                and not approved_pass
+            ):
+                return False
+            if self.code in rule.topic_for and row.topic.casefold() not in {
+                request.branch,
+                PATHS[request.branch].casefold(),
+            }:
+                return False
+        return True
+
+
+def credit_options(rows: list[Attempt], edition: Edition, request: AuditRequest):
+    sources = defaultdict(list)
+    for row in rows:
+        spec = edition.courses.get(row.course)
+        if spec and row.credits not in [spec.credits, *spec.variable] and not row.approved:
+            continue
+        sources[row.course].append(row)
+        yield Credit(row.course, ((row, row.credits),))
+    route = 0
+    for ex in request.approvals:
+        if ex.kind != "degree" or not ex.active(request.as_of):
+            continue
+        if not set(ex.substitutes_for) <= edition.courses.keys():
+            continue
+        if len(set(ex.courses)) != len(ex.courses) or len(set(ex.substitutes_for)) != len(
+            ex.substitutes_for
+        ):
+            raise ValueError("A substitution must list each course once")
+        matches = [
+            [row for row in sources[c] if not ex.topic or ex.topic == row.topic] for c in ex.courses
+        ]
+        if not all(matches):
+            continue
+        combinations = 1
+        for group in matches:
+            combinations *= len(group)
+        if combinations > 400:
+            raise ValueError("Narrow this substitution to a specific topic")
+        for combination in product(*matches):
+            total = sum(row.credits for row in combination)
+            need = sum(edition.courses[code].credits for code in ex.substitutes_for)
+            if need > min(total, ex.credits if ex.credits is not None else total):
+                continue
+            route += 1
+            available = [[row, row.credits] for row in combination]
+            for code in ex.substitutes_for:
+                left = edition.courses[code].credits
+                parts = []
+                while left:
+                    item = available[0]
+                    take = min(left, item[1])
+                    parts.append((item[0], take))
+                    left -= take
+                    item[1] -= take
+                    if not item[1]:
+                        available.pop(0)
+                yield Credit(code, tuple(parts), ex.evidence, route, ex.rule)
+
+
+def waived(request: AuditRequest, rule: Rule) -> bool:
+    return any(
+        ex.kind == "waiver" and ex.rule == rule.id and ex.active(request.as_of)
+        for ex in request.approvals
+    )

@@ -4,6 +4,74 @@
  */
 
 export interface paths {
+    "/catalogs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Catalogs */
+        get: operations["catalogs_catalogs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/catalogs/{year}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Edition */
+        get: operations["edition_catalogs__year__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/audit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Evaluate */
+        post: operations["evaluate_audit_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/gpa": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Grades */
+        post: operations["grades_gpa_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/plans": {
         parameters: {
             query?: never;
@@ -25,6 +93,62 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** Allocation */
+        Allocation: {
+            /** Attempt Id */
+            attempt_id: string;
+            /** Course */
+            course: string;
+            /** Rule Id */
+            rule_id: string;
+            /** Hours */
+            hours: number;
+            /** Reason */
+            reason: string;
+            /** Applied As */
+            applied_as: string;
+            /** Authorization */
+            authorization?: string | null;
+        };
+        /** Approval */
+        Approval: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "degree" | "prerequisite" | "waiver" | "overload" | "repeat" | "permission" | "pairing" | "progression";
+            /** Courses */
+            courses?: string[];
+            /** Substitutes For */
+            substitutes_for?: string[];
+            /**
+             * Rule
+             * @default
+             */
+            rule: string;
+            /**
+             * Status
+             * @default pending
+             * @enum {string}
+             */
+            status: "documented" | "pending" | "hypothetical";
+            /**
+             * Evidence
+             * @default
+             */
+            evidence: string;
+            /** Start */
+            start?: string | null;
+            /** Until */
+            until?: string | null;
+            /**
+             * Topic
+             * @default
+             */
+            topic: string;
+            /** Credits */
+            credits?: number | null;
+        };
         /** Assignment */
         Assignment: {
             /** Course */
@@ -38,10 +162,413 @@ export interface components {
             /** Section */
             section: string | null;
         };
+        /** Attempt */
+        Attempt: {
+            /** Id */
+            id: string;
+            /** Course */
+            course: string;
+            /** Term */
+            term: string;
+            /** Credits */
+            credits: number;
+            /** Grade */
+            grade?: ("A" | "B" | "C" | "D" | "F" | "WF" | "W" | "WM" | "W#" | "I" | "IP" | "NR" | "NA" | "S" | "U" | "V" | "K" | "T" | "EX" | "P") | null;
+            /**
+             * Origin
+             * @default KSU
+             * @enum {string}
+             */
+            origin: "KSU" | "transfer" | "exam" | "other";
+            /**
+             * Status
+             * @default completed
+             * @enum {string}
+             */
+            status: "completed" | "in_progress" | "planned";
+            /**
+             * Topic
+             * @default
+             */
+            topic: string;
+            /** Accepted */
+            accepted?: boolean | null;
+            /**
+             * Original Course
+             * @default
+             */
+            original_course: string;
+            /**
+             * Evidence
+             * @default
+             */
+            evidence: string;
+            /**
+             * Repeatable
+             * @default false
+             */
+            repeatable: boolean;
+            /**
+             * Renewal
+             * @default false
+             */
+            renewal: boolean;
+            /**
+             * Approved
+             * @default false
+             */
+            approved: boolean;
+        };
+        /** AuditRequest */
+        AuditRequest: {
+            /** Attempts */
+            attempts?: components["schemas"]["Attempt"][];
+            /** Approvals */
+            approvals?: components["schemas"]["Approval"][];
+            /** Legislative */
+            legislative?: ("US history" | "Georgia history" | "US Constitution" | "Georgia Constitution")[];
+            /**
+             * Year
+             * @default 2026-2027
+             */
+            year: string;
+            /**
+             * Branch
+             * @default general
+             * @enum {string}
+             */
+            branch: "general" | "ai" | "data" | "cyber";
+            /**
+             * As Of
+             * @default Spring 2027
+             */
+            as_of: string;
+            /** Allocation Pins */
+            allocation_pins?: {
+                [key: string]: string;
+            };
+        };
+        /** AuditResult */
+        AuditResult: {
+            /** Year */
+            year: string;
+            /** Branch */
+            branch: string;
+            /** Version */
+            version: string;
+            posted: components["schemas"]["AuditView"];
+            conditional?: components["schemas"]["AuditView"] | null;
+            /** Checks */
+            checks: components["schemas"]["Check"][];
+            /** Notes */
+            notes: string[];
+            /** Sources */
+            sources: components["schemas"]["Source"][];
+        };
+        /** AuditView */
+        AuditView: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "optimal" | "feasible" | "infeasible" | "unknown" | "error";
+            /** Complete */
+            complete: boolean;
+            /** Validated */
+            validated: boolean;
+            /** Attempted */
+            attempted: number;
+            /** Earned */
+            earned: number;
+            /** In Progress */
+            in_progress: number;
+            /** Applied */
+            applied: number;
+            /** Remaining */
+            remaining: number;
+            /** Resident */
+            resident: number;
+            /** Unused */
+            unused: components["schemas"]["Unused"][];
+            /** Progress */
+            progress: components["schemas"]["Progress"][];
+            /** Review */
+            review: string[];
+        };
+        /** CatalogSummary */
+        CatalogSummary: {
+            /** Year */
+            year: string;
+            /** Available */
+            available: boolean;
+            /** Url */
+            url: string;
+            /** Version */
+            version: string | null;
+            /** Framework */
+            framework: string;
+            /** Pathways */
+            pathways: {
+                [key: string]: string;
+            };
+            /** Coverage */
+            coverage: {
+                [key: string]: string;
+            };
+            /** Notes */
+            notes: string[];
+            /** Sources */
+            sources: components["schemas"]["Source"][];
+        };
+        /** Check */
+        Check: {
+            /** Id */
+            id: string;
+            /** Title */
+            title: string;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "met" | "unmet" | "review";
+            /** Detail */
+            detail: string;
+            /** Source */
+            source: string;
+        };
+        /** Course */
+        Course: {
+            /** Code */
+            code: string;
+            /** Title */
+            title: string;
+            /** Credits */
+            credits: number;
+            /** Variable */
+            variable?: number[];
+            /**
+             * Permission
+             * @default false
+             */
+            permission: boolean;
+            /**
+             * Repeatable
+             * @default false
+             */
+            repeatable: boolean;
+        };
+        /** Edition */
+        Edition: {
+            /** Version */
+            version: string;
+            /** Year */
+            year: string;
+            /**
+             * Program
+             * @constant
+             */
+            program: "Computer Science, B.S.";
+            /**
+             * Institution
+             * @constant
+             */
+            institution: "Kennesaw State University";
+            /**
+             * Level
+             * @constant
+             */
+            level: "Undergraduate";
+            /**
+             * Framework
+             * @enum {string}
+             */
+            framework: "areas_a_to_e" | "core_impacts";
+            /** Rules */
+            rules: components["schemas"]["Rule"][];
+            /** Pathways */
+            pathways: {
+                [key: string]: components["schemas"]["Rule"][];
+            };
+            /** Courses */
+            courses: {
+                [key: string]: components["schemas"]["Course"];
+            };
+            /** Exclusions */
+            exclusions: string[][];
+            /** Sources */
+            sources: components["schemas"]["Source"][];
+            /** Notes */
+            notes: string[];
+            /** Coverage */
+            coverage: {
+                [key: string]: string;
+            };
+            /** Progression */
+            progression: string[];
+            /** Recommendations */
+            recommendations: string[];
+        };
+        /** GpaLine */
+        GpaLine: {
+            /** Attempt Id */
+            attempt_id: string;
+            /** Course */
+            course: string;
+            /** Origin */
+            origin: string;
+            /** Status */
+            status: string;
+            /** Term */
+            term: string;
+            /** Grade */
+            grade: ("A" | "B" | "C" | "D" | "F" | "WF" | "W" | "WM" | "W#" | "I" | "IP" | "NR" | "NA" | "S" | "U" | "V" | "K" | "T" | "EX" | "P") | null;
+            /** Credits */
+            credits: number;
+            /** Quality Points */
+            quality_points: number;
+            /** Cumulative */
+            cumulative: boolean;
+            /** Institutional */
+            institutional: boolean;
+            /** Earned Hours */
+            earned_hours: number;
+            /** Instruction Hours */
+            instruction_hours: number;
+            /** Qualifying Hours */
+            qualifying_hours: number;
+            /** Reason */
+            reason: string;
+        };
+        /** GpaRequest */
+        GpaRequest: {
+            /** Attempts */
+            attempts?: components["schemas"]["Attempt"][];
+            /** Approvals */
+            approvals?: components["schemas"]["Approval"][];
+            /** Legislative */
+            legislative?: ("US history" | "Georgia history" | "US Constitution" | "Georgia Constitution")[];
+            /** Projected */
+            projected?: components["schemas"]["Attempt"][];
+            /** Target */
+            target?: number | null;
+            /** As Of */
+            as_of?: string | null;
+        };
+        /** GpaResult */
+        GpaResult: {
+            posted: components["schemas"]["GpaSnapshot"];
+            projected?: components["schemas"]["GpaSnapshot"] | null;
+            all_a?: components["schemas"]["GpaSnapshot"] | null;
+            /** Target */
+            target?: number | null;
+            /** Needed Average */
+            needed_average?: number | null;
+            /** Needed Cumulative Average */
+            needed_cumulative_average?: number | null;
+            /** Recheck Attempt Ids */
+            recheck_attempt_ids?: string[];
+            /** Notes */
+            notes?: string[];
+            /**
+             * Source
+             * @default https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9271
+             */
+            source: string;
+        };
+        /** GpaSnapshot */
+        GpaSnapshot: {
+            institutional: components["schemas"]["GpaTotals"];
+            cumulative: components["schemas"]["GpaTotals"];
+            /** Terms */
+            terms: {
+                [key: string]: components["schemas"]["GpaTotals"];
+            };
+            /** Earned Hours */
+            earned_hours: number;
+            /** Qualifying Hours */
+            qualifying_hours: number;
+            /** Ledger */
+            ledger: components["schemas"]["GpaLine"][];
+            /** Ambiguities */
+            ambiguities: string[];
+        };
+        /** GpaTotals */
+        GpaTotals: {
+            /** Quality Points */
+            quality_points: number;
+            /** Hours */
+            hours: number;
+            /** Gpa */
+            gpa: number | null;
+            /** Display */
+            display: string | null;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** Progress */
+        Progress: {
+            rule: components["schemas"]["Rule"];
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "met" | "unmet" | "review" | "waived";
+            /** Applied */
+            applied: number;
+            /** Missing */
+            missing: number;
+            /** Evidence */
+            evidence: components["schemas"]["Allocation"][];
+            /** Issues */
+            issues: string[];
+        };
+        /** Rule */
+        Rule: {
+            /** Id */
+            id: string;
+            /**
+             * Group
+             * @enum {string}
+             */
+            group: "core" | "field" | "major" | "additional" | "electives" | "free";
+            /** Title */
+            title: string;
+            /**
+             * Operator
+             * @enum {string}
+             */
+            operator: "course" | "any_of" | "sequence" | "credits_from" | "carryover";
+            /** Hours */
+            hours: number;
+            /**
+             * Grade
+             * @enum {string}
+             */
+            grade: "B" | "C" | "D";
+            /** Courses */
+            courses?: string[];
+            /** Bundles */
+            bundles?: string[][];
+            /** Donor */
+            donor?: string | null;
+            /**
+             * Min Cs
+             * @default 0
+             */
+            min_cs: number;
+            /** Max Other */
+            max_other?: number | null;
+            /** Count */
+            count?: number | null;
+            /** Topic For */
+            topic_for?: string[];
+            /** Source Id */
+            source_id: string;
+            /** Locator */
+            locator: string;
         };
         /** SamplePlan */
         SamplePlan: {
@@ -104,6 +631,43 @@ export interface components {
              */
             fixture_version: string;
         };
+        /** Source */
+        Source: {
+            /** Source Id */
+            source_id: string;
+            /** Url */
+            url: string;
+            /** Edition */
+            edition: string;
+            /** Locator */
+            locator: string;
+            /** Retrieved At */
+            retrieved_at: string | null;
+            /** Content Hash */
+            content_hash: string | null;
+            /** Effective From */
+            effective_from: string;
+            /** Effective Until */
+            effective_until: string;
+            /**
+             * Review State
+             * @enum {string}
+             */
+            review_state: "checked" | "partial" | "unavailable" | "conflict";
+            /** Format */
+            format: string;
+            /** Finding */
+            finding: string;
+        };
+        /** Unused */
+        Unused: {
+            /** Attempt Id */
+            attempt_id: string;
+            /** Hours */
+            hours: number;
+            /** Reason */
+            reason: string;
+        };
         /** ValidationError */
         ValidationError: {
             /** Location */
@@ -126,6 +690,123 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    catalogs_catalogs_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogSummary"][];
+                };
+            };
+        };
+    };
+    edition_catalogs__year__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                year: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Edition"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    evaluate_audit_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AuditRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuditResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    grades_gpa_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GpaRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GpaResult"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     plans_plans_post: {
         parameters: {
             query?: never;

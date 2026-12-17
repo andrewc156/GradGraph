@@ -1,0 +1,212 @@
+"""Evaluate a posted record first, then a separate conditional projection."""
+
+from collections import Counter
+
+from ortools.sat.python import cp_model
+
+from .allocation import AllocationModel
+from .audit_check import check_audit
+from .audit_types import AuditRequest, AuditView, Progress, Unused
+from .catalog import Edition, Source, catalog
+from .gpa import GpaRequest, compute_gpa
+from .graduation import Check, graduation_checks
+from .records import POINTS, Model, term_number
+
+
+class AuditResult(Model):
+    year: str
+    branch: str
+    version: str
+    posted: AuditView
+    conditional: AuditView | None = None
+    checks: list[Check]
+    notes: list[str]
+    sources: list[Source]
+
+
+def conditional_record(req: AuditRequest) -> AuditRequest:
+    rows = [
+        a
+        if a.status == "completed"
+        else a.model_copy(
+            update={"status": "completed", "grade": a.grade if a.grade in POINTS else "B"}
+        )
+        for a in req.attempts
+    ]
+    cutoff = max(
+        [req.as_of] + [a.term for a in req.attempts if a.status != "completed"], key=term_number
+    )
+    return req.model_copy(update={"attempts": rows, "as_of": cutoff})
+
+
+def recognized(req: AuditRequest, edition: Edition):
+    gpa = compute_gpa(GpaRequest(attempts=req.attempts, as_of=req.as_of)).posted
+    ids = {line.attempt_id for line in gpa.ledger if line.earned_hours}
+    rows = [a for a in req.attempts if a.id in ids]
+    issues = list(gpa.ambiguities)
+    for a in req.attempts:
+        if a.status == "completed" and term_number(a.term) > term_number(req.as_of):
+            issues.append(f"{a.course} is after {req.as_of}. Adjust the audit date to include it.")
+        elif not a.recognized and a.accepted is None:
+            issues.append(
+                f"Has KSU accepted {a.course} for {a.credits} hours? Confirm the articulation."
+            )
+        elif a.id in ids and a.course in edition.courses:
+            spec = edition.courses[a.course]
+            if a.credits not in [spec.credits, *spec.variable]:
+                issues.append(
+                    f"{a.course} has {a.credits} hours. Confirm this value against the catalog."
+                )
+    for ex in req.approvals:
+        if not ex.active(req.as_of):
+            issues.append(
+                f"Confirm {ex.kind} approval for {', '.join(ex.courses) or ex.rule} as of {req.as_of}."
+            )
+    return rows, gpa, issues
+
+
+def _trace(progress: Progress, req: AuditRequest):
+    rule = progress.rule
+    if progress.state not in ("unmet", "review"):
+        return
+    for a in req.attempts:
+        if a.course in rule.candidates:
+            if not a.recognized and a.accepted is None:
+                progress.issues.append(f"Confirm the transfer or exam match for {a.course}.")
+                progress.state = "review"
+            elif a.status != "completed":
+                progress.issues.append(f"{a.course} has no posted completion.")
+            elif a.grade in POINTS and POINTS[a.grade] < POINTS[rule.grade]:
+                progress.issues.append(f"{a.course} has {a.grade}. Published minimum {rule.grade}.")
+            elif a.grade not in POINTS and not a.approved:
+                progress.issues.append(
+                    f"Ask whether {a.grade} meets the grade requirement for {a.course}."
+                )
+                progress.state = "review"
+            elif a.course in rule.topic_for:
+                progress.issues.append(f"Verify {a.course} topic and concentration approval.")
+        for code in rule.courses:
+            if (
+                a.course != code
+                and a.course.split()[1] == code.split()[1]
+                and {code.split()[0], a.course.split()[0]}
+                in ({"AI", "CS"}, {"MATH", "STAT"}, {"CSE", "CS"})
+            ):
+                progress.issues.append(
+                    f"Will advising accept {a.course} for {code} in {req.year}, and will it meet registration prerequisites?"
+                )
+                progress.state = "review"
+    if rule.min_cs:
+        progress.issues.append(
+            f"At least {rule.min_cs} eligible upper-level CS hours are required. At most {rule.max_other} hours can come from the other listed courses."
+        )
+    if rule.donor:
+        progress.issues.append(
+            f"No qualifying surplus from {rule.donor}. Ask how to replace the missing hour."
+        )
+
+
+def allocate(req: AuditRequest) -> AuditView:
+    edition = catalog(req.year)
+    rows, gpa, review = recognized(req, edition)
+    model = cp_model.CpModel()
+    allocation = AllocationModel(model, req, edition, rows)
+    allocation.maximize(model)
+    solver = cp_model.CpSolver()
+    solver.parameters.num_search_workers = 1
+    solver.parameters.random_seed = 0
+    solver.parameters.max_time_in_seconds = 5
+    status = solver.solve(model)
+    state = {
+        cp_model.OPTIMAL: "optimal",
+        cp_model.FEASIBLE: "feasible",
+        cp_model.INFEASIBLE: "infeasible",
+        cp_model.UNKNOWN: "unknown",
+    }.get(status, "error")
+    progress = []
+    if state in ("optimal", "feasible"):
+        progress = allocation.read(solver)
+        for item in progress:
+            _trace(item, req)
+    elif state == "infeasible":
+        review.append(
+            "No allocation satisfies the requested locks. Check the attempt, grade and requirement."
+        )
+    else:
+        review.append("Allocation did not finish. No credit recommendation is available.")
+    applied = Counter()
+    for item in progress:
+        for allocation_row in item.evidence:
+            applied[allocation_row.attempt_id] += allocation_row.hours
+    unused = [
+        Unused(
+            attempt_id=row.id,
+            hours=row.credits - applied[row.id],
+            reason="Excess hours above the selected requirement"
+            if applied[row.id]
+            else "No remaining eligible requirement or another course filled this slot",
+        )
+        for row in rows
+        if applied[row.id] < row.credits
+    ]
+    total = applied.total()
+    result = AuditView(
+        status=state,
+        complete=total == 120 and all(p.state in ("met", "waived") for p in progress),
+        validated=False,
+        attempted=sum(
+            a.credits
+            for a in req.attempts
+            if a.status == "completed"
+            and term_number(a.term) <= term_number(req.as_of)
+            and a.grade != "V"
+        ),
+        earned=gpa.earned_hours,
+        in_progress=sum(a.credits for a in req.attempts if a.status == "in_progress"),
+        applied=total,
+        remaining=120 - total,
+        resident=sum(line.instruction_hours for line in gpa.ledger),
+        unused=unused,
+        progress=progress,
+        review=review,
+    )
+    if progress:
+        errors = check_audit(req, result.model_dump(mode="json"))
+        if errors:
+            raise ValueError("Allocation verification failed. " + " ".join(errors[:3]))
+        result.validated = True
+    return result
+
+
+def audit(req: AuditRequest) -> AuditResult:
+    degree = catalog(req.year)
+    posted = allocate(req)
+    notes = (
+        degree.notes
+        + degree.recommendations
+        + [
+            "Graduation rules use the 2026-2027 snapshot. Confirm later policies with KSU.",
+            "Coursework completion does not certify graduation or registration.",
+        ]
+    )
+    conditional = None
+    if any(a.status != "completed" for a in req.attempts):
+        conditional = allocate(conditional_record(req))
+        notes.append(
+            "The conditional view assumes B for ungraded work. Posted credit is unchanged."
+        )
+    major = Counter()
+    for progress in posted.progress:
+        if progress.rule.group in {"major", "electives"}:
+            for a in progress.evidence:
+                major[a.attempt_id] += a.hours
+    return AuditResult(
+        year=req.year,
+        branch=req.branch,
+        version=degree.version,
+        posted=posted,
+        conditional=conditional,
+        checks=graduation_checks(req, major, req.as_of),
+        notes=notes,
+        sources=degree.sources,
+    )

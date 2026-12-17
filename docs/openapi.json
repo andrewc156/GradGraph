@@ -5,6 +5,143 @@
     "version": "1.0.0"
   },
   "paths": {
+    "/catalogs": {
+      "get": {
+        "summary": "Catalogs",
+        "operationId": "catalogs_catalogs_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CatalogSummary"
+                  },
+                  "type": "array",
+                  "title": "Response Catalogs Catalogs Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/catalogs/{year}": {
+      "get": {
+        "summary": "Edition",
+        "operationId": "edition_catalogs__year__get",
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Year"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Edition"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/audit": {
+      "post": {
+        "summary": "Evaluate",
+        "operationId": "evaluate_audit_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuditRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/gpa": {
+      "post": {
+        "summary": "Grades",
+        "operationId": "grades_gpa_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GpaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GpaResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/plans": {
       "post": {
         "summary": "Plans",
@@ -46,6 +183,162 @@
   },
   "components": {
     "schemas": {
+      "Allocation": {
+        "properties": {
+          "attempt_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.:-]{1,80}$",
+            "title": "Attempt Id"
+          },
+          "course": {
+            "type": "string",
+            "title": "Course"
+          },
+          "rule_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.:-]{1,80}$",
+            "title": "Rule Id"
+          },
+          "hours": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Hours"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "applied_as": {
+            "type": "string",
+            "title": "Applied As"
+          },
+          "authorization": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Authorization"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "attempt_id",
+          "course",
+          "rule_id",
+          "hours",
+          "reason",
+          "applied_as"
+        ],
+        "title": "Allocation"
+      },
+      "Approval": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "degree",
+              "prerequisite",
+              "waiver",
+              "overload",
+              "repeat",
+              "permission",
+              "pairing",
+              "progression"
+            ],
+            "title": "Kind"
+          },
+          "courses": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "title": "Courses"
+          },
+          "substitutes_for": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "title": "Substitutes For"
+          },
+          "rule": {
+            "type": "string",
+            "maxLength": 90,
+            "title": "Rule",
+            "default": ""
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "documented",
+              "pending",
+              "hypothetical"
+            ],
+            "title": "Status",
+            "default": "pending"
+          },
+          "evidence": {
+            "type": "string",
+            "maxLength": 300,
+            "title": "Evidence",
+            "default": ""
+          },
+          "start": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start"
+          },
+          "until": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Until"
+          },
+          "topic": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Topic",
+            "default": ""
+          },
+          "credits": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 30.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Credits"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind"
+        ],
+        "title": "Approval"
+      },
       "Assignment": {
         "properties": {
           "course": {
@@ -88,6 +381,994 @@
         ],
         "title": "Assignment"
       },
+      "Attempt": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.:-]{1,80}$",
+            "title": "Id"
+          },
+          "course": {
+            "type": "string",
+            "title": "Course"
+          },
+          "term": {
+            "type": "string",
+            "title": "Term"
+          },
+          "credits": {
+            "type": "integer",
+            "maximum": 18.0,
+            "minimum": 1.0,
+            "title": "Credits"
+          },
+          "grade": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "D",
+                  "F",
+                  "WF",
+                  "W",
+                  "WM",
+                  "W#",
+                  "I",
+                  "IP",
+                  "NR",
+                  "NA",
+                  "S",
+                  "U",
+                  "V",
+                  "K",
+                  "T",
+                  "EX",
+                  "P"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grade"
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "KSU",
+              "transfer",
+              "exam",
+              "other"
+            ],
+            "title": "Origin",
+            "default": "KSU"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "completed",
+              "in_progress",
+              "planned"
+            ],
+            "title": "Status",
+            "default": "completed"
+          },
+          "topic": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Topic",
+            "default": ""
+          },
+          "accepted": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accepted"
+          },
+          "original_course": {
+            "type": "string",
+            "maxLength": 70,
+            "title": "Original Course",
+            "default": ""
+          },
+          "evidence": {
+            "type": "string",
+            "maxLength": 240,
+            "title": "Evidence",
+            "default": ""
+          },
+          "repeatable": {
+            "type": "boolean",
+            "title": "Repeatable",
+            "default": false
+          },
+          "renewal": {
+            "type": "boolean",
+            "title": "Renewal",
+            "default": false
+          },
+          "approved": {
+            "type": "boolean",
+            "title": "Approved",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "course",
+          "term",
+          "credits"
+        ],
+        "title": "Attempt"
+      },
+      "AuditRequest": {
+        "properties": {
+          "attempts": {
+            "items": {
+              "$ref": "#/components/schemas/Attempt"
+            },
+            "type": "array",
+            "maxItems": 300,
+            "title": "Attempts"
+          },
+          "approvals": {
+            "items": {
+              "$ref": "#/components/schemas/Approval"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Approvals"
+          },
+          "legislative": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "US history",
+                "Georgia history",
+                "US Constitution",
+                "Georgia Constitution"
+              ]
+            },
+            "type": "array",
+            "maxItems": 4,
+            "title": "Legislative"
+          },
+          "year": {
+            "type": "string",
+            "title": "Year",
+            "default": "2026-2027"
+          },
+          "branch": {
+            "type": "string",
+            "enum": [
+              "general",
+              "ai",
+              "data",
+              "cyber"
+            ],
+            "title": "Branch",
+            "default": "general"
+          },
+          "as_of": {
+            "type": "string",
+            "title": "As Of",
+            "default": "Spring 2027"
+          },
+          "allocation_pins": {
+            "patternProperties": {
+              "^[a-zA-Z0-9_.:-]{1,80}$": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_.:-]{1,80}$"
+              }
+            },
+            "type": "object",
+            "title": "Allocation Pins"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "AuditRequest"
+      },
+      "AuditResult": {
+        "properties": {
+          "year": {
+            "type": "string",
+            "title": "Year"
+          },
+          "branch": {
+            "type": "string",
+            "title": "Branch"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "posted": {
+            "$ref": "#/components/schemas/AuditView"
+          },
+          "conditional": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AuditView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/Check"
+            },
+            "type": "array",
+            "title": "Checks"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "type": "array",
+            "title": "Sources"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "year",
+          "branch",
+          "version",
+          "posted",
+          "checks",
+          "notes",
+          "sources"
+        ],
+        "title": "AuditResult"
+      },
+      "AuditView": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "optimal",
+              "feasible",
+              "infeasible",
+              "unknown",
+              "error"
+            ],
+            "title": "Status"
+          },
+          "complete": {
+            "type": "boolean",
+            "title": "Complete"
+          },
+          "validated": {
+            "type": "boolean",
+            "title": "Validated"
+          },
+          "attempted": {
+            "type": "integer",
+            "title": "Attempted"
+          },
+          "earned": {
+            "type": "integer",
+            "title": "Earned"
+          },
+          "in_progress": {
+            "type": "integer",
+            "title": "In Progress"
+          },
+          "applied": {
+            "type": "integer",
+            "title": "Applied"
+          },
+          "remaining": {
+            "type": "integer",
+            "title": "Remaining"
+          },
+          "resident": {
+            "type": "integer",
+            "title": "Resident"
+          },
+          "unused": {
+            "items": {
+              "$ref": "#/components/schemas/Unused"
+            },
+            "type": "array",
+            "title": "Unused"
+          },
+          "progress": {
+            "items": {
+              "$ref": "#/components/schemas/Progress"
+            },
+            "type": "array",
+            "title": "Progress"
+          },
+          "review": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Review"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "complete",
+          "validated",
+          "attempted",
+          "earned",
+          "in_progress",
+          "applied",
+          "remaining",
+          "resident",
+          "unused",
+          "progress",
+          "review"
+        ],
+        "title": "AuditView"
+      },
+      "CatalogSummary": {
+        "properties": {
+          "year": {
+            "type": "string",
+            "title": "Year"
+          },
+          "available": {
+            "type": "boolean",
+            "title": "Available"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          },
+          "framework": {
+            "type": "string",
+            "title": "Framework"
+          },
+          "pathways": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Pathways"
+          },
+          "coverage": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Coverage"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "type": "array",
+            "title": "Sources"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "year",
+          "available",
+          "url",
+          "version",
+          "framework",
+          "pathways",
+          "coverage",
+          "notes",
+          "sources"
+        ],
+        "title": "CatalogSummary"
+      },
+      "Check": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "met",
+              "unmet",
+              "review"
+            ],
+            "title": "State"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "state",
+          "detail",
+          "source"
+        ],
+        "title": "Check"
+      },
+      "Course": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "credits": {
+            "type": "integer",
+            "maximum": 18.0,
+            "minimum": 1.0,
+            "title": "Credits"
+          },
+          "variable": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Variable"
+          },
+          "permission": {
+            "type": "boolean",
+            "title": "Permission",
+            "default": false
+          },
+          "repeatable": {
+            "type": "boolean",
+            "title": "Repeatable",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "title",
+          "credits"
+        ],
+        "title": "Course"
+      },
+      "Edition": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "year": {
+            "type": "string",
+            "title": "Year"
+          },
+          "program": {
+            "type": "string",
+            "const": "Computer Science, B.S.",
+            "title": "Program"
+          },
+          "institution": {
+            "type": "string",
+            "const": "Kennesaw State University",
+            "title": "Institution"
+          },
+          "level": {
+            "type": "string",
+            "const": "Undergraduate",
+            "title": "Level"
+          },
+          "framework": {
+            "type": "string",
+            "enum": [
+              "areas_a_to_e",
+              "core_impacts"
+            ],
+            "title": "Framework"
+          },
+          "rules": {
+            "items": {
+              "$ref": "#/components/schemas/Rule"
+            },
+            "type": "array",
+            "title": "Rules"
+          },
+          "pathways": {
+            "additionalProperties": {
+              "items": {
+                "$ref": "#/components/schemas/Rule"
+              },
+              "type": "array"
+            },
+            "propertyNames": {
+              "enum": [
+                "general",
+                "ai",
+                "data",
+                "cyber"
+              ]
+            },
+            "type": "object",
+            "title": "Pathways"
+          },
+          "courses": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Course"
+            },
+            "type": "object",
+            "title": "Courses"
+          },
+          "exclusions": {
+            "items": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Exclusions"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          },
+          "coverage": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Coverage"
+          },
+          "progression": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Progression"
+          },
+          "recommendations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Recommendations"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "version",
+          "year",
+          "program",
+          "institution",
+          "level",
+          "framework",
+          "rules",
+          "pathways",
+          "courses",
+          "exclusions",
+          "sources",
+          "notes",
+          "coverage",
+          "progression",
+          "recommendations"
+        ],
+        "title": "Edition"
+      },
+      "GpaLine": {
+        "properties": {
+          "attempt_id": {
+            "type": "string",
+            "title": "Attempt Id"
+          },
+          "course": {
+            "type": "string",
+            "title": "Course"
+          },
+          "origin": {
+            "type": "string",
+            "title": "Origin"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "term": {
+            "type": "string",
+            "title": "Term"
+          },
+          "grade": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "D",
+                  "F",
+                  "WF",
+                  "W",
+                  "WM",
+                  "W#",
+                  "I",
+                  "IP",
+                  "NR",
+                  "NA",
+                  "S",
+                  "U",
+                  "V",
+                  "K",
+                  "T",
+                  "EX",
+                  "P"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grade"
+          },
+          "credits": {
+            "type": "integer",
+            "title": "Credits"
+          },
+          "quality_points": {
+            "type": "integer",
+            "title": "Quality Points"
+          },
+          "cumulative": {
+            "type": "boolean",
+            "title": "Cumulative"
+          },
+          "institutional": {
+            "type": "boolean",
+            "title": "Institutional"
+          },
+          "earned_hours": {
+            "type": "integer",
+            "title": "Earned Hours"
+          },
+          "instruction_hours": {
+            "type": "integer",
+            "title": "Instruction Hours"
+          },
+          "qualifying_hours": {
+            "type": "integer",
+            "title": "Qualifying Hours"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "attempt_id",
+          "course",
+          "origin",
+          "status",
+          "term",
+          "grade",
+          "credits",
+          "quality_points",
+          "cumulative",
+          "institutional",
+          "earned_hours",
+          "instruction_hours",
+          "qualifying_hours",
+          "reason"
+        ],
+        "title": "GpaLine"
+      },
+      "GpaRequest": {
+        "properties": {
+          "attempts": {
+            "items": {
+              "$ref": "#/components/schemas/Attempt"
+            },
+            "type": "array",
+            "maxItems": 300,
+            "title": "Attempts"
+          },
+          "approvals": {
+            "items": {
+              "$ref": "#/components/schemas/Approval"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Approvals"
+          },
+          "legislative": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "US history",
+                "Georgia history",
+                "US Constitution",
+                "Georgia Constitution"
+              ]
+            },
+            "type": "array",
+            "maxItems": 4,
+            "title": "Legislative"
+          },
+          "projected": {
+            "items": {
+              "$ref": "#/components/schemas/Attempt"
+            },
+            "type": "array",
+            "maxItems": 300,
+            "title": "Projected"
+          },
+          "target": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 4.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target"
+          },
+          "as_of": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As Of"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "GpaRequest"
+      },
+      "GpaResult": {
+        "properties": {
+          "posted": {
+            "$ref": "#/components/schemas/GpaSnapshot"
+          },
+          "projected": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GpaSnapshot"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "all_a": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GpaSnapshot"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "target": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target"
+          },
+          "needed_average": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Needed Average"
+          },
+          "needed_cumulative_average": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Needed Cumulative Average"
+          },
+          "recheck_attempt_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Recheck Attempt Ids"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source",
+            "default": "https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9271"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "posted"
+        ],
+        "title": "GpaResult"
+      },
+      "GpaSnapshot": {
+        "properties": {
+          "institutional": {
+            "$ref": "#/components/schemas/GpaTotals"
+          },
+          "cumulative": {
+            "$ref": "#/components/schemas/GpaTotals"
+          },
+          "terms": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/GpaTotals"
+            },
+            "type": "object",
+            "title": "Terms"
+          },
+          "earned_hours": {
+            "type": "integer",
+            "title": "Earned Hours"
+          },
+          "qualifying_hours": {
+            "type": "integer",
+            "title": "Qualifying Hours"
+          },
+          "ledger": {
+            "items": {
+              "$ref": "#/components/schemas/GpaLine"
+            },
+            "type": "array",
+            "title": "Ledger"
+          },
+          "ambiguities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ambiguities"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "institutional",
+          "cumulative",
+          "terms",
+          "earned_hours",
+          "qualifying_hours",
+          "ledger",
+          "ambiguities"
+        ],
+        "title": "GpaSnapshot"
+      },
+      "GpaTotals": {
+        "properties": {
+          "quality_points": {
+            "type": "integer",
+            "title": "Quality Points"
+          },
+          "hours": {
+            "type": "integer",
+            "title": "Hours"
+          },
+          "gpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gpa"
+          },
+          "display": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "quality_points",
+          "hours",
+          "gpa",
+          "display"
+        ],
+        "title": "GpaTotals"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -100,6 +1381,191 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
+      },
+      "Progress": {
+        "properties": {
+          "rule": {
+            "$ref": "#/components/schemas/Rule"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "met",
+              "unmet",
+              "review",
+              "waived"
+            ],
+            "title": "State"
+          },
+          "applied": {
+            "type": "integer",
+            "title": "Applied"
+          },
+          "missing": {
+            "type": "integer",
+            "title": "Missing"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/Allocation"
+            },
+            "type": "array",
+            "title": "Evidence"
+          },
+          "issues": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Issues"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "rule",
+          "state",
+          "applied",
+          "missing",
+          "evidence",
+          "issues"
+        ],
+        "title": "Progress"
+      },
+      "Rule": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.:-]{1,80}$",
+            "title": "Id"
+          },
+          "group": {
+            "type": "string",
+            "enum": [
+              "core",
+              "field",
+              "major",
+              "additional",
+              "electives",
+              "free"
+            ],
+            "title": "Group"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "operator": {
+            "type": "string",
+            "enum": [
+              "course",
+              "any_of",
+              "sequence",
+              "credits_from",
+              "carryover"
+            ],
+            "title": "Operator"
+          },
+          "hours": {
+            "type": "integer",
+            "maximum": 42.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Hours"
+          },
+          "grade": {
+            "type": "string",
+            "enum": [
+              "B",
+              "C",
+              "D"
+            ],
+            "title": "Grade"
+          },
+          "courses": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Courses"
+          },
+          "bundles": {
+            "items": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Bundles"
+          },
+          "donor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Donor"
+          },
+          "min_cs": {
+            "type": "integer",
+            "title": "Min Cs",
+            "default": 0
+          },
+          "max_other": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Other"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Count"
+          },
+          "topic_for": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Topic For"
+          },
+          "source_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.:-]{1,80}$",
+            "title": "Source Id"
+          },
+          "locator": {
+            "type": "string",
+            "title": "Locator"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "group",
+          "title",
+          "operator",
+          "hours",
+          "grade",
+          "source_id",
+          "locator"
+        ],
+        "title": "Rule"
       },
       "SamplePlan": {
         "properties": {
@@ -244,6 +1710,118 @@
           "explanation"
         ],
         "title": "SampleResult"
+      },
+      "Source": {
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.:-]{1,80}$",
+            "title": "Source Id"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://(?:[\\w-]+\\.)?kennesaw\\.edu/",
+            "title": "Url"
+          },
+          "edition": {
+            "type": "string",
+            "title": "Edition"
+          },
+          "locator": {
+            "type": "string",
+            "title": "Locator"
+          },
+          "retrieved_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retrieved At"
+          },
+          "content_hash": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Content Hash"
+          },
+          "effective_from": {
+            "type": "string",
+            "title": "Effective From"
+          },
+          "effective_until": {
+            "type": "string",
+            "title": "Effective Until"
+          },
+          "review_state": {
+            "type": "string",
+            "enum": [
+              "checked",
+              "partial",
+              "unavailable",
+              "conflict"
+            ],
+            "title": "Review State"
+          },
+          "format": {
+            "type": "string",
+            "title": "Format"
+          },
+          "finding": {
+            "type": "string",
+            "title": "Finding"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_id",
+          "url",
+          "edition",
+          "locator",
+          "retrieved_at",
+          "content_hash",
+          "effective_from",
+          "effective_until",
+          "review_state",
+          "format",
+          "finding"
+        ],
+        "title": "Source"
+      },
+      "Unused": {
+        "properties": {
+          "attempt_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.:-]{1,80}$",
+            "title": "Attempt Id"
+          },
+          "hours": {
+            "type": "integer",
+            "title": "Hours"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "attempt_id",
+          "hours",
+          "reason"
+        ],
+        "title": "Unused"
       },
       "ValidationError": {
         "properties": {
