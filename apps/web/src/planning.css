@@ -1,0 +1,277 @@
+.filters {
+  padding: 17px;
+  overflow-wrap: anywhere;
+}
+.filters h2 {
+  font-size: 1.04rem;
+}
+.filters > button {
+  margin-top: 13px;
+  width: 100%;
+}
+.filters > p {
+  color: var(--dim);
+}
+.filters .section-import {
+  padding-block: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+.section-import input {
+  width: 100%;
+}
+.section-import a {
+  margin-top: 10px;
+  font-size: 0.82rem;
+}
+.section-import .stack {
+  margin-top: 14px;
+}
+.snapshot-summary {
+  margin: 13px 0;
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.snapshot-summary ul {
+  max-height: 210px;
+  overflow: auto;
+  padding-left: 18px;
+  font-size: 0.79rem;
+}
+.mobile-controls {
+  display: none;
+}
+.degree-switch button {
+  font-size: 0.85rem;
+  padding: 9px 13px;
+}
+.plan-summary {
+  border-left: 4px solid var(--gold);
+}
+.summary-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.summary-head > div {
+  display: grid;
+  gap: 3px;
+}
+.summary-head h2 {
+  font-size: 1.68rem;
+}
+.summary-head > div:first-child small {
+  font-weight: 620;
+}
+.personal .plan-summary > p {
+  margin-top: 14px;
+  margin-bottom: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+.degree-terms {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 12px;
+}
+.board {
+  min-width: 0;
+}
+.board-label {
+  display: flex;
+  margin: 6px 2px 13px;
+  flex-wrap: wrap;
+}
+.degree-terms .term {
+  min-width: 0;
+  padding: 10px;
+}
+.degree-terms .course {
+  padding: 11px;
+  overflow-wrap: anywhere;
+}
+.degree-terms .course[draggable="true"] {
+  cursor: grab;
+}
+.degree-terms .course-main {
+  display: grid;
+  gap: 2px;
+  justify-content: stretch;
+  text-align: left;
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+.course-main span:first-child {
+  font-size: 0.95rem;
+}
+.course-main span:last-child {
+  color: var(--dim);
+  line-height: 1.32;
+}
+.course-main .row {
+  width: 100%;
+}
+.degree-terms .move button {
+  padding: 6px 0;
+}
+.degree-terms .move summary {
+  min-height: 24px;
+}
+.term.dropping {
+  outline: 1.5px dashed #997226;
+}
+.term.dropping:hover {
+  background: #fff1bf;
+}
+.course .evidence-unknown,
+.course .evidence-assumed {
+  color: #8a4a05;
+}
+.course .evidence-scheduled {
+  color: #285d43;
+  font-weight: 650;
+}
+.course-detail {
+  width: min(530px, 96%);
+  margin-inline: auto 0;
+  margin-block: 0;
+  max-height: 100dvh;
+  height: 100dvh;
+  border-radius: 18px 0 0 18px;
+  overflow-wrap: anywhere;
+}
+.course-detail .row {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
+.course-detail h2 {
+  font-size: 1.35rem;
+  margin-block: 18px 8px;
+}
+.course-detail h3 {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  margin-block: 22px 7px;
+}
+.course-detail p {
+  display: block;
+  margin-block: 10px;
+}
+.course-detail small {
+  display: flex;
+  margin-top: 10px;
+}
+.course-detail li,
+.solve-evidence li,
+.solve-failure li {
+  line-height: 1.5;
+  font-size: 0.91rem;
+  margin-bottom: 6px;
+}
+.course-detail ul,
+.solve-evidence ul,
+.solve-failure ul {
+  padding-left: 20px;
+}
+.course-detail .requirement {
+  font-size: 0.9rem;
+}
+.proof-list > div {
+  display: grid;
+  grid-template-columns: 1fr 50px 100px;
+  gap: 10px;
+  padding-top: 6px;
+}
+.proof-list > div span:last-child {
+  text-align: right;
+}
+.solve-evidence,
+.solve-failure {
+  overflow-wrap: anywhere;
+}
+.solve-evidence > details {
+  margin-top: 15px;
+}
+.solve-failure button {
+  margin: 5px 10px 5px 0;
+  text-align: left;
+}
+.personal .delta-list {
+  padding: 15px 20px;
+  background: #fffbea;
+}
+.delta-list > div {
+  margin-top: 8px;
+}
+@media (min-width: 1200px) {
+  .planning .filters {
+    position: sticky;
+    top: 15px;
+    max-height: calc(100dvh - 30px);
+    overflow: auto;
+  }
+}
+@media (max-width: 1180px) {
+  .degree-terms {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1020px) {
+  .degree-terms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 880px) {
+  .planning.dashboard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mobile-controls {
+    display: flex;
+    margin-bottom: 14px;
+  }
+  .filters:not(.show) {
+    display: none;
+  }
+  .degree-switch {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    background: #faf9f5;
+    padding-block: 7px;
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+  .degree-switch button {
+    padding: 8px 10px;
+    font-size: 0.8rem;
+  }
+}
+@media (max-width: 620px) {
+  .degree-terms {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .board .mobile-term {
+    display: flex;
+    margin-bottom: 10px;
+  }
+  .degree-terms .term:not(.visible) {
+    display: none;
+  }
+  .summary-head {
+    gap: 11px;
+  }
+  .summary-head > div:first-child {
+    width: 100%;
+  }
+  .course-detail {
+    padding: 21px;
+  }
+  .proof-list > div {
+    grid-template-columns: 1fr 40px 80px;
+  }
+}

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
-import { Approvals } from "./Approvals.jsx";
+import { Approvals } from "./ApprovalEditor";
 import { approvalSchema, readApproval } from "./approvals";
 import { attemptSchema } from "./recordTypes";
 import type { Schema } from "./profile";

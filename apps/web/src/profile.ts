@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { approvalSchema } from "./approvals";
 import { attemptSchema } from "./recordTypes";
 import current from "../../../fixtures/current.json";
 import type { components } from "./api.generated";
@@ -18,6 +19,7 @@ export const profileSchema = z.strictObject({
   as_of: termSchema,
   attempts: z.array(attemptSchema).max(300),
   legislative: z.array(legislative).max(4).default([]),
+  approvals: z.array(approvalSchema).max(100).default([]),
   allocation_pins: z.record(z.string(), z.string()).default({}),
 });
 export type Profile = z.infer<typeof profileSchema>;
