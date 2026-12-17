@@ -1,0 +1,305 @@
+import { useState } from "react";
+import {
+  Controls,
+  MarkerType,
+  Position,
+  ReactFlow,
+  type Edge,
+  type Node,
+} from "@xyflow/react";
+import {
+  buildGraph,
+  layoutGraph,
+  timingLabel,
+  type Dependency,
+} from "./graphModel";
+import type { Inputs, Plan } from "./planModel";
+import type { Schema } from "./profile";
+import { planningTerms } from "./settings";
+import "@xyflow/react/dist/style.css";
+import "./graph.css";
+
+type Props = {
+  inputs: Inputs;
+  plan: Plan;
+  book: Schema["Rulebook"];
+  selected: string;
+  onSelect: (code: string) => void;
+  chain: Schema["Link"][];
+};
+
+function status(link: Dependency) {
+  return link.used ? "Used" : "Possible";
+}
+
+function edge(link: Dependency, index: number): Edge {
+  const { source, target, timing, delay, used } = link;
+  const stroke = delay ? "#ab6700" : used ? "#245e47" : "#767d77";
+  return {
+    id: String(index),
+    source,
+    target,
+    markerEnd: {
+      type: MarkerType.ArrowClosed,
+      color: stroke,
+      markerUnits: "userSpaceOnUse",
+      width: 15,
+      height: 15,
+    },
+    style: {
+      stroke,
+      strokeWidth: delay ? 4 : used ? 2.6 : 1.5,
+      strokeDasharray:
+        timing === "same_term"
+          ? "2 4"
+          : timing === "prior_or_same"
+            ? "8 5"
+            : timing === "prior"
+              ? undefined
+              : "8 3 2 3",
+    },
+    zIndex: delay ? 2 : used ? 1 : 0,
+    ariaLabel: `${source} to ${target}. ${timingLabel(timing)}. ${status(link)} in baseline.${delay ? " Measured delay." : ""}`,
+  };
+}
+
+export function DependencyGraph({
+  inputs,
+  plan,
+  book,
+  selected,
+  onSelect,
+  chain,
+}: Props) {
+  const [full, setFull] = useState(false);
+  const [text, setText] = useState(false);
+  const placements = plan.assignments ?? [];
+  const graph = buildGraph({
+    courses: book.courses,
+    enrollments: placements.map((p) => p.enrollment),
+    selected,
+    full,
+    chain,
+  });
+  const { links, planned, rules } = graph;
+  const entry = book.courses[selected];
+  const attempts = inputs.record.attempts.filter((a) => a.course === selected);
+  const assigned = placements.filter((p) => p.attempt.course === selected);
+  const positions = layoutGraph(graph, planningTerms(inputs.settings));
+  const recorded = new Set(inputs.record.attempts.map((a) => a.course));
+  function context(code: string) {
+    return (
+      planned.get(code) ?? (recorded.has(code) ? "On record" : "Outside plan")
+    );
+  }
+  const nodes: Node[] = positions.map(({ code, x, y }) => {
+    const current = code === selected;
+    const related =
+      links.find((l) => l.source === code && l.target === selected) ??
+      links.find((l) => l.source === selected && l.target === code);
+    const step = chain.findIndex((l) => l.target === code);
+    let badge = "Course";
+    if (related) {
+      badge = status(related);
+      if (related.option)
+        badge +=
+          related.target === selected
+            ? ` · Option ${related.option}`
+            : " · Alternative";
+    }
+    if (step >= 0) badge = `Delay · step ${step + 1}`;
+    if (current) badge = "Selected";
+    return {
+      id: code,
+      position: { x, y },
+      zIndex: 3,
+      sourcePosition: Position.Right,
+      targetPosition: Position.Left,
+      className:
+        "dependency-card" +
+        (current ? " current" : step >= 0 ? " delayed" : ""),
+      ariaRole: "group",
+      data: {
+        label: (
+          <>
+            <span>{badge}</span>
+            <strong>{code}</strong>
+            <span>{context(code)}</span>
+            {related && (
+              <span>
+                {timingLabel(related.timing)}
+                {related.minimum && ` · ≥ ${related.minimum}`}
+              </span>
+            )}
+          </>
+        ),
+      },
+    };
+  });
+
+  return (
+    <div className="dependency-graph">
+      <div className="stack">
+        <h3>
+          {selected} ·{" "}
+          {entry?.title ?? assigned[0]?.title ?? "Course details unavailable"}
+        </h3>
+        {!attempts.length && <small>No attempt on record</small>}
+        {attempts.map((a) => (
+          <small key={a.id}>
+            Record · {a.term} · {a.status.replace("_", " ")}
+            {a.grade && ` · ${a.grade}`}
+            {a.topic && ` · ${a.topic}`}
+          </small>
+        ))}
+        {assigned.map(({ attempt, enrollment }) => (
+          <small key={attempt.id}>
+            Plan · {attempt.term}
+            {attempt.topic && ` · ${attempt.topic}`} ·{" "}
+            {enrollment.qualified
+              ? "Registration conditions met"
+              : "Check registration conditions"}
+            {enrollment.used.length > 0 &&
+              ` · Used ${enrollment.used.join(", ")}`}
+          </small>
+        ))}
+        {!assigned.length && <small>No placement in this plan</small>}
+        <div>{rules.get(selected) ?? "Registration rule unavailable."}</div>
+        {entry && entry.coverage !== "current" && (
+          <small>
+            Confirm this{" "}
+            {entry.coverage === "prior_edition"
+              ? "prior edition"
+              : "unconfirmed"}{" "}
+            rule before registering.
+          </small>
+        )}
+      </div>
+      {chain.length > 0 && (
+        <div className="notice">
+          <b>Measured delay chain</b>
+          <ol>
+            {chain.map((link) => (
+              <li key={link.target}>
+                {link.source} → {link.target} · {timingLabel(link.timing)} ·{" "}
+                {link.target} moves from {link.before} to {link.after}
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+      <div className="actions">
+        <button
+          type="button"
+          className="line-btn"
+          aria-pressed={full}
+          onClick={() => setFull(!full)}
+        >
+          Full plan graph
+        </button>
+        <button
+          type="button"
+          className="line-btn"
+          aria-pressed={text}
+          onClick={() => setText(!text)}
+        >
+          Text view
+        </button>
+        <small role="status">
+          {full ? "Full plan" : "Direct links"} · {graph.codes.length} courses ·{" "}
+          {links.length} links
+        </small>
+      </div>
+      {!links.length && (
+        <small>No course dependencies found in this view.</small>
+      )}
+      {text ? (
+        <ul className="dependency-list">
+          {graph.codes.map((code) => {
+            const incoming = links.filter((l) => l.target === code);
+            return (
+              <li key={code}>
+                <button
+                  type="button"
+                  className="plain"
+                  aria-current={code === selected}
+                  onClick={() => onSelect(code)}
+                >
+                  {code}
+                </button>{" "}
+                {context(code)}
+                {incoming.length > 0 && (
+                  <ul>
+                    {incoming.map((link, i) => (
+                      <li key={i}>
+                        {link.source} · {timingLabel(link.timing)}
+                        {link.minimum && ` · ${link.minimum} or better`} ·{" "}
+                        {status(link)} in baseline
+                        {link.delay && " · Measured delay"}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {code !== selected && incoming.length > 0 && (
+                  <small>{rules.get(code)}</small>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <>
+          <div className="dependency-key">
+            <span>Prior term</span>
+            <span>Prior or same term</span>
+            <span>Same term only</span>
+            {links.some((l) => !l.timing) && <span>Timing unconfirmed</span>}
+          </div>
+          <div className="dependency-map">
+            <ReactFlow
+              key={JSON.stringify([selected, full, chain])}
+              aria-label="Course dependencies. Use Text view for keyboard navigation."
+              nodes={nodes}
+              edges={links.map(edge)}
+              onNodeClick={(_, node) => onSelect(node.id)}
+              nodesConnectable={false}
+              nodesDraggable={false}
+              nodesFocusable={false}
+              edgesFocusable={false}
+              elementsSelectable={false}
+              deleteKeyCode={null}
+              zoomOnScroll={false}
+              preventScrolling={false}
+              minZoom={0.05}
+              fitView
+              fitViewOptions={
+                full || chain.length
+                  ? {
+                      maxZoom: 1,
+                      nodes: full
+                        ? undefined
+                        : nodes.filter(
+                            (n) =>
+                              n.id === selected ||
+                              chain.some((step) => step.target === n.id),
+                          ),
+                    }
+                  : {
+                      minZoom: 0.8,
+                      maxZoom: 1,
+                      padding: 0.08,
+                    }
+              }
+            >
+              <Controls showInteractive={false} />
+            </ReactFlow>
+          </div>
+          <small>
+            Select a course to inspect it or drag to pan. Matching option
+            numbers belong together. Text view lists every link.
+          </small>
+        </>
+      )}
+    </div>
+  );
+}

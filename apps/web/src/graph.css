@@ -1,0 +1,119 @@
+.dependency-graph {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.dependency-graph ol {
+  margin: 6px 0 0;
+  padding-left: 1.4rem;
+}
+.dependency-graph [aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.dependency-graph [aria-pressed="true"]:hover {
+  background: #38433d;
+}
+.dependency-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 0.81rem;
+  color: var(--dim);
+}
+.dependency-key span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.dependency-key span::before {
+  content: "";
+  width: 26px;
+  border-top: 2px solid;
+}
+.dependency-key span:nth-child(2)::before {
+  border-top-style: dashed;
+}
+.dependency-key span:nth-child(3)::before {
+  border-top-style: dotted;
+}
+.dependency-key span:nth-child(4)::before {
+  border: 0;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    currentColor 0 8px,
+    transparent 8px 11px,
+    currentColor 11px 13px,
+    transparent 13px 16px
+  );
+}
+.dependency-map {
+  height: clamp(360px, 58dvh, 560px);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  overflow: hidden;
+  background:
+    radial-gradient(#dbdccf 1px, transparent 1px) 0 0 / 16px 16px,
+    #f6f5ef;
+}
+.dependency-map .dependency-card {
+  width: 178px;
+  height: 96px;
+  padding: 8px;
+  border: 1px solid #aeb4aa;
+  border-radius: 12px;
+  box-shadow: 0 3px 7px #2832260a;
+  background: white;
+  color: var(--ink);
+  cursor: pointer;
+  display: grid;
+  align-content: center;
+  font-size: 13px;
+  line-height: 18px;
+}
+.dependency-card strong {
+  font: 800 17px/24px var(--heading);
+}
+.dependency-map .dependency-card:hover {
+  box-shadow: 0 0 0 2px #996611;
+}
+.dependency-map .dependency-card.current {
+  background: var(--ink);
+  color: white;
+}
+.dependency-card.current span:first-child {
+  color: var(--gold);
+}
+.dependency-map .dependency-card.delayed {
+  border: 2px solid #ab6700;
+  background: #fff4cf;
+}
+.dependency-map .react-flow__controls-button {
+  border-radius: 0;
+  width: 34px;
+  height: 34px;
+}
+.dependency-list,
+.dependency-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.dependency-list > li {
+  padding-block: 8px;
+  border-top: 1px solid var(--rule);
+}
+.dependency-list button {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dependency-list [aria-current="true"] {
+  background: #fff4cf;
+}
+.dependency-list small {
+  margin-top: 6px;
+}

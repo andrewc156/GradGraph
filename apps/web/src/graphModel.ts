@@ -1,0 +1,205 @@
+import type { Schema } from "./profile";
+
+type Predicate = Schema["Predicate"];
+type Registration = Pick<Schema["Registration"], "rule" | "permission">;
+type Enrollment = Pick<Schema["Evidence"], "course" | "term" | "used">;
+type Link = Schema["Link"];
+
+export type Dependency = {
+  source: string;
+  target: string;
+  timing: string;
+  minimum: Predicate["minimum_grade"] | null;
+  option: string;
+  used: boolean;
+  delay?: Link;
+};
+
+export function timingLabel(timing: string) {
+  switch (timing) {
+    case "prior":
+      return "Prior term";
+    case "prior_or_same":
+      return "Prior or same term";
+    case "same_term":
+      return "Same term only";
+    default:
+      return "Timing unconfirmed";
+  }
+}
+
+function registrationRule(
+  target: string,
+  entry: Registration,
+  used: Set<string>,
+) {
+  const links: Dependency[] = [];
+  let group = 0;
+  let permission = false;
+
+  function describe(rule: Predicate, option = ""): string {
+    switch (rule.operator) {
+      case "all_of":
+      case "any_of": {
+        const alternatives = rule.operator === "any_of";
+        const id = alternatives ? ++group : 0;
+        const parts = (rule.children ?? []).map((child, index) =>
+          describe(
+            child,
+            alternatives
+              ? [option, `${id}.${index + 1}`].filter(Boolean).join("/")
+              : option,
+          ),
+        );
+        if (!parts.length) return "No listed prerequisites";
+        if (parts.length === 1) return parts[0];
+        return "(" + parts.join(alternatives ? " OR " : " AND ") + ")";
+      }
+      case "permission":
+        permission = true;
+        return rule.note;
+      case "standing":
+        return `${rule.hours} earned institutional hours before this term`;
+      case "prior":
+      case "prior_or_same":
+      case "same_term": {
+        const source = rule.course;
+        if (!source) return "Course unconfirmed";
+        links.push({
+          source,
+          target,
+          timing: rule.operator,
+          minimum: rule.minimum_grade,
+          option,
+          used: used.has(source),
+        });
+        return `${source} (${rule.minimum_grade} or better, ${timingLabel(rule.operator).toLowerCase()})`;
+      }
+    }
+  }
+
+  let text = describe(entry.rule);
+  if (entry.permission && !permission) text += " AND department permission";
+  return { text, links };
+}
+
+export function buildGraph({
+  courses,
+  enrollments,
+  selected,
+  chain,
+  full,
+}: {
+  courses: Record<string, Registration>;
+  enrollments: Enrollment[];
+  selected: string;
+  chain: Link[];
+  full: boolean;
+}) {
+  const planned = new Map(enrollments.map((e) => [e.course, e.term]));
+  const rules = new Map<string, string>();
+  const links: Dependency[] = [];
+  const codes = new Set([selected]);
+  for (const target of new Set([...Object.keys(courses), ...planned.keys()])) {
+    const used = new Set(
+      enrollments.filter((e) => e.course === target).flatMap((e) => e.used),
+    );
+    const entry = courses[target];
+    const rule = entry && registrationRule(target, entry, used);
+    if (rule) rules.set(target, rule.text);
+    const incoming = rule?.links ?? [];
+    for (const source of used) {
+      if (!incoming.some((link) => link.source === source)) {
+        incoming.push({
+          source,
+          target,
+          timing: "",
+          minimum: null,
+          option: "",
+          used: true,
+        });
+      }
+    }
+    const inPlan = full && planned.has(target);
+    if (inPlan) codes.add(target);
+    for (const link of incoming) {
+      const delay = chain.find(
+        (step) =>
+          step.source === link.source &&
+          step.target === target &&
+          step.timing === link.timing,
+      );
+      if (inPlan || target === selected || link.source === selected || delay)
+        links.push({ ...link, delay });
+    }
+  }
+  for (const delay of chain) {
+    const { source, target, timing } = delay;
+    if (!links.some((link) => link.delay === delay))
+      links.push({
+        source,
+        target,
+        timing,
+        minimum: null,
+        option: "",
+        used: false,
+        delay,
+      });
+  }
+  for (const link of links) {
+    codes.add(link.source);
+    codes.add(link.target);
+  }
+  return { codes: [...codes], links, planned, rules, selected, full, chain };
+}
+
+export function layoutGraph(
+  graph: ReturnType<typeof buildGraph>,
+  terms: string[],
+) {
+  const { codes, links, planned, selected, full, chain } = graph;
+  const columns = new Map<string, number>();
+  if (full) {
+    const occupied = new Set(planned.values());
+    const activeTerms = terms.filter((term) => occupied.has(term));
+    for (const code of codes) {
+      const term = planned.get(code);
+      const successor = links.some(
+        (l) => l.source === selected && l.target === code,
+      );
+      columns.set(
+        code,
+        term ? activeTerms.indexOf(term) : successor ? activeTerms.length : -1,
+      );
+    }
+  } else {
+    columns.set(selected, 0);
+    for (const link of links) {
+      if (link.target === selected) columns.set(link.source, -1);
+    }
+    chain.forEach((step, index) => columns.set(step.target, index + 1));
+  }
+
+  const rows = new Map<number, string[]>();
+  for (const code of codes) {
+    const column = columns.get(code) ?? 1;
+    const row = rows.get(column) ?? [];
+    row.push(code);
+    rows.set(column, row);
+  }
+  const priority = new Set(
+    links.filter((l) => l.used).flatMap((l) => [l.source, l.target]),
+  );
+  const measured = new Set([selected, ...chain.map((step) => step.target)]);
+  function rank(code: string) {
+    return measured.has(code) ? 0 : priority.has(code) ? 1 : 2;
+  }
+  return [...rows].flatMap(([column, courses]) => {
+    courses.sort((a, b) => rank(a) - rank(b));
+    return courses.map((code, index) => ({
+      code,
+      x: column * 255,
+      y: Math.ceil(index / 2) * (index % 2 ? -1 : 1) * 112,
+    }));
+  });
+}
