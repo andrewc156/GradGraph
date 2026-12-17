@@ -1,0 +1,125 @@
+import { readFileSync } from "node:fs";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { expect, it } from "vitest";
+import { Approvals } from "./Approvals.jsx";
+import { approvalSchema, readApproval } from "./approvals";
+import { attemptSchema } from "./recordTypes";
+import type { Schema } from "./profile";
+
+function submit(fields: Record<string, string>) {
+  const form = new FormData();
+  for (const [name, value] of Object.entries(fields)) form.set(name, value);
+  return readApproval(form);
+}
+
+it("keeps the scope and course order of a documented substitution", () => {
+  expect(
+    submit({
+      kind: "degree",
+      courses: "cs1301",
+      substitutes_for: "cse1321, cse1321l",
+      status: "documented",
+      evidence: " Chair decision ",
+      start: "fall2026",
+      until: "Spring 2027",
+      credits: "4",
+    }).data,
+  ).toEqual({
+    kind: "degree",
+    courses: ["CS 1301"],
+    substitutes_for: ["CSE 1321", "CSE 1321L"],
+    status: "documented",
+    evidence: "Chair decision",
+    start: "Fall 2026",
+    until: "Spring 2027",
+    rule: "",
+    topic: "",
+    credits: 4,
+  });
+});
+
+it("normalizes the target course without changing a registration rule ID", () => {
+  const fields = {
+    kind: "prerequisite",
+    courses: "cs1301",
+    substitutes_for: "cse1321",
+  };
+  const rule = "registration.2026-27.CS4504";
+  expect(submit({ ...fields, rule: "cs4504" }).data?.rule).toBe("CS 4504");
+  expect(submit({ ...fields, rule }).data?.rule).toBe(rule);
+});
+
+it("uses one term for an overload and defaults to pending", () => {
+  expect(
+    submit({ kind: "overload", start: "Summer 2027", credits: "15" }).data,
+  ).toMatchObject({
+    start: "Summer 2027",
+    until: "Summer 2027",
+    credits: 15,
+    status: "pending",
+  });
+});
+
+it.each([
+  { kind: "degree", courses: ["CS 1301"] },
+  { kind: "prerequisite", substitutes_for: ["CS 3305"] },
+  {
+    kind: "permission",
+    courses: ["CS 4491"],
+    status: "documented",
+    evidence: " ",
+  },
+  {
+    kind: "repeat",
+    courses: ["CS 3305"],
+    start: "Fall 2027",
+    until: "Summer 2027",
+  },
+  { kind: "pairing" },
+  { kind: "progression", courses: ["CSE 1321", "cse1321"] },
+  { kind: "waiver", rule: " " },
+  { kind: "overload", start: "Fall 2026", until: "Spring 2027", credits: 20 },
+])("rejects incomplete or conflicting $kind scope", (value) => {
+  expect(approvalSchema.safeParse(value).success).toBe(false);
+});
+
+it("shows saved decisions and only offers pins for this pathway and direct credit", () => {
+  const degree: Schema["Edition"] = JSON.parse(
+    readFileSync(
+      new URL("../../../data/catalogs/2026-2027/degree.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  const html = renderToStaticMarkup(
+    createElement(Approvals, {
+      attempts: [
+        attemptSchema.parse({
+          id: "a1",
+          course: "MATH 1113",
+          credits: 3,
+          term: "Fall 2026",
+          grade: "A",
+        }),
+      ],
+      approvals: [
+        approvalSchema.parse({
+          kind: "waiver",
+          status: "hypothetical",
+          rule: "core.us",
+        }),
+      ],
+      pins: { a1: "core.math", old: "electives.data" },
+      degree,
+      branch: "ai",
+      onChange: () => {},
+    }),
+  );
+  expect(html).toContain("Requirement waiver · Hypothetical");
+  expect(html).toContain("Unpin MATH 1113");
+  expect(html).toContain("Unavailable requirement · electives.data");
+  expect(html).toContain('value="core.math"');
+  expect(html).toContain('value="electives.AI3642"');
+  expect(html).not.toContain('value="electives.data"');
+  expect(html).not.toContain('value="carry.applied"');
+});

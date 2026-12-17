@@ -1,0 +1,87 @@
+import { z } from "zod";
+import type { Schema } from "./profile";
+import { attemptSchema } from "./recordTypes";
+
+const { course, term } = attemptSchema.shape;
+const courses = z
+  .array(course)
+  .max(10, "Enter up to 10 courses.")
+  .refine(
+    (codes) => new Set(codes).size === codes.length,
+    "List each course once.",
+  )
+  .default([]);
+
+function termNumber(value: string) {
+  const [season, year] = value.split(" ");
+  return Number(year) * 3 + ["Spring", "Summer", "Fall"].indexOf(season);
+}
+
+export const approvalSchema = z
+  .strictObject({
+    kind: z.enum([
+      "degree",
+      "prerequisite",
+      "waiver",
+      "overload",
+      "repeat",
+      "permission",
+      "pairing",
+      "progression",
+    ]),
+    courses,
+    substitutes_for: courses,
+    rule: z.string().trim().max(90).default(""),
+    status: z
+      .enum(["pending", "documented", "hypothetical"])
+      .default("pending"),
+    evidence: z.string().trim().max(300).default(""),
+    start: term.nullable().default(null),
+    until: term.nullable().default(null),
+    topic: z.string().trim().max(100).default(""),
+    credits: z.int().min(1).max(30).nullable().default(null),
+  })
+  .superRefine((row, ctx) => {
+    function issue(field: keyof Schema["Approval"], message: string) {
+      ctx.addIssue({ code: "custom", path: [field], message });
+    }
+    if (row.status === "documented" && !row.evidence)
+      issue("evidence", "Cite the decision before marking it documented.");
+    if (row.start && row.until && termNumber(row.until) < termNumber(row.start))
+      issue("until", "The last term must be on or after the first term.");
+    if (row.kind === "overload") {
+      if (!row.start || row.start !== row.until)
+        issue("start", "An overload applies to exactly one term.");
+      if (!row.credits) issue("credits", "Enter the term credit limit.");
+    } else if (row.kind === "waiver") {
+      if (!row.rule) issue("rule", "Choose the waived requirement.");
+    } else {
+      if (!row.courses.length) issue("courses", "Enter at least one course.");
+      if (
+        (row.kind === "degree" || row.kind === "prerequisite") &&
+        !row.substitutes_for.length
+      )
+        issue("substitutes_for", "Enter the courses being replaced.");
+    }
+  }) satisfies z.ZodType<Schema["Approval"]>;
+
+export type Approval = z.infer<typeof approvalSchema>;
+
+export function readApproval(form: FormData) {
+  const value = (key: keyof Approval) => String(form.get(key) ?? "").trim();
+  const list = (key: "courses" | "substitutes_for") =>
+    value(key) ? value(key).split(",") : [];
+  const kind = value("kind");
+  const start = value("start") || null;
+  const rule = value("rule");
+  return approvalSchema.safeParse({
+    ...Object.fromEntries(form),
+    rule:
+      kind === "prerequisite" ? (course.safeParse(rule).data ?? rule) : rule,
+    courses: list("courses"),
+    substitutes_for: list("substitutes_for"),
+    start,
+    until: kind === "overload" ? start : value("until") || null,
+    credits: value("credits") ? Number(value("credits")) : null,
+  });
+}

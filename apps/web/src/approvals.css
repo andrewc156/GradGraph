@@ -1,0 +1,59 @@
+.approvals {
+  overflow-wrap: anywhere;
+}
+
+.approvals h3 {
+  margin-top: 18px;
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+}
+
+.approvals .row {
+  flex-wrap: wrap;
+  padding-block: 8px;
+  gap: 6px 16px;
+}
+
+.approvals .row > div:first-child {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.approvals .plain {
+  padding: 8px;
+}
+
+.approval-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 12px;
+  background: #faf9f5;
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 12px;
+}
+
+.approval-scope {
+  display: contents;
+}
+
+.approval-fields small,
+.approval-fields .actions,
+.approval-fields label:has([name="evidence"]) {
+  grid-column: 1 / -1;
+}
+
+.approval-fields label {
+  min-width: 0;
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 620;
+}
+
+.approval-fields :is(select, input) {
+  font-weight: 450;
+}
+
+.approval-fields [role="alert"] {
+  color: #913711;
+}
