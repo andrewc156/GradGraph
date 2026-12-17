@@ -1,0 +1,184 @@
+import { expect, test } from "vitest";
+import { draft, importRows, readCSV, review, template } from "./recordImport";
+import { attemptSchema } from "./recordTypes";
+
+const courses = {
+  "CSE 1321": { code: "CSE 1321", title: "Programming I", credits: 3 },
+  "CSE 1321L": { code: "CSE 1321L", title: "Programming I Lab", credits: 1 },
+  "BIOL 1107K": { code: "BIOL 1107K", title: "Biology", credits: 4 },
+};
+
+test("pasted codes retain lab suffixes, repeats and catalog hours without inventing grades", () => {
+  const rows = importRows(
+    " cse1321l\r\n\nBIOL   1107k\nCSE 1321L",
+    courses,
+    "codes",
+    "fall2025",
+  );
+  expect(rows.map((row) => [row.course, row.credits])).toEqual([
+    ["CSE 1321L", "1"],
+    ["BIOL 1107K", "4"],
+    ["CSE 1321L", "1"],
+  ]);
+  expect(rows[0].id).not.toBe(rows[2].id);
+  expect(review(rows[0], courses).errors.grade).toBeTruthy();
+  expect(review({ ...rows[0], grade: "B" }, courses).attempt).toMatchObject({
+    term: "Fall 2025",
+    course: "CSE 1321L",
+    credits: 1,
+    grade: "B",
+    origin: "KSU",
+  });
+});
+
+test("a template import preserves quoted text and leaves transfer acceptance unresolved", () => {
+  expect(template).toBe("course,term,credits,grade,origin,status,topic\r\n");
+  const [row] = importRows(
+    "\uFEFF" +
+      template +
+      'CSE1321,SPRING 2026,3,t,Transfer,Completed,"I, ""lab"""',
+    courses,
+    "csv",
+  );
+  expect(review(row, courses).attempt).toMatchObject({
+    course: "CSE 1321",
+    grade: "T",
+    origin: "transfer",
+    accepted: null,
+    topic: 'I, "lab"',
+  });
+});
+
+test("ambiguous and missing courses need a choice before applying", () => {
+  const [ambiguous, unknown] = importRows(
+    "Programming I\nART 1001",
+    courses,
+    "codes",
+    "Fall 2026",
+  );
+  const planned = { ...ambiguous, status: "planned", credits: "1" };
+  expect(review(planned, courses).errors.course).toMatch(/Multiple/);
+  expect(
+    review({ ...planned, course: "CSE 1321L" }, courses).attempt?.grade,
+  ).toBeNull();
+  const outside = { ...unknown, grade: "A", credits: "3" };
+  expect(review(outside, courses).attempt).toBeUndefined();
+  expect(review({ ...outside, unmatched: true }, courses).attempt?.course).toBe(
+    "ART 1001",
+  );
+});
+
+test("invalid cells remain editable until all fields pass", () => {
+  const [row] = importRows(
+    template + "cse1321,Winter 2026,0x3,Z,local,late,",
+    courses,
+    "csv",
+  );
+  expect(review(row, courses).errors).toMatchObject({
+    term: expect.any(String),
+    credits: expect.any(String),
+    grade: expect.any(String),
+    origin: expect.any(String),
+    status: expect.any(String),
+  });
+  expect(
+    review(
+      {
+        ...row,
+        term: "Summer2026",
+        credits: "3",
+        grade: "K",
+        status: "completed",
+        origin: "exam",
+        accepted: true,
+      },
+      courses,
+    ).attempt,
+  ).toMatchObject({
+    term: "Summer 2026",
+    credits: 3,
+    origin: "exam",
+    accepted: true,
+  });
+});
+
+test("documented exceptions and strict input types match the planner", () => {
+  const attempt = {
+    id: "test",
+    course: "cse1321",
+    term: "Fall 2025",
+    grade: "A",
+    credits: 3,
+  };
+  expect(attemptSchema.parse(attempt)).toMatchObject({
+    course: "CSE 1321",
+    status: "completed",
+    accepted: null,
+  });
+  for (const invalid of [
+    { credits: "3" },
+    { credits: 19 },
+    { grade: null },
+    { accepted: false },
+    { approved: true },
+    { renewal: true },
+    { repeatable: true, evidence: "policy" },
+    { id: "?" },
+    { topic: "a".repeat(101) },
+    { student: "extra" },
+  ])
+    expect(attemptSchema.safeParse({ ...attempt, ...invalid }).success).toBe(
+      false,
+    );
+  const documented = attemptSchema.parse({
+    ...attempt,
+    repeatable: true,
+    topic: "Robotics",
+    evidence: "Policy",
+  });
+  expect(review(draft(documented), courses).attempt).toEqual(documented);
+});
+
+test.each(["=1+2", " +1", "\t-5", "@SUM(A1)"])(
+  "flags spreadsheet prefixes for correction %s",
+  (topic) => {
+    const [row] = importRows(
+      template + "CSE1321,Fall 2025,3,A,KSU,completed," + topic,
+      courses,
+      "csv",
+    );
+    expect(review(row, courses).attempt).toBeUndefined();
+    expect(review({ ...row, topic: "Circuits" }, courses).attempt?.topic).toBe(
+      "Circuits",
+    );
+  },
+);
+
+test("rejects malformed CSV, binary data and size limits before review", () => {
+  for (const input of [
+    "",
+    template,
+    "course,grade\nCSE1321,A",
+    template + "CS,term,3,A,KSU,completed,x,y",
+    template + '"CSE',
+    template + "\0",
+  ])
+    expect(() => importRows(input, courses, "csv")).toThrow();
+  expect(() => importRows("CSE1321\n".repeat(301), courses, "codes")).toThrow(
+    /300/,
+  );
+  expect(() => importRows("é".repeat(131073), courses, "codes")).toThrow(/256/);
+});
+
+test("checks file type, size and UTF-8 before parsing CSV", async () => {
+  await expect(
+    readCSV(new File([template], "courses.CSV", { type: "text/csv" })),
+  ).resolves.toBe(template);
+  for (const file of [
+    new File([template], "courses.xlsx"),
+    new File([template], "courses.csv", { type: "image/png" }),
+    new File([new Uint8Array([255])], "courses.csv"),
+    new File(["a".repeat(262145)], "courses.csv"),
+  ])
+    await expect(readCSV(file)).rejects.toThrow();
+});

@@ -1,0 +1,94 @@
+import { z } from "zod";
+
+export type Courses = Record<
+  string,
+  { code: string; title: string; credits: number }
+>;
+
+export const grades = z.enum([
+  "A",
+  "B",
+  "C",
+  "D",
+  "F",
+  "WF",
+  "W",
+  "WM",
+  "W#",
+  "I",
+  "IP",
+  "NR",
+  "S",
+  "U",
+  "V",
+  "K",
+  "T",
+  "EX",
+  "P",
+]);
+export const origins = z.enum(["KSU", "transfer", "exam", "other"]);
+export const statuses = z.enum(["completed", "in_progress", "planned"]);
+
+export function normalizeCode(code: string) {
+  return code
+    .trim()
+    .toUpperCase()
+    .replace(/^([A-Z]{2,6})\s*(\d)/, "$1 $2");
+}
+
+export const attemptSchema = z
+  .strictObject({
+    id: z
+      .string()
+      .trim()
+      .regex(/^[a-zA-Z0-9_.:-]{1,80}$/),
+    course: z
+      .string()
+      .transform(normalizeCode)
+      .pipe(
+        z
+          .string()
+          .regex(
+            /^[A-Z]{2,6} [1-4]\d{3}[A-Z]?$/,
+            "Enter a code such as CSE 1321L.",
+          ),
+      ),
+    term: z
+      .string()
+      .trim()
+      .toLowerCase()
+      .regex(
+        /^(spring|summer|fall)\s*(19|20)\d{2}$/,
+        "Enter a term such as Fall 2026.",
+      )
+      .transform(
+        (value) =>
+          value[0].toUpperCase() + value.slice(1).replace(/\s*(\d{4})$/, " $1"),
+      ),
+    credits: z.int().min(1).max(18),
+    grade: grades.nullable().default(null),
+    origin: origins.default("KSU"),
+    status: statuses.default("completed"),
+    topic: z.string().trim().max(100).default(""),
+    accepted: z.boolean().nullable().default(null),
+    original_course: z.string().trim().max(70).default(""),
+    evidence: z.string().trim().max(240).default(""),
+    repeatable: z.boolean().default(false),
+    renewal: z.boolean().default(false),
+    approved: z.boolean().default(false),
+  })
+  .superRefine((row, ctx) => {
+    function issue(path: string, message: string) {
+      ctx.addIssue({ code: "custom", path: [path], message });
+    }
+    if (row.status === "completed" && !row.grade)
+      issue("grade", "Choose a grade for a completed course.");
+    if (row.origin === "KSU" && row.accepted === false)
+      issue("accepted", "Use the posted KSU grade.");
+    if ((row.repeatable || row.renewal || row.approved) && !row.evidence)
+      issue("evidence", "Document the approval, renewal or repeat policy.");
+    if (row.repeatable && !row.topic)
+      issue("topic", "Enter the distinct repeatable topic.");
+  });
+
+export type Attempt = z.infer<typeof attemptSchema>;
