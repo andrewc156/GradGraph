@@ -146,9 +146,12 @@ def check_sample(request: SampleRequest, serialized: dict) -> list[str]:
         if request.hard_mornings and section.start < SAMPLE.morning_cutoff:
             errors.append(f"Early start for {course}")
         work = SAMPLE.work
-        if request.work and not work.days.isdisjoint(section.days):
-            if max(work.start, section.start) < min(work.end, section.end):
-                errors.append(f"Work overlap for {course}")
+        if (
+            request.work
+            and not work.days.isdisjoint(section.days)
+            and max(work.start, section.start) < min(work.end, section.end)
+        ):
+            errors.append(f"Work overlap for {course}")
 
     for rule in SAMPLE.rules:
         if rule.before in SAMPLE.satisfied:

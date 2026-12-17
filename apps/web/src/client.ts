@@ -1,0 +1,64 @@
+import { useEffect, useState } from "react";
+import { z } from "zod";
+
+const errors = z.object({
+  detail: z.array(
+    z.object({
+      loc: z.array(z.union([z.string(), z.number()])),
+      msg: z.string(),
+    }),
+  ),
+});
+export async function api<T>(
+  path: string,
+  data?: unknown,
+  signal?: AbortSignal,
+): Promise<T> {
+  const response = await fetch((import.meta.env.DEV ? "/api" : "") + path, {
+    signal,
+    method: data === undefined ? "GET" : "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  if (!response.ok) {
+    const result = errors.safeParse(
+      await response.json().catch(() => undefined),
+    );
+    throw new Error(
+      result.success
+        ? result.data.detail
+            .slice(0, 4)
+            .map((e) => e.loc.slice(1).join(" ") + " " + e.msg)
+            .join(". ")
+        : "The planner could not complete that request. Check your inputs and try again.",
+    );
+  }
+  return response.json();
+}
+
+type Query<T> =
+  | { state: "loading" }
+  | { state: "error"; message: string }
+  | { state: "ready"; value: T };
+export function useApi<T>(path: string, data?: unknown): Query<T> {
+  const payload = JSON.stringify(data);
+  const key = path + " " + payload;
+  const [result, setResult] = useState<{ key: string; response: Query<T> }>();
+  useEffect(() => {
+    const task = new AbortController();
+    api<T>(path, payload ? JSON.parse(payload) : undefined, task.signal)
+      .then((value) => {
+        if (!task.signal.aborted)
+          setResult({ key, response: { state: "ready", value } });
+      })
+      .catch((error) => {
+        if (!task.signal.aborted)
+          setResult({
+            key,
+            response: { state: "error", message: error.message },
+          });
+      });
+    return () => task.abort();
+  }, [path, payload, key]);
+  return result?.key === key ? result.response : { state: "loading" };
+}

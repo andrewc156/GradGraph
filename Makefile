@@ -1,0 +1,24 @@
+WEB = npm --prefix apps/web
+.PHONY: install types build demo test e2e
+install:
+	uv sync --frozen
+	$(WEB) ci
+	cd apps/web && npx playwright install chromium
+
+types:
+	uv run python -m scripts.schema
+	$(WEB) run types
+
+build:
+	$(WEB) run build
+
+demo: build
+	uv run uvicorn apps.api.main:app --host 127.0.0.1 --port 8000 --no-access-log
+
+test:
+	uv run pytest -q
+	$(WEB) test
+	$(MAKE) e2e
+
+e2e: build
+	$(WEB) run e2e

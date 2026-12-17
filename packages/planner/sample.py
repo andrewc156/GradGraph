@@ -1,5 +1,7 @@
 """Four-term synthetic planner. All term indices refer to the original calendar."""
 
+from itertools import pairwise
+
 import networkx as nx
 from ortools.sat.python import cp_model
 
@@ -13,7 +15,7 @@ def _overlaps_work(section: Section) -> bool:
     return bool(work.days & section.days) and section.start < work.end and work.start < section.end
 
 
-def _plan(request: SampleRequest) -> SampleResult:
+def _plan(request: SampleRequest, reference: SampleResult | None = None) -> SampleResult:
     model = cp_model.CpModel()
     labels = {}
 
@@ -86,10 +88,11 @@ def _plan(request: SampleRequest) -> SampleResult:
 
     peak = model.new_int_var(0, credits, "peak")
     model.add_max_equality(peak, loads)
-    # Each radix exceeds the next penalty's maximum. Ties keep concurrent courses
-    # together and leave room in earlier terms for moves.
     score = finish * (len(early) + 1) + sum(early)
     score = score * (credits + 1) + peak
+    if reference and reference.validated:
+        moves = sum(1 - placement[row.course][row.term] for row in reference.assignments)
+        score = score * (len(term) + 1) + moves
     score = score * (last * len(concurrent_gaps) + 1) + sum(concurrent_gaps)
     model.minimize(score * (last * len(term) + 1) + sum(last - t for t in term.values()))
 
@@ -99,7 +102,6 @@ def _plan(request: SampleRequest) -> SampleResult:
     solver.parameters.max_time_in_seconds = 5
     status = solver.solve(model)
     if status == cp_model.INFEASIBLE:
-        # CP-SAT can return all assumptions for optimization problems.
         model.clear_objective()
         conflicts = list(labels.values())
         if solver.solve(model) == cp_model.INFEASIBLE:
@@ -143,20 +145,15 @@ def _strict_chain() -> tuple[list[str], list[str]]:
         if rule.kind == "prior" and rule.before in SAMPLE.courses:
             graph.add_edge(rule.before, rule.course, id=rule.id)
     chain = nx.dag_longest_path(graph)
-    return chain, [graph[a][b]["id"] for a, b in zip(chain, chain[1:])]
+    return chain, [graph[a][b]["id"] for a, b in pairwise(chain)]
 
 
-def _explain(request: SampleRequest, result: SampleResult) -> None:
+def _explain(request: SampleRequest, result: SampleResult, original: SampleResult | None) -> None:
     rows = {row.course: row for row in result.assignments}
     chain, result.rule_ids = _strict_chain()
     terms = SAMPLE.terms
     sentences = []
     assert result.finish is not None
-    original = None
-    if request.pins:
-        original = _plan(request.model_copy(update={"pins": {}}))
-    elif request.hard_mornings or not request.summer:
-        original = _plan(request.model_copy(update={"hard_mornings": False, "summer": True}))
     for section in SAMPLE.sections:
         row = rows[section.course]
         label = f"The {section.id} section"
@@ -188,9 +185,14 @@ def _explain(request: SampleRequest, result: SampleResult) -> None:
 
 
 def solve_sample(request: SampleRequest) -> SampleResult:
-    result = _plan(request)
+    original = None
+    if request.pins:
+        original = _plan(request.model_copy(update={"pins": {}}))
+    elif request.hard_mornings or not request.summer:
+        original = _plan(request.model_copy(update={"hard_mornings": False, "summer": True}))
+    result = _plan(request, original)
     if result.validated:
-        _explain(request, result)
+        _explain(request, result, original)
     elif result.status == "infeasible" and request.hard_mornings:
         softened = request.model_copy(update={"hard_mornings": False})
         repair = _plan(softened)

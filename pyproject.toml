@@ -1,0 +1,27 @@
+[project]
+name = "gradgraph"
+version = "0.1.0"
+description = "An independent Kennesaw State computer science planner"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "fastapi>=0.116,<1",
+  "uvicorn>=0.35,<1",
+  "pydantic>=2.11,<3",
+  "networkx>=3.5,<4",
+  "ortools>=9.14,<10",
+  "beautifulsoup4>=4.13,<5",
+  "pypdf>=6,<8",
+]
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "httpx>=0.28",
+    "hypothesis>=6.140",
+    "ruff>=0.13",
+    "httpx2>=2.18.1",
+]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+[tool.ruff]
+line-length = 100

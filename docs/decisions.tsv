@@ -1,0 +1,5 @@
+ts	phase	decision	why	evidence	result
+2026-12-17T22:30:07Z	frame	Keep the reduced sample separate from real audits	A synthetic block of 102 hours cannot demonstrate a degree	GradGraph_Megaprompt.md:15	Release criteria recorded in docs/STATUS.md
+2026-12-17T22:39:59Z	1	Use an independent finite enumeration as an oracle	An incorrect optimizer and its own model can agree	tests/test_enumeration.py	60, 6, 6, 6 and 0 placements. All five match CP-SAT
+2026-12-17T22:39:59Z	1	Prefer the fewest moved courses among plans with equal finish, early starts and peak load	The first tie-break moved all six courses	apps/web/e2e/sample.spec.ts	Four courses moved. Browser checks passed for pin, restore and deadline repair
+2026-12-17T22:39:59Z	sources	Use KSU rendered catalog text and archived PDFs	A direct request for the current degree returned an empty response. The public page renders in a browser	https://catalog.kennesaw.edu/preview_program.php?catoid=84&poid=11680&returnto=9371	Current degree, core, registration and graduation pages retrieved
