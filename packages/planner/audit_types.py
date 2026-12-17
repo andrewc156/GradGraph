@@ -1,0 +1,61 @@
+from typing import Literal, Self
+
+from pydantic import Field, model_validator
+
+from .catalog import CURRENT, YEARS, Branch, Rule
+from .records import CourseCode, Identifier, Model, Record, Term
+
+
+class AuditRequest(Record):
+    year: str = CURRENT
+    branch: Branch = "general"
+    as_of: Term = "Spring 2027"
+    allocation_pins: dict[Identifier, Identifier] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def edition_and_pins(self) -> Self:
+        if self.year not in YEARS:
+            raise ValueError("Unknown catalog edition")
+        if set(self.allocation_pins) - {a.id for a in self.attempts}:
+            raise ValueError("Allocation pin references a missing attempt")
+        return self
+
+
+class Allocation(Model):
+    attempt_id: Identifier
+    course: CourseCode
+    rule_id: Identifier
+    hours: int = Field(gt=0)
+    reason: str
+    applied_as: CourseCode
+    authorization: str | None = None
+
+
+class Progress(Model):
+    rule: Rule
+    state: Literal["met", "unmet", "review", "waived"]
+    applied: int
+    missing: int
+    evidence: list[Allocation]
+    issues: list[str]
+
+
+class Unused(Model):
+    attempt_id: Identifier
+    hours: int
+    reason: str
+
+
+class AuditView(Model):
+    status: Literal["optimal", "feasible", "infeasible", "unknown", "error"]
+    complete: bool
+    validated: bool
+    attempted: int
+    earned: int
+    in_progress: int
+    applied: int
+    remaining: int
+    resident: int
+    unused: list[Unused]
+    progress: list[Progress]
+    review: list[str]
