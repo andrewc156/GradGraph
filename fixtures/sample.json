@@ -1,0 +1,37 @@
+{
+  "version": "synthetic-2026-12-17-v1",
+  "terms": ["Spring 2027", "Summer 2027", "Fall 2027", "Spring 2028"],
+  "caps": [9, 6, 9, 9],
+  "completed_credits": 102,
+  "satisfied": ["MATH 2345", "CSE 1322", "CSE 1322L", "CS 3503", "SWE 3313"],
+  "assumptions": ["All external gates satisfied", "Acceptable grades", "Course-level timing after Spring 2027"],
+  "courses": {
+    "CS 3305": {"title": "Data Structures", "credits": 3, "offered": [0, 1, 2, 3]},
+    "CS 3502": {"title": "Operating Systems", "credits": 3, "offered": [0, 1, 2, 3]},
+    "CS 4306": {"title": "Algorithm Analysis", "credits": 3, "offered": [0, 1, 2, 3]},
+    "CS 4308": {"title": "Programming Language Concepts", "credits": 3, "offered": [0, 1, 2, 3]},
+    "CS 4504": {"title": "Distributed Computing", "credits": 3, "offered": [0, 1, 2, 3]},
+    "CS 4850": {"title": "Senior Project", "credits": 3, "offered": [0, 2, 3]}
+  },
+  "rules": [
+    {"id": "prior-2345-3305", "before": "MATH 2345", "course": "CS 3305", "kind": "prior"},
+    {"id": "prior-1322-3305", "before": "CSE 1322", "course": "CS 3305", "kind": "prior"},
+    {"id": "prior-1322L-3305", "before": "CSE 1322L", "course": "CS 3305", "kind": "prior"},
+    {"id": "prior-3305-3502", "before": "CS 3305", "course": "CS 3502", "kind": "prior"},
+    {"id": "prior-3503-3502", "before": "CS 3503", "course": "CS 3502", "kind": "prior"},
+    {"id": "prior-3305-4306", "before": "CS 3305", "course": "CS 4306", "kind": "prior"},
+    {"id": "prior-3305-4308", "before": "CS 3305", "course": "CS 4308", "kind": "prior"},
+    {"id": "prior-3503-4308", "before": "CS 3503", "course": "CS 4308", "kind": "prior"},
+    {"id": "prior-3305-4504", "before": "CS 3305", "course": "CS 4504", "kind": "prior"},
+    {"id": "prior-3503-4504", "before": "CS 3503", "course": "CS 4504", "kind": "prior"},
+    {"id": "by-3502-4504", "before": "CS 3502", "course": "CS 4504", "kind": "by"},
+    {"id": "prior-3502-4850", "before": "CS 3502", "course": "CS 4850", "kind": "prior"},
+    {"id": "prior-3313-4850", "before": "SWE 3313", "course": "CS 4850", "kind": "prior"}
+  ],
+  "morning_cutoff": "10:00",
+  "work": {"days": ["Tu", "Th"], "start": "12:00", "end": "17:00", "campus": "Marietta"},
+  "sections": [
+    {"id": "MW 09:00", "course": "CS 3305", "term": 0, "days": ["M", "W"], "start": "09:00", "end": "10:15", "campus": "Marietta"},
+    {"id": "TuTh 13:00", "course": "CS 3305", "term": 0, "days": ["Tu", "Th"], "start": "13:00", "end": "14:15", "campus": "Marietta"}
+  ]
+}
