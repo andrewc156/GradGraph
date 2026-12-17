@@ -1,0 +1,453 @@
+{
+  "year": "2016-2017",
+  "title": "Computer Science, B.S.",
+  "university": "Kennesaw State University",
+  "level": "Undergraduate",
+  "total": 120,
+  "framework": "areas_a_to_e",
+  "core": {
+    "math": [
+      "MATH 1101",
+      "MATH 1111",
+      "MATH 1112",
+      "MATH 1113",
+      "MATH 1190"
+    ],
+    "intro": [
+      "ECON 1000"
+    ],
+    "choice": [
+      "AADS 1102",
+      "AMST 1102",
+      "ASIA 1102",
+      "COM 1100",
+      "FL 1002",
+      "GWST 1102",
+      "LALS 1102",
+      "PAX 1102",
+      "PHIL 2200",
+      "POLS 2401",
+      "RELS 1102",
+      "CHNS 1002",
+      "FREN 1002",
+      "GRMN 1002",
+      "ITAL 1002",
+      "JPN 1002",
+      "KOR 1002",
+      "LATN 1002",
+      "PORT 1002",
+      "RUSS 1002",
+      "SPAN 1002"
+    ],
+    "humanities": [
+      "ENGL 2110",
+      "ENGL 2111",
+      "ENGL 2112",
+      "ENGL 2120",
+      "ENGL 2121",
+      "ENGL 2122",
+      "ENGL 2130",
+      "ENGL 2131",
+      "ENGL 2132",
+      "ENGL 2300"
+    ],
+    "arts": [
+      "ART 1107",
+      "DANC 1107",
+      "MUSI 1107",
+      "TPS 1107"
+    ],
+    "applied": [
+      "MATH 1190",
+      "MATH 2202"
+    ],
+    "civics": [
+      "POLS 1101"
+    ],
+    "us": [
+      "HIST 2111",
+      "HIST 2112"
+    ],
+    "world": [
+      "HIST 1100",
+      "HIST 1111",
+      "HIST 1112"
+    ],
+    "social": [
+      "CRJU 1101",
+      "GEOG 1101",
+      "PSYC 1101",
+      "SOCI 1101",
+      "STS 1101",
+      "ANTH 1102",
+      "ECON 2100"
+    ],
+    "engl1": [
+      "ENGL 1101"
+    ],
+    "engl2": [
+      "ENGL 1102"
+    ]
+  },
+  "science_pairs": [
+    [
+      "BIOL 1107",
+      "BIOL 1107L"
+    ],
+    [
+      "BIOL 1108",
+      "BIOL 1108L"
+    ],
+    [
+      "CHEM 1211",
+      "CHEM 1211L"
+    ],
+    [
+      "CHEM 1212",
+      "CHEM 1212L"
+    ],
+    [
+      "PHYS 1111",
+      "PHYS 1111L"
+    ],
+    [
+      "PHYS 1112",
+      "PHYS 1112L"
+    ],
+    [
+      "PHYS 2211",
+      "PHYS 2211L"
+    ],
+    [
+      "PHYS 2212",
+      "PHYS 2212L"
+    ]
+  ],
+  "science_sequences": [
+    [
+      "BIOL 1107",
+      "BIOL 1107L",
+      "BIOL 1108",
+      "BIOL 1108L"
+    ],
+    [
+      "CHEM 1211",
+      "CHEM 1211L",
+      "CHEM 1212",
+      "CHEM 1212L"
+    ],
+    [
+      "PHYS 1111",
+      "PHYS 1111L",
+      "PHYS 1112",
+      "PHYS 1112L"
+    ],
+    [
+      "PHYS 2211",
+      "PHYS 2211L",
+      "PHYS 2212",
+      "PHYS 2212L"
+    ]
+  ],
+  "extra_science": [
+    [
+      "BIOL 1107",
+      "BIOL 1107L"
+    ],
+    [
+      "BIOL 1108",
+      "BIOL 1108L"
+    ],
+    [
+      "CHEM 1211",
+      "CHEM 1211L"
+    ],
+    [
+      "CHEM 1212",
+      "CHEM 1212L"
+    ],
+    [
+      "PHYS 2211",
+      "PHYS 2211L"
+    ],
+    [
+      "PHYS 2212",
+      "PHYS 2212L"
+    ]
+  ],
+  "field": [
+    "CS 1301",
+    "CS 1302",
+    "MATH 2202"
+  ],
+  "major": [
+    "CS 3304",
+    "CS 3501",
+    "CS 3502",
+    "CS 4305",
+    "CS 3410",
+    "CS 4306",
+    "CS 4308",
+    "CSE 3801",
+    "CS 4850"
+  ],
+  "major_choice": [
+    "CS 4504",
+    "CS 4720"
+  ],
+  "additional": [
+    "TCOM 2010",
+    "MATH 2345",
+    "MATH 3332"
+  ],
+  "math_choice": [
+    "MATH 3260",
+    "MATH 3261",
+    "MATH 3272"
+  ],
+  "transfer_to": "field",
+  "progression": [],
+  "elective_list": [
+    "CS 4322",
+    "CS 4512",
+    "CS 4514",
+    "CS 4632",
+    "CS 4712",
+    "CGDD 4203",
+    "CS 4612",
+    "CS 4522",
+    "CS 4622",
+    "CS 4722",
+    "CS 4732",
+    "CS 4412",
+    "SWE 3633",
+    "SWE 3683",
+    "SWE 3843",
+    "SWE 4633",
+    "CS 4242",
+    "SWE 3643",
+    "CS 4524",
+    "CS 4491",
+    "CS 4472",
+    "CS 4400"
+  ],
+  "min_cs": 0,
+  "concentrations": {},
+  "exclusions": [
+    [
+      "PHYS 1111",
+      "PHYS 2211"
+    ],
+    [
+      "PHYS 1111L",
+      "PHYS 2211L"
+    ],
+    [
+      "PHYS 1112",
+      "PHYS 2212"
+    ],
+    [
+      "PHYS 1112L",
+      "PHYS 2212L"
+    ]
+  ],
+  "titles": {
+    "ENGL 1101": "Composition I",
+    "ENGL 1102": "Composition II",
+    "MATH 1101": "Introduction to Mathematical Modeling",
+    "MATH 1111": "College Algebra",
+    "MATH 1112": "College Trigonometry",
+    "MATH 1113": "Precalculus",
+    "MATH 1190": "Calculus I",
+    "ECON 1000": "Contemporary Economic Issues",
+    "AADS 1102": "Issues in African and African Diaspora Studies",
+    "AMST 1102": "American Identities",
+    "ASIA 1102": "Introduction to Asian Cultures",
+    "COM 1100": "Human Communication",
+    "FL 1002": "Introduction to Foreign Language and Culture II",
+    "GWST 1102": "Love and Sex",
+    "LALS 1102": "Understanding Latin America",
+    "PAX 1102": "Understanding Peace and Conflict",
+    "PHIL 2200": "Ways of Knowing",
+    "POLS 2401": "Global Issues",
+    "RELS 1102": "Understanding Religious Studies",
+    "ENGL 2110": "World Literature",
+    "ENGL 2111": "Early World Literature",
+    "ENGL 2112": "World Literature mid 1600s to Present",
+    "ENGL 2120": "British Literature",
+    "ENGL 2121": "Early British Literature",
+    "ENGL 2122": "British Literature late 1700s to Present",
+    "ENGL 2130": "American Literature",
+    "ENGL 2131": "Early American Literature",
+    "ENGL 2132": "American Literature mid 1800s to Present",
+    "ENGL 2300": "African-American Literature",
+    "ART 1107": "Art in Society",
+    "DANC 1107": "Dance in Society",
+    "MUSI 1107": "Music in Society",
+    "TPS 1107": "Theatre in Society",
+    "MATH 2202": "Calculus II",
+    "CHEM 1211": "General Chemistry I",
+    "CHEM 1211L": "General Chemistry I Laboratory",
+    "PHYS 1111": "Introductory Physics I",
+    "PHYS 1111L": "Introductory Physics Laboratory I",
+    "PHYS 2211": "Principles of Physics I",
+    "PHYS 2211L": "Principles of Physics Laboratory I",
+    "BIOL 1107": "Biological Principles I",
+    "BIOL 1107L": "Biological Principles I Laboratory",
+    "CHEM 1212": "General Chemistry II",
+    "CHEM 1212L": "General Chemistry II Laboratory",
+    "PHYS 1112": "Introductory Physics II",
+    "PHYS 1112L": "Introductory Physics Laboratory II",
+    "PHYS 2212": "Principles of Physics II",
+    "PHYS 2212L": "Principles of Physics Laboratory II",
+    "BIOL 1108": "Biological Principles II",
+    "BIOL 1108L": "Biological Principles II Laboratory",
+    "POLS 1101": "American Government",
+    "HIST 2111": "United States History to 1877",
+    "HIST 2112": "United States History Since 1877",
+    "HIST 1100": "Introduction to World History",
+    "HIST 1111": "Pre-Modern World History",
+    "HIST 1112": "Modern World History",
+    "CRJU 1101": "Foundations of Criminal Justice",
+    "GEOG 1101": "Introduction to Human Geography",
+    "PSYC 1101": "Introduction to General Psychology",
+    "SOCI 1101": "Introduction to Sociology",
+    "STS 1101": "Science, Technology, and Society",
+    "ANTH 1102": "Introduction to Anthropology",
+    "ECON 2100": "Principles of Microeconomics",
+    "CHNS 1002": "CHNS · Foreign language and culture II",
+    "FREN 1002": "FREN · Foreign language and culture II",
+    "GRMN 1002": "GRMN · Foreign language and culture II",
+    "ITAL 1002": "ITAL · Foreign language and culture II",
+    "JPN 1002": "JPN · Foreign language and culture II",
+    "KOR 1002": "KOR · Foreign language and culture II",
+    "LATN 1002": "LATN · Foreign language and culture II",
+    "PORT 1002": "PORT · Foreign language and culture II",
+    "RUSS 1002": "RUSS · Foreign language and culture II",
+    "SPAN 1002": "SPAN · Foreign language and culture II",
+    "CS 1301": "Programming Principles I",
+    "CS 1302": "Programming Principles II",
+    "CS 3304": "Data Structures",
+    "CS 3501": "Computer Organization, Architecture, and Communications",
+    "CS 3502": "Operating Systems",
+    "CS 4305": "Software Engineering",
+    "CS 3410": "Introduction to Database Systems",
+    "CS 4306": "Algorithm Analysis",
+    "CS 4504": "Distributed Computing",
+    "CS 4720": "Internet Programming",
+    "CS 4308": "Concepts of Programming Languages",
+    "CSE 3801": "Professional Practices and Ethics",
+    "CS 4850": "Computer Science Senior Project",
+    "TCOM 2010": "Technical Writing",
+    "MATH 2345": "Discrete Mathematics",
+    "MATH 3332": "Probability and Inference",
+    "MATH 3260": "Linear Algebra I",
+    "MATH 3261": "Numerical Methods I",
+    "MATH 3272": "Introduction to Linear Programming",
+    "CS 4322": "Mobile Software Development",
+    "CS 4512": "Systems Programming",
+    "CS 4514": "Real-Time Systems",
+    "CS 4632": "Modeling and Simulation",
+    "CS 4712": "User Interface Engineering",
+    "CGDD 4203": "Mobile & Casual Game Development",
+    "CS 4612": "Secure Software Development",
+    "CS 4522": "HPC & Parallel Programming",
+    "CS 4622": "Computer Networks",
+    "CS 4722": "Computer Graphics and Multimedia",
+    "CS 4732": "Digital Image Processing",
+    "CS 4412": "Data Mining",
+    "SWE 3633": "Software Architecture and Design",
+    "SWE 3683": "Embedded Systems Analysis and Design",
+    "SWE 3843": "Embedded Systems Construction and Testing",
+    "SWE 4633": "Component-Based Software Development",
+    "CS 4242": "Artificial Intelligence",
+    "SWE 3643": "Software Testing & Quality Assurance",
+    "CS 4524": "Cloud Computing",
+    "CS 4491": "Advanced Topics in Computer Science",
+    "CS 4472": "Distributed Computing",
+    "CS 4400": "Directed Studies"
+  },
+  "credit_overrides": {
+    "MATH 1190": 4,
+    "ECON 1000": 2,
+    "MATH 2202": 4,
+    "CHEM 1211L": 1,
+    "PHYS 1111L": 1,
+    "PHYS 2211L": 1,
+    "BIOL 1107L": 1,
+    "CHEM 1212L": 1,
+    "PHYS 1112L": 1,
+    "PHYS 2212L": 1,
+    "BIOL 1108L": 1,
+    "CS 1301": 4,
+    "CS 1302": 4,
+    "CS 3304": 4,
+    "CS 3501": 4,
+    "CSE 3801": 2
+  },
+  "permissions": [
+    "CS 4400",
+    "CS 4491"
+  ],
+  "sources": [
+    {
+      "source_id": "degree.2016-2017",
+      "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=29&poid=3354&returnto=2354",
+      "edition": "2016-2017",
+      "locator": "Computer Science B.S. / program requirements through program total",
+      "retrieved_at": "2026-12-17T22:46:46.590582+00:00",
+      "content_hash": "a8672ea47c3d06c46a8c6d452b2cf54787c7326038072a1274e55af1ac9b63df",
+      "effective_from": "Fall 2016",
+      "effective_until": "Summer 2017",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "The program lists CS 1301, 1302, 3304, 3501 and 4305. The revised curriculum sheet uses newer codes. Ask CCSE to document any substitution and its scope before applying it."
+    },
+    {
+      "source_id": "core.2016-2017",
+      "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=29&poid=3434",
+      "edition": "2016-2017",
+      "locator": "General education / Areas A–E",
+      "retrieved_at": "2026-12-17T22:48:48.497013+00:00",
+      "content_hash": "3d0a77d3c27267669d6cf1e08a1aa320226ab25670d20ba06402abaa6e5c9d2c",
+      "effective_from": "Fall 2016",
+      "effective_until": "Summer 2017",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "42 applied core hours. Science and math choices are restricted by the program and science-major instructions."
+    },
+    {
+      "source_id": "advising.2016-2017",
+      "url": "https://campus.kennesaw.edu/colleges-departments/ccse/advising/resources/docs/curriculum-sheets/bscs-2016.pdf",
+      "edition": "2016-2017",
+      "locator": "CCSE curriculum sheet / general education and major",
+      "retrieved_at": "2026-12-17T22:31:41.188296+00:00",
+      "content_hash": "9424598ca74f576befdae5a167f1ffcc9053b5f6c83df10a1db9121ebf469523",
+      "effective_from": "Fall 2016",
+      "effective_until": "Summer 2017",
+      "review_state": "conflict",
+      "format": "PDF",
+      "finding": "The program lists CS 1301, 1302, 3304, 3501 and 4305. The revised curriculum sheet uses newer codes. Ask CCSE to document any substitution and its scope before applying it."
+    }
+  ],
+  "notes": [
+    "The program lists CS 1301, 1302, 3304, 3501 and 4305. The revised curriculum sheet uses newer codes. Ask CCSE to document any substitution and its scope before applying it.",
+    "The core allows STEM carryover to Area F. One surplus hour each from D1 and D2 is the advising-sheet route. Other science or math credit needs confirmation.",
+    "The Area F science elective uses a separate four-hour lecture and lab from the science choices on the CCSE sheet. Confirm other selections.",
+    "A different 3000- or 4000-level math course needs advising confirmation before replacing a listed math elective."
+  ],
+  "recommendations": [
+    "The advising sheet recommends COM 1100, MATH 1112 or 1113, and a science sequence. Check the course prerequisites before using a different A2 option."
+  ],
+  "coverage": {
+    "core": "checked",
+    "field": "partial",
+    "major": "checked",
+    "electives": "checked",
+    "grades": "checked",
+    "prerequisites": "partial",
+    "equivalents": "partial",
+    "graduation": "current projection",
+    "offerings": "partial"
+  }
+}

@@ -1,0 +1,2203 @@
+{
+  "version": "a53f408fdd5ee221",
+  "year": "2021-2022",
+  "program": "Computer Science, B.S.",
+  "institution": "Kennesaw State University",
+  "level": "Undergraduate",
+  "framework": "areas_a_to_e",
+  "rules": [
+    {
+      "id": "core.math",
+      "group": "core",
+      "title": "Area A2 · Mathematics and quantitative skills",
+      "operator": "any_of",
+      "hours": 3,
+      "grade": "D",
+      "courses": [
+        "MATH 1113",
+        "MATH 1190"
+      ],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "core.2021-2022",
+      "locator": "Area A2 / Mathematics and quantitative skills"
+    },
+    {
+      "id": "core.intro",
+      "group": "core",
+      "title": "Area B1 · Institutional option",
+      "operator": "course",
+      "hours": 2,
+      "grade": "D",
+      "courses": [
+        "ECON 1000"
+      ],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "core.2021-2022",
+      "locator": "Area B1 / Institutional option"
+    },
+    {
+      "id": "core.choice",
+      "group": "core",
+      "title": "Area B2 · Institutional option",
+      "operator": "any_of",
+      "hours": 3,
+      "grade": "D",
+      "courses": [
+        "AADS 1102",
+        "AMST 1102",
+        "ASIA 1102",
+        "COM 1100",
+        "FL 1002",
+        "GWST 1102",
+        "LALS 1102",
+        "LDRS 2300",
+        "PAX 1102",
+        "PERS 2700",
+        "POLS 2401",
+        "RELS 1102",
+        "CHIN 1002",
+        "FREN 1002",
+        "GRMN 1002",
+        "ITAL 1002",
+        "JPN 1002",
+        "KOR 1002",
+        "LATN 1002",
+        "PORT 1002",
+        "RUSS 1002",
+        "SPAN 1002"
+      ],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "core.2021-2022",
+      "locator": "Area B2 / Institutional option"
+    },
+    {
+      "id": "core.humanities",
+      "group": "core",
+      "title": "Area C1 · Humanities",
+      "operator": "any_of",
+      "hours": 3,
+      "grade": "D",
+      "courses": [
+        "ENGL 2110",
+        "ENGL 2120",
+        "ENGL 2130",
+        "ENGL 2300",
+        "PHIL 2010"
+      ],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "core.2021-2022",
+      "locator": "Area C1 / Humanities"
+    },
+    {
+      "id": "core.arts",
+      "group": "core",
+      "title": "Area C2 · Fine arts",
+      "operator": "any_of",
+      "hours": 3,
+      "grade": "D",
+      "courses": [
+        "ART 1107",
+        "DANC 1107",
+        "MUSI 1107",
+        "TPS 1107"
+      ],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "core.2021-2022",
+      "locator": "Area C2 / Fine arts"
+    },
+    {
+      "id": "core.applied",
+      "group": "core",
+      "title": "Area D1 · Applied mathematics",
+      "operator": "any_of",
+      "hours": 3,
+      "grade": "D",
+      "courses": [
+        "MATH 1190",
+        "MATH 2202"
+      ],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "core.2021-2022",
+      "locator": "Area D1 / Applied mathematics"
+    },
+    {
+      "id": "core.civics",
+      "group": "core",
+      "title": "Area E1 · American government",
+      "operator": "course",
+      "hours": 3,
+      "grade": "D",
+      "courses": [
+        "POLS 1101"
+      ],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "core.2021-2022",
+      "locator": "Area E1 / American government"
+    },
+    {
+      "id": "core.us",
+      "group": "core",
+      "title": "Area E2 · U.S. history",
+      "operator": "any_of",
+      "hours": 3,
+      "grade": "D",
+      "courses": [
+        "HIST 2111",
+        "HIST 2112"
+      ],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "core.2021-2022",
+      "locator": "Area E2 / U.S. history"
+    },
+    {
+      "id": "core.world",
+      "group": "core",
+      "title": "Area E3 · World history",
+      "operator": "any_of",
+      "hours": 3,
+      "grade": "D",
+      "courses": [
+        "HIST 1100",
+        "HIST 1111",
+        "HIST 1112"
+      ],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "core.2021-2022",
+      "locator": "Area E3 / World history"
+    },
+    {
+      "id": "core.social",
+      "group": "core",
+      "title": "Area E4 · Social sciences",
+      "operator": "any_of",
+      "hours": 3,
+      "grade": "D",
+      "courses": [
+        "CRJU 1101",
+        "GEOG 1101",
+        "PSYC 1101",
+        "SOCI 1101",
+        "STS 1101",
+        "ANTH 1102",
+        "ECON 2106"
+      ],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "core.2021-2022",
+      "locator": "Area E4 / Social sciences"
+    },
+    {
+      "id": "core.engl1",
+      "group": "core",
+      "title": "Area A1 · Composition I",
+      "operator": "course",
+      "hours": 3,
+      "grade": "C",
+      "courses": [
+        "ENGL 1101"
+      ],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "core.2021-2022",
+      "locator": "Area A1 / Composition I"
+    },
+    {
+      "id": "core.engl2",
+      "group": "core",
+      "title": "Area A1 · Composition II",
+      "operator": "course",
+      "hours": 3,
+      "grade": "C",
+      "courses": [
+        "ENGL 1102"
+      ],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "core.2021-2022",
+      "locator": "Area A1 / Composition II"
+    },
+    {
+      "id": "core.science",
+      "group": "core",
+      "title": "Area D2 · Lab sciences",
+      "operator": "sequence",
+      "hours": 7,
+      "grade": "D",
+      "courses": [],
+      "bundles": [
+        [
+          "BIOL 1107",
+          "BIOL 1107L",
+          "BIOL 1108",
+          "BIOL 1108L"
+        ],
+        [
+          "BIOL 1107",
+          "BIOL 1107L",
+          "CHEM 1211",
+          "CHEM 1211L"
+        ],
+        [
+          "BIOL 1107",
+          "BIOL 1107L",
+          "CHEM 1212",
+          "CHEM 1212L"
+        ],
+        [
+          "BIOL 1107",
+          "BIOL 1107L",
+          "PHYS 1111",
+          "PHYS 1111L"
+        ],
+        [
+          "BIOL 1107",
+          "BIOL 1107L",
+          "PHYS 1112",
+          "PHYS 1112L"
+        ],
+        [
+          "BIOL 1107",
+          "BIOL 1107L",
+          "PHYS 2211",
+          "PHYS 2211L"
+        ],
+        [
+          "BIOL 1107",
+          "BIOL 1107L",
+          "PHYS 2212",
+          "PHYS 2212L"
+        ],
+        [
+          "BIOL 1108",
+          "BIOL 1108L",
+          "CHEM 1211",
+          "CHEM 1211L"
+        ],
+        [
+          "BIOL 1108",
+          "BIOL 1108L",
+          "CHEM 1212",
+          "CHEM 1212L"
+        ],
+        [
+          "BIOL 1108",
+          "BIOL 1108L",
+          "PHYS 1111",
+          "PHYS 1111L"
+        ],
+        [
+          "BIOL 1108",
+          "BIOL 1108L",
+          "PHYS 1112",
+          "PHYS 1112L"
+        ],
+        [
+          "BIOL 1108",
+          "BIOL 1108L",
+          "PHYS 2211",
+          "PHYS 2211L"
+        ],
+        [
+          "BIOL 1108",
+          "BIOL 1108L",
+          "PHYS 2212",
+          "PHYS 2212L"
+        ],
+        [
+          "CHEM 1211",
+          "CHEM 1211L",
+          "CHEM 1212",
+          "CHEM 1212L"
+        ],
+        [
+          "CHEM 1211",
+          "CHEM 1211L",
+          "PHYS 1111",
+          "PHYS 1111L"
+        ],
+        [
+          "CHEM 1211",
+          "CHEM 1211L",
+          "PHYS 1112",
+          "PHYS 1112L"
+        ],
+        [
+          "CHEM 1211",
+          "CHEM 1211L",
+          "PHYS 2211",
+          "PHYS 2211L"
+        ],
+        [
+          "CHEM 1211",
+          "CHEM 1211L",
+          "PHYS 2212",
+          "PHYS 2212L"
+        ],
+        [
+          "CHEM 1212",
+          "CHEM 1212L",
+          "PHYS 1111",
+          "PHYS 1111L"
+        ],
+        [
+          "CHEM 1212",
+          "CHEM 1212L",
+          "PHYS 1112",
+          "PHYS 1112L"
+        ],
+        [
+          "CHEM 1212",
+          "CHEM 1212L",
+          "PHYS 2211",
+          "PHYS 2211L"
+        ],
+        [
+          "CHEM 1212",
+          "CHEM 1212L",
+          "PHYS 2212",
+          "PHYS 2212L"
+        ],
+        [
+          "PHYS 1111",
+          "PHYS 1111L",
+          "PHYS 1112",
+          "PHYS 1112L"
+        ],
+        [
+          "PHYS 1111",
+          "PHYS 1111L",
+          "PHYS 2212",
+          "PHYS 2212L"
+        ],
+        [
+          "PHYS 1112",
+          "PHYS 1112L",
+          "PHYS 2211",
+          "PHYS 2211L"
+        ],
+        [
+          "PHYS 2211",
+          "PHYS 2211L",
+          "PHYS 2212",
+          "PHYS 2212L"
+        ]
+      ],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "core.2021-2022",
+      "locator": "Area D2"
+    },
+    {
+      "id": "field.CSE1321",
+      "group": "field",
+      "title": "CSE 1321 · Programming and Problem Solving I",
+      "operator": "course",
+      "hours": 3,
+      "grade": "B",
+      "courses": [
+        "CSE 1321"
+      ],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "degree.2021-2022",
+      "locator": "Field / CSE 1321"
+    },
+    {
+      "id": "field.CSE1321L",
+      "group": "field",
+      "title": "CSE 1321L · Programming and Problem Solving I Laboratory",
+      "operator": "course",
+      "hours": 1,
+      "grade": "B",
+      "courses": [
+        "CSE 1321L"
+      ],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "degree.2021-2022",
+      "locator": "Field / CSE 1321L"
+    },
+    {
+      "id": "field.CSE1322",
+      "group": "field",
+      "title": "CSE 1322 · Programming and Problem Solving II",
+      "operator": "course",
+      "hours": 3,
+      "grade": "B",
+      "courses": [
+        "CSE 1322"
+      ],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "degree.2021-2022",
+      "locator": "Field / CSE 1322"
+    },
+    {
+      "id": "field.CSE1322L",
+      "group": "field",
+      "title": "CSE 1322L · Programming and Problem Solving II Laboratory",
+      "operator": "course",
+      "hours": 1,
+      "grade": "B",
+      "courses": [
+        "CSE 1322L"
+      ],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "degree.2021-2022",
+      "locator": "Field / CSE 1322L"
+    },
+    {
+      "id": "field.MATH2202",
+      "group": "field",
+      "title": "MATH 2202 · Calculus II",
+      "operator": "course",
+      "hours": 4,
+      "grade": "C",
+      "courses": [
+        "MATH 2202"
+      ],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "degree.2021-2022",
+      "locator": "Field / MATH 2202"
+    },
+    {
+      "id": "field.MATH2345",
+      "group": "field",
+      "title": "MATH 2345 · Discrete Mathematics",
+      "operator": "course",
+      "hours": 3,
+      "grade": "C",
+      "courses": [
+        "MATH 2345"
+      ],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "degree.2021-2022",
+      "locator": "Field / MATH 2345"
+    },
+    {
+      "id": "field.TCOM2010",
+      "group": "field",
+      "title": "TCOM 2010 · Technical Writing",
+      "operator": "course",
+      "hours": 3,
+      "grade": "C",
+      "courses": [
+        "TCOM 2010"
+      ],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "degree.2021-2022",
+      "locator": "Field / TCOM 2010"
+    },
+    {
+      "id": "major.CS3305",
+      "group": "major",
+      "title": "CS 3305 · Data Structures",
+      "operator": "course",
+      "hours": 3,
+      "grade": "C",
+      "courses": [
+        "CS 3305"
+      ],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "degree.2021-2022",
+      "locator": "Major / CS 3305"
+    },
+    {
+      "id": "major.CS3503",
+      "group": "major",
+      "title": "CS 3503 · Computer Organization and Architecture",
+      "operator": "course",
+      "hours": 3,
+      "grade": "C",
+      "courses": [
+        "CS 3503"
+      ],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "degree.2021-2022",
+      "locator": "Major / CS 3503"
+    },
+    {
+      "id": "major.CS3502",
+      "group": "major",
+      "title": "CS 3502 · Operating Systems",
+      "operator": "course",
+      "hours": 3,
+      "grade": "C",
+      "courses": [
+        "CS 3502"
+      ],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "degree.2021-2022",
+      "locator": "Major / CS 3502"
+    },
+    {
+      "id": "major.SWE3313",
+      "group": "major",
+      "title": "SWE 3313 · Introduction to Software Engineering",
+      "operator": "course",
+      "hours": 3,
+      "grade": "C",
+      "courses": [
+        "SWE 3313"
+      ],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "degree.2021-2022",
+      "locator": "Major / SWE 3313"
+    },
+    {
+      "id": "major.CS3410",
+      "group": "major",
+      "title": "CS 3410 · Introduction to Database Systems",
+      "operator": "course",
+      "hours": 3,
+      "grade": "C",
+      "courses": [
+        "CS 3410"
+      ],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "degree.2021-2022",
+      "locator": "Major / CS 3410"
+    },
+    {
+      "id": "major.CS4306",
+      "group": "major",
+      "title": "CS 4306 · Algorithm Analysis",
+      "operator": "course",
+      "hours": 3,
+      "grade": "C",
+      "courses": [
+        "CS 4306"
+      ],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "degree.2021-2022",
+      "locator": "Major / CS 4306"
+    },
+    {
+      "id": "major.CS3622",
+      "group": "major",
+      "title": "CS 3622 · Fundamentals of Data Communications",
+      "operator": "course",
+      "hours": 3,
+      "grade": "C",
+      "courses": [
+        "CS 3622"
+      ],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "degree.2021-2022",
+      "locator": "Major / CS 3622"
+    },
+    {
+      "id": "major.CS4504",
+      "group": "major",
+      "title": "CS 4504 · Parallel and Distributed Computing",
+      "operator": "course",
+      "hours": 3,
+      "grade": "C",
+      "courses": [
+        "CS 4504"
+      ],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "degree.2021-2022",
+      "locator": "Major / CS 4504"
+    },
+    {
+      "id": "major.CS4308",
+      "group": "major",
+      "title": "CS 4308 · Concepts of Programming Languages",
+      "operator": "course",
+      "hours": 3,
+      "grade": "C",
+      "courses": [
+        "CS 4308"
+      ],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "degree.2021-2022",
+      "locator": "Major / CS 4308"
+    },
+    {
+      "id": "major.CSE3801",
+      "group": "major",
+      "title": "CSE 3801 · Professional Practices and Ethics",
+      "operator": "course",
+      "hours": 2,
+      "grade": "C",
+      "courses": [
+        "CSE 3801"
+      ],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "degree.2021-2022",
+      "locator": "Major / CSE 3801"
+    },
+    {
+      "id": "major.CS4850",
+      "group": "major",
+      "title": "CS 4850 · Computer Science Senior Project",
+      "operator": "course",
+      "hours": 3,
+      "grade": "C",
+      "courses": [
+        "CS 4850"
+      ],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "degree.2021-2022",
+      "locator": "Major / CS 4850"
+    },
+    {
+      "id": "major.STAT2332",
+      "group": "major",
+      "title": "STAT 2332 · Probability and Data Analysis",
+      "operator": "course",
+      "hours": 3,
+      "grade": "C",
+      "courses": [
+        "STAT 2332"
+      ],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "degree.2021-2022",
+      "locator": "Major / STAT 2332"
+    },
+    {
+      "id": "major.MATH3260",
+      "group": "major",
+      "title": "MATH 3260 · Linear Algebra I",
+      "operator": "course",
+      "hours": 3,
+      "grade": "C",
+      "courses": [
+        "MATH 3260"
+      ],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "degree.2021-2022",
+      "locator": "Major / MATH 3260"
+    },
+    {
+      "id": "carry.applied",
+      "group": "major",
+      "title": "Mathematics surplus",
+      "operator": "carryover",
+      "hours": 1,
+      "grade": "C",
+      "courses": [],
+      "bundles": [],
+      "donor": "core.applied",
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "degree.2021-2022",
+      "locator": "Major / carryover"
+    },
+    {
+      "id": "carry.science",
+      "group": "major",
+      "title": "Laboratory science surplus",
+      "operator": "carryover",
+      "hours": 1,
+      "grade": "C",
+      "courses": [],
+      "bundles": [],
+      "donor": "core.science",
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "degree.2021-2022",
+      "locator": "Major / carryover"
+    },
+    {
+      "id": "free",
+      "group": "free",
+      "title": "Free electives",
+      "operator": "credits_from",
+      "hours": 5,
+      "grade": "D",
+      "courses": [],
+      "bundles": [],
+      "donor": null,
+      "min_cs": 0,
+      "max_other": null,
+      "count": null,
+      "topic_for": [],
+      "source_id": "degree.2021-2022",
+      "locator": "Free electives"
+    }
+  ],
+  "pathways": {
+    "general": [
+      {
+        "id": "electives.general",
+        "group": "electives",
+        "title": "Major electives",
+        "operator": "credits_from",
+        "hours": 15,
+        "grade": "C",
+        "courses": [
+          "SWE 3633",
+          "SWE 3643",
+          "SWE 3683",
+          "SWE 4633",
+          "CSE 4983"
+        ],
+        "bundles": [],
+        "donor": null,
+        "min_cs": 9,
+        "max_other": 6,
+        "count": null,
+        "topic_for": [],
+        "source_id": "degree.2021-2022",
+        "locator": "Major electives"
+      }
+    ],
+    "ai": [
+      {
+        "id": "electives.CS3642",
+        "group": "electives",
+        "title": "CS 3642 · Artificial Intelligence",
+        "operator": "course",
+        "hours": 3,
+        "grade": "C",
+        "courses": [
+          "CS 3642"
+        ],
+        "bundles": [],
+        "donor": null,
+        "min_cs": 0,
+        "max_other": null,
+        "count": null,
+        "topic_for": [],
+        "source_id": "degree.2021-2022",
+        "locator": "Electives / CS 3642"
+      },
+      {
+        "id": "electives.CS4267",
+        "group": "electives",
+        "title": "CS 4267 · Machine Learning",
+        "operator": "course",
+        "hours": 3,
+        "grade": "C",
+        "courses": [
+          "CS 4267"
+        ],
+        "bundles": [],
+        "donor": null,
+        "min_cs": 0,
+        "max_other": null,
+        "count": null,
+        "topic_for": [],
+        "source_id": "degree.2021-2022",
+        "locator": "Electives / CS 4267"
+      },
+      {
+        "id": "electives.CS4732",
+        "group": "electives",
+        "title": "CS 4732 · Machine Vision",
+        "operator": "course",
+        "hours": 3,
+        "grade": "C",
+        "courses": [
+          "CS 4732"
+        ],
+        "bundles": [],
+        "donor": null,
+        "min_cs": 0,
+        "max_other": null,
+        "count": null,
+        "topic_for": [],
+        "source_id": "degree.2021-2022",
+        "locator": "Electives / CS 4732"
+      },
+      {
+        "id": "electives.CS4742",
+        "group": "electives",
+        "title": "CS 4742 · Natural Language Processing",
+        "operator": "course",
+        "hours": 3,
+        "grade": "C",
+        "courses": [
+          "CS 4742"
+        ],
+        "bundles": [],
+        "donor": null,
+        "min_cs": 0,
+        "max_other": null,
+        "count": null,
+        "topic_for": [],
+        "source_id": "degree.2021-2022",
+        "locator": "Electives / CS 4742"
+      },
+      {
+        "id": "electives.ai",
+        "group": "electives",
+        "title": "Concentration elective",
+        "operator": "any_of",
+        "hours": 3,
+        "grade": "C",
+        "courses": [
+          "CS 4277",
+          "CS 4491",
+          "CS 4492",
+          "CSE 4983"
+        ],
+        "bundles": [],
+        "donor": null,
+        "min_cs": 0,
+        "max_other": null,
+        "count": null,
+        "topic_for": [
+          "CS 4491",
+          "CSE 4983"
+        ],
+        "source_id": "degree.2021-2022",
+        "locator": "ai / elective courses"
+      }
+    ],
+    "data": [
+      {
+        "id": "electives.CS4265",
+        "group": "electives",
+        "title": "CS 4265 · Big Data Analytics",
+        "operator": "course",
+        "hours": 3,
+        "grade": "C",
+        "courses": [
+          "CS 4265"
+        ],
+        "bundles": [],
+        "donor": null,
+        "min_cs": 0,
+        "max_other": null,
+        "count": null,
+        "topic_for": [],
+        "source_id": "degree.2021-2022",
+        "locator": "Electives / CS 4265"
+      },
+      {
+        "id": "electives.CS4412",
+        "group": "electives",
+        "title": "CS 4412 · Data Mining",
+        "operator": "course",
+        "hours": 3,
+        "grade": "C",
+        "courses": [
+          "CS 4412"
+        ],
+        "bundles": [],
+        "donor": null,
+        "min_cs": 0,
+        "max_other": null,
+        "count": null,
+        "topic_for": [],
+        "source_id": "degree.2021-2022",
+        "locator": "Electives / CS 4412"
+      },
+      {
+        "id": "electives.CS4422",
+        "group": "electives",
+        "title": "CS 4422 · Information Retrieval",
+        "operator": "course",
+        "hours": 3,
+        "grade": "C",
+        "courses": [
+          "CS 4422"
+        ],
+        "bundles": [],
+        "donor": null,
+        "min_cs": 0,
+        "max_other": null,
+        "count": null,
+        "topic_for": [],
+        "source_id": "degree.2021-2022",
+        "locator": "Electives / CS 4422"
+      },
+      {
+        "id": "electives.CS4522",
+        "group": "electives",
+        "title": "CS 4522 · HPC & Parallel Programming",
+        "operator": "course",
+        "hours": 3,
+        "grade": "C",
+        "courses": [
+          "CS 4522"
+        ],
+        "bundles": [],
+        "donor": null,
+        "min_cs": 0,
+        "max_other": null,
+        "count": null,
+        "topic_for": [],
+        "source_id": "degree.2021-2022",
+        "locator": "Electives / CS 4522"
+      },
+      {
+        "id": "electives.data",
+        "group": "electives",
+        "title": "Concentration elective",
+        "operator": "any_of",
+        "hours": 3,
+        "grade": "C",
+        "courses": [
+          "CS 4524",
+          "CS 4722",
+          "CS 4491",
+          "CS 4492",
+          "CSE 4983"
+        ],
+        "bundles": [],
+        "donor": null,
+        "min_cs": 0,
+        "max_other": null,
+        "count": null,
+        "topic_for": [
+          "CS 4491",
+          "CSE 4983"
+        ],
+        "source_id": "degree.2021-2022",
+        "locator": "data / elective courses"
+      }
+    ],
+    "cyber": [
+      {
+        "id": "electives.CS3626",
+        "group": "electives",
+        "title": "CS 3626 · Cryptography",
+        "operator": "course",
+        "hours": 3,
+        "grade": "C",
+        "courses": [
+          "CS 3626"
+        ],
+        "bundles": [],
+        "donor": null,
+        "min_cs": 0,
+        "max_other": null,
+        "count": null,
+        "topic_for": [],
+        "source_id": "degree.2021-2022",
+        "locator": "Electives / CS 3626"
+      },
+      {
+        "id": "electives.CS4612",
+        "group": "electives",
+        "title": "CS 4612 · Software Security",
+        "operator": "course",
+        "hours": 3,
+        "grade": "C",
+        "courses": [
+          "CS 4612"
+        ],
+        "bundles": [],
+        "donor": null,
+        "min_cs": 0,
+        "max_other": null,
+        "count": null,
+        "topic_for": [],
+        "source_id": "degree.2021-2022",
+        "locator": "Electives / CS 4612"
+      },
+      {
+        "id": "electives.CS4622",
+        "group": "electives",
+        "title": "CS 4622 · Computer Networks",
+        "operator": "course",
+        "hours": 3,
+        "grade": "C",
+        "courses": [
+          "CS 4622"
+        ],
+        "bundles": [],
+        "donor": null,
+        "min_cs": 0,
+        "max_other": null,
+        "count": null,
+        "topic_for": [],
+        "source_id": "degree.2021-2022",
+        "locator": "Electives / CS 4622"
+      },
+      {
+        "id": "electives.CS4626",
+        "group": "electives",
+        "title": "CS 4626 · Computer and Network Security",
+        "operator": "course",
+        "hours": 3,
+        "grade": "C",
+        "courses": [
+          "CS 4626"
+        ],
+        "bundles": [],
+        "donor": null,
+        "min_cs": 0,
+        "max_other": null,
+        "count": null,
+        "topic_for": [],
+        "source_id": "degree.2021-2022",
+        "locator": "Electives / CS 4626"
+      },
+      {
+        "id": "electives.cyber",
+        "group": "electives",
+        "title": "Concentration elective",
+        "operator": "any_of",
+        "hours": 3,
+        "grade": "C",
+        "courses": [
+          "CS 4491",
+          "CS 4492",
+          "CSE 4983",
+          "IT 4823",
+          "IT 4833",
+          "IT 4843",
+          "IT 4853",
+          "IT 4883"
+        ],
+        "bundles": [],
+        "donor": null,
+        "min_cs": 0,
+        "max_other": null,
+        "count": null,
+        "topic_for": [
+          "CS 4491",
+          "CSE 4983"
+        ],
+        "source_id": "degree.2021-2022",
+        "locator": "cyber / elective courses"
+      }
+    ]
+  },
+  "courses": {
+    "ENGL 1101": {
+      "code": "ENGL 1101",
+      "title": "Composition I",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "ENGL 1102": {
+      "code": "ENGL 1102",
+      "title": "Composition II",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "MATH 1113": {
+      "code": "MATH 1113",
+      "title": "Precalculus",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "MATH 1190": {
+      "code": "MATH 1190",
+      "title": "Calculus I",
+      "credits": 4,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "ECON 1000": {
+      "code": "ECON 1000",
+      "title": "Contemporary Economic Issues",
+      "credits": 2,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "AADS 1102": {
+      "code": "AADS 1102",
+      "title": "Issues in African and African Diaspora Studies",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "AMST 1102": {
+      "code": "AMST 1102",
+      "title": "American Identities",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "ASIA 1102": {
+      "code": "ASIA 1102",
+      "title": "Introduction to Asian Cultures",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "COM 1100": {
+      "code": "COM 1100",
+      "title": "Human Communication",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "FL 1002": {
+      "code": "FL 1002",
+      "title": "Introduction to Foreign Language and Culture II",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "GWST 1102": {
+      "code": "GWST 1102",
+      "title": "Love and Sex",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "LALS 1102": {
+      "code": "LALS 1102",
+      "title": "Understanding Latin America",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "LDRS 2300": {
+      "code": "LDRS 2300",
+      "title": "Leadership & Intercultural Competence",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "PAX 1102": {
+      "code": "PAX 1102",
+      "title": "Understanding Peace and Conflict",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "PERS 2700": {
+      "code": "PERS 2700",
+      "title": "Perspectives on the World of Work",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "POLS 2401": {
+      "code": "POLS 2401",
+      "title": "Global Issues",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "RELS 1102": {
+      "code": "RELS 1102",
+      "title": "Introduction to Religion",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "ENGL 2110": {
+      "code": "ENGL 2110",
+      "title": "World Literature",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "ENGL 2120": {
+      "code": "ENGL 2120",
+      "title": "British Literature",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "ENGL 2130": {
+      "code": "ENGL 2130",
+      "title": "American Literature",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "ENGL 2300": {
+      "code": "ENGL 2300",
+      "title": "African-American Literature",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "PHIL 2010": {
+      "code": "PHIL 2010",
+      "title": "Introduction to Philosophy",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "ART 1107": {
+      "code": "ART 1107",
+      "title": "Art in Society",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "DANC 1107": {
+      "code": "DANC 1107",
+      "title": "Dance in Society",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "MUSI 1107": {
+      "code": "MUSI 1107",
+      "title": "Music in Society",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "TPS 1107": {
+      "code": "TPS 1107",
+      "title": "Theatre in Society",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "MATH 2202": {
+      "code": "MATH 2202",
+      "title": "Calculus II",
+      "credits": 4,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CHEM 1211": {
+      "code": "CHEM 1211",
+      "title": "Principles of Chemistry I",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CHEM 1211L": {
+      "code": "CHEM 1211L",
+      "title": "Principles of Chemistry Laboratory I",
+      "credits": 1,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CHEM 1212": {
+      "code": "CHEM 1212",
+      "title": "Principles of Chemistry II",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CHEM 1212L": {
+      "code": "CHEM 1212L",
+      "title": "Principles of Chemistry Laboratory II",
+      "credits": 1,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "PHYS 1111": {
+      "code": "PHYS 1111",
+      "title": "Introductory Physics I",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "PHYS 1111L": {
+      "code": "PHYS 1111L",
+      "title": "Introductory Physics Laboratory I",
+      "credits": 1,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "PHYS 1112": {
+      "code": "PHYS 1112",
+      "title": "Introductory Physics II",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "PHYS 1112L": {
+      "code": "PHYS 1112L",
+      "title": "Introductory Physics Laboratory II",
+      "credits": 1,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "PHYS 2211": {
+      "code": "PHYS 2211",
+      "title": "Principles of Physics I",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "PHYS 2211L": {
+      "code": "PHYS 2211L",
+      "title": "Principles of Physics Laboratory I",
+      "credits": 1,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "PHYS 2212": {
+      "code": "PHYS 2212",
+      "title": "Principles of Physics II",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "PHYS 2212L": {
+      "code": "PHYS 2212L",
+      "title": "Principles of Physics Laboratory II",
+      "credits": 1,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "BIOL 1107": {
+      "code": "BIOL 1107",
+      "title": "Biological Principles I",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "BIOL 1107L": {
+      "code": "BIOL 1107L",
+      "title": "Biological Principles I Laboratory",
+      "credits": 1,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "BIOL 1108": {
+      "code": "BIOL 1108",
+      "title": "Biological Principles II",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "BIOL 1108L": {
+      "code": "BIOL 1108L",
+      "title": "Biological Principles II Laboratory",
+      "credits": 1,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "POLS 1101": {
+      "code": "POLS 1101",
+      "title": "American Government",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "HIST 2111": {
+      "code": "HIST 2111",
+      "title": "United States History to 1877",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "HIST 2112": {
+      "code": "HIST 2112",
+      "title": "United States History Since 1877",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "HIST 1100": {
+      "code": "HIST 1100",
+      "title": "Introduction to World History",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "HIST 1111": {
+      "code": "HIST 1111",
+      "title": "Pre-Modern World History",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "HIST 1112": {
+      "code": "HIST 1112",
+      "title": "Modern World History",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CRJU 1101": {
+      "code": "CRJU 1101",
+      "title": "Foundations of Criminal Justice",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "GEOG 1101": {
+      "code": "GEOG 1101",
+      "title": "Introduction to Human Geography",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "PSYC 1101": {
+      "code": "PSYC 1101",
+      "title": "Introduction to General Psychology",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "SOCI 1101": {
+      "code": "SOCI 1101",
+      "title": "Introduction to Sociology",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "STS 1101": {
+      "code": "STS 1101",
+      "title": "Science, Technology, and Society",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "ANTH 1102": {
+      "code": "ANTH 1102",
+      "title": "Introduction to Anthropology",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "ECON 2106": {
+      "code": "ECON 2106",
+      "title": "Principles of Microeconomics",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CHIN 1002": {
+      "code": "CHIN 1002",
+      "title": "CHIN · Foreign language and culture II",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "FREN 1002": {
+      "code": "FREN 1002",
+      "title": "FREN · Foreign language and culture II",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "GRMN 1002": {
+      "code": "GRMN 1002",
+      "title": "GRMN · Foreign language and culture II",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "ITAL 1002": {
+      "code": "ITAL 1002",
+      "title": "ITAL · Foreign language and culture II",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "JPN 1002": {
+      "code": "JPN 1002",
+      "title": "JPN · Foreign language and culture II",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "KOR 1002": {
+      "code": "KOR 1002",
+      "title": "KOR · Foreign language and culture II",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "LATN 1002": {
+      "code": "LATN 1002",
+      "title": "LATN · Foreign language and culture II",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "PORT 1002": {
+      "code": "PORT 1002",
+      "title": "PORT · Foreign language and culture II",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "RUSS 1002": {
+      "code": "RUSS 1002",
+      "title": "RUSS · Foreign language and culture II",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "SPAN 1002": {
+      "code": "SPAN 1002",
+      "title": "SPAN · Foreign language and culture II",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CSE 1321": {
+      "code": "CSE 1321",
+      "title": "Programming and Problem Solving I",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CSE 1321L": {
+      "code": "CSE 1321L",
+      "title": "Programming and Problem Solving I Laboratory",
+      "credits": 1,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CSE 1322": {
+      "code": "CSE 1322",
+      "title": "Programming and Problem Solving II",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CSE 1322L": {
+      "code": "CSE 1322L",
+      "title": "Programming and Problem Solving II Laboratory",
+      "credits": 1,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "MATH 2345": {
+      "code": "MATH 2345",
+      "title": "Discrete Mathematics",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "TCOM 2010": {
+      "code": "TCOM 2010",
+      "title": "Technical Writing",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CS 3305": {
+      "code": "CS 3305",
+      "title": "Data Structures",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CS 3503": {
+      "code": "CS 3503",
+      "title": "Computer Organization and Architecture",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CS 3502": {
+      "code": "CS 3502",
+      "title": "Operating Systems",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "SWE 3313": {
+      "code": "SWE 3313",
+      "title": "Introduction to Software Engineering",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CS 3410": {
+      "code": "CS 3410",
+      "title": "Introduction to Database Systems",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CS 4306": {
+      "code": "CS 4306",
+      "title": "Algorithm Analysis",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CS 3622": {
+      "code": "CS 3622",
+      "title": "Fundamentals of Data Communications",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CS 4504": {
+      "code": "CS 4504",
+      "title": "Parallel and Distributed Computing",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CS 4308": {
+      "code": "CS 4308",
+      "title": "Concepts of Programming Languages",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CSE 3801": {
+      "code": "CSE 3801",
+      "title": "Professional Practices and Ethics",
+      "credits": 2,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CS 4850": {
+      "code": "CS 4850",
+      "title": "Computer Science Senior Project",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "STAT 2332": {
+      "code": "STAT 2332",
+      "title": "Probability and Data Analysis",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "MATH 3260": {
+      "code": "MATH 3260",
+      "title": "Linear Algebra I",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "SWE 3633": {
+      "code": "SWE 3633",
+      "title": "Software Architecture and Design",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "SWE 3643": {
+      "code": "SWE 3643",
+      "title": "Software Testing & Quality Assurance",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "SWE 3683": {
+      "code": "SWE 3683",
+      "title": "Embedded Systems Analysis and Design",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "SWE 4633": {
+      "code": "SWE 4633",
+      "title": "Cloud Software Development",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CSE 4983": {
+      "code": "CSE 4983",
+      "title": "CSE Computing Internship",
+      "credits": 3,
+      "variable": [],
+      "permission": true,
+      "repeatable": false
+    },
+    "CS 3642": {
+      "code": "CS 3642",
+      "title": "Artificial Intelligence",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CS 4267": {
+      "code": "CS 4267",
+      "title": "Machine Learning",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CS 4732": {
+      "code": "CS 4732",
+      "title": "Machine Vision",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CS 4742": {
+      "code": "CS 4742",
+      "title": "Natural Language Processing",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CS 4277": {
+      "code": "CS 4277",
+      "title": "Deep Learning",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CS 4491": {
+      "code": "CS 4491",
+      "title": "Advanced Topics in Computer Science",
+      "credits": 3,
+      "variable": [],
+      "permission": true,
+      "repeatable": false
+    },
+    "CS 4492": {
+      "code": "CS 4492",
+      "title": "Undergraduate Research",
+      "credits": 3,
+      "variable": [],
+      "permission": true,
+      "repeatable": false
+    },
+    "CS 4265": {
+      "code": "CS 4265",
+      "title": "Big Data Analytics",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CS 4412": {
+      "code": "CS 4412",
+      "title": "Data Mining",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CS 4422": {
+      "code": "CS 4422",
+      "title": "Information Retrieval",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CS 4522": {
+      "code": "CS 4522",
+      "title": "HPC & Parallel Programming",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CS 4524": {
+      "code": "CS 4524",
+      "title": "Cloud Computing",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CS 4722": {
+      "code": "CS 4722",
+      "title": "Computer Graphics and Multimedia",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CS 3626": {
+      "code": "CS 3626",
+      "title": "Cryptography",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CS 4612": {
+      "code": "CS 4612",
+      "title": "Software Security",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CS 4622": {
+      "code": "CS 4622",
+      "title": "Computer Networks",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "CS 4626": {
+      "code": "CS 4626",
+      "title": "Computer and Network Security",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "IT 4823": {
+      "code": "IT 4823",
+      "title": "Information Security Administration & Privacy",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "IT 4833": {
+      "code": "IT 4833",
+      "title": "Wireless Security",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "IT 4843": {
+      "code": "IT 4843",
+      "title": "Ethical Hacking for Effective Defense",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "IT 4853": {
+      "code": "IT 4853",
+      "title": "Computer Forensics",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    },
+    "IT 4883": {
+      "code": "IT 4883",
+      "title": "Infrastructure Defense",
+      "credits": 3,
+      "variable": [],
+      "permission": false,
+      "repeatable": false
+    }
+  },
+  "exclusions": [
+    [
+      "PHYS 1111",
+      "PHYS 2211"
+    ],
+    [
+      "PHYS 1111L",
+      "PHYS 2211L"
+    ],
+    [
+      "PHYS 1112",
+      "PHYS 2212"
+    ],
+    [
+      "PHYS 1112L",
+      "PHYS 2212L"
+    ]
+  ],
+  "sources": [
+    {
+      "source_id": "degree.2021-2022",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2021-2022-undergrad-catalog.pdf",
+      "edition": "2021-2022",
+      "locator": "Computer Science B.S. / program requirements through program total / PDF pp. 122–125",
+      "retrieved_at": "2026-12-17T22:30:25.828737+00:00",
+      "content_hash": "b27e794665e079c1bd175341509a0e950dd89c1b01cad5717dbae0c186b89068",
+      "effective_from": "Fall 2021",
+      "effective_until": "Summer 2022",
+      "review_state": "checked",
+      "format": "PDF",
+      "finding": "Published progression requires B or higher in all four introductory programming components. Check any later cohort-specific exception with advising."
+    },
+    {
+      "source_id": "core.2021-2022",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2021-2022-undergrad-catalog.pdf",
+      "edition": "2021-2022",
+      "locator": "General education / Areas A–E / PDF pp. 71–74",
+      "retrieved_at": "2026-12-17T22:30:25.828737+00:00",
+      "content_hash": "b27e794665e079c1bd175341509a0e950dd89c1b01cad5717dbae0c186b89068",
+      "effective_from": "Fall 2021",
+      "effective_until": "Summer 2022",
+      "review_state": "checked",
+      "format": "PDF",
+      "finding": "42 applied core hours. Science and math choices are restricted by the program and science-major instructions."
+    },
+    {
+      "source_id": "advising.2021-2022",
+      "url": "https://campus.kennesaw.edu/colleges-departments/ccse/advising/resources/docs/curriculum-sheets/bscs-2021.pdf",
+      "edition": "2021-2022",
+      "locator": "CCSE curriculum sheet / general education and major",
+      "retrieved_at": "2026-12-17T22:31:32.288171+00:00",
+      "content_hash": "b64c70be318933066c0d5c6954e53ba6f243a49c4f79d1998595b83decbd3122",
+      "effective_from": "Fall 2021",
+      "effective_until": "Summer 2022",
+      "review_state": "partial",
+      "format": "PDF",
+      "finding": "The degree governs when a recommended sequence differs from the published requirements."
+    }
+  ],
+  "notes": [
+    "Published progression requires B or higher in all four introductory programming components. Check any later cohort-specific exception with advising.",
+    "Use two distinct approved laboratory sciences. Overlapping physics sets cannot both count. Each major carryover requires a real surplus.",
+    "Check topics and permissions for research, special topics and internships. No automatic equivalence is inferred from a changed prefix."
+  ],
+  "coverage": {
+    "core": "checked",
+    "field": "checked",
+    "major": "checked",
+    "electives": "checked",
+    "grades": "checked",
+    "prerequisites": "partial",
+    "equivalents": "partial",
+    "graduation": "current projection",
+    "offerings": "partial"
+  },
+  "progression": [
+    "CSE 1321",
+    "CSE 1321L",
+    "CSE 1322",
+    "CSE 1322L"
+  ],
+  "recommendations": []
+}
