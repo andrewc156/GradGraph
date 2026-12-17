@@ -1,0 +1,106 @@
+import { test, expect, type Page } from "@playwright/test";
+import { readFile } from "node:fs/promises";
+
+async function demo(page: Page) {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New plan" }).click();
+  await page.getByRole("button", { name: "Try a 93-credit record" }).click();
+  await expect(page.locator(".plan-summary h2")).toHaveText("Fall 2027");
+}
+
+async function download(page: Page, button: RegExp) {
+  const file = page.waitForEvent("download");
+  await page.getByRole("button", { name: button }).click();
+  const saved = await file;
+  return {
+    name: saved.suggestedFilename(),
+    text: await readFile(await saved.path(), "utf8"),
+  };
+}
+
+test("no automatic storage, reversible private load, confirm overwrite, exports and clear", async ({
+  page,
+}) => {
+  await demo(page);
+  await expect.poll(() => page.evaluate(() => localStorage.length)).toBe(0);
+  await page.getByLabel("Move CS 3305").click();
+  await page.getByRole("button", { name: "Summer 2027", exact: true }).click();
+  await expect(page.locator(".plan-summary h2")).toHaveText("Spring 2028");
+  await page.getByRole("button", { name: "Export", exact: true }).click();
+  const json = await download(page, /Download private JSON/);
+  const data = JSON.parse(json.text);
+  expect(data.result.finish).toBe("Spring 2028");
+  expect(data.result.assignments.length).toBe(9);
+  expect(data.baseline.result.finish).toBe("Fall 2027");
+  expect(data.inputs.snapshot.sections[0].crn).toBe("SYN-01");
+  expect(data.result.validated).toBe(true);
+  const save = page.getByRole("button", { name: "Save in this browser" });
+  await save.click();
+  await expect(page.getByText(/Saved on this browser/)).toBeVisible();
+  page.once("dialog", (d) => d.dismiss());
+  await save.click();
+  await page.reload();
+  await page.getByRole("button", { name: "Open plan", exact: true }).click();
+  await page.getByRole("button", { name: "Open browser copy" }).click();
+  const load = page.getByRole("button", { name: "Check and open plan" });
+  page.once("dialog", (d) => d.dismiss());
+  await load.click();
+  await expect(page.getByText("Current session unchanged.")).toBeVisible();
+  await page
+    .getByLabel("Import plan JSON")
+    .setInputFiles({
+      name: json.name,
+      mimeType: "application/json",
+      buffer: Buffer.from(json.text),
+    });
+  page.once("dialog", (d) => d.accept());
+  await load.click();
+  await expect(page.locator(".plan-summary h2")).toHaveText("Spring 2028", {
+    timeout: 10000,
+  });
+  await page.getByRole("button", { name: "Restore original" }).click();
+  await expect(page.locator(".plan-summary h2")).toHaveText("Fall 2027");
+  await page.getByRole("button", { name: "Export", exact: true }).click();
+  const csv = await download(page, /Download CSV/);
+  expect(csv.text).toContain("CS 3305");
+  expect(csv.text).toContain("SYN-01");
+  expect(csv.text).not.toMatch(/grade|approval|GPA|Marietta job/i);
+  const ics = await download(page, /Download calendar/);
+  expect(ics.text).toContain("BEGIN:VCALENDAR");
+  expect(ics.text).toContain("CS 3305");
+  expect(ics.text).not.toContain("Marietta job");
+  await page.emulateMedia({ media: "print" });
+  await expect(page.getByText(/GradGraph · Advising summary/)).toBeVisible();
+  await expect(save).not.toBeVisible();
+  await expect(page.locator(".advising-sheet")).not.toContainText(
+    /Projected grade|GPA|Marietta job/,
+  );
+  await page.emulateMedia({ media: "screen" });
+  page.once("dialog", (d) => d.accept());
+  await page.getByRole("button", { name: "Clear plan data" }).click();
+  await expect(page.getByRole("button", { name: "New plan" })).toBeVisible();
+  expect(await page.evaluate(() => localStorage.length)).toBe(0);
+});
+
+test("below-threshold grade previews and rechecks a course before projecting a date", async ({
+  page,
+}) => {
+  await demo(page);
+  await page.getByRole("button", { name: "GPA", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "All A", exact: true }),
+  ).toBeVisible();
+  await page.getByLabel("CS 3305 override").selectOption("F");
+  await expect(page.getByText(/Preview · unapplied/)).toBeVisible();
+  await page.getByRole("button", { name: "Apply grades and recheck" }).click();
+  await expect(page.getByText(/A grade may block the plan/)).toBeVisible({
+    timeout: 10000,
+  });
+  await page.getByLabel("CS 3305 override").selectOption("");
+  await page.getByRole("button", { name: "Apply grades and recheck" }).click();
+  await expect(page.getByText(/Review changes in Plan/)).toBeVisible({
+    timeout: 10000,
+  });
+  await page.getByRole("button", { name: "Plan", exact: true }).click();
+  await expect(page.locator(".plan-summary h2")).toHaveText("Fall 2027");
+});

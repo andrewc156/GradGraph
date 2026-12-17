@@ -7,6 +7,8 @@ import {
   NotebookTabs,
   CalendarRange,
   CalendarDays,
+  Calculator,
+  FileDown,
 } from "lucide-react";
 import { useApi } from "./client";
 import { RecordEditor } from "./RecordEditor";
@@ -31,12 +33,24 @@ import { settingsSchema } from "./settings";
 import { usePlan } from "./usePlan";
 import type { Inputs, Snapshot } from "./planModel";
 import demo from "../../../fixtures/degree.json";
+import { GpaView } from "./GpaView";
+import { Advising } from "./Advising";
+import { PlanFiles } from "./PlanFiles";
+import type { Saved } from "./archive";
 import "./workspace.css";
 
-export function Workspace() {
+export function Workspace({
+  opening,
+  clear,
+}: {
+  opening: boolean;
+  clear: () => void;
+}) {
   const [profile, set] = useState<Profile>(emptyProfile);
   const [timeline, setTimeline] = useState(() => timelineSchema.parse({}));
-  const [tab, setTab] = useState("record");
+  const [tab, setTab] = useState(opening ? "open" : "record");
+  const [notices, setNotices] = useState<string[]>([]);
+  const [experiments, setExperiments] = useState<Schema["Experiment"][]>([]);
   const [settings, setSettings] = useState(() => settingsSchema.parse({}));
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
   const [exampleError, setExampleError] = useState("");
@@ -48,7 +62,32 @@ export function Workspace() {
     snapshot,
   };
   const planning = tab === "plan" || tab === "week";
-  const planner = usePlan(inputs, planning);
+  const planner = usePlan(
+    inputs,
+    planning || tab === "gpa" || tab === "export",
+  );
+  function loadFile(data: Saved, messages: string[]) {
+    planner.load(
+      data.result ? { inputs: data.inputs, result: data.result } : undefined,
+      data.baseline,
+    );
+    setNotices(messages);
+    setTimeline(data.timeline);
+    setExperiments(data.experiments);
+    setInputs(data.inputs);
+    setTab(data.result ? "plan" : "record");
+  }
+  const saved: Saved = {
+    inputs,
+    result: planner.result,
+    timeline,
+    baseline: planner.baseline,
+    experiments,
+  };
+  function applyGrades(next: typeof settings) {
+    planner.freeze();
+    setSettings(next);
+  }
   function setInputs(input: Inputs) {
     set(input.record);
     setSettings(input.settings);
@@ -103,6 +142,7 @@ export function Workspace() {
     }
   const update = (next: Partial<Profile>) => {
     planner.reset();
+    setExperiments([]);
     set({ ...profile, ...next });
   };
   return (
@@ -113,7 +153,7 @@ export function Workspace() {
           <h1>My degree</h1>
         </div>
         <div className="actions">
-          {!profile.attempts.length && (
+          {!profile.attempts.length && tab === "record" && (
             <>
               <button
                 className="line-btn"
@@ -144,21 +184,82 @@ export function Workspace() {
         </div>
       </div>
       {exampleError && <p role="alert">{exampleError}</p>}
-      <div className="tabbar">
+      {notices.length > 0 && (
+        <div className="notice" role="status">
+          {notices.map((n) => (
+            <p key={n}>{n}</p>
+          ))}
+          <button className="plain" onClick={() => setNotices([])}>
+            Dismiss
+          </button>
+        </div>
+      )}
+      <nav className="tabbar" aria-label="Degree tools">
         {[
           { id: "record", label: "Record", icon: NotebookTabs },
           { id: "audit", label: "Audit", icon: BookOpenCheck },
           { id: "plan", label: "Plan", icon: CalendarRange },
           { id: "week", label: "Week", icon: CalendarDays },
+          { id: "gpa", label: "GPA", icon: Calculator },
           { id: "compare", label: "Compare", icon: Columns2 },
+          { id: "export", label: "Export", icon: FileDown },
         ].map(({ id, label, icon: Icon }) => (
           <button key={id} aria-pressed={tab === id} onClick={() => setTab(id)}>
             <Icon size={17} />
             {label}
           </button>
         ))}
-      </div>
-      {planning ? (
+      </nav>
+      {tab === "open" ? (
+        <PlanFiles data={saved} onLoad={loadFile} clear={clear} openOnly />
+      ) : tab === "gpa" ? (
+        <div className="results">
+          {planner.response.state === "loading" && (
+            <p role="status">Rechecking grade rules and timing…</p>
+          )}
+          {planner.response.state === "error" && (
+            <p role="alert">{planner.response.message}</p>
+          )}
+          {planner.result && (
+            <div className="notice" role="status">
+              {planner.result.label}
+              {planner.result.finish ? " · " + planner.result.finish : ""}.{" "}
+              {planner.result.validated
+                ? "Review changes in Plan."
+                : "A grade may block the plan. Adjust overrides or inspect Plan for conflicts."}
+            </div>
+          )}
+          <GpaView
+            inputs={inputs}
+            plan={planner.result?.validated ? planner.result : undefined}
+            onChange={applyGrades}
+          />
+        </div>
+      ) : tab === "export" ? (
+        <div className="results">
+          <PlanFiles data={saved} onLoad={loadFile} clear={clear} />
+          {planner.response.state === "loading" && (
+            <p role="status">Checking the schedule before sharing…</p>
+          )}
+          {planner.response.state === "error" && (
+            <p role="alert">{planner.response.message}</p>
+          )}
+          {planner.result?.validated && degree.state === "ready" ? (
+            <Advising
+              inputs={inputs}
+              plan={planner.result}
+              degree={degree.value}
+            />
+          ) : (
+            planner.response.state !== "loading" && (
+              <p className="notice">
+                Open Plan and resolve missing information before exporting a
+                schedule.
+              </p>
+            )
+          )}
+        </div>
+      ) : planning ? (
         degree.state === "ready" ? (
           <PlanDesk
             inputs={inputs}

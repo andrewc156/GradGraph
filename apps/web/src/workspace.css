@@ -140,3 +140,43 @@ progress {
     gap: 10px;
   }
 }
+.open-file {
+  padding: 10px 14px;
+  font-size: 0.92rem;
+}
+nav.tabbar {
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+.tabbar button {
+  flex: none;
+}
+.plan-files .actions {
+  flex-wrap: wrap;
+  max-width: 100%;
+  gap: 11px;
+}
+.plan-files input {
+  width: 100%;
+}
+.plan-files .notice {
+  margin-top: 16px;
+}
+.plan-files .stack {
+  max-width: 100%;
+}
+@media (max-width: 620px) {
+  .tabbar button {
+    padding: 11px;
+    font-size: 0.85rem;
+  }
+  .intro .actions {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .plan-files .actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

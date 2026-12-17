@@ -54,8 +54,9 @@ export function usePlan(inputs: Inputs, enabled: boolean) {
     setBaseline(undefined);
     setOriginal(false);
   }
-  function load(solution?: Solution) {
-    reset();
+  function load(solution?: Solution, previous?: Solution) {
+    setBaseline(previous);
+    setOriginal(false);
     setLast(
       solution
         ? {

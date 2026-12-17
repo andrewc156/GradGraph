@@ -7,6 +7,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from packages.planner.alternatives import ComparedPlans, ScenarioComparison, compare_plans
+from packages.planner.archive import PlanFile, Restored, restore
 from packages.planner.audit import AuditRequest, AuditResult, audit
 from packages.planner.catalog import Edition, catalog
 from packages.planner.comparison import CatalogComparison, ComparisonResult, compare_catalogs
@@ -34,7 +35,8 @@ async def local_session(request: Request, call_next):
     if request.method == "POST":
         if request.headers.get("content-type", "").split(";")[0] != "application/json":
             return JSONResponse(status_code=415, content={"detail": "Send JSON"})
-        if int(request.headers.get("content-length", "0")) > 2_000_000:
+        limit = 12_000_000 if request.url.path == "/restore" else 2_000_000
+        if int(request.headers.get("content-length", "0")) > limit:
             return JSONResponse(status_code=413, content={"detail": "Request too large"})
     response = await call_next(request)
     if request.method != "GET":
@@ -70,6 +72,11 @@ def edition(year: str) -> Edition:
         return catalog(year)
     except (ValueError, FileNotFoundError) as exc:
         raise HTTPException(404, "Catalog unavailable") from exc
+
+
+@app.post("/restore")
+def reload_file(request: PlanFile) -> Restored:
+    return restore(request)
 
 
 @app.post("/audit")

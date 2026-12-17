@@ -7,6 +7,7 @@ import {
   CircleHelp,
   GitBranch,
   GraduationCap,
+  FolderOpen,
   LockKeyhole,
   Network,
   X,
@@ -79,7 +80,15 @@ function Sequence({ move }: { move: () => void }) {
   );
 }
 
-function Start({ start, move }: { start: () => void; move: () => void }) {
+function Start({
+  start,
+  move,
+  open,
+}: {
+  start: () => void;
+  move: () => void;
+  open: () => void;
+}) {
   return (
     <main className="welcome">
       <div className="intro">
@@ -115,6 +124,9 @@ function Start({ start, move }: { start: () => void; move: () => void }) {
           <button className="primary" onClick={start}>
             Try a sample student <ArrowRight size={19} />
           </button>
+          <button className="plain open-file" onClick={open}>
+            <FolderOpen size={17} /> Open plan
+          </button>
         </div>
         <small>
           <LockKeyhole size={14} /> No sign-in. Your plan stays on this device.
@@ -126,15 +138,25 @@ function Start({ start, move }: { start: () => void; move: () => void }) {
 }
 
 export function App() {
-  const [sample, setSample] = useState<"baseline" | "move" | "personal" | null>(
-    null,
-  );
+  const [sample, setSample] = useState<
+    "baseline" | "move" | "personal" | "open" | null
+  >(null);
   const [info, setInfo] = useState(false);
+  const personal = sample === "personal" || sample === "open";
+  function home() {
+    if (
+      !personal ||
+      window.confirm(
+        "Leave this plan? Unsaved changes will be lost. A saved browser copy will stay on this device.",
+      )
+    )
+      setSample(null);
+  }
   return (
     <>
       <header className="site">
         <div className="wrap">
-          <Brand home={() => setSample(null)} />
+          <Brand home={home} />
           <nav aria-label="Main">
             <button className="plain" onClick={() => setInfo(true)}>
               <CircleHelp size={17} />
@@ -149,7 +171,7 @@ export function App() {
               </button>
             )}
             {sample && (
-              <button className="line-btn" onClick={() => setSample(null)}>
+              <button className="line-btn" onClick={home}>
                 Start over
               </button>
             )}
@@ -157,12 +179,16 @@ export function App() {
         </div>
       </header>
       <div className="wrap">
-        {sample === "personal" ? (
-          <Workspace />
+        {personal ? (
+          <Workspace
+            opening={sample === "open"}
+            clear={() => setSample(null)}
+          />
         ) : sample ? (
           <Sample moved={sample === "move"} />
         ) : (
           <Start
+            open={() => setSample("open")}
             start={() => setSample("baseline")}
             move={() => setSample("move")}
           />

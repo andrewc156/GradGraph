@@ -66,6 +66,44 @@
         }
       }
     },
+    "/restore": {
+      "post": {
+        "summary": "Reload File",
+        "operationId": "reload_file_restore_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanFile"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Restored"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/audit": {
       "post": {
         "summary": "Evaluate",
@@ -1970,6 +2008,41 @@
         ],
         "title": "Evidence"
       },
+      "Experiment": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "delay",
+              "forbid",
+              "move"
+            ],
+            "title": "Action"
+          },
+          "course": {
+            "type": "string",
+            "title": "Course"
+          },
+          "term": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Term"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "action",
+          "course"
+        ],
+        "title": "Experiment"
+      },
       "ExplainRequest": {
         "properties": {
           "scenario": {
@@ -2984,6 +3057,63 @@
         ],
         "title": "PlanDelta"
       },
+      "PlanFile": {
+        "properties": {
+          "inputs": {
+            "$ref": "#/components/schemas/PlanRequest"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlanResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "format": {
+            "type": "string",
+            "const": "gradgraph.plan",
+            "title": "Format"
+          },
+          "revision": {
+            "type": "integer",
+            "const": 1,
+            "title": "Revision"
+          },
+          "timeline": {
+            "$ref": "#/components/schemas/Timeline"
+          },
+          "baseline": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SavedPlan"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "experiments": {
+            "items": {
+              "$ref": "#/components/schemas/Experiment"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Experiments"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "inputs",
+          "format",
+          "revision",
+          "timeline"
+        ],
+        "title": "PlanFile"
+      },
       "PlanRequest": {
         "properties": {
           "kind": {
@@ -3709,6 +3839,27 @@
         ],
         "title": "Repair"
       },
+      "Restored": {
+        "properties": {
+          "document": {
+            "$ref": "#/components/schemas/PlanFile"
+          },
+          "notices": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notices"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "document",
+          "notices"
+        ],
+        "title": "Restored"
+      },
       "ReviewLead": {
         "properties": {
           "courses": {
@@ -4059,6 +4210,29 @@
           "explanation"
         ],
         "title": "SampleResult"
+      },
+      "SavedPlan": {
+        "properties": {
+          "inputs": {
+            "$ref": "#/components/schemas/PlanRequest"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlanResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "inputs"
+        ],
+        "title": "SavedPlan"
       },
       "ScenarioComparison": {
         "properties": {

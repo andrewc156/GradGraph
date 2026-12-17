@@ -38,6 +38,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reload File */
+        post: operations["reload_file_restore_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/audit": {
         parameters: {
             query?: never;
@@ -707,6 +724,18 @@ export interface components {
             /** Supplemental */
             supplemental?: components["schemas"]["Source"][];
         };
+        /** Experiment */
+        Experiment: {
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "delay" | "forbid" | "move";
+            /** Course */
+            course: string;
+            /** Term */
+            term?: string | null;
+        };
         /** ExplainRequest */
         ExplainRequest: {
             scenario: components["schemas"]["PlanRequest"];
@@ -1016,6 +1045,25 @@ export interface components {
             /** Tradeoff */
             tradeoff: string;
         };
+        /** PlanFile */
+        PlanFile: {
+            inputs: components["schemas"]["PlanRequest"];
+            result?: components["schemas"]["PlanResult"] | null;
+            /**
+             * Format
+             * @constant
+             */
+            format: "gradgraph.plan";
+            /**
+             * Revision
+             * @constant
+             */
+            revision: 1;
+            timeline: components["schemas"]["Timeline"];
+            baseline?: components["schemas"]["SavedPlan"] | null;
+            /** Experiments */
+            experiments?: components["schemas"]["Experiment"][];
+        };
         /** PlanRequest */
         PlanRequest: {
             /**
@@ -1297,6 +1345,12 @@ export interface components {
              */
             status: "optimal" | "feasible" | "infeasible" | "incomplete" | "invalid" | "timeout" | "error";
         };
+        /** Restored */
+        Restored: {
+            document: components["schemas"]["PlanFile"];
+            /** Notices */
+            notices: string[];
+        };
         /** ReviewLead */
         ReviewLead: {
             /** Courses */
@@ -1428,6 +1482,11 @@ export interface components {
              * @default synthetic-2026-12-17-v1
              */
             fixture_version: string;
+        };
+        /** SavedPlan */
+        SavedPlan: {
+            inputs: components["schemas"]["PlanRequest"];
+            result?: components["schemas"]["PlanResult"] | null;
         };
         /** ScenarioComparison */
         ScenarioComparison: {
@@ -1693,6 +1752,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Edition"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reload_file_restore_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlanFile"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Restored"];
                 };
             };
             /** @description Validation Error */

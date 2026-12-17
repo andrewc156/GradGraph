@@ -6,6 +6,7 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from .alternatives import ScenarioComparison, compare_plans
+from .archive import PlanFile, restore
 from .audit import AuditRequest, audit
 from .comparison import CatalogComparison, compare_catalogs
 from .explain import ExplainRequest, explain
@@ -20,6 +21,8 @@ from .solve import solve_plan
 def run(command: str, data: dict):
     if command == "catalogs":
         return [edition.model_dump(mode="json") for edition in library()]
+    if command == "restore":
+        return restore(PlanFile.model_validate(data)).model_dump(mode="json")
     if command == "audit":
         return audit(AuditRequest.model_validate(data)).model_dump(mode="json")
     if command == "explain":
@@ -43,7 +46,17 @@ def main():
     parser = argparse.ArgumentParser(prog="gradgraph")
     parser.add_argument(
         "command",
-        choices=["sample", "plans", "sections", "catalogs", "audit", "gpa", "compare", "explain"],
+        choices=[
+            "sample",
+            "plans",
+            "sections",
+            "catalogs",
+            "audit",
+            "gpa",
+            "compare",
+            "explain",
+            "restore",
+        ],
     )
     parser.add_argument("input", nargs="?", type=Path)
     args = parser.parse_args()
