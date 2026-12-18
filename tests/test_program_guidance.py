@@ -174,3 +174,26 @@ def test_2024_source_difference_is_visible_on_the_affected_requirement():
         s.source_id == "live.2024-2025" and s.review_state == "conflict" for s in result.sources
     )
     assert any("should" in note and "must" in note for note in result.notes)
+
+
+def test_2024_eight_hour_science_table_is_distinct_from_the_table_for_other_majors():
+    req = remove_second_lab("2024-2025")
+    req.attempts.append(alternative())
+    result = audit(req)
+    item = next(p for p in result.posted.progress if p.rule.id == "core.science")
+    assert item.state == "unmet" and not result.posted.complete
+    assert not any(a.course == "GEOG 1112K" for a in item.evidence)
+    assert any(s.source_id == "live.core.2024-2025" and "two" in s.finding for s in result.sources)
+
+
+@pytest.mark.parametrize("course", ["MATH 1160", "STAT 1401", "DATA 1501"])
+def test_2024_online_applied_math_alternatives_are_reviewed_without_creating_a_carryover(course):
+    req = passing_record("2024-2025")
+    attempt = next(a for a in req.attempts if a.course == "MATH 1190")
+    attempt.course = course
+    attempt.credits = 3
+    req.allocation_pins = {"MATH2202": "field.MATH2202"}
+    result = audit(req)
+    item = next(p for p in result.posted.progress if p.rule.id == "core.applied")
+    assert item.state == "review" and not result.posted.complete
+    assert any("three-hour course produces no carryover" in issue for issue in item.issues)

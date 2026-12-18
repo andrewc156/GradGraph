@@ -423,7 +423,14 @@ def stem_pairs(lines: list[str], facts: Facts) -> int:
 
 def science_math_notes(lines: list[str], facts: Facts) -> int:
     """Keep the university's own two notes independently of the BSCS math floors."""
-    notes = [s for s in lines if s.startswith("Science Majors: Students must take MATH")]
+    notes = [s for s in lines if s.startswith("Science Majors: Students ") and "take MATH" in s]
+    if facts.year == "2024-2025":
+        if notes != [
+            "Science Majors: Students should take MATH 1113 or higher.",
+            "Science Majors: Students should take MATH 1179 or higher.",
+        ]:
+            raise ValueError("Review the Core IMPACTS science-major math footnotes")
+        return len(notes)
     second = "1179" if facts.year >= "2023" else "1190"
     first = "1113 or higher" if facts.year == "2021-2022" else "1113"
     if notes != [
@@ -449,14 +456,25 @@ def general_education(lines: list[str], facts: Facts) -> dict[str, int]:
         printed = codes(blocks[key])
         if key == "choice":
             printed.update(codes([s for s in blocks[key] if "FL 1002" in s], REFERENCE))
-        restricted = facts.year < "2025" and key in {"math", "applied"}
-        counts[key] = compare(key, printed, choices, subset=restricted)
+        if facts.year == "2024-2025" and key in {"math", "applied"}:
+            # Both online pages recommend a floor that the same year's PDF requires.
+            # Check every broader choice against its specific review question.
+            extra = {
+                code
+                for lead in facts.review_leads
+                if lead.rule == "core." + key
+                for code in lead.courses
+            }
+            counts[key] = compare(key, printed, set(choices) | extra)
+        else:
+            restricted = facts.year < "2024" and key in {"math", "applied"}
+            counts[key] = compare(key, printed, choices, subset=restricted)
     labs = blocks["science"]
-    if "2019" <= facts.year < "2024":
+    if "2019" <= facts.year < "2025":
         counts["science math notes"] = science_math_notes(lines, facts)
     if "2019" <= facts.year < "2022":
         counts["science major pairs"] = stem_pairs(labs, facts)
-    if "2022" <= facts.year < "2024":
+    if "2022" <= facts.year < "2025":
         counts["science major pairs"] = science_table(labs, facts)
     if facts.year < "2025":
         counts["science"] = compare(

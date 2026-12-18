@@ -498,6 +498,32 @@
       "review_state": "checked",
       "format": "PDF",
       "finding": "D is a passing grade. Apply higher English composition, major, field and progression minimums separately. Check approved transfer equivalencies and prerequisites before enrollment."
+    },
+    {
+      "source_id": "live.core.2024-2025",
+      "edition": "2024-2025",
+      "locator": "Online Core IMPACTS / M, Applied Math and Natural Sciences",
+      "retrieved_at": "2026-12-18T12:44:52.763576+00:00",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=72&navoid=6731",
+      "content_hash": "131e3d48541df949efb2e4b6aa5beadb0f670dface82496ea617c266e252591a",
+      "format": "rendered text",
+      "effective_from": "Fall 2024",
+      "effective_until": "Summer 2025",
+      "review_state": "conflict",
+      "finding": "The online core recommends MATH 1113 or higher and MATH 1179 or higher for science majors. The PDF requires those minima. Both versions specify two four-hour course pairs from the eight science and engineering rows, with both physics exclusions."
+    },
+    {
+      "source_id": "policy.index.2024-2025",
+      "edition": "2024-2025",
+      "locator": "Academic policies / contents",
+      "retrieved_at": "2026-12-18T12:46:47.152636+00:00",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=72&navoid=6885",
+      "content_hash": "5369bd41814c32255d2e9061a8e5e00cf15ef3fe632a228babd021f9104d82f1",
+      "format": "rendered text",
+      "effective_from": "Fall 2024",
+      "effective_until": "Summer 2025",
+      "review_state": "checked",
+      "finding": "Verified the undergraduate policy index and graduation section for this edition. Grade thresholds have separate sources."
     }
   ],
   "notes": [
@@ -506,7 +532,7 @@
     "The online BSCS entry, archive PDF, course description and CCSE sheet all list CSE 3801. Verify a different prefix with advising. The C field minimum and B progression rule are separate checks.",
     "Check topics and permissions for research, special topics and internships. No automatic equivalence is inferred from a changed prefix.",
     "MATH 1179 and MATH 1190 cannot both earn credit. Check the MATH 1179 plus MATH 1189 route before planning Calculus II.",
-    "The 2024–25 program page uses “should” for the science-major math and lab choices. The archived PDF program and core use “must”. This audit applies the PDF requirements. Ask CCSE to confirm any other route."
+    "Both the online BSCS and Core IMPACTS articles say science majors “should” take MATH 1113 or higher and MATH 1179 or higher. Both archived PDF entries say “must”. This audit uses the shared math options and flags the other choices for confirmation. Both versions of Core IMPACTS direct science majors to select two four-hour lab pairs from the science and engineering table."
   ],
   "recommendations": [],
   "coverage": {
@@ -531,35 +557,18 @@
         "STAT 1401"
       ],
       "source_id": "live.2024-2025",
-      "question": "The online BSCS page recommends MATH 1113 or higher. The 2024–25 PDF specifies this minimum for science majors. Will KSU accept your other quantitative skills credit for the BSCS?"
+      "question": "Both online entries recommend MATH 1113 or higher. The archived 2024–25 PDF requires it for science majors. Will KSU apply this other quantitative skills course to your BSCS?"
     },
     {
       "rule": "core.applied",
       "courses": [
         "MATH 1160",
         "DATA 1501",
-        "STAT 1401"
+        "STAT 1401",
+        "MATH 1113"
       ],
       "source_id": "live.2024-2025",
-      "question": "The 2024–25 PDF requires MATH 1179 or higher for science majors. The online BSCS page calls this a recommendation. Confirm whether your applied math can count and how to cover any missing carryover."
-    },
-    {
-      "rule": "core.science",
-      "courses": [
-        "GEOG 1112K",
-        "GEOG 1113K",
-        "SCI 1101",
-        "SCI 1102",
-        "CHEM 1151",
-        "CHEM 1151L",
-        "CHEM 1152",
-        "CHEM 1152L",
-        "ANTH 1105",
-        "GEOG 1110",
-        "GEOG 1125"
-      ],
-      "source_id": "live.2024-2025",
-      "question": "The online BSCS page recommends two four-hour sciences. The 2024–25 PDF requires two science-major pairs. Can this alternative count for BSCS, and is there enough science credit for the major carryover?"
+      "question": "The online entries recommend MATH 1179 or higher. The archived 2024–25 PDF requires it. Will KSU accept another applied math course? One course cannot fill both math slots. A three-hour course produces no carryover."
     }
   ],
   "course_details": {

@@ -366,7 +366,7 @@ def test_each_areas_degree_has_exactly_one_major_hour_from_each_donor(year):
         major_carryovers([d1, d2], facts)
 
 
-@pytest.mark.parametrize("year", ["2022-2023", "2023-2024"])
+@pytest.mark.parametrize("year", ["2022-2023", "2023-2024", "2024-2025"])
 def test_major_table_cannot_borrow_a_lab_from_health_or_another_subject(year):
     choices = (
         "BIOL 1107",
@@ -421,3 +421,17 @@ def test_core_science_math_note_is_checked_against_its_own_publication(start, fi
     ):
         with pytest.raises(ValueError, match="footnotes"):
             science_math_notes(changed, facts)
+
+
+def test_online_impacts_math_recommendations_do_not_override_the_archived_must():
+    facts = edition("2024-2025")
+    notes = [f"Science Majors: Students should take MATH {n} or higher." for n in ("1113", "1179")]
+    assert science_math_notes(notes, facts) == 2
+    for change in [
+        notes[::-1],
+        notes[:1],
+        [notes[0].replace("should", "must"), notes[1]],
+        [notes[0], notes[1].replace("1179", "1190")],
+    ]:
+        with pytest.raises(ValueError, match="footnotes"):
+            science_math_notes(change, facts)

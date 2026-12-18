@@ -373,7 +373,7 @@ The [wider credit index](../data/sources/course_hours/2023-2024.csv) covers 3,08
 
 ## 2024-2025
 
-Revision [84c760f145379c46](../data/sources/editions/2024-2025.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [fbb0991a0d64520f](../data/sources/editions/2024-2025.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 126 of 126 named courses. [Dated entries and page numbers](../data/sources/editions/2024-2025.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -386,12 +386,14 @@ The [wider credit index](../data/sources/course_hours/2024-2025.csv) covers 3,10
 - [MATH 1179 / course notes / PDF p. 1314](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2024-2025-undergrad-catalog.pdf#page=1314) · 2026-12-17 · checked. Count at most one of MATH 1179 and MATH 1190. MATH 1189 can complete the MATH 1179 route to Calculus II. The course notes advise CS students against MATH 1179 even though the degree page includes it in the applied math guidance.
 - [Online BSCS / progression, degree blocks and concentrations](https://catalog.kennesaw.edu/preview_program.php?catoid=72&poid=9573&returnto=6894) · 2026-12-18 · conflict. The named courses, CSE 3801 and all four B conditions agree. The degree page recommends math and two four-hour sciences. The PDF requires them.
 - [Grading scale / PDF p. 63](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2024-2025-undergrad-catalog.pdf#page=63) · 2026-12-17 · checked. D is a passing grade. Apply higher English composition, major, field and progression minimums separately. Check approved transfer equivalencies and prerequisites before enrollment.
+- [Online Core IMPACTS / M, Applied Math and Natural Sciences](https://catalog.kennesaw.edu/content.php?catoid=72&navoid=6731) · 2026-12-18 · conflict. The online core recommends MATH 1113 or higher and MATH 1179 or higher for science majors. The PDF requires those minima. Both versions specify two four-hour course pairs from the eight science and engineering rows, with both physics exclusions.
+- [Academic policies / contents](https://catalog.kennesaw.edu/content.php?catoid=72&navoid=6885) · 2026-12-18 · checked. Verified the undergraduate policy index and graduation section for this edition. Grade thresholds have separate sources.
 
 - Use two distinct approved laboratory sciences. Overlapping physics sets cannot both count. Each major carryover requires a real surplus.
 - The online BSCS entry, archive PDF, course description and CCSE sheet all list CSE 3801. Verify a different prefix with advising. The C field minimum and B progression rule are separate checks.
 - Check topics and permissions for research, special topics and internships. No automatic equivalence is inferred from a changed prefix.
 - MATH 1179 and MATH 1190 cannot both earn credit. Check the MATH 1179 plus MATH 1189 route before planning Calculus II.
-- The 2024–25 program page uses “should” for the science-major math and lab choices. The archived PDF program and core use “must”. This audit applies the PDF requirements. Ask CCSE to confirm any other route.
+- Both the online BSCS and Core IMPACTS articles say science majors “should” take MATH 1113 or higher and MATH 1179 or higher. Both archived PDF entries say “must”. This audit uses the shared math options and flags the other choices for confirmation. Both versions of Core IMPACTS direct science majors to select two four-hour lab pairs from the science and engineering table.
 - The BSCS page includes MATH 1179, but its course entry cautions against it for CS. MATH 1190 leads directly to Calculus II. If you already earned MATH 1179, ask about the MATH 1189 bridge.
 
 ## 2025-2026
