@@ -114,7 +114,7 @@ def test_replay_requires_the_same_bytes_and_exact_source(tmp_path):
 
 def test_each_control_has_an_individual_dated_source():
     book = rulebook()
-    assert len(set(cases())) == 264
+    assert len(set(cases())) == 273
     for code, course in cases():
         key, url = locator(code, course)
         src = book.sources[key]
@@ -893,3 +893,34 @@ def test_new_entry_or_site_error_cannot_pass_as_an_absent_registration_record(tm
     ):
         with pytest.raises(ValueError, match="Review the registration listing"):
             lookup(bad)
+
+
+@pytest.mark.parametrize("term", ["Fall 2026", "Spring 2027", "Summer 2027"])
+def test_archived_number_in_a_current_listing_does_not_restore_a_catalog_rule(term):
+    entry = rulebook().courses["CS 4242"]
+    earlier = Attempt(id="old", course="CS 3304", credits=4, term="Fall 2018", grade="A")
+    proof = enrollment_check(entry.code, term, [earlier], [])
+    assert proof.qualified is None and proof.coverage == "unconfirmed"
+    assert not proof.matches and proof.source.edition == "2019-2020"
+    (source,) = [s for s in proof.supplemental if s.source_id.startswith("owl.")]
+    assert source.review_state == "conflict" and source.finding in proof.notes
+    assert term in source.finding and all(
+        c in source.finding for c in ("CS 3304", "CS 3305L", "EXXX")
+    )
+    assert not enrollment_check(entry.code, "Fall 2027", [earlier], []).supplemental
+
+
+def test_legacy_data_structures_conditions_must_include_both_components():
+    entry = rulebook().courses["CS 4242"]
+    words = f"EXXX Y or (({mark('CS 3305')} and {mark('CS 3305L')}) or {mark('CS 3304')})"
+    raw = html(entry.code, words).replace(b"Example", entry.title.encode())
+    assert verify(raw, entry, "Spring 2027") == (2, True)
+    for changed in (
+        raw.replace(b" and ", b" or "),
+        raw.replace(b"CS 3305L", b"CS 3305"),
+        raw.replace(b"Grade of C", b"Grade of B"),
+        raw.replace(entry.title.encode(), b"Another course"),
+        raw.replace(b"EXXX Y or ", b""),
+    ):
+        with pytest.raises(ValueError):
+            verify(changed, entry, "Spring 2027")

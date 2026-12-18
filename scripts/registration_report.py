@@ -136,6 +136,8 @@ def semester_review(book):
             "For AI 4267, 4732 and 4742 the catalog requires AI 3642. Owl Express also displays CS 3642. "
             "For AI 4277 the semester list adds CS 3642 and CS 4267 as one group. It does not support a mixed pair. "
             "A registration ruling cannot replace a requirement for the AI concentration. "
+            "Owl Express lists CS 4242 in 2026–27 with an older Data Structures requirement. "
+            "The current archive has no matching course entry. Confirm even if you have a listed grade. "
             "For CS 4492, ask about CS 4242, CS 4267 and CS 4732 or the catalog's AI 4267 and AI 4732 options. "
             "Research still requires department permission. CS 4491 prerequisites depend on the actual topic."
         ),

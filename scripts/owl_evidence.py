@@ -34,6 +34,7 @@ CURRENT_CASES = (
     "CS 3502",
     "CS 3622",
     "CS 3626",
+    "CS 4242",
     "CS 4265",
     "CS 4270",
     "CS 4306",
@@ -69,7 +70,9 @@ CURRENT_CASES = (
     "ECET 1101",
     "ECET 1101L",
     "ECET 2111",
+    "ECET 2111L",
     "ECET 2300",
+    "ECET 2300L",
     "ECET 3400",
     "EE 2301",
     "EE 2501",
@@ -99,7 +102,22 @@ CURRENT_CASES = (
     "SWE 4633",
     "TCOM 2010",
 )
-HISTORICAL_CODES = ("CS 3642", "CS 4267", "CS 4277", "CS 4732", "CS 4742")
+HISTORICAL_CODES = (
+    "CS 1301",
+    "CS 1302",
+    "CS 3304",
+    "CS 3305L",
+    "CS 3501",
+    "CS 3503L",
+    "CS 3642",
+    "CS 4267",
+    "CS 4277",
+    "CS 4305",
+    "CS 4365",
+    "CS 4472",
+    "CS 4732",
+    "CS 4742",
+)
 CODES = ("202508", "202601", "202605", "202608", "202701", "202705")
 NAME = re.compile(
     r"Undergraduate Semester level ([A-Z]{2,6} [1-4]\d{3}[A-Z]?) Minimum Grade of ([BC])\b"
@@ -294,7 +312,7 @@ def course_detail(raw: bytes, course: str, term: str) -> tuple[str, list[int], s
 
 
 def verify(raw: bytes, entry: Registration, term: str) -> tuple[int, bool]:
-    _, credit, text = course_detail(raw, entry.code, term)
+    title, credit, text = course_detail(raw, entry.code, term)
     hours = sorted({entry.credits, *entry.variable})
     if listing := topic_listing(entry.code, term):
         if not entry.topic_specific or not set(hours) < set(listing.hours):
@@ -323,6 +341,20 @@ def verify(raw: bytes, entry: Registration, term: str) -> tuple[int, bool]:
     if "Restrictions:" in text or "Corequisites:" in text or text.count("Prerequisites:") > 1:
         raise ValueError("Check eligibility restrictions")
     formula = text.partition("Prerequisites:")[2].strip()
+    if entry.code == "CS 4242":
+        routes, bypass = conditions(formula)
+        if (
+            entry.coverage != "unconfirmed"
+            or title != entry.title
+            or not bypass
+            or routes
+            != {
+                frozenset({"course/C/CS 3305", "course/C/CS 3305L"}),
+                frozenset({"course/C/CS 3304"}),
+            }
+        ):
+            raise ValueError("Review the semester-only evidence for CS 4242")
+        return len(routes), bypass
     if entry.code in NO_GRADED_COURSES:
         if formula or not entry.permission or expected(entry, term) != ALWAYS:
             raise ValueError(f"Check the ungraded registration conditions for {entry.code}")
@@ -409,6 +441,13 @@ def inspect(folder: Path, code: str, entry: Registration) -> tuple[Source, int]:
         finding = (
             f"Checked {entry.credits} credit hour{'s' if entry.credits != 1 else ''}. "
             "Neither the course entry nor the semester listing names a graded course prerequisite."
+        )
+    elif entry.code == "CS 4242":
+        state = "conflict"
+        finding = (
+            f"Owl Express lists CS 4242 in {term} for three hours, with C or better in CS 3304 "
+            "or in both CS 3305 and CS 3305L. The current catalog has no matching entry. "
+            "Confirm the active course number and requirements with CCSE."
         )
     elif entry.code in CLEARANCES:
         state = "partial"
