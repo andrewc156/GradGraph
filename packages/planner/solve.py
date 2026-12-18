@@ -88,7 +88,9 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
                 row = opt.row.model_copy(update={"term": terms[i], "status": status})
                 rows.append((i, row, opt))
     rows.sort(key=lambda x: (x[0], x[1].course, x[1].id))
-    projected = projected_record(req, [row for _, row, _ in rows])
+    finish = solver.value(instance.finish)
+    finish_term = terms[finish - 1] if finish else None
+    projected = projected_record(req, [row for _, row, _ in rows], finish=finish_term)
     progress = instance.allocation.read(solver)
     audit = ledger_view(projected, progress, search.status, *recognized(projected, data.degree))
     applied = defaultdict(list)
@@ -192,7 +194,6 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
             ]
             if any(m.dates() & unknown_work for m in meetings):
                 travel_review.append(week.term)
-    finish = solver.value(instance.finish)
     label = LABELS[search.status]
     if search.status == "optimal":
         label = {
@@ -206,6 +207,16 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
         "Registration and graduation use the 2026–27 policy snapshot. Confirm future changes.",
         "A scheduled section is a dated listing. Seats and registration are not guaranteed.",
     ]
+    if finish_term and not loads[finish_term]:
+        assumptions.append(
+            f"Completion depends on a documented degree decision as of {finish_term}. "
+            "No enrollment is needed in that term. Confirm the effective date with KSU."
+        )
+    if term_number(req.record.as_of) > term_number(prefs.start):
+        assumptions.append(
+            f"The posted audit runs through {req.record.as_of}, after the planning start. "
+            f"The plan checks decisions as of {prefs.start} or the projected finish."
+        )
     if travel_review:
         assumptions.append(
             "Check the work location and travel for " + ", ".join(travel_review) + ". "
@@ -276,7 +287,7 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
         complete_weeks=complete,
         travel_review_terms=travel_review,
         weeks=weeks,
-        finish=terms[finish - 1] if finish else None,
+        finish=finish_term,
         finish_index=finish - 1 if finish else None,
         loads=loads,
         audit=audit,

@@ -57,7 +57,10 @@ export function changes(base: Plan, next: Plan) {
 export function activeTerms(settings: Settings, plan: Plan) {
   return planningTerms(settings).filter(
     (t) =>
-      settings.summer || !t.startsWith("Summer") || Boolean(plan.loads?.[t]),
+      settings.summer ||
+      !t.startsWith("Summer") ||
+      Boolean(plan.loads?.[t]) ||
+      t === plan.finish,
   );
 }
 

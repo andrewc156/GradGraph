@@ -105,6 +105,14 @@ An unmatched code can remain in a transcript. GradGraph shows reported earned ho
 
 The 2016–17 and 2025–26 course details use individual pages. At the time of review, the [KSU repository's undergraduate collection](https://soar.kennesaw.edu/collections/80cbb741-d359-485f-835c-c4175c489f91) listed neither full-year PDF. The former 2016–17 repository handle did not resolve to a publication. No later index fills either gap.
 
+## Check decisions with effective dates
+
+A documented degree substitution, waiver, topic decision or progression exception must apply to the selected catalog and rule at completion. Approval dates include the first and last term. A subsequent registration permission has its own scope and date. Pending and hypothetical decisions do not grant credit.
+
+The planner compares the current record with each period in which the same degree decisions apply. The starting audit includes prior in-progress courses at their projected grades. A later audit cutoff cannot bring a future approval back before the planning start. When the last course ends before a decision takes effect, the finish can be a term with zero classes. The deadline still applies. No additional class is required just to reach that date.
+
+The [date tests](../tests/test_decision_dates.py) cover an earlier course versus waiting for credit, a summer without enrollment, an expired approval and an attempted delay based on an unrelated decision.
+
 ## Replay the current enrollment conditions
 
 Use the full [2026–27 KSU repository publication](https://soar.kennesaw.edu/entities/publication/d2098b09-a804-4ffb-bbff-e2efb603dd0b) and the same metadata format described above. The archive adds a dated cover. For a fresh download use its actual timestamp and digest with `--candidate`. Omit that flag to verify the exact snapshot in `catalog26` in the [registration ledger](../data/sources/registration.json).

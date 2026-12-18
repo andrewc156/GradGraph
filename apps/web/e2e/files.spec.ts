@@ -104,6 +104,75 @@ test("below-threshold grade previews and rechecks a course before projecting a d
   await expect(page.locator(".plan-summary h2")).toHaveText("Fall 2027");
 });
 
+test("a future degree substitution leaves an empty term and an advising question", async ({
+  page,
+}) => {
+  const attempts = current.attempts.map((row) =>
+    row.course === "CS 4850"
+      ? {
+          ...row,
+          course: "CS 3999",
+          credit_confirmed: true,
+          evidence: "Synthetic transcript approval",
+        }
+      : row,
+  );
+  const approvals = [
+    {
+      kind: "degree",
+      courses: ["CS 3999"],
+      substitutes_for: ["CS 4850"],
+      status: "documented",
+      start: "Summer 2031",
+      evidence: "Private approval detail",
+    },
+  ];
+  const file = {
+    format: "gradgraph.plan",
+    revision: 1,
+    timeline: {},
+    inputs: {
+      kind: "degree",
+      record: { ...current, attempts, approvals },
+      settings: {
+        start: "Fall 2030",
+        terms: 4,
+        summer: false,
+        excluded: ["CS 4850"],
+      },
+    },
+  };
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open plan", exact: true }).click();
+  await page
+    .getByLabel("Import plan JSON")
+    .setInputFiles({
+      name: "decision.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify(file)),
+    });
+  page.once("dialog", (d) => d.accept());
+  await page.getByRole("button", { name: "Check and open plan" }).click();
+  await expect(page.getByText("117 / 120 applied")).toBeVisible();
+  await page.getByRole("button", { name: "Plan", exact: true }).click();
+  const summary = page.locator(".plan-summary");
+  await expect(summary.locator("h2")).toHaveText("Summer 2031");
+  await expect(summary).toContainText("No new classes");
+  await expect(summary).toContainText("Confirm its effective date");
+  await expect(page.getByText("All course slots covered")).toHaveCount(0);
+  await page.getByRole("button", { name: "Export", exact: true }).click();
+  const sheet = page.locator(".advising-sheet");
+  await expect(sheet).toContainText(
+    "apply in Summer 2031 without enrolling in another class?",
+  );
+  await expect(sheet).not.toContainText("Private approval detail");
+  const json = await download(page, /Download private JSON/);
+  const copy = JSON.parse(json.text);
+  expect(copy.result.finish).toBe("Summer 2031");
+  expect(copy.result.assignments).toEqual([]);
+  expect(copy.inputs.record.approvals[0].start).toBe("Summer 2031");
+});
+
 test("a failed current attempt and its retake stay separate in GPA and exports", async ({
   page,
 }) => {

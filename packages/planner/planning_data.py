@@ -24,6 +24,7 @@ from .records import (
     Approval,
     Attempt,
     Letter,
+    Term,
     term_number,
 )
 from .scenario import PlanRequest
@@ -128,10 +129,10 @@ def history(req: PlanRequest) -> list[Attempt]:
 
 
 def prior_cutoff(req: PlanRequest) -> str:
-    """The conditional audit includes work still in progress before the first planning term."""
+    """Include earlier commitments without importing decisions from beyond the start."""
     return max(
         [
-            req.record.as_of,
+            min(req.record.as_of, req.settings.start, key=term_number),
             *(
                 row.term
                 for row in req.record.attempts
@@ -143,9 +144,11 @@ def prior_cutoff(req: PlanRequest) -> str:
     )
 
 
-def projected_record(req: PlanRequest, future: list[Attempt]) -> AuditRequest:
+def projected_record(
+    req: PlanRequest, future: list[Attempt], *, finish: Term | None = None
+) -> AuditRequest:
     rows = history(req) + [projected_attempt(req, row) for row in future]
-    as_of = max((a.term for a in future), key=term_number, default=prior_cutoff(req))
+    as_of = finish or max((a.term for a in future), key=term_number, default=prior_cutoff(req))
     return req.record.model_copy(update={"attempts": rows, "as_of": as_of})
 
 

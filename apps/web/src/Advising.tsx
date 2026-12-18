@@ -145,6 +145,12 @@ function Questions({ inputs, plan, degree }: Props) {
             {[...new Set(rules)].join(", ")}?
           </li>
         )}
+        {plan.finish && plan.loads?.[plan.finish] === 0 && (
+          <li>
+            Will the documented degree decision apply in {plan.finish} without
+            enrolling in another class?
+          </li>
+        )}
         {!!plan.travel_review_terms?.length && (
           <li>
             How much travel time should I allow for shifts with unconfirmed

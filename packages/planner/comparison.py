@@ -122,6 +122,10 @@ def compare_catalogs(req: CatalogComparison) -> ComparisonResult:
                 row.finish = plan.finish or (
                     "Coursework complete" if view.complete else "Projected with current courses"
                 )
+                if plan.finish and not plan.loads[plan.finish]:
+                    row.questions.append(
+                        f"Confirm the degree decision for {plan.finish}. No classes are needed that term."
+                    )
                 row.remaining_load = sum(plan.loads.values())
                 row.conditional_terms = [
                     t for t, hours in plan.loads.items() if hours and t not in plan.complete_weeks

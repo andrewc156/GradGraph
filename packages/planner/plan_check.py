@@ -27,6 +27,7 @@ from .planning_data import (
     history,
     new_grade,
     offering,
+    prior_cutoff,
     projected_attempt,
     projected_checks,
     projected_record,
@@ -346,12 +347,11 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
         if load > credit_limit(req, term) or (load and load < prefs.minimum):
             errors.append("Term cap or active minimum violated")
     last = max((terms.index(r.term) for r in future), default=-1)
-    if last >= 0 and prefs.deadline and last > terms.index(prefs.deadline):
+    finish = terms.index(plan.finish) if plan.finish else -1
+    if finish < last or plan.finish_index != (finish if finish >= 0 else None):
+        errors.append("Finish does not match the enrollment calendar")
+    if prefs.deadline and finish > terms.index(prefs.deadline):
         errors.append("Finish after deadline")
-    if plan.finish_index != (last if last >= 0 else None) or plan.finish != (
-        terms[last] if last >= 0 else None
-    ):
-        errors.append("Finish does not match the last placement")
     listings = {
         (s.term, s.course)
         for s in (req.snapshot.sections if req.snapshot else [])
@@ -363,7 +363,17 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
         if a.attempt.resident and a.crn is None
     } & listings
     errors.extend(check_weeks(req, future, plan.weeks, unlisted=unlisted))
-    projected = projected_record(req, future)
+    projected = projected_record(req, future, finish=plan.finish)
+    if finish > last:
+        # Check the allocation on every earlier possible completion date. A
+        # different decision on an unrelated course cannot justify a delay.
+        payload = plan.audit.model_dump(mode="json")
+        for i in range(last, finish):
+            date = terms[i] if i >= 0 else prior_cutoff(req)
+            earlier_record = projected.model_copy(update={"as_of": date})
+            if not check_audit(earlier_record, payload):
+                errors.append("Unexplained wait for a degree decision")
+                break
     ledger = defaultdict(set)
     for p in plan.audit.progress:
         for unit in p.evidence:

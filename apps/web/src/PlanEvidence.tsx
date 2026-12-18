@@ -83,15 +83,27 @@ export function Summary({
         </div>
         <div>
           <b>
-            {plan.complete_weeks?.length ?? 0} /{" "}
-            {Object.values(plan.loads ?? {}).filter((h) => h > 0).length} terms
-            timed
+            {rows.length ? (
+              <>
+                {plan.complete_weeks?.length ?? 0} /{" "}
+                {Object.values(plan.loads ?? {}).filter((h) => h > 0).length}{" "}
+                terms timed
+              </>
+            ) : (
+              "No new classes"
+            )}
           </b>
           <small>
             <BadgeCheck size={15} /> Plan independently checked
           </small>
         </div>
       </div>
+      {plan.finish && plan.loads?.[plan.finish] === 0 && (
+        <p className="notice">
+          Completion depends on a documented degree decision in {plan.finish}.
+          Confirm its effective date with KSU. No classes are needed that term.
+        </p>
+      )}
       {!!plan.travel_review_terms?.length && (
         <p className="notice">
           Check travel to and from work in {plan.travel_review_terms.join(", ")}

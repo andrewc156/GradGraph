@@ -146,7 +146,11 @@ class PlanningModel:
                 model.add(load >= prefs.minimum).only_enforce_if(
                     [active, self.assumption("Active-term minimum")]
                 )
-        model.add_max_equality(self.finish, [(i + 1) * x for i, x in enumerate(self.active)])
+        # A degree decision may take effect after the last class. Reaching its
+        # first valid term does not require any enrollment in that term.
+        model.add_max_equality(
+            self.finish, [start, *((i + 1) * x for i, x in enumerate(self.active))]
+        )
         if prefs.deadline:
             model.add(self.finish <= terms.index(prefs.deadline) + 1).only_enforce_if(
                 self.assumption("Finish by " + prefs.deadline)

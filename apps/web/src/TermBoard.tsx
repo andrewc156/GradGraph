@@ -229,7 +229,11 @@ export function TermBoard({
   if (!rows.length)
     return (
       <div className="panel">
-        <h2>All course slots covered</h2>
+        <h2>
+          {plan.finish
+            ? "Waiting for a degree decision to take effect"
+            : "All course slots covered"}
+        </h2>
         <p>Review outstanding graduation checks before applying to graduate.</p>
       </div>
     );
@@ -285,13 +289,15 @@ export function TermBoard({
               </small>
               {!items.length && (
                 <div className="empty">
-                  {unavailable
-                    ? "Skipped"
-                    : plan.finish_index != null &&
-                        planningTerms(settings).indexOf(term) >
-                          plan.finish_index
-                      ? "After finish"
-                      : "No courses"}
+                  {term === plan.finish
+                    ? "Degree decision takes effect"
+                    : unavailable
+                      ? "Skipped"
+                      : plan.finish_index != null &&
+                          planningTerms(settings).indexOf(term) >
+                            plan.finish_index
+                        ? "After finish"
+                        : "No courses"}
                 </div>
               )}
               {items.map((item) => {
