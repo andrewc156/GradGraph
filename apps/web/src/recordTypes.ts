@@ -41,6 +41,8 @@ export const grades = z.enum([
   "EX",
   "P",
 ]);
+export const documentedMinimum = z.enum(["C", "B", "A"]);
+export const nonletterPass = new Set(["S", "K", "T", "EX", "P"]);
 export const origins = z.enum(["KSU", "transfer", "exam", "other"]);
 export const statuses = z.enum(["completed", "in_progress", "planned"]);
 
@@ -90,7 +92,7 @@ export const attemptSchema = z
     evidence: z.string().trim().max(240).default(""),
     repeatable: z.boolean().default(false),
     renewal: z.boolean().default(false),
-    approved: z.boolean().default(false),
+    approved: z.union([documentedMinimum, z.boolean()]).default(false),
   })
   .superRefine((row, ctx) => {
     function issue(path: string, message: string) {
@@ -102,6 +104,11 @@ export const attemptSchema = z
       issue("accepted", "Use the posted KSU grade.");
     if ((row.repeatable || row.renewal || row.approved) && !row.evidence)
       issue("evidence", "Document the approval, renewal or repeat policy.");
+    if (row.approved && !nonletterPass.has(row.grade ?? ""))
+      issue(
+        "approved",
+        "Grade approval applies only to passing non-letter credit.",
+      );
     if (row.repeatable && !row.topic)
       issue("topic", "Enter the distinct repeatable topic.");
     if (

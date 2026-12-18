@@ -751,8 +751,21 @@
             "default": false
           },
           "approved": {
-            "type": "boolean",
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "C",
+                  "B",
+                  "A"
+                ]
+              }
+            ],
             "title": "Approved",
+            "description": "Highest grade minimum documented for non-letter credit. True means C. False leaves the minimum unconfirmed.",
             "default": false
           }
         },

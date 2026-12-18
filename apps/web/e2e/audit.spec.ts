@@ -192,3 +192,37 @@ test("grade evidence follows the selected degree, including archived PDF pages",
   await grade("2017-2018", "Area A2 ·", "D", /catalog\.pdf#page=43$/);
   await grade("2016-2017", "Area A2 ·", "D", /catoid=29&navoid=2335$/);
 });
+
+test("a non-letter approved at C still needs confirmation for 2025–26 programming", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New plan" }).click();
+  await page.getByLabel("Catalog on record").selectOption("2025-2026");
+  await page.getByRole("button", { name: "Paste or import CSV" }).click();
+  await page
+    .locator("textarea")
+    .fill(
+      "course,term,credits,grade,origin,status,topic\nCSE1322,Fall 2025,3,T,transfer,completed,",
+    );
+  await page.getByRole("button", { name: "Review courses" }).click();
+  await page.getByLabel("KSU acceptance").selectOption("true");
+  await page.getByLabel("Highest grade minimum confirmed").selectOption("C");
+  await page
+    .getByPlaceholder("Policy or approval reference")
+    .fill("Documented minimum");
+  await page.getByRole("button", { name: "Apply import" }).click();
+  await page.getByRole("button", { name: "Audit", exact: true }).click();
+  const row = page.locator("details.requirement").filter({
+    has: page.locator("summary").filter({ hasText: "CSE 1322 ·" }),
+  });
+  await expect(row).toContainText("Ask whether T meets the B minimum");
+  await page.getByRole("button", { name: "Record", exact: true }).click();
+  await page.locator(".record-editor summary").first().click();
+  await page.getByRole("button", { name: "Edit", exact: true }).click();
+  await page.getByLabel("Highest grade minimum confirmed").selectOption("B");
+  await page.getByRole("button", { name: "Save changes" }).click();
+  await page.getByRole("button", { name: "Audit", exact: true }).click();
+  await expect(row.locator("summary")).toContainText("3 / 3");
+  await expect(row).not.toContainText("Ask whether T meets the B minimum");
+});

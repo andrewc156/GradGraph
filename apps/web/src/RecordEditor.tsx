@@ -10,6 +10,8 @@ import {
 } from "lucide-react";
 import {
   attemptSchema,
+  documentedMinimum,
+  nonletterPass,
   grades,
   normalizeCode,
   origins,
@@ -177,6 +179,7 @@ function Fields({ row, courses, errors, update }: FieldsProps) {
     update({
       course,
       unmatched: false,
+      approved: false,
       credits: match ? String(match.credits) : row.credits,
     });
   }
@@ -195,9 +198,10 @@ function Fields({ row, courses, errors, update }: FieldsProps) {
                 ? {
                     origin: value,
                     accepted: null,
+                    approved: false,
                     original_course: value === "KSU" ? "" : row.original_course,
                   }
-                : { [field]: value },
+                : { [field]: value, approved: false },
             );
           }}
         >
@@ -308,6 +312,7 @@ function Fields({ row, courses, errors, update }: FieldsProps) {
             row.repeatable ||
             row.renewal ||
             row.approved ||
+            nonletterPass.has(row.grade) ||
             errors.topic ||
             errors.evidence
           )
@@ -350,14 +355,32 @@ function Fields({ row, courses, errors, update }: FieldsProps) {
             />
             Academic renewal
           </label>
-          <label>
-            <input
-              type="checkbox"
-              checked={row.approved}
-              onChange={(e) => update({ approved: e.target.checked })}
-            />
-            Non-letter grade approved for this requirement
-          </label>
+          {nonletterPass.has(row.grade) && (
+            <label className="stack">
+              Highest grade minimum confirmed by KSU
+              <select
+                value={row.approved === true ? "C" : row.approved || ""}
+                onChange={(e) =>
+                  update({
+                    approved: e.target.value
+                      ? documentedMinimum.parse(e.target.value)
+                      : false,
+                  })
+                }
+              >
+                <option value="">Unconfirmed</option>
+                {documentedMinimum.options.map((g) => (
+                  <option key={g} value={g}>
+                    {g}
+                  </option>
+                ))}
+              </select>
+              <small>
+                Enter the threshold KSU confirmed for this credit. This adds no
+                GPA points.
+              </small>
+            </label>
+          )}
         </div>
       </details>
       {!!Object.keys(errors).length && (
@@ -418,7 +441,12 @@ function Attempts({
                 {row.evidence && <div>Evidence · {row.evidence}</div>}
                 {row.repeatable && <div>Repeatable credit</div>}
                 {row.renewal && <div>Academic renewal</div>}
-                {row.approved && <div>Approved</div>}
+                {row.approved && (
+                  <div>
+                    Confirmed grade minimum ·{" "}
+                    {row.approved === true ? "C" : row.approved}
+                  </div>
+                )}
                 {external && (
                   <span>External credit does not affect your KSU GPA.</span>
                 )}

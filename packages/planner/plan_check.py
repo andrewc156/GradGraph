@@ -92,7 +92,7 @@ def _degree_support(req, projected, progress) -> set[str]:
                 or old.id == row.id
                 or old.credits != row.credits
                 or old.topic != row.topic
-                or POINTS.get(old.grade, -1) < POINTS[item.rule.grade]
+                or old.grade_strength < POINTS[item.rule.grade]
             ):
                 sources.update(unit.input_ids)
     total = instruction.total()

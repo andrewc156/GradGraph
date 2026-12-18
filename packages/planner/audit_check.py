@@ -97,7 +97,7 @@ def check_audit(request: AuditRequest, payload: dict) -> list[str]:
                     if row.grade in POINTS:
                         if POINTS[row.grade] < POINTS[receiving.grade]:
                             errors.append("Carryover grade below required grade")
-                    elif not (row.approved or credit.authorization):
+                    elif row.grade_strength < POINTS[receiving.grade]:
                         errors.append("Missing approval for a non-letter carryover")
             for row in credit.inputs:
                 routes[row.id].add(route)

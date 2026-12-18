@@ -309,9 +309,10 @@ export interface components {
             renewal: boolean;
             /**
              * Approved
+             * @description Highest grade minimum documented for non-letter credit. True means C. False leaves the minimum unconfirmed.
              * @default false
              */
-            approved: boolean;
+            approved: boolean | ("C" | "B" | "A");
         };
         /** AuditRequest */
         AuditRequest: {

@@ -112,9 +112,14 @@ def _trace(progress: Progress, req: AuditRequest, edition: Edition):
                 )
             elif a.grade in POINTS and POINTS[a.grade] < POINTS[rule.grade]:
                 progress.issues.append(f"{a.course} has {a.grade}. Published minimum {rule.grade}.")
-            elif a.grade not in POINTS and not a.approved:
+            elif (
+                a.grade not in POINTS
+                and a.grade_strength < POINTS[rule.grade]
+                and a.earned
+                and rule.grade != "D"
+            ):
                 progress.issues.append(
-                    f"Ask whether {a.grade} meets the grade requirement for {a.course}."
+                    f"Ask whether {a.grade} meets the {rule.grade} minimum for {a.course}."
                 )
                 progress.state = "review"
             elif a.course in rule.topic_for:

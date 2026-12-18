@@ -207,10 +207,7 @@ def prerequisite_routes(leaf: Predicate, entry: Registration, term: str, approva
 
 
 def meets_grade(row: Attempt, minimum: GradeFloor) -> bool:
-    return row.earned and (
-        POINTS.get(row.grade, -1) >= POINTS[minimum]
-        or (row.grade in {"K", "T", "EX", "S", "P"} and row.approved)
-    )
+    return row.earned and row.grade_strength >= POINTS[minimum]
 
 
 def advising_caution(code: str) -> bool:

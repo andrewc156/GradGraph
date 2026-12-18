@@ -72,13 +72,10 @@ class Credit:
         return self.meets_grade(minimum)
 
     def meets_grade(self, minimum: str) -> bool:
-        for row in self.inputs:
-            if row.grade in POINTS:
-                if POINTS[row.grade] < POINTS[minimum]:
-                    return False
-            elif not row.earned or not (minimum == "D" or row.approved or self.authorization):
-                return False
-        return True
+        return all(
+            row.earned and (minimum == "D" or row.grade_strength >= POINTS[minimum])
+            for row in self.inputs
+        )
 
     def carries(self, rule: Rule) -> bool:
         return self.code in rule.courses and self.meets_grade(rule.grade)

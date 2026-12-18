@@ -102,6 +102,33 @@ test("invalid cells remain editable until all fields pass", () => {
   });
 });
 
+test("only a documented passing non-letter can clear a confirmed grade minimum", () => {
+  const credit = {
+    id: "transfer",
+    course: "CSE1322",
+    term: "Fall 2025",
+    credits: 3,
+    grade: "T",
+    origin: "transfer",
+    accepted: true,
+    evidence: "Official evaluation",
+  };
+  for (const approved of [false, true, "C", "B", "A"]) {
+    expect(attemptSchema.parse({ ...credit, approved }).approved).toEqual(
+      approved,
+    );
+  }
+  for (const invalid of [
+    { approved: "D" },
+    { approved: "B", evidence: "" },
+    { approved: "B", grade: "A" },
+    { approved: "C", grade: "W" },
+  ])
+    expect(attemptSchema.safeParse({ ...credit, ...invalid }).success).toBe(
+      false,
+    );
+});
+
 test("documented exceptions and strict input types match the planner", () => {
   const attempt = {
     id: "test",

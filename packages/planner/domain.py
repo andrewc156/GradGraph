@@ -166,7 +166,7 @@ def domain(request: PlanRequest) -> Domain:
         residence_only = False
         if code in earned_by_code and code not in explicit:
             past = earned_by_code[code]
-            if POINTS.get(past.grade, 4 if past.approved else 0) >= level:
+            if past.grade_strength >= level:
                 if past.instruction or past.repeat_credit or POINTS[grade] < past.credit_rank[0]:
                     continue
                 residence_only = True

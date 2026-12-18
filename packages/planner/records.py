@@ -6,7 +6,15 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Annotated, Literal, Self
 
-from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, TypeAdapter, model_validator
+from pydantic import (
+    BaseModel,
+    BeforeValidator,
+    ConfigDict,
+    Field,
+    StrictBool,
+    TypeAdapter,
+    model_validator,
+)
 
 SEASONS = ("Spring", "Summer", "Fall")
 
@@ -52,6 +60,7 @@ Grade = Literal[
 Letter = Literal["A", "B", "C", "D", "F"]
 POINTS = {"A": 4, "B": 3, "C": 2, "D": 1, "F": 0, "WF": 0}
 NON_INSTRUCTION = {"K", "T", "EX"}
+PASSING_NONLETTERS = NON_INSTRUCTION | {"S", "P"}
 
 
 def term_number(term: Term) -> int:
@@ -102,7 +111,10 @@ class Attempt(Model):
     evidence: str = Field(default="", max_length=240)
     repeatable: bool = False
     renewal: bool = False
-    approved: bool = False
+    approved: StrictBool | Literal["C", "B", "A"] = Field(
+        default=False,
+        description="Highest grade minimum documented for non-letter credit. True means C. False leaves the minimum unconfirmed.",
+    )
 
     @model_validator(mode="after")
     def consistency(self) -> Self:
@@ -112,6 +124,8 @@ class Attempt(Model):
             raise ValueError("Use the posted KSU grade for a KSU attempt")
         if (self.repeatable or self.approved or self.renewal) and not self.evidence:
             raise ValueError("Document the approval, renewal or repeat policy")
+        if self.approved and self.grade not in PASSING_NONLETTERS:
+            raise ValueError("Grade approval applies only to passing non-letter credit")
         if self.repeatable and not self.topic:
             raise ValueError("Identify the distinct repeatable topic")
         if self.repeatable and not self.repeat_credit:
@@ -138,10 +152,17 @@ class Attempt(Model):
         return self.resident and self.grade not in NON_INSTRUCTION and not self.renewal
 
     @property
+    def grade_strength(self) -> int:
+        """Compare grade floors without giving non-letter credit any quality points."""
+        if self.grade in POINTS:
+            return POINTS[self.grade]
+        if self.grade in PASSING_NONLETTERS and self.approved:
+            return POINTS["C" if self.approved is True else self.approved]
+        return 0
+
+    @property
     def credit_rank(self) -> tuple[int, bool, int, str]:
-        # An approved pass can displace a D for degree credit without contributing GPA points.
-        eligible = POINTS.get(self.grade, 2 if self.approved else 0)
-        return eligible, self.instruction, term_number(self.term), self.id
+        return self.grade_strength, self.instruction, term_number(self.term), self.id
 
     @property
     def recognized(self) -> bool:
@@ -160,7 +181,7 @@ class Attempt(Model):
         return (
             self.status == "completed"
             and self.recognized
-            and self.grade in {"A", "B", "C", "D", "K", "T", "S", "P", "EX"}
+            and (self.grade in {"A", "B", "C", "D"} or self.grade in PASSING_NONLETTERS)
         )
 
 
