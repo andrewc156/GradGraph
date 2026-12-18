@@ -566,11 +566,11 @@ def grading(lines: list[str], facts: Facts) -> dict[str, int]:
             "Passing, but less than satisfactory",
             "Failing",
         ]
-    elif "2021" <= facts.year < "2023":
+    elif "2020" <= facts.year < "2023":
         labels = ["Excellent", "Good", "Satisfactory", "Passing", "Failure"]
     else:
         labels = ["(Excellent)", "(Good)", "(Satisfactory)", "(Passing)", "(Failure)"]
-    separator = "- " if "2021" <= facts.year < "2023" else " "
+    separator = "- " if "2020" <= facts.year < "2023" else " "
     rows = [
         f"{grade}{separator}{label} {4 - i}.00"
         for i, (grade, label) in enumerate(zip("ABCDF", labels, strict=True))

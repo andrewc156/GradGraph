@@ -441,7 +441,8 @@ def test_online_impacts_math_recommendations_do_not_override_the_archived_must()
 
 
 @pytest.mark.parametrize(
-    "year", [OLD, "2021-2022", "2022-2023", "2023-2024", "2024-2025", "2025-2026", YEAR]
+    "year",
+    [OLD, "2020-2021", "2021-2022", "2022-2023", "2023-2024", "2024-2025", "2025-2026", YEAR],
 )
 def test_grading_article_checks_each_letter_and_points(year):
     facts = edition(year)
@@ -453,14 +454,14 @@ def test_grading_article_checks_each_letter_and_points(year):
             "Passing, but less than satisfactory",
             "Failing",
         ]
-    elif year in {"2021-2022", "2022-2023"}:
+    elif year in {"2020-2021", "2021-2022", "2022-2023"}:
         labels = ["Excellent", "Good", "Satisfactory", "Passing", "Failure"]
     else:
         labels = ["(Excellent)", "(Good)", "(Satisfactory)", "(Passing)", "(Failure)"]
     body = ["Grading policies"] + [
         f"{c} {s} {p}.00" for c, s, p in zip("ABCDF", labels, "43210", strict=True)
     ]
-    if year in {"2021-2022", "2022-2023"}:
+    if year in {"2020-2021", "2021-2022", "2022-2023"}:
         body[1:] = [line[0] + "-" + line[1:] for line in body[1:]]
     assert grading(body, facts) == {"grade scale": 5}
     for index in range(1, len(body)):
@@ -476,6 +477,7 @@ def test_grading_article_checks_each_letter_and_points(year):
     "year,printed,field",
     [
         (OLD, "102", "Lower Division Major Requirements"),
+        ("2020-2021", "1102", "Lower Division Major Requirements"),
         ("2021-2022", "1102", "Lower Division Major Requirements"),
         ("2022-2023", "1102", "Lower Division Major Requirements"),
         ("2023-2024", "1102", "Lower Division Major Requirements (Area F)"),

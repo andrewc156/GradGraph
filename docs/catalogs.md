@@ -294,7 +294,7 @@ The [wider credit index](../data/sources/course_hours/2019-2020.csv) covers 2,84
 
 ## 2020-2021
 
-Revision [14fa777f9ae37003](../data/sources/editions/2020-2021.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [3c713d1c5296c384](../data/sources/editions/2020-2021.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 119 of 119 named courses. [Dated entries and page numbers](../data/sources/editions/2020-2021.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -308,6 +308,8 @@ The [wider credit index](../data/sources/course_hours/2020-2021.csv) covers 2,89
 - [Online BSCS / major-specific math and lab requirements](https://catalog.kennesaw.edu/preview_program.php?catoid=51&poid=5943&returnto=3722) · 2026-12-18 · conflict. A2 requires MATH 1113 or higher. D1 requires MATH 1190 or higher. The archived PDF names only the two courses. The online program requires two approved lab sciences and sets grade B for all four programming components.
 - [Online general education / A2 and D1 math, D2 lecture and lab choices](https://catalog.kennesaw.edu/preview_program.php?catoid=51&poid=6018) · 2026-12-18 · conflict. The science note names MATH 1113 in A2, while the online BSCS degree permits higher math. D1 permits MATH 1190 or higher. D2 lists eight science pairs with two physics exclusions.
 - [Academic policies / contents](https://catalog.kennesaw.edu/content.php?catoid=51&navoid=3714) · 2026-12-18 · checked. Verified the undergraduate policy index and graduation section for this edition. Grade thresholds have separate sources.
+- [Grading System / final grades and quality points](https://catalog.kennesaw.edu/content.php?catoid=51&navoid=3700) · 2026-12-18 · checked. The article assigns A through D four through one quality points per hour. D is passing and F earns zero points.
+- [Graduation Requirements / ENGL 1101 and 1102, The Campus Writing Requirement](https://catalog.kennesaw.edu/content.php?catoid=51&navoid=3702) · 2026-12-18 · checked. ENGL 1101 and ENGL 1102 require C. The major C minimum also covers lower division major requirements.
 
 - Use two distinct approved laboratory sciences. Overlapping physics sets cannot both count. Each major carryover requires a real surplus.
 - Check topics and permissions for research, special topics and internships. No automatic equivalence is inferred from a changed prefix.
