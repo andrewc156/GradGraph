@@ -192,6 +192,18 @@ function needed(value: number | null | undefined) {
   return "≈ " + value.toFixed(3);
 }
 
+function TargetPoints({ goal }: { goal?: Schema["TargetPoints"] | null }) {
+  if (!goal || goal.attainable_points == null) return null;
+  return (
+    <small>
+      {goal.attainable_points} of {4 * goal.graded_hours} quality points across{" "}
+      {goal.graded_hours} graded credits
+      {goal.attainable_points > goal.minimum_points &&
+        " · next possible total above " + goal.minimum_points}
+    </small>
+  );
+}
+
 function Target({ result }: { result: Result }) {
   return (
     <div>
@@ -201,11 +213,20 @@ function Target({ result }: { result: Result }) {
           <div className="facts">
             <div>
               Institutional <b>{needed(result.needed_average)}</b>
+              <TargetPoints goal={result.institutional_target} />
             </div>
             <div>
               Cumulative <b>{needed(result.needed_cumulative_average)}</b>
+              <TargetPoints goal={result.cumulative_target} />
             </div>
           </div>
+          {result.cumulative_target && (
+            <p>
+              Each total uses the smallest combination of A through F grades
+              that reaches the target. Individual courses may require higher
+              grades to count toward the degree.
+            </p>
+          )}
         </>
       )}
       {result.notes?.map((note, i) => (

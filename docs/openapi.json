@@ -2553,6 +2553,11 @@
             "maxItems": 4,
             "title": "Legislative"
           },
+          "year": {
+            "type": "string",
+            "title": "Year",
+            "default": "2026-2027"
+          },
           "projected": {
             "items": {
               "$ref": "#/components/schemas/Attempt"
@@ -2647,6 +2652,26 @@
               }
             ],
             "title": "Needed Cumulative Average"
+          },
+          "institutional_target": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TargetPoints"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cumulative_target": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TargetPoints"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "recheck_attempt_ids": {
             "items": {
@@ -4653,6 +4678,37 @@
         ],
         "title": "Substitution",
         "description": "Identify the decision and all of its inputs, including excess hours."
+      },
+      "TargetPoints": {
+        "properties": {
+          "graded_hours": {
+            "type": "integer",
+            "title": "Graded Hours"
+          },
+          "minimum_points": {
+            "type": "integer",
+            "title": "Minimum Points"
+          },
+          "attainable_points": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Attainable Points"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "graded_hours",
+          "minimum_points",
+          "attainable_points"
+        ],
+        "title": "TargetPoints"
       },
       "Timeline": {
         "properties": {

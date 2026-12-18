@@ -57,6 +57,8 @@ describe("GPA requests", () => {
       3.5,
     );
     expect(scenario).toEqual({
+      year: inputs.record.year,
+      approvals: inputs.record.approvals,
       attempts: inputs.record.attempts,
       as_of: "Fall 2026",
       projected: [
@@ -66,6 +68,7 @@ describe("GPA requests", () => {
       target: 3.5,
     });
     expect(postedRequest(record)).toEqual({
+      year: inputs.record.year,
       attempts: [
         ...inputs.record.attempts,
         { ...pending, grade: "IP" },
@@ -131,6 +134,7 @@ describe("GPA requests", () => {
   it("leaves a posted-only or empty record without a projection", () => {
     expect(scenarioRequest(inputs, [], 4)).toEqual({
       ...postedRequest(inputs.record),
+      approvals: [],
       projected: [],
       target: 4,
     });

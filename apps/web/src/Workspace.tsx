@@ -35,6 +35,7 @@ import { usePlan } from "./usePlan";
 import type { Inputs, Snapshot } from "./planModel";
 import demo from "../../../fixtures/degree.json";
 import { GpaView } from "./GpaView";
+import { postedRequest } from "./gpaModel";
 import { Advising } from "./Advising";
 import { PlanFiles } from "./PlanFiles";
 import type { Saved } from "./archive";
@@ -149,10 +150,7 @@ export function Workspace({
   const options = useApi<Schema["CatalogSummary"][]>("/catalogs");
   const degree = useApi<Schema["Edition"]>("/catalogs/" + profile.year);
   const result = useApi<Schema["AuditResult"]>("/audit", profile);
-  const grade = useApi<Schema["GpaResult"]>("/gpa", {
-    attempts: profile.attempts,
-    as_of: profile.as_of,
-  });
+  const grade = useApi<Schema["GpaResult"]>("/gpa", postedRequest(profile));
   const edition =
     options.state === "ready"
       ? options.value.find((d) => d.year === profile.year)

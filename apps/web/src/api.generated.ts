@@ -880,6 +880,11 @@ export interface components {
             approvals?: components["schemas"]["Approval"][];
             /** Legislative */
             legislative?: ("US history" | "Georgia history" | "US Constitution" | "Georgia Constitution")[];
+            /**
+             * Year
+             * @default 2026-2027
+             */
+            year: string;
             /** Projected */
             projected?: components["schemas"]["Attempt"][];
             /** Target */
@@ -898,6 +903,8 @@ export interface components {
             needed_average?: number | null;
             /** Needed Cumulative Average */
             needed_cumulative_average?: number | null;
+            institutional_target?: components["schemas"]["TargetPoints"] | null;
+            cumulative_target?: components["schemas"]["TargetPoints"] | null;
             /** Recheck Attempt Ids */
             recheck_attempt_ids?: string[];
             /** Notes */
@@ -1634,6 +1641,15 @@ export interface components {
             approval: number;
             /** Attempt Ids */
             attempt_ids: string[];
+        };
+        /** TargetPoints */
+        TargetPoints: {
+            /** Graded Hours */
+            graded_hours: number;
+            /** Minimum Points */
+            minimum_points: number;
+            /** Attainable Points */
+            attainable_points: number | null;
         };
         /**
          * Timeline

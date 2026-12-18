@@ -5,8 +5,8 @@ import { settingsSchema, type Settings } from "./settings";
 export const letters = settingsSchema.shape.grade.unwrap();
 type Attempt = Schema["Attempt"];
 
-export function postedRequest({ attempts, as_of }: Profile) {
-  return { attempts, as_of } satisfies Schema["GpaRequest"];
+export function postedRequest({ attempts, as_of, year }: Profile) {
+  return { attempts, as_of, year } satisfies Schema["GpaRequest"];
 }
 
 export function scenarioRequest(
@@ -39,6 +39,8 @@ export function scenarioRequest(
   }
   return {
     as_of: record.as_of,
+    year: record.year,
+    approvals: record.approvals.filter((a) => a.kind === "progression"),
     attempts,
     projected,
     target,

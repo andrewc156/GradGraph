@@ -7,8 +7,18 @@ from typing import Self
 
 from pydantic import Field, model_validator
 
-from .catalog import CURRENT, catalog, credit_conflicts
-from .records import NON_INSTRUCTION, POINTS, Attempt, Grade, Model, Record, Term, term_number
+from .catalog import CURRENT, YEARS, catalog, credit_conflicts
+from .records import (
+    NON_INSTRUCTION,
+    POINTS,
+    Attempt,
+    Grade,
+    Model,
+    Record,
+    Term,
+    term_number,
+    validate_identities,
+)
 
 GRADING = "https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9271"
 REPEAT_START = term_number("Fall 2015")
@@ -16,17 +26,16 @@ PENDING = {"I", "IP", "NR"}
 
 
 class GpaRequest(Record):
+    year: str = CURRENT
     projected: list[Attempt] = Field(default_factory=list, max_length=300)
     target: float | None = Field(default=None, ge=0, le=4)
     as_of: Term | None = None
 
     @model_validator(mode="after")
     def scenario_ids(self) -> Self:
-        ids = {row.id for row in self.attempts}
-        for row in self.projected:
-            if row.id in ids:
-                raise ValueError("Use a unique attempt ID for each projected course")
-            ids.add(row.id)
+        if self.year not in YEARS:
+            raise ValueError("Unknown degree catalog")
+        validate_identities(self.attempts + self.projected)
         return self
 
 
@@ -64,6 +73,12 @@ class GpaSnapshot(Model):
     ambiguities: list[str]
 
 
+class TargetPoints(Model):
+    graded_hours: int
+    minimum_points: int
+    attainable_points: int | None
+
+
 class GpaResult(Model):
     posted: GpaSnapshot
     projected: GpaSnapshot | None = None
@@ -71,6 +86,8 @@ class GpaResult(Model):
     target: float | None = None
     needed_average: float | None = None
     needed_cumulative_average: float | None = None
+    institutional_target: TargetPoints | None = None
+    cumulative_target: TargetPoints | None = None
     recheck_attempt_ids: list[str] = Field(default_factory=list)
     notes: list[str] = Field(default_factory=list)
     source: str = GRADING
@@ -86,6 +103,10 @@ def _totals(lines: list[GpaLine]) -> GpaTotals:
         gpa=hundredths / 100 if hours else None,
         display=f"{hundredths / 100:.2f}" if hours else None,
     )
+
+
+def _enrolled(row: Attempt) -> bool:
+    return row.resident and row.status != "planned" and row.grade not in NON_INSTRUCTION
 
 
 def _order(row: Attempt) -> tuple[int, str]:
@@ -143,7 +164,7 @@ def posted_gpa(rows: list[Attempt], as_of: Term | None = None) -> GpaSnapshot:
     ambiguities = []
     pending = set()
     for row in sorted(rows, key=_order):
-        if row.resident and row.status != "planned" and row.grade not in NON_INSTRUCTION:
+        if _enrolled(row):
             enrollments.add(term_number(row.term))
         if row.status == "in_progress":
             pending.add(row.key)
@@ -244,13 +265,85 @@ def posted_gpa(rows: list[Attempt], as_of: Term | None = None) -> GpaSnapshot:
     )
 
 
-def _needed(target: float, totals: GpaTotals, future_hours: int) -> float | None:
-    if not future_hours:
-        return None
-    retained_points = totals.quality_points - 4 * future_hours
+def _needed(
+    target: float, totals: GpaTotals, choices: list[tuple[int, list[int]]]
+) -> tuple[float | None, TargetPoints | None]:
+    hours = sum(h for h, _ in choices)
+    if not hours:
+        return None, None
+    retained = totals.quality_points - 4 * hours
     threshold = Fraction(ceil(Fraction(str(target)) * 100), 100)
-    required = threshold * totals.hours - retained_points
-    return max(0.0, float(required / future_hours))
+    required = max(Fraction(0), threshold * totals.hours - retained)
+    # Bit n means some combination of whole letter grades earns exactly n points.
+    possible = 1
+    for credits, scores in choices:
+        previous, possible = possible, 0
+        for score in scores:
+            possible |= previous << (score * credits)
+    minimum = ceil(required)
+    attainable = next((p for p in range(minimum, 4 * hours + 1) if possible & (1 << p)), None)
+    return float(required / hours), TargetPoints(
+        graded_hours=hours, minimum_points=minimum, attainable_points=attainable
+    )
+
+
+def _target_choices(rows: list[Attempt], future: list[Attempt], all_a: GpaSnapshot):
+    """Use only grades that keep the same attempts as the all-A projection."""
+    ids = {row.id for row in future}
+    groups = defaultdict(list)
+    enrolled = set()
+    for row in sorted(rows + future, key=_order):
+        if _enrolled(row):
+            enrolled.add(term_number(row.term))
+        if row.status == "completed":
+            groups[row.key].append(row)
+    institutional = []
+    cumulative = []
+    counted = {line.attempt_id: line for line in all_a.ledger}
+    for row in future:
+        line = counted[row.id]
+        if line.cumulative:
+            cumulative.append((row.credits, list(range(5))))
+        if not line.institutional:
+            continue
+        group = groups[row.key]
+        if len(group) == 1:
+            institutional.append((row.credits, list(range(5))))
+            continue
+        # Exactly one institutional winner per repeat group. Equal hypothetical
+        # grades on its KSU repeats leave the latest eligible attempt in place.
+        scores = []
+        for letter in "FDCBA":
+            trial = [
+                a.model_copy(update={"grade": letter})
+                if a.id in ids and a.resident and a.grade in POINTS
+                else a
+                for a in group
+            ]
+            if row.id not in _repeats(trial, enrolled, []):
+                scores.append(POINTS[letter])
+        institutional.append((row.credits, scores))
+    return institutional, cumulative
+
+
+def _progression(request: GpaRequest) -> set[str]:
+    end = max(
+        [row.term for row in request.projected] + ([request.as_of] if request.as_of else []),
+        key=term_number,
+    )
+    return {
+        rule.courses[0]
+        for rule in catalog(request.year).rules
+        if rule.operator == "course"
+        and rule.grade == "B"
+        and not any(
+            approval.kind == "progression"
+            and rule.courses[0] in approval.courses
+            and (not approval.rule or approval.rule == rule.id)
+            and approval.active(end)
+            for approval in request.approvals
+        )
+    }
 
 
 def compute_gpa(request: GpaRequest) -> GpaResult:
@@ -268,6 +361,7 @@ def compute_gpa(request: GpaRequest) -> GpaResult:
 
     scenario = []
     all_a = []
+    progression = _progression(request)
     for row in request.projected:
         grade = row.grade
         if grade is None and row.resident:
@@ -276,6 +370,12 @@ def compute_gpa(request: GpaRequest) -> GpaResult:
             )
         elif grade is None:
             result.notes.append(f"{row.course}: no external repeat grade assumed.")
+        elif grade == "C" and row.course in progression:
+            result.recheck_attempt_ids.append(row.id)
+            result.notes.append(
+                f"{row.course} has a published B minimum in {request.year}. "
+                "Confirm progression separately from permission to register."
+            )
         elif (grade in POINTS and POINTS[grade] < 2) or grade in {"U", "W", "WM", "W#"}:
             result.recheck_attempt_ids.append(row.id)
         assumed = row.model_copy(update={"status": "completed"}) if grade else row
@@ -288,19 +388,18 @@ def compute_gpa(request: GpaRequest) -> GpaResult:
     if result.recheck_attempt_ids:
         result.notes.append("Recheck degree credit and prerequisites for the listed grades.")
     if request.target is not None:
-        ids = {row.id for row in all_a}
-        lines = [line for line in result.all_a.ledger if line.attempt_id in ids]
-        hours = sum(line.credits for line in lines if line.institutional)
-        cumulative_hours = sum(line.credits for line in lines if line.cumulative)
-        result.needed_average = _needed(request.target, result.all_a.institutional, hours)
-        result.needed_cumulative_average = _needed(
-            request.target, result.all_a.cumulative, cumulative_hours
+        institutional, cumulative = _target_choices(rows, all_a, result.all_a)
+        result.needed_average, result.institutional_target = _needed(
+            request.target, result.all_a.institutional, institutional
+        )
+        result.needed_cumulative_average, result.cumulative_target = _needed(
+            request.target, result.all_a.cumulative, cumulative
         )
         result.notes.append(
             "The institutional average needed assumes the same repeat exclusions as the all-A "
             "estimate. Actual grades can change which attempts count."
         )
-        if not hours:
+        if not institutional:
             result.notes.append("No projected hours count toward institutional GPA.")
         elif result.needed_average is not None and result.needed_average > 4:
             result.notes.append("Even all A grades fall short of the institutional target.")

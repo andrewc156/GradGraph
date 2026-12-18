@@ -147,3 +147,67 @@ test("a failed current attempt and its retake stay separate in GPA and exports",
   expect(csv.text.match(/CS 4850/g)?.length).toBeGreaterThanOrEqual(2);
   await expect(page.locator(".advising-sheet")).toContainText("Spring 2031");
 });
+
+test("a GPA target uses whole grades and the selected catalog's progression rule", async ({
+  page,
+}) => {
+  const plan = {
+    format: "gradgraph.plan",
+    revision: 1,
+    timeline: {},
+    inputs: {
+      kind: "degree",
+      settings: { start: "Spring 2027" },
+      record: {
+        year: "2025-2026",
+        branch: "general",
+        as_of: "Fall 2026",
+        attempts: [
+          {
+            id: "previous",
+            course: "ENGL 1101",
+            credits: 3,
+            grade: "B",
+            term: "Fall 2026",
+          },
+          {
+            id: "next",
+            course: "CSE 1322",
+            credits: 3,
+            grade: "C",
+            term: "Spring 2027",
+            status: "planned",
+          },
+        ],
+      },
+    },
+  };
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open plan", exact: true }).click();
+  await page.getByLabel("Import plan JSON").setInputFiles({
+    name: "coursework.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(plan)),
+  });
+  page.once("dialog", (d) => d.accept());
+  await page.getByRole("button", { name: "Check and open plan" }).click();
+  await expect(page.getByText("3 / 120 applied")).toBeVisible();
+  await page.getByRole("button", { name: "GPA", exact: true }).click();
+  await page.getByLabel("Target GPA", { exact: true }).fill("3.10");
+  await expect(
+    page.getByText(/12 of 12 quality points across 3 graded credits/),
+  ).toHaveCount(2);
+  await expect(
+    page.getByText(/CSE 1322 has a published B minimum/),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Record", exact: true }).click();
+  await page.getByLabel("Catalog on record").selectOption("2026-2027");
+  await page.getByRole("button", { name: "GPA", exact: true }).click();
+  await page.getByLabel("Target GPA", { exact: true }).fill("3.10");
+  await expect(
+    page.getByText(/CSE 1322 has a published B minimum/),
+  ).toHaveCount(0);
+  await expect(
+    page.getByText(/12 of 12 quality points across 3 graded credits/),
+  ).toHaveCount(2);
+});

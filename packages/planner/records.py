@@ -215,6 +215,14 @@ class Approval(Model):
 Legislative = Literal["US history", "Georgia history", "US Constitution", "Georgia Constitution"]
 
 
+def validate_identities(rows: list[Attempt]):
+    if len({row.id for row in rows}) != len(rows):
+        raise ValueError("Every attempt needs a unique ID")
+    split = {row.course for row in rows if row.repeat_credit}
+    if any(row.course in split and not row.repeat_credit for row in rows):
+        raise ValueError("Identify the repeatable topic and evidence on every attempt")
+
+
 class Record(Model):
     attempts: list[Attempt] = Field(default_factory=list, max_length=300)
     approvals: list[Approval] = Field(default_factory=list, max_length=100)
@@ -222,9 +230,5 @@ class Record(Model):
 
     @model_validator(mode="after")
     def unique_ids(self) -> Self:
-        if len({row.id for row in self.attempts}) != len(self.attempts):
-            raise ValueError("Every attempt needs a unique ID")
-        split = {row.course for row in self.attempts if row.repeat_credit}
-        if any(row.course in split and not row.repeat_credit for row in self.attempts):
-            raise ValueError("Identify the repeatable topic and evidence on every attempt")
+        validate_identities(self.attempts)
         return self
