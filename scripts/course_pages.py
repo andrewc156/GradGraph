@@ -10,7 +10,7 @@ from packages.planner.course_pages import PageDirectory, PageEntry, load_pages, 
 from packages.planner.records import normalize_course
 from scripts.course_directory import BUSINESS_ONLY, HEADING, NON_STEM, extract, verify_grants
 from scripts.course_evidence import evidence, pages_of
-from scripts.topic_evidence import topic_rule
+from scripts.topic_evidence import repeat_rule
 
 
 def inspect(path: Path, year: str, code: str) -> PageEntry:
@@ -30,7 +30,7 @@ def inspect(path: Path, year: str, code: str) -> PageEntry:
     body = pages[0][header.end() :]
     # Catalog navigation follows a second copy of the course action toolbar.
     body = re.split(r"\n(?:Add to Portfolio|Print-Friendly Page|Add to My Favorites)\b", body, 1)[0]
-    grant = topic_rule(body)
+    grant = repeat_rule(code, row.hours, body)
     source.finding = (
         "Published title, hours and credit restrictions. Confirm enrollment separately."
     )

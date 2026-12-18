@@ -65,7 +65,22 @@ CLEARANCE = {
     ),
     "MUTC 2100": "Must be a fully admitted music major or minor; placement determined by proficiency test",
 }
-ECON_MATH = (1001, 1101, 1111, 1113, 1160, 1179, 1189, 1190, 1501, 2202, 2203, 2306, 2345, 3260)
+MATH_1001_OR_HIGHER = (
+    1001,
+    1101,
+    1111,
+    1113,
+    1160,
+    1179,
+    1189,
+    1190,
+    1501,
+    2202,
+    2203,
+    2306,
+    2345,
+    3260,
+)
 
 
 def expression(text: str, timing: str, floor: str) -> Routes:
@@ -150,8 +165,27 @@ def clause(code: str, timing: str, body: str) -> Routes:
             return one("standing.60")
         if code == "CSE 4983" and line == "Senior standing":
             return one("standing.90", "permission")
+        if code == "IS 3397" and line == (
+            "IS 3100 and approval of the Career and Internship Advisor (KSU Career Planning and Development)"
+        ):
+            return one("prior/C/IS 3100", "permission")
+        if code == "IS 3100" and line == (
+            '(Earned grade of "B" or higher in ACCT 2101, ACCT 2102, ECON 2105, ECON 2106 and IS 2200) '
+            "or (Admission to a Coles BBA program or a Coles Partner Student)"
+        ):
+            return one("permission") | one(
+                "prior/B/ACCT 2101",
+                "prior/B/ACCT 2102",
+                "prior/B/ECON 2105",
+                "prior/B/ECON 2106",
+                "prior/B/IS 2200",
+            )
+        if code == "IS 2200" and line == "ENGL 1101 and (MATH 1001 or higher)":
+            return frozenset(
+                frozenset({"prior/C/ENGL 1101", f"prior/C/MATH {n}"}) for n in MATH_1001_OR_HIGHER
+            )
         if code in {"ECON 2105", "ECON 2106"} and line == "MATH 1001 or higher":
-            return frozenset(frozenset({f"prior/C/MATH {n}"}) for n in ECON_MATH)
+            return frozenset(frozenset({f"prior/C/MATH {n}"}) for n in MATH_1001_OR_HIGHER)
 
     if code == "IT 3203":
         line = line.replace(" with 'C' or better", "").replace(" OR ", " or ")

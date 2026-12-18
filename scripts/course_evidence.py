@@ -23,9 +23,9 @@ from scripts.catalogs import SOURCES, Facts
 from scripts.import_catalog import TIMESTAMP, check_institution, check_publication
 
 HEADER = re.compile(
-    r"^([A-Z]{2,6})\s*([1-4]\d{3}[A-Z]?|09\d\d) *: *([^\n]{1,146}(?:\n[^\n]{1,125}){0,2}?)"
+    r"^([A-Z]{2,6})\s*([1-4]\d{3}[A-Z]?|09\d\d) *: *([^\n]{1,146}?(?:\n[^\n]{1,125}?){0,2}?)"
     r"\s+(?:[0-9-]+ Class Hours?\s+[0-9-]+ Laboratory Hours?\s+)?"
-    r"(?:variable\s+)?(\d+(?: *- *\d+)?)\s+Credit Hours?\b",
+    r"(?:variable\s+)?(\d+(?: *- *\d+| +or +\d+)?)\s+Credit Hours?\b",
     re.MULTILINE | re.IGNORECASE,
 )
 
@@ -83,12 +83,17 @@ def descriptions(text: str, codes: set[str], source: Source) -> dict[str, Course
             continue
         if code in found or re.search(r"[A-Z]{2,6}\s*[0-4]\d{3}[A-Z]?\s*:", title):
             raise ValueError(f"Ambiguous course heading for {code}")
-        limits = [int(value) for value in hours.split("-")]
-        if not 1 <= limits[0] <= limits[-1] <= 18:
+        if re.search(r"\b\d+\s*(?:or|to|[-,/])\s*$", title, re.IGNORECASE):
+            raise ValueError(f"Ambiguous credit options for {code}")
+        alternatives = " or " in hours.lower()
+        limits = [int(value) for value in hours.lower().split(" or " if alternatives else "-")]
+        if alternatives and not 0 <= limits[0] < limits[-1] <= 18:
+            raise ValueError(f"Unsupported credit options for {code}")
+        if not alternatives and not 1 <= limits[0] <= limits[-1] <= 18:
             raise ValueError(f"Unsupported credit range for {code}")
         found[code] = CourseEntry(
             title=" ".join(title.split()),
-            hours=list(range(limits[0], limits[-1] + 1)),
+            hours=limits if alternatives else list(range(limits[0], limits[-1] + 1)),
             page=bisect_right(ends, m.start()) + 1 if source.format == "PDF" else None,
             source_id=source.source_id,
         )

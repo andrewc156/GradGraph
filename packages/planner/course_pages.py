@@ -13,6 +13,9 @@ from .catalog import DATA, YEARS, Source, course_id
 from .records import CourseCode, Model, RepeatEvidence
 
 PAGES = DATA / "sources" / "course_hours"
+FIELD_EXPERIENCE = (
+    "Document an approved experience with 150 field hours for each three-credit award"
+)
 
 
 class PageEntry(Model):
@@ -27,7 +30,7 @@ class PageEntry(Model):
         if not self.repeat_condition:
             return None
         return RepeatEvidence(
-            hours=self.hours,
+            hours=[h for h in self.hours if h > 0],
             source_id=self.source.source_id,
             locator=f"{code} / Repeat credit",
             condition=self.repeat_condition,
@@ -67,7 +70,15 @@ class PageDirectory(Model):
                 or entry.hours != sorted(set(entry.hours))
                 or min(entry.hours) < 0
                 or max(entry.hours) > 18
-                or (entry.repeat_condition and 0 in entry.hours)
+                or (
+                    entry.repeat_condition
+                    and 0 in entry.hours
+                    and (
+                        code != "IS 3397"
+                        or entry.hours != [0, 3]
+                        or entry.repeat_condition != FIELD_EXPERIENCE
+                    )
+                )
             ):
                 raise ValueError(f"Check the source and credit values for {code} in {self.edition}")
             seen.add(identity)

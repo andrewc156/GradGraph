@@ -308,6 +308,8 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
         seen.add(row.id)
         if row.term not in terms:
             return ["Placement outside the planning horizon"]
+        if row.noncredit:
+            return ["A projected noncredit enrollment needs separate review"]
         if row.id in existing:
             if row.status != existing[row.id].status or projected_attempt(
                 req, existing[row.id]

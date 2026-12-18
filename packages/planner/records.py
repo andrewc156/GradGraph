@@ -201,7 +201,7 @@ class Attempt(Model):
         if self.approved and self.grade not in PASSING_NONLETTERS:
             raise ValueError("Grade approval applies only to passing non-letter credit")
         if self.repeatable and not self.topic:
-            raise ValueError("Identify the distinct repeatable topic")
+            raise ValueError("Identify the distinct repeatable topic or field experience")
         if self.repeatable and not self.repeat_credit:
             raise ValueError(
                 "This course and term lack a matching repeatable credit entry. "
@@ -494,8 +494,10 @@ def validate_identities(rows: list[Attempt], approvals: Sequence[Approval] = ())
     if len({row.id for row in rows}) != len(rows):
         raise ValueError("Every attempt needs a unique ID")
     split = {row.course for row in rows if row.repeat_credit}
-    if any(row.course in split and not row.repeat_credit for row in rows):
-        raise ValueError("Identify the repeatable topic and evidence on every attempt")
+    if any(row.course in split and not row.noncredit and not row.repeat_credit for row in rows):
+        raise ValueError(
+            "Identify the repeatable topic and evidence on every attempt that carries credit"
+        )
 
 
 class Record(Model):

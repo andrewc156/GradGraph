@@ -1,4 +1,4 @@
-"""Check uncapped distinct-topic credit grants in reviewed, local KSU PDFs."""
+"""Check uncapped repeat credit grants in reviewed, local KSU PDFs."""
 
 import argparse
 import json
@@ -9,6 +9,7 @@ from itertools import accumulate
 from pathlib import Path
 
 from packages.planner.catalog import YEARS, catalog
+from packages.planner.course_pages import FIELD_EXPERIENCE
 from packages.planner.directory import CreditDirectory, load_directory
 from packages.planner.records import REPEATS, RepeatEvidence
 from scripts.course_directory import HEADING, publication
@@ -75,6 +76,28 @@ def topic_rule(body: str) -> tuple[str, int] | None:
     return condition, body.lower().index("repeat", first.start())
 
 
+def repeat_rule(code: str, hours: list[int], body: str) -> tuple[str, int] | None:
+    if code != "IS 3397":
+        return topic_rule(body) if all(hours) else None
+    before, marker, note = body.partition("Notes:")
+    if (
+        hours != [0, 3]
+        or not marker
+        or re.search(
+            r"\b(?:repeat\w*|only once|up to|at most|maximum|limit(?:ed)?|no more than)\b",
+            before,
+            re.IGNORECASE,
+        )
+    ):
+        return None
+    if " ".join(note.split()) != (
+        "This course is repeatable for credit. If the student chooses to complete this course "
+        "for three credit hours, their experience must include 150 field hours."
+    ):
+        return None
+    return FIELD_EXPERIENCE, body.index("repeatable", len(before))
+
+
 def recover(text: str, directory: CreditDirectory) -> dict[str, RepeatEvidence]:
     manifest = directory.manifest
     pages = pages_of(text, manifest.source)[manifest.first - 1 : manifest.last]
@@ -90,7 +113,7 @@ def recover(text: str, directory: CreditDirectory) -> dict[str, RepeatEvidence]:
         end = headings[i + 1].start() if i + 1 < len(headings) else len(body)
         page = manifest.first + bisect_right(ends, heading.start())
         entry = directory.entries[code]
-        if page != entry.page or not all(entry.hours):
+        if page != entry.page:
             continue
         found[code].append((begin, body[begin:end]))
     results = {}
@@ -98,13 +121,14 @@ def recover(text: str, directory: CreditDirectory) -> dict[str, RepeatEvidence]:
         if len(fragments) != 1:
             continue
         offset, fragment = fragments[0]
-        rule = topic_rule(fragment)
+        hours = directory.entries[code].hours
+        rule = repeat_rule(code, hours, fragment)
         if not rule:
             continue
         condition, position = rule
         printed = manifest.first + bisect_right(ends, offset + position)
         results[code] = RepeatEvidence(
-            hours=directory.entries[code].hours,
+            hours=[h for h in hours if h > 0],
             source_id="courses." + manifest.source.edition,
             locator=f"{code} / Repeat credit / PDF p. {printed}",
             condition=condition,
@@ -126,8 +150,8 @@ def main():
             json.dump({key: item.model_dump() for key, item in found.items()}, file, indent=2)
             file.write("\n")
     elif found != REPEATS.get(args.year):
-        parser.error("Topic rules differ. Inspect a new --candidate before making changes.")
-    print(f"{args.year} · {len(found)} distinct-topic entries")
+        parser.error("Repeat rules differ. Inspect a new --candidate before making changes.")
+    print(f"{args.year} · {len(found)} repeat credit entries")
 
 
 if __name__ == "__main__":

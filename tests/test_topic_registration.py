@@ -29,7 +29,9 @@ def test_every_current_repeatable_topic_has_independent_enrollment_conditions():
     for code, policy in REPEATS["2026-2027"].items():
         entry = entries[code]
         assert entry.repeatable and entry.coverage == "current"
-        assert sorted({entry.credits, *entry.variable}) == policy.hours
+        assert sorted({entry.credits, *entry.variable} - {0}) == policy.hours
+        if 0 in entry.variable:
+            assert code == "IS 3397" and entry.variable == [0, 3]
 
 
 @pytest.mark.parametrize(
@@ -311,3 +313,66 @@ def test_existing_enrollments_do_not_require_a_new_repeat_override():
     assert accepted.validated and accepted.loads == {TERM: 5}
     assert all(a.attempt.status == "in_progress" for a in accepted.assignments)
     assert not check_plan(req, accepted.model_dump(mode="json"))
+
+
+def test_is_course_routes_preserve_english_math_and_each_of_the_five_b_minimums():
+    def prior(code):
+        return Attempt(
+            id=code.replace(" ", ""), course=code, term="Fall 2026", grade="B", credits=3
+        )
+
+    english, math = prior("ENGL 1101"), prior("MATH 1113")
+    assert enrollment_check("IS 2200", TERM, [english, math], []).qualified
+    for rows in [[english], [math], [english, math.model_copy(update={"grade": "D"})]]:
+        assert not enrollment_check("IS 2200", TERM, rows, []).qualified
+
+    foundation = [prior(c) for c in ["ACCT 2101", "ACCT 2102", "ECON 2105", "ECON 2106", "IS 2200"]]
+    assert enrollment_check("IS 3100", TERM, foundation, []).qualified
+    for row in foundation:
+        row.grade = "C"
+        assert not enrollment_check("IS 3100", TERM, foundation, []).qualified
+        row.grade = "B"
+    assert enrollment_check("IS 3100", TERM, [], [decision("IS 3100")]).qualified
+
+
+def test_field_experience_needs_prior_course_and_matching_advisor_clearance():
+    code = "IS 3397"
+    before = Attempt(id="before", course="IS 3100", term="Fall 2026", grade="C", credits=3)
+    approval = decision(code, "Project")
+    assert enrollment_check(code, TERM, [before], [approval], topic="Project").qualified
+    for rows, approvals in [
+        ([], [approval]),
+        ([before.model_copy(update={"term": TERM})], [approval]),
+        ([before.model_copy(update={"grade": "D"})], [approval]),
+        ([before], []),
+        ([before], [decision(code)]),
+        ([before], [decision(code, "Other project")]),
+    ]:
+        assert not enrollment_check(code, TERM, rows, approvals, topic="Project").qualified
+
+
+def test_solver_can_only_propose_the_credit_bearing_experience_and_replay_rejects_zero():
+    code = "IS 3397"
+    record = passing_record("2020-2021")
+    record.as_of = "Fall 2026"
+    record.attempts.append(
+        Attempt(id="before", course="IS 3100", term=record.as_of, grade="B", credits=3)
+    )
+    record.approvals.append(decision(code, "Project"))
+    req = PlanRequest(
+        record=record,
+        settings={
+            "start": TERM,
+            "terms": 1,
+            "requested": [code],
+            "assume_offered": [{"course": code, "term": TERM}],
+        },
+    )
+    solved = solve_plan(req, repairs=False)
+    assert solved.validated and len(solved.assignments) == 1
+    attempt = solved.assignments[0].attempt
+    assert attempt.course == code and attempt.topic == "Project" and attempt.credits == 3
+    plan = solved.model_dump(mode="json")
+    assert not check_plan(req, plan)
+    plan["assignments"][0]["attempt"]["credits"] = 0
+    assert any("noncredit" in issue for issue in check_plan(req, plan))

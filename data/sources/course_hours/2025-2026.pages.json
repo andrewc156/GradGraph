@@ -409,7 +409,7 @@
       },
       "business_only": false,
       "non_stem": false,
-      "repeat_condition": null
+      "repeat_condition": "Document an approved experience with 150 field hours for each three-credit award"
     },
     "ISA 3396": {
       "title": "Cooperative Study in Information Security and Assurance",
@@ -642,5 +642,5 @@
       "repeat_condition": null
     }
   },
-  "digest": "83260eb673842d15136f48ee50a02466bd0f37a700af4058761eb4e28028327c"
+  "digest": "fcfa9105a16b3322b37a23a0cf9798c538f1e134595b6b39359e4155488ecaa0"
 }

@@ -32,6 +32,8 @@ Use **0** for a published zero-hour option or an audited V with no hours. An emp
 
 For example, [ENGR 3398](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=988) uses audit hours and has no academic credit. [IS 3397](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=1184) allows zero or three credits. Use the amount on your transcript. A future noncredit commitment needs separate verification of enrollment and workload. The solver reports incomplete coverage for that case.
 
+For IS 3397 in 2023–24 through 2026–27, each three-credit award requires 150 field hours. Enter a different **Field experience** and a reference to its evidence for each approved award. Use the same label for a retake of the same experience. Leave separate credit unchecked on a zero-hour posting. For future enrollment, add a course permission with that same label in **Specific topic** and the Career and Internship Advisor’s approval. GradGraph also checks prior IS 3100. KSU confirms the fieldwork.
+
 ## Check possible K credit
 
 Audit and Plan show [possible K awards](../tests/test_k_credit.py) from posted coursework. Expand a question to see the course, the missing prerequisite and the policy. No question changes the credit totals, GPA, residence or registration checks. If KSU has posted an award, enter it as a separate attempt with grade K. Record which grade minimum it satisfies only when confirmed.

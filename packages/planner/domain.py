@@ -241,7 +241,7 @@ def domain(request: PlanRequest) -> Domain:
                     f"{code} has no current offering evidence. Ask which current course KSU accepts for {code}."
                 )
             continue
-        for hours in sorted({spec.credits, *spec.variable}):
+        for hours in sorted({spec.credits, *spec.variable} - {0}):
             base = "gg." + code.replace(" ", "") + "." + str(hours)
             for number, topic in enumerate(["", *sorted(topics[code].values())]):
                 key = f"{base}.t{number}" if topic else base

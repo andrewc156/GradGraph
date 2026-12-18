@@ -190,6 +190,7 @@ type FieldsProps = {
 function Fields({ row, courses, errors, update }: FieldsProps) {
   const code = normalizeCode(row.course);
   const repeat = repeatPolicy(code, row.term);
+  const experience = code === "IS 3397" && !!repeat;
   const listing = courses[code];
   const term = attemptSchema.shape.term.safeParse(row.term);
   const hours =
@@ -435,7 +436,9 @@ function Fields({ row, courses, errors, update }: FieldsProps) {
             {repeat.hours.length === 1 && repeat.hours[0] === 1
               ? "credit"
               : "credits"}{" "}
-            per attempt.{" "}
+            {experience
+              ? "for separate credit. A zero-hour enrollment records attendance only."
+              : "per attempt."}{" "}
             {repeat.url ? (
               <a href={repeat.url} target="_blank" rel="noreferrer">
                 {repeat.locator}
@@ -447,7 +450,7 @@ function Fields({ row, courses, errors, update }: FieldsProps) {
         )}
         <div className="record-extra">
           <label className="stack">
-            Topic
+            {experience ? "Field experience" : "Topic"}
             <input
               value={row.topic}
               aria-invalid={!!errors.topic}
@@ -469,9 +472,14 @@ function Fields({ row, courses, errors, update }: FieldsProps) {
             <input
               type="checkbox"
               checked={row.repeatable}
+              disabled={
+                experience && Number(row.credits) === 0 && !row.repeatable
+              }
               onChange={(e) => update({ repeatable: e.target.checked })}
             />
-            Separate credit for documented, distinct topics
+            {experience
+              ? "Separate credit for a distinct experience with 150 documented field hours"
+              : "Separate credit for documented, distinct topics"}
           </label>
           {(outside || courses[code]?.hours_year || row.credit_confirmed) && (
             <label>
@@ -595,7 +603,12 @@ function Attempts({
                         : "Not accepted by KSU"}
                   </strong>
                 )}
-                {row.topic && <div>Topic · {row.topic}</div>}
+                {row.topic && (
+                  <div>
+                    {row.course === "IS 3397" ? "Field experience" : "Topic"} ·{" "}
+                    {row.topic}
+                  </div>
+                )}
                 {row.evidence && <div>Evidence · {row.evidence}</div>}
                 {row.credit_confirmed && (
                   <div>Reported confirmation of course and hours</div>

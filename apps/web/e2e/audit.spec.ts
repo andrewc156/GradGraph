@@ -1177,3 +1177,42 @@ test("a higher 2020 math allocation flags the source disagreement only while use
   await expect(a2).toContainText("MATH 1113");
   await expect(a2).not.toContainText(question);
 });
+
+test("the two field experience credit choices preserve the original rule and separate awards", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New plan" }).click();
+  for (const [term, label, applied, url] of [
+    ["Spring 2026", "First project", 3, /catoid=79&coid=129382$/],
+    ["Fall 2026", "Second project", 5, /#page=1184$/],
+  ] as const) {
+    await page.getByRole("button", { name: "Add course" }).click();
+    const editor = page.locator(".record-compose");
+    await editor.getByLabel("Term", { exact: true }).fill(term);
+    await editor.getByLabel("Course code or title").fill("IS 3397");
+    const amount = editor.getByLabel("Credits", { exact: true });
+    await amount.fill("0");
+    await editor
+      .getByRole("combobox", { name: "Grade", exact: true })
+      .selectOption("A");
+    await editor.getByText("Topic, evidence and exceptions").click();
+    await expect(
+      editor.getByRole("link", { name: /IS 3397 .* Repeat credit/ }),
+    ).toHaveAttribute("href", url);
+    const separate = editor.getByLabel(
+      /Separate credit for a distinct experience with 150 documented field hours/,
+    );
+    await expect(separate).toBeDisabled();
+    await amount.fill("3");
+    await editor.getByLabel("Field experience", { exact: true }).fill(label);
+    await editor
+      .getByLabel("Evidence", { exact: true })
+      .fill("Synthetic 150-hour award");
+    await separate.check();
+    await page
+      .getByRole("button", { name: "Save course", exact: true })
+      .click();
+    await expect(page.getByText(applied + " / 120 applied")).toBeVisible();
+  }
+});

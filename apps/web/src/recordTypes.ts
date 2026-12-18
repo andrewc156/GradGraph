@@ -238,7 +238,12 @@ export const attemptSchema = z
         "Grade approval applies only to passing non-letter credit.",
       );
     if (row.repeatable && !row.topic)
-      issue("topic", "Enter the distinct repeatable topic.");
+      issue(
+        "topic",
+        row.course === "IS 3397"
+          ? "Identify the field experience."
+          : "Enter the distinct repeatable topic.",
+      );
     if (
       row.repeatable &&
       !repeatPolicy(row.course, row.term)?.hours.includes(row.credits)

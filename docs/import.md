@@ -171,7 +171,7 @@ uv run python -m scripts.course_pages 2025-2026 /tmp/extra --package /tmp/review
 
 Review each title, credit choice, directed study designation, business or STEM exclusion and repeat condition against the entire description. Set `source.review_state` to `checked` only for reviewed entries. Omit ambiguous entries. Packaging compares every fact and digest with its capture. Compare the changes with the old index, then place the reviewed file in [course_hours](../data/sources/course_hours). Keep the degree's named courses in its own directory.
 
-For each affirmative topic rule, use the same hours, source ID and condition in [repeatability.json](../data/sources/repeatability.json), with the locator `AMST 3740 / Repeat credit` for that example. Run `make rebuild` and `make catalogs` to check the correspondence and rebuild the form links and zero-hour options. The [page tests](../tests/test_course_pages.py) cover ambiguous notes, tampered facts and term-specific credit. Search covers only the captured courses. Unlisted entries still need confirmation.
+For each affirmative repeat rule, use the positive credit options, source ID and condition in [repeatability.json](../data/sources/repeatability.json), with the locator `AMST 3740 / Repeat credit` for that example. Run `make rebuild` and `make catalogs` to check the correspondence and rebuild the form links and zero-hour options. The [page tests](../tests/test_course_pages.py) cover ambiguous notes, tampered facts and term-specific credit. Search covers only the captured courses. Unlisted entries still need confirmation.
 
 ### Verify the eCore agreement
 
@@ -186,6 +186,8 @@ This replays the agreement for July 1, 2026 through June 30, 2027 and PDF pages 
 ## Verify distinct-topic credit
 
 The [topic ledger](registration.md#separate-credit-for-distinct-topics) applies to the academic year of the recorded attempt. For each attempt, check **Separate credit for documented, distinct topics**, enter the actual topic and reference the evidence for its content. A topic can grant credit only once. The identifier ignores case, whitespace differences and equivalent Unicode encodings. The recorded title stays intact. A different title alone cannot establish different course content.
+
+For [IS 3397](gpa.md#record-a-zero-hour-course), the identifier names a field experience. Only the three-credit option qualifies for separate credit. The verifier requires the full published condition for 150 field hours in that edition and checks the credit options independently.
 
 If you plan another attempt in a course already using this option, enter the proposed topic, term and evidence in **Record** as a planned attempt. A code alone cannot identify what you will study. A different topic can earn separate credit, while an ordinary retake of the same topic follows the repeat rules. Registration restrictions still apply.
 
@@ -213,7 +215,7 @@ Use the full [2026–27 KSU repository publication](https://soar.kennesaw.edu/en
 uv run python -m scripts.registration_evidence /tmp/catalog-2026.pdf --candidate
 ```
 
-The check reads the published clauses before each course description. It compares the title, hours, PDF locator when applicable and every sufficient combination of courses, grades and enrollment timing with the reviewed expression tree. It stops on unrecognized wording. No rule files change. The 2026–27 PDF matched 1,313 current entries and 1,605 routes after the separate §6.10 placement check, counting a course with no listed condition as one empty route. Thirty entries outside the current catalog are handled separately.
+The check reads the published clauses before each course description. It compares the title, hours, PDF locator when applicable and every sufficient combination of courses, grades and enrollment timing with the reviewed expression tree. It stops on unrecognized wording. No rule files change. The 2026–27 PDF matched 1,316 current entries and 1,622 routes after the separate §6.10 placement check, counting a course with no listed condition as one empty route. Thirty entries outside the current catalog are handled separately.
 
 To check math placement, the same PDF command also reads §6.10 on page 104. A change in the joint GPA and test conditions, earlier SAT column or eCore coverage stops the comparison. For the separate department examples, save [the guide](https://campus.kennesaw.edu/colleges-departments/csm/academics/mathematics/placement/index.php) as `math-placement.html` and [the score table](https://campus.kennesaw.edu/colleges-departments/csm/academics/mathematics/placement/interpret-results.php) as `math-results.html`. Include matching `.meta` files with the original URL, timestamp and SHA-256. Run `uv run python -m scripts.placement_evidence /tmp/placement` on the retained copies. A later capture needs a new review.
 

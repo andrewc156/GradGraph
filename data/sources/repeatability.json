@@ -1300,6 +1300,14 @@
       "locator": "CYBR 4490 / Repeat credit / PDF p. 792",
       "condition": "Document a different topic for each offering"
     },
+    "IS 3397": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2023-2024",
+      "locator": "IS 3397 / Repeat credit / PDF p. 1023",
+      "condition": "Document an approved experience with 150 field hours for each three-credit award"
+    },
     "ISD 3002": {
       "hours": [
         3
@@ -1484,6 +1492,14 @@
       "locator": "CYBR 4490 / Repeat credit / PDF p. 942",
       "condition": "Document a different topic for each offering"
     },
+    "IS 3397": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2024-2025",
+      "locator": "IS 3397 / Repeat credit / PDF p. 1243",
+      "condition": "Document an approved experience with 150 field hours for each three-credit award"
+    },
     "ISD 3002": {
       "hours": [
         3
@@ -1601,6 +1617,14 @@
       "source_id": "course.AMST4490.2025-2026",
       "locator": "AMST 4490 / Repeat credit",
       "condition": "Document entirely different content from the previous offering"
+    },
+    "IS 3397": {
+      "hours": [
+        3
+      ],
+      "source_id": "course.IS3397.2025-2026",
+      "locator": "IS 3397 / Repeat credit",
+      "condition": "Document an approved experience with 150 field hours for each three-credit award"
     }
   },
   "2026-2027": {
@@ -1653,6 +1677,14 @@
       "source_id": "courses.2026-2027",
       "locator": "CYBR 4490 / Repeat credit / PDF p. 873",
       "condition": "Document a different topic for each offering"
+    },
+    "IS 3397": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2026-2027",
+      "locator": "IS 3397 / Repeat credit / PDF p. 1184",
+      "condition": "Document an approved experience with 150 field hours for each three-credit award"
     },
     "ISD 3002": {
       "hours": [

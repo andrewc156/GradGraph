@@ -244,6 +244,8 @@ function ApprovalForm({
                   and evidence of its prerequisite clearance. A major, minor or
                   standing restriction still applies. For CYBR 4490, document
                   the Cybersecurity major and clearance for the specific topic.
+                  For IS 3397, put the field experience in Specific topic and
+                  document the Career and Internship Advisor’s approval.
                 </small>
                 {field("crn", "Section CRN (optional)", "12345")}
                 <label className="stack">

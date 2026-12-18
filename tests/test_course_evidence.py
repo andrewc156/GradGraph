@@ -367,3 +367,26 @@ def test_usg_council_pdf_cannot_impersonate_a_ksu_publication(change):
         item["url"] = s.url + "?next=other"
     with pytest.raises(ValueError):
         Source.model_validate(item)
+
+
+@pytest.mark.parametrize(
+    "amount,options", [("0 or 3", [0, 3]), ("1 OR 4", [1, 4]), ("1-4", [1, 2, 3, 4])]
+)
+@pytest.mark.parametrize("separator", ["\n", " "])
+def test_a_discrete_credit_choice_cannot_leak_into_the_title_or_become_a_range(
+    amount, options, separator
+):
+    source = next(iter(facts("2024-2025").course_details.sources.values()))
+    page = (
+        "Kennesaw State University\n2024-2025 Undergraduate Catalog\n"
+        f"IS 3397: Experiential Learning in\nInformation Systems{separator}{amount} Credit Hours\n"
+    )
+    row = descriptions(page, {"IS 3397"}, source)["IS 3397"]
+    assert row.title == "Experiential Learning in Information Systems"
+    assert row.hours == options
+    for invalid in ("3 or 3", "5 or 3", "0 or 19"):
+        with pytest.raises(ValueError, match="Unsupported credit options"):
+            descriptions(page.replace(amount, invalid), {"IS 3397"}, source)
+    for unreviewed in ("0 or 3 or 6", "1 to 5", "0, 3", "1-3 or 5"):
+        with pytest.raises(ValueError, match="Ambiguous credit options"):
+            descriptions(page.replace(amount, unreviewed), {"IS 3397"}, source)

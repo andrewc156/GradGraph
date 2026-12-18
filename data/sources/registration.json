@@ -25905,6 +25905,86 @@
       "source_id": "catalog26",
       "locator": "IHS 4445 / PDF p. 1170"
     },
+    "IS 2200": {
+      "code": "IS 2200",
+      "id": "registration.2026-27.IS2200",
+      "title": "Information Systems and Communication",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "ENGL 1101"
+          },
+          {
+            "operator": "any_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "MATH 1001"
+              },
+              {
+                "operator": "prior",
+                "course": "MATH 1101"
+              },
+              {
+                "operator": "prior",
+                "course": "MATH 1111"
+              },
+              {
+                "operator": "prior",
+                "course": "MATH 1113"
+              },
+              {
+                "operator": "prior",
+                "course": "MATH 1160"
+              },
+              {
+                "operator": "prior",
+                "course": "MATH 1179"
+              },
+              {
+                "operator": "prior",
+                "course": "MATH 1189"
+              },
+              {
+                "operator": "prior",
+                "course": "MATH 1190"
+              },
+              {
+                "operator": "prior",
+                "course": "MATH 1501"
+              },
+              {
+                "operator": "prior",
+                "course": "MATH 2202"
+              },
+              {
+                "operator": "prior",
+                "course": "MATH 2203"
+              },
+              {
+                "operator": "prior",
+                "course": "MATH 2306"
+              },
+              {
+                "operator": "prior",
+                "course": "MATH 2345"
+              },
+              {
+                "operator": "prior",
+                "course": "MATH 3260"
+              }
+            ]
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "IS 2200 / PDF p. 1181",
+      "note": "The catalog says MATH 1001 or higher. Confirm other mathematics equivalents with advising."
+    },
     "IS 3020": {
       "code": "IS 3020",
       "id": "registration.2026-27.IS3020",
@@ -25918,6 +25998,54 @@
       "source_id": "catalog26",
       "locator": "IS 3020 / PDF p. 1181"
     },
+    "IS 3100": {
+      "code": "IS 3100",
+      "id": "registration.2026-27.IS3100",
+      "title": "Information Systems Management",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "all_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "ACCT 2101",
+                "minimum_grade": "B"
+              },
+              {
+                "operator": "prior",
+                "course": "ACCT 2102",
+                "minimum_grade": "B"
+              },
+              {
+                "operator": "prior",
+                "course": "ECON 2105",
+                "minimum_grade": "B"
+              },
+              {
+                "operator": "prior",
+                "course": "ECON 2106",
+                "minimum_grade": "B"
+              },
+              {
+                "operator": "prior",
+                "course": "IS 2200",
+                "minimum_grade": "B"
+              }
+            ]
+          },
+          {
+            "operator": "permission",
+            "note": "Document admission to a Coles BBA program or Coles Partner Student status"
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "IS 3100 / PDF p. 1183"
+    },
     "IS 3280": {
       "code": "IS 3280",
       "id": "registration.2026-27.IS3280",
@@ -25930,6 +26058,36 @@
       "coverage": "current",
       "source_id": "catalog26",
       "locator": "IS 3280 / PDF p. 1183"
+    },
+    "IS 3397": {
+      "code": "IS 3397",
+      "id": "registration.2026-27.IS3397",
+      "title": "Experiential Learning in Information Systems",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "IS 3100"
+          },
+          {
+            "operator": "permission",
+            "note": "Document Career and Internship Advisor approval for this field experience"
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "IS 3397 / PDF p. 1184",
+      "permission": true,
+      "topic_specific": true,
+      "repeatable": true,
+      "variable": [
+        0,
+        3
+      ],
+      "note": "Three credits require 150 field hours. Record a distinct approved experience for each award. KSU also lists a zero-credit option, which needs separate workload review."
     },
     "IS 3815": {
       "code": "IS 3815",
@@ -34497,5 +34655,5 @@
       "locator": "WRIT 4130 / PDF p. 1577"
     }
   },
-  "version": "7204252ea95e7f20"
+  "version": "a44af28fd2dcac4f"
 }

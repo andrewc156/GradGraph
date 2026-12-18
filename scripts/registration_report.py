@@ -326,7 +326,7 @@ def report() -> str:
         REPEATS.get(CURRENT, {})
     ):
         raise ValueError(
-            "Verify the current distinct-topic entries and their enrollment rules together"
+            "Verify the current repeat credit entries and their enrollment rules together"
         )
     credit_pairs = [
         tuple(sorted(pair))
@@ -531,8 +531,9 @@ def report() -> str:
             "",
             (
                 "This [reviewed subset](../data/sources/repeatability.json) covers uncapped credit for "
-                "different course content. Record the topic and supporting evidence on every attempt. "
-                "Repeating the same topic retains one credit identity. Separate rules govern permission to "
+                "different course content and the three-credit option for IS 3397. Record the topic or "
+                "field experience and supporting evidence on every credit-bearing attempt. "
+                "Repeating the same item retains one credit identity. Separate rules govern permission to "
                 "enroll. Confirm capped repeats, additional approvals and unlisted cases with KSU."
             ),
             "",

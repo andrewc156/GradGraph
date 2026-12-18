@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { draft, importRows, readCSV, review, template } from "./recordImport";
-import { attemptSchema, zeroOption } from "./recordTypes";
+import { attemptSchema, repeatPolicy, zeroOption } from "./recordTypes";
 
 const courses = {
   "CSE 1321": { code: "CSE 1321", title: "Programming I", credits: 3 },
@@ -369,3 +369,43 @@ test("a manual credit confirmation needs evidence and stays separate from accept
     approved: false,
   });
 });
+
+test.each([2023, 2024, 2025, 2026])(
+  "IS 3397 requires evidence of each separate three-credit award in %i",
+  (year) => {
+    const posted = {
+      id: "study",
+      course: "IS 3397",
+      term: "Fall " + year,
+      grade: "A",
+      credits: 3,
+      topic: "Project",
+      repeatable: true,
+      evidence: "150 hours confirmed",
+    };
+    const rule = repeatPolicy(posted.course, posted.term);
+    expect(rule?.hours).toEqual([3]);
+    expect(rule?.condition).toContain("150 field hours");
+    expect(attemptSchema.safeParse(posted).success).toBe(true);
+    for (const change of [
+      { term: "Fall 2022" },
+      { credits: 0 },
+      { credits: 1 },
+      { credits: 2 },
+      { topic: "" },
+      { evidence: "" },
+    ])
+      expect(attemptSchema.safeParse({ ...posted, ...change }).success).toBe(
+        false,
+      );
+    expect(
+      attemptSchema.safeParse({
+        ...posted,
+        repeatable: false,
+        credits: 0,
+        topic: "",
+        evidence: "",
+      }).success,
+    ).toBe(true);
+  },
+);

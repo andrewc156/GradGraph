@@ -23,6 +23,15 @@ from scripts.registration_evidence import compare, modeled, printed
         ("CSE 3801", "Prerequisite: (CSE 1322 and CSE 1322L) or IT 3123 (may take concurrently)"),
         ("PHYS 1111L", "Corequisite: PHYS 1111"),
         ("ECON 2105", "Prerequisite: MATH 1001 or higher"),
+        ("IS 2200", "Prerequisite: ENGL 1101 and (MATH 1001 or higher)"),
+        (
+            "IS 3100",
+            'Prerequisite: (Earned grade of "B" or higher in ACCT 2101, ACCT 2102, ECON 2105, ECON 2106 and IS 2200) or (Admission to a Coles BBA program or a Coles Partner Student)',
+        ),
+        (
+            "IS 3397",
+            "Prerequisite: IS 3100 and approval of the Career and Internship Advisor (KSU Career Planning and Development).",
+        ),
         ("HIST 2111", ""),
         ("SWE 3623", "Prerequisite: (SWE 3313 and (CSE 2300 or MATH 2345)) or CPE 3000"),
         ("SWE 4723", "Prerequisite: SWE 3313 or instructor permission."),

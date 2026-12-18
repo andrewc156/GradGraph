@@ -101,8 +101,42 @@ def test_every_pdf_topic_grant_has_verified_amounts_and_a_locator():
         years += 1
         for code, policy in courses.items():
             entry = directory.entries[code]
-            assert policy.hours == entry.hours
+            assert policy.hours == [n for n in entry.hours if n > 0]
+            if 0 in entry.hours:
+                assert code == "IS 3397" and entry.hours == [0, 3]
             assert policy.source_id == f"courses.{year}"
             assert policy.locator.startswith(code + " / ")
             assert int(policy.locator.split()[-1]) in {entry.page, entry.page + 1}
     assert years >= 9
+
+
+@pytest.mark.parametrize("start", [2023, 2024, 2025, 2026])
+def test_is_field_experiences_are_credited_once_each_and_zero_hours_only_show_attendance(start):
+    code = "IS 3397"
+    fall = f"Fall {start}"
+    spring = f"Spring {start + 1}"
+    summer = f"Summer {start + 1}"
+    rule = REPEATS[f"{start}-{start + 1}"][code]
+    assert "150 field hours" in rule.condition and rule.hours == [3]
+    first = row(code, "Project 1", term=fall, grade="C", evidence="First approved 150 field hours")
+    second = row(code, "Project 2", term=summer, evidence="Second approved 150 field hours")
+    zero = Attempt(id="ungraded", course=code, term=spring, credits=0, grade="A")
+    assert zero.shows_enrollment and not zero.earned
+    for attempts in [[first, zero, second], [second, first, zero]]:
+        view = audit(AuditRequest(attempts=attempts, as_of=summer))
+        assert view.posted.validated and view.posted.earned == view.posted.resident == 6
+        assert view.posted.applied == 5
+        snap = compute_gpa(GpaRequest(attempts=attempts)).posted
+        assert snap.institutional.display == "3.00" and snap.institutional.hours == 6
+    second.topic = " PROJECT   1 "
+    snap = compute_gpa(GpaRequest(attempts=[first, second])).posted
+    assert snap.earned_hours == 3 and snap.institutional.display == "4.00"
+    for amount in [0, 1, 2, 4]:
+        with pytest.raises(ValidationError):
+            row(code, "New project", term=fall, hours=amount)
+    with pytest.raises(ValidationError):
+        row(code, "New project", term=fall, evidence="")
+    with pytest.raises(ValidationError):
+        row(code, "New project", term="Fall 2022")
+    with pytest.raises(ValidationError):
+        GpaRequest(attempts=[first, second.model_copy(update={"repeatable": False})])
