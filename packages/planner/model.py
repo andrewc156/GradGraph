@@ -121,10 +121,12 @@ class PlanningModel:
                 model.add(present == 1)
         for slots in by_identity.values():
             model.add_at_most_one(slots)
-        for slots in term_codes.values():
-            model.add_at_most_one(slots)
+        for (code, i), slots in term_codes.items():
+            # Only pre-checked, fixed topics may share a code and semester.
+            if sum(r.term == terms[i] and r.repeat_credit for r in fixed[code]) < 2:
+                model.add_at_most_one(slots)
         for course, term in prefs.pins.items():
-            model.add(sum(term_codes[course, terms.index(term)]) == 1).only_enforce_if(
+            model.add(sum(term_codes[course, terms.index(term)]) >= 1).only_enforce_if(
                 self.assumption(f"Keep {course} in {term}")
             )
         for course in prefs.requested:

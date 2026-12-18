@@ -106,7 +106,7 @@ def _check_sections(
     week: Week,
     rows: list[Attempt],
     passed: set[str],
-    unlisted: set[tuple[str, str]],
+    unlisted: set[str],
 ) -> list[str]:
     settings = req.settings
     term = week.term
@@ -116,8 +116,7 @@ def _check_sections(
     required = [
         row
         for row in rows
-        if row.resident
-        and (strict or (row.course in scheduled and (term, row.course) not in unlisted))
+        if row.resident and (strict or (row.course in scheduled and row.id not in unlisted))
     ]
     if Counter(row.course for row in required) != Counter(s.course for s in week.sections):
         return ["Section coverage does not match selected attempts"]
@@ -192,7 +191,7 @@ def check_weeks(
     attempts: list[Attempt],
     weeks: list[Week],
     *,
-    unlisted: set[tuple[str, str]] | None = None,
+    unlisted: set[str] | None = None,
 ) -> list[str]:
     """Check one week per term against selected future attempts and the original request."""
     settings = req.settings

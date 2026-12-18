@@ -120,6 +120,17 @@ def semester_review(book):
         ),
         "",
         (
+            "The [Registrar's duplicate course rule](https://campus.kennesaw.edu/current-students/registrar/registration/registration-errors.php) "
+            "applies even when two topics can earn separate credit. For two sections of the same course in "
+            "one term, enter each topic on its own record with evidence of different content. "
+            "Add **Repeat permission** for each additional planned topic using that one code, topic "
+            "and semester in both term fields. A pending decision does not clear registration. "
+            "Already registered topics can be marked in progress. "
+            "[Topic checks](../tests/test_topic_registration.py) also enforce the grade, permission, "
+            "credit amount and meeting schedule of each section. One CRN per course may be locked."
+        ),
+        "",
+        (
             "Under the [Registrar's campus rule](https://campus.kennesaw.edu/current-students/registrar/registration/registration-errors.php), "
             "students registered as Online Learners can take only fully online sections. "
             "Select that official status in **Offerings and solver**. A preferred format alone cannot change it. "

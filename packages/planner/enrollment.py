@@ -275,6 +275,21 @@ def permitted(
     )
 
 
+def topic_override(approvals: list[Approval], course: str, term: str, topic: str) -> int | None:
+    """Resolve a repeat override for one additional registration in the same semester."""
+    for i, decision in enumerate(approvals, 1):
+        if (
+            decision.kind == "repeat"
+            and decision.courses == [course]
+            and decision.start == term == decision.until
+            and decision.topic
+            and decision.topic.casefold() == topic.casefold()
+            and decision.active(term)
+        ):
+            return i
+    return None
+
+
 def gpa_bases(
     entry: Registration, term: str, topic: str, decisions: list[Approval]
 ) -> tuple[list[GpaBasis], list[int]]:
@@ -661,6 +676,19 @@ def enrollment_check(
             notes.append("Check repeat exclusions and the GPA used for this registration with KSU.")
     book = rulebook()
     supplemental = [book.sources[key] for key in entry.supplemental]
+    if (
+        topic
+        and sum(
+            r.course == course and r.term == term and r.resident and r.repeat_credit for r in rows
+        )
+        > 1
+    ):
+        supplemental.append(book.sources["registration.duplicate"])
+        if override := topic_override(approvals, course, term, topic):
+            proof.clearances.append(override)
+            notes.append(
+                f"Department repeat override {override} covers this additional topic in {term}."
+            )
     if online_learner or entry.campus_restriction:
         supplemental.append(book.sources["registration.campus"])
     semester_term = (

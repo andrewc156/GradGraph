@@ -32,6 +32,7 @@ from .planning_data import (
     projected_attempt,
     projected_checks,
     projected_record,
+    simultaneous_issues,
     versions,
 )
 from .records import POINTS, duplicate_codes, term_number
@@ -75,7 +76,7 @@ def _metrics(req: PlanRequest, plan: PlanResult, unlisted: int):
                 )
             )
     conditional = {
-        (s.course, s.term)
+        (s.course, s.term, s.crn)
         for week in plan.weeks
         for s in week.sections
         if s.status != "open" or not s.timing_known
@@ -93,7 +94,7 @@ def _metrics(req: PlanRequest, plan: PlanResult, unlisted: int):
             item.offering.state in {"unknown", "assumed"}
             or item.enrollment.coverage != "current"
             or item.enrollment.advising_caution
-            or (item.attempt.course, item.attempt.term) in conditional
+            or (item.attempt.course, item.attempt.term, item.crn) in conditional
             for item in plan.assignments
         ),
         "repeated_hours": sum(
@@ -277,7 +278,7 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
     terms = prefs.calendar
     if term_number(prefs.start) < term_number(FIRST_TERM):
         return [PAST_REGISTRATION]
-    if issues := commitment_issues(req.record.attempts, prefs):
+    if issues := commitment_issues(req.record.attempts, prefs) + simultaneous_issues(req):
         return issues
     if plan.status not in {"optimal", "feasible"} or not plan.audit or not plan.audit.complete:
         return ["No complete recommendation to verify"]
@@ -292,7 +293,9 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
     study = Counter()
     course_terms = defaultdict(list)
     for row in future:
-        if row.id in seen or (row.course, row.term) in slots:
+        if row.id in seen or (
+            (row.course, row.term) in slots and (row.id not in existing or not row.repeat_credit)
+        ):
             return ["Duplicate attempt or course in one term"]
         slots.add((row.course, row.term))
         seen.add(row.id)
@@ -386,10 +389,10 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
         if s.status != "canceled"
     }
     unlisted = {
-        (a.attempt.term, a.attempt.course)
+        a.attempt.id
         for a in plan.assignments
-        if a.attempt.resident and a.crn is None
-    } & listings
+        if a.attempt.resident and a.crn is None and (a.attempt.term, a.attempt.course) in listings
+    }
     errors.extend(check_weeks(req, future, plan.weeks, unlisted=unlisted))
     projected = projected_record(req, future, finish=plan.finish)
     if finish > last:
@@ -408,7 +411,7 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
             for source in unit.input_ids:
                 ledger[source].add(p.rule.id)
     degree = catalog(req.record.year)
-    sections = {(s.course, s.term): s for w in plan.weeks for s in w.sections}
+    sections = {(s.course, s.term, s.topic.casefold()): s for w in plan.weeks for s in w.sections}
     for item in plan.assignments:
         row = item.attempt
         if set(item.requirements) != ledger[row.id]:
@@ -480,7 +483,7 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
             or item.offering != available
         ):
             errors.append("Unsupported offering")
-        section = sections.get((row.course, row.term))
+        section = sections.get((row.course, row.term, row.topic.casefold()))
         if item.crn != (section.crn if section else None):
             errors.append("Section identifier mismatch")
         if item.section_approval != section_approval(req.record.approvals, section, entry.id):

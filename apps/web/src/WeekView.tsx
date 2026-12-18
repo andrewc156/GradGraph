@@ -296,17 +296,23 @@ function SectionChoice({
   const { course, term, crn } = section;
   const [choice, setChoice] = useState(crn);
   const options =
-    snapshot?.sections?.filter((s) => s.course === course && s.term === term) ??
-    [];
+    snapshot?.sections?.filter(
+      (s) =>
+        s.course === course &&
+        s.term === term &&
+        (s.topic ?? "").toLowerCase() === (section.topic ?? "").toLowerCase(),
+    ) ?? [];
   const selected = options.find((s) => s.crn === choice) ?? section;
   const locked = settings.section_locks[course];
+  const thisSectionLocked = settings.pins[course] === term && locked === crn;
   const next = lockSection(settings, selected);
   const issue = lockIssue(selected, next);
   return (
     <div className="week-entry">
       <div className="week-info">
         <h3>
-          {course} · CRN {crn} {locked && <span className="tag">Locked</span>}
+          {course} · CRN {crn}{" "}
+          {thisSectionLocked && <span className="tag">Locked</span>}
         </h3>
         <SectionInfo section={section} />
       </div>
@@ -314,6 +320,7 @@ function SectionChoice({
         <div className="week-info">
           <label>
             CRN for {course}
+            {section.topic && " · " + section.topic}
             <select
               value={selected.crn}
               onChange={(e) => setChoice(e.target.value)}
@@ -328,22 +335,30 @@ function SectionChoice({
           </label>
           {selected.crn !== crn && <SectionInfo section={selected} />}
           {issue && <small>{issue}</small>}
-          {!issue && selected.crn !== locked && (
-            <>
-              <small>
-                Pins {course} to {term}.
-              </small>
-              <button
-                type="button"
-                className="dark-btn"
-                onClick={() => onChange(next)}
-              >
-                {locked ? "Change lock to" : "Lock"} {selected.crn} and
-                recompute
-              </button>
-            </>
-          )}
-          {locked && (
+          {!issue &&
+            (selected.crn !== locked || settings.pins[course] !== term) && (
+              <>
+                <small>
+                  Pins {course} to {term}.{" "}
+                  {locked &&
+                    !thisSectionLocked &&
+                    "This replaces the lock on " +
+                      locked +
+                      " in " +
+                      settings.pins[course] +
+                      "."}
+                </small>
+                <button
+                  type="button"
+                  className="dark-btn"
+                  onClick={() => onChange(next)}
+                >
+                  {locked ? "Change lock to" : "Lock"} {selected.crn} and
+                  recompute
+                </button>
+              </>
+            )}
+          {thisSectionLocked && (
             <>
               <button
                 type="button"
@@ -409,14 +424,18 @@ export function WeekView({ plan, settings, snapshot, onChange }: Props) {
           <b>Partial schedule. Check these courses against work and travel.</b>
           {missing.map(({ attempt, offering }) => (
             <div key={attempt.id}>
-              {attempt.course} ·{" "}
+              {attempt.course}
+              {attempt.topic && " · " + attempt.topic} ·{" "}
               {attempt.origin === "transfer"
                 ? "Transfer · Check outside schedule"
                 : offering.state.replace("_", " ") + " · No verified section"}
             </div>
           ))}
           {incomplete.map((s) => (
-            <div key={s.crn}>{s.course} · Time or location TBA</div>
+            <div key={s.crn}>
+              {s.course}
+              {s.topic && " · " + s.topic} · Time or location TBA
+            </div>
           ))}
         </div>
       )}

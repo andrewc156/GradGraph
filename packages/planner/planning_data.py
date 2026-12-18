@@ -2,7 +2,7 @@
 
 import hashlib
 import json
-from collections import Counter
+from collections import Counter, defaultdict
 from collections.abc import Sequence
 from functools import cache
 from pathlib import Path
@@ -12,7 +12,7 @@ import ortools
 from .audit_types import AuditRequest
 from .catalog import YEARS, UnavailableCatalog, catalog, policy_sources
 from .directory import course_directory, instruction_year
-from .enrollment import rulebook
+from .enrollment import rulebook, topic_override
 from .gpa import posted_gpa
 from .graduation import graduation_checks
 from .offerings import availability, version
@@ -178,6 +178,39 @@ def projected_record(
 def earned_rows(rows: list[Attempt], approvals: Sequence[Approval] = ()) -> list[Attempt]:
     ids = {r.attempt_id for r in posted_gpa(rows, approvals=approvals).ledger if r.earned_hours}
     return [a for a in rows if a.id in ids]
+
+
+def simultaneous_issues(req: PlanRequest) -> list[str]:
+    """DUPL CRSE applies even when different topics can both earn credit."""
+    groups = defaultdict(list)
+    terms = set(req.settings.calendar)
+    for row in req.record.attempts:
+        if row.status != "completed" and row.term in terms:
+            groups[row.course, row.term].append(row)
+    issues = []
+    for (code, term), rows in groups.items():
+        if len(rows) < 2:
+            continue
+        if not all(r.resident and r.repeat_credit for r in rows) or len(
+            {r.key for r in rows}
+        ) != len(rows):
+            issues.append(
+                f"{code} appears twice or more in {term}. Check the entries. "
+                "Only distinct, documented KSU topics can be planned together."
+            )
+            continue
+        planned = [r for r in rows if r.status == "planned"]
+        uncovered = sum(
+            topic_override(req.record.approvals, code, term, r.topic) is None for r in planned
+        )
+        # A section already in progress occupies the first, ordinary registration.
+        if uncovered > int(len(planned) == len(rows)):
+            issues.append(
+                f"{code} in {term} needs a department repeat override for each additional topic. "
+                "Use Repeat permission with one course, the specific topic and this term "
+                "as both first and last term. Confirm separate credit for each topic."
+            )
+    return issues
 
 
 def attempts_so_far(rows: list[Attempt], course: str) -> int:

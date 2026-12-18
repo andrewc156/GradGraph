@@ -14,7 +14,14 @@ from .model import PlanningModel
 from .optimize import Search, concrete, conflict_set, optimize, realize
 from .outcome import Placement, PlanResult, Repair
 from .plan_check import check_plan, extra_reasons
-from .planning_data import offering, prior_cutoff, projected_checks, projected_record, versions
+from .planning_data import (
+    offering,
+    prior_cutoff,
+    projected_checks,
+    projected_record,
+    simultaneous_issues,
+    versions,
+)
 from .records import term_number
 from .scenario import PlanRequest, credit_limit, load_notes
 
@@ -101,7 +108,7 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
     prefs = req.settings
     terms = prefs.calendar
     weeks = [w.read(solver) for w in instance.sections.weeks]
-    selected = {(s.term, s.course): s for w in weeks for s in w.sections}
+    selected = {(s.term, s.course, s.topic.casefold()): s for w in weeks for s in w.sections}
     existing = {r.id: r for r in req.record.attempts}
     rows = []
     for opt in data.options:
@@ -125,7 +132,7 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
     assignments = []
     used = defaultdict(list)
     for i, row, opt in rows:
-        section = selected.get((row.term, row.course))
+        section = selected.get((row.term, row.course, row.topic.casefold()))
         if row.resident:
             available = offering(req, row.course, row.term, without_section=section is None)
             proof = enrollment_check(
@@ -457,6 +464,7 @@ def solve_plan(request: PlanRequest, *, repairs: bool = True) -> PlanResult:
     start = perf_counter()
     stop = start + request.settings.time_limit
     conflicts = commitment_issues(request.record.attempts, request.settings)
+    conflicts.extend(simultaneous_issues(request))
     if term_number(request.settings.start) < term_number(FIRST_TERM):
         conflicts.append(PAST_REGISTRATION)
     if conflicts:

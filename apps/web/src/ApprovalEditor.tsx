@@ -226,6 +226,14 @@ function ApprovalForm({
                 only if the decision has no such restriction.
               </small>
             )}
+            {kind === "repeat" && (
+              <small>
+                For two special topics under the same code, confirm distinct
+                credit on each attempt in Record. Document the department repeat
+                override for each additional topic here. Enter that topic, one
+                course code and the same semester in both term fields.
+              </small>
+            )}
             {kind === "permission" && (
               <>
                 <small>

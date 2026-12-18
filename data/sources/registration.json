@@ -3627,6 +3627,19 @@
       "review_state": "conflict",
       "format": "HTML",
       "finding": "For SWE 4633, Owl Express lists CS 3304 at C while the catalog requires CS 3305. Ask Software Engineering which Data Structures credit will clear registration. A degree substitution is a separate decision. EXXX Y is not treated as course credit or permission."
+    },
+    "registration.duplicate": {
+      "source_id": "registration.duplicate",
+      "url": "https://campus.kennesaw.edu/current-students/registrar/registration/registration-errors.php",
+      "edition": "2026-2027",
+      "locator": "KSU Registrar / Registration errors / DUPL CRSE With SEC-XXXXX",
+      "retrieved_at": "2026-12-18T09:43:55.343832+00:00",
+      "content_hash": "58724a8809a392f281b873744ab905df6ce1e828722b4662c1469afe639ce125",
+      "effective_from": "Not stated",
+      "effective_until": "Not stated",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Registering twice under one subject and number can trigger a duplicate course error. Contact the department for a repeat override for separate special topics."
     }
   },
   "courses": {
@@ -26318,5 +26331,5 @@
       "locator": "WRIT 4130 / PDF p. 1577"
     }
   },
-  "version": "7776b257a6f1b8a7"
+  "version": "5d676775b97e07fc"
 }

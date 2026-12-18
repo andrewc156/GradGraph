@@ -407,3 +407,101 @@ test("a blocked section and its term pin can be released separately after a fail
   await expect(pins).toHaveCount(0);
   await expect(page.getByLabel("Require this start or later")).toBeChecked();
 });
+
+test("two approved topics retain separate sections and one explicit lock", async ({
+  page,
+}) => {
+  const course = "AMST 3740";
+  const term = "Spring 2027";
+  const topics = ["Poetry", "Film"];
+  const attempts = topics.map((topic, i) => ({
+    id: "topic-" + i,
+    course,
+    term,
+    credits: 3,
+    topic,
+    status: "planned",
+    repeatable: true,
+    evidence: "Distinct synthetic topics",
+  }));
+  const sections = topics.map((topic, i) => ({
+    course,
+    term,
+    topic,
+    credits: 3,
+    status: "open",
+    crn: "T-" + i,
+    delivery: "asynchronous",
+  }));
+  await importDegree(page, {
+    format: "gradgraph.plan",
+    revision: 1,
+    timeline: {},
+    inputs: {
+      ...degree,
+      record: {
+        ...degree.record,
+        attempts: [...degree.record.attempts, ...attempts],
+        approvals: [
+          {
+            kind: "repeat",
+            status: "documented",
+            start: term,
+            until: term,
+            courses: [course],
+            topic: "Film",
+            evidence: "Synthetic repeat override",
+          },
+        ],
+      },
+      snapshot: {
+        ...degree.snapshot,
+        sections: [...degree.snapshot.sections, ...sections],
+      },
+      settings: {
+        ...degree.settings,
+        section_locks: { [course]: "T-1" },
+        pins: { [course]: term },
+      },
+    },
+  });
+  await expect(
+    page.getByRole("button", { name: /Details for AMST 3740.*Poetry/ }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: /Details for AMST 3740.*Film/ }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Week", exact: true }).click();
+  const poetry = page.getByLabel("CRN for AMST 3740 · Poetry");
+  const film = page.getByLabel("CRN for AMST 3740 · Film");
+  await expect(poetry).toHaveValue("T-0");
+  await expect(poetry.locator("option")).toHaveCount(1);
+  await expect(film).toHaveValue("T-1");
+  await expect(
+    page.getByRole("heading", { name: /AMST 3740.*Locked/ }),
+  ).toHaveCount(1);
+  await expect(page.getByText(/replaces the lock on T-1/)).toBeVisible();
+  await page
+    .getByRole("button", { name: "Change lock to T-0 and recompute" })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: /T-0.*Locked/ }),
+  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: /T-1.*Locked/ })).toHaveCount(
+    0,
+  );
+  await page.getByRole("button", { name: "Record", exact: true }).click();
+  await page.getByText(/Approvals \(1\)/).click();
+  await page.getByRole("button", { name: /Edit repeat permission 1/i }).click();
+  await expect(
+    page
+      .locator("form.approval-fields")
+      .filter({ has: page.getByLabel("Approval type") }),
+  ).toContainText("department repeat override");
+  await page.getByLabel("Specific topic (optional)").fill("Theatre");
+  await page.getByRole("button", { name: "Save changes" }).click();
+  await page.getByRole("button", { name: "Plan", exact: true }).click();
+  await expect(
+    page.getByText(/needs a department repeat override/).first(),
+  ).toBeVisible();
+});

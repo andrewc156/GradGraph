@@ -144,11 +144,9 @@ class SectionModel:
                             self.penalty.append(
                                 len(weekdays.intersection(prefs.avoid_days)) * decision
                             )
-                if (
-                    not needs_section
-                    and not availability.complete
-                    and not (code in prefs.section_locks and prefs.pins[code] == term)
-                ):
+                # A CRN lock forces its matching section below. A different topic
+                # of the same code may still lack a listing in a partial import.
+                if not needs_section and not availability.complete:
                     fallback = offering(request, code, term, without_section=True)
                     if term not in prefs.strict_terms and (
                         prefs.allow_unknown or fallback.state == "assumed"

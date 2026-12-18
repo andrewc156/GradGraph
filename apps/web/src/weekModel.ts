@@ -97,7 +97,13 @@ function commitments(week: Schema["Week"]) {
   const blocks: Block[] = [];
   for (const section of week.sections)
     for (const meeting of section.meetings ?? [])
-      blocks.push({ kind: "class", label: section.course, meeting });
+      blocks.push({
+        kind: "class",
+        label: section.topic
+          ? section.course + " · " + section.topic
+          : section.course,
+        meeting,
+      });
   for (const { label, meeting } of week.fixed)
     blocks.push({ kind: "fixed", label, meeting });
   for (const meeting of week.shifts)
