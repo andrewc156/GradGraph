@@ -75,6 +75,22 @@ export function Requirement({
             "Eligible courses at the 1000 to 4000 level."}
         </p>
         {choices.length > 1 && <p>Options · {choices.join(", ")}</p>}
+        {rule.lab_route && (
+          <details>
+            <summary>Additional one-credit lab option</summary>
+            <p>
+              The core lists one-credit labs as additional coursework. Confirm
+              with advising before using three of them after a four-credit lab
+              or pair. Seven hours leave no science surplus for the major.
+            </p>
+            <ul className="options">
+              {rule.lab_route.four_hour.map((first) => (
+                <li key={first.join()}>{first.join(" + ")}</li>
+              ))}
+            </ul>
+            <p>Additional labs · {rule.lab_route.one_hour.join(", ")}</p>
+          </details>
+        )}
         {bundles.length > 0 && (
           <details>
             <summary>Approved combinations ({bundles.length})</summary>

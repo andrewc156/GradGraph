@@ -118,9 +118,18 @@ def check_audit(request: AuditRequest, payload: dict) -> list[str]:
         if rule.operator in {"course", "any_of"} and len(codes) > 1:
             errors.append(f"Too many course choices in {key}")
         if rule.operator == "sequence":
-            if codes and not any(codes <= set(option) for option in rule.bundles):
+            compatible = any(codes <= set(option) for option in rule.bundles)
+            complete = any(codes == set(option) for option in rule.bundles)
+            if rule.lab_route:
+                for first in rule.lab_route.four_hour:
+                    remaining = codes.difference(first)
+                    if remaining <= set(rule.lab_route.one_hour) and len(remaining) <= 3:
+                        compatible = True
+                        if set(first) <= codes and len(remaining) == 3:
+                            complete = True
+            if codes and not compatible:
                 errors.append(f"Mixed sequence in {key}")
-            met = met and any(codes == set(bundle) for bundle in rule.bundles)
+            met = met and complete
         if rule.count:
             met = met and len(codes) == rule.count
         if rule.max_other is not None and raw - cs > rule.max_other:

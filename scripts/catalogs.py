@@ -14,6 +14,7 @@ from packages.planner.catalog import (
     Branch,
     Course,
     Edition,
+    LabRoute,
     ReviewLead,
     Rule,
     Source,
@@ -52,6 +53,7 @@ class Facts(Model):
     core: dict[str, list[CourseCode]]
     science_pairs: list[list[CourseCode]]
     science_extra: list[CourseCode] = Field(default_factory=list)
+    additional_labs: list[CourseCode] = Field(default_factory=list)
     science_sequences: list[list[CourseCode]] = Field(default_factory=list)
     extra_science: list[list[CourseCode]] = Field(default_factory=list)
     field: list[CourseCode]
@@ -218,6 +220,9 @@ def compile_edition(f: Facts) -> Edition:
             hours=7,
             grade="D",
             bundles=science_options(f),
+            lab_route=LabRoute(four_hour=f.science_pairs, one_hour=f.additional_labs)
+            if f.additional_labs
+            else None,
             source_id=core,
             locator="Technology and science" if modern else "Area D2",
         )

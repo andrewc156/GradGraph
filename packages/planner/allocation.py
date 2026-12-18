@@ -75,6 +75,18 @@ def _match(
             selector = model.new_bool_var(f"{rule.id}.option{i}")
             selectors.append((selector, bundle))
             model.add(count == len(bundle)).only_enforce_if([selector, met])
+        if rule.lab_route:
+            # Keep the catalog's two lists separate. Materializing every triple
+            # of additional labs would produce thousands of equivalent choices.
+            for first in rule.lab_route.four_hour:
+                labs = set(rule.lab_route.one_hour) - set(first)
+                if not by_code.keys() & labs:
+                    continue
+                selector = model.new_bool_var(rule.id + ".additional_labs")
+                selectors.append((selector, labs | set(first)))
+                extra = sum(v for code in sorted(labs) for v in by_code.get(code, []))
+                model.add(extra <= 3).only_enforce_if(selector)
+                model.add(count == len(first) + 3).only_enforce_if([selector, met])
         model.add(sum(s for s, _ in selectors) <= 1)
         for code, variables in by_code.items():
             model.add(sum(variables) <= sum(s for s, bundle in selectors if code in bundle))

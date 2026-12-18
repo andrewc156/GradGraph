@@ -182,6 +182,11 @@ def _rule(rule: Rule | None) -> str | None:
         parts.append(f"at most {rule.max_other} other hours")
     if rule.count is not None:
         parts.append(f"{rule.count} courses")
+    if rule.lab_route:
+        parts.append(
+            "one four-hour lab plus three additional hours from "
+            + ", ".join(sorted(rule.lab_route.one_hour))
+        )
     if rule.topic_for:
         parts.append("pathway topic required for " + ", ".join(sorted(rule.topic_for)))
     return " · ".join(parts)

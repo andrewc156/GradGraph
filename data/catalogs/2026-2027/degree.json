@@ -1,5 +1,5 @@
 {
-  "version": "2bf74d57e9115ca1",
+  "version": "25e90e866de8b74c",
   "year": "2026-2027",
   "program": "Computer Science, B.S.",
   "institution": "Kennesaw State University",
@@ -1735,6 +1735,76 @@
           "SCI 1102"
         ]
       ],
+      "lab_route": {
+        "four_hour": [
+          [
+            "BIOL 1107",
+            "BIOL 1107L"
+          ],
+          [
+            "BIOL 1108",
+            "BIOL 1108L"
+          ],
+          [
+            "CHEM 1151",
+            "CHEM 1151L"
+          ],
+          [
+            "CHEM 1152",
+            "CHEM 1152L"
+          ],
+          [
+            "CHEM 1211",
+            "CHEM 1211L"
+          ],
+          [
+            "CHEM 1212",
+            "CHEM 1212L"
+          ],
+          [
+            "CSE 1321",
+            "CSE 1321L"
+          ],
+          [
+            "GEOG 1112K"
+          ],
+          [
+            "GEOG 1113K"
+          ],
+          [
+            "PHYS 1111",
+            "PHYS 1111L"
+          ],
+          [
+            "PHYS 1112",
+            "PHYS 1112L"
+          ],
+          [
+            "PHYS 2211",
+            "PHYS 2211L"
+          ],
+          [
+            "PHYS 2212",
+            "PHYS 2212L"
+          ],
+          [
+            "SCI 1101K"
+          ]
+        ],
+        "one_hour": [
+          "BIOL 1107L",
+          "BIOL 1108L",
+          "CHEM 1151L",
+          "CHEM 1152L",
+          "CHEM 1211L",
+          "CHEM 1212L",
+          "CSE 1321L",
+          "PHYS 1111L",
+          "PHYS 1112L",
+          "PHYS 2211L",
+          "PHYS 2212L"
+        ]
+      },
       "donor": null,
       "min_cs": 0,
       "max_other": null,

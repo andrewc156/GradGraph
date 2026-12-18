@@ -156,6 +156,18 @@
       "SCI 1101"
     ]
   ],
+  "additional_labs": [
+    "BIOL 1107L",
+    "BIOL 1108L",
+    "CHEM 1151L",
+    "CHEM 1152L",
+    "CHEM 1211L",
+    "CHEM 1212L",
+    "PHYS 1111L",
+    "PHYS 1112L",
+    "PHYS 2211L",
+    "PHYS 2212L"
+  ],
   "science_extra": [
     "ANTH 1105",
     "BIOL 1107",

@@ -958,6 +958,16 @@ export interface components {
             /** Content */
             content: string;
         };
+        /**
+         * LabRoute
+         * @description One four-hour choice plus three distinct additional one-hour components.
+         */
+        LabRoute: {
+            /** Four Hour */
+            four_hour: string[][];
+            /** One Hour */
+            one_hour: string[];
+        };
         /** Link */
         Link: {
             /** Source */
@@ -1409,6 +1419,7 @@ export interface components {
             courses?: string[];
             /** Bundles */
             bundles?: string[][];
+            lab_route?: components["schemas"]["LabRoute"] | null;
             /** Donor */
             donor?: string | null;
             /**

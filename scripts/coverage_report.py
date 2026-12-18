@@ -66,7 +66,7 @@ def report() -> str:
             "| Check | Example | Evidence |",
             "|---|---|---|",
             "| Prerequisites versus admission | The 2018–19 admission threshold covers the second pair. The 2025–26 progression condition covers all four. | [Edition boundaries](../tests/test_editions.py) |",
-            "| Math, science, field and carryovers | Reject missing labs, missing surplus and invented credit. | [Carryovers](../tests/test_carryovers.py), [substitutions](../tests/test_credit_witnesses.py), [tampering](../tests/test_audit_extra.py) |",
+            "| Math, science, field and carryovers | Reject missing labs, missing surplus and invented credit. | [Carryovers](../tests/test_carryovers.py), [lab choices](../tests/test_science_options.py), [substitutions](../tests/test_credit_witnesses.py), [tampering](../tests/test_audit_extra.py) |",
             "| Major, additional and electives | No credit reuse. Check the CS quota, the upper math choice, retired labs and all three concentrations. | [Year-specific ledgers](../tests/test_editions.py) |",
             "| Equivalence | A shared number cannot authorize a prefix substitution. Scope and date limit each decision. | [Approval cases](../tests/test_audit.py) |",
             "| Course details | Check source digests and PDF pages or dated course links. Require exact allowed credits. | [Checks](../tests/test_course_evidence.py), [verification instructions](import.md) |",
@@ -75,6 +75,9 @@ def report() -> str:
             "",
             (
                 "A carryover needs an actual fourth math hour or an eighth science hour. "
+                "The 2025–26 and 2026–27 cores list individual labs as additional coursework. "
+                "The planner allows three distinct listed one-hour labs after a four-hour lab choice. "
+                "Confirm that interpretation with advising. These seven hours produce no surplus. "
                 "For science the model assigns the surplus to a stand-alone lab or a combined laboratory course. "
                 "An ordered sequence uses the second lab. The receiving field or major requires C on that credit. "
                 "The catalog does not settle every mixed-grade combination. Confirm the allocation before repeating any course. "

@@ -25,14 +25,14 @@ The [32 passing ledgers](../fixtures/transcripts.py) are specified independently
 | Check | Example | Evidence |
 |---|---|---|
 | Prerequisites versus admission | The 2018–19 admission threshold covers the second pair. The 2025–26 progression condition covers all four. | [Edition boundaries](../tests/test_editions.py) |
-| Math, science, field and carryovers | Reject missing labs, missing surplus and invented credit. | [Carryovers](../tests/test_carryovers.py), [substitutions](../tests/test_credit_witnesses.py), [tampering](../tests/test_audit_extra.py) |
+| Math, science, field and carryovers | Reject missing labs, missing surplus and invented credit. | [Carryovers](../tests/test_carryovers.py), [lab choices](../tests/test_science_options.py), [substitutions](../tests/test_credit_witnesses.py), [tampering](../tests/test_audit_extra.py) |
 | Major, additional and electives | No credit reuse. Check the CS quota, the upper math choice, retired labs and all three concentrations. | [Year-specific ledgers](../tests/test_editions.py) |
 | Equivalence | A shared number cannot authorize a prefix substitution. Scope and date limit each decision. | [Approval cases](../tests/test_audit.py) |
 | Course details | Check source digests and PDF pages or dated course links. Require exact allowed credits. | [Checks](../tests/test_course_evidence.py), [verification instructions](import.md) |
 | Catalog status | A qualifying summer counts. A missed academic year, major change or readmission limits the window. | [Eligibility](../tests/test_history.py), [comparison](../tests/test_compare.py) |
 | Graduation | Verify residence, level, institutional and cumulative GPAs, and the four legislative requirements. | [Checks](../tests/test_graduation.py), [GPA](../tests/test_gpa.py) |
 
-A carryover needs an actual fourth math hour or an eighth science hour. For science the model assigns the surplus to a stand-alone lab or a combined laboratory course. An ordered sequence uses the second lab. The receiving field or major requires C on that credit. The catalog does not settle every mixed-grade combination. Confirm the allocation before repeating any course. An accepted non-letter grade still needs evidence that the receiving minimum is met.
+A carryover needs an actual fourth math hour or an eighth science hour. The 2025–26 and 2026–27 cores list individual labs as additional coursework. The planner allows three distinct listed one-hour labs after a four-hour lab choice. Confirm that interpretation with advising. These seven hours produce no surplus. For science the model assigns the surplus to a stand-alone lab or a combined laboratory course. An ordered sequence uses the second lab. The receiving field or major requires C on that credit. The catalog does not settle every mixed-grade combination. Confirm the allocation before repeating any course. An accepted non-letter grade still needs evidence that the receiving minimum is met.
 
 ## Dated university policies
 
@@ -219,7 +219,7 @@ Course descriptions checked for 126 of 126 named courses. [Dated entries and pag
 
 ## 2025-2026
 
-Revision [98d09fc11702f323](../data/sources/editions/2025-2026.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [00a05ab6f49f6a61](../data/sources/editions/2025-2026.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 0 of 144 named courses. [Dated entries and page numbers](../data/sources/editions/2025-2026.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -238,7 +238,7 @@ Unconfirmed course details include 144 codes. See the edition file for all cours
 
 ## 2026-2027
 
-Revision [2bf74d57e9115ca1](../data/sources/editions/2026-2027.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [25e90e866de8b74c](../data/sources/editions/2026-2027.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 158 of 158 named courses. [Dated entries and page numbers](../data/sources/editions/2026-2027.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -520,6 +520,7 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 - **T · Applied mathematics · candidates**. — → DATA 1501, MATH 1113, MATH 1160, STAT 1401
 - **A · Humanities · candidates**. — → WLC 1001
 - **M · Mathematics and quantitative skills · candidates**. — → MATH 1001, MATH 1111, STAT 1401
+- **T · Technology and science · rule**. T · Technology and science · core · sequence · 7 hours · minimum grade D → T · Technology and science · core · sequence · 7 hours · minimum grade D · one four-hour lab plus three additional hours from BIOL 1107L, BIOL 1108L, CHEM 1151L, CHEM 1152L, CHEM 1211L, CHEM 1212L, PHYS 1111L, PHYS 1112L, PHYS 2211L, PHYS 2212L
 - **T · Technology and science · candidates**. — → ANTH 1105, CHEM 1151, CHEM 1151L, CHEM 1152, CHEM 1152L, GEOG 1110, GEOG 1112K, GEOG 1113K, GEOG 1125, SCI 1101, SCI 1102
 - **T · Technology and science · sequence**. 0 combinations → 218 combinations
 - **S · Social sciences · candidates**. — → ECON 2105
@@ -532,6 +533,7 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 - **Cannot count together · exclusions**. — → MATH 1179 + MATH 1190
 - **Laboratory science surplus · candidates**. SCI 1101 → CSE 1321L, SCI 1101K
 - **A · Humanities · candidates**. — → ARAB 1001, ARAB 1002, ASL 1001, ASL 1002
+- **T · Technology and science · rule**. T · Technology and science · core · sequence · 7 hours · minimum grade D · one four-hour lab plus three additional hours from BIOL 1107L, BIOL 1108L, CHEM 1151L, CHEM 1152L, CHEM 1211L, CHEM 1212L, PHYS 1111L, PHYS 1112L, PHYS 2211L, PHYS 2212L → T · Technology and science · core · sequence · 7 hours · minimum grade D · one four-hour lab plus three additional hours from BIOL 1107L, BIOL 1108L, CHEM 1151L, CHEM 1152L, CHEM 1211L, CHEM 1212L, CSE 1321L, PHYS 1111L, PHYS 1112L, PHYS 2211L, PHYS 2212L
 - **T · Technology and science · candidates**. SCI 1101 → CSE 1321, CSE 1321L, SCI 1101K
 - **T · Technology and science · sequence**. 26 combinations → 66 combinations
 - **CSE 1321 · Programming and Problem Solving I · rule**. CSE 1321 · Programming and Problem Solving I · field · required course · 3 hours · minimum grade B → CSE 1321 · Programming and Problem Solving I · field · required course · 3 hours · minimum grade C

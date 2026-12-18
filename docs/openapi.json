@@ -2832,6 +2832,37 @@
         ],
         "title": "ImportRequest"
       },
+      "LabRoute": {
+        "properties": {
+          "four_hour": {
+            "items": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Four Hour"
+          },
+          "one_hour": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 3,
+            "title": "One Hour"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "four_hour",
+          "one_hour"
+        ],
+        "title": "LabRoute",
+        "description": "One four-hour choice plus three distinct additional one-hour components."
+      },
       "Link": {
         "properties": {
           "source": {
@@ -4055,6 +4086,16 @@
             },
             "type": "array",
             "title": "Bundles"
+          },
+          "lab_route": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LabRoute"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "donor": {
             "anyOf": [

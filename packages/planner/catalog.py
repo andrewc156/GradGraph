@@ -144,6 +144,13 @@ class ReviewLead(Model):
     question: str
 
 
+class LabRoute(Model):
+    """One four-hour choice plus three distinct additional one-hour components."""
+
+    four_hour: list[list[CourseCode]] = Field(min_length=1)
+    one_hour: list[CourseCode] = Field(min_length=3)
+
+
 class Rule(Model):
     id: Identifier
     group: Group
@@ -153,6 +160,7 @@ class Rule(Model):
     grade: Literal["B", "C", "D"]
     courses: list[CourseCode] = Field(default_factory=list)
     bundles: list[list[CourseCode]] = Field(default_factory=list)
+    lab_route: LabRoute | None = Field(default=None, exclude_if=lambda route: route is None)
     donor: str | None = None
     min_cs: int = 0
     max_other: int | None = None
@@ -241,6 +249,22 @@ class Edition(Model):
                     or (r.donor and r.donor not in ids)
                 ):
                     raise ValueError(f"Missing reference for {r.id}")
+                if r.lab_route:
+                    route = r.lab_route
+                    if (
+                        r.operator != "sequence"
+                        or r.hours != 7
+                        or len(set(route.one_hour)) != len(route.one_hour)
+                        or not set(route.one_hour) <= r.candidates
+                        or any(self.courses[c].credits != 1 for c in route.one_hour)
+                        or any(
+                            not set(option) <= r.candidates
+                            or len(set(option)) != len(option)
+                            or sum(self.courses[c].credits for c in option) != 4
+                            for option in route.four_hour
+                        )
+                    ):
+                        raise ValueError("Check the four-hour lab and additional credits")
                 if r.donor:
                     origin = next(other for other in rules if other.id == r.donor)
                     if origin.donor or not r.candidates <= origin.candidates:
