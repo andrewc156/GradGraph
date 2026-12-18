@@ -3,8 +3,6 @@
 import argparse
 from pathlib import Path
 
-from bs4 import BeautifulSoup
-
 from packages.planner.catalog import YEARS, Edition, catalog
 from packages.planner.semester import (
     DIRECTORY,
@@ -15,25 +13,7 @@ from packages.planner.semester import (
     term_for,
     unavailable_listing,
 )
-from scripts.owl_evidence import course_detail, read_detail
-
-
-def _empty_result(raw: bytes, term: str) -> bool:
-    marker = "No course to display"
-    if marker.encode() not in raw:
-        return False
-    page = BeautifulSoup(raw, "html.parser")
-    headers = page.select(".staticheaders")
-    return bool(
-        len(headers) == 1
-        and next(headers[0].stripped_strings, "") == term.replace(" ", " Semester ")
-        and page.title
-        and page.title.get_text(strip=True) == "Detailed Course Information"
-        and (body := page.select_one(".pagebodydiv"))
-        and marker in body.stripped_strings
-        and not page.select(".nttitle")
-        and "Credit hours" not in page.get_text()
-    )
+from scripts.owl_evidence import course_detail, empty_result, read_detail
 
 
 def capture(folder: Path, degree: Edition) -> SemesterCredits:
@@ -47,7 +27,7 @@ def capture(folder: Path, degree: Edition) -> SemesterCredits:
         if not path.exists():
             continue
         raw, stamp, digest = read_detail(folder, semester, code)
-        if _empty_result(raw, term_for(semester)):
+        if empty_result(raw, term_for(semester)):
             unavailable[code] = unavailable_listing(degree, code, stamp, digest)
             continue
         title, hours, _ = course_detail(raw, code, term_for(semester))

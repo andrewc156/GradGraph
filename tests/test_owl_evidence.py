@@ -8,7 +8,7 @@ import pytest
 from packages.planner.enrollment import enrollment_check, rulebook
 from packages.planner.records import Approval, Attempt
 from packages.planner.semester import locator, term_for
-from scripts.owl_evidence import cases, inspect, verify
+from scripts.owl_evidence import cases, inspect, missing_cases, verify
 
 
 def html(course, formula, term="Spring Semester 2027"):
@@ -836,3 +836,60 @@ def test_calculus_groups_the_aleks_expression_without_a_bypass():
     assert verify(raw, entry, "Spring 2027") == (1, False)
     with pytest.raises(ValueError):
         verify(raw.replace(b"MathPrq 76", b"MathPrq 61"), entry, "Spring 2027")
+
+
+def test_blank_lookups_remain_distinct_from_verified_courses_and_future_terms():
+    missing = set(missing_cases())
+    assert missing.isdisjoint(cases())
+    assert {code for code, course in missing if course == "CS 3642"} == {
+        "202608",
+        "202701",
+        "202705",
+    }
+    for code, course in missing:
+        key, url = locator(code, course)
+        term = term_for(code)
+        evidence = enrollment_check(course, term, [], [])
+        entry = next(s for s in evidence.supplemental if s.source_id == key)
+        assert entry.url == url and entry.review_state == "unavailable"
+        assert entry.retrieved_at and entry.content_hash
+        assert entry.effective_from == entry.effective_until == term
+        assert entry.finding in evidence.notes and term in entry.finding
+        assert evidence.coverage != "current"
+    future = enrollment_check("CS 3642", "Fall 2027", [], [])
+    assert not any(s.review_state == "unavailable" for s in future.supplemental)
+
+
+def test_new_entry_or_site_error_cannot_pass_as_an_absent_registration_record(tmp_path):
+    code, course = "202701", "CS 3642"
+    key, url = locator(code, course)
+    file = tmp_path / "owl-202701-CS3642.html"
+    entry = rulebook().courses[course]
+    page = """<html><head><title>Detailed Course Information</title></head>
+    <body><div class="staticheaders">Spring Semester 2027<br>Dec 18, 2026</div>
+    <div class="pagebodydiv">No course to display</div></body></html>"""
+
+    def lookup(raw):
+        file.write_text(raw)
+        file.with_suffix(".meta").write_text(
+            json.dumps(
+                {
+                    "retrieved_at": "2026-12-18T07:00:00+00:00",
+                    "url": url,
+                    "content_hash": hashlib.sha256(file.read_bytes()).hexdigest(),
+                }
+            )
+        )
+        return inspect(tmp_path, code, entry)
+
+    source, count = lookup(page)
+    assert not count and source.review_state == "unavailable" and source.source_id == key
+    for bad in (
+        page.replace("Spring Semester", "Summer Semester"),
+        page.replace("No course to display", "Request failed"),
+        page.replace("</body>", '<div class="nttitle">CS 3642</div></body>'),
+        page.replace("</body>", "3.000 Credit hours</body>"),
+        page.replace("Detailed Course Information", "Error"),
+    ):
+        with pytest.raises(ValueError, match="Review the registration listing"):
+            lookup(bad)

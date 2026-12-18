@@ -212,6 +212,8 @@ uv run python -m scripts.owl_evidence /path/to/captures --candidate /tmp/term-re
 
 The first command checks the reviewed digests and dates. A fresh download can change the page date and hash. The second command writes a separate candidate when the semester, level, course, hours, grouping and named grade thresholds still match. It refuses a changed rule. Review such a change against the effective catalog and add a separate test before adopting it. Both commands stay offline. There is no need for an account, a student record or a session cookie.
 
+A blank entry has its own check. It must be the KSU course detail page for the requested term with an explicit empty result. An access error, a new result or a changed term stops the check. An older course description can still explain posted credit. Use a separate decision with evidence for any proposed replacement.
+
 ### Compare fall credit options across years
 
 In **Audit → Sources and assumptions → Check course hours and programming grades**, select a course to compare its publication with the fall of the same year. The browser fetches the local [comparison](../packages/planner/semester.py) for the whole edition from `GET /catalogs/{year}/credit-checks` on demand. Selecting a course stays in the browser. The two revision IDs identify the degree and the set of semester captures. If the semester file is missing or belongs to another year, the degree audit still works.

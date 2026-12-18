@@ -781,6 +781,8 @@ def enrollment_check(
     semester_term = LAST_TERM if projected else term
     if semester := book.semester_source(course, semester_term):
         supplemental.append(semester)
+        if semester.review_state == "unavailable":
+            notes.append(semester.finding)
     if review := entry.semester_routes:
         required = {m.required for m in proof.matches}
         actual = {m.course for m in proof.matches}

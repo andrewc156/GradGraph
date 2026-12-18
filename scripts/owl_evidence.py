@@ -99,6 +99,7 @@ CURRENT_CASES = (
     "SWE 4633",
     "TCOM 2010",
 )
+HISTORICAL_CODES = ("CS 3642", "CS 4267", "CS 4277", "CS 4732", "CS 4742")
 CODES = ("202508", "202601", "202605", "202608", "202701", "202705")
 NAME = re.compile(
     r"Undergraduate Semester level ([A-Z]{2,6} [1-4]\d{3}[A-Z]?) Minimum Grade of ([BC])\b"
@@ -109,6 +110,13 @@ def cases():
     for code in CODES:
         for course in sorted(CURRENT_CASES if code >= "202608" else PROGRAMMING):
             yield code, course
+
+
+def missing_cases():
+    for code in CODES:
+        if code >= "202608":
+            for course in HISTORICAL_CODES:
+                yield code, course
 
 
 # Each string denotes a single externally verified condition. No score on a
@@ -230,6 +238,24 @@ def credit_values(label: str) -> list[int]:
     if len(values) != len(set(values)):
         raise ValueError("Check overlapping credit choices")
     return sorted(values)
+
+
+def empty_result(raw: bytes, term: str) -> bool:
+    marker = "No course to display"
+    if marker.encode() not in raw:
+        return False
+    page = BeautifulSoup(raw, "html.parser")
+    headers = page.select(".staticheaders")
+    return bool(
+        len(headers) == 1
+        and next(headers[0].stripped_strings, "") == term.replace(" ", " Semester ")
+        and page.title
+        and page.title.get_text(strip=True) == "Detailed Course Information"
+        and (body := page.select_one(".pagebodydiv"))
+        and marker in body.stripped_strings
+        and not page.select(".nttitle")
+        and "Credit hours" not in page.get_text()
+    )
 
 
 def course_detail(raw: bytes, course: str, term: str) -> tuple[str, list[int], str]:
@@ -356,6 +382,23 @@ def inspect(folder: Path, code: str, entry: Registration) -> tuple[Source, int]:
     key, url = locator(code, entry.code)
     term = term_for(code)
     raw, retrieved, digest = read_detail(folder, code, entry.code)
+    if entry.code in HISTORICAL_CODES:
+        if entry.coverage == "current" or not empty_result(raw, term):
+            raise ValueError(f"Review the registration listing for {entry.code} in {term}")
+        year = academic_year(term)
+        return Source(
+            source_id=key,
+            url=url,
+            edition=f"{year}-{year + 1}",
+            locator=f"Owl Express · {entry.code} · {term} course detail request",
+            retrieved_at=retrieved,
+            content_hash=digest,
+            effective_from=term,
+            effective_until=term,
+            review_state="unavailable",
+            format="HTML",
+            finding=f"Owl Express returned no entry for {entry.code} in {term}. Confirm the active code with KSU. This does not establish an offering or an equivalence.",
+        ), 0
     count, bypass = verify(raw, entry, term)
     state = "partial" if bypass else "checked"
     finding = f"Checked {count} graded course route{'s' if count != 1 else ''} and {entry.credits} credit hour{'s' if entry.credits != 1 else ''}. Timing follows the catalog."
@@ -434,7 +477,7 @@ def main():
         book = rulebook()
         sources = {}
         routes = 0
-        for code, course in cases():
+        for code, course in (*cases(), *missing_cases()):
             source, n = inspect(args.folder, code, book.courses[course])
             if not args.candidate and book.sources.get(source.source_id) != source:
                 raise ValueError(f"Review the new candidate for {course} in {term_for(code)}")
@@ -444,7 +487,10 @@ def main():
             with args.candidate.open("x", encoding="utf-8") as dest:
                 json.dump(sources, dest, ensure_ascii=False, indent=2)
                 dest.write("\n")
-        print(f"{len(sources)} semester entries checked, {routes} graded course groups")
+        absent = sum(item["review_state"] == "unavailable" for item in sources.values())
+        print(
+            f"{len(sources) - absent} semester entries checked, {routes} graded course groups, {absent} blank listings"
+        )
     except (OSError, ValueError, KeyError, TypeError) as exc:
         parser.error(str(exc))
 

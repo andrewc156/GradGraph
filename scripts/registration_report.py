@@ -11,7 +11,7 @@ from packages.planner.enrollment import rulebook, strict_cycles
 from packages.planner.records import DEPARTMENT_GPA, REPEATS
 from packages.planner.semester import locator, term_for
 from scripts.course_directory import archive
-from scripts.owl_evidence import cases
+from scripts.owl_evidence import cases, missing_cases
 
 OUTPUT = ROOT / "docs" / "registration.md"
 REPEAT_LINKS = DATA / "repeat_links.json"
@@ -20,12 +20,15 @@ REPEAT_LINKS = DATA / "repeat_links.json"
 def semester_review(book):
     by_course = {}
     terms = []
-    for code, course in cases():
+    missing = set(missing_cases())
+    for code, course in (*cases(), *sorted(missing)):
         key, url = locator(code, course)
         term = term_for(code)
         source = book.semester_source(course, term)
         if not source or source.source_id != key or source.url != url:
             raise ValueError(f"Check the registration evidence for {course} in {term}")
+        if (source.review_state == "unavailable") != ((code, course) in missing):
+            raise ValueError(f"Check missing registration evidence for {course} in {term}")
         if term not in terms:
             terms.append(term)
         by_course.setdefault(course, {})[term] = f"[{source.review_state}]({url})"
@@ -60,7 +63,8 @@ def semester_review(book):
         "",
         (
             "The [semester checks](../tests/test_owl_evidence.py) cover "
-            f"{semester_total} public Owl Express entries. "
+            f"{semester_total - len(missing)} public Owl Express entries and {len(missing)} blank responses. "
+            "An unavailable detail page proves neither a canceled section nor a replacement. "
             "For CSE 1322 and its lab, the first programming pair needed B in 2025–26 and C in 2026–27. "
             "CS 3305, CS 3410 and CS 3503 show the same change for the second pair. "
             "MTRE 2710 and CPE 3000 still need B for the alternate CS 3305 route. "
