@@ -5,6 +5,7 @@ from collections import Counter
 
 from packages.planner.catalog import CURRENT, ROOT, catalog
 from packages.planner.enrollment import rulebook, strict_cycles
+from packages.planner.records import REPEATS
 
 OUTPUT = ROOT / "docs" / "registration.md"
 
@@ -76,6 +77,27 @@ def report() -> str:
                 ", ".join(unmodeled) + ".",
             ]
         )
+    lines.extend(
+        [
+            "",
+            "## Separate credit for distinct topics",
+            "",
+            "The [term-specific evidence](../data/sources/repeatability.json) requires a documented, entirely different topic for every attempt. An approved third enrollment does not grant duplicate credit. Unlisted courses retain a single credit identity. Confirm unlisted exceptions with KSU.",
+            "",
+            "| Attempt year | Credit policy in that edition |",
+            "|---|---|",
+        ]
+    )
+    for year, policies in sorted(REPEATS.items()):
+        references = {
+            s.source_id: s
+            for s in [*catalog(year).sources, *book.sources.values()]
+            if s.edition == year
+        }
+        links = [
+            f"[{entry.locator}]({references[entry.source_id].url})" for entry in policies.values()
+        ]
+        lines.append(f"| {year} | {' · '.join(links)} |")
     return "\n".join(lines) + "\n"
 
 

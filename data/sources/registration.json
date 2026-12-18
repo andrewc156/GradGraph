@@ -235,6 +235,32 @@
       "format": "rendered text",
       "finding": "Checked prerequisites and concurrent enrollment conditions."
     },
+    "current.CS4412": {
+      "source_id": "current.CS4412",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135784",
+      "edition": "2026-2027",
+      "locator": "CS 4412 / course detail",
+      "retrieved_at": "2026-12-18T00:00:48.901296+00:00",
+      "content_hash": "ad73218d1f2eb82180270adf9ecaa8ade127a61c6a1750e99e78b49c8e736c8f",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "current.CS4422": {
+      "source_id": "current.CS4422",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=136760",
+      "edition": "2026-2027",
+      "locator": "CS 4422 / course detail",
+      "retrieved_at": "2026-12-18T00:02:50.820045+00:00",
+      "content_hash": "a3bfd7ecba9b451729265e27adf854ac4671034764651267ce7e0deec324eb80",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
     "current.CS4491": {
       "source_id": "current.CS4491",
       "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=134565",
@@ -268,6 +294,45 @@
       "locator": "CS 4504 / course detail",
       "retrieved_at": "2026-12-17T22:56:22.745807+00:00",
       "content_hash": "ab63b9baf52ac908694e648585f7126256806a9dc1b17147f28656755506b730",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "current.CS4522": {
+      "source_id": "current.CS4522",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135897",
+      "edition": "2026-2027",
+      "locator": "CS 4522 / course detail",
+      "retrieved_at": "2026-12-18T00:04:52.589049+00:00",
+      "content_hash": "3c30f638b0ca09eaaf4967609e4741686d91e50a070ec2d139038186949166ac",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "current.CS4524": {
+      "source_id": "current.CS4524",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135904",
+      "edition": "2026-2027",
+      "locator": "CS 4524 / course detail",
+      "retrieved_at": "2026-12-18T00:06:54.398694+00:00",
+      "content_hash": "cf0a429bad4038d5774cd45a096274ee2cb23749bad4c0e663821c8543be0b12",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "current.CS4722": {
+      "source_id": "current.CS4722",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135893",
+      "edition": "2026-2027",
+      "locator": "CS 4722 / course detail",
+      "retrieved_at": "2026-12-18T00:08:56.466757+00:00",
+      "content_hash": "c78f9a36ac6c576fe9731cebd5a3cf227a56c6f66efb34f1e581d68c7618fb5b",
       "effective_from": "Fall 2026",
       "effective_until": "Summer 2027",
       "review_state": "checked",
@@ -1519,9 +1584,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CS 4412 / PDF p. 896"
+      "coverage": "current",
+      "source_id": "current.CS4412",
+      "locator": "CS 4412 / course detail"
     },
     "CS 4422": {
       "code": "CS 4422",
@@ -1550,9 +1615,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CS 4422 / PDF p. 897"
+      "coverage": "current",
+      "source_id": "current.CS4422",
+      "locator": "CS 4422 / course detail"
     },
     "CS 4491": {
       "code": "CS 4491",
@@ -1699,9 +1764,9 @@
         "operator": "prior",
         "course": "CS 4504"
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CS 4522 / PDF p. 898"
+      "coverage": "current",
+      "source_id": "current.CS4522",
+      "locator": "CS 4522 / course detail"
     },
     "CS 4523": {
       "code": "CS 4523",
@@ -1734,9 +1799,9 @@
         "operator": "prior",
         "course": "CS 4504"
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CS 4524 / PDF p. 899"
+      "coverage": "current",
+      "source_id": "current.CS4524",
+      "locator": "CS 4524 / course detail"
     },
     "CS 4612": {
       "code": "CS 4612",
@@ -1879,9 +1944,9 @@
         "operator": "prior",
         "course": "CS 3305"
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CS 4722 / PDF p. 901"
+      "coverage": "current",
+      "source_id": "current.CS4722",
+      "locator": "CS 4722 / course detail"
     },
     "CS 4732": {
       "code": "CS 4732",
@@ -3995,5 +4060,5 @@
       "locator": "WLC 2209 / PDF p. 1083"
     }
   },
-  "version": "3b64eb2472acd13b"
+  "version": "dcd4300aa6995775"
 }

@@ -146,13 +146,21 @@ def ledger_view(req, progress, state, rows, gpa, review) -> AuditView:
     for item in progress:
         for allocation_row in item.evidence:
             applied[allocation_row.attempt_id] += allocation_row.hours
+    degree = catalog(req.year)
+
+    def unused_reason(row):
+        spec = degree.courses.get(row.course)
+        if spec and row.credits not in [spec.credits, *spec.variable]:
+            return "Confirm the posted hours against the course entry before applying this credit"
+        if applied[row.id]:
+            return "Excess hours above the selected requirement"
+        return "No remaining eligible requirement or another course filled this slot"
+
     unused = [
         Unused(
             attempt_id=row.id,
             hours=row.credits - applied[row.id],
-            reason="Excess hours above the selected requirement"
-            if applied[row.id]
-            else "No remaining eligible requirement or another course filled this slot",
+            reason=unused_reason(row),
         )
         for row in rows
         if applied[row.id] < row.credits
@@ -218,6 +226,7 @@ def audit(req: AuditRequest) -> AuditResult:
             req,
             major,
             req.as_of,
+            progress=posted.progress,
             program_source=next(
                 s.url for s in degree.sources if s.source_id == "degree." + degree.year
             )

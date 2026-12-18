@@ -9,7 +9,6 @@ from .domain import Domain
 from .enrollment import permitted
 from .planning_data import attempts_so_far
 from .predicates import EnrollmentModel
-from .records import POINTS
 from .scenario import PlanRequest, credit_limit
 from .section_model import SectionModel
 
@@ -57,7 +56,7 @@ class PlanningModel:
                     and not any(
                         a.id == row.id and a.status == "in_progress" for a in req.record.attempts
                     )
-                    and not row.repeatable
+                    and not row.repeat_credit
                     and not permitted(req.record.approvals, "repeat", code, term, row.topic)
                 ):
                     continue
@@ -138,7 +137,7 @@ class PlanningModel:
             if not row.earned:
                 continue
             past = earlier.get(row.key)
-            if past and POINTS.get(past.grade, 0) > POINTS.get(row.grade, 0):
+            if past and past.credit_rank > row.credit_rank:
                 continue
             earning[row.id] = self.selected[row.id]
             future.append(row)
@@ -177,7 +176,7 @@ class PlanningModel:
             return sum(r.credits * earning.get(r.id, 1) for r in eligible if condition(r))
 
         model.add(quantity(lambda r: r.level >= 3000) >= 39)
-        model.add(quantity(lambda r: r.resident and r.grade not in {"K", "T", "EX"}) >= 30)
+        model.add(quantity(lambda r: r.instruction) >= 30)
         model.add(quantity(lambda r: True) >= 120)
         for opt in data.options:
             row = opt.row

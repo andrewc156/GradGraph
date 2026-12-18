@@ -123,6 +123,7 @@ test("documented exceptions and strict input types match the planner", () => {
     { approved: true },
     { renewal: true },
     { repeatable: true, evidence: "policy" },
+    { repeatable: true, evidence: "policy", topic: "Robotics" },
     { id: "?" },
     { topic: "a".repeat(101) },
     { student: "extra" },
@@ -132,9 +133,11 @@ test("documented exceptions and strict input types match the planner", () => {
     );
   const documented = attemptSchema.parse({
     ...attempt,
+    course: "AMST 4490",
+    term: "Fall 2024",
     repeatable: true,
-    topic: "Robotics",
-    evidence: "Policy",
+    topic: "Comedy",
+    evidence: "Separate syllabus",
   });
   expect(review(draft(documented), courses).attempt).toEqual(documented);
 });

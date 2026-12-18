@@ -136,8 +136,16 @@ def test_withdrawal_counts_for_permission_and_scoped_documentation():
     approval.status = "hypothetical"
     assert checks(rows, approvals=[approval])["repeat_permission"].state == "review"
     topics = [
-        row.model_copy(update={"repeatable": True, "topic": row.id, "evidence": "Policy"})
-        for row in rows
+        row.model_copy(
+            update={
+                "course": "AMST 4490",
+                "term": term,
+                "repeatable": True,
+                "topic": row.id,
+                "evidence": "Separate syllabus",
+            }
+        )
+        for row, term in zip(rows, ["Spring 2024", "Fall 2024", "Spring 2025"], strict=True)
     ]
     assert checks(topics)["repeat_permission"].state == "met"
 

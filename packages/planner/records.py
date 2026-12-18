@@ -1,9 +1,11 @@
 """Student-entered academic records. No names or student identifiers."""
 
+import json
 import re
+from pathlib import Path
 from typing import Annotated, Literal, Self
 
-from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, model_validator
+from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, TypeAdapter, model_validator
 
 SEASONS = ("Spring", "Summer", "Fall")
 
@@ -48,6 +50,7 @@ Grade = Literal[
 ]
 Letter = Literal["A", "B", "C", "D", "F"]
 POINTS = {"A": 4, "B": 3, "C": 2, "D": 1, "F": 0, "WF": 0}
+NON_INSTRUCTION = {"K", "T", "EX"}
 
 
 def term_number(term: Term) -> int:
@@ -69,6 +72,19 @@ class Model(BaseModel):
 
 
 Identifier = Annotated[str, Field(pattern=r"^[a-zA-Z0-9_.:-]{1,80}$")]
+
+
+class RepeatEvidence(Model):
+    credits: int = Field(ge=1, le=18)
+    source_id: Identifier
+    locator: str = Field(min_length=1)
+    condition: str = Field(min_length=1)
+
+
+REPEAT_POLICIES = json.loads(
+    (Path(__file__).resolve().parents[2] / "data/sources/repeatability.json").read_text()
+)
+REPEATS = TypeAdapter(dict[str, dict[CourseCode, RepeatEvidence]]).validate_python(REPEAT_POLICIES)
 
 
 class Attempt(Model):
@@ -97,11 +113,34 @@ class Attempt(Model):
             raise ValueError("Document the approval, renewal or repeat policy")
         if self.repeatable and not self.topic:
             raise ValueError("Identify the distinct repeatable topic")
+        if self.repeatable and not self.repeat_credit:
+            raise ValueError(
+                "This course and term lack a matching repeatable credit entry. "
+                "Leave repeatable credit unchecked and confirm with KSU."
+            )
         return self
+
+    @property
+    def repeat_credit(self) -> bool:
+        if not self.repeatable:
+            return False
+        year = academic_year(self.term)
+        policy = REPEATS.get(f"{year}-{year + 1}", {}).get(self.course)
+        return bool(policy and policy.credits == self.credits and self.topic and self.evidence)
 
     @property
     def resident(self) -> bool:
         return self.origin == "KSU"
+
+    @property
+    def instruction(self) -> bool:
+        return self.resident and self.grade not in NON_INSTRUCTION and not self.renewal
+
+    @property
+    def credit_rank(self) -> tuple[int, bool, int, str]:
+        # An approved pass can displace a D for degree credit without contributing GPA points.
+        eligible = POINTS.get(self.grade, 2 if self.approved else 0)
+        return eligible, self.instruction, term_number(self.term), self.id
 
     @property
     def recognized(self) -> bool:
@@ -109,7 +148,7 @@ class Attempt(Model):
 
     @property
     def key(self) -> str:
-        return f"{self.course}/{self.topic.casefold()}" if self.repeatable else self.course
+        return f"{self.course}/{self.topic.casefold()}" if self.repeat_credit else self.course
 
     @property
     def level(self) -> int:
@@ -183,4 +222,7 @@ class Record(Model):
     def unique_ids(self) -> Self:
         if len({row.id for row in self.attempts}) != len(self.attempts):
             raise ValueError("Every attempt needs a unique ID")
+        split = {row.course for row in self.attempts if row.repeat_credit}
+        if any(row.course in split and not row.repeat_credit for row in self.attempts):
+            raise ValueError("Identify the repeatable topic and evidence on every attempt")
         return self

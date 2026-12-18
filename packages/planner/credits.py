@@ -16,12 +16,15 @@ class Credit:
     authorization: str | None = None
     route: int = 0
     scope: str = ""
+    required_major: bool = False
 
     @property
     def hours(self):
         return sum(amount for _, amount in self.parts)
 
     def eligible(self, rule: Rule, request: AuditRequest) -> bool:
+        if rule.min_cs and self.required_major:
+            return False
         if self.scope and self.scope != rule.id:
             return False
         if not rule.accepts(self.code):
@@ -59,13 +62,19 @@ class Credit:
 
 
 def credit_options(rows: list[Attempt], edition: Edition, request: AuditRequest):
+    reserved = {
+        code
+        for rule in edition.rules
+        if rule.group == "major" and rule.operator == "course"
+        for code in rule.courses
+    }
     sources = defaultdict(list)
     for row in rows:
         spec = edition.courses.get(row.course)
         if spec and row.credits not in [spec.credits, *spec.variable]:
             continue
         sources[row.course].append(row)
-        yield Credit(row.course, ((row, row.credits),))
+        yield Credit(row.course, ((row, row.credits),), required_major=row.course in reserved)
     route = 0
     for ex in request.approvals:
         if ex.kind != "degree" or not ex.active(request.as_of):
@@ -104,7 +113,7 @@ def credit_options(rows: list[Attempt], edition: Edition, request: AuditRequest)
                     item[1] -= take
                     if not item[1]:
                         available.pop(0)
-                yield Credit(code, tuple(parts), ex.evidence, route, ex.rule)
+                yield Credit(code, tuple(parts), ex.evidence, route, ex.rule, code in reserved)
 
 
 def waived(request: AuditRequest, rule: Rule) -> bool:

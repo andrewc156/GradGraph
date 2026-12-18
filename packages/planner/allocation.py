@@ -104,9 +104,10 @@ class AllocationModel:
         self.consumed = defaultdict(list)
         self.selected = []
         self.major = []
-        self.upper = []
+        self.available_hours = sum(row.credits for row in rows)
         for rule in sorted(self.rules, key=lambda r: r.donor is not None):
             choices = []
+            resident = []
             if not rule.donor and not waived(req, rule):
                 for i, credit in enumerate(options):
                     if not credit.eligible(rule, req):
@@ -124,14 +125,16 @@ class AllocationModel:
                             model.add(take <= optional[row.id])
                         if req.allocation_pins.get(row.id) == rule.id:
                             pins[row.id].append(take)
-                        if row.level >= 3000:
-                            self.upper.append(hours * take)
-                            if (
-                                row.resident
-                                and row.grade not in {"K", "EX", "T"}
-                                and rule.group in {"major", "electives"}
-                            ):
-                                self.major.append(hours * take)
+                        if (
+                            row.level >= 3000
+                            and row.instruction
+                            and rule.group in {"major", "electives"}
+                        ):
+                            resident.append(hours * take)
+            if resident:
+                credited = model.new_int_var(0, rule.hours, rule.id + ".resident")
+                model.add_min_equality(credited, [rule.hours, sum(resident)])
+                self.major.append(credited)
             donor = self.matches[rule.donor] if rule.donor else None
             match = _match(model, req, rule, choices, donor)
             self.matches[rule.id] = match
@@ -162,7 +165,10 @@ class AllocationModel:
 
     def maximize(self, model: cp_model.CpModel):
         total = (self.applied * (len(self.rules) + 1) + self.met) * 121 + self.specific
-        model.maximize(total * 10000 - self.raw)
+        earned = model.new_int_var(0, 21, "major.residence")
+        model.add_min_equality(earned, [21, sum(self.major)])
+        # Each multiplier exceeds the entire range of the less important objective.
+        model.maximize((total * 22 + earned) * (self.available_hours + 1) - self.raw)
 
     def read(self, solver: cp_model.CpSolver) -> list[Progress]:
         ledger = defaultdict(list)
@@ -171,7 +177,16 @@ class AllocationModel:
         }
         for rid, match in self.matches.items():
             room = solver.value(match.hours)
-            for option in match.choices:
+            choices = match.choices
+            if match.rule.group in {"major", "electives"}:
+                choices = sorted(
+                    choices,
+                    key=lambda choice: all(
+                        row.instruction and row.level >= 3000 for row, _ in choice.credit.parts
+                    ),
+                    reverse=True,
+                )
+            for option in choices:
                 if not solver.value(option.take):
                     continue
                 for row, amount in option.credit.parts:

@@ -96,8 +96,8 @@ def test_unconfirmed_transfer_does_not_replace_and_distinct_topics_count():
             attempt(
                 topic,
                 "B",
-                "Fall 2026",
-                "CS 4491",
+                "Fall 2024",
+                "AMST 4490",
                 topic=topic,
                 repeatable=True,
                 evidence="Approved different topics",

@@ -13,7 +13,7 @@ from .gpa import NON_INSTRUCTION, GpaRequest, compute_gpa
 from .graduation import graduation_checks
 from .offerings import availability, version
 from .outcome import SolveVersion
-from .records import POINTS, Attempt, term_number
+from .records import POINTS, REPEAT_POLICIES, Attempt, term_number
 from .scenario import PlanRequest
 from .schedule import Availability
 
@@ -27,7 +27,7 @@ def versions(request: PlanRequest) -> SolveVersion:
         forecast=version(),
         registration=rulebook().version,
         sections=digest(request.snapshot.model_dump(mode="json")) if request.snapshot else None,
-        policies=digest([s.model_dump(mode="json") for s in policy_sources()]),
+        policies=digest([[s.model_dump(mode="json") for s in policy_sources()], REPEAT_POLICIES]),
         solver="OR-Tools " + ortools.__version__,
         seed=request.settings.seed,
         time_limit=request.settings.time_limit,
@@ -87,7 +87,7 @@ def attempts_so_far(rows: list[Attempt], course: str) -> int:
         for r in rows
         if r.course == course
         and r.resident
-        and not r.repeatable
+        and not r.repeat_credit
         and r.grade not in NON_INSTRUCTION
         and r.grade != "V"
     )
@@ -102,5 +102,9 @@ def projected_checks(record: AuditRequest, progress):
     degree = catalog(record.year)
     program = next(s.url for s in degree.sources if s.source_id == "degree." + record.year)
     return graduation_checks(
-        record, major, record.as_of, program_source=program if degree.cumulative_minimum else None
+        record,
+        major,
+        record.as_of,
+        progress=progress,
+        program_source=program if degree.cumulative_minimum else None,
     )

@@ -1,0 +1,162 @@
+{
+  "2017-2018": {
+    "AMST 3740": {
+      "credits": 3,
+      "source_id": "degree.2017-2018",
+      "locator": "AMST 3740 / Notes / PDF p. 411",
+      "condition": "Entirely different content from the previous offering"
+    },
+    "AMST 3750": {
+      "credits": 3,
+      "source_id": "degree.2017-2018",
+      "locator": "AMST 3750 / Notes / PDF p. 411",
+      "condition": "Entirely different content from the previous offering"
+    },
+    "AMST 4490": {
+      "credits": 3,
+      "source_id": "degree.2017-2018",
+      "locator": "AMST 4490 / Notes / PDF p. 412",
+      "condition": "Entirely different content from the previous offering"
+    }
+  },
+  "2018-2019": {
+    "AMST 3740": {
+      "credits": 3,
+      "source_id": "degree.2018-2019",
+      "locator": "AMST 3740 / Notes / PDF p. 457",
+      "condition": "Entirely different content from the previous offering"
+    },
+    "AMST 3750": {
+      "credits": 3,
+      "source_id": "degree.2018-2019",
+      "locator": "AMST 3750 / Notes / PDF p. 457",
+      "condition": "Entirely different content from the previous offering"
+    },
+    "AMST 4490": {
+      "credits": 3,
+      "source_id": "degree.2018-2019",
+      "locator": "AMST 4490 / Notes / PDF p. 458",
+      "condition": "Entirely different content from the previous offering"
+    }
+  },
+  "2019-2020": {
+    "AMST 3740": {
+      "credits": 3,
+      "source_id": "degree.2019-2020",
+      "locator": "AMST 3740 / Notes / PDF p. 620",
+      "condition": "Entirely different content from the previous offering"
+    },
+    "AMST 3750": {
+      "credits": 3,
+      "source_id": "degree.2019-2020",
+      "locator": "AMST 3750 / Notes / PDF p. 620",
+      "condition": "Entirely different content from the previous offering"
+    },
+    "AMST 4490": {
+      "credits": 3,
+      "source_id": "degree.2019-2020",
+      "locator": "AMST 4490 / Notes / PDF p. 621",
+      "condition": "Entirely different content from the previous offering"
+    }
+  },
+  "2020-2021": {
+    "AMST 3740": {
+      "credits": 3,
+      "source_id": "degree.2020-2021",
+      "locator": "AMST 3740 / Notes / PDF p. 648",
+      "condition": "Entirely different content from the previous offering"
+    },
+    "AMST 3750": {
+      "credits": 3,
+      "source_id": "degree.2020-2021",
+      "locator": "AMST 3750 / Notes / PDF p. 649",
+      "condition": "Entirely different content from the previous offering"
+    },
+    "AMST 4490": {
+      "credits": 3,
+      "source_id": "degree.2020-2021",
+      "locator": "AMST 4490 / Notes / PDF p. 650",
+      "condition": "Entirely different content from the previous offering"
+    }
+  },
+  "2021-2022": {
+    "AMST 3740": {
+      "credits": 3,
+      "source_id": "degree.2021-2022",
+      "locator": "AMST 3740 / Notes / PDF p. 513",
+      "condition": "Entirely different content from the previous offering"
+    },
+    "AMST 3750": {
+      "credits": 3,
+      "source_id": "degree.2021-2022",
+      "locator": "AMST 3750 / Notes / PDF p. 514",
+      "condition": "Entirely different content from the previous offering"
+    },
+    "AMST 4490": {
+      "credits": 3,
+      "source_id": "degree.2021-2022",
+      "locator": "AMST 4490 / Notes / PDF p. 515",
+      "condition": "Entirely different content from the previous offering"
+    }
+  },
+  "2022-2023": {
+    "AMST 3740": {
+      "credits": 3,
+      "source_id": "degree.2022-2023",
+      "locator": "AMST 3740 / Notes / PDF p. 577",
+      "condition": "Entirely different content from the previous offering"
+    },
+    "AMST 3750": {
+      "credits": 3,
+      "source_id": "degree.2022-2023",
+      "locator": "AMST 3750 / Notes / PDF p. 577",
+      "condition": "Entirely different content from the previous offering"
+    },
+    "AMST 4490": {
+      "credits": 3,
+      "source_id": "degree.2022-2023",
+      "locator": "AMST 4490 / Notes / PDF p. 578",
+      "condition": "Entirely different content from the previous offering"
+    }
+  },
+  "2023-2024": {
+    "AMST 3740": {
+      "credits": 3,
+      "source_id": "degree.2023-2024",
+      "locator": "AMST 3740 / Notes / PDF p. 605",
+      "condition": "Entirely different content from the previous offering"
+    },
+    "AMST 3750": {
+      "credits": 3,
+      "source_id": "degree.2023-2024",
+      "locator": "AMST 3750 / Notes / PDF p. 605",
+      "condition": "Entirely different content from the previous offering"
+    },
+    "AMST 4490": {
+      "credits": 3,
+      "source_id": "degree.2023-2024",
+      "locator": "AMST 4490 / Notes / PDF p. 606",
+      "condition": "Entirely different content from the previous offering"
+    }
+  },
+  "2024-2025": {
+    "AMST 3740": {
+      "credits": 3,
+      "source_id": "degree.2024-2025",
+      "locator": "AMST 3740 / Notes / PDF p. 734",
+      "condition": "Entirely different content from the previous offering"
+    },
+    "AMST 3750": {
+      "credits": 3,
+      "source_id": "degree.2024-2025",
+      "locator": "AMST 3750 / Notes / PDF p. 734",
+      "condition": "Entirely different content from the previous offering"
+    },
+    "AMST 4490": {
+      "credits": 3,
+      "source_id": "degree.2024-2025",
+      "locator": "AMST 4490 / Notes / PDF p. 735",
+      "condition": "Entirely different content from the previous offering"
+    }
+  }
+}

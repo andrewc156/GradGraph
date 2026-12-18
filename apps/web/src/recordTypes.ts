@@ -1,4 +1,11 @@
 import { z } from "zod";
+import repeatRules from "../../../data/sources/repeatability.json";
+import { academicYear } from "./timeline";
+
+const repeats: Record<
+  string,
+  Record<string, { credits: number }>
+> = repeatRules;
 
 export type Courses = Record<
   string,
@@ -90,6 +97,14 @@ export const attemptSchema = z
       issue("evidence", "Document the approval, renewal or repeat policy.");
     if (row.repeatable && !row.topic)
       issue("topic", "Enter the distinct repeatable topic.");
+    if (
+      row.repeatable &&
+      repeats[academicYear(row.term)]?.[row.course]?.credits !== row.credits
+    )
+      issue(
+        "repeatable",
+        "No matching repeatable credit entry for this course and term. Leave this unchecked and confirm with KSU.",
+      );
   });
 
 export type Attempt = z.infer<typeof attemptSchema>;

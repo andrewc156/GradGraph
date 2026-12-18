@@ -3,8 +3,18 @@
 from collections import defaultdict
 from typing import Literal, get_args
 
-from .gpa import GRADING, NON_INSTRUCTION, PENDING, GpaRequest, GpaTotals, compute_gpa
-from .records import POINTS, Attempt, Legislative, Model, Record, normalize_term, term_number
+from .audit_types import Progress
+from .gpa import GRADING, PENDING, GpaRequest, GpaTotals, compute_gpa
+from .records import (
+    NON_INSTRUCTION,
+    POINTS,
+    Attempt,
+    Legislative,
+    Model,
+    Record,
+    normalize_term,
+    term_number,
+)
 
 GRADUATION = "https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9273"
 REGISTRATION = "https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9270"
@@ -81,7 +91,7 @@ def _registration(record: Record, as_of: str) -> list[Check]:
             continue
         elif row.grade not in {"W", "WM", "W#"}:
             loads[row.term] += row.credits
-        if row.repeatable:
+        if row.repeat_credit:
             continue
         attempts[row.course] += 1
         if (
@@ -136,6 +146,7 @@ def graduation_checks(
     as_of: str,
     *,
     program_source: str | None = PROGRAM,
+    progress: list[Progress] | None = None,
 ) -> list[Check]:
     """major_hours maps attempt IDs to hours allocated to the major and its electives."""
     as_of = normalize_term(as_of)
@@ -224,13 +235,33 @@ def graduation_checks(
         )
     low = [line.course for line in major if line.grade == "D"]
     unclear = [line.course for line in major if line.grade not in POINTS]
+    missing = [
+        item.rule
+        for item in progress or []
+        if item.rule.group in {"field", "major", "electives"} and item.state in {"unmet", "review"}
+    ]
+    for rule in missing:
+        if rule.operator != "course":
+            continue
+        code = rule.courses[0]
+        grades = [
+            POINTS[r.grade]
+            for r in completed
+            if r.course == code and r.recognized and r.grade in POINTS
+        ]
+        if grades and max(grades) < POINTS[rule.grade]:
+            low.append(f"{code} (minimum {rule.grade})")
+    incomplete = bool(
+        missing or (progress is not None and not progress) or (progress is None and not major)
+    )
     checks.append(
         _check(
             "major_grades",
-            "Applied major grades",
-            "unmet" if low else "review" if unclear else "met",
-            "Major and field courses require C or higher. Check field courses in the degree audit."
-            + (" Review " + ", ".join(low + unclear) + "." if low or unclear else ""),
+            "Major and field grades",
+            "unmet" if low else "review" if unclear or incomplete else "met",
+            "Major and field courses require at least C. Check any higher program minimum."
+            + (" Review " + ", ".join(low + unclear) + "." if low or unclear else "")
+            + (" Some coursework is still unconfirmed or incomplete." if incomplete else ""),
         )
     )
 

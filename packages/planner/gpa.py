@@ -7,11 +7,10 @@ from typing import Self
 
 from pydantic import Field, model_validator
 
-from .records import POINTS, Attempt, Grade, Model, Record, Term, term_number
+from .records import NON_INSTRUCTION, POINTS, Attempt, Grade, Model, Record, Term, term_number
 
 GRADING = "https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9271"
 REPEAT_START = term_number("Fall 2015")
-NON_INSTRUCTION = {"K", "T", "EX"}
 PENDING = {"I", "IP", "NR"}
 
 
@@ -92,10 +91,6 @@ def _order(row: Attempt) -> tuple[int, str]:
     return term_number(row.term), row.id
 
 
-def _credit_rank(row: Attempt) -> tuple[int, tuple[int, str]]:
-    return POINTS.get(row.grade, 0), _order(row)
-
-
 def _repeats(group: list[Attempt], enrollments: set[int], ambiguities: list[str]) -> dict[str, str]:
     """Return exclusions from institutional and term GPA for one course or topic."""
     excluded = {}
@@ -164,17 +159,10 @@ def _snapshot(rows: list[Attempt]) -> GpaSnapshot:
         excluded.update(_repeats(group, enrollments, ambiguities))
         passing = [row for row in group if row.earned]
         if passing:
-            earned_by_course[key] = max(passing, key=_credit_rank)
-        local = [
-            row
-            for row in passing
-            if row.resident
-            and not row.renewal
-            and row.grade not in NON_INSTRUCTION
-            and row.id not in excluded
-        ]
+            earned_by_course[key] = max(passing, key=lambda r: r.credit_rank)
+        local = [row for row in passing if row.instruction and row.id not in excluded]
         if local:
-            qualifying.add(max(local, key=_credit_rank).id)
+            qualifying.add(max(local, key=lambda r: r.credit_rank).id)
         if key in pending or (len(group) > 1 and any(row.grade in PENDING for row in group)):
             ambiguities.append(f"{group[0].course}: pending grades can change repeat exclusions.")
 
@@ -194,6 +182,7 @@ def _snapshot(rows: list[Attempt]) -> GpaSnapshot:
                 key=lambda option: (
                     sum(row.credits for row in option),
                     sum(POINTS.get(row.grade, 0) * row.credits for row in option),
+                    sum(row.credits for row in option if row.instruction),
                 ),
             )
             for row in omitted:
@@ -234,9 +223,7 @@ def _snapshot(rows: list[Attempt]) -> GpaSnapshot:
                 cumulative=cumulative,
                 institutional=institutional,
                 earned_hours=credit,
-                instruction_hours=credit
-                if row.resident and row.grade not in NON_INSTRUCTION and not row.renewal
-                else 0,
+                instruction_hours=credit if row.instruction else 0,
                 qualifying_hours=row.credits if row.id in qualifying else 0,
                 reason=reason,
             )

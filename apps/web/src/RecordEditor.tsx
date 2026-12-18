@@ -320,7 +320,7 @@ function Fields({ row, courses, errors, update }: FieldsProps) {
               checked={row.repeatable}
               onChange={(e) => update({ repeatable: e.target.checked })}
             />
-            Repeatable credit
+            Separate credit for documented, distinct topics
           </label>
           <label>
             <input
@@ -336,7 +336,7 @@ function Fields({ row, courses, errors, update }: FieldsProps) {
               checked={row.approved}
               onChange={(e) => update({ approved: e.target.checked })}
             />
-            Approved
+            Non-letter grade approved for this requirement
           </label>
         </div>
       </details>
