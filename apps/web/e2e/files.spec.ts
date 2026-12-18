@@ -482,3 +482,62 @@ test("a repeat with fewer hours can reach a target missed by all A", async ({
   await expect(range).toContainText("Highest institutional GPA 2.00");
   await expect(range).not.toContainText("this target");
 });
+
+test("a program preference changes the lab choice, keeps earned credit and restores the broader core", async ({
+  page,
+}) => {
+  const record = {
+    ...current,
+    attempts: current.attempts.filter(
+      (a) => !["BIOL 1108", "BIOL 1108L"].includes(a.course),
+    ),
+  };
+  const file = {
+    format: "gradgraph.plan",
+    revision: 1,
+    timeline: {},
+    inputs: {
+      kind: "degree",
+      record,
+      settings: { start: "Fall 2030", terms: 1, cap: 4 },
+    },
+  };
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open plan", exact: true }).click();
+  await page.getByLabel("Import plan JSON").setInputFiles({
+    name: "lab-choice.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(file)),
+  });
+  page.once("dialog", (d) => d.accept());
+  await page.getByRole("button", { name: "Check and open plan" }).click();
+  await expect(page.getByText("116 / 120 applied")).toBeVisible();
+  await page.getByRole("button", { name: "Plan", exact: true }).click();
+  const summary = page.locator(".plan-summary");
+  await expect(summary.locator("h2")).toHaveText("Fall 2030");
+  const advice = summary.locator(".core-guidance");
+  await advice.locator("summary").click();
+  await expect(advice).toContainText("two four-hour lab sciences");
+  await expect(
+    advice.getByRole("link", { name: /2026-2027 program/ }),
+  ).toHaveAttribute("href", /poid=11680/);
+  await page.getByRole("button", { name: "Export", exact: true }).click();
+  await expect(page.locator(".advising-sheet")).toContainText(
+    "fit the BSCS recommendations?",
+  );
+  await page.getByRole("button", { name: "Plan", exact: true }).click();
+  await page.getByText("Class preferences", { exact: true }).click();
+  const toggle = page.getByLabel("Prefer BSCS math and lab choices");
+  await toggle.check();
+  await expect(advice).toHaveCount(0);
+  await expect(
+    page.getByRole("button", {
+      name: /^Details for (BIOL|CHEM|PHYS) [0-9]{4}L /,
+    }),
+  ).toHaveCount(1);
+  await expect(summary.locator("h2")).toHaveText("Fall 2030");
+  await expect(summary).toContainText("4 credits left");
+  await page.getByRole("button", { name: "Restore original" }).click();
+  await expect(advice).toBeVisible();
+  await expect(toggle).not.toBeChecked();
+});

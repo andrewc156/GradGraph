@@ -128,6 +128,7 @@ export function PlanDesk({
             <>
               <PlanControls
                 settings={inputs.settings}
+                hasGuidance={degree.rules.some((r) => r.guidance)}
                 registration={
                   book.state === "ready" ? book.value.edition : undefined
                 }
@@ -191,7 +192,11 @@ export function PlanDesk({
               />
             ) : (
               <>
-                <Summary plan={plan} remaining={remaining} />
+                <Summary
+                  plan={plan}
+                  remaining={remaining}
+                  sources={degree.sources}
+                />
                 {!original && baseline && (
                   <PlanDiff base={baseline.result} next={plan} />
                 )}

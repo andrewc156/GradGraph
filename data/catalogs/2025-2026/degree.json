@@ -1,5 +1,5 @@
 {
-  "version": "fe4f10cd6c474051",
+  "version": "4d8a30d07b049872",
   "year": "2025-2026",
   "program": "Computer Science, B.S.",
   "institution": "Kennesaw State University",
@@ -76,6 +76,19 @@
       "max_other": null,
       "count": null,
       "topic_for": [],
+      "guidance": {
+        "source_id": "degree.2025-2026",
+        "text": "The BSCS program recommends MATH 1113 or higher for mathematics.",
+        "groups": [
+          [
+            "MATH 1113"
+          ],
+          [
+            "MATH 1190"
+          ]
+        ],
+        "choose": 1
+      },
       "source_id": "core.2025-2026",
       "grade_source_id": "historical.passing.2025-2026",
       "locator": "M / Mathematics and quantitative skills"
@@ -215,6 +228,22 @@
       "max_other": null,
       "count": null,
       "topic_for": [],
+      "guidance": {
+        "source_id": "degree.2025-2026",
+        "text": "The BSCS program recommends MATH 1179 or higher for applied math. Check the separate calculus course guidance.",
+        "groups": [
+          [
+            "MATH 1179"
+          ],
+          [
+            "MATH 1190"
+          ],
+          [
+            "MATH 2202"
+          ]
+        ],
+        "choose": 1
+      },
       "source_id": "core.2025-2026",
       "grade_source_id": "historical.passing.2025-2026",
       "locator": "T / Applied mathematics"
@@ -1606,6 +1635,45 @@
       "max_other": null,
       "count": null,
       "topic_for": [],
+      "guidance": {
+        "source_id": "degree.2025-2026",
+        "text": "The BSCS program recommends two four-hour lab sciences from BIOL 1107 or 1108, CHEM 1211 or 1212, and PHYS 1111, 1112, 2211 or 2212, each with its lab.",
+        "groups": [
+          [
+            "CHEM 1211",
+            "CHEM 1211L"
+          ],
+          [
+            "CHEM 1212",
+            "CHEM 1212L"
+          ],
+          [
+            "PHYS 1111",
+            "PHYS 1111L"
+          ],
+          [
+            "PHYS 1112",
+            "PHYS 1112L"
+          ],
+          [
+            "PHYS 2211",
+            "PHYS 2211L"
+          ],
+          [
+            "PHYS 2212",
+            "PHYS 2212L"
+          ],
+          [
+            "BIOL 1107",
+            "BIOL 1107L"
+          ],
+          [
+            "BIOL 1108",
+            "BIOL 1108L"
+          ]
+        ],
+        "choose": 2
+      },
       "source_id": "core.2025-2026",
       "grade_source_id": "historical.passing.2025-2026",
       "locator": "Technology and science"

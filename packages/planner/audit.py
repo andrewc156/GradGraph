@@ -7,7 +7,7 @@ from ortools.sat.python import cp_model
 from .advising import transfer_questions
 from .allocation import AllocationModel
 from .audit_check import check_audit
-from .audit_types import AuditRequest, AuditView, Progress, Unused
+from .audit_types import AuditRequest, AuditView, Progress, Unused, program_advice
 from .catalog import Edition, Source, catalog, policy_sources
 from .credits import reserved_inputs, unsupported_hours
 from .directory import (
@@ -290,6 +290,7 @@ def ledger_view(req, progress, state, rows, gpa, review) -> AuditView:
         unused=unused,
         progress=progress,
         review=review,
+        guidance=program_advice(progress),
     )
     if progress:
         errors = check_audit(req, result.model_dump(mode="json"))

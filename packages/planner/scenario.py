@@ -55,6 +55,7 @@ class PlanSettings(Model):
     preferred_campus: Literal["Kennesaw", "Marietta"] | None = None
     preferred_delivery: Delivery | None = None
     avoid_summer: bool = False
+    prefer_program: bool = False
     time_limit: float = Field(default=6, ge=0.001, le=60)
     seed: int = Field(default=0, ge=0, le=2147483647, strict=True)
 

@@ -1092,6 +1092,13 @@
             },
             "type": "array",
             "title": "Review"
+          },
+          "guidance": {
+            "items": {
+              "$ref": "#/components/schemas/ProgramAdvice"
+            },
+            "type": "array",
+            "title": "Guidance"
           }
         },
         "additionalProperties": false,
@@ -1703,6 +1710,47 @@
           "evidence"
         ],
         "title": "ComparisonRow"
+      },
+      "CoreGuidance": {
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.:-]{1,80}$",
+            "title": "Source Id"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 600,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "groups": {
+            "items": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Groups"
+          },
+          "choose": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Choose"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_id",
+          "text",
+          "groups",
+          "choose"
+        ],
+        "title": "CoreGuidance",
+        "description": "Recommended course groups. The corresponding rule defines all eligible choices."
       },
       "Course": {
         "properties": {
@@ -4184,6 +4232,11 @@
             "title": "Avoid Summer",
             "default": false
           },
+          "prefer_program": {
+            "type": "boolean",
+            "title": "Prefer Program",
+            "default": false
+          },
           "time_limit": {
             "type": "number",
             "maximum": 60.0,
@@ -4501,6 +4554,40 @@
         ],
         "title": "PrerequisiteMatch",
         "description": "One contributing attempt. A substitution can require several attempts."
+      },
+      "ProgramAdvice": {
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.:-]{1,80}$",
+            "title": "Rule Id"
+          },
+          "courses": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Courses"
+          },
+          "source_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.:-]{1,80}$",
+            "title": "Source Id"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "rule_id",
+          "courses",
+          "source_id",
+          "text"
+        ],
+        "title": "ProgramAdvice"
       },
       "Progress": {
         "properties": {
@@ -4979,6 +5066,16 @@
             },
             "type": "array",
             "title": "Topic For"
+          },
+          "guidance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CoreGuidance"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "source_id": {
             "type": "string",

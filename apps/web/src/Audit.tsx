@@ -60,6 +60,38 @@ function creditLabel(row: Schema["Attempt"] | undefined, code?: string) {
     .join(" · ");
 }
 
+export function CoreReview({
+  view,
+  sources,
+}: {
+  view?: Schema["AuditView"] | null;
+  sources: Schema["Source"][];
+}) {
+  if (!view?.guidance?.length) return null;
+  return (
+    <details className="core-guidance">
+      <summary>Eligible core choices outside BSCS guidance</summary>
+      {view.guidance.map((note) => {
+        const source = sources.find((s) => s.source_id === note.source_id);
+        return (
+          <p key={note.rule_id}>
+            <b>{note.courses.join(", ")}</b> · {note.text}{" "}
+            {source && (
+              <a href={source.url} target="_blank" rel="noreferrer">
+                {source.edition} program <ExternalLink size={13} />
+              </a>
+            )}
+          </p>
+        );
+      })}
+      <p>
+        These courses count in this audit. Ask your advisor about the selection
+        before changing your schedule.
+      </p>
+    </details>
+  );
+}
+
 export function KCreditReview({
   questions,
 }: {
@@ -309,6 +341,7 @@ export function Audit({
             {x}
           </p>
         ))}
+        <CoreReview view={view} sources={result.sources} />
         <KCreditReview questions={result.k_credit} />
         {view.unused.length > 0 && (
           <details>

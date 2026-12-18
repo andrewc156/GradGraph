@@ -189,6 +189,9 @@ def _rule(rule: Rule | None) -> str | None:
         )
     if rule.topic_for:
         parts.append("pathway topic required for " + ", ".join(sorted(rule.topic_for)))
+    if rule.guidance:
+        options = [" + ".join(group) for group in rule.guidance.groups]
+        parts.append(f"BSCS recommends {rule.guidance.choose} from " + ", ".join(options))
     return " · ".join(parts)
 
 

@@ -26,6 +26,7 @@ The [32 passing ledgers](../fixtures/transcripts.py) are specified independently
 |---|---|---|
 | Prerequisites versus admission | The 2018–19 admission threshold covers the second pair. The 2025–26 progression condition covers all four. | [Edition boundaries](../tests/test_editions.py) |
 | Math, science, field and carryovers | Reject missing labs, missing surplus and invented credit. | [Carryovers](../tests/test_carryovers.py), [lab choices](../tests/test_science_options.py), [substitutions](../tests/test_credit_witnesses.py), [tampering](../tests/test_audit_extra.py) |
+| Program recommendations | Allow the full core list and show when a choice departs from the 2025–26 or 2026–27 BSCS guidance. Check that a soft preference cannot override a pin or demand a repeat. | [Audit and schedule](../tests/test_program_guidance.py), [browser](../apps/web/e2e/files.spec.ts) |
 | Major, additional and electives | No credit reuse. Check the CS quota, the upper math choice, retired labs and all three concentrations. | [Year-specific ledgers](../tests/test_editions.py) |
 | Equivalence | A shared number calls for review. Substitutions and duplicate credit have different effects. | [Approval cases](../tests/test_audit.py), [duplicate credit](../tests/test_duplicate_credit.py), [overlapping restrictions](../tests/test_dual_credit.py) |
 | Grade thresholds | Every requirement cites the program, graduation rules or passing scale for its own year. | [Grade evidence](../tests/test_editions.py), [browser checks](../apps/web/e2e/audit.spec.ts) |
@@ -35,6 +36,8 @@ The [32 passing ledgers](../fixtures/transcripts.py) are specified independently
 | Catalog status | A qualifying summer counts. A missed academic year, major change or readmission limits the window. | [Eligibility](../tests/test_history.py), [comparison](../tests/test_compare.py) |
 | Missing evidence | Retain the original link. Keep other degrees, the active credit exclusions and registration guidance available. | [API](../tests/test_catalog_availability.py), [browser](../apps/web/e2e/history.spec.ts) |
 | Graduation | Verify residence, level, institutional and cumulative GPAs, and the four legislative requirements. | [Checks](../tests/test_graduation.py), [GPA](../tests/test_gpa.py) |
+
+The 2025–26 and 2026–27 degree entries recommend particular math and lab science choices. The core entries list other eligible courses. The audit shows which applied choices differ from the degree guidance. In Plan, open Class preferences to favor the BSCS choices. Each affected core requirement that uses new work adds one preference point. Previously recorded courses alone add no points. The degree requirements never change.
 
 A carryover needs an actual fourth math hour or an eighth science hour. The 2025–26 and 2026–27 cores list individual labs as additional coursework. The planner allows three distinct listed one-hour labs after a four-hour lab choice. Confirm that interpretation with advising. These seven hours produce no surplus. For science the model assigns the surplus to a stand-alone lab or a combined laboratory course. An ordered sequence uses the second lab. The receiving field or major requires C on that credit. The catalog does not settle every mixed-grade combination. Confirm the allocation before repeating any course.
 
@@ -273,7 +276,7 @@ The [wider credit index](../data/sources/course_hours/2024-2025.csv) covers 3,10
 
 ## 2025-2026
 
-Revision [fe4f10cd6c474051](../data/sources/editions/2025-2026.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [4d8a30d07b049872](../data/sources/editions/2025-2026.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 144 of 144 named courses. [Dated entries and page numbers](../data/sources/editions/2025-2026.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -297,7 +300,7 @@ No wider credit index for this year. Confirm unlisted credit with KSU.
 
 ## 2026-2027
 
-Revision [17350cdb77734eb5](../data/sources/editions/2026-2027.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [a13a3d9f42ff0d56](../data/sources/editions/2026-2027.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 158 of 158 named courses. [Dated entries and page numbers](../data/sources/editions/2026-2027.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -581,10 +584,12 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 - Added to the lists · ANTH 1105, CHEM 1151, CHEM 1151L, CHEM 1152, CHEM 1152L, DATA 1501, ECON 2105, GEOG 1110, GEOG 1112K, GEOG 1113K, GEOG 1125, MATH 1001, MATH 1111, MATH 1160, SCI 1101, SCI 1102, STAT 1401, WLC 1001
 - **KOR 1001 · course**. Introduction to Korean Language and Culture I · 3 credits → Elementary Korean I · 3 credits
 - **Laboratory science surplus · candidates**. — → CHEM 1151L, CHEM 1152L, GEOG 1112K, GEOG 1113K, SCI 1101
+- **T · Applied mathematics · rule**. T · Applied mathematics · core · choose one · 3 hours · minimum grade D → T · Applied mathematics · core · choose one · 3 hours · minimum grade D · BSCS recommends 1 from MATH 1179, MATH 1190, MATH 2202
 - **T · Applied mathematics · candidates**. — → DATA 1501, MATH 1113, MATH 1160, STAT 1401
 - **A · Humanities · candidates**. — → WLC 1001
+- **M · Mathematics and quantitative skills · rule**. M · Mathematics and quantitative skills · core · choose one · 3 hours · minimum grade D → M · Mathematics and quantitative skills · core · choose one · 3 hours · minimum grade D · BSCS recommends 1 from MATH 1113, MATH 1190
 - **M · Mathematics and quantitative skills · candidates**. — → MATH 1001, MATH 1111, STAT 1401
-- **T · Technology and science · rule**. T · Technology and science · core · sequence · 7 hours · minimum grade D → T · Technology and science · core · sequence · 7 hours · minimum grade D · one four-hour lab plus three additional hours from BIOL 1107L, BIOL 1108L, CHEM 1151L, CHEM 1152L, CHEM 1211L, CHEM 1212L, PHYS 1111L, PHYS 1112L, PHYS 2211L, PHYS 2212L
+- **T · Technology and science · rule**. T · Technology and science · core · sequence · 7 hours · minimum grade D → T · Technology and science · core · sequence · 7 hours · minimum grade D · one four-hour lab plus three additional hours from BIOL 1107L, BIOL 1108L, CHEM 1151L, CHEM 1152L, CHEM 1211L, CHEM 1212L, PHYS 1111L, PHYS 1112L, PHYS 2211L, PHYS 2212L · BSCS recommends 2 from CHEM 1211 + CHEM 1211L, CHEM 1212 + CHEM 1212L, PHYS 1111 + PHYS 1111L, PHYS 1112 + PHYS 1112L, PHYS 2211 + PHYS 2211L, PHYS 2212 + PHYS 2212L, BIOL 1107 + BIOL 1107L, BIOL 1108 + BIOL 1108L
 - **T · Technology and science · candidates**. — → ANTH 1105, CHEM 1151, CHEM 1151L, CHEM 1152, CHEM 1152L, GEOG 1110, GEOG 1112K, GEOG 1113K, GEOG 1125, SCI 1101, SCI 1102
 - **T · Technology and science · sequence**. 0 combinations → 218 combinations
 - **S · Social sciences · candidates**. — → ECON 2105
@@ -596,7 +601,7 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 - **B progression requirement · progression**. CSE 1321, CSE 1321L, CSE 1322, CSE 1322L → —
 - **Laboratory science surplus · candidates**. SCI 1101 → CSE 1321L, SCI 1101K
 - **A · Humanities · candidates**. — → ARAB 1001, ARAB 1002, ASL 1001, ASL 1002
-- **T · Technology and science · rule**. T · Technology and science · core · sequence · 7 hours · minimum grade D · one four-hour lab plus three additional hours from BIOL 1107L, BIOL 1108L, CHEM 1151L, CHEM 1152L, CHEM 1211L, CHEM 1212L, PHYS 1111L, PHYS 1112L, PHYS 2211L, PHYS 2212L → T · Technology and science · core · sequence · 7 hours · minimum grade D · one four-hour lab plus three additional hours from BIOL 1107L, BIOL 1108L, CHEM 1151L, CHEM 1152L, CHEM 1211L, CHEM 1212L, CSE 1321L, PHYS 1111L, PHYS 1112L, PHYS 2211L, PHYS 2212L
+- **T · Technology and science · rule**. T · Technology and science · core · sequence · 7 hours · minimum grade D · one four-hour lab plus three additional hours from BIOL 1107L, BIOL 1108L, CHEM 1151L, CHEM 1152L, CHEM 1211L, CHEM 1212L, PHYS 1111L, PHYS 1112L, PHYS 2211L, PHYS 2212L · BSCS recommends 2 from CHEM 1211 + CHEM 1211L, CHEM 1212 + CHEM 1212L, PHYS 1111 + PHYS 1111L, PHYS 1112 + PHYS 1112L, PHYS 2211 + PHYS 2211L, PHYS 2212 + PHYS 2212L, BIOL 1107 + BIOL 1107L, BIOL 1108 + BIOL 1108L → T · Technology and science · core · sequence · 7 hours · minimum grade D · one four-hour lab plus three additional hours from BIOL 1107L, BIOL 1108L, CHEM 1151L, CHEM 1152L, CHEM 1211L, CHEM 1212L, CSE 1321L, PHYS 1111L, PHYS 1112L, PHYS 2211L, PHYS 2212L · BSCS recommends 2 from CHEM 1211 + CHEM 1211L, CHEM 1212 + CHEM 1212L, PHYS 1111 + PHYS 1111L, PHYS 1112 + PHYS 1112L, PHYS 2211 + PHYS 2211L, PHYS 2212 + PHYS 2212L, BIOL 1107 + BIOL 1107L, BIOL 1108 + BIOL 1108L
 - **T · Technology and science · candidates**. SCI 1101 → CSE 1321, CSE 1321L, SCI 1101K
 - **T · Technology and science · sequence**. 26 combinations → 66 combinations
 - **CSE 1321 · Programming and Problem Solving I · rule**. CSE 1321 · Programming and Problem Solving I · field · required course · 3 hours · minimum grade B → CSE 1321 · Programming and Problem Solving I · field · required course · 3 hours · minimum grade C

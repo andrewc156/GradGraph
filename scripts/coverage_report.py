@@ -68,6 +68,7 @@ def report() -> str:
             "|---|---|---|",
             "| Prerequisites versus admission | The 2018–19 admission threshold covers the second pair. The 2025–26 progression condition covers all four. | [Edition boundaries](../tests/test_editions.py) |",
             "| Math, science, field and carryovers | Reject missing labs, missing surplus and invented credit. | [Carryovers](../tests/test_carryovers.py), [lab choices](../tests/test_science_options.py), [substitutions](../tests/test_credit_witnesses.py), [tampering](../tests/test_audit_extra.py) |",
+            "| Program recommendations | Allow the full core list and show when a choice departs from the 2025–26 or 2026–27 BSCS guidance. Check that a soft preference cannot override a pin or demand a repeat. | [Audit and schedule](../tests/test_program_guidance.py), [browser](../apps/web/e2e/files.spec.ts) |",
             "| Major, additional and electives | No credit reuse. Check the CS quota, the upper math choice, retired labs and all three concentrations. | [Year-specific ledgers](../tests/test_editions.py) |",
             "| Equivalence | A shared number calls for review. Substitutions and duplicate credit have different effects. | [Approval cases](../tests/test_audit.py), [duplicate credit](../tests/test_duplicate_credit.py), [overlapping restrictions](../tests/test_dual_credit.py) |",
             "| Grade thresholds | Every requirement cites the program, graduation rules or passing scale for its own year. | [Grade evidence](../tests/test_editions.py), [browser checks](../apps/web/e2e/audit.spec.ts) |",
@@ -77,6 +78,13 @@ def report() -> str:
             "| Catalog status | A qualifying summer counts. A missed academic year, major change or readmission limits the window. | [Eligibility](../tests/test_history.py), [comparison](../tests/test_compare.py) |",
             "| Missing evidence | Retain the original link. Keep other degrees, the active credit exclusions and registration guidance available. | [API](../tests/test_catalog_availability.py), [browser](../apps/web/e2e/history.spec.ts) |",
             "| Graduation | Verify residence, level, institutional and cumulative GPAs, and the four legislative requirements. | [Checks](../tests/test_graduation.py), [GPA](../tests/test_gpa.py) |",
+            "",
+            (
+                "The 2025–26 and 2026–27 degree entries recommend particular math and lab science choices. "
+                "The core entries list other eligible courses. The audit shows which applied choices differ from the degree guidance. "
+                "In Plan, open Class preferences to favor the BSCS choices. Each affected core requirement that uses new work adds "
+                "one preference point. Previously recorded courses alone add no points. The degree requirements never change."
+            ),
             "",
             (
                 "A carryover needs an actual fourth math hour or an eighth science hour. "

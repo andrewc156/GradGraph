@@ -133,6 +133,12 @@ function Questions({ inputs, plan, degree }: Props) {
     <>
       <h3>Questions for advising</h3>
       <ul>
+        {plan.audit?.guidance?.map((note) => (
+          <li key={note.rule_id}>
+            Do my core choices of {note.courses.join(", ")} fit the BSCS
+            recommendations? {note.text}
+          </li>
+        ))}
         {transfers.map((a) => (
           <li key={a.id}>
             Will {a.course} transfer from {a.term} in time to count toward this

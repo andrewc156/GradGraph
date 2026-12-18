@@ -63,6 +63,17 @@ def _metrics(req: PlanRequest, plan: PlanResult, unlisted: int):
                     )
     earned = {a.key for a in earned_rows(history(req), req.record.approvals)}
     fixed = {a.id for a in req.record.attempts}
+    if prefs.prefer_program:
+        new = {item.attempt.id for item in plan.assignments} - fixed
+        for note in plan.audit.guidance:
+            soft += int(
+                any(
+                    new.intersection(part.input_ids)
+                    for p in plan.audit.progress
+                    if note.rule_id in {p.rule.id, p.rule.donor}
+                    for part in p.evidence
+                )
+            )
     conditional = {
         (s.course, s.term)
         for week in plan.weeks

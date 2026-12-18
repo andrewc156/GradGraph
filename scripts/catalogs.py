@@ -14,6 +14,7 @@ from packages.planner.catalog import (
     EDITIONS,
     YEARS,
     Branch,
+    CoreGuidance,
     Course,
     Edition,
     LabRoute,
@@ -80,6 +81,9 @@ class Facts(Model):
     sources: list[Source]
     notes: list[str]
     recommendations: list[str]
+    core_guidance: dict[str, CoreGuidance] = Field(
+        default_factory=dict, exclude_if=lambda value: not value
+    )
     cautions: dict[CourseCode, str] = Field(
         default_factory=dict, exclude_if=lambda value: not value
     )
@@ -262,6 +266,8 @@ def compile_edition(f: Facts) -> Edition:
     ):
         raise ValueError("Missing edition-specific core or program evidence")
     modern = f.framework == "core_impacts"
+    if f.core_guidance.keys() - {*f.core, "science"}:
+        raise ValueError("Program guidance references an unknown core requirement")
     groups = IMPACTS if modern else OLD
     rules = []
     for key, allowed in f.core.items():
@@ -278,6 +284,7 @@ def compile_edition(f: Facts) -> Edition:
                 hours=hours,
                 grade="C" if key.startswith("engl") else "D",
                 courses=allowed,
+                guidance=f.core_guidance.get(key),
                 source_id=core,
                 locator=f"{area} / {label}",
             )
@@ -291,6 +298,7 @@ def compile_edition(f: Facts) -> Edition:
             hours=7,
             grade="D",
             bundles=science_options(f),
+            guidance=f.core_guidance.get("science"),
             lab_route=LabRoute(four_hour=f.science_pairs, one_hour=f.additional_labs)
             if f.additional_labs
             else None,

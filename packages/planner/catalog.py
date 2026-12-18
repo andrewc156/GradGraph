@@ -161,6 +161,22 @@ class LabRoute(Model):
     one_hour: list[CourseCode] = Field(min_length=3)
 
 
+class CoreGuidance(Model):
+    """Recommended course groups. The corresponding rule defines all eligible choices."""
+
+    source_id: Identifier
+    text: str = Field(min_length=1, max_length=600)
+    groups: list[list[CourseCode]] = Field(min_length=1)
+    choose: int = Field(gt=0, strict=True)
+
+    @model_validator(mode="after")
+    def distinct_groups(self) -> Self:
+        codes = [code for group in self.groups for code in group]
+        if not all(self.groups) or len(self.groups) < self.choose or len(set(codes)) != len(codes):
+            raise ValueError("Check the number and membership of recommended groups")
+        return self
+
+
 class Rule(Model):
     id: Identifier
     group: Group
@@ -176,12 +192,19 @@ class Rule(Model):
     max_other: int | None = None
     count: int | None = None
     topic_for: list[CourseCode] = Field(default_factory=list)
+    guidance: CoreGuidance | None = Field(default=None, exclude_if=lambda value: value is None)
     source_id: Identifier
     grade_source_id: Identifier | None = Field(default=None, exclude_if=lambda value: value is None)
     locator: str
 
     @model_validator(mode="after")
     def shape(self) -> Self:
+        if self.guidance and (
+            self.group != "core"
+            or self.operator not in {"course", "any_of", "sequence"}
+            or any(set(group) - self.candidates for group in self.guidance.groups)
+        ):
+            raise ValueError("A program recommendation needs eligible core courses")
         if self.operator == "course" and len(self.courses) != 1:
             raise ValueError(f"Missing single course in {self.id}")
         if self.operator == "any_of" and not self.courses:
@@ -262,6 +285,7 @@ class Edition(Model):
                 if (
                     r.source_id not in source_ids
                     or (r.grade_source_id and r.grade_source_id not in source_ids)
+                    or (r.guidance and r.guidance.source_id not in source_ids)
                     or r.candidates - self.courses.keys()
                     or (r.donor and r.donor not in ids)
                 ):

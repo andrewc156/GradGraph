@@ -1995,5 +1995,75 @@
   },
   "cautions": {
     "MATH 1179": "The BSCS page includes MATH 1179, but its course entry cautions against it for CS. MATH 1190 leads directly to Calculus II. If you already earned MATH 1179, ask about the MATH 1189 bridge."
+  },
+  "core_guidance": {
+    "math": {
+      "source_id": "degree.2026-2027",
+      "text": "The BSCS program recommends MATH 1113 or higher for mathematics.",
+      "groups": [
+        [
+          "MATH 1113"
+        ],
+        [
+          "MATH 1190"
+        ]
+      ],
+      "choose": 1
+    },
+    "applied": {
+      "source_id": "degree.2026-2027",
+      "text": "The BSCS program recommends MATH 1179 or higher for applied math. Check the separate calculus course guidance.",
+      "groups": [
+        [
+          "MATH 1179"
+        ],
+        [
+          "MATH 1190"
+        ],
+        [
+          "MATH 2202"
+        ]
+      ],
+      "choose": 1
+    },
+    "science": {
+      "source_id": "degree.2026-2027",
+      "text": "The BSCS program recommends two four-hour lab sciences from BIOL 1107 or 1108, CHEM 1211 or 1212, and PHYS 1111, 1112, 2211 or 2212, each with its lab.",
+      "groups": [
+        [
+          "CHEM 1211",
+          "CHEM 1211L"
+        ],
+        [
+          "CHEM 1212",
+          "CHEM 1212L"
+        ],
+        [
+          "PHYS 1111",
+          "PHYS 1111L"
+        ],
+        [
+          "PHYS 1112",
+          "PHYS 1112L"
+        ],
+        [
+          "PHYS 2211",
+          "PHYS 2211L"
+        ],
+        [
+          "PHYS 2212",
+          "PHYS 2212L"
+        ],
+        [
+          "BIOL 1107",
+          "BIOL 1107L"
+        ],
+        [
+          "BIOL 1108",
+          "BIOL 1108L"
+        ]
+      ],
+      "choose": 2
+    }
   }
 }

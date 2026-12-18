@@ -7,7 +7,7 @@ import {
 import { plannedAttempts } from "./gpaModel";
 import { metrics, type Inputs, type Plan } from "./planModel";
 import type { Schema } from "./profile";
-import { KCreditReview, Requirement } from "./Audit";
+import { CoreReview, KCreditReview, Requirement } from "./Audit";
 
 function Messages({ items }: { items?: string[] }) {
   return items?.length ? (
@@ -58,9 +58,11 @@ export function SolveFailure({
 }
 export function Summary({
   plan,
+  sources,
   remaining,
 }: {
   plan: Plan;
+  sources: Schema["Source"][];
   remaining?: number;
 }) {
   const rows = plan.assignments ?? [];
@@ -121,6 +123,7 @@ export function Summary({
               : "Confirm current registration rules."}
         </p>
       )}
+      <CoreReview view={plan.audit} sources={sources} />
       <KCreditReview questions={plan.k_credit} />
       {outstanding.map((c) => (
         <p key={c.id} className="notice">
@@ -172,6 +175,9 @@ export function Evidence({
           weekday to avoid costs one point per pattern with an actual class that
           day. Each missed delivery preference, active summer you wanted to
           avoid or missing travel minute costs one point.
+          {inputs.settings.prefer_program &&
+            degree.rules.some((r) => r.guidance) &&
+            " Each core requirement that uses new work outside BSCS guidance costs one point. Previously recorded work alone adds no penalty."}
         </p>
         <p>
           A course counts once toward uncertainty if it has an advising caution,

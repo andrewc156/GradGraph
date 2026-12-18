@@ -68,6 +68,38 @@ class Unused(Model):
     reason: str
 
 
+class ProgramAdvice(Model):
+    rule_id: Identifier
+    courses: list[CourseCode]
+    source_id: Identifier
+    text: str
+
+
+def program_advice(progress: list[Progress]) -> list[ProgramAdvice]:
+    """Review eligible core credit, including a lab posted only in its carryover."""
+    notes = []
+    for row in progress:
+        advice = row.rule.guidance
+        if not advice or row.state != "met":
+            continue
+        applied = {
+            part.applied_as
+            for p in progress
+            if p.rule.id == row.rule.id or p.rule.donor == row.rule.id
+            for part in p.evidence
+        }
+        if sum(set(group) <= applied for group in advice.groups) < advice.choose:
+            notes.append(
+                ProgramAdvice(
+                    rule_id=row.rule.id,
+                    courses=sorted(applied),
+                    source_id=advice.source_id,
+                    text=advice.text,
+                )
+            )
+    return notes
+
+
 class AuditView(Model):
     status: Literal["optimal", "feasible", "infeasible", "unknown", "error"]
     complete: bool
@@ -81,3 +113,4 @@ class AuditView(Model):
     unused: list[Unused]
     progress: list[Progress]
     review: list[str]
+    guidance: list[ProgramAdvice] = Field(default_factory=list, exclude_if=lambda rows: not rows)

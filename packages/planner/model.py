@@ -319,6 +319,33 @@ class PlanningModel:
         # Tight lower bound on remaining hours also improves proof on a full first-year record.
         model.add(sum(self.loads) >= 120 - sum(r.credits for r in data.earned))
 
+    def _program_preferences(self):
+        """Score only core choices involving new work. Earlier awards remain eligible."""
+        new = {o.row.id for o in self.data.options if not o.fixed}
+        penalties = []
+        for match in self.allocation.matches.values():
+            advice = match.rule.guidance
+            if not advice or match.exempt:
+                continue
+            by_code = defaultdict(list)
+            planned = []
+            for c in match.choices:
+                by_code[c.credit.code].append(c.take)
+                if any(row.id in new for row in c.credit.inputs):
+                    planned.append(c.take)
+            if not planned:
+                continue
+            gate = self.enrollment.gate
+            groups = [
+                gate((gate(by_code[code], any_of=True) for code in group), any_of=False)
+                for group in advice.groups
+            ]
+            short = self.model.new_bool_var("outside_recommendation")
+            self.model.add(sum(groups) < advice.choose).only_enforce_if(short)
+            self.model.add(sum(groups) >= advice.choose).only_enforce_if(~short)
+            penalties.append(gate([short, gate(planned, any_of=True)], any_of=False))
+        return sum(penalties)
+
     def _objectives(self):
         model = self.model
         prefs = self.request.settings
@@ -328,7 +355,8 @@ class PlanningModel:
         summer = sum(
             x for t, x in zip(prefs.calendar, self.active, strict=True) if t.startswith("Summer")
         )
-        soft = sum(section.penalty) + section.travel + int(prefs.avoid_summer) * summer
+        advice = self._program_preferences() if prefs.prefer_program else 0
+        soft = sum(section.penalty) + section.travel + int(prefs.avoid_summer) * summer + advice
         earned = {a.key for a in self.data.earned}
         priorities = {
             "finish": self.finish,

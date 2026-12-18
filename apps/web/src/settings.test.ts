@@ -62,6 +62,7 @@ describe("plan settings", () => {
       preferred_campus: null,
       preferred_delivery: null,
       avoid_summer: false,
+      prefer_program: false,
       time_limit: 6,
       seed: 0,
     });

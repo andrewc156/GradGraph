@@ -19,6 +19,7 @@ type Props = {
   onChange: (value: Settings) => void;
   courses: Courses;
   registration?: string;
+  hasGuidance?: boolean;
 };
 type EditorProps = Pick<Props, "settings" | "onChange"> & { terms: string[] };
 
@@ -769,6 +770,7 @@ export function PlanControls({
   settings: s,
   onChange,
   courses,
+  hasGuidance,
   registration,
 }: Props) {
   const terms = planningTerms(s);
@@ -973,6 +975,20 @@ export function PlanControls({
         {!s.travel.hard && <small>The plan may allow less travel time.</small>}
       </Group>
       <Group title="Class preferences">
+        {hasGuidance && (
+          <>
+            <Check
+              label="Prefer BSCS math and lab choices"
+              checked={s.prefer_program}
+              change={(prefer_program) => update({ prefer_program })}
+            />
+            <small>
+              For new core work, favor precalculus or higher, calculus and two
+              biology, chemistry or physics labs. Other eligible credits still
+              count.
+            </small>
+          </>
+        )}
         <label className="stack">
           Earliest class (Eastern)
           <input

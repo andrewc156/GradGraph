@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 
 from pydantic import ValidationError
 
-from .audit_types import AuditRequest, AuditView
+from .audit_types import AuditRequest, AuditView, program_advice
 from .catalog import catalog, upper_cs
 from .credits import credit_options, progression_approval, requirements, waiver_approval
 from .directory import business_only, directed_study, stem_exclusion
@@ -23,6 +23,8 @@ def check_audit(request: AuditRequest, payload: dict) -> list[str]:
     if len(view.progress) != len(expected) or progress.keys() != expected.keys():
         return ["Missing or duplicate requirement"]
     errors = []
+    if view.guidance != program_advice(view.progress):
+        errors.append("Program guidance does not match the applied core credit")
     audit = posted_gpa(request.attempts, request.as_of, approvals=request.approvals)
     earned = {line.attempt_id: line.earned_hours for line in audit.ledger if line.earned_hours}
     rows = {a.id: a for a in request.attempts if a.id in earned}

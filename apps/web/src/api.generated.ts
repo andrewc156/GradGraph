@@ -431,6 +431,8 @@ export interface components {
             progress: components["schemas"]["Progress"][];
             /** Review */
             review: string[];
+            /** Guidance */
+            guidance?: components["schemas"]["ProgramAdvice"][];
         };
         /** Availability */
         Availability: {
@@ -601,6 +603,20 @@ export interface components {
             remaining_load?: number | null;
             /** Seconds */
             seconds?: number | null;
+        };
+        /**
+         * CoreGuidance
+         * @description Recommended course groups. The corresponding rule defines all eligible choices.
+         */
+        CoreGuidance: {
+            /** Source Id */
+            source_id: string;
+            /** Text */
+            text: string;
+            /** Groups */
+            groups: string[][];
+            /** Choose */
+            choose: number;
         };
         /** Course */
         Course: {
@@ -1434,6 +1450,11 @@ export interface components {
              */
             avoid_summer: boolean;
             /**
+             * Prefer Program
+             * @default false
+             */
+            prefer_program: boolean;
+            /**
              * Time Limit
              * @default 6
              */
@@ -1539,6 +1560,17 @@ export interface components {
             grade: ("A" | "B" | "C" | "D" | "F" | "WF" | "W" | "WM" | "W#" | "I" | "IP" | "NR" | "NA" | "S" | "U" | "V" | "K" | "T" | "EX" | "P") | null;
             /** Approval */
             approval?: number | null;
+        };
+        /** ProgramAdvice */
+        ProgramAdvice: {
+            /** Rule Id */
+            rule_id: string;
+            /** Courses */
+            courses: string[];
+            /** Source Id */
+            source_id: string;
+            /** Text */
+            text: string;
         };
         /** Progress */
         Progress: {
@@ -1697,6 +1729,7 @@ export interface components {
             count?: number | null;
             /** Topic For */
             topic_for?: string[];
+            guidance?: components["schemas"]["CoreGuidance"] | null;
             /** Source Id */
             source_id: string;
             /** Grade Source Id */

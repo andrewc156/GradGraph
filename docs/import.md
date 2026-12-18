@@ -47,7 +47,7 @@ If extraction fails or wording is ambiguous, check the original publication and 
 
 1. Prepare a separate JSON file using [Facts](../scripts/catalogs.py) and the [current snapshot](../data/sources/editions/2026-2027.json) as a format example.
 2. Cite the degree and general education evidence in `sources`. Include the edition, URL, locator, retrieval timestamp, original content hash, effective terms, review state and finding. A local JSON file has no retrieval URL or date of its own. Keep each underlying source's metadata.
-3. Record disagreements as separate evidence. Explain the resolution in the findings and notes. Leave unresolved conflicts visible in coverage. An advising sheet alone cannot replace a catalog rule.
+3. Record disagreements as separate evidence. Explain the resolution in the findings and notes. Leave unresolved conflicts visible in coverage. An advising sheet alone cannot replace a catalog rule. For suggested core choices, use `core_guidance` with the degree source, a short explanation, the eligible course groups and how many groups the program recommends. The core rule still defines eligibility.
 4. Stage the edited JSON with the first command above. Review the diff. The importer runs the same schema and edition compiler as the build. Every import remains a candidate, even when the submitted JSON cites checked sources.
 5. Add a test with an independently checked passing case and a near miss for the changed rule. After review, place the approved Facts file in `data/sources/editions/<year>.json`. Keep the raw captures and candidate cache out of Git.
 6. Rebuild the edition and verify the generated rules. Replace the example year with the reviewed edition.
