@@ -242,3 +242,30 @@ test("clearing a session with blocked storage warns about any browser copy", asy
     ),
   ).toBe(true);
 });
+
+test("the local app can read its API but cannot send a request to another origin", async ({
+  page,
+}) => {
+  let reachedOtherOrigin = false;
+  const outside = "https://gradgraph.invalid/test";
+  await page.route(outside, (route) => {
+    reachedOtherOrigin = true;
+    return route.fulfill({
+      status: 200,
+      headers: { "Access-Control-Allow-Origin": "*" },
+      body: "Unexpected request",
+    });
+  });
+  await newPlan(page);
+  await expect(page.getByText("0 / 120 applied")).toBeVisible();
+  const blocked = await page.evaluate(async (url) => {
+    try {
+      await fetch(url);
+      return false;
+    } catch {
+      return true;
+    }
+  }, outside);
+  expect(blocked).toBe(true);
+  expect(reachedOtherOrigin).toBe(false);
+});

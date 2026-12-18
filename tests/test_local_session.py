@@ -16,6 +16,8 @@ def assert_private(response, status):
     assert response.headers["Cache-Control"] == "no-store"
     assert response.headers["Referrer-Policy"] == "no-referrer"
     assert response.headers["X-Content-Type-Options"] == "nosniff"
+    policy = response.headers["Content-Security-Policy"].split("; ")
+    assert {"default-src 'self'", "connect-src 'self'", "script-src 'self'"} <= set(policy)
     assert "private-note" not in response.text
 
 
