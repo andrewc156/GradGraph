@@ -112,6 +112,11 @@ progress {
   padding: 10px 18px 10px 25px;
   overflow-wrap: anywhere;
 }
+.trace time {
+  display: inline-block;
+  font-size: 0.83rem;
+  color: #515854;
+}
 .trace a,
 .personal .panel a {
   font-weight: 600;

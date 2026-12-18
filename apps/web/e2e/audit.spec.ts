@@ -919,11 +919,15 @@ test("course hours are checked locally against the selected edition, including a
     ["Spring 2027", "202701"],
     ["Summer 2027", "202705"],
   ]) {
+    const source = view.getByRole("link", {
+      name: "Owl Express · CS 3305 · " + term,
+      exact: true,
+    });
+    await expect(source).toHaveText("Owl Express");
     await expect(
-      view.getByRole("link", {
-        name: new RegExp("Owl Express · CS 3305 · " + term),
-      }),
-    ).toHaveAttribute(
+      view.getByText(term + " · 3 cr", { exact: false }),
+    ).toContainText(/Captured \d{4}-\d\d-\d\d/);
+    await expect(source).toHaveAttribute(
       "href",
       new RegExp("cat_term_in=" + id + "&crse_numb_in=3305&subj_code_in=CS"),
     );

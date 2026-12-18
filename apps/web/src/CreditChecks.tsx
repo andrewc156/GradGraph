@@ -80,10 +80,15 @@ function CourseHours({ item }: { item: Schema["CourseCheck"] }) {
                   href={row.url}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={`Owl Express · ${course.code} · ${row.effective_from} · captured ${row.retrieved_at?.slice(0, 10)}`}
+                  aria-label={`Owl Express · ${course.code} · ${row.effective_from}`}
                 >
-                  Owl Express · {row.retrieved_at?.slice(0, 10)}
-                </a>
+                  Owl Express
+                </a>{" "}
+                {row.retrieved_at && (
+                  <time dateTime={row.retrieved_at}>
+                    Captured {row.retrieved_at.slice(0, 10)}
+                  </time>
+                )}
               </p>
               {(!sameFinding || i === terms.length - 1) && (
                 <p
