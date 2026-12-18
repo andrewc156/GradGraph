@@ -31,6 +31,7 @@ The [32 passing ledgers](../fixtures/transcripts.py) are specified independently
 | Grade thresholds | Every requirement cites the program, graduation rules or passing scale for its own year. | [Grade evidence](../tests/test_editions.py), [browser checks](../apps/web/e2e/audit.spec.ts) |
 | Course details | Check source digests and PDF pages or dated course links. Require exact allowed credits. | [Checks](../tests/test_course_evidence.py), [verification instructions](import.md) |
 | Catalog status | A qualifying summer counts. A missed academic year, major change or readmission limits the window. | [Eligibility](../tests/test_history.py), [comparison](../tests/test_compare.py) |
+| Missing evidence | Retain the original link. Keep other degrees, the active credit exclusions and registration guidance available. | [API](../tests/test_catalog_availability.py), [browser](../apps/web/e2e/history.spec.ts) |
 | Graduation | Verify residence, level, institutional and cumulative GPAs, and the four legislative requirements. | [Checks](../tests/test_graduation.py), [GPA](../tests/test_gpa.py) |
 
 A carryover needs an actual fourth math hour or an eighth science hour. The 2025–26 and 2026–27 cores list individual labs as additional coursework. The planner allows three distinct listed one-hour labs after a four-hour lab choice. Confirm that interpretation with advising. These seven hours produce no surplus. For science the model assigns the surplus to a stand-alone lab or a combined laboratory course. An ordered sequence uses the second lab. The receiving field or major requires C on that credit. The catalog does not settle every mixed-grade combination. Confirm the allocation before repeating any course.
@@ -48,7 +49,8 @@ The editor limits new degree decisions to the catalog on record by default. Only
 - [CCSE / first-year registration](https://campus.kennesaw.edu/colleges-departments/ccse/first-year-experience/registration.php) · 2026-12-17. Initial lecture and lab registration and exceptions for a previously completed component.
 - [Registrar / Degree Works](https://campus.kennesaw.edu/current-students/registrar/student-resources/academic-records/degree-works.php) · 2026-12-17. Use the catalog and approved exceptions recorded in the official audit.
 - [Academic standing §§4.1.1–4.1.4 / PDF p. 88](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=88) · 2026-12-18. During warning or probation the load limit is 13 credits in fall or spring and 9 in summer. Dismissal requires a separate readmission decision.
-- [MATH 1179 / course notes / PDF p. 1261](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=1261) · 2026-12-18. The two Calculus I options cannot both earn credit. The restriction does not convert them into repeat attempts for GPA.
+- [MATH 1179 / course notes / PDF p. 1261](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=1261) · 2026-12-18. The two Calculus I options cannot both earn credit. The restriction does not convert them into repeat attempts for GPA. KSU also advises CS students against MATH 1179.
+- [Computer Science, B.S. / Core IMPACTS / lab science footnote](https://catalog.kennesaw.edu/preview_program.php?catoid=84&poid=11680&returnto=9371) · 2026-12-17. Award credit once across the two introductory physics tracks for each level, including the associated labs.
 
 ## 2016-2017
 

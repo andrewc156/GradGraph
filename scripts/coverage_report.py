@@ -72,6 +72,7 @@ def report() -> str:
             "| Grade thresholds | Every requirement cites the program, graduation rules or passing scale for its own year. | [Grade evidence](../tests/test_editions.py), [browser checks](../apps/web/e2e/audit.spec.ts) |",
             "| Course details | Check source digests and PDF pages or dated course links. Require exact allowed credits. | [Checks](../tests/test_course_evidence.py), [verification instructions](import.md) |",
             "| Catalog status | A qualifying summer counts. A missed academic year, major change or readmission limits the window. | [Eligibility](../tests/test_history.py), [comparison](../tests/test_compare.py) |",
+            "| Missing evidence | Retain the original link. Keep other degrees, the active credit exclusions and registration guidance available. | [API](../tests/test_catalog_availability.py), [browser](../apps/web/e2e/history.spec.ts) |",
             "| Graduation | Verify residence, level, institutional and cumulative GPAs, and the four legislative requirements. | [Checks](../tests/test_graduation.py), [GPA](../tests/test_gpa.py) |",
             "",
             (

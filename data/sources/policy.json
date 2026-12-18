@@ -101,6 +101,46 @@
     "effective_until": "Summer 2027",
     "review_state": "checked",
     "format": "PDF",
-    "finding": "The two Calculus I options cannot both earn credit. The restriction does not convert them into repeat attempts for GPA."
+    "finding": "The two Calculus I options cannot both earn credit. The restriction does not convert them into repeat attempts for GPA. KSU also advises CS students against MATH 1179.",
+    "exclusions": [
+      [
+        "MATH 1179",
+        "MATH 1190"
+      ]
+    ],
+    "cautions": [
+      "MATH 1179"
+    ]
+  },
+  {
+    "source_id": "duplicate_physics.2026-2027",
+    "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=84&poid=11680&returnto=9371",
+    "edition": "2026-2027",
+    "locator": "Computer Science, B.S. / Core IMPACTS / lab science footnote",
+    "retrieved_at": "2026-12-17T22:32:51.229428+00:00",
+    "content_hash": "113b5d4184247881f704fc5f76c4972ed11bf818d95843d51dd5f49f9ea3d114",
+    "effective_from": "Fall 2026",
+    "effective_until": "Summer 2027",
+    "review_state": "checked",
+    "format": "rendered text",
+    "finding": "Award credit once across the two introductory physics tracks for each level, including the associated labs.",
+    "exclusions": [
+      [
+        "PHYS 1111",
+        "PHYS 2211"
+      ],
+      [
+        "PHYS 1111L",
+        "PHYS 2211L"
+      ],
+      [
+        "PHYS 1112",
+        "PHYS 2212"
+      ],
+      [
+        "PHYS 1112L",
+        "PHYS 2212L"
+      ]
+    ]
   }
 ]

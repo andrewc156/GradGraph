@@ -3,7 +3,7 @@
 import argparse
 from collections import Counter
 
-from packages.planner.catalog import CURRENT, ROOT, catalog
+from packages.planner.catalog import CURRENT, ROOT, catalog, policy_sources
 from packages.planner.enrollment import rulebook, strict_cycles
 from packages.planner.records import REPEATS
 
@@ -13,6 +13,12 @@ OUTPUT = ROOT / "docs" / "registration.md"
 def report() -> str:
     book = rulebook()
     degree = catalog(CURRENT)
+    credit_pairs = [tuple(sorted(pair)) for s in policy_sources() for pair in s.exclusions]
+    cautions = [course for s in policy_sources() for course in s.cautions]
+    if sorted(credit_pairs) != sorted(tuple(sorted(p)) for p in degree.exclusions) or sorted(
+        cautions
+    ) != sorted(degree.cautions):
+        raise ValueError("Verify current credit exclusions and course guidance against the degree")
     missing = degree.courses.keys() - book.courses.keys()
     if missing:
         raise ValueError(f"Untracked degree options {sorted(missing)}")

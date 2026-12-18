@@ -9,7 +9,7 @@ from typing import Literal, Self
 import networkx as nx
 from pydantic import Field, model_validator
 
-from .catalog import CURRENT, DATA, Course, Source, catalog
+from .catalog import CURRENT, DATA, Course, Source, policy_sources
 from .gpa import posted_gpa
 from .records import (
     POINTS,
@@ -240,7 +240,7 @@ def meets_grade(row: Attempt, minimum: GradeFloor) -> bool:
 
 
 def advising_caution(code: str) -> bool:
-    return code in catalog(CURRENT).cautions
+    return any(code in source.cautions for source in policy_sources())
 
 
 class PrerequisiteMatch(Model):

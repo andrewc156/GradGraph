@@ -218,7 +218,7 @@ def posted_gpa(
             ambiguities.append(f"{group[0].course}: pending grades can change repeat exclusions.")
 
     # Credit exclusions leave each graded course in its applicable GPA.
-    for left, right in credit_conflicts(catalog(CURRENT)):
+    for left, right in credit_conflicts():
         options = [
             [earned_by_course[c] for c in group if c in earned_by_course] for group in (left, right)
         ]

@@ -45,6 +45,35 @@ const GraphPanel = lazy(() =>
   import("./GraphPanel").then((m) => ({ default: m.GraphPanel })),
 );
 
+function CatalogGaps({
+  rows,
+  selected,
+}: {
+  rows: Schema["CatalogSummary"][];
+  selected: string;
+}) {
+  const missing = rows.filter((row) => !row.available);
+  if (!missing.length) return null;
+  return (
+    <details key={selected} open={missing.some((row) => row.year === selected)}>
+      <summary>Unavailable catalogs ({missing.length})</summary>
+      <p>
+        Keep the year on your official audit. GradGraph cannot check these
+        editions until the local rules are restored.
+      </p>
+      {missing.toReversed().map((row) => (
+        <p key={row.year}>
+          <a href={row.url} target="_blank" rel="noreferrer">
+            {row.year} KSU requirements
+          </a>
+          <br />
+          <span>{row.notes.join(" ")}</span>
+        </p>
+      ))}
+    </details>
+  );
+}
+
 export function Workspace({
   opening,
   clear,
@@ -155,7 +184,9 @@ export function Workspace({
     options.state === "ready"
       ? options.value.find((d) => d.year === profile.year)
       : undefined;
-  const view = result.state === "ready" ? result.value.posted : undefined;
+  const missing = edition?.available === false;
+  const view =
+    !missing && result.state === "ready" ? result.value.posted : undefined;
   const notes: Record<string, string> = {};
   if (grade.state === "ready")
     for (const row of grade.value.posted.ledger) {
@@ -335,7 +366,19 @@ export function Workspace({
           </PlanDesk>
         ) : (
           <p role="status">
-            {degree.state === "error" ? degree.message : "Loading degree…"}
+            {missing ? (
+              <>
+                The {profile.year} rules are unavailable.{" "}
+                <a href={edition.url} target="_blank" rel="noreferrer">
+                  Check KSU requirements
+                </a>{" "}
+                or return to Record.
+              </>
+            ) : degree.state === "error" ? (
+              degree.message
+            ) : (
+              "Loading degree…"
+            )}
           </p>
         )
       ) : (
@@ -362,9 +405,13 @@ export function Workspace({
                   ))}
               </select>
             </label>
+            {options.state === "ready" && (
+              <CatalogGaps rows={options.value} selected={profile.year} />
+            )}
             <label className="stack">
               Pathway
               <select
+                disabled={missing}
                 value={profile.branch}
                 onChange={(e) =>
                   update({ branch: branchSchema.parse(e.target.value) })
@@ -434,17 +481,26 @@ export function Workspace({
             )}
           </aside>
           <div className="results">
-            {[options, degree, result, grade].map((q, i) =>
+            {missing && (
+              <p className="notice" role="status">
+                No audit for {profile.year}. See Unavailable catalogs for the
+                KSU source and the missing evidence.
+              </p>
+            )}
+            {(missing
+              ? [options, grade]
+              : [options, degree, result, grade]
+            ).map((q, i) =>
               q.state === "error" ? (
                 <p key={i} role="alert">
                   {q.message}
                 </p>
               ) : null,
             )}
-            {degree.state === "loading" && (
+            {!missing && degree.state === "loading" && (
               <p role="status">Loading requirements…</p>
             )}
-            {tab === "record" && degree.state === "ready" && (
+            {!missing && tab === "record" && degree.state === "ready" && (
               <>
                 <div className="notice">
                   Use accepted KSU course codes. Enter grades only on this

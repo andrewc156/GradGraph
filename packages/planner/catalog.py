@@ -316,9 +316,29 @@ def catalog(year: str) -> Edition:
     return data
 
 
-def credit_conflicts(edition: Edition):
+class PolicySource(Source):
+    """Current policy evidence remains usable independently of any degree file."""
+
+    exclusions: list[tuple[CourseCode, CourseCode]] = Field(
+        default_factory=list, exclude_if=lambda v: not v
+    )
+    cautions: list[CourseCode] = Field(default_factory=list, exclude_if=lambda v: not v)
+
+    @model_validator(mode="after")
+    def validate_scope(self) -> Self:
+        if self.exclusions or self.cautions:
+            if self.edition != CURRENT or self.review_state != "checked":
+                raise ValueError("A credit policy needs reviewed current evidence")
+            if any(a == b for a, b in self.exclusions):
+                raise ValueError("An exclusion needs two distinct courses")
+        return self
+
+
+def credit_conflicts(edition: Edition | None = None):
     """Group a separately excluded lab pair with the corresponding lecture pair."""
-    pairs = {tuple(pair) for pair in [*edition.exclusions, *catalog(CURRENT).exclusions]}
+    pairs = {tuple(sorted(pair)) for s in policy_sources() for pair in s.exclusions}
+    if edition:
+        pairs.update(tuple(sorted(pair)) for pair in edition.exclusions)
     for a, b in sorted(pairs):
         if a.endswith("L") and b.endswith("L") and (a[:-1], b[:-1]) in pairs:
             continue
@@ -329,6 +349,14 @@ def credit_conflicts(edition: Edition):
 
 
 @lru_cache(maxsize=1)
-def policy_sources() -> tuple[Source, ...]:
-    policies = json.loads((DATA / "sources" / "policy.json").read_text())
-    return tuple(Source.model_validate(item).located() for item in policies)
+def policy_sources() -> tuple[PolicySource, ...]:
+    try:
+        policies = json.loads((DATA / "sources" / "policy.json").read_text())
+        sources = tuple(PolicySource.model_validate(item).located() for item in policies)
+    except (OSError, ValueError, TypeError) as exc:
+        raise ValueError("Current academic policy evidence is unavailable or invalid.") from exc
+    if len({s.source_id for s in sources}) != len(sources) or not any(
+        s.exclusions for s in sources
+    ):
+        raise ValueError("Check the current academic policy evidence.")
+    return sources
