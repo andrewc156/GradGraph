@@ -128,5 +128,11 @@ def test_internship_needs_standing_and_documented_eligibility():
     assert not check("CSE 4983", rows).qualified
     assert not check("CSE 4983", rows[:-1], [ex]).qualified
     evidence = check("CSE 4983", rows, [ex])
-    assert evidence.qualified and len(evidence.supplemental) == 3
+    assert evidence.qualified
+    assert {s.source_id for s in evidence.supplemental} == {
+        "ccse.internship",
+        "standing",
+        "grading.2026-2027",
+        "owl.202701.CSE4983",
+    }
     assert "2.5 GPA" in evidence.notes[0] and "150 hours" in evidence.notes[0]

@@ -114,7 +114,7 @@ def test_replay_requires_the_same_bytes_and_exact_source(tmp_path):
 
 def test_each_control_has_an_individual_dated_source():
     book = rulebook()
-    assert len(set(cases())) == 93
+    assert len(set(cases())) == 132
     for code, course in cases():
         key, url = locator(code, course)
         src = book.sources[key]
@@ -508,3 +508,84 @@ def test_registration_conflicts_need_distinct_nonempty_groups_and_a_review_quest
     ]:
         with pytest.raises(ValueError):
             SemesterRoutes(additional=alternatives, omitted=omitted, question="Review this route.")
+
+
+@pytest.mark.parametrize(
+    ("course", "label"),
+    [
+        ("CS 2290", "1.000 TO 3.000"),
+        ("CS 4400", "1.000 TO 3.000"),
+        ("CS 4493", "1.000"),
+    ],
+)
+def test_no_grade_list_keeps_permission_and_exact_credit_choices(course, label):
+    entry = rulebook().courses[course]
+    raw = html(course, "").replace(b"3.000 Credit", label.encode() + b" Credit")
+    assert verify(raw, entry, "Spring 2027") == (0, False)
+    assert verify(raw.replace(b"Prerequisites:", b""), entry, "Spring 2027") == (0, False)
+    assert not enrollment_check(course, "Spring 2027", [], []).qualified
+    for damaged in (
+        raw.replace(label.encode(), b"2.000 OR 3.000"),
+        raw.replace(b"Prerequisites:", b"Prerequisites: contact instructor"),
+        raw.replace(b"Prerequisites:", b"Restrictions: campus"),
+    ):
+        with pytest.raises(ValueError):
+            verify(damaged, entry, "Spring 2027")
+
+
+def test_an_internship_still_needs_senior_classification_and_ccse_permission():
+    entry = rulebook().courses["CSE 4983"]
+    raw = html(entry.code, "").replace(
+        b"Prerequisites:",
+        b"Restrictions: Must be enrolled in one of the following Classifications: Senior Prerequisites:",
+    )
+    assert verify(raw, entry, "Spring 2027") == (0, False)
+    for changed in (b"Junior", b"", b"Senior or Junior"):
+        with pytest.raises(ValueError, match="senior"):
+            verify(raw.replace(b"Senior", changed), entry, "Spring 2027")
+    with pytest.raises(ValueError, match="senior"):
+        verify(html(entry.code, ""), entry, "Spring 2027")
+
+
+def test_engineering_standing_cannot_be_dropped_or_added_as_an_alternative():
+    entry = rulebook().courses["CPE 3000"]
+    formula = " and ".join(
+        [mark(code) for code in ("MATH 1190", "CPE 2200", "CSE 1321", "CSE 1321L")]
+        + ["Engineering Standing Y"]
+    )
+    raw = html(entry.code, formula).replace(b"3.000 Credit", b"4.000 Credit")
+    assert verify(raw, entry, "Spring 2027") == (1, False)
+    for changed in (b"", b" or Engineering Standing Y", b" and Engineering Standing N"):
+        with pytest.raises(ValueError):
+            verify(raw.replace(b" and Engineering Standing Y", changed), entry, "Spring 2027")
+
+
+def test_mechatronics_placement_alternative_preserves_course_groups_and_thresholds():
+    entry = rulebook().courses["MTRE 2710"]
+    options = [mark(c) for c in ("MATH 1111", "MATH 1113", "MATH 1190", "MATH 2202")]
+    options.append(
+        "( High School GPA 2.8 and ( ACT Math 23 or MATH SECTION SCORE 570) or Math ALEKS Score for MathPrq 61)"
+    )
+    formula = f"{mark('CSE 1321')} and {mark('CSE 1321L')} and ({' or '.join(options)})"
+    raw = html(entry.code, formula).replace(b"3.000 Credit", b"2.000 Credit")
+    assert verify(raw, entry, "Spring 2027") == (5, False)
+    for original, changed in ((b"2.8", b"2.5"), (b"570", b"600"), (b"61", b"65"), (b"and", b"or")):
+        with pytest.raises(ValueError):
+            verify(raw.replace(original, changed, 1), entry, "Spring 2027")
+
+
+def test_topic_credit_value_conflict_remains_visible_on_a_permitted_request():
+    decision = Approval(
+        kind="permission",
+        status="documented",
+        courses=["CS 2290"],
+        topic="Synthetic topic",
+        evidence="Synthetic permission",
+    )
+    result = enrollment_check("CS 2290", "Spring 2027", [], [decision], topic=decision.topic)
+    assert result.qualified
+    semester = next(s for s in result.supplemental if s.source_id == "owl.202701.CS2290")
+    assert semester.review_state == "conflict"
+    assert semester.finding in result.notes and "1–3" in semester.finding
+    entry = rulebook().courses["CS 2290"]
+    assert entry.credits == 3 and not entry.variable

@@ -13,7 +13,7 @@ from packages.planner.catalog import Source
 from packages.planner.enrollment import Registration, rulebook
 from packages.planner.records import academic_year
 from packages.planner.semester import locator, term_for
-from scripts.registration_evidence import Routes, expression, modeled
+from scripts.registration_evidence import ALWAYS, Routes, expression, modeled
 
 # Limit the controls to the six published semesters reviewed. Historical rows
 # are checks on the change in grade floors, never a historical rule engine.
@@ -39,6 +39,19 @@ CURRENT_CASES = (
     "MATH 2202",
     "MATH 2345",
     "STAT 2332",
+    "CPE 3000",
+    "MTRE 2710",
+    "CS 2290",
+    "CS 3622",
+    "CS 4265",
+    "CS 4270",
+    "CS 4306",
+    "CS 4322",
+    "CS 4400",
+    "CS 4412",
+    "CS 4422",
+    "CS 4493",
+    "CSE 4983",
 )
 CODES = ("202508", "202601", "202605", "202608", "202701", "202705")
 NAME = re.compile(
@@ -52,11 +65,42 @@ def cases():
             yield code, course
 
 
-def conditions(text: str) -> tuple[Routes, bool]:
+# Each string denotes a single externally verified condition. No score on a
+# transcript can satisfy one without separate clearance in the planner.
+CLEARANCES = {
+    "CPE 3000": ("Engineering Standing Y", "Engineering Standing"),
+    "MTRE 2710": (
+        "( High School GPA 2.8 and ( ACT Math 23 or MATH SECTION SCORE 570) or Math ALEKS Score for MathPrq 61)",
+        "by placement",
+    ),
+}
+NO_GRADED_COURSES = {
+    "CS 2290": (
+        "The catalog gives 3 hours for CS 2290. Owl Express lists 1–3. "
+        "Confirm the topic, permission and credit value before relying on it."
+    ),
+    "CS 4400": (
+        "Owl Express lists 1–3 hours for CS 4400. Directed study approval and the two GPA checks still apply."
+    ),
+    "CS 4493": "Owl Express lists one hour for CS 4493. Confirm the GPA and department permission.",
+    "CSE 4983": (
+        "Owl Express requires senior classification. Confirm the internship eligibility criteria with CCSE."
+    ),
+}
+SENIOR = "Restrictions: Must be enrolled in one of the following Classifications: Senior"
+
+
+def conditions(text: str, course: str = "") -> tuple[Routes, bool]:
     bypass = text.startswith("EXXX Y or (")
     if bypass:
         text = text.removeprefix("EXXX Y or ")
     remainder = NAME.sub(" ", text)
+    if course in CLEARANCES:
+        gate, label = CLEARANCES[course]
+        if text.count(gate) != 1:
+            raise ValueError(f"Review the external clearance for {course}")
+        text = text.replace(gate, label)
+        remainder = remainder.replace(gate, " ")
     if re.sub(r"\band\b|\bor\b|[\s()]", "", remainder):
         raise ValueError("Unreviewed Owl Express condition")
     formula = NAME.sub(lambda m: m[1] + ("[B]" if m[2] == "B" else ""), text)
@@ -69,13 +113,21 @@ def expected(entry: Registration, term: str) -> Routes:
     prior_b = academic_year(term) == 2025 and entry.code in PROGRAMMING and entry.code != "SWE 3313"
 
     def floor(item: str) -> str:
+        if item == "permission" and entry.code in CLEARANCES:
+            return item
         _, grade, course = item.split("/")
         if prior_b and course in {pair, pair + "L"}:
             grade = "B"
         return f"course/{grade}/{course}"
 
     groups = frozenset(
-        frozenset(floor(x) for x in group if x != "permission") for group in modeled(entry.rule)
+        frozenset(
+            floor(x)
+            for x in group
+            if (x != "permission" or entry.code in CLEARANCES)
+            and not (x == "standing.90" and entry.code == "CSE 4983")
+        )
+        for group in modeled(entry.rule)
     )
     if review := entry.semester_routes:
 
@@ -143,7 +195,10 @@ def course_detail(raw: bytes, course: str, term: str) -> tuple[str, list[int], s
 
 def verify(raw: bytes, entry: Registration, term: str) -> tuple[int, bool]:
     _, credit, text = course_detail(raw, entry.code, term)
-    if credit != [entry.credits]:
+    hours = sorted({entry.credits, *entry.variable})
+    if entry.code == "CS 2290" and hours == [3]:
+        hours = [1, 2, 3]
+    if credit != hours:
         raise ValueError("Check course level or hours")
     if entry.campus_restriction == "main":
         restriction = (
@@ -152,9 +207,22 @@ def verify(raw: bytes, entry: Registration, term: str) -> tuple[int, bool]:
         if not text.partition("Prerequisites:")[0].endswith(restriction):
             raise ValueError("Check the Online Learner restriction")
         text = text.replace(restriction, "", 1)
-    if "Restrictions:" in text or "Corequisites:" in text or text.count("Prerequisites:") != 1:
+    if entry.code == "CSE 4983":
+        if not text.partition("Prerequisites:")[0].rstrip().endswith(SENIOR) or not any(
+            p.operator == "standing" and p.hours == 90 for p in entry.rule.leaves()
+        ):
+            raise ValueError("Check the senior classification for CSE 4983")
+        text = text.replace(SENIOR, "", 1)
+    if "Restrictions:" in text or "Corequisites:" in text or text.count("Prerequisites:") > 1:
         raise ValueError("Check eligibility restrictions")
-    groups, bypass = conditions(text.split("Prerequisites:")[1].strip())
+    formula = text.partition("Prerequisites:")[2].strip()
+    if entry.code in NO_GRADED_COURSES:
+        if formula or not entry.permission or expected(entry, term) != ALWAYS:
+            raise ValueError(f"Check the ungraded registration conditions for {entry.code}")
+        return 0, False
+    if not formula:
+        raise ValueError("Check eligibility restrictions")
+    groups, bypass = conditions(formula, entry.code)
     if groups != expected(entry, term):
         raise ValueError(f"Changed course groups or grade minimum for {entry.code} in {term}")
     return len(groups), bypass
@@ -182,7 +250,16 @@ def inspect(folder: Path, code: str, entry: Registration) -> tuple[Source, int]:
     count, bypass = verify(raw, entry, term)
     state = "partial" if bypass else "checked"
     finding = f"Checked {count} graded course route{'s' if count != 1 else ''} and {entry.credits} credit hour{'s' if entry.credits != 1 else ''}. Timing follows the catalog."
-    if entry.code == "SWE 3313":
+    if entry.code in NO_GRADED_COURSES:
+        state = "conflict" if entry.code == "CS 2290" else "partial"
+        finding = NO_GRADED_COURSES[entry.code]
+    elif entry.code in CLEARANCES:
+        state = "partial"
+        if entry.code == "CPE 3000":
+            finding += " Engineering Standing is an additional requirement."
+        else:
+            finding += " Only confirmed placement can replace the math course."
+    elif entry.code == "SWE 3313":
         state = "conflict"
         finding = "Owl Express additionally lists CSE 1302, IT 1324 or both IT 1323 and IT 1323L at C. Confirm any alternative before changing the catalog route."
     elif entry.code == "MATH 2345":

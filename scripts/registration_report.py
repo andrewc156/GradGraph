@@ -60,6 +60,19 @@ def semester_review(book):
         ),
         "",
         (
+            "The three 2026–27 details for CPE 3000 require Engineering Standing in addition to four courses. "
+            "For MTRE 2710 an approved placement may replace the math course. The app cannot establish "
+            "placement from a self-reported test score. CSE 4983 requires senior standing. The semester "
+            "pages for CS 4400, CS 4493 and CSE 4983 do not establish the required GPA or permissions."
+        ),
+        "",
+        (
+            f"CS 2290 has three hours in the [catalog]({book.source_for(book.courses['CS 2290']).url}) "
+            "and one to three in Owl Express. GradGraph plans the published three hours. Confirm the topic "
+            "and awarded hours with CCSE before using this option."
+        ),
+        "",
+        (
             "For MATH 2345 all three 2026–27 semesters also allow MATH 1112 at C. "
             "The catalog only lists MATH 1113, 1190 or 1179. Ask Mathematics about MATH 1112 before "
             "using it for Discrete Mathematics. A CCSE programming bypass cannot approve this route."
@@ -89,7 +102,7 @@ def semester_review(book):
             "[Replay the saved pages](import.md#check-a-semester-in-owl-express) to verify the named grade groups."
         ),
         "",
-        "Each link opens the semester record. A dash means no comparison here. A partial check excludes an unexplained condition. A conflict needs the confirmation described above.",
+        "Each link opens the semester record. A dash means no comparison here. A partial check leaves at least one condition for review. A conflict needs the confirmation described above.",
         "",
         "| Course | " + " | ".join(terms) + " |",
         "|---|" + "---|" * len(terms),
