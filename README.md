@@ -1,60 +1,50 @@
 # GradGraph
 
-**Find the earliest graduation date that fits your schedule.**
+GradGraph plans a Kennesaw State University B.S. in Computer Science on your own computer. It checks all eleven degree catalogs from 2016–17 through 2026–27.
 
-GradGraph is a degree planner for Kennesaw State University's B.S. in Computer Science. It uses a prerequisite graph and scheduling constraints to answer a question students face every registration period — *which courses do I need to take now to graduate on time?*
+**Can I finish by Fall 2027, work ten hours in Marietta and avoid morning classes? What happens if I take Data Structures in summer?**
 
-> **Project status** — In development. The initial release targets the CS degree, with planned support for the 10 most recent undergraduate catalog years.
+In the six-course example, the afternoon section overlaps work. Taking the 9 a.m. class preserves Fall 2027. Waiting until summer pushes Operating Systems to fall and Senior Project to Spring 2028. The times, offerings and reduced record in this example are synthetic.
 
-## Why course order matters
+![GradGraph compares the original plan with Data Structures moved to summer. The highlighted courses move the finish to Spring 2028.](docs/move.png)
 
-Imagine you're deciding whether to take Data Structures this fall or wait until spring. You've finished Discrete Math, and your remaining courses follow this sequence.
+## Run locally
 
-```mermaid
-flowchart LR
-    DS["Data Structures"] --> A["Algorithms"]
-    DM["Discrete Math"] --> A
-    A --> C["Capstone"]
+Use `make`, [uv](https://docs.astral.sh/uv/), Python 3.12 and Node.js 24 with npm. Run these from the repository root. The first install downloads the locked dependencies and Playwright Chromium. On a fresh Linux host, use `make install PLAYWRIGHT_FLAGS=--with-deps` to install its system libraries too.
+
+```sh
+make install
+make demo
 ```
 
-Suppose Algorithms runs only in spring and Capstone only in fall. Each prerequisite must be completed in an earlier term.
+Open [127.0.0.1:8000](http://127.0.0.1:8000). The browser and Python planner run locally with the included academic data. No sign-in, API key or live KSU connection is needed. The demo restricts app requests to its own address. Opening an official source link takes you to that site. Stop with Ctrl+C.
 
-| Plan | Data Structures | Algorithms | Capstone |
-| --- | --- | --- | --- |
-| Take it this fall | Fall 2027 | Spring 2028 | Fall 2028 |
-| Wait one semester | Spring 2028 | Spring 2029 | Fall 2029 |
+## Try a decision
 
-Waiting one semester costs a full year in this example. GradGraph aims to flag that delay before registration and show which course caused it.
+1. Choose **Try a sample student**. Check the weekly schedule and choose **Move CS 3305 to summer**. Compare the changed courses, then **Restore original**. Require late starts and set a Fall 2027 deadline to test a repair.
+2. Choose **Start over** → **New plan** → **Try a 93-credit record**. This separate synthetic example accounts for every credit under the 2026–27 BSCS. Open CS 3305, check its prerequisites, test a delay and inspect **Week**. The two Spring sections are illustrative. Later times remain unknown.
+3. For your own plan, start with the year on your official audit. Review completed credit, transfer decisions and unresolved checks. Set your constraints and inspect projected grades. **Compare** keeps hypothetical catalog choices separate. Confirm substitutions, graduation eligibility and actual sections with KSU.
 
-*This example uses hypothetical prerequisites and course offerings.*
+Sessions start unsaved. Under **Export**, browser storage is opt-in. Private JSON includes academic records and evidence. **Clear plan data** resets the session and deletes the browser copy. If the browser blocks deletion, clear site data for this address in browser settings. Delete downloaded files separately. Keep names, IDs, credentials and personal records out of public issues.
 
-## How planning will work
+## Reproduce the result
 
-1. **Select your catalog year.** Apply the degree requirements from your catalog and link each rule to its source.
-2. **Add your coursework.** Enter completed courses, grades, approved transfer credits, and classes in progress.
-3. **Set your constraints.** Choose credit limits, work hours, summer availability, and how much time you need to travel between campuses.
-4. **Compare plans.** See the earliest feasible graduation term, then compare alternatives that avoid morning classes, reduce campus trips, or spread out demanding courses.
+```sh
+uv run python -m packages.planner plans fixtures/move.json
+uv run python -m packages.planner plans fixtures/degree.json
+make test       # Python, web units, production build and Chromium
+make catalogs   # Check the catalog, forecast and registration outputs
+make rebuild    # Regenerate public data and reports from local snapshots
+make verify     # Check locks and formatting, regenerate API types and run tests
+make stress     # Replay 256 synthetic scenarios across all 32 pathways
+make stress-audits  # Try moving credit to ineligible requirements
+uv run python -m scripts.stress_plans --case 31
+```
 
-## Under the hood
+Compare the [move request](fixtures/move.json) with its [expected response](fixtures/move.response.json). Term 0 is Spring 2027, term 3 is Spring 2028. The same JSON works at `POST /plans`. See the [API schema](docs/openapi.json) or open the [local schema](http://127.0.0.1:8000/openapi.json) while the server is running.
 
-Each course is a node. An edge from one course to another means the first is a prerequisite for the second. The planner also needs to distinguish requirements like `A AND B` from `A OR B` and handle minimum grades and corequisites.
+The [solver](docs/optimization.md) assigns credit to requirements while choosing courses, terms, sections and work shifts. It can reconsider an elective if another choice permits an earlier finish. By default it minimizes the finish term first, then ranks ties. A separate checker reconstructs credit, prerequisites, times and costs from the result. Changing a constraint runs the solver again. A feasible result without a proof can still have a faster alternative.
 
-The optimizer will assign courses to terms while satisfying degree requirements and scheduling constraints. It will prioritize the earliest graduation term, then use student preferences to rank plans that finish at the same time.
+Each edition has its own degree and core rules. Future registration and graduation use the 2026–27 policies until a newer set is reviewed. A forecast cannot confirm a seat or meeting time. GradGraph is independent of KSU and cannot certify graduation.
 
-When future schedules are unavailable, the planner will label projected offerings and highlight any that could change the graduation date.
-
-## Roadmap
-
-- [ ] Verify CS degree requirements across 10 years of KSU catalogs.
-- [ ] Build an interactive prerequisite graph and highlight courses that could delay graduation.
-- [ ] Generate semester plans and explain why a requested graduation date may be unreachable.
-- [ ] Check section times, work conflicts, and travel between Kennesaw and Marietta.
-- [ ] Compare what-if scenarios for summer courses, retakes, and projected GPA.
-
-## Contributing
-
-Found a missing prerequisite or a catalog rule that changed? Open an issue with the catalog year, course code, and a link to the relevant [KSU catalog](https://catalog.kennesaw.edu/) entry. Please leave student IDs and personal academic records out of public issues.
-
----
-
-GradGraph is an independent student project. Confirm your degree requirements and graduation eligibility with your KSU academic advisor.
+[Replay original captures](docs/import.md#replay-the-original-evidence) · [Coverage by year](docs/catalogs.md) · [Registration](docs/registration.md) · [GPA and repeats](docs/gpa.md) · [Schedules](docs/offerings.md) · [Add an edition](docs/import.md) · [Engineering report](docs/engineering.md)
