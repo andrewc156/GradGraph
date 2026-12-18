@@ -114,7 +114,7 @@ def test_replay_requires_the_same_bytes_and_exact_source(tmp_path):
 
 def test_each_control_has_an_individual_dated_source():
     book = rulebook()
-    assert len(set(cases())) == 132
+    assert len(set(cases())) == 174
     for code, course in cases():
         key, url = locator(code, course)
         src = book.sources[key]
@@ -589,3 +589,55 @@ def test_topic_credit_value_conflict_remains_visible_on_a_permitted_request():
     assert semester.finding in result.notes and "1–3" in semester.finding
     entry = rulebook().courses["CS 2290"]
     assert entry.credits == 3 and not entry.variable
+
+
+def test_discrete_structures_mixed_and_or_preserves_the_exact_order_in_owl_express():
+    entry = rulebook().courses["CSE 2300"]
+    formula = (
+        f"({mark('CSE 1321', 'B')} and {mark('CSE 1321L', 'B')}) or {mark('CSE 1311')} or "
+        f"{mark('CSE 1301')} and ({mark('MATH 1113')} or ({mark('MATH 1190')} or {mark('MATH 1179')}) )"
+    )
+    page = html(entry.code, formula)
+    assert verify(page, entry, "Spring 2027") == (0, False)
+    for changed in (
+        formula.replace("Grade of B", "Grade of C", 1),
+        formula.replace("CSE 1311", "CSE 1322"),
+        "(" + formula.replace(" and (", ") and ("),
+        formula.replace(" or ", " and ", 1),
+    ):
+        with pytest.raises(ValueError, match="grouping"):
+            verify(html(entry.code, changed), entry, "Spring 2027")
+
+
+@pytest.mark.parametrize("term", ["Fall 2026", "Spring 2027", "Summer 2027"])
+@pytest.mark.parametrize("old", ["CSE 1301", "CSE 1311"])
+def test_discrete_structures_does_not_infer_a_math_or_programming_waiver(term, old):
+    def row(code, grade="C"):
+        a = prior(code, grade)
+        return a.model_copy(
+            update={
+                "term": "Fall 2017",
+                "credits": 4 if code == old else a.credits,
+                "credit_confirmed": False,
+            }
+        )
+
+    def check(*attempts):
+        return enrollment_check("CSE 2300", term, list(attempts), [])
+
+    math = row("MATH 1113")
+    lecture = row("CSE 1321", "B").model_copy(update={"term": "Fall 2024"})
+    lab = row("CSE 1321L", "B").model_copy(update={"term": "Fall 2024"})
+    proof = check(row(old), math)
+    assert not proof.qualified
+    assert any("scope of the math" in q and old in q for q in proof.notes)
+    assert any(
+        s.review_state == "conflict" and s.effective_from == term and old in s.finding
+        for s in proof.supplemental
+    )
+    assert not check(lecture, lab).qualified
+    assert not check(lecture.model_copy(update={"grade": "C"}), lab, math).qualified
+    assert not check(lecture, lab.model_copy(update={"grade": "C"}), math).qualified
+    full = check(lecture, lab, math, row(old))
+    assert full.qualified
+    assert not any("scope of the math" in q for q in full.notes)

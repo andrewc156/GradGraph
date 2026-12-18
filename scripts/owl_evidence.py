@@ -27,32 +27,46 @@ CURRENT_CASES = (
     "AI 4277",
     "AI 4732",
     "AI 4742",
-    "CS 4491",
-    "CS 4492",
-    "CSE 3801",
-    "CSE 1321",
-    "CSE 1321L",
-    "CS 3502",
-    "CS 3626",
-    "CS 4308",
-    "CS 4504",
-    "CS 4850",
-    "MATH 2202",
-    "MATH 2345",
-    "STAT 2332",
     "CPE 3000",
-    "MTRE 2710",
     "CS 2290",
+    "CS 3502",
     "CS 3622",
+    "CS 3626",
     "CS 4265",
     "CS 4270",
     "CS 4306",
+    "CS 4308",
     "CS 4322",
     "CS 4400",
     "CS 4412",
     "CS 4422",
+    "CS 4491",
+    "CS 4492",
     "CS 4493",
+    "CS 4504",
+    "CS 4512",
+    "CS 4514",
+    "CS 4522",
+    "CS 4523",
+    "CS 4524",
+    "CS 4612",
+    "CS 4622",
+    "CS 4626",
+    "CS 4632",
+    "CS 4712",
+    "CS 4720",
+    "CS 4722",
+    "CS 4850",
+    "CSE 1321",
+    "CSE 1321L",
+    "CSE 2300",
+    "CSE 3153",
+    "CSE 3801",
     "CSE 4983",
+    "MATH 2202",
+    "MATH 2345",
+    "MTRE 2710",
+    "STAT 2332",
 )
 CODES = ("202508", "202601", "202605", "202608", "202701", "202705")
 NAME = re.compile(
@@ -225,6 +239,22 @@ def verify(raw: bytes, entry: Registration, term: str) -> tuple[int, bool]:
         return 0, False
     if not formula:
         raise ValueError("Check eligibility restrictions")
+    if entry.code == "CSE 2300":
+        # The unparenthesized AND after two ORs makes the scope of math ambiguous.
+        # Check the publication exactly, without interpreting it as an extra route.
+        printed = NAME.sub(lambda m: f"{m[1]}[{m[2]}]", formula)
+        if (
+            printed
+            != (
+                "(CSE 1321[B] and CSE 1321L[B]) or CSE 1311[C] or CSE 1301[C] "
+                "and (MATH 1113[C] or (MATH 1190[C] or MATH 1179[C]) )"
+            )
+            or not entry.semester_routes
+            or entry.semester_routes.additional != [["CSE 1301"], ["CSE 1311"]]
+            or entry.semester_routes.omitted
+        ):
+            raise ValueError("Review the grouping of the math requirement in CSE 2300")
+        return 0, False
     groups, bypass = conditions(formula, entry.code)
     if groups != expected(entry, term):
         raise ValueError(f"Changed course groups or grade minimum for {entry.code} in {term}")

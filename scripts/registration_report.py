@@ -87,6 +87,13 @@ def semester_review(book):
         ),
         "",
         (
+            "For CSE 2300 the catalog requires B in CSE 1321 and its lab plus C in MATH 1113, 1190 or 1179. "
+            "Owl Express also shows CSE 1301 and CSE 1311 at C. Its parentheses leave unclear which "
+            "options require math. The replay checks the exact grade sequence and grouping and counts "
+            "no extra route. Ask CCSE to confirm both requirements before substituting older work."
+        ),
+        "",
+        (
             "For MATH 2345 all three 2026–27 semesters also allow MATH 1112 at C. "
             "The catalog only lists MATH 1113, 1190 or 1179. Ask Mathematics about MATH 1112 before "
             "using it for Discrete Mathematics. A CCSE programming bypass cannot approve this route."
