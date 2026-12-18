@@ -1,6 +1,7 @@
 """Overlapping 2026-27 BSCS graduation checks. Degree allocations stay with the audit."""
 
 from collections import defaultdict
+from itertools import pairwise
 from typing import Literal, get_args
 
 from .audit_types import AuditRequest, Progress
@@ -107,6 +108,40 @@ def _legislative(
     else:
         state, detail = "unmet", "Complete qualifying coursework or pass the exemption exam."
     return _check("legislative_" + item.lower().replace(" ", "_"), item, state, detail, LEGISLATION)
+
+
+def _return_after_gap(record: Record, as_of: str) -> list[Check]:
+    """Transcript evidence can prompt a question, never establish a readmission date."""
+    terms = sorted(
+        {
+            row.term
+            for row in record.attempts
+            if row.resident
+            and row.grade not in NON_INSTRUCTION
+            and row.grade != "NA"
+            and (row.status != "completed" or term_number(row.term) <= term_number(as_of))
+        },
+        key=term_number,
+    )
+    gaps = [
+        f"{left} to {right} ({term_number(right) - term_number(left) - 1} skipped terms)"
+        for left, right in pairwise(terms)
+        if term_number(right) - term_number(left) > 3
+    ]
+    if not gaps:
+        return []
+    return [
+        _check(
+            "registration_gap",
+            "Check readmission and catalog year",
+            "review",
+            "Gaps in reported KSU enrollment include " + ", ".join(gaps) + ". "
+            "Under §2.2 three consecutive terms away, including summer, require an application "
+            "for readmission. Confirm attendance and any return date. A readmission can change "
+            "the eligible catalog years under §5.4.",
+            REGISTRATION,
+        )
+    ]
 
 
 def _registration(record: Record, as_of: str) -> list[Check]:
@@ -357,6 +392,7 @@ def graduation_checks(
             )
         )
     checks.extend(_registration(record, as_of))
+    checks.extend(_return_after_gap(record, as_of))
     checks.append(
         _check(
             "graduation_steps",

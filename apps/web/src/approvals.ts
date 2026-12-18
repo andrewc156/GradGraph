@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { Schema } from "./profile";
 import { attemptSchema } from "./recordTypes";
+import { termNumber } from "./timeline";
 
 const { course, term } = attemptSchema.shape;
 const courses = z
@@ -11,11 +12,6 @@ const courses = z
     "List each course once.",
   )
   .default([]);
-
-function termNumber(value: string) {
-  const [season, year] = value.split(" ");
-  return Number(year) * 3 + ["Spring", "Summer", "Fall"].indexOf(season);
-}
 
 export const approvalSchema = z
   .strictObject({

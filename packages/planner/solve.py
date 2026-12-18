@@ -232,6 +232,8 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
         )
     if any(w.travel_shortfall for w in weeks):
         assumptions.append("The proposed week misses a preferred travel buffer.")
+    checks = projected_checks(projected, progress)
+    assumptions.extend(c.detail for c in checks if c.id == "registration_gap")
     return PlanResult(
         status=search.status,
         label=label,
@@ -243,7 +245,7 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
         finish_index=finish - 1 if finish else None,
         loads=loads,
         audit=audit,
-        checks=projected_checks(projected, progress),
+        checks=checks,
         objectives=search.stages,
         assumptions=assumptions + load_notes(req),
         limits=data.limits + data.gaps,

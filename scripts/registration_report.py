@@ -95,6 +95,12 @@ def report() -> str:
         ),
         "",
         (
+            "The [return checks](../tests/test_registration_gaps.py) distinguish [registration §2.2](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9270) from [graduation §5.4](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9273). "
+            "Spring in one academic year and summer in the next can be three missed terms apart. "
+            "A gap in the record prompts review. Only a reported readmission or reinstatement date changes the catalog window on that basis."
+        ),
+        "",
+        (
             "For study elsewhere, record the KSU equivalent and choose Accepted only after confirmation. "
             "A [planned transfer](../tests/test_external_commitments.py) counts toward the chosen workload. "
             "It adds no KSU residence or grade points. Its projected grade can affect repeat exclusions after a return to KSU. "

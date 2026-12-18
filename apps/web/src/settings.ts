@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { seasons } from "./profile";
+import { seasons } from "./timeline";
 import { attemptSchema } from "./recordTypes";
 
 const { term, course, id } = attemptSchema.shape;

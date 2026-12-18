@@ -3,7 +3,7 @@ import { Pencil, Trash2 } from "lucide-react";
 import { matches } from "./recordImport";
 import { move } from "./planModel";
 import { releaseSection } from "./weekModel";
-import { seasons } from "./profile";
+import { seasons } from "./timeline";
 import { normalizeCode, type Courses } from "./recordTypes";
 import {
   planningTerms,

@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { approvalSchema, duplicateProblem } from "./approvals";
 import { attemptSchema } from "./recordTypes";
+import { seasons, termSchema } from "./timeline";
 import current from "../../../fixtures/current.json";
 import type { components } from "./api.generated";
 
@@ -12,7 +13,6 @@ export const legislative = z.enum([
   "US Constitution",
   "Georgia Constitution",
 ]);
-export const termSchema = z.string().regex(/^(Spring|Summer|Fall) 20[0-9]{2}$/);
 export const profileSchema = z
   .strictObject({
     year: z.string().regex(/^20\d\d-20\d\d$/),
@@ -35,7 +35,6 @@ export const emptyProfile: Profile = profileSchema.parse({
   attempts: [],
 });
 export const exampleProfile: Profile = profileSchema.parse(current);
-export const seasons = ["Spring", "Summer", "Fall"];
 export const calendar = Array.from(
   { length: 30 },
   (_, i) => seasons[(i + 2) % 3] + " " + (2026 + Math.floor((i + 2) / 3)),

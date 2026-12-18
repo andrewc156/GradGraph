@@ -2,7 +2,12 @@ import { useState } from "react";
 import { ArrowRight, CalendarDays, Columns2, Info } from "lucide-react";
 import { useApi } from "./client";
 import type { Profile, Schema } from "./profile";
-import { academicYear, attendance, type Timeline } from "./timeline";
+import {
+  academicYear,
+  attendance,
+  attendedYears,
+  type Timeline,
+} from "./timeline";
 import { useCalculation } from "./useCalculation";
 import type { Inputs } from "./planModel";
 import "./compare.css";
@@ -19,10 +24,17 @@ function Attendance({ profile, timeline, onTimeline, catalogs }: Props) {
   const [exception, setException] = useState(profile.year);
   const known = catalogs.map((c) => c.year);
   const until = Number(academicYear(profile.as_of).slice(0, 4));
-  const years = Array.from(
-    { length: Math.max(0, until - 2015) },
-    (_, i) => 2016 + i + "-" + (2017 + i),
-  );
+  const reported = attendedYears(timeline, profile.as_of);
+  const fromRecord = attendance(profile).filter((y) => !reported.has(y));
+  const years = [
+    ...new Set([
+      ...reported,
+      ...Array.from(
+        { length: Math.max(0, until - 2015) },
+        (_, i) => 2016 + i + "-" + (2017 + i),
+      ),
+    ]),
+  ].sort();
   const update = (next: Partial<Timeline>) =>
     onTimeline({ ...timeline, ...next });
   return (
@@ -33,7 +45,8 @@ function Attendance({ profile, timeline, onTimeline, catalogs }: Props) {
       </h2>
       <p>
         Check each academic year with at least one term at KSU. Count fall, then
-        spring and summer. A single summer term counts.
+        spring and summer. A single summer term counts. Verify withdrawals and
+        audits before marking your history complete.
       </p>
       <fieldset>
         <legend>Years attended through {profile.as_of}</legend>
@@ -42,12 +55,14 @@ function Attendance({ profile, timeline, onTimeline, catalogs }: Props) {
             <label key={year}>
               <input
                 type="checkbox"
-                checked={timeline.attended.includes(year)}
+                checked={reported.has(year)}
                 onChange={(e) =>
                   update({
                     attended: e.target.checked
                       ? [...timeline.attended, year]
-                      : timeline.attended.filter((x) => x !== year),
+                      : timeline.attended.filter(
+                          (x) => academicYear(x) !== year,
+                        ),
                   })
                 }
               />
@@ -61,13 +76,11 @@ function Attendance({ profile, timeline, onTimeline, catalogs }: Props) {
           className="line-btn"
           onClick={() =>
             update({
-              attended: [
-                ...new Set([...timeline.attended, ...attendance(profile)]),
-              ],
+              attended: [...timeline.attended, ...fromRecord],
               complete: false,
             })
           }
-          disabled={!attendance(profile).length}
+          disabled={!fromRecord.length}
         >
           Add years from record
         </button>
@@ -92,6 +105,9 @@ function Attendance({ profile, timeline, onTimeline, catalogs }: Props) {
                   onChange={(e) => update({ [key]: e.target.value || null })}
                 >
                   <option value="">None reported</option>
+                  {timeline[key] && !years.includes(timeline[key]) && (
+                    <option value={timeline[key]}>{timeline[key]}</option>
+                  )}
                   {years.map((y) => (
                     <option key={y}>{y}</option>
                   ))}
@@ -150,8 +166,17 @@ function Attendance({ profile, timeline, onTimeline, catalogs }: Props) {
           </label>
         </div>
         <p>
-          Exceptions need confirmation. A prior catalog can be compared even if
-          you cannot elect it.
+          Three consecutive terms away, including summer, can require
+          readmission under{" "}
+          <a
+            href="https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9270"
+            target="_blank"
+            rel="noreferrer"
+          >
+            registration §2.2
+          </a>
+          . Record any return date above, even if you attended every academic
+          year. A prior catalog can be compared even if you cannot elect it.
         </p>
       </details>
     </section>

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import repeatRules from "../../../data/sources/repeatability.json";
-import { academicYear } from "./timeline";
+import { academicYear, termSchema } from "./timeline";
 import type { Schema } from "./profile";
 
 const repeats: Record<
@@ -101,18 +101,7 @@ export const attemptSchema = z
             "Enter a code such as CSE 1321L.",
           ),
       ),
-    term: z
-      .string()
-      .trim()
-      .toLowerCase()
-      .regex(
-        /^(spring|summer|fall)\s*(19|20)\d{2}$/,
-        "Enter a term such as Fall 2026.",
-      )
-      .transform(
-        (value) =>
-          value[0].toUpperCase() + value.slice(1).replace(/\s*(\d{4})$/, " $1"),
-      ),
+    term: termSchema,
     credits: z.int().min(1).max(18),
     grade: grades.nullable().default(null),
     origin: origins.default("KSU"),

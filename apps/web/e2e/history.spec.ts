@@ -87,3 +87,100 @@ test("an unavailable degree retains its KSU link and never changes the catalog o
   ).toHaveAttribute("href", /catoid=29&poid=3354/);
   await expect(selected).toHaveValue("2025-2026");
 });
+
+test("an imported summer return keeps its exact term and a later event stays outside the audit", async ({
+  page,
+}) => {
+  const plan = {
+    format: "gradgraph.plan",
+    revision: 1,
+    timeline: {
+      attended: ["Fall 2024", "Summer 2026", "Fall 2026", "Spring 2027"],
+      complete: true,
+      readmission: "Summer 2026",
+      major_change: "Spring 2027",
+    },
+    inputs: {
+      kind: "degree",
+      record: {
+        year: "2026-2027",
+        branch: "general",
+        as_of: "Fall 2026",
+        attempts: [
+          {
+            id: "exam",
+            term: "Fall 2018",
+            course: "HIST 2111",
+            grade: "K",
+            credits: 3,
+          },
+          {
+            id: "never",
+            term: "Fall 2019",
+            course: "HIST 2112",
+            grade: "NA",
+            credits: 3,
+          },
+          {
+            id: "summer",
+            term: "Summer 2021",
+            course: "POLS 1101",
+            grade: "A",
+            credits: 3,
+          },
+        ],
+      },
+      settings: { start: "Spring 2027", terms: 1 },
+    },
+  };
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open plan", exact: true }).click();
+  await page.getByLabel("Import plan JSON").setInputFiles({
+    name: "history.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(plan)),
+  });
+  page.once("dialog", (d) => d.accept());
+  await page.getByRole("button", { name: "Check and open plan" }).click();
+  await page.getByRole("button", { name: "Compare", exact: true }).click();
+  const year = (y: string) =>
+    page.getByRole("checkbox", { name: y, exact: true });
+  await expect(year("2025-2026")).toBeChecked();
+  await expect(year("2026-2027")).toBeChecked();
+  const results = page.getByRole("region", { name: "Catalog results" });
+  const row = (y: string) =>
+    results.getByRole("row", { name: "Compare " + y + " with record" });
+  await expect(row("2024-2025")).toContainText("Hypothetical only");
+  await expect(row("2025-2026")).toContainText("Potentially eligible");
+  await page.getByText("Major changes, readmission and exceptions").click();
+  await expect(
+    page.getByRole("combobox", { name: "Readmission", exact: true }),
+  ).toHaveValue("Summer 2026");
+  await expect(page.getByLabel("Latest major change")).toHaveValue(
+    "Spring 2027",
+  );
+  await page.getByRole("button", { name: "Add years from record" }).click();
+  await expect(year("2018-2019")).not.toBeChecked();
+  await expect(year("2019-2020")).not.toBeChecked();
+  await expect(year("2020-2021")).toBeChecked();
+  await expect(
+    page.getByLabel("My enrollment history is complete"),
+  ).not.toBeChecked();
+  await year("2025-2026").uncheck();
+  await expect(year("2025-2026")).not.toBeChecked();
+  await page.getByRole("button", { name: "Export", exact: true }).click();
+  await page.getByRole("button", { name: "Save in this browser" }).click();
+  await expect(page.getByText(/Saved on this browser/)).toBeVisible();
+  await page.reload();
+  await page.getByRole("button", { name: "Open plan", exact: true }).click();
+  await page.getByRole("button", { name: "Open browser copy" }).click();
+  page.once("dialog", (d) => d.accept());
+  await page.getByRole("button", { name: "Check and open plan" }).click();
+  await page.getByRole("button", { name: "Compare", exact: true }).click();
+  await expect(year("2020-2021")).toBeChecked();
+  await expect(year("2025-2026")).not.toBeChecked();
+  await page.getByText("Major changes, readmission and exceptions").click();
+  await expect(
+    page.getByRole("combobox", { name: "Readmission", exact: true }),
+  ).toHaveValue("Summer 2026");
+});
