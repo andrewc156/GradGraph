@@ -147,8 +147,17 @@ def ledger_view(req, progress, state, rows, gpa, review) -> AuditView:
         for allocation_row in item.evidence:
             applied[allocation_row.attempt_id] += allocation_row.hours
     degree = catalog(req.year)
+    reserved = {
+        source
+        for item in progress
+        for allocation in item.evidence
+        if allocation.substitution
+        for source in allocation.input_ids
+    }
 
     def unused_reason(row):
+        if row.id in reserved:
+            return "Excess from a documented substitution. Its inputs cannot be reused"
         spec = degree.courses.get(row.course)
         if spec and row.credits not in [spec.credits, *spec.variable]:
             return "Confirm the posted hours against the course entry before applying this credit"

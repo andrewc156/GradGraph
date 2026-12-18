@@ -424,6 +424,16 @@
               }
             ],
             "title": "Authorization"
+          },
+          "substitution": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Substitution"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,
@@ -4615,6 +4625,34 @@
           "finding"
         ],
         "title": "Source"
+      },
+      "Substitution": {
+        "properties": {
+          "approval": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Approval"
+          },
+          "attempt_ids": {
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_.:-]{1,80}$"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "minItems": 1,
+            "title": "Attempt Ids"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "approval",
+          "attempt_ids"
+        ],
+        "title": "Substitution",
+        "description": "Identify the decision and all of its inputs, including excess hours."
       },
       "Timeline": {
         "properties": {

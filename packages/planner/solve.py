@@ -91,8 +91,9 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
     applied = defaultdict(list)
     for p in progress:
         for unit in p.evidence:
-            if p.rule.id not in applied[unit.attempt_id]:
-                applied[unit.attempt_id].append(p.rule.id)
+            for source in unit.input_ids:
+                if p.rule.id not in applied[source]:
+                    applied[source].append(p.rule.id)
     assignments = []
     used = defaultdict(list)
     for i, row, opt in rows:

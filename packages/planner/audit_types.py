@@ -21,6 +21,17 @@ class AuditRequest(Record):
         return self
 
 
+class Substitution(Model):
+    """Identify the decision and all of its inputs, including excess hours."""
+
+    approval: int = Field(ge=1, le=100)
+    attempt_ids: list[Identifier] = Field(min_length=1, max_length=10)
+
+    @property
+    def key(self):
+        return self.approval, tuple(self.attempt_ids)
+
+
 class Allocation(Model):
     attempt_id: Identifier
     course: CourseCode
@@ -29,6 +40,11 @@ class Allocation(Model):
     reason: str
     applied_as: CourseCode
     authorization: str | None = None
+    substitution: Substitution | None = None
+
+    @property
+    def input_ids(self) -> list[str]:
+        return self.substitution.attempt_ids if self.substitution else [self.attempt_id]
 
 
 class Progress(Model):

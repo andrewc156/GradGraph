@@ -221,7 +221,8 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
     ledger = defaultdict(set)
     for p in plan.audit.progress:
         for unit in p.evidence:
-            ledger[unit.attempt_id].add(p.rule.id)
+            for source in unit.input_ids:
+                ledger[source].add(p.rule.id)
     degree = catalog(req.record.year)
     crns = {(s.course, s.term): s.crn for w in plan.weeks for s in w.sections}
     for item in plan.assignments:

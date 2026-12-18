@@ -128,6 +128,13 @@ function ApprovalForm({
               Separate course codes with commas. Leave optional limits blank
               only if the decision has no such restriction.
             </small>
+            {kind === "degree" && (
+              <small>
+                All courses in one substitution must qualify together. Their
+                excess hours stay unused. Enter separate decisions for
+                independent replacements.
+              </small>
+            )}
             {field(
               "courses",
               substitution ? "Courses to use" : "Courses covered",

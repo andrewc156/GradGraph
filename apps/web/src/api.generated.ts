@@ -194,6 +194,7 @@ export interface components {
             applied_as: string;
             /** Authorization */
             authorization?: string | null;
+            substitution?: components["schemas"]["Substitution"] | null;
         };
         /** Alternative */
         Alternative: {
@@ -1623,6 +1624,16 @@ export interface components {
             format: string;
             /** Finding */
             finding: string;
+        };
+        /**
+         * Substitution
+         * @description Identify the decision and all of its inputs, including excess hours.
+         */
+        Substitution: {
+            /** Approval */
+            approval: number;
+            /** Attempt Ids */
+            attempt_ids: string[];
         };
         /**
          * Timeline

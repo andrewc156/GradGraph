@@ -25,7 +25,11 @@ def check_audit(request: AuditRequest, payload: dict) -> list[str]:
     audit = posted_gpa(request.attempts, request.as_of)
     earned = {line.attempt_id: line.earned_hours for line in audit.ledger if line.earned_hours}
     rows = {a.id: a for a in request.attempts if a.id in earned}
-    credits = list(credit_options(list(rows.values()), edition, request))
+    credits = {
+        (credit.code, credit.route, row.id): (credit, amount)
+        for credit in credit_options(list(rows.values()), edition, request)
+        for row, amount in credit.parts
+    }
     applied = Counter()
     used_by = defaultdict(set)
     used_codes = defaultdict(set)
@@ -64,40 +68,45 @@ def check_audit(request: AuditRequest, payload: dict) -> list[str]:
                 errors.append(f"Incorrect carryover status for {key}")
             continue
         evidence = stat.evidence + (carry[key].evidence if key in carry else [])
-        codes = set()
-        cs = 0
+        selected = {}
+        amounts = Counter()
         for a in evidence:
             if a.attempt_id not in rows:
                 return ["Unknown carryover attempt"]
-            options = [
-                credit
-                for credit in credits
-                if credit.code == a.applied_as
-                and credit.eligible(rule, request)
-                and any(r.id == a.attempt_id and a.hours <= h for r, h in credit.parts)
-                and (a.rule_id != key or credit.authorization == a.authorization)
-            ]
-            if not options:
+            route = a.substitution.key if a.substitution else None
+            part = (a.applied_as, route, a.attempt_id)
+            match = credits.get(part)
+            if not match:
                 errors.append(f"Unqualified credit in {key}")
                 continue
-            credit = options[0]
-            if credit.route and any(
-                not any(b.attempt_id == r.id and b.applied_as == a.applied_as for b in evidence)
-                for r, _ in credit.parts
+            credit, limit = match
+            if not credit.eligible(rule, request) or (
+                a.rule_id == key and credit.authorization != a.authorization
             ):
-                errors.append(f"Missing substitution components in {key}")
+                errors.append(f"Unqualified credit in {key}")
+            amounts[part] += a.hours
+            if amounts[part] > limit:
+                errors.append(f"Applied more than the approved credit in {key}")
             if (
                 a.rule_id != key
                 and POINTS.get(rows[a.attempt_id].grade, 2) < POINTS[carry[key].rule.grade]
             ):
                 errors.append("Carryover grade below required grade")
-            routes[a.attempt_id].add(credit.route)
-            identity = rows[a.attempt_id].key if not credit.route else a.applied_as
-            used_codes[identity].add(key)
-            codes.add(a.applied_as)
-            if upper_cs(a.applied_as):
-                cs += a.hours
+            for row in credit.inputs:
+                routes[row.id].add(route)
+                used_by[row.id].add(key)
+            used_codes[credit.identity].add((key, route))
+            selected[credit.identity, route] = credit
 
+        raw = sum(c.hours for c in selected.values())
+        codes = {c.code for c in selected.values()}
+        cs = sum(c.hours for c in selected.values() if upper_cs(c.code))
+        if total != min(raw, rule.hours):
+            errors.append(f"Unreconciled credit in {key}")
+        if rule.operator == "credits_from" and any(
+            raw - c.hours >= rule.hours for c in selected.values()
+        ):
+            errors.append(f"Unnecessary partial course in {key}")
         if any(set(pair) <= codes for pair in edition.exclusions):
             errors.append(f"Excluded combination in {key}")
         met = total == rule.hours
@@ -109,18 +118,20 @@ def check_audit(request: AuditRequest, payload: dict) -> list[str]:
             met = met and any(codes == set(bundle) for bundle in rule.bundles)
         if rule.count:
             met = met and len(codes) == rule.count
-        if rule.max_other is not None and total - cs > rule.max_other:
+        if rule.max_other is not None and raw - cs > rule.max_other:
             errors.append("Other electives exceed their limit")
         met = met and cs >= rule.min_cs
         if (stat.state == "met") != met:
             errors.append(f"Incorrect satisfaction for {key}")
 
     for attempt_id, amount in applied.items():
-        if amount > earned[attempt_id] or len(routes[attempt_id]) > 1:
+        if amount > earned[attempt_id]:
             errors.append("Double-counted course")
         consumed = {expected[key].donor or key for key in used_by[attempt_id]}
-        if len(consumed) > 1 and routes[attempt_id] == {0}:
+        if len(consumed) > 1 and routes[attempt_id] == {None}:
             errors.append("Unapproved credit split")
+    if any(len(choices) > 1 for choices in routes.values()):
+        errors.append("Substitution inputs reused")
     if any(set(pair) <= used_codes.keys() for pair in edition.exclusions):
         errors.append("Mutually excluded courses applied in different requirements")
     if any(len(bucket) > 1 for bucket in used_codes.values()):

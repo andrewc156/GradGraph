@@ -115,16 +115,16 @@ class AllocationModel:
                     take = model.new_bool_var(f"{rule.id}_{i}")
                     choices.append(Choice(credit, take))
                     uses[i].append(take)
-                    key = credit.parts[0][0].key if not credit.route else credit.code
-                    by_code[key].append(take)
+                    by_code[credit.identity].append(take)
                     self.selected.append(credit.hours * take)
-                    for row, hours in credit.parts:
+                    for row in credit.inputs:
                         self.consumed[row.id].append(take)
                         sources[row.key][credit.route].append(take)
                         if row.id in optional:
                             model.add(take <= optional[row.id])
                         if req.allocation_pins.get(row.id) == rule.id:
                             pins[row.id].append(take)
+                    for row, hours in credit.parts:
                         if (
                             row.level >= 3000
                             and row.instruction
@@ -195,6 +195,7 @@ class AllocationModel:
                         "attempt_id": row.id,
                         "course": row.course,
                         "applied_as": option.credit.code,
+                        "substitution": option.credit.substitution,
                     }
                     if take:
                         ledger[rid].append(

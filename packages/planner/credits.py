@@ -4,7 +4,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from itertools import product
 
-from .audit_types import AuditRequest
+from .audit_types import AuditRequest, Substitution
 from .catalog import PATHS, Edition, Rule
 from .records import POINTS, Attempt
 
@@ -13,10 +13,19 @@ from .records import POINTS, Attempt
 class Credit:
     code: str
     parts: tuple[tuple[Attempt, int], ...]
+    inputs: tuple[Attempt, ...]
     authorization: str | None = None
-    route: int = 0
+    substitution: Substitution | None = None
     scope: str = ""
     required_major: bool = False
+
+    @property
+    def route(self):
+        return self.substitution.key if self.substitution else None
+
+    @property
+    def identity(self):
+        return self.code if self.substitution else self.inputs[0].key
 
     @property
     def hours(self):
@@ -35,7 +44,7 @@ class Credit:
             return False
         if rule.operator == "any_of" and self.hours < rule.hours:
             return False
-        for row, _ in self.parts:
+        for row in self.inputs:
             minimum = rule.grade
             if minimum == "B" and any(
                 ex.kind == "progression"
@@ -74,9 +83,10 @@ def credit_options(rows: list[Attempt], edition: Edition, request: AuditRequest)
         if spec and row.credits not in [spec.credits, *spec.variable]:
             continue
         sources[row.course].append(row)
-        yield Credit(row.course, ((row, row.credits),), required_major=row.course in reserved)
-    route = 0
-    for ex in request.approvals:
+        yield Credit(
+            row.course, ((row, row.credits),), (row,), required_major=row.course in reserved
+        )
+    for number, ex in enumerate(request.approvals, 1):
         if ex.kind != "degree" or not ex.active(request.as_of):
             continue
         if not set(ex.substitutes_for) <= edition.courses.keys():
@@ -96,7 +106,7 @@ def credit_options(rows: list[Attempt], edition: Edition, request: AuditRequest)
             need = sum(edition.courses[code].credits for code in ex.substitutes_for)
             if need > min(total, ex.credits if ex.credits is not None else total):
                 continue
-            route += 1
+            substitution = Substitution(approval=number, attempt_ids=[r.id for r in combination])
             available = [[row, row.credits] for row in combination]
             for code in ex.substitutes_for:
                 left = edition.courses[code].credits
@@ -109,7 +119,15 @@ def credit_options(rows: list[Attempt], edition: Edition, request: AuditRequest)
                     item[1] -= take
                     if not item[1]:
                         available.pop(0)
-                yield Credit(code, tuple(parts), ex.evidence, route, ex.rule, code in reserved)
+                yield Credit(
+                    code,
+                    tuple(parts),
+                    combination,
+                    ex.evidence,
+                    substitution,
+                    ex.rule,
+                    code in reserved,
+                )
 
 
 def waived(request: AuditRequest, rule: Rule) -> bool:

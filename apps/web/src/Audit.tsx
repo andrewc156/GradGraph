@@ -95,6 +95,15 @@ export function Requirement({
             <b>{a.course}</b>
             {a.applied_as !== a.course && " as " + a.applied_as} · {a.hours} cr
             · {a.reason}
+            {a.substitution && (
+              <>
+                {" · Approval " + a.substitution.approval}
+                {a.substitution.attempt_ids.length > 1 &&
+                  " requires all " +
+                    a.substitution.attempt_ids.length +
+                    " attempts"}
+              </>
+            )}
             {a.authorization && " · " + a.authorization}
           </p>
         ))}
