@@ -90,7 +90,7 @@ def credit_options(rows: list[Attempt], edition: Edition, request: AuditRequest)
             row.course, ((row, row.credits),), (row,), required_major=row.course in reserved
         )
     for number, ex in enumerate(request.approvals, 1):
-        if ex.kind != "degree" or not ex.active(request.as_of):
+        if ex.kind != "degree" or not ex.active(request.as_of) or not ex.compatible_levels:
             continue
         if not set(ex.substitutes_for) <= edition.courses.keys():
             continue

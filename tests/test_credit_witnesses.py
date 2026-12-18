@@ -55,15 +55,15 @@ def test_approval_component_order_cannot_change_which_courses_must_be_present():
     original = passing_record("2026-2027")
     original.attempts = [a for a in original.attempts if a.course != "CS 3305"]
     original.attempts.append(course("EXAM 3305"))
-    original.approvals = [substitute(["EXAM 3305", "MATH 1111"])]
+    original.approvals = [substitute(["EXAM 3305", "POLS 2401"])]
     req = PlanRequest(
         record=original,
         settings={"start": "Fall 2030", "terms": 2, "excluded": ["CS 3305"]},
     )
-    assert "MATH 1111" not in {a.course for a in original.attempts}
+    assert "POLS 2401" not in {a.course for a in original.attempts}
     result = solve_plan(req, repairs=False)
     assert result.validated and result.status == "optimal", result.conflicts
-    assert [a.attempt.course for a in result.assignments] == ["MATH 1111"]
+    assert [a.attempt.course for a in result.assignments] == ["POLS 2401"]
     assert result.assignments[0].requirements == ["major.CS3305"]
 
 
@@ -120,11 +120,11 @@ def test_replay_rejects_a_free_elective_made_of_unnecessary_fractions():
 
 @pytest.mark.parametrize("reverse", [False, True])
 def test_replay_binds_an_approval_to_every_actual_attempt(reverse):
-    codes = ["EXAM 1100", "EXAM 1200", "EXAM 1300"]
+    codes = ["EXAM 2100", "EXAM 2200", "EXAM 2300"]
     request = AuditRequest(
         attempts=[course(c, 1) for c in codes],
         approvals=[substitute(codes)],
-        allocation_pins={"EXAM1100": "major.CS3305"},
+        allocation_pins={"EXAM2100": "major.CS3305"},
     )
     if reverse:
         request.attempts.reverse()

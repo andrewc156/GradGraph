@@ -8,6 +8,7 @@ from .audit_check import check_audit
 from .catalog import catalog
 from .domain import registration
 from .enrollment import enrollment_check, permitted
+from .gpa import PENDING
 from .outcome import PlanResult
 from .planning_data import (
     attempts_so_far,
@@ -179,7 +180,10 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
     generated = [a for a in future if a.id not in existing]
     if any(count > 1 for count in Counter(a.key for a in generated).values()):
         errors.append("Unexpected repeated degree credit")
+    pending = {a.course for a in before if a.resident and a.grade in PENDING}
     for a in generated:
+        if a.course in pending:
+            errors.append("Resolve a pending grade before adding a new attempt")
         if any(
             b.course == a.course
             and b.status != "completed"

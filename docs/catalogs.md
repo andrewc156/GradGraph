@@ -36,9 +36,9 @@ A carryover needs an actual fourth math hour or an eighth science hour. For scie
 
 ## Dated university policies
 
-- [Grading §§3.3, 3.7](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9271) · 2026-12-17. Keep posted grades, institutional repeat treatment and cumulative attempts distinct.
+- [Grading §§3.1–3.3, 3.7](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9271) · 2026-12-17. Keep posted grades, institutional repeat treatment and cumulative attempts distinct. Re-enrollment cannot clear an incomplete.
 - [Program Requirements and Graduation §§5.1–5.6, 5.9, 5.11](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9273) · 2026-12-17. University GPA, residence, upper division credit, grade floors, writing, continuous enrollment, duplicate credit and legislation.
-- [Registration §§2.8, 2.18 and term load limits](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9270) · 2026-12-17. C is the default prerequisite minimum. Check third-attempt permission and approved overloads.
+- [Registration §§2.5–2.6, 2.8, 2.18](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9270) · 2026-12-17. Undergraduate substitutions and transfers must be within one course level. C is the default prerequisite minimum. Check third-attempt permission and approved overloads.
 - [Registrar / State legislative requirements](https://campus.kennesaw.edu/current-students/registrar/student-resources/academic-records/legislative-requirements.php) · 2026-12-17. U.S. and Georgia history and constitution are four distinct requirements. Exam clearance adds no course credit.
 - [CCSE / first-year registration](https://campus.kennesaw.edu/colleges-departments/ccse/first-year-experience/registration.php) · 2026-12-17. Initial lecture and lab registration and exceptions for a previously completed component.
 - [Registrar / Degree Works](https://campus.kennesaw.edu/current-students/registrar/student-resources/academic-records/degree-works.php) · 2026-12-17. Use the catalog and approved exceptions recorded in the official audit.

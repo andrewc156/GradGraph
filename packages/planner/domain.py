@@ -5,6 +5,7 @@ from dataclasses import dataclass
 
 from .catalog import Edition, catalog, upper_cs
 from .enrollment import Predicate, Registration, rulebook
+from .gpa import PENDING
 from .offerings import forecast_courses
 from .planning_data import earned_rows, history, new_grade, projected_attempt
 from .records import POINTS, Attempt
@@ -82,6 +83,7 @@ def domain(request: PlanRequest) -> Domain:
                     choices.add(leaf.course)
                     pending.append(leaf.course)
     earlier = history(request)
+    unresolved = {a.course: a.grade for a in earlier if a.resident and a.grade in PENDING}
     earned = earned_rows(earlier)
     earned_by_code = {a.course: a for a in earned}
     occupied = {r.id for r in req.attempts}
@@ -116,6 +118,11 @@ def domain(request: PlanRequest) -> Domain:
                 c.repeat_credit for c in fixed[code]
             ):
                 continue
+        if code in unresolved:
+            gaps.append(
+                f"Resolve the {unresolved[code]} in {code} with KSU before planning a new attempt."
+            )
+            continue
         if code in earned_by_code and code not in explicit:
             past = earned_by_code[code]
             if POINTS.get(past.grade, 4 if past.approved else 0) >= level:

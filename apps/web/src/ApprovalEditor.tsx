@@ -130,9 +130,10 @@ function ApprovalForm({
             </small>
             {kind === "degree" && (
               <small>
-                All courses in one substitution must qualify together. Their
-                excess hours stay unused. Enter separate decisions for
-                independent replacements.
+                KSU allows at most one course level of difference. All courses
+                in one substitution must qualify together. Their excess hours
+                stay unused. Enter separate decisions for independent
+                replacements.
               </small>
             )}
             {field(

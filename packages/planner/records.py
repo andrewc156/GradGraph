@@ -204,6 +204,15 @@ class Approval(Model):
             raise ValueError("Specify which courses received approval")
         return self
 
+    @property
+    def compatible_levels(self) -> bool:
+        """KSU registration §2.5 limits a degree substitution to one course level."""
+        return self.kind != "degree" or all(
+            abs(int(source.split()[1][0]) - int(target.split()[1][0])) <= 1
+            for source in self.courses
+            for target in self.substitutes_for
+        )
+
     def active(self, term: str) -> bool:
         return (
             self.status == "documented"

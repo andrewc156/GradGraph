@@ -8,7 +8,7 @@ from .allocation import AllocationModel
 from .audit_check import check_audit
 from .audit_types import AuditRequest, AuditView, Progress, Unused
 from .catalog import Edition, Source, catalog, policy_sources
-from .gpa import posted_gpa
+from .gpa import PENDING, posted_gpa
 from .graduation import Check, graduation_checks
 from .records import POINTS, Model, term_number
 
@@ -74,7 +74,13 @@ def recognized(req: AuditRequest, edition: Edition):
                 )
     issues.extend(science_review(rows, edition))
     for ex in req.approvals:
-        if not ex.active(req.as_of):
+        if not ex.compatible_levels:
+            issues.append(
+                f"Registration §2.5 limits degree substitutions to one course level. "
+                f"Confirm the mapping from {', '.join(ex.courses)} to {', '.join(ex.substitutes_for)} "
+                "with KSU. Enter independent decisions separately."
+            )
+        elif not ex.active(req.as_of):
             issues.append(
                 f"Confirm {ex.kind} approval for {', '.join(ex.courses) or ex.rule} as of {req.as_of}."
             )
@@ -96,6 +102,12 @@ def _trace(progress: Progress, req: AuditRequest, edition: Edition):
                 progress.state = "review"
             elif a.status != "completed":
                 progress.issues.append(f"{a.course} has no posted completion.")
+            elif a.grade in PENDING:
+                progress.state = "review"
+                progress.issues.append(
+                    f"Resolve the {a.grade} in {a.course} before planning a repeat."
+                    + (" Re-enrollment cannot clear an incomplete." if a.grade == "I" else "")
+                )
             elif a.grade in POINTS and POINTS[a.grade] < POINTS[rule.grade]:
                 progress.issues.append(f"{a.course} has {a.grade}. Published minimum {rule.grade}.")
             elif a.grade not in POINTS and not a.approved:
