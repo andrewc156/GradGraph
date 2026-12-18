@@ -797,3 +797,42 @@ def test_semester_corequisite_must_be_exact_and_separate_from_the_grade_groups(b
     assert verify(page("Corequisites: ECET 2300L"), entry, "Spring 2027") == (1, False)
     with pytest.raises(ValueError, match="semester corequisite|eligibility restrictions"):
         verify(page(bad), entry, "Spring 2027")
+
+
+@pytest.mark.parametrize(
+    "original,changed",
+    [
+        ("High School GPA 2.8", "High School GPA 2.7"),
+        ("and ( ACT", "or ( ACT"),
+        ("ACT Math 23", "ACT Math 22"),
+        ("23 or MATH", "23 and MATH"),
+        ("SCORE 570", "SCORE 560"),
+        ("or Math ALEKS", "and Math ALEKS"),
+        ("MathPrq 61", "MathPrq 60"),
+        ("Grade of C", "Grade of B"),
+        ("C) or (", "C) and ("),
+    ],
+)
+def test_semester_placement_rechecks_both_routes_and_the_course_floor(original, changed):
+    formula = (
+        f"EXXX Y or ( ( ({mark('MATH 1111')}) or "
+        "( ( High School GPA 2.8) and ( ACT Math 23 or MATH SECTION SCORE 570) ) or "
+        "Math ALEKS Score for MathPrq 61 ) )"
+    )
+    entry = rulebook().courses["MATH 1113"]
+    assert verify(html(entry.code, formula), entry, "Spring 2027") == (1, True)
+    assert original in formula
+    with pytest.raises(ValueError):
+        verify(html(entry.code, formula.replace(original, changed, 1)), entry, "Spring 2027")
+
+
+def test_calculus_groups_the_aleks_expression_without_a_bypass():
+    formula = (
+        f"{mark('MATH 1113')} or ( ( High School GPA 3.20) and ( ACT Math 26 or MATH SECTION SCORE 620) ) "
+        "or ( Math ALEKS Score for MathPrq 76)"
+    )
+    entry = rulebook().courses["MATH 1179"]
+    raw = html(entry.code, formula).replace(b"3.000 Credit", b"4.000 Credit")
+    assert verify(raw, entry, "Spring 2027") == (1, False)
+    with pytest.raises(ValueError):
+        verify(raw.replace(b"MathPrq 76", b"MathPrq 61"), entry, "Spring 2027")

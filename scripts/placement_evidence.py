@@ -24,11 +24,14 @@ def check_catalog(pages: list[str], book: Rulebook) -> None:
     """Reconstruct all GPA-plus-score routes, including the older SAT column."""
     if len(pages) < 104 or "PDF p. 104" not in book.sources["math.placement"].locator:
         raise ValueError("Check the page of mathematics placement §6.10")
-    title = "6.10 Mathematics Placement Policy"
+    title = (
+        "6.10 Mathematics Placement Policy Students seeking to enroll in the following courses "
+        "without taking prerequisite courses may do so under the following conditions"
+    )
     page = " ".join(pages[103].split())
     text, end, _ = page.partition("6.11 ")
-    _, colon, groups = text.partition(": ")
-    if not text.startswith(title) or not colon or not end or BLOCK.sub("", groups).strip():
+    introduction, colon, groups = text.partition(": ")
+    if introduction != title or not colon or not end or BLOCK.sub("", groups).strip():
         raise ValueError("Check the mathematics placement conditions in §6.10")
     seen = set()
     for match in BLOCK.finditer(groups):

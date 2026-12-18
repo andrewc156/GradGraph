@@ -118,7 +118,8 @@ def publication():
         ("MATH 1160", 3.2, 26, 620, 600),
     ]
     return (
-        "6.10 Mathematics Placement Policy Example: "
+        "6.10 Mathematics Placement Policy Students seeking to enroll in the following courses "
+        "without taking prerequisite courses may do so under the following conditions: "
         + " ".join(
             f"{codes} High school GPA ≥ {gpa} AND ACT math score ≥ {act} or SAT math score ≥ {sat} ({early} if taken prior to March 2016) OR By Placement Exam"
             for codes, gpa, act, sat, early in groups
@@ -130,6 +131,8 @@ def publication():
 @pytest.mark.parametrize(
     "old,new",
     [
+        ("without taking", "after taking"),
+        ("may do so", "may not do so"),
         ("AND", "OR"),
         (" or SAT", " and SAT"),
         ("3.2", "3.0"),

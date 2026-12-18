@@ -5,13 +5,14 @@ import hashlib
 import json
 import re
 from datetime import datetime
+from decimal import Decimal
 from pathlib import Path
 
 from bs4 import BeautifulSoup
 
 from packages.planner.catalog import Source
 from packages.planner.directory import topic_listing
-from packages.planner.enrollment import Registration, rulebook
+from packages.planner.enrollment import MathPlacement, Registration, rulebook
 from packages.planner.records import academic_year
 from packages.planner.semester import locator, term_for
 from scripts.registration_evidence import ALWAYS, Routes, expression, modeled
@@ -135,13 +136,39 @@ NO_GRADED_COURSES = {
 SENIOR = "Restrictions: Must be enrolled in one of the following Classifications: Senior"
 
 
-def conditions(text: str, course: str = "") -> tuple[Routes, bool]:
+SCORES = re.compile(
+    r"\( \( High School GPA (?P<gpa>\d\.\d{1,2})\) and \( ACT Math (?P<act>\d+) or MATH SECTION SCORE (?P<sat>\d+)\) \) "
+    r"or (?P<paren>\( )?Math ALEKS Score for MathPrq (?P<aleks>\d+)(?(paren)\))"
+)
+
+
+def math_clearance(text: str, profile: MathPlacement) -> str:
+    """Keep both published placement alternatives behind a single confirmed decision."""
+    matches = list(SCORES.finditer(text))
+    if len(matches) != 1:
+        raise ValueError("Review the grouping of the placement options")
+    match = matches[0]
+    if (
+        profile.high_school_gpa != Decimal(match["gpa"]) * 100
+        or profile.act != int(match["act"])
+        or profile.sat != int(match["sat"])
+        or profile.aleks != int(match["aleks"])
+    ):
+        raise ValueError("Review the placement thresholds")
+    return match[0]
+
+
+def conditions(
+    text: str, course: str = "", placement: MathPlacement | None = None
+) -> tuple[Routes, bool]:
     bypass = text.startswith("EXXX Y or (")
     if bypass:
         text = text.removeprefix("EXXX Y or ")
     remainder = NAME.sub(" ", text)
-    if course in CLEARANCES:
-        gate, label = CLEARANCES[course]
+    if course in CLEARANCES or placement:
+        gate, label = (
+            (math_clearance(text, placement), "by placement") if placement else CLEARANCES[course]
+        )
         if text.count(gate) != 1:
             raise ValueError(f"Review the external clearance for {course}")
         text = text.replace(gate, label)
@@ -157,8 +184,10 @@ def expected(entry: Registration, term: str) -> Routes:
     pair = "CSE 1321" if entry.code in {"CSE 1322", "CSE 1322L"} else "CSE 1322"
     prior_b = academic_year(term) == 2025 and entry.code in PROGRAMMING and entry.code != "SWE 3313"
 
+    clearance = entry.code in CLEARANCES or entry.placement is not None
+
     def floor(item: str) -> str:
-        if item == "permission" and entry.code in CLEARANCES:
+        if item == "permission" and clearance:
             return item
         _, grade, course = item.split("/")
         if prior_b and course in {pair, pair + "L"}:
@@ -169,7 +198,7 @@ def expected(entry: Registration, term: str) -> Routes:
         frozenset(
             floor(x)
             for x in group
-            if (x != "permission" or entry.code in CLEARANCES)
+            if (x != "permission" or clearance)
             and not (x == "standing.90" and entry.code == "CSE 4983")
         )
         for group in modeled(entry.rule)
@@ -298,9 +327,13 @@ def verify(raw: bytes, entry: Registration, term: str) -> tuple[int, bool]:
         ):
             raise ValueError("Review the grouping of the math requirement in CSE 2300")
         return 0, False
-    groups, bypass = conditions(formula, entry.code)
+    groups, bypass = conditions(formula, entry.code, entry.placement)
     if groups != expected(entry, term):
         raise ValueError(f"Changed course groups or grade minimum for {entry.code} in {term}")
+    if entry.placement:
+        if frozenset({"permission"}) not in groups:
+            raise ValueError("Check the alternative to course credit")
+        return len(groups) - 1, bypass
     return len(groups), bypass
 
 
@@ -358,6 +391,11 @@ def inspect(folder: Path, code: str, entry: Registration) -> tuple[Source, int]:
             "CSE 1321 and CSE 1321L" if entry.code.startswith("CSE") else "CSE 1322 and CSE 1322L"
         )
         finding += f" The {pair} route requires {grade} in both."
+    if entry.placement:
+        finding += (
+            " The high school GPA with ACT or SAT and the separate ALEKS route match the "
+            "published thresholds. Placement needs confirmation and awards no credit."
+        )
     if entry.semester_corequisite:
         state = "conflict"
         finding = finding.removesuffix(" Timing follows the catalog.")
