@@ -194,7 +194,7 @@ test("narrow screens show one term and keep the comparison within reach", async 
   await expect(page.getByLabel("Term to display")).toHaveValue("Summer 2027");
   await page.getByLabel("Term to display").selectOption("Spring 2028");
   await expect(page.locator(".term:visible")).toContainText("CS 4850");
-  await page.locator(".term:visible").scrollIntoViewIfNeeded();
+  await expect(page.locator(".term:visible h3")).toBeInViewport();
   const original = page.getByRole("button", { name: /Original Fall 2027/ });
   await expect(original).toBeInViewport();
   const term = page.locator(".term:visible");
@@ -208,6 +208,15 @@ test("narrow screens show one term and keep the comparison within reach", async 
   expect((await box(chooser)).top).toBeGreaterThanOrEqual(
     (await box(compare)).bottom - 1,
   );
+  expect((await box(term)).top).toBeGreaterThanOrEqual(
+    (await box(chooser)).bottom,
+  );
+  await page.evaluate(() => window.scrollBy(0, 180));
+  await expect(original).toBeInViewport();
+  await expect(chooser).toBeInViewport();
+  await page.getByLabel("Term to display").selectOption("Fall 2027");
+  await expect(term.locator("h3")).toHaveText("Fall 2027");
+  await expect(term.locator("h3")).toBeInViewport();
   expect((await box(term)).top).toBeGreaterThanOrEqual(
     (await box(chooser)).bottom,
   );

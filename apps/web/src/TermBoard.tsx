@@ -1,4 +1,4 @@
-import { useState, type DragEvent } from "react";
+import { useRef, useState, type DragEvent } from "react";
 import {
   ArrowRightLeft,
   BookOpen,
@@ -164,6 +164,7 @@ export function TermBoard({
   mobileTerm,
   setMobileTerm,
 }: BoardProps) {
+  const columns = useRef<HTMLDivElement>(null);
   const [focus, setFocus] = useState<string>();
   const [held, setHeld] = useState<string>();
   const [message, setMessage] = useState("");
@@ -176,6 +177,12 @@ export function TermBoard({
   const changesById = new Map(
     (baseline ? changes(baseline, plan) : []).map((c) => [c.key, c]),
   );
+  function showTerm(term: string) {
+    setMobileTerm(term);
+    requestAnimationFrame(() =>
+      columns.current?.scrollIntoView({ block: "start" }),
+    );
+  }
   function place(course: string, next: string | null) {
     if (!change) return;
     if (
@@ -229,14 +236,14 @@ export function TermBoard({
       </div>
       <label className="mobile-term">
         Term to display
-        <select value={active} onChange={(e) => setMobileTerm(e.target.value)}>
+        <select value={active} onChange={(e) => showTerm(e.target.value)}>
           {periods.map((t) => (
             <option key={t}>{t}</option>
           ))}
         </select>
       </label>
       {message && <p role="status">{message}</p>}
-      <div className="degree-terms">
+      <div ref={columns} className="degree-terms">
         {periods.map((term) => {
           const items = rows.filter((a) => a.attempt.term === term);
           const checked = plan.complete_weeks?.includes(term);
