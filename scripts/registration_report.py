@@ -41,6 +41,7 @@ def report() -> str:
         (
             "The [enrollment suite](../tests/test_enrollment.py) checks timing and grades. "
             "[Random curricula](../tests/test_random_curricula.py) compare the real solver with exhaustive assignments under two sets of credit caps. "
+            "[Objective tests](../tests/test_objective_search.py) enumerate schedules with three required and two optional courses under all three profiles. "
             "The [integrated plan suite](../tests/test_degree_plan.py) replays eligibility and actual credit use."
         ),
         "",

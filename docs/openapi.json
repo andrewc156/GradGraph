@@ -2992,10 +2992,12 @@
           },
           "value": {
             "type": "integer",
+            "minimum": 0.0,
             "title": "Value"
           },
           "bound": {
             "type": "number",
+            "minimum": 0.0,
             "title": "Bound"
           },
           "proven": {

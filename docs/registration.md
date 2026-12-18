@@ -4,7 +4,7 @@ Revision `d9b979ccd2c0f8dc` contains 203 course records. 198 have a checked 2026
 
 The [reviewed facts](../data/sources/registration.json) contain the expression trees, section restrictions and original source digests. A prior course must be completed successfully. A concurrent course may be completed before or alongside the target. A same-term requirement needs both in that term. Documented exceptions are scoped separately for the degree and for registration. A concentration topic decision for CS 4491 or CSE 4983 must match the exact topic, course and requirement at audit or completion. Registration permission is checked in the term of enrollment. For CS 4491, document the prerequisites for that particular offering. See the [topic tests](../tests/test_topics.py).
 
-The [enrollment suite](../tests/test_enrollment.py) checks timing and grades. [Random curricula](../tests/test_random_curricula.py) compare the real solver with exhaustive assignments under two sets of credit caps. The [integrated plan suite](../tests/test_degree_plan.py) replays eligibility and actual credit use.
+The [enrollment suite](../tests/test_enrollment.py) checks timing and grades. [Random curricula](../tests/test_random_curricula.py) compare the real solver with exhaustive assignments under two sets of credit caps. [Objective tests](../tests/test_objective_search.py) enumerate schedules with three required and two optional courses under all three profiles. The [integrated plan suite](../tests/test_degree_plan.py) replays eligibility and actual credit use.
 
 | Course | Hours | Coverage | Enrollment conditions | Evidence |
 |---|---:|---|---|---|

@@ -1,5 +1,6 @@
 """Independently replay a serialized plan. This module never builds a CP model."""
 
+import json
 from collections import Counter, defaultdict
 
 from pydantic import ValidationError
@@ -156,7 +157,7 @@ def extra_reasons(req, projected, assignments, progress, loads):
 
 def check_plan(req: PlanRequest, payload: dict) -> list[str]:
     try:
-        result = PlanResult.model_validate(payload)
+        result = PlanResult.model_validate_json(json.dumps(payload, allow_nan=False), strict=True)
         return _replay(req, result)
     except (ValidationError, ValueError, KeyError, IndexError, TypeError, OverflowError):
         return ["Invalid plan structure or academic evidence"]
@@ -345,6 +346,22 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
         for o in plan.objectives
     ):
         errors.append("Inconsistent objective bound")
-    if plan.status == "optimal" and not all(o.proven for o in plan.objectives):
+    # A partial solve can certify only the leading stages. A bound from a
+    # later stage would depend on an earlier optimum that has not been fixed.
+    priority = {
+        "earliest": (),
+        "balanced": ("peak",),
+        "trips": ("campus_days", "campus_changes"),
+    }[prefs.objective]
+    order = list(dict.fromkeys([*priority, *expected]))
+    if [o.metric for o in plan.objectives] != order:
+        errors.append("Objective order does not match the requested profile")
+    proven = True
+    for stage in plan.objectives:
+        if not proven and (stage.proven or stage.bound != 0):
+            errors.append("Claimed progress after an unresolved objective")
+            break
+        proven = stage.proven
+    if (plan.status == "optimal") != proven or plan.status != plan.audit.status:
         errors.append("Incorrect proof status")
     return errors

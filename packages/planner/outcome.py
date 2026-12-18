@@ -37,9 +37,9 @@ class Placement(Model):
 
 class ObjectiveResult(Model):
     metric: str
-    value: int
-    bound: float
-    proven: bool
+    value: int = Field(strict=True, ge=0)
+    bound: float = Field(strict=True, ge=0)
+    proven: bool = Field(strict=True)
 
 
 class Repair(Model):
