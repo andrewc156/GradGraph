@@ -5,6 +5,7 @@ from typing import Literal, Self
 from pydantic import Field, model_validator
 
 from .audit_types import AuditRequest
+from .gpa import posted_gpa
 from .records import CourseCode, Identifier, Letter, Model, Term, term_at, term_number
 from .schedule import (
     CourseTerm,
@@ -18,6 +19,7 @@ from .schedule import (
 )
 
 Objective = Literal["earliest", "balanced", "trips"]
+Standing = Literal["good", "warning", "probation", "dismissed"]
 
 
 class PlanSettings(Model):
@@ -28,6 +30,7 @@ class PlanSettings(Model):
     minimum: int = Field(default=0, ge=0, le=30, strict=True)
     summer: bool = True
     caps: dict[Term, int] = Field(default_factory=dict, max_length=21)
+    standing: dict[Term, Standing] = Field(default_factory=dict, max_length=21)
     blocked: list[Term] = Field(default_factory=list, max_length=21)
     deadline: Term | None = None
     objective: Objective = "earliest"
@@ -68,6 +71,7 @@ class PlanSettings(Model):
             raise ValueError("Each term cap must be between 0 and 30")
         terms = {
             *self.caps,
+            *self.standing,
             *self.blocked,
             *self.pins.values(),
             *self.strict_terms,
@@ -132,6 +136,59 @@ class PlanRequest(Model):
         return self
 
 
+def standing_for(request: PlanRequest, term: str) -> Standing | Literal["low_gpa"] | None:
+    """Apply reported status before making a conservative first-term assumption."""
+    prefs = request.settings
+    if term in prefs.standing:
+        return prefs.standing[term]
+    if term == prefs.start:
+        totals = posted_gpa(request.record.attempts, request.record.as_of).institutional
+        if totals.quality_points < 2 * totals.hours:
+            return "low_gpa"
+    earlier = (t for t in prefs.standing if term_number(t) < term_number(term))
+    last = max(earlier, key=term_number, default=None)
+    if last and prefs.standing[last] == "dismissed":
+        return "dismissed"
+    return None
+
+
+def load_notes(request: PlanRequest) -> list[str]:
+    prefs = request.settings
+    notes = []
+    if standing_for(request, prefs.start) == "low_gpa":
+        notes.append(
+            f"The posted institutional GPA is below 2.00. For {prefs.start} the plan assumes "
+            f"the restricted cap of {credit_limit(request, prefs.start)} credits. Confirm academic standing."
+        )
+    for term in sorted(prefs.standing, key=term_number):
+        standing = prefs.standing[term]
+        if standing == "dismissed":
+            notes.append(
+                f"Dismissed in {term}. Enrollment stops until a new standing is entered. "
+                "Any return assumes KSU has approved readmission."
+            )
+        else:
+            notes.append(
+                f"{term} uses {standing} standing with a limit of {credit_limit(request, term)} credits."
+            )
+    if notes:
+        notes.append(
+            "Unspecified later terms assume normal load limits unless dismissal is still in effect. "
+            "Enter each restricted term. KSU determines changes in standing."
+        )
+    for decision in request.record.approvals:
+        if (
+            decision.kind == "overload"
+            and decision.start in prefs.calendar
+            and decision.active(decision.start)
+        ):
+            notes.append(
+                f"Confirm the documented {decision.start} overload with the Registrar. "
+                "The ordinary approval route requires a 3.50 institutional GPA and a chair recommendation above 21 credits (15 in summer)."
+            )
+    return notes
+
+
 def credit_limit(request: PlanRequest, term: str) -> int:
     prefs = request.settings
     summer = term.startswith("Summer")
@@ -151,4 +208,9 @@ def credit_limit(request: PlanRequest, term: str) -> int:
             if r.term == term and r.status == "in_progress"
         )
         desired = min(desired, ongoing)
+    status = standing_for(request, term)
+    if status == "dismissed":
+        return 0
+    if status in {"warning", "probation", "low_gpa"}:
+        return min(desired, 9 if summer else 13)
     return min(desired, max([usual, *approvals]))

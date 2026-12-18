@@ -37,6 +37,7 @@ describe("plan settings", () => {
       minimum: 0,
       summer: true,
       caps: {},
+      standing: {},
       blocked: [],
       deadline: null,
       objective: "earliest",
@@ -95,6 +96,7 @@ describe("plan settings", () => {
     { cap: 0 },
     { summer_cap: 31 },
     { minimum: 1.2 },
+    { standing: { [term]: "graduated" } },
     { caps: { [term]: -1 } },
     { caps: { [term]: 31 } },
     { caps: { [term]: 2.5 } },
@@ -123,6 +125,7 @@ describe("plan settings", () => {
   const outside = "Fall 2027";
   const placement = { course: "CS 3503", term: outside };
   it.each([
+    { standing: { [outside]: "probation" } },
     { blocked: [outside] },
     { strict_terms: [outside] },
     { caps: { [outside]: 5 } },

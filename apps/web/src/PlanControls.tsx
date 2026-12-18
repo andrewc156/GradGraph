@@ -3,7 +3,13 @@ import { Pencil, Trash2 } from "lucide-react";
 import { matches } from "./recordImport";
 import { seasons } from "./profile";
 import { normalizeCode, type Courses } from "./recordTypes";
-import { planningTerms, settingsSchema, type Settings } from "./settings";
+import {
+  planningTerms,
+  settingsSchema,
+  standingSchema,
+  standingNames,
+  type Settings,
+} from "./settings";
 import "./controls.css";
 
 type Props = {
@@ -179,7 +185,11 @@ function TermRules({ settings: s, terms, onChange }: EditorProps) {
   const [selected, setSelected] = useState(terms[0]);
   const term = terms.includes(selected) ? selected : terms[0];
   const changed = terms.filter(
-    (t) => s.blocked.includes(t) || s.strict_terms.includes(t) || t in s.caps,
+    (t) =>
+      s.blocked.includes(t) ||
+      s.strict_terms.includes(t) ||
+      t in s.caps ||
+      t in s.standing,
   );
   const summerOff = !s.summer && term.startsWith("Summer");
   const usual = term.startsWith("Summer") ? s.summer_cap : s.cap;
@@ -203,6 +213,25 @@ function TermRules({ settings: s, terms, onChange }: EditorProps) {
           onChange({ ...s, caps });
         }}
       />
+      <Select
+        label="Academic standing for this term"
+        options={standingSchema.options}
+        names={standingNames}
+        empty="Use planning assumption"
+        value={s.standing[term] ?? null}
+        change={(v) => {
+          const standing = { ...s.standing };
+          if (v === "") delete standing[term];
+          else standing[term] = standingSchema.parse(v);
+          onChange({ ...s, standing });
+        }}
+      />
+      <small>
+        Warning or probation limits enrollment to 13 credits, or 9 in summer. An
+        institutional GPA below 2.00 applies this limit to the first term. Set
+        each later restricted term separately. Dismissal blocks enrollment until
+        you enter a return status after approved readmission.
+      </small>
       <Check
         label="Skip this term"
         checked={s.blocked.includes(term)}
@@ -237,6 +266,7 @@ function TermRules({ settings: s, terms, onChange }: EditorProps) {
             t,
             s.blocked.includes(t) && "Skipped",
             t in s.caps && s.caps[t] + " cr",
+            t in s.standing && standingNames[s.standing[t]],
             s.strict_terms.includes(t) && "Verified only",
           ]
             .filter(Boolean)

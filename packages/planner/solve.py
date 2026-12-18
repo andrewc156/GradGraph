@@ -13,7 +13,7 @@ from .outcome import Placement, PlanResult, Repair
 from .plan_check import check_plan, extra_reasons
 from .planning_data import offering, projected_checks, projected_record, versions
 from .records import term_number
-from .scenario import PlanRequest, credit_limit
+from .scenario import PlanRequest, credit_limit, load_notes
 
 LABELS = {
     "optimal": "Earliest under these assumptions",
@@ -209,7 +209,7 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
         audit=audit,
         checks=projected_checks(projected, progress),
         objectives=search.stages,
-        assumptions=assumptions,
+        assumptions=assumptions + load_notes(req),
         limits=data.limits + data.gaps,
     )
 
@@ -269,7 +269,7 @@ def _missing_schedule(req, data, instance, stop):
 
 def _failure(req, data, instance, status, repairs, stop):
     conflicts = []
-    limits = data.limits + data.gaps
+    limits = data.limits + data.gaps + load_notes(req)
     prefs = req.settings
     if status == "infeasible":
         due = prefs.calendar.index(prefs.deadline) + 1 if prefs.deadline else prefs.terms
@@ -332,7 +332,7 @@ def solve_plan(request: PlanRequest, *, repairs: bool = True) -> PlanResult:
             status="incomplete",
             label=LABELS["incomplete"],
             version=versions(request),
-            limits=data.limits + data.gaps,
+            limits=data.limits + data.gaps + load_notes(request),
             conflicts=[
                 "A committed course has no registration entry. Confirm its credit and prerequisites with KSU."
             ],

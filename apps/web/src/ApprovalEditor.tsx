@@ -188,6 +188,14 @@ function ApprovalForm({
                 ? "Maximum credits (optional)"
                 : "Minimum credits (optional)",
           )}
+        {overload && (
+          <small>
+            Enter an approved limit for this term. The usual route requires a
+            3.50 institutional GPA. Above 21 credits, or 15 in summer, confirm
+            the chair’s recommendation. Warning and probation limits still
+            apply.
+          </small>
+        )}
         {kind === "waiver" && (
           <small>
             A waiver adds no credit. The total hours for the degree still apply.

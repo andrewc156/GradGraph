@@ -3349,6 +3349,20 @@
             "maxProperties": 21,
             "title": "Caps"
           },
+          "standing": {
+            "additionalProperties": {
+              "type": "string",
+              "enum": [
+                "good",
+                "warning",
+                "probation",
+                "dismissed"
+              ]
+            },
+            "type": "object",
+            "maxProperties": 21,
+            "title": "Standing"
+          },
           "blocked": {
             "items": {
               "type": "string"

@@ -1162,6 +1162,10 @@ export interface components {
             caps?: {
                 [key: string]: number;
             };
+            /** Standing */
+            standing?: {
+                [key: string]: "good" | "warning" | "probation" | "dismissed";
+            };
             /** Blocked */
             blocked?: string[];
             /** Deadline */

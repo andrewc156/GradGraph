@@ -57,6 +57,18 @@ function limitedRecord<V extends z.ZodType>(
       `Use at most ${max} entries.`,
     );
 }
+export const standingSchema = z.enum([
+  "good",
+  "warning",
+  "probation",
+  "dismissed",
+]);
+export const standingNames = {
+  good: "Good standing",
+  warning: "Academic warning",
+  probation: "Academic probation",
+  dismissed: "Dismissed",
+} satisfies Record<z.infer<typeof standingSchema>, string>;
 const fields = z.strictObject({
   start: term.default("Spring 2027"),
   terms: z.int().min(1).max(21, { abort: true }).default(12),
@@ -65,6 +77,7 @@ const fields = z.strictObject({
   minimum: z.int().min(0).max(30).default(0),
   summer: z.boolean().default(true),
   caps: limitedRecord(term, z.int().min(0).max(30), 21).default({}),
+  standing: limitedRecord(term, standingSchema, 21).default({}),
   blocked: z.array(term).max(21).default([]),
   deadline: term.nullable().default(null),
   objective: z.enum(["earliest", "balanced", "trips"]).default("earliest"),
@@ -179,6 +192,7 @@ export const settingsSchema = fields.superRefine((value, ctx) => {
   }
   if (value.deadline) check("deadline", "deadline", [value.deadline]);
   check("caps", "credit limit", Object.keys(value.caps));
+  check("standing", "academic standing", Object.keys(value.standing));
   check("blocked", "skip setting", value.blocked);
   check("strict_terms", "verified section setting", value.strict_terms);
   check("pins", "course pin", Object.values(value.pins));

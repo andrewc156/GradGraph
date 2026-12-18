@@ -293,3 +293,21 @@ def test_maximum_import_still_allows_new_attempts_and_independent_replay():
     plan = proof(request)
     assert [item.attempt.course for item in plan.assignments] == ["CS 4850"]
     assert plan.audit.earned == 120
+
+
+def test_summer_standing_crosses_a_finish_boundary_and_is_replayed():
+    old = proof(demo())
+    req = demo(standing={"Summer 2027": "warning"})
+    plan = proof(req)
+    assert plan.finish == "Spring 2028"
+    assert plan.loads["Summer 2027"] <= 9
+    assert any("Summer 2027" in note and "warning" in note for note in plan.assumptions)
+    assert check_plan(req, old.model_dump(mode="json"))
+    req.settings.deadline = "Fall 2027"
+    # Unknown spring sections may change the deadline. A hard capacity bound cannot.
+    assert solve_plan(req, repairs=False).status == "incomplete"
+    req.settings.caps = {"Spring 2027": 3}
+    failure = solve_plan(req, repairs=False)
+    assert failure.status == "infeasible"
+    assert any("warning" in note for note in failure.limits)
+    assert "at most 24" in failure.conflicts[0]

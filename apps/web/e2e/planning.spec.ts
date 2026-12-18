@@ -51,6 +51,22 @@ test("full degree plan, evidence, keyboard pin, original and checked deadline re
   ).not.toBeChecked();
 });
 
+test("academic standing changes the summer limit and the earliest finish", async ({
+  page,
+}) => {
+  const finish = await open(page);
+  await page.locator("summary").filter({ hasText: "Term overrides" }).click();
+  await page.getByLabel("Term to adjust").selectOption("Summer 2027");
+  const standing = page.getByLabel("Academic standing for this term");
+  await standing.selectOption("warning");
+  await expect(finish).toHaveText("Spring 2028", { timeout: 10000 });
+  await expect(
+    page.getByRole("button", { name: /Summer 2027.*Academic warning/ }),
+  ).toBeVisible();
+  await standing.selectOption("");
+  await expect(finish).toHaveText("Fall 2027", { timeout: 10000 });
+});
+
 test("dated week has real exceptions, a conflicting CRN and a retained pin", async ({
   page,
 }) => {
