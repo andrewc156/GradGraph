@@ -226,9 +226,12 @@ def test_all_objectives_are_recomputed_after_serialization():
     assert result.objectives[0].metric == "peak" and max(result.loads.values()) == 9
     assert result.finish == "Spring 2028"
     fewer = proof(demo(objective="trips", deadline="Spring 2028"))
-    assert fewer.objectives[0].metric == "campus_days"
-    assert fewer.objectives[0].value == 2
-    assert fewer.label == "Fewest campus days within the deadline"
+    assert [(o.metric, o.value) for o in fewer.objectives[:2]] == [
+        ("untimed_hours", 24),
+        ("campus_days", 4),
+    ]
+    assert terms(fewer)["CS 3305"] == "Spring 2027"
+    assert fewer.label == "Fewest known campus days within the deadline"
 
 
 def test_api_and_cli_share_the_projection_and_import_contract():

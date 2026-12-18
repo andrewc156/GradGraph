@@ -190,6 +190,17 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
         "Registration and graduation use the 2026–27 policy snapshot. Confirm future changes.",
         "A scheduled section is a dated listing. Seats and registration are not guaranteed.",
     ]
+    if prefs.objective == "trips":
+        untimed = next(o.value for o in search.stages if o.metric == "untimed_hours")
+        if untimed:
+            if search.status == "optimal":
+                label = "Fewest known campus days within the deadline"
+            unit = "credit" if untimed == 1 else "credits"
+            assumptions.append(
+                f"Meeting details are missing for {untimed} {unit}. Fewer trips first minimizes "
+                "credits without known times, then counts campus weekdays and changes. "
+                "Actual travel can be higher."
+            )
     if req.record.synthetic:
         assumptions.insert(0, "Synthetic record for demonstration. All academic rules still apply.")
     pending = sorted(

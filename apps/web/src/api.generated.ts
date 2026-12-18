@@ -1172,6 +1172,8 @@ export interface components {
             summer_credits: number;
             /** Peak */
             peak: number;
+            /** Untimed Hours */
+            untimed_hours: number;
             /** Campus Days */
             campus_days: number;
             /** Campus Changes */

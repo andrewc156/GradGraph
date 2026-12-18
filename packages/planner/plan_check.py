@@ -67,7 +67,7 @@ def _metrics(req: PlanRequest, plan: PlanResult, unlisted: int):
         for s in week.sections
         if s.status != "open" or not s.timing_known
     }
-    return {
+    measured = {
         "finish": (plan.finish_index if plan.finish_index is not None else -1) + 1,
         "enrolled_hours": sum(plan.loads.values()),
         "unlisted_sections": unlisted,
@@ -89,6 +89,19 @@ def _metrics(req: PlanRequest, plan: PlanResult, unlisted: int):
             if a.attempt.id not in fixed and a.attempt.key in earned
         ),
     }
+    if prefs.objective == "trips":
+        known = {
+            (s.term, s.course, s.crn)
+            for week in plan.weeks
+            for s in week.sections
+            if s.timing_known
+        }
+        measured["untimed_hours"] = sum(
+            p.attempt.credits
+            for p in plan.assignments
+            if (p.attempt.term, p.attempt.course, p.crn) not in known
+        )
+    return measured
 
 
 def _degree_support(req, projected, progress) -> set[str]:
@@ -470,7 +483,7 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
     priority = {
         "earliest": (),
         "balanced": ("peak",),
-        "trips": ("campus_days", "campus_changes"),
+        "trips": ("untimed_hours", "campus_days", "campus_changes"),
     }[prefs.objective]
     order = list(dict.fromkeys([*priority, *expected]))
     if [o.metric for o in plan.objectives] != order:

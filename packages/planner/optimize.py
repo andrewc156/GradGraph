@@ -44,7 +44,10 @@ def _floor(instance: PlanningModel) -> dict[str, int]:
     )
     bound = due if prefs.objective == "balanced" else first
     peak = next((n for n in range(31) if sum(min(c, n) for c in capacity[:bound]) >= minimum), 31)
-    return {"finish": first, "enrolled_hours": minimum, "peak": peak}
+    bounds = {"finish": first, "enrolled_hours": minimum, "peak": peak}
+    if prefs.objective == "trips" and not instance.request.snapshot:
+        bounds["untimed_hours"] = minimum
+    return bounds
 
 
 def _tighten_exact_hours(probe: cp_model.CpModel, instance: PlanningModel, enrolled_hours: int):

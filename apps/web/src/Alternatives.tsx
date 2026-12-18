@@ -11,10 +11,11 @@ export function DeltaFacts({ delta }: { delta: Schema["PlanDelta"] }) {
     ["Credits", delta.credits],
     ["Peak credits", delta.peak],
     ["Summer credits", delta.summer_credits],
-    ["Meeting weekdays", delta.meeting_days],
-    ["Campus weekdays", delta.campus_days],
-    ["Campus changes", delta.campus_changes],
-    ["Idle minutes", delta.idle_minutes],
+    ["Credits without meeting times", delta.untimed_hours],
+    ["Known meeting weekdays", delta.meeting_days],
+    ["Known campus weekdays", delta.campus_days],
+    ["Known campus changes", delta.campus_changes],
+    ["Known idle minutes", delta.idle_minutes],
   ] as const;
   return (
     <div className="delta-facts">
@@ -146,8 +147,8 @@ export function Alternatives({
             </p>
           )}
           <small>
-            Incomplete timing can make an option look like it requires fewer
-            trips. Confirm meeting times before choosing.
+            Fewer trips first minimizes credits without known meeting times.
+            Confirm missing sections before relying on a travel comparison.
           </small>
         </>
       )}

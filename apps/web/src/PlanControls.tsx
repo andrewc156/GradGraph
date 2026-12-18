@@ -892,6 +892,12 @@ export function PlanControls({
           value={s.objective}
           change={(v) => validateChange({ objective: v })}
         />
+        {s.objective === "trips" && (
+          <small>
+            Fewer trips first minimizes credits without meeting times. It then
+            compares known campus weekdays and campus changes.
+          </small>
+        )}
         {error ? (
           <small role="alert">Plan unchanged. {error}</small>
         ) : (

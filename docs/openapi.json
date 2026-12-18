@@ -3463,6 +3463,10 @@
             "type": "integer",
             "title": "Peak"
           },
+          "untimed_hours": {
+            "type": "integer",
+            "title": "Untimed Hours"
+          },
           "campus_days": {
             "type": "integer",
             "title": "Campus Days"
@@ -3520,6 +3524,7 @@
           "credits",
           "summer_credits",
           "peak",
+          "untimed_hours",
           "campus_days",
           "campus_changes",
           "idle_minutes",

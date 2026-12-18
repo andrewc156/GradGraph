@@ -45,6 +45,7 @@ class SectionModel:
             for s in request.snapshot.sections:
                 sections[s.term, s.course].append(s)
         rules = {o.code: o.entry.id for o in data.options if o.row.resident}
+        self.known_hours = []
         self.penalty = []
         self.unlisted = []
         self.uncertain = []
@@ -109,6 +110,8 @@ class SectionModel:
                         continue
                     decision = model.new_bool_var(f"section_{term}_{section.crn}")
                     available.append(decision)
+                    if section.timing_known:
+                        self.known_hours.append(row.credits * decision)
                     owner[decision.index] = row.id
                     if clear and (section.status != "open" or not section.timing_known):
                         self.uncertain.append(decision)

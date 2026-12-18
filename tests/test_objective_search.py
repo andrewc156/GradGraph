@@ -35,6 +35,7 @@ ORDERS = {
     "earliest": EARLIEST,
     "balanced": ("peak", *EARLIEST[:4], *EARLIEST[5:]),
     "trips": (
+        "untimed_hours",
         "campus_days",
         "campus_changes",
         *EARLIEST[:-4],
@@ -240,7 +241,8 @@ def test_optional_prerequisites_minima_and_all_tiebreakers_match_exhaustive_sear
             if not witnesses:
                 continue
             assert tuple(o.metric for o in actual.stages) == order
-            best = min(tuple(w[k] for k in order) for w in witnesses)
+            # This oracle requires a known meeting for every placement.
+            best = min(tuple(0 if k == "untimed_hours" else w[k] for k in order) for w in witnesses)
             assert tuple(o.value for o in actual.stages) == best, (
                 case,
                 profile,
@@ -249,6 +251,12 @@ def test_optional_prerequisites_minima_and_all_tiebreakers_match_exhaustive_sear
                 minimum,
             )
             assert all(o.proven and o.value == o.bound for o in actual.stages)
-            winners.add(tuple(sorted((o.metric, o.value) for o in actual.stages)))
+            winners.add(
+                tuple(
+                    sorted(
+                        (o.metric, o.value) for o in actual.stages if o.metric != "untimed_hours"
+                    )
+                )
+            )
         different += len(winners) > 1
     assert feasible >= 15 and impossible >= 4 and different >= 8, (feasible, impossible, different)

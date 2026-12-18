@@ -146,3 +146,27 @@ test("why not this term names both blocked sections without the work label", asy
   await expect(result).toContainText("SYN-02 overlaps a fixed commitment");
   await expect(result).not.toContainText("Marietta job");
 });
+
+test("Fewer trips preserves coverage and separates unknown hours from campus days", async ({
+  page,
+}) => {
+  await page.getByLabel("Finish by (deadline)").selectOption("Spring 2028");
+  await page
+    .getByRole("combobox", { name: "Objective", exact: true })
+    .selectOption("trips");
+  await expect(page.locator(".plan-summary")).toContainText(
+    "Fewest known campus days",
+  );
+  await expect(page.locator(".plan-summary h2")).toHaveText("Fall 2027");
+  await expect(
+    page.getByText(/Meeting details are missing for 24 credits/),
+  ).toBeVisible();
+  await page.getByText("Search and proof", { exact: true }).click();
+  const stages = page.locator(".proof-list > div");
+  await expect(stages.nth(0)).toContainText("Credits without meeting times");
+  await expect(stages.nth(0).locator("b")).toHaveText("24");
+  await expect(stages.nth(1)).toContainText("Known campus weekdays");
+  await expect(stages.nth(1).locator("b")).toHaveText("4");
+  await page.getByRole("button", { name: "Week", exact: true }).click();
+  await expect(page.getByLabel("CRN for CS 3305")).toHaveValue("SYN-01");
+});

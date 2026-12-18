@@ -331,9 +331,12 @@ class PlanningModel:
                 if not o.fixed and o.row.key in earned
             ),
         }
+        if prefs.objective == "trips":
+            # A section with no meeting data cannot prove a saving over a timed one.
+            priorities["untimed_hours"] = sum(self.loads) - sum(section.known_hours)
         first = {
             "earliest": ["finish"],
             "balanced": ["peak"],
-            "trips": ["campus_days", "campus_changes"],
+            "trips": ["untimed_hours", "campus_days", "campus_changes"],
         }[prefs.objective]
         self.objectives = {key: priorities[key] for key in dict.fromkeys([*first, *priorities])}

@@ -23,6 +23,12 @@ the file declares complete coverage for that course or its subject in that term.
 A course declaration takes precedence over a subject declaration. A partial declaration or only canceled
 sections leave availability unknown. Queries outside the supplied sections and coverage use the forecast.
 
+## Compare travel
+
+**Fewer trips** uses the deadline you set. It first minimizes the number of credits without known meeting times and locations. At that level of coverage it minimizes campus weekdays summed across terms, then campus changes on actual dates. The other priorities break ties. A known Monday and Wednesday class costs two campus weekdays. Dropping those meetings merely because a partial listing allows an unconfirmed section cannot establish a saving.
+
+An asynchronous section has no required meetings and can reduce travel. An unspecified online format, missing section or arranged component cannot. The comparison reports the change in credits without times. When a plan still has missing times, the known campus days are a lower bound. Use strict terms to require verified timing and open sections. See the [two-term coverage tests](../tests/test_trip_coverage.py) and [independent objective tests](../tests/test_objective_search.py).
+
 ## Prepare a public schedule
 
 Use only public information from the [Registrar's Schedule of Classes](https://campus.kennesaw.edu/current-students/registrar/registration/).

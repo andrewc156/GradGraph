@@ -26,6 +26,7 @@ class PlanDelta(Model):
     credits: int
     summer_credits: int
     peak: int
+    untimed_hours: int
     campus_days: int
     campus_changes: int
     idle_minutes: int
@@ -134,7 +135,11 @@ def plan_delta(
         return None
 
     def metrics(plan):
+        timed = {(s.term, s.crn) for w in plan.weeks for s in w.sections if s.timing_known}
         return {
+            "untimed_hours": sum(
+                p.attempt.credits for p in plan.assignments if (p.attempt.term, p.crn) not in timed
+            ),
             "credits": sum(plan.loads.values()),
             "summer_credits": sum(v for t, v in plan.loads.items() if t.startswith("Summer")),
             "peak": max(plan.loads.values(), default=0),
@@ -181,11 +186,11 @@ def plan_delta(
         gains.append(f"{-diff['peak']} fewer credits at peak")
     if diff["summer_credits"] < 0:
         gains.append(f"{-diff['summer_credits']} fewer summer credits")
-    if days < 0:
+    if days < 0 and fully_timed:
         gains.append(f"{-days} fewer known campus weekdays across terms")
-    if diff["campus_changes"] < 0:
+    if diff["campus_changes"] < 0 and fully_timed:
         gains.append(f"{-diff['campus_changes']} fewer known campus changes")
-    if diff["idle_minutes"] < 0:
+    if diff["idle_minutes"] < 0 and fully_timed:
         gains.append(f"{-diff['idle_minutes']} fewer known idle minutes")
     if diff["terms"] > 0:
         tradeoff = "Later finish. " + (
@@ -198,7 +203,7 @@ def plan_delta(
     else:
         tradeoff = "Finish unchanged."
     if not fully_timed:
-        tradeoff += " Timing comparisons omit unknown sections."
+        tradeoff += " Timing comparisons omit unknown sections. These figures cannot establish travel savings."
     return PlanDelta(
         **diff,
         changes=changes,
