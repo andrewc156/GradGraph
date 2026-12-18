@@ -9,9 +9,10 @@ from typing import Self
 
 from pydantic import Field, model_validator
 
-from .catalog import CURRENT, YEARS, catalog, credit_conflicts
+from .catalog import CURRENT, YEARS, catalog
 from .credits import progression_approval
 from .directory import published_hours
+from .dual_credit import dual_credit
 from .records import (
     POINTS,
     Approval,
@@ -20,7 +21,6 @@ from .records import (
     Model,
     Record,
     Term,
-    duplicate_codes,
     term_number,
     validate_identities,
 )
@@ -91,6 +91,7 @@ class GpaSnapshot(Model):
     qualifying_hours: int
     ledger: list[GpaLine]
     ambiguities: list[str]
+    duplicate_review: list[str] = Field(default_factory=list, exclude_if=lambda v: not v)
     credit_review: GpaCreditReview | None = Field(default=None, exclude_if=lambda v: v is None)
 
 
@@ -276,25 +277,6 @@ def _repeats(group: list[Attempt], enrollments: set[int], ambiguities: list[str]
     return excluded
 
 
-# Changes across the reviewed editions are prompts, never automatic equivalences.
-CREDIT_QUESTIONS = (
-    *((f"CS {number}", f"AI {number}") for number in (3642, 4267, 4277, 4732, 4742)),
-    ("MATH 2332", "STAT 2332"),
-    ("COM 1100", "COMM 1100"),
-    ("JPN 1002", "JAPN 1002"),
-    ("CHNS 1002", "CHIN 1002"),
-)
-
-
-def duplicate_questions(codes: set[str]) -> list[str]:
-    return [
-        f"Do {old} and {new} carry duplicate credit under graduation §5.6? "
-        "Both currently count. Confirm with KSU and record the retained code if needed."
-        for old, new in CREDIT_QUESTIONS
-        if old in codes and new in codes
-    ]
-
-
 def posted_gpa(
     rows: list[Attempt],
     as_of: Term | None = None,
@@ -362,34 +344,12 @@ def posted_gpa(
             ambiguities.append(f"{group[0].course}: pending grades can change repeat exclusions.")
 
     # Credit exclusions leave each graded course in its applicable GPA.
-    for left, right in credit_conflicts():
-        options = [
-            [earned_by_course[c] for c in group if c in earned_by_course] for group in (left, right)
-        ]
-        if all(options):
-            omitted = min(
-                options,
-                key=lambda option: (
-                    sum(row.credits for row in option),
-                    sum(POINTS.get(row.grade, 0) * row.credits for row in option),
-                    sum(row.credits for row in option if row.instruction),
-                ),
-            )
-            for row in omitted:
-                del earned_by_course[row.course]
-                qualifying.difference_update(a.id for a in groups[row.key])
-            ambiguities.append(
-                f"Confirm which {left[0]} or {right[0]} credits apply. Omitted "
-                + ", ".join(row.course for row in omitted)
-                + " from earned hours."
-            )
+    omissions, questions = dual_credit(earned_by_course, approvals)
+    ambiguities.extend(questions)
     suppressed = {}
-    for other, retained in duplicate_codes(approvals).items():
-        if other in earned_by_course and retained in earned_by_course:
-            omitted = earned_by_course.pop(other)
-            suppressed[omitted.id] = retained
-            qualifying.difference_update(a.id for a in groups[other])
-    ambiguities.extend(duplicate_questions(set(earned_by_course)))
+    for key, reason in omissions.items():
+        suppressed[earned_by_course.pop(key).id] = reason
+        qualifying.difference_update(a.id for a in groups[key])
     earned = {row.id for row in earned_by_course.values()}
     ledger = []
     for row in rows:
@@ -414,7 +374,7 @@ def posted_gpa(
         if row.id in exam_notes:
             reason += " " + exam_notes[row.id]
         if row.id in suppressed:
-            reason += f" Documented duplicate. Only {suppressed[row.id]} contributes earned hours."
+            reason += " " + suppressed[row.id]
         ledger.append(
             GpaLine(
                 attempt_id=row.id,
@@ -446,6 +406,7 @@ def posted_gpa(
         qualifying_hours=sum(line.qualifying_hours for line in ledger),
         ledger=ledger,
         ambiguities=ambiguities,
+        duplicate_review=questions,
     )
 
 

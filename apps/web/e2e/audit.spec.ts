@@ -742,3 +742,55 @@ test("directed study credit stays visible above the three-hour free limit", asyn
   await page.locator("summary").filter({ hasText: "Unused credit" }).click();
   await expect(page.getByText(/Unused directed study credit/)).toBeVisible();
 });
+
+test("a credit decision can retain the lower grade with both grades in the GPA", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New plan" }).click();
+  await page.getByRole("button", { name: "Paste or import CSV" }).click();
+  await page
+    .locator("textarea")
+    .fill(
+      [
+        "course,term,credits,grade,origin,status,topic",
+        "MGT4476,Fall 2026,3,C,KSU,completed,",
+        "MKTG4476,Fall 2026,3,A,KSU,completed,",
+      ].join("\n"),
+    );
+  await page.getByRole("button", { name: "Review courses" }).click();
+  await page.getByRole("button", { name: "Apply import" }).click();
+  await expect(page.getByText("3 / 120 applied")).toBeVisible();
+  await page.getByRole("button", { name: "GPA", exact: true }).click();
+  const earlier = page
+    .locator(".gpa-attempt")
+    .filter({ hasText: "MGT 4476 · C" });
+  const other = page
+    .locator(".gpa-attempt")
+    .filter({ hasText: "MKTG 4476 · A" });
+  await expect(earlier).toContainText("0 earned hours");
+  await expect(earlier).toContainText("Retained MKTG 4476");
+  await expect(other).toContainText("3 earned hours");
+  await page.getByRole("button", { name: "Record", exact: true }).click();
+  await page.locator(".approvals summary").first().click();
+  await page.getByRole("button", { name: "Add approval" }).click();
+  const form = page
+    .locator("form.approval-fields")
+    .filter({ hasText: "Approval type" });
+  await form.getByLabel("Approval type").selectOption("duplicate");
+  await form.getByLabel("Status").selectOption("documented");
+  await form
+    .getByLabel("Retained code, duplicate code")
+    .fill("MGT4476, MKTG4476");
+  await form.getByLabel("Evidence").fill("Synthetic choice of grade to retain");
+  await form.getByRole("button", { name: "Save approval" }).click();
+  await page.getByRole("button", { name: "GPA", exact: true }).click();
+  await expect(earlier).toContainText("3 earned hours");
+  await expect(earlier).toContainText("6 points");
+  await expect(other).toContainText("0 earned hours");
+  await expect(other).toContainText("12 points");
+  await expect(other).toContainText("Documented duplicate");
+  await expect(page.locator('.gpa-card[data-scenario="Posted"]')).toContainText(
+    "3.00",
+  );
+});

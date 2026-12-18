@@ -3156,6 +3156,13 @@
             "type": "array",
             "title": "Ambiguities"
           },
+          "duplicate_review": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Duplicate Review"
+          },
           "credit_review": {
             "anyOf": [
               {
@@ -4261,6 +4268,23 @@
             },
             "type": "array",
             "title": "Exclusions"
+          },
+          "review_pairs": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "title": "Review Pairs"
           },
           "cautions": {
             "items": {

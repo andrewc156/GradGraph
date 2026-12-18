@@ -176,13 +176,7 @@ class PlanningModel:
     def _credits(self, as_of):
         model, data, req = self.model, self.data, self.request
         prefs = req.settings
-        earlier = {data.identity(a): a for a in data.earned}
-        for opt in data.options:
-            row = opt.row
-            if opt.fixed and row.earned:
-                prior = earlier.get(data.identity(row))
-                if not prior or data.rank(row) > data.rank(prior):
-                    earlier[data.identity(row)] = row
+        earlier = data.baseline()
         keys = {a.course for a in earlier.values()}
         replacement = defaultdict(list)
         earning = {}
@@ -211,7 +205,7 @@ class PlanningModel:
             if keys & right:
                 model.add(branch == 0)
             for option in data.options:
-                if option.code in left | right:
+                if not option.fixed and (option.code in left or option.code in right):
                     model.add(branch == int(option.code in left)).only_enforce_if(
                         self.selected[option.row.id]
                     )

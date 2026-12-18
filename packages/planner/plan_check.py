@@ -6,7 +6,7 @@ from collections import Counter, defaultdict
 from pydantic import ValidationError
 
 from .audit_check import check_audit
-from .catalog import catalog
+from .catalog import catalog, credit_conflicts
 from .credits import unsupported_hours
 from .directory import directed_study
 from .domain import registration
@@ -322,6 +322,18 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
     identities = Counter(duplicates.get(a.key, a.key) for a in generated)
     if any(count > 1 for count in identities.values()):
         errors.append("Unexpected repeated degree credit")
+    new_courses = {row.course for row in generated}
+    conflicts = [
+        (set(a), set(b))
+        for a, b in credit_conflicts(catalog(req.record.year))
+        if new_courses.intersection(a + b)
+    ]
+    if conflicts:
+        commitments = [projected_attempt(req, existing[a.id]) for a in future if a.id in existing]
+        previous = {a.course for a in earned_rows(before + commitments, req.record.approvals)}
+        courses = new_courses | previous
+        if any(courses & a and courses & b for a, b in conflicts):
+            errors.append("New enrollment conflicts with existing credit")
     pending = {a.course for a in before if a.resident and a.grade in PENDING}
     for a in generated:
         if a.course in pending:

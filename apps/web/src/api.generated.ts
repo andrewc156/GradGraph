@@ -1071,6 +1071,8 @@ export interface components {
             ledger: components["schemas"]["GpaLine"][];
             /** Ambiguities */
             ambiguities: string[];
+            /** Duplicate Review */
+            duplicate_review?: string[];
             credit_review?: components["schemas"]["GpaCreditReview"] | null;
         };
         /** GpaTotals */
@@ -1468,6 +1470,11 @@ export interface components {
             finding: string;
             /** Exclusions */
             exclusions?: [
+                string,
+                string
+            ][];
+            /** Review Pairs */
+            review_pairs?: [
                 string,
                 string
             ][];

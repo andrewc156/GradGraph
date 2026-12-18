@@ -12,7 +12,6 @@ from .gpa import (
     PENDING,
     GpaTotals,
     credit_review,
-    duplicate_questions,
     posted_gpa,
     unconfirmed_grades,
 )
@@ -296,7 +295,7 @@ def graduation_checks(
                 program_source,
             )
         )
-    duplicates = duplicate_questions({row.course for row in earned})
+    duplicates = snapshot.duplicate_review
     if duplicates:
         checks.append(_check("dual_credit", "Duplicate credit", "review", " ".join(duplicates)))
     notes = [note for note in snapshot.ambiguities if note not in duplicates]

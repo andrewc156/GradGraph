@@ -18,6 +18,14 @@ A Learning Support course counts toward your scheduled load. Its grade and hours
 
 Under [graduation §5.1](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9273), 30 earned, non-excluded hours of KSU coursework select the institutional GPA check. Below 30, the university checks cumulative GPA. The program can also require its own cumulative minimum. Residence and total credits are separate checks. Confirm the recorded credit values before relying on a borderline result.
 
+## Which duplicate counts
+
+[Graduation §5.6](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9273) limits equivalent credit to one award. A credit restriction alone leaves the two distinct courses in their applicable GPAs. Under **Record → Approvals**, choose **Duplicate credit** and enter the code KSU retained first. A documented decision changes the award when both courses earn credit. A pending request leaves the estimate unchanged.
+
+GradGraph checks overlapping restrictions together. For example, [ENGR 3407](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=1200) conflicts with IET 3407 and ISYE 3407 separately. The two older courses have the same title. The current note leaves their relationship unsettled. If all three are posted, check the provisional six hours with KSU. If KSU confirms that the older pair is also a duplicate, enter its decision to bring the award to three hours.
+
+For [the reviewed pairs](../data/sources/policy.json), the estimate first respects documented choices. It then keeps the most hours permitted by the explicit restrictions. Ties favor stronger grades weighted by credits, then more KSU instruction, then the later code in alphabetical order. These tie rules are modeling choices. A matching title, a possible cross-listing or a rule printed only in a minor prompts a question. Check the [overlapping cases](../tests/test_dual_credit.py) and [decision examples](../tests/test_duplicate_credit.py).
+
 ## Record a zero-hour course
 
 Use **0** for a published zero-hour option or an audited V with no hours. An empty cell stays in review. A zero-hour enrollment can document a return to KSU. It contributes no GPA points, earned hours or residence, and leaves earlier credit-bearing grades in place. If a course only carries zero hours, GradGraph keeps a conflicting reported amount visible and flags it for correction.

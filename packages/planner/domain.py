@@ -11,7 +11,7 @@ from .external import transfer_entry
 from .gpa import PENDING
 from .offerings import FORECAST_NOTICE, forecast_courses
 from .planning_data import earned_rows, history, new_grade, projected_attempt
-from .records import LEARNING_SUPPORT, POINTS, Attempt, duplicate_codes
+from .records import LEARNING_SUPPORT, POINTS, Attempt, duplicate_codes, term_number
 from .scenario import PlanRequest
 
 
@@ -54,6 +54,14 @@ class Domain:
     limits: list[str]
     gaps: list[str]
     duplicates: dict[str, str]
+    committed_credit: dict[int, list[Attempt]]
+
+    def baseline(self, *, before: str | None = None) -> dict[str, Attempt]:
+        """Awards after all earlier commitments, before any solver-generated attempts."""
+        cutoff = term_number(before) if before else None
+        last = max((t for t in self.committed_credit if cutoff is None or t < cutoff), default=None)
+        rows = self.committed_credit[last] if last is not None else self.earned
+        return {self.identity(row): row for row in rows}
 
     def identity(self, row: Attempt) -> str:
         return self.duplicates.get(row.key, row.key)
@@ -229,4 +237,15 @@ def domain(request: PlanRequest) -> Domain:
             "At most one new attempt per documented duplicate-credit pair is searched. "
             "Both codes retain separate grades and enrollment requirements."
         )
-    return Domain(degree, earlier, earned, options, limits, gaps, duplicates)
+    # A planned or current course is a real enrollment even if it cannot
+    # earn additional hours. Resolve all such awards together at each boundary.
+    by_date = defaultdict(list)
+    for option in options:
+        if option.fixed and option.row.earned:
+            by_date[term_number(option.row.term)].append(option.row)
+    baseline = list(earlier)
+    committed = {}
+    for term, rows in sorted(by_date.items()):
+        baseline.extend(rows)
+        committed[term] = earned_rows(baseline, req.approvals)
+    return Domain(degree, earlier, earned, options, limits, gaps, duplicates, committed)

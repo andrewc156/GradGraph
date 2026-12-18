@@ -272,5 +272,209 @@
     "review_state": "checked",
     "format": "PDF",
     "finding": "Ask about unattempted world language prerequisites. Check the initial transfer evaluation or request departmental verification of placement and a C or higher. The Registrar can post up to nine hours."
+  },
+  {
+    "source_id": "duplicate_lean.2026-2027",
+    "url": "https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download",
+    "edition": "2026-2027",
+    "locator": "ENGR 3407 / PDF pp. 1199–1200",
+    "retrieved_at": "2026-12-18T00:32:11.451936+00:00",
+    "content_hash": "8084ee9a45365513ee7b7eb0612e33118e0acd4a6f04d20a9c16c97bc82ad6ba",
+    "effective_from": "Fall 2026",
+    "effective_until": "Summer 2027",
+    "review_state": "checked",
+    "format": "PDF",
+    "finding": "ENGR 3407 cannot earn credit with IET 3407 or with ISYE 3407. This note does not resolve the older pair.",
+    "exclusions": [
+      [
+        "ENGR 3407",
+        "IET 3407"
+      ],
+      [
+        "ENGR 3407",
+        "ISYE 3407"
+      ]
+    ]
+  },
+  {
+    "source_id": "duplicate_management.2026-2027",
+    "url": "https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download",
+    "edition": "2026-2027",
+    "locator": "MGT 4001 and 4002 / PDF p. 1298",
+    "retrieved_at": "2026-12-18T00:32:11.451936+00:00",
+    "content_hash": "8084ee9a45365513ee7b7eb0612e33118e0acd4a6f04d20a9c16c97bc82ad6ba",
+    "effective_from": "Fall 2026",
+    "effective_until": "Summer 2027",
+    "review_state": "checked",
+    "format": "PDF",
+    "finding": "Neither course can be used with MGT 4160 or 4170. The estimate applies the one-credit rule in §5.6 to each restricted pair. Confirm the retained hours.",
+    "exclusions": [
+      [
+        "MGT 4001",
+        "MGT 4160"
+      ],
+      [
+        "MGT 4001",
+        "MGT 4170"
+      ],
+      [
+        "MGT 4002",
+        "MGT 4160"
+      ],
+      [
+        "MGT 4002",
+        "MGT 4170"
+      ]
+    ]
+  },
+  {
+    "source_id": "duplicate_global.2026-2027",
+    "url": "https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download",
+    "edition": "2026-2027",
+    "locator": "MGT and MKTG 4476 / PDF pp. 1303, 1318",
+    "retrieved_at": "2026-12-18T00:32:11.451936+00:00",
+    "content_hash": "8084ee9a45365513ee7b7eb0612e33118e0acd4a6f04d20a9c16c97bc82ad6ba",
+    "effective_from": "Fall 2026",
+    "effective_until": "Summer 2027",
+    "review_state": "checked",
+    "format": "PDF",
+    "finding": "The entries describe the same course. Use one posting for earned hours and graduation under §5.6.",
+    "exclusions": [
+      [
+        "MGT 4476",
+        "MKTG 4476"
+      ]
+    ]
+  },
+  {
+    "source_id": "cross_lists.2026-2027",
+    "url": "https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download",
+    "edition": "2026-2027",
+    "locator": "Course notes / PDF pp. 757, 776, 980, 1006–1007, 1155, 1399, 1419, 1447, 1566",
+    "retrieved_at": "2026-12-18T00:32:11.451936+00:00",
+    "content_hash": "8084ee9a45365513ee7b7eb0612e33118e0acd4a6f04d20a9c16c97bc82ad6ba",
+    "effective_from": "Fall 2026",
+    "effective_until": "Summer 2027",
+    "review_state": "checked",
+    "format": "PDF",
+    "finding": "Confirm whether cross-listed or possibly shared sections carry the same credit. The WLC 3309 note refers to FL 3309 and ASIA 3309. No automatic equivalence follows.",
+    "review_pairs": [
+      [
+        "BIOL 3720",
+        "ENVS 3720"
+      ],
+      [
+        "ENVS 4200",
+        "GEOG 4200"
+      ],
+      [
+        "NURS 3330",
+        "PH 3330"
+      ],
+      [
+        "BLCK 3510",
+        "ENGL 3510"
+      ],
+      [
+        "HS 3850",
+        "POLS 3850"
+      ],
+      [
+        "WLC 3309",
+        "ASIA 3309"
+      ],
+      [
+        "WLC 3309",
+        "FL 3309"
+      ],
+      [
+        "FL 3309",
+        "ASIA 3309"
+      ]
+    ]
+  },
+  {
+    "source_id": "math_minor.2026-2027",
+    "url": "https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download",
+    "edition": "2026-2027",
+    "locator": "Mathematics minor / PDF pp. 224–226",
+    "retrieved_at": "2026-12-18T00:32:11.451936+00:00",
+    "content_hash": "8084ee9a45365513ee7b7eb0612e33118e0acd4a6f04d20a9c16c97bc82ad6ba",
+    "effective_from": "Fall 2026",
+    "effective_until": "Summer 2027",
+    "review_state": "checked",
+    "format": "PDF",
+    "finding": "The minor lists two credit restrictions. Ask whether they affect a BSCS student before removing hours.",
+    "review_pairs": [
+      [
+        "MATH 2335",
+        "MATH 3261"
+      ],
+      [
+        "MATH 2345",
+        "MATH 2390"
+      ]
+    ]
+  },
+  {
+    "source_id": "older_lean.2022-2023",
+    "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2022-2023-undergrad-catalog.pdf",
+    "edition": "2022-2023",
+    "locator": "IET and ISYE 3407 / PDF pp. 884, 888",
+    "retrieved_at": "2026-12-17T22:30:24.073025+00:00",
+    "content_hash": "3c95ddf73b9eeb8ededab94200515054dce08c7eba4b75ca953ab790f06ecf72",
+    "effective_from": "Fall 2022",
+    "effective_until": "Summer 2023",
+    "review_state": "checked",
+    "format": "PDF",
+    "finding": "The two older entries have matching titles. Check for duplicate credit if both were posted.",
+    "review_pairs": [
+      [
+        "IET 3407",
+        "ISYE 3407"
+      ]
+    ]
+  },
+  {
+    "source_id": "older_management.2022-2023",
+    "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2022-2023-undergrad-catalog.pdf",
+    "edition": "2022-2023",
+    "locator": "MGT 4004 / PDF p. 931",
+    "retrieved_at": "2026-12-17T22:30:24.073025+00:00",
+    "content_hash": "3c95ddf73b9eeb8ededab94200515054dce08c7eba4b75ca953ab790f06ecf72",
+    "effective_from": "Fall 2022",
+    "effective_until": "Summer 2023",
+    "review_state": "checked",
+    "format": "PDF",
+    "finding": "The earlier description restricts use alongside MGT 4120. The 2026–27 description omits that note. Verify the applicable restriction with KSU.",
+    "review_pairs": [
+      [
+        "MGT 4004",
+        "MGT 4120"
+      ]
+    ]
+  },
+  {
+    "source_id": "older_health.2024-2025",
+    "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2024-2025-undergrad-catalog.pdf",
+    "edition": "2024-2025",
+    "locator": "PHE 3330 and NURS 3330 / PDF pp. 1161, 1403",
+    "retrieved_at": "2026-12-17T22:30:20.263951+00:00",
+    "content_hash": "0cbada67be9b1e03bcb26380a4f0e62215c00d7509ae0330882fada7df59ac43",
+    "effective_from": "Fall 2024",
+    "effective_until": "Summer 2025",
+    "review_state": "checked",
+    "format": "PDF",
+    "finding": "Check the earlier PHE cross-listing and the PH prefix in the current catalog before counting both courses.",
+    "review_pairs": [
+      [
+        "NURS 3330",
+        "PHE 3330"
+      ],
+      [
+        "PH 3330",
+        "PHE 3330"
+      ]
+    ]
   }
 ]

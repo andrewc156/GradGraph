@@ -322,10 +322,17 @@ class PolicySource(Source):
     exclusions: list[tuple[CourseCode, CourseCode]] = Field(
         default_factory=list, exclude_if=lambda v: not v
     )
+    review_pairs: list[tuple[CourseCode, CourseCode]] = Field(
+        default_factory=list, exclude_if=lambda v: not v
+    )
     cautions: list[CourseCode] = Field(default_factory=list, exclude_if=lambda v: not v)
 
     @model_validator(mode="after")
     def validate_scope(self) -> Self:
+        if self.review_pairs and (
+            self.review_state != "checked" or any(a == b for a, b in self.review_pairs)
+        ):
+            raise ValueError("A review prompt needs a checked source and distinct courses")
         if self.exclusions or self.cautions:
             if self.edition != CURRENT or self.review_state != "checked":
                 raise ValueError("A credit policy needs reviewed current evidence")

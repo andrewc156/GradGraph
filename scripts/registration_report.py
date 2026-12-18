@@ -103,7 +103,13 @@ def report() -> str:
         raise ValueError(
             "Verify the current distinct-topic entries and their enrollment rules together"
         )
-    credit_pairs = [tuple(sorted(pair)) for s in policy_sources() for pair in s.exclusions]
+    # The registrar's policies also cover posted courses outside the BSCS list.
+    credit_pairs = [
+        tuple(sorted(pair))
+        for s in policy_sources()
+        for pair in s.exclusions
+        if degree.courses.keys() & set(pair)
+    ]
     cautions = [course for s in policy_sources() for course in s.cautions]
     if sorted(credit_pairs) != sorted(tuple(sorted(p)) for p in degree.exclusions) or sorted(
         cautions

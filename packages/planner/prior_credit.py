@@ -7,7 +7,6 @@ from ortools.sat.python import cp_model
 
 from .domain import Domain
 from .enrollment import Predicate, registration_credit
-from .records import term_number
 
 
 @dataclass
@@ -39,13 +38,7 @@ class PriorCredit:
 
     def _count(self, t, institutional):
         data = self.data
-        prior = {data.identity(r): r for r in data.earned}
-        for option in data.options:
-            row = option.row
-            if option.fixed and row.earned and term_number(row.term) < term_number(self.terms[t]):
-                key = data.identity(row)
-                if key not in prior or data.rank(row) > data.rank(prior[key]):
-                    prior[key] = row
+        prior = data.baseline(before=self.terms[t])
 
         def hours(row):
             if not row or (institutional and not row.instruction):
