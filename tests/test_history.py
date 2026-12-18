@@ -236,3 +236,28 @@ def test_rule_renames_do_not_create_prefix_leads_for_unchanged_courses():
         if rule.donor:
             rule.donor = "old." + rule.donor
     assert not any(c.kind == "prefix" for c in difference(previous, catalog(CURRENT)).changes)
+
+
+def test_title_only_leads_are_bidirectional_and_separate_from_number_matches():
+    older, newer = catalog("2017-2018"), catalog("2018-2019")
+    for left, right in [(older, newer), (newer, older)]:
+        changes = difference(left, right).changes
+        titles = {c.before: c.after for c in changes if c.kind == "title"}
+        expected = {"CS 3304": "CS 3305", "CS 3501": "CS 3503"}
+        if left == newer:
+            expected = {v: k for k, v in expected.items()}
+        assert titles == expected
+        assert all("Equivalence unconfirmed" in c.subject for c in changes if c.kind == "title")
+        language = next(c for c in changes if {c.before, c.after} == {"HEBR 1002", "CHIN 1002"})
+        assert language.kind == "prefix"
+        assert all(
+            s in language.subject
+            for s in ("Hebrew", "Chinese", "Shared number only", "unconfirmed")
+        )
+
+
+def test_a_credit_restriction_is_distinct_from_a_title_match():
+    changes = difference(catalog("2017-2018"), catalog("2019-2020")).changes
+    language = next(c for c in changes if c.before == "CHNS 1002" and c.after == "CHIN 1002")
+    assert language.kind == "prefix" and "Credit counts once" in language.subject
+    assert "Check the requirement in each edition" in language.subject

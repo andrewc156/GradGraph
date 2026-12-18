@@ -1380,7 +1380,8 @@
               "rule",
               "candidates",
               "sequence",
-              "prefix"
+              "prefix",
+              "title"
             ],
             "title": "Kind"
           },

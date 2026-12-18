@@ -6,7 +6,7 @@ from typing import Annotated, Literal
 
 from pydantic import AfterValidator, Field, StrictBool
 
-from .catalog import PATHS, YEARS, Branch, Course, Edition, Rule
+from .catalog import PATHS, YEARS, Branch, Course, Edition, Rule, excluded_credit
 from .records import Model, Term, UniqueMap, academic_year, normalize_term, term_number
 
 
@@ -128,6 +128,7 @@ Kind = Literal[
     "candidates",
     "sequence",
     "prefix",
+    "title",
 ]
 
 
@@ -269,7 +270,15 @@ def difference(before: Edition, after: Edition) -> Difference:
         _combinations(after.exclusions),
     )
 
+    removed = before.courses.keys() - after.courses.keys()
+    added = after.courses.keys() - before.courses.keys()
     leads = _prefix_leads(set(before.courses), set(after.courses))
+    leads.update(
+        (left, right)
+        for left in removed
+        for right in added
+        if before.courses[left].title.casefold() == after.courses[right].title.casefold()
+    )
     for code in sorted(before.courses.keys() | after.courses.keys()):
         add("course", code, _course(before.courses.get(code)), _course(after.courses.get(code)))
 
@@ -320,5 +329,16 @@ def difference(before: Edition, after: Edition) -> Difference:
             )
 
     for left_code, right_code in sorted(leads):
-        add("prefix", "Shared number only. Equivalence unconfirmed.", left_code, right_code)
+        old_title = before.courses[left_code].title
+        new_title = after.courses[right_code].title
+        same_number = left_code.split()[1] == right_code.split()[1]
+        if old_title.casefold() == new_title.casefold():
+            subject = f"{old_title} · Same title" + (" and number" if same_number else "")
+        else:
+            subject = f"{old_title} / {new_title} · Shared number only"
+        if any(excluded_credit(edition, left_code, {right_code}) for edition in (before, after)):
+            subject += ". Credit counts once. Check the requirement in each edition."
+        else:
+            subject += ". Equivalence unconfirmed."
+        add("prefix" if same_number else "title", subject, left_code, right_code)
     return Difference(before=before.year, after=after.year, changes=changes)

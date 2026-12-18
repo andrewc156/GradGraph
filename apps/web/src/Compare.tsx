@@ -311,12 +311,17 @@ function Deltas({ changes }: { changes: Schema["Change"][] }) {
         <small>{visible.length} changes</small>
       </div>
       <p>
-        For lists, the left side shows removals and the right side additions.
-        Matching course numbers alone cannot authorize a substitution.
+        For lists, the left side shows removals and the right side additions. A
+        shared number or title alone cannot authorize a substitution.
       </p>
       {visible.map((d, i) => (
         <details key={[d.kind, d.subject, d.rule_id, d.branch, i].join("-")}>
           <summary>
+            {(d.kind === "prefix" || d.kind === "title") && (
+              <strong>
+                {d.before} and {d.after} ·{" "}
+              </strong>
+            )}
             {d.subject} {d.branch && " · " + d.branch} <small>{d.kind}</small>
           </summary>
           <div className="differences">
@@ -496,7 +501,12 @@ export function Compare(props: Props) {
             </label>
           ))}
         </div>
-        {value?.difference && <Deltas changes={value.difference.changes} />}
+        {value?.difference && (
+          <Deltas
+            key={value.difference.before + value.difference.after}
+            changes={value.difference.changes}
+          />
+        )}
       </section>
     </div>
   );

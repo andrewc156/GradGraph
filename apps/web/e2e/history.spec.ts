@@ -184,3 +184,35 @@ test("an imported summer return keeps its exact term and a later event stays out
     page.getByRole("combobox", { name: "Readmission", exact: true }),
   ).toHaveValue("Summer 2026");
 });
+
+test("course comparison identifies titles, numbers and documented credit separately", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New plan" }).click();
+  await page.getByRole("button", { name: "Compare", exact: true }).click();
+  const panel = page.locator("#changes");
+  const from = panel.getByRole("combobox", { name: "From", exact: true });
+  const to = panel.getByRole("combobox", { name: "To", exact: true });
+  const filter = panel.getByRole("combobox", { name: "Show", exact: true });
+  await from.selectOption("2017-2018");
+  await to.selectOption("2018-2019");
+  const oldCode = panel
+    .locator("summary")
+    .filter({ hasText: "CS 3304 and CS 3305" });
+  await expect(oldCode).toContainText("Data Structures");
+  await filter.selectOption("title");
+  await expect(oldCode).toContainText("Equivalence unconfirmed");
+  await expect(panel.locator("summary")).toHaveCount(2);
+  await filter.selectOption("prefix");
+  const language = panel
+    .locator("summary")
+    .filter({ hasText: "HEBR 1002 and CHIN 1002" });
+  await expect(language).toContainText(/Hebrew.*Chinese.*Shared number only/);
+  await to.selectOption("2019-2020");
+  await expect(
+    panel.locator("summary").filter({ hasText: "CHNS 1002 and CHIN 1002" }),
+  ).toContainText("Credit counts once");
+  await expect(filter).toHaveValue("");
+  await expect(page.getByLabel("Catalog on record")).toHaveValue("2026-2027");
+});

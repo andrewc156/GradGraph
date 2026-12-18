@@ -526,7 +526,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "framework" | "group" | "pathway" | "progression" | "exclusions" | "course" | "rule" | "candidates" | "sequence" | "prefix";
+            kind: "framework" | "group" | "pathway" | "progression" | "exclusions" | "course" | "rule" | "candidates" | "sequence" | "prefix" | "title";
             /** Subject */
             subject: string;
             /** Before */

@@ -532,7 +532,9 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 - **SWE 3313 · Introduction to Software Engineering · rule**. — → SWE 3313 · Introduction to Software Engineering · major · required course · 3 hours · minimum grade C
 - **SWE 3313 · Introduction to Software Engineering · candidates**. — → SWE 3313
 - **Major electives · general · candidates**. SWE 3843 → CS 4265, CS 4267, CS 4270, CS 4504, CS 4523, CS 4720
-- **Shared number only. Equivalence unconfirmed. · prefix**. HEBR 1002 → CHIN 1002
+- **Data Structures · Same title. Equivalence unconfirmed. · title**. CS 3304 → CS 3305
+- **Computer Organization and Architecture · Same title. Equivalence unconfirmed. · title**. CS 3501 → CS 3503
+- **Introduction to Hebrew Language and Culture II / Introduction to Chinese Language and Culture II · Shared number only. Equivalence unconfirmed. · prefix**. HEBR 1002 → CHIN 1002
 
 ### 2018-2019 → 2019-2020
 
@@ -637,6 +639,8 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 - **Electives hours · general · group**. 12 → 15
 - **Major electives · general · rule**. Major electives · electives · credits from eligible courses · 12 hours · minimum grade C · 4 courses → Major electives · electives · credits from eligible courses · 15 hours · minimum grade C · at least 9 upper-level CS hours · at most 6 other hours
 - **Major electives · general · candidates**. CGDD 4203, CS 4242, CS 4265, CS 4267, CS 4270, CS 4322, CS 4400, CS 4412, CS 4491, CS 4504, CS 4512, CS 4514, CS 4522, CS 4523, CS 4524, CS 4612, CS 4622, CS 4632, CS 4712, CS 4720, CS 4722, CS 4732 → CSE 4983
+- **Artificial Intelligence · Same title. Equivalence unconfirmed. · title**. CS 4242 → CS 3642
+- **Principles of Microeconomics · Same title. Equivalence unconfirmed. · title**. ECON 2100 → ECON 2106
 
 ### 2020-2021 → 2021-2022
 
@@ -648,7 +652,7 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 - **MATH 2332 · Probability and Data Analysis · candidates**. MATH 2332 → —
 - **STAT 2332 · Probability and Data Analysis · rule**. — → STAT 2332 · Probability and Data Analysis · major · required course · 3 hours · minimum grade C
 - **STAT 2332 · Probability and Data Analysis · candidates**. — → STAT 2332
-- **Shared number only. Equivalence unconfirmed. · prefix**. MATH 2332 → STAT 2332
+- **Probability and Data Analysis · Same title and number. Equivalence unconfirmed. · prefix**. MATH 2332 → STAT 2332
 
 ### 2021-2022 → 2022-2023
 
@@ -674,8 +678,8 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 - **RUSS 1002 · course**. Introduction to Russian Language and Culture II · 3 credits → Elementary Russian II · 3 credits
 - **SPAN 1002 · course**. Introduction to Spanish Language and Culture II · 3 credits → Elementary Spanish II · 3 credits
 - **Area B2 · Institutional option · candidates**. COM 1100, JPN 1002 → COMM 1100, JAPN 1002
-- **Shared number only. Equivalence unconfirmed. · prefix**. COM 1100 → COMM 1100
-- **Shared number only. Equivalence unconfirmed. · prefix**. JPN 1002 → JAPN 1002
+- **Human Communication · Same title and number. Equivalence unconfirmed. · prefix**. COM 1100 → COMM 1100
+- **Introduction to Japanese Language and Culture II / Elementary Japanese II · Shared number only. Equivalence unconfirmed. · prefix**. JPN 1002 → JAPN 1002
 
 ### 2022-2023 → 2023-2024
 
@@ -689,7 +693,7 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 - **Area D1 · Applied mathematics · candidates**. — → MATH 1179
 - **Area B2 · Institutional option · candidates**. AADS 1102 → BLCK 1102
 - **Area C1 · Humanities · candidates**. ENGL 2300 → ENGL 2140
-- **Shared number only. Equivalence unconfirmed. · prefix**. AADS 1102 → BLCK 1102
+- **Issues in African and African Diaspora Studies / Issues in Black Studies · Shared number only. Equivalence unconfirmed. · prefix**. AADS 1102 → BLCK 1102
 
 ### 2023-2024 → 2024-2025
 
@@ -712,9 +716,9 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 - **S · Social sciences · rule**. Area E4 · Social sciences · core · choose one · 3 hours · minimum grade D → S · Social sciences · core · choose one · 3 hours · minimum grade D
 - **P · U.S. history · rule**. Area E2 · U.S. history · core · choose one · 3 hours · minimum grade D → P · U.S. history · core · choose one · 3 hours · minimum grade D
 - **S · World history · rule**. Area E3 · World history · core · choose one · 3 hours · minimum grade D → S · World history · core · choose one · 3 hours · minimum grade D
-- **Shared number only. Equivalence unconfirmed. · prefix**. FL 1002 → HEBR 1002
-- **Shared number only. Equivalence unconfirmed. · prefix**. FL 1002 → WLC 1002
-- **Shared number only. Equivalence unconfirmed. · prefix**. PERS 2700 → ISD 2700
+- **Elementary Foreign Language II / Elementary Hebrew II · Shared number only. Equivalence unconfirmed. · prefix**. FL 1002 → HEBR 1002
+- **Elementary Foreign Language II / Elementary World Language and Culture II · Shared number only. Equivalence unconfirmed. · prefix**. FL 1002 → WLC 1002
+- **Perspectives on the World of Work · Same title and number. Equivalence unconfirmed. · prefix**. PERS 2700 → ISD 2700
 
 ### 2024-2025 → 2025-2026
 
@@ -763,8 +767,9 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 - **CS 4742 · Natural Language Processing · ai · rule**. CS 4742 · Natural Language Processing · electives · required course · 3 hours · minimum grade C → —
 - **CS 4742 · Natural Language Processing · ai · candidates**. CS 4742 → —
 - **Concentration elective · ai · candidates**. CS 4277 → AI 4277
-- **Shared number only. Equivalence unconfirmed. · prefix**. CS 3642 → AI 3642
-- **Shared number only. Equivalence unconfirmed. · prefix**. CS 4267 → AI 4267
-- **Shared number only. Equivalence unconfirmed. · prefix**. CS 4277 → AI 4277
-- **Shared number only. Equivalence unconfirmed. · prefix**. CS 4732 → AI 4732
-- **Shared number only. Equivalence unconfirmed. · prefix**. CS 4742 → AI 4742
+- **Artificial Intelligence · Same title and number. Equivalence unconfirmed. · prefix**. CS 3642 → AI 3642
+- **Machine Learning · Same title and number. Equivalence unconfirmed. · prefix**. CS 4267 → AI 4267
+- **Deep Learning · Same title and number. Equivalence unconfirmed. · prefix**. CS 4277 → AI 4277
+- **Machine Vision · Same title and number. Equivalence unconfirmed. · prefix**. CS 4732 → AI 4732
+- **Natural Language Processing · Same title and number. Equivalence unconfirmed. · prefix**. CS 4742 → AI 4742
+- **Science, Society, and the Environment I · Same title. Equivalence unconfirmed. · title**. SCI 1101 → SCI 1101K

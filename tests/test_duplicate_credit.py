@@ -156,3 +156,32 @@ def test_unresolved_credit_warning_survives_planning_and_replay():
 def test_an_hours_decision_cannot_include_an_unmodeled_limit(extra):
     with pytest.raises(ValidationError):
         decision(**extra)
+
+
+@pytest.mark.parametrize(
+    "left,right,left_hours,right_hours",
+    [
+        ("CS 3304", "CS 3305", 4, 3),
+        ("CS 3501", "CS 3503", 4, 3),
+        ("CS 4242", "CS 3642", 3, 3),
+        ("CS 4242", "AI 3642", 3, 3),
+        ("ECON 2100", "ECON 2106", 3, 3),
+        ("PERS 2700", "ISD 2700", 3, 3),
+        ("SCI 1101", "SCI 1101K", 4, 4),
+    ],
+)
+def test_identical_titles_leave_an_advising_question_until_a_duplicate_decision(
+    left, right, left_hours, right_hours
+):
+    record = passing_record(CURRENT)
+    record.attempts = [
+        Attempt(id="old", course=left, credits=left_hours, term="Fall 2017", grade="B"),
+        Attempt(id="new", course=right, credits=right_hours, term="Fall 2027", grade="A"),
+    ]
+    pending = audit(record).posted
+    assert pending.validated and pending.earned == left_hours + right_hours
+    assert any(left in note and right in note and "duplicate" in note for note in pending.review)
+    record.approvals = [decision(right, left)]
+    resolved = audit(record).posted
+    assert resolved.validated and resolved.earned == right_hours
+    assert not any("Do " in note and left in note and right in note for note in resolved.review)
