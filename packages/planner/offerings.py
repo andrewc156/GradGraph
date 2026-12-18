@@ -48,12 +48,7 @@ def availability(course: str, term: str, snapshot: SectionSnapshot | None = None
     subject = course.split()[0]
     if snapshot is not None:
         sections = [s for s in snapshot.sections if s.course == course and s.term == term]
-        coverage = {
-            c.course: c.complete
-            for c in snapshot.coverage
-            if c.term == term and c.subject == subject
-        }
-        complete = coverage.get(course, coverage.get(None))
+        complete = snapshot.complete_for(course, term)
         if sections or complete is not None:
             formats = list(dict.fromkeys(s.delivery for s in sections if s.status != "canceled"))
             if formats:

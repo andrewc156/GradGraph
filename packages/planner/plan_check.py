@@ -10,7 +10,14 @@ from .catalog import catalog
 from .credits import unsupported_hours
 from .directory import directed_study
 from .domain import registration
-from .enrollment import FIRST_TERM, PAST_REGISTRATION, enrollment_check, permitted, section_approval
+from .enrollment import (
+    FIRST_TERM,
+    PAST_REGISTRATION,
+    enrollment_check,
+    meets_grade,
+    permitted,
+    section_approval,
+)
 from .gpa import PENDING
 from .outcome import PlanResult
 from .planning_data import (
@@ -114,6 +121,38 @@ def _degree_support(req, projected, progress) -> set[str]:
     return sources
 
 
+def _linked_reasons(req, projected, assignments):
+    """A selected CRN can be the only reason another component is needed."""
+    if not req.snapshot:
+        return
+    listings = {(s.term, s.crn): s for s in req.snapshot.sections if s.links}
+    selected = {p.attempt.id: p.crn for p in assignments}
+    for item in assignments:
+        row = item.attempt
+        section = listings.get((row.term, item.crn))
+        if not section or permitted(
+            req.record.approvals,
+            "pairing",
+            row.course,
+            row.term,
+            row.topic,
+            item.enrollment.rule_id,
+        ):
+            continue
+        for course, allowed in section.links.items():
+            eligible = [
+                other.id
+                for other in projected.attempts
+                if other.course == course
+                and (
+                    (other.term == row.term and selected.get(other.id) in allowed)
+                    or (term_number(other.term) < term_number(row.term) and meets_grade(other, "C"))
+                )
+            ]
+            if len(eligible) == 1:
+                yield eligible[0], row
+
+
 def extra_reasons(req, projected, assignments, progress, loads):
     """Build an independent chain of necessity from each unallocated attempt to a goal."""
     degree = catalog(req.record.year)
@@ -138,6 +177,8 @@ def extra_reasons(req, projected, assignments, progress, loads):
     # The solver may be stopped after its first valid solution. Each extra must still
     # have a real effect if removed, even when a second prerequisite route is valid.
     dependents = defaultdict(list)
+    for source, target in _linked_reasons(req, projected, assignments):
+        dependents[source].append((target.id, "Linked section for " + target.course))
     for row in future:
         if row.id in reasons:
             continue

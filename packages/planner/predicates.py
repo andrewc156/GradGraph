@@ -60,16 +60,20 @@ class EnrollmentModel:
                     self.credit.require(t, option.entry.rule, active)
                     continue
                 condition = self.compile(option, t, option.entry.rule)
-                model.add(active <= condition.valid)
-                for source, without in condition.without.items():
-                    if isinstance(without, int) and without:
-                        continue
-                    required = model.new_bool_var("needed_predecessor")
-                    model.add(required <= active)
-                    model.add(required + without <= 1)
-                    model.add(self.rank[source] > self.rank[target]).only_enforce_if(required)
-                    self.support[source].append(required)
+                self.require(target, active, condition)
         for source, required in self.credit.support():
+            self.support[source].append(required)
+
+    def require(self, target: str, active: cp_model.IntVar, condition: Condition):
+        """Support a course only if losing it breaks this active enrollment or section."""
+        self.model.add(active <= condition.valid)
+        for source, without in condition.without.items():
+            if isinstance(without, int) and without:
+                continue
+            required = self.model.new_bool_var("needed_predecessor")
+            self.model.add(required <= active)
+            self.model.add(required + without <= 1)
+            self.model.add(self.rank[source] > self.rank[target]).only_enforce_if(required)
             self.support[source].append(required)
 
     def gate(self, values, *, any_of: bool) -> Truth:

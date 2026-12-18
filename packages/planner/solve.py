@@ -272,14 +272,27 @@ def _repairs(req: PlanRequest, stop: float):
 
 
 def _missing_schedule(req, data, instance, stop):
-    if not instance.sections.unavailable:
+    links = instance.sections.missing_links
+    if not instance.sections.unavailable and not links:
         return False
     # This diagnostic relaxation cannot supply a recommendation or a suggested repair.
     if stop - perf_counter() < 0.1:
         return True
+    snapshot = req.snapshot
+    if links:
+        sections = []
+        for section in snapshot.sections:
+            kept = {
+                course: crns
+                for course, crns in section.links.items()
+                if (section.term, section.course, section.crn, course) not in links
+            }
+            sections.append(section.model_copy(update={"links": kept}))
+        snapshot = snapshot.model_copy(update={"sections": sections})
     trial = req.model_copy(
         update={
-            "settings": req.settings.model_copy(update={"strict_terms": [], "allow_unknown": True})
+            "snapshot": snapshot,
+            "settings": req.settings.model_copy(update={"strict_terms": [], "allow_unknown": True}),
         }
     )
     _, result = _search(trial, data, min(stop, perf_counter() + 0.8))
@@ -303,6 +316,11 @@ def _failure(req, data, instance, status, repairs, stop):
             if data.gaps or partial:
                 status = "incomplete"
                 if partial:
+                    for term, code, crn, other in sorted(instance.sections.missing_links)[:5]:
+                        limits.append(
+                            f"{code} section {crn} in {term} links to {other}. "
+                            "A linked CRN is missing from this partial schedule."
+                        )
                     limits.append(
                         "Some terms require sections or offering evidence that is missing. Import a fuller schedule."
                     )

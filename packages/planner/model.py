@@ -153,7 +153,7 @@ class PlanningModel:
 
         add_prior_gpa(model, req, data, self.placements)
         self.enrollment = EnrollmentModel(model, req, data, self.placements)
-        self.sections = SectionModel(model, req, data, self.placements, self.assumption)
+        self.sections = SectionModel(model, req, data, self.enrollment, self.assumption)
         self._credits(terms[end - 1] if end else req.record.as_of)
         self._objectives()
 

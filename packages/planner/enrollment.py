@@ -265,6 +265,22 @@ def section_approval(approvals: list[Approval], section: Section | None, rule: s
     return None
 
 
+def section_obstacle(
+    section: Section, approvals: list[Approval], rule: str, *, strict: bool, waitlist: bool
+) -> str | None:
+    if section.status in {"full", "closed", "canceled"}:
+        return f"is {section.status}"
+    if section.status == "waitlisted" and not waitlist:
+        return "is waitlisted and the plan excludes waitlists"
+    if strict and (section.status != "open" or not section.timing_known):
+        return "needs a confirmed open seat and verified timing"
+    if (section.permission or section.status == "permission") and section_approval(
+        approvals, section, rule
+    ) is None:
+        return "needs section permission"
+    return None
+
+
 def prerequisite_routes(
     leaf: Predicate,
     entry: Registration,

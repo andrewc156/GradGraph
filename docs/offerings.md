@@ -51,6 +51,12 @@ unrecognized fields, unsafe labels and invalid dates or times.
   inclusive `first` and `last` dates, and any `exceptions`. Mark unscheduled required components with `arranged`.
   Use `links` to map another course to its compatible CRNs.
 
+## Check a linked section
+
+If lecture A links to lab B, an open lab C cannot satisfy that link. Include each compatible CRN in the list. The planner checks the companion's own status, meetings, credit load and prerequisites. It can use an earlier passing component or a documented pairing exception. The Week view shows selected sections. Use **Why not** to check a blocked link.
+
+A required lab can raise the term load even if the degree has no space left for its credit. A pair of links alone cannot justify adding two unnecessary courses. A missing compatible CRN in a partial file leaves a question for the registrar. [Linked section tests](../tests/test_section_components.py) cover these cases.
+
 ## Read the calendar
 
 A day follows the New York calendar, even where short sessions from different terms overlap. The Week view labels events from a neighboring term. Calendar export includes each occurrence once. The planner orders all classes, fixed work and proposed shifts on each shared day. A meeting ending at 10 a.m. leaves 30 minutes before a 10:30 a.m. commitment. A live online class in that interval splits the time available for travel.

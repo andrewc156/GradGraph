@@ -5,8 +5,9 @@ from collections import defaultdict
 from ortools.sat.python import cp_model
 
 from .domain import Domain, Option
-from .enrollment import PAIRS, advising_caution, meets_grade, permitted
+from .enrollment import PAIRS, advising_caution, meets_grade, permitted, section_obstacle
 from .planning_data import offering
+from .predicates import Condition, EnrollmentModel
 from .scenario import PlanRequest
 from .schedule import Section
 from .timetable import TermSchedule, add_timetables
@@ -15,21 +16,12 @@ from .timetable import TermSchedule, add_timetables
 def can_select(req: PlanRequest, section: Section, option: Option) -> bool:
     prefs = req.settings
     row = option.row
-    strict = section.term in prefs.strict_terms
-    if section.status in {"closed", "canceled", "full"}:
-        return False
-    if strict and (section.status != "open" or not section.timing_known):
-        return False
-    if section.status == "waitlisted" and not prefs.waitlist:
-        return False
-    if (section.permission or section.status == "permission") and not permitted(
+    if section_obstacle(
+        section,
         req.record.approvals,
-        "permission",
-        option.code,
-        section.term,
-        row.topic,
         option.entry.id,
-        crn=section.crn,
+        strict=section.term in prefs.strict_terms,
+        waitlist=prefs.waitlist,
     ):
         return False
     if section.credits is not None and section.credits != row.credits:
@@ -39,9 +31,15 @@ def can_select(req: PlanRequest, section: Section, option: Option) -> bool:
 
 class SectionModel:
     def __init__(
-        self, model: cp_model.CpModel, request: PlanRequest, data: Domain, placements, assumption
+        self,
+        model: cp_model.CpModel,
+        request: PlanRequest,
+        data: Domain,
+        enrollment: EnrollmentModel,
+        assumption,
     ):
         prefs = request.settings
+        placements = enrollment.placements
         sections = defaultdict(list)
         if request.snapshot:
             for s in request.snapshot.sections:
@@ -52,9 +50,11 @@ class SectionModel:
         self.uncertain = []
         schedules = []
         self.unavailable = set()
+        self.missing_links = set()
         blocked_start = assumption("Hard start-time limit") if prefs.hard_start else None
         for i, term in enumerate(prefs.calendar):
             slots = []
+            owner = {}
             components = defaultdict(list)
             for option in data.options:
                 code, row = option.code, option.row
@@ -106,6 +106,7 @@ class SectionModel:
                         continue
                     decision = model.new_bool_var(f"section_{term}_{section.crn}")
                     available.append(decision)
+                    owner[decision.index] = row.id
                     if clear and (section.status != "open" or not section.timing_known):
                         self.uncertain.append(decision)
                     components[code].append((section, decision))
@@ -166,15 +167,23 @@ class SectionModel:
                         a.course == course and meets_grade(a, "C") for a in data.earlier
                     ):
                         continue
-                    linked = [flag for other, flag in components[course] if other.crn in allowed]
+                    imported = {other.crn for other in sections[term, course]}
+                    if set(allowed) - imported and not request.snapshot.complete_for(course, term):
+                        self.missing_links.add((term, s.course, s.crn, course))
+                    linked = [
+                        Condition(flag, {owner[flag.index]: 0})
+                        for other, flag in components[course]
+                        if other.crn in allowed
+                    ]
                     passed = [
-                        x
-                        for opt in data.options
-                        if opt.code == course and meets_grade(opt.row, "C")
+                        Condition(x, {opt.row.id: 0})
+                        for opt in enrollment.by_code[course]
+                        if meets_grade(opt.row, "C")
                         for j, x in placements[opt.row.id].items()
                         if j < i
                     ]
-                    model.add(v <= sum(linked + passed))
+                    condition = enrollment.group(linked + passed, any_of=True)
+                    enrollment.require(owner[v.index], v, condition)
                 if s.course in PAIRS and not s.course.endswith("L"):
                     for lab, w in components[PAIRS[s.course]]:
                         if {lab.status, s.status} == {"open", "waitlisted"}:

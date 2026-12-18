@@ -9,7 +9,7 @@ from pydantic import Field, model_validator
 from .alternatives import PlanDelta, plan_delta
 from .catalog import catalog
 from .domain import registration
-from .enrollment import Evidence, enrollment_check, permitted
+from .enrollment import PAIRS, Evidence, enrollment_check, meets_grade, permitted, section_obstacle
 from .outcome import PlanResult, Status
 from .planning_data import attempts_so_far, offering, projected_record
 from .records import CourseCode, Model, Term, term_number
@@ -149,6 +149,7 @@ def _section_issues(request, base, report, entry, current):
             return [f"Locked section {lock} is missing from this schedule."]
         return ["This term requires an open section with verified timing."] if strict else []
 
+    rows = projected_record(request, [p.attempt for p in base.assignments]).attempts
     fixed = [job.meeting for job in prefs.fixed]
     movable = []
     for week in base.weeks:
@@ -163,27 +164,70 @@ def _section_issues(request, base, report, entry, current):
     def time(minutes):
         return f"{minutes // 60:02d}:{minutes % 60:02d}"
 
-    def reason(s):
-        if s.status in {"full", "closed", "canceled"}:
-            return f"is {s.status}"
-        if s.status == "waitlisted" and not prefs.waitlist:
-            return "is waitlisted and the plan excludes waitlists"
-        if strict and (s.status != "open" or not s.timing_known):
-            return "needs a confirmed open seat and verified timing"
-        if (s.permission or s.status == "permission") and not permitted(
+    def obstacle(section, rule):
+        return section_obstacle(
+            section,
             request.record.approvals,
-            "permission",
-            course,
-            term,
-            s.topic,
-            entry.id if entry else "",
-            crn=s.crn,
-        ):
-            return "needs section permission"
+            rule.id if rule else "",
+            strict=strict,
+            waitlist=prefs.waitlist,
+        )
+
+    def link_issue(s, other, allowed):
+        lock = prefs.section_locks.get(other) if prefs.pins.get(other) == term else None
+        if lock and lock not in allowed:
+            return f"does not accept the locked {other} section {lock}"
+        crns = {lock} if lock else set(allowed)
+        candidates = [
+            c
+            for c in request.snapshot.sections
+            if c.term == term and c.course == other and c.crn in crns
+        ]
+        rule = registration(other, catalog(request.record.year))
+        blocked = []
+        for candidate in candidates:
+            why = obstacle(candidate, rule)
+            if (
+                not why
+                and PAIRS.get(other) == course
+                and {s.status, candidate.status} == {"open", "waitlisted"}
+            ):
+                why = "would mix an open seat with a waitlist"
+            if not why:
+                return None
+            blocked.append(f"{candidate.crn} {why}")
+        if len(candidates) != len(crns) and not request.snapshot.complete_for(other, term):
+            return f"needs a linked {other} section missing from this partial listing"
+        if not blocked:
+            return f"has no linked {other} in this schedule"
+        sample = ", ".join(blocked[:3])
+        extra = f" and {len(blocked) - 3} more" if len(blocked) > 3 else ""
+        return f"needs a linked {other} section ({sample}{extra})"
+
+    def reason(s):
+        if why := obstacle(s, entry):
+            return why
         if current and current.topic.casefold() != s.topic.casefold():
             return "has a different topic from the planned attempt"
         if s.credits and entry and s.credits not in [entry.credits, *entry.variable]:
             return "has an unsupported credit value"
+        for other, allowed in s.links.items():
+            if permitted(
+                request.record.approvals,
+                "pairing",
+                course,
+                term,
+                s.topic,
+                entry.id if entry else "",
+            ) or any(
+                r.course == other
+                and term_number(r.term) < term_number(term)
+                and meets_grade(r, "C")
+                for r in rows
+            ):
+                continue
+            if why := link_issue(s, other, allowed):
+                return why
         if prefs.hard_start and s.meetings:
             first = min(m.start for m in s.meetings)
             if first < prefs.earliest_start:
@@ -203,11 +247,11 @@ def _section_issues(request, base, report, entry, current):
 
     issues = []
     for section in sections:
-        obstacle = reason(section)
-        if not obstacle:
+        why = reason(section)
+        if not why:
             return []
         if len(issues) < 6:
-            issues.append(f"Section {section.crn} {obstacle}.")
+            issues.append(f"Section {section.crn} {why}.")
     if len(sections) > len(issues):
         issues.append(f"{len(sections) - len(issues)} other listed sections also have conflicts.")
     if not report.offering.complete and not lock:

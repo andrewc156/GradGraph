@@ -116,6 +116,14 @@ class SectionSnapshot(Model):
     coverage: list[Coverage] = Field(default_factory=list, max_length=500)
     synthetic: bool = False
 
+    def complete_for(self, course: str, term: str) -> bool | None:
+        """An explicit course scope overrides its subject. None means no declaration."""
+        subject = course.split()[0]
+        coverage = {
+            c.course: c.complete for c in self.coverage if c.term == term and c.subject == subject
+        }
+        return coverage.get(course, coverage.get(None))
+
     @model_validator(mode="after")
     def consistent(self) -> Self:
         if len({(s.term, s.crn) for s in self.sections}) != len(self.sections):
