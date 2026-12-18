@@ -195,7 +195,7 @@ def test_the_two_queues_cover_every_edition_semester_and_registration_control():
 
 
 def test_resume_after_three_second_worker_respects_old_reservation_and_response_time(
-    tmp_path, clock
+    tmp_path, clock, capsys
 ):
     log = tmp_path / ".owl-requests.jsonl"
     legacy = {"start": clock.now, "next": clock.now + 3, "status": 200, "url": "prior"}
@@ -217,6 +217,9 @@ def test_resume_after_three_second_worker_respects_old_reservation_and_response_
     assert events[0] == legacy
     assert all(e["interval"] == 0.5 and e["next"] == e["finished"] + 0.5 for e in events[1:])
     owl.check_cache(tmp_path, requests)
+    summary = capsys.readouterr().out
+    assert "3 recorded attempts. Shared minimum 0.5s." in summary
+    assert "Measured waits after a response · 1. Shortest wait 0.5000s." in summary
     # Reject a log that reserves a half-second from send instead of completion.
     events[-1]["next"] = events[-1]["start"] + 0.5
     log.write_text("".join(json.dumps(e) + "\n" for e in events))

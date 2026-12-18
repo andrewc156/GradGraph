@@ -212,9 +212,12 @@ def check_cache(folder: Path, todo: list[tuple[str, str]]):
     for previous, current in pairwise(events):
         if not current["start"] >= previous["next"]:
             raise ValueError("A request started before the shared deadline")
-    gaps = [cur["start"] - prev["start"] for prev, cur in pairwise(events)]
-    if gaps:
-        print(f"{len(events)} recorded attempts. Shortest start interval {min(gaps):.3f}s.")
+    waits = [
+        cur["start"] - prev["finished"] for prev, cur in pairwise(events) if "finished" in prev
+    ]
+    print(f"{len(events)} recorded attempts. Shared minimum {minimum_interval(folder):g}s.")
+    if waits:
+        print(f"Measured waits after a response · {len(waits)}. Shortest wait {min(waits):.4f}s.")
     blanks = 0
     for code, course in todo:
         raw, _, _ = read_detail(folder, code, course)
