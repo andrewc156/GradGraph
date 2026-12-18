@@ -1844,6 +1844,11 @@ export interface components {
         };
         /** ReviewLead */
         ReviewLead: {
+            /**
+             * Trigger
+             * @enum {string}
+             */
+            trigger?: "unmet" | "applied";
             /** Courses */
             courses: string[];
             /** Rule */

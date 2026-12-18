@@ -75,7 +75,11 @@ def _trace(progress: Progress, req: AuditRequest, edition: Edition):
     if progress.state not in ("unmet", "review"):
         return
     for lead in edition.review_leads:
-        if lead.rule == rule.id and any(a.course in lead.courses for a in req.attempts):
+        if (
+            lead.trigger == "unmet"
+            and lead.rule == rule.id
+            and any(a.course in lead.courses for a in req.attempts)
+        ):
             progress.state = "review"
             progress.issues.append(lead.question)
     for a in req.attempts:
@@ -187,6 +191,14 @@ def explain_credit(
         item = original.model_copy(update={"state": state, "issues": []})
         annotated.append(item)
         _trace(item, req, degree)
+        for lead in degree.review_leads:
+            if (
+                lead.trigger == "applied"
+                and lead.rule == item.rule.id
+                and any(a.applied_as in lead.courses for a in item.evidence)
+            ):
+                item.issues.append(lead.question)
+                review.append(lead.question)
         if item.state in ("unmet", "review"):
             for row in rows:
                 if row.id in questions and item.rule.accepts(row.course):

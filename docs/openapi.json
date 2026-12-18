@@ -5446,6 +5446,14 @@
       },
       "ReviewLead": {
         "properties": {
+          "trigger": {
+            "type": "string",
+            "enum": [
+              "unmet",
+              "applied"
+            ],
+            "title": "Trigger"
+          },
           "courses": {
             "items": {
               "type": "string"

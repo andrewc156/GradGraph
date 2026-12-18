@@ -91,7 +91,7 @@ def test_original_edition_anchors(year):
     assert ("major.CS3305L" in rules) is ("2018" <= year < "2020")
     assert ("additional.choice" in rules) is (year < "2020")
     assert bool(degree.progression) is ("2018" <= year < "2026")
-    if "2018" <= year < "2021":
+    if "2018" <= year < "2020":
         assert rules["core.math"].courses == ["MATH 1113"]
         assert rules["core.applied"].courses == ["MATH 1190"]
 
@@ -305,3 +305,40 @@ def test_bscs_can_narrow_a_general_stem_physics_sequence_without_losing_the_fiel
         if not expected:
             assert area.state == "review"
             assert any("PHYS 2211" in issue and "Area D" in issue for issue in area.issues)
+
+
+def test_online_2020_math_minimums_allow_higher_placements_without_reusing_calculus():
+    record = passing_record("2020-2021")
+    baseline = audit(record).posted
+    assert baseline.applied == 120 and not baseline.review
+    record.allocation_pins = {"MATH1190": "core.math", "MATH2202": "core.applied"}
+    result = audit(record)
+    view = result.posted
+    assert view.validated and not view.complete
+    assert (view.earned, view.applied) == (120, 116)
+    slots = {p.rule.id: p for p in view.progress}
+    for name, code, hours in (
+        ("core.math", "MATH 1190", 3),
+        ("core.applied", "MATH 2202", 3),
+        ("carry.applied", "MATH 2202", 1),
+    ):
+        assert [(a.course, a.hours) for a in slots[name].evidence] == [(code, hours)]
+    assert slots["field.MATH2202"].missing == 4
+    assert len(view.review) == 2
+    for key in ("core.math", "core.applied"):
+        slot = slots[key]
+        assert slot.state == "met" and slot.rule.program_source_id == "live.2020-2021"
+        assert len(slot.issues) == 1 and slot.issues[0] in view.review
+        assert "BSCS PDF" in slot.issues[0]
+    assert any(
+        s.source_id == "live.2020-2021" and s.review_state == "conflict" and "poid=5943" in s.url
+        for s in result.sources
+    )
+    serialized = view.model_dump(mode="json")
+    assert not check_audit(record, serialized)
+    serialized["review"] = []
+    assert check_audit(record, serialized)
+
+    record.allocation_pins.pop("MATH1190")
+    d1_only = audit(record).posted
+    assert d1_only.review == slots["core.applied"].issues

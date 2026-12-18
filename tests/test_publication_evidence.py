@@ -12,6 +12,7 @@ from scripts.publication_evidence import (
     content,
     early_major_requirements,
     general_education,
+    higher_math,
     program,
     review,
     sequence_list,
@@ -306,3 +307,25 @@ def test_stem_list_and_exclusions_apply_to_lecture_lab_combinations(year):
     facts.exclusions.remove(["PHYS 1111L", "PHYS 2211L"])
     with pytest.raises(ValueError, match="physics exclusions"):
         stem_pairs([listing], facts)
+
+
+@pytest.mark.parametrize(
+    "year,minimum",
+    [("2020-2021", "1190"), ("2021-2022", "1190"), ("2022-2023", "1190"), ("2023-2024", "1179")],
+)
+def test_program_math_floor_in_each_area_needs_its_own_language(year, minimum):
+    facts = edition(year)
+    line = f"Science Majors must take MATH 1113 or higher in Area A2 and MATH {minimum} or higher in Area D1 ."
+    assert higher_math([line], facts) == 2
+    for different in (
+        line.replace(" or higher in Area A2", " in Area A2"),
+        line.replace(" or higher in Area D1", " in Area D1"),
+        line.replace(minimum, "1179" if minimum == "1190" else "1190"),
+        line.replace("must", "should"),
+        line.replace("and", "or"),
+    ):
+        with pytest.raises(ValueError):
+            higher_math([different], facts)
+    facts.core["math"].append("MATH 2202")
+    with pytest.raises(ValueError, match="A2"):
+        higher_math([line], facts)

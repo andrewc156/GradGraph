@@ -158,6 +158,26 @@ def early_major_requirements(blocks: dict[str, list[str]], facts: Facts) -> dict
     return {"math requirements": 2, "science sequences": grouped_sequences(lines, facts)}
 
 
+def higher_math(lines: list[str], facts: Facts) -> int:
+    """Check the two BSCS floors against the choices in their own areas."""
+    math = [s for s in lines if "in Area A2" in s or "in Area D1" in s]
+    if len(math) != 1:
+        raise ValueError("Review the BSCS math requirements")
+    minimum = re.fullmatch(
+        r"Science Majors must take MATH 1113 or higher in Area A2 and "
+        r"MATH (1190|1179) or higher in Area D1 *\.",
+        math[0],
+    )
+    if not minimum:
+        raise ValueError("Check whether the BSCS program permits higher math in A2 and D1")
+    applied = ["MATH 1190", "MATH 2202"]
+    if minimum[1] == "1179":
+        applied.append("MATH 1179")
+    compare("A2", {"MATH 1113", "MATH 1190"}, facts.core["math"])
+    compare("D1", set(applied), facts.core["applied"])
+    return 2
+
+
 def program(lines: list[str], facts: Facts) -> dict[str, int]:
     """Check courses within their actual slots, including every concentration option."""
     if not TITLE.fullmatch(lines[0]):
@@ -191,6 +211,15 @@ def program(lines: list[str], facts: Facts) -> dict[str, int]:
         counts["science sequences"] = sequence_list(blocks["general education"], facts)
     if facts.year in ("2018-2019", "2019-2020"):
         counts.update(early_major_requirements(blocks, facts))
+    if facts.year == "2020-2021":
+        general = blocks["general education"]
+        counts["math requirements"] = higher_math(general, facts)
+        if (
+            "must take two four-hour laboratory sciences in Area D2. Students must choose"
+            not in " ".join(general)
+        ):
+            raise ValueError("Review the BSCS lab science requirement")
+        counts["science major pairs"] = stem_pairs(general, facts)
     if codes(blocks["free"]):
         raise ValueError("Review a named free elective")
     free = " ".join(blocks["free"])
@@ -320,7 +349,7 @@ def general_education(lines: list[str], facts: Facts) -> dict[str, int]:
         restricted = facts.year < "2025" and key in {"math", "applied"}
         counts[key] = compare(key, printed, choices, subset=restricted)
     labs = blocks["science"]
-    if facts.year == "2019-2020":
+    if facts.year in ("2019-2020", "2020-2021"):
         counts["science major pairs"] = stem_pairs(labs, facts)
     if facts.year < "2025":
         counts["science"] = compare(

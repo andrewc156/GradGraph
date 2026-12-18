@@ -179,6 +179,9 @@ class Course(Model):
 
 
 class ReviewLead(Model):
+    trigger: Literal["unmet", "applied"] = Field(
+        default_factory=lambda: "unmet", exclude_if=lambda value: value == "unmet"
+    )
     courses: list[CourseCode] = Field(min_length=1)
     rule: Identifier
     source_id: Identifier
@@ -311,6 +314,12 @@ class Edition(Model):
         for lead in self.review_leads:
             if lead.rule not in rule_ids or lead.source_id not in source_ids:
                 raise ValueError("Review question needs a valid rule and source")
+            if lead.trigger == "applied" and not any(
+                r.id == lead.rule and set(lead.courses) <= r.candidates
+                for path in self.pathways
+                for r in self.requirements(path)
+            ):
+                raise ValueError("An applied credit question must name eligible courses")
         if self.year not in YEARS or "general" not in self.pathways:
             raise ValueError("Unrecognized BSCS edition")
         if self.cautions.keys() - self.courses.keys():

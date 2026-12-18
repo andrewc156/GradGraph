@@ -1049,3 +1049,41 @@ test("CS 3410 shows the 2019 registration conflict without changing the catalog"
   await page.getByRole("button", { name: "Record", exact: true }).click();
   await expect(page.getByLabel("Catalog on record")).toHaveValue("2019-2020");
 });
+
+test("a higher 2020 math allocation flags the source disagreement only while used", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New plan" }).click();
+  await page.getByRole("button", { name: "Load 120-credit example" }).click();
+  await expect(page.getByText("120 / 120 applied")).toBeVisible();
+  await page.getByLabel("Catalog on record").selectOption("2020-2021");
+  const record = page.getByRole("button", { name: "Record", exact: true });
+  const audit = page.getByRole("button", { name: "Audit", exact: true });
+  const pins = page.locator(".approvals");
+  await pins.locator("summary").first().click();
+  await expect(pins).toContainText("Degree pins · 2020-2021");
+  const course = pins.getByRole("combobox", { name: "Course attempt" });
+  const calculus = course.locator("option").filter({ hasText: "MATH 1190" });
+  await course.selectOption({ label: await calculus.innerText() });
+  await pins.getByLabel("Apply to requirement").selectOption("core.math");
+  await pins.getByRole("button", { name: "Set or replace pin" }).click();
+  const remove = pins.getByRole("button", { name: /Unpin MATH 1190/ });
+  await expect(remove).toBeVisible();
+  await audit.click();
+  const a2 = page
+    .locator("details.requirement")
+    .filter({ hasText: "Area A2 ·" });
+  const question = "Does MATH 1190 count in A2 for 2020–21?";
+  await expect(a2).toContainText(question);
+  await a2.locator("summary").first().click();
+  await expect(
+    a2.getByRole("link", { name: "2020-2021 BSCS requirements" }),
+  ).toHaveAttribute("href", /catoid=51&poid=5943/);
+  await record.click();
+  await pins.locator("summary").first().click();
+  await remove.click();
+  await audit.click();
+  await expect(a2).toContainText("MATH 1113");
+  await expect(a2).not.toContainText(question);
+});

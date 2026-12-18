@@ -286,7 +286,7 @@ The [wider credit index](../data/sources/course_hours/2019-2020.csv) covers 2,84
 
 ## 2020-2021
 
-Revision [d19a23aee447345e](../data/sources/editions/2020-2021.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [14fa777f9ae37003](../data/sources/editions/2020-2021.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 119 of 119 named courses. [Dated entries and page numbers](../data/sources/editions/2020-2021.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -297,9 +297,13 @@ The [wider credit index](../data/sources/course_hours/2020-2021.csv) covers 2,89
 - [CCSE curriculum sheet / general education and major](https://campus.kennesaw.edu/colleges-departments/ccse/advising/resources/docs/curriculum-sheets/bscs-2020.pdf) · 2026-12-17 · partial. The degree governs when a recommended sequence differs from the published requirements.
 - [Graduation requirements / PDF p. 71](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2020-2021-undergrad-catalog.pdf#page=71) · 2026-12-17 · checked. The archived policy confirms C in both compositions, the major and lower-division major or field courses. Current graduation checks are separate.
 - [Grading scale / PDF p. 59](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2020-2021-undergrad-catalog.pdf#page=59) · 2026-12-17 · checked. D is a passing grade. Apply higher English composition, major, field and progression minimums separately. Check approved transfer equivalencies and prerequisites before enrollment.
+- [Online BSCS / major-specific math and lab requirements](https://catalog.kennesaw.edu/preview_program.php?catoid=51&poid=5943&returnto=3722) · 2026-12-18 · conflict. A2 requires MATH 1113 or higher. D1 requires MATH 1190 or higher. The archived PDF names only the two courses. The online program requires two approved lab sciences and sets grade B for all four programming components.
+- [Online general education / A2 and D1 math, D2 lecture and lab choices](https://catalog.kennesaw.edu/preview_program.php?catoid=51&poid=6018) · 2026-12-18 · conflict. The science note names MATH 1113 in A2, while the online BSCS degree permits higher math. D1 permits MATH 1190 or higher. D2 lists eight science pairs with two physics exclusions.
+- [Academic policies / contents](https://catalog.kennesaw.edu/content.php?catoid=51&navoid=3714) · 2026-12-18 · checked. Verified the undergraduate policy index and graduation section for this edition. Grade thresholds have separate sources.
 
 - Use two distinct approved laboratory sciences. Overlapping physics sets cannot both count. Each major carryover requires a real surplus.
 - Check topics and permissions for research, special topics and internships. No automatic equivalence is inferred from a changed prefix.
+- The online BSCS entry allows MATH 1113 or higher in A2 and MATH 1190 or higher in D1. The archived BSCS PDF names only those courses. The core science note agrees with the online D1 rule but names only MATH 1113 in A2. Confirm any higher placement. One course cannot satisfy two consuming slots.
 
 ## 2021-2022
 
@@ -524,10 +528,15 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 - **Upper-division mathematics · rule**. Upper-division mathematics · additional · choose one · 3 hours · minimum grade C → —
 - **Upper-division mathematics · candidates**. MATH 3260, MATH 3261, MATH 3272 → —
 - **Mathematics surplus · rule**. Mathematics surplus · field · carryover · 1 hour · minimum grade C · from core.applied → Mathematics surplus · major · carryover · 1 hour · minimum grade C · from core.applied
+- **Mathematics surplus · candidates**. — → MATH 2202
 - **Laboratory science surplus · rule**. Laboratory science surplus · field · carryover · 1 hour · minimum grade C · from core.science → Laboratory science surplus · major · carryover · 1 hour · minimum grade C · from core.science
 - **Laboratory science surplus · candidates**. — → BIOL 1107L, CHEM 1211L, PHYS 1111L, PHYS 1112L, PHYS 2211L
+- **Area D1 · Applied mathematics · rule**. Area D1 · Applied mathematics · core · required course · 3 hours · minimum grade D → Area D1 · Applied mathematics · core · choose one · 3 hours · minimum grade D
+- **Area D1 · Applied mathematics · candidates**. — → MATH 2202
 - **Area B2 · Institutional option · candidates**. — → PERS 2700
 - **Area C1 · Humanities · candidates**. — → PHIL 2010
+- **Area A2 · Mathematics and quantitative skills · rule**. Area A2 · Mathematics and quantitative skills · core · required course · 3 hours · minimum grade D → Area A2 · Mathematics and quantitative skills · core · choose one · 3 hours · minimum grade D
+- **Area A2 · Mathematics and quantitative skills · candidates**. — → MATH 1190
 - **Area D2 · Lab sciences · candidates**. — → PHYS 1111, PHYS 1111L, PHYS 1112, PHYS 1112L
 - **Area D2 · Lab sciences · sequence**. 0 combinations → 23 combinations
 - **Area E4 · Social sciences · candidates**. ECON 2100 → ECON 2106
@@ -598,13 +607,8 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 
 - Removed from the lists · ENGL 2111, ENGL 2112, ENGL 2121, ENGL 2122, ENGL 2131, ENGL 2132, MATH 2332, PHIL 2200
 - Added to the lists · STAT 2332
-- **Mathematics surplus · candidates**. — → MATH 2202
-- **Area D1 · Applied mathematics · rule**. Area D1 · Applied mathematics · core · required course · 3 hours · minimum grade D → Area D1 · Applied mathematics · core · choose one · 3 hours · minimum grade D
-- **Area D1 · Applied mathematics · candidates**. — → MATH 2202
 - **Area B2 · Institutional option · candidates**. PHIL 2200 → —
 - **Area C1 · Humanities · candidates**. ENGL 2111, ENGL 2112, ENGL 2121, ENGL 2122, ENGL 2131, ENGL 2132 → —
-- **Area A2 · Mathematics and quantitative skills · rule**. Area A2 · Mathematics and quantitative skills · core · required course · 3 hours · minimum grade D → Area A2 · Mathematics and quantitative skills · core · choose one · 3 hours · minimum grade D
-- **Area A2 · Mathematics and quantitative skills · candidates**. — → MATH 1190
 - **MATH 2332 · Probability and Data Analysis · rule**. MATH 2332 · Probability and Data Analysis · major · required course · 3 hours · minimum grade C → —
 - **MATH 2332 · Probability and Data Analysis · candidates**. MATH 2332 → —
 - **STAT 2332 · Probability and Data Analysis · rule**. — → STAT 2332 · Probability and Data Analysis · major · required course · 3 hours · minimum grade C

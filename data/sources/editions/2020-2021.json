@@ -7,7 +7,8 @@
   "framework": "areas_a_to_e",
   "core": {
     "math": [
-      "MATH 1113"
+      "MATH 1113",
+      "MATH 1190"
     ],
     "intro": [
       "ECON 1000"
@@ -57,7 +58,8 @@
       "TPS 1107"
     ],
     "applied": [
-      "MATH 1190"
+      "MATH 1190",
+      "MATH 2202"
     ],
     "civics": [
       "POLS 1101"
@@ -451,12 +453,52 @@
       "review_state": "checked",
       "format": "PDF",
       "finding": "D is a passing grade. Apply higher English composition, major, field and progression minimums separately. Check approved transfer equivalencies and prerequisites before enrollment."
+    },
+    {
+      "source_id": "live.2020-2021",
+      "edition": "2020-2021",
+      "locator": "Online BSCS / major-specific math and lab requirements",
+      "retrieved_at": "2026-12-18T12:17:23.959852+00:00",
+      "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=51&poid=5943&returnto=3722",
+      "content_hash": "6ad9742898ae97102c54c9195397f841fab6aa95762e9f3e3c5beb82b896e969",
+      "format": "rendered text",
+      "effective_from": "Fall 2020",
+      "effective_until": "Summer 2021",
+      "review_state": "conflict",
+      "finding": "A2 requires MATH 1113 or higher. D1 requires MATH 1190 or higher. The archived PDF names only the two courses. The online program requires two approved lab sciences and sets grade B for all four programming components."
+    },
+    {
+      "source_id": "live.core.2020-2021",
+      "edition": "2020-2021",
+      "locator": "Online general education / A2 and D1 math, D2 lecture and lab choices",
+      "retrieved_at": "2026-12-18T12:19:28.082225+00:00",
+      "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=51&poid=6018",
+      "content_hash": "cc7d228a651959e4fc0943b5cd7de94483111d4b36f9b287a9e7f046ded01b89",
+      "format": "rendered text",
+      "effective_from": "Fall 2020",
+      "effective_until": "Summer 2021",
+      "review_state": "conflict",
+      "finding": "The science note names MATH 1113 in A2, while the online BSCS degree permits higher math. D1 permits MATH 1190 or higher. D2 lists eight science pairs with two physics exclusions."
+    },
+    {
+      "source_id": "policy.index.2020-2021",
+      "edition": "2020-2021",
+      "locator": "Academic policies / contents",
+      "retrieved_at": "2026-12-18T12:21:29.297618+00:00",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=51&navoid=3714",
+      "content_hash": "02e0ca6d4f46aca859239e95067cf4dc5bc45cc8e9ff6d5cb7fca1fa98808be1",
+      "format": "rendered text",
+      "effective_from": "Fall 2020",
+      "effective_until": "Summer 2021",
+      "review_state": "checked",
+      "finding": "Verified the undergraduate policy index and graduation section for this edition. Grade thresholds have separate sources."
     }
   ],
   "notes": [
     "Published progression requires B or higher in all four introductory programming components. Check any later cohort-specific exception with advising.",
     "Use two distinct approved laboratory sciences. Overlapping physics sets cannot both count. Each major carryover requires a real surplus.",
-    "Check topics and permissions for research, special topics and internships. No automatic equivalence is inferred from a changed prefix."
+    "Check topics and permissions for research, special topics and internships. No automatic equivalence is inferred from a changed prefix.",
+    "The online BSCS entry allows MATH 1113 or higher in A2 and MATH 1190 or higher in D1. The archived BSCS PDF names only those courses. The core science note agrees with the online D1 rule but names only MATH 1113 in A2. Confirm any higher placement. One course cannot satisfy two consuming slots."
   ],
   "recommendations": [],
   "coverage": {
@@ -472,7 +514,26 @@
   },
   "cumulative_minimum": false,
   "variable_credits": {},
-  "review_leads": [],
+  "review_leads": [
+    {
+      "rule": "core.math",
+      "trigger": "applied",
+      "courses": [
+        "MATH 1190"
+      ],
+      "source_id": "degree.2020-2021",
+      "question": "Does MATH 1190 count in A2 for 2020–21? The online BSCS program allows higher math. The core science note and BSCS PDF specify MATH 1113."
+    },
+    {
+      "rule": "core.applied",
+      "trigger": "applied",
+      "courses": [
+        "MATH 2202"
+      ],
+      "source_id": "degree.2020-2021",
+      "question": "Does MATH 2202 count in D1 for 2020–21? The online BSCS and core allow higher math. The BSCS PDF specifies MATH 1190. Calculus II is also required in Area F."
+    }
+  ],
   "course_details": {
     "sources": {
       "courses.2020-2021": {
@@ -1443,5 +1504,10 @@
         "page": 1364
       }
     }
+  },
+  "core_restrictions": {
+    "math": "live.2020-2021",
+    "applied": "live.2020-2021",
+    "science": "live.2020-2021"
   }
 }

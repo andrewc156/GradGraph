@@ -120,14 +120,10 @@ function Questions({ inputs, plan, degree }: Props) {
       c.id !== "graduation_steps" &&
       !/gpa|grade/.test(c.id),
   );
-  const review = degree.review_leads?.filter(
-    (lead) =>
-      record.attempts.some((a) => lead.courses.includes(a.course)) &&
-      plan.audit?.progress.some(
-        (p) =>
-          p.rule.id === lead.rule &&
-          (p.state === "review" || p.state === "unmet"),
-      ),
+  const review = degree.review_leads?.filter((lead) =>
+    plan.audit?.progress.some(
+      (p) => p.rule.id === lead.rule && p.issues.includes(lead.question),
+    ),
   );
   return (
     <>
