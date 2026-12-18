@@ -295,6 +295,7 @@ def test_missing_or_stale_comparison_cannot_leak_another_edition_or_break_audit(
         assert row["semester"]["review_state"] == "conflict"
         assert row["course"]["credits"] == 3
         assert row["semester"]["hours"] == [2]
+        assert "programming" not in row
         dest.write_bytes((DIRECTORY / f"{YEARS[0]}.json").read_bytes())
         semester.compare_credits.cache_clear()
         assert client.get(path).status_code == 503

@@ -834,9 +834,12 @@ test("course hours are checked locally against the selected edition, including a
   await page.goto("/");
   await page.getByRole("button", { name: "New plan" }).click();
   await page.getByRole("button", { name: "Audit", exact: true }).click();
-  const summary = page.getByText("Check 2026-2027 course hours", {
-    exact: true,
-  });
+  const summary = page.getByText(
+    "Check 2026-2027 course hours and programming grades",
+    {
+      exact: true,
+    },
+  );
   await expect(summary).toBeVisible();
   expect(requests).toEqual([]);
   await summary.focus();
@@ -846,6 +849,11 @@ test("course hours are checked locally against the selected edition, including a
   const view = page.locator("details").filter({ has: choice });
   await expect(view).toContainText("Catalog · 3 cr");
   await expect(view).toContainText("Fall 2026 · 3 cr");
+  await expect(view).toContainText("Grades for CSE 1322 and CSE 1322L");
+  await expect(view).toContainText("No grade specified for this route");
+  await expect(view).toContainText(
+    "Fall 2026 registration listing · C or better",
+  );
   await expect(
     view.getByRole("link", { name: /Course entry/ }),
   ).toHaveAttribute("href", /soar\.kennesaw\.edu.*#page=\d+/);
@@ -856,7 +864,11 @@ test("course hours are checked locally against the selected edition, including a
   await page.getByRole("button", { name: "Record", exact: true }).click();
   await page.getByLabel("Catalog on record").selectOption("2016-2017");
   await page.getByRole("button", { name: "Audit", exact: true }).click();
-  await page.getByText("Check 2016-2017 course hours", { exact: true }).click();
+  await page
+    .getByText("Check 2016-2017 course hours and programming grades", {
+      exact: true,
+    })
+    .click();
   await choice.selectOption("CS 4472");
   await expect(view).toContainText("Catalog · 3 cr");
   await expect(view).toContainText("Fall 2016 · No listing");
@@ -927,4 +939,40 @@ test("a confirmed KSU topic uses only the semester hours for that topic", async 
     "href",
     /cat_term_in=202608/,
   );
+});
+
+test("CS 3410 shows the 2019 registration conflict without changing the catalog", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New plan" }).click();
+  await page.getByLabel("Catalog on record").selectOption("2019-2020");
+  await page.getByRole("button", { name: "Audit", exact: true }).click();
+  await page
+    .getByText("Check 2019-2020 course hours and programming grades", {
+      exact: true,
+    })
+    .click();
+  const choice = page.getByLabel("Degree or core course");
+  const view = page.locator("details").filter({ has: choice });
+  await choice.selectOption("CS 3410");
+  await expect(view).toContainText("Grades for CSE 1322 and CSE 1322L");
+  await expect(view).toContainText("BSCS requirement · B or better");
+  await expect(view).toContainText("CS 3410 course entry · B or better");
+  await expect(view).toContainText(
+    "Fall 2019 registration listing · C or better",
+  );
+  await expect(view).toContainText(
+    "course entry and registration listing disagree",
+  );
+  await choice.selectOption("CSE 1322");
+  await expect(view).toContainText("BSCS requirement · C or better");
+  await expect(view).toContainText(
+    "Fall 2019 registration listing · B or better",
+  );
+  await expect(view).not.toContainText(
+    "course entry and registration listing disagree",
+  );
+  await page.getByRole("button", { name: "Record", exact: true }).click();
+  await expect(page.getByLabel("Catalog on record")).toHaveValue("2019-2020");
 });

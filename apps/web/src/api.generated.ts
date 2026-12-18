@@ -689,6 +689,7 @@ export interface components {
             content_hash: string | null;
             /** Semester */
             semester: components["schemas"]["Listing"] | components["schemas"]["Source"] | null;
+            programming?: components["schemas"]["ProgrammingGrades"] | null;
         };
         /** CourseHeading */
         CourseHeading: {
@@ -1655,6 +1656,28 @@ export interface components {
             source_id: string;
             /** Text */
             text: string;
+        };
+        /**
+         * ProgrammingGrades
+         * @description Grade for a named programming prerequisite, independently of alternate paths.
+         */
+        ProgrammingGrades: {
+            /** Applies To */
+            applies_to: string[];
+            /**
+             * Degree Minimum
+             * @enum {string}
+             */
+            degree_minimum: "B" | "C";
+            /** Stated In Course */
+            stated_in_course: ("B" | "C") | null;
+            /**
+             * In Fall
+             * @enum {string}
+             */
+            in_fall: "B" | "C";
+            /** Version */
+            version: string;
         };
         /** Progress */
         Progress: {

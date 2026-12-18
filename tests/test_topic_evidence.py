@@ -47,6 +47,7 @@ def book():
             "directed_study": [],
             "business_only": {},
             "non_stem": {},
+            "topic_hours": {},
         }
     )
     return CreditDirectory(manifest=manifest, entries=entries)

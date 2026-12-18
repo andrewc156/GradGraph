@@ -323,16 +323,16 @@
     "STS 1101": "Science, Technology, and Society",
     "ANTH 1102": "Introduction to Anthropology",
     "ECON 2100": "Principles of Microeconomics",
-    "CHNS 1002": "FL 1002 option · CHNS 1002 (confirm catalog title)",
-    "FREN 1002": "FL 1002 option · FREN 1002 (confirm catalog title)",
-    "GRMN 1002": "FL 1002 option · GRMN 1002 (confirm catalog title)",
-    "ITAL 1002": "FL 1002 option · ITAL 1002 (confirm catalog title)",
-    "JPN 1002": "FL 1002 option · JPN 1002 (confirm catalog title)",
-    "KOR 1002": "FL 1002 option · KOR 1002 (confirm catalog title)",
-    "LATN 1002": "FL 1002 option · LATN 1002 (confirm catalog title)",
-    "PORT 1002": "FL 1002 option · PORT 1002 (confirm catalog title)",
-    "RUSS 1002": "FL 1002 option · RUSS 1002 (confirm catalog title)",
-    "SPAN 1002": "FL 1002 option · SPAN 1002 (confirm catalog title)",
+    "CHNS 1002": "Introduction to Chinese Language and Culture II",
+    "FREN 1002": "Introduction to French Language and Culture II",
+    "GRMN 1002": "Introduction to German Language and Culture II",
+    "ITAL 1002": "Introduction to Italian Language and Culture II",
+    "JPN 1002": "Introduction to Japanese Language and Culture II",
+    "KOR 1002": "Introduction to Korean Language and Culture II",
+    "LATN 1002": "Introduction to Latin Language and Culture II",
+    "PORT 1002": "Introduction to Portuguese Language and Lusophone Cultures II",
+    "RUSS 1002": "Introduction to Russian Language and Culture II",
+    "SPAN 1002": "Introduction to Spanish Language and Culture II",
     "CS 1301": "Programming Principles I",
     "CS 1302": "Programming Principles II",
     "CS 3304": "Data Structures",
@@ -612,5 +612,2293 @@
       "source_id": "advising.2016-2017",
       "question": "The updated CCSE list differs from the original. Which specific elective substitutions has advising approved?"
     }
-  ]
+  ],
+  "course_details": {
+    "sources": {
+      "course.AADS1102.2016-2017": {
+        "source_id": "course.AADS1102.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=49751",
+        "edition": "2016-2017",
+        "locator": "AADS 1102 / course description",
+        "retrieved_at": "2026-12-18T06:44:19.563760+00:00",
+        "content_hash": "4da829802befd7dee8201060375a120c644625cc87cd1c30ab8df58705dd5435",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.AMST1102.2016-2017": {
+        "source_id": "course.AMST1102.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=49678",
+        "edition": "2016-2017",
+        "locator": "AMST 1102 / course description",
+        "retrieved_at": "2026-12-18T06:46:22.251280+00:00",
+        "content_hash": "0ad799039629ac408943197fa5eceaeb6e1844ba636a5b60ed3819e569f8dc25",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.ANTH1102.2016-2017": {
+        "source_id": "course.ANTH1102.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50176",
+        "edition": "2016-2017",
+        "locator": "ANTH 1102 / course description",
+        "retrieved_at": "2026-12-18T06:48:24.850777+00:00",
+        "content_hash": "9a3c935642551c9ad23e163f3591f97c4f0fb3806c57b3f873e61e7bd34881d1",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.ART1107.2016-2017": {
+        "source_id": "course.ART1107.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=48263",
+        "edition": "2016-2017",
+        "locator": "ART 1107 / course description",
+        "retrieved_at": "2026-12-18T06:50:27.396856+00:00",
+        "content_hash": "16d3f580ea83e806d6726564ac1bff55aa26397eac7dbebd0a9df6e60f2e1e15",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.ASIA1102.2016-2017": {
+        "source_id": "course.ASIA1102.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=49840",
+        "edition": "2016-2017",
+        "locator": "ASIA 1102 / course description",
+        "retrieved_at": "2026-12-18T06:52:29.880483+00:00",
+        "content_hash": "9abf76513df998588a933562066ff10fc0b17911a2ef38a5bc847347b1d50895",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.BIOL1107.2016-2017": {
+        "source_id": "course.BIOL1107.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=48320",
+        "edition": "2016-2017",
+        "locator": "BIOL 1107 / course description",
+        "retrieved_at": "2026-12-18T06:54:33.530732+00:00",
+        "content_hash": "a96b3b581103e7fb822867ccf80fcb0e0611de1f645791c061aad8f891724bb8",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.BIOL1107L.2016-2017": {
+        "source_id": "course.BIOL1107L.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=49888",
+        "edition": "2016-2017",
+        "locator": "BIOL 1107L / course description",
+        "retrieved_at": "2026-12-18T06:56:36.017374+00:00",
+        "content_hash": "53595314729b46de810de5f603cb5f6bafa544ffc378883a6d778c4b04a5ec64",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.BIOL1108.2016-2017": {
+        "source_id": "course.BIOL1108.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=48321",
+        "edition": "2016-2017",
+        "locator": "BIOL 1108 / course description",
+        "retrieved_at": "2026-12-18T06:58:38.690574+00:00",
+        "content_hash": "a771d00784e1c2ed9ab5f088bfeeb0f1a4d00f7b6e13fbc8a6cd59487a698f02",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.BIOL1108L.2016-2017": {
+        "source_id": "course.BIOL1108L.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50192",
+        "edition": "2016-2017",
+        "locator": "BIOL 1108L / course description",
+        "retrieved_at": "2026-12-18T07:00:41.265576+00:00",
+        "content_hash": "3c702d8349bfdf1c5619a6dc9b3e51519e67f18974eb79b86653ca0023de6b43",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CGDD4203.2016-2017": {
+        "source_id": "course.CGDD4203.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50305",
+        "edition": "2016-2017",
+        "locator": "CGDD 4203 / course description",
+        "retrieved_at": "2026-12-18T07:03:20.753698+00:00",
+        "content_hash": "12da7eaae1c53d1cf7ae4903c697abdacce9f464355cb69bdba8cb73243e65bd",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CHEM1211.2016-2017": {
+        "source_id": "course.CHEM1211.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=48391",
+        "edition": "2016-2017",
+        "locator": "CHEM 1211 / course description",
+        "retrieved_at": "2026-12-18T07:05:23.275517+00:00",
+        "content_hash": "905c07db6c967d122c7c2825b192a76ff4cd53d8c6bc6992d92583cd36a1e291",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CHEM1211L.2016-2017": {
+        "source_id": "course.CHEM1211L.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=48392",
+        "edition": "2016-2017",
+        "locator": "CHEM 1211L / course description",
+        "retrieved_at": "2026-12-18T07:07:26.002295+00:00",
+        "content_hash": "389aa09935f8a110e5af8164e965504c4cdec0cc1dfc9e1b8f82d5abbdb86397",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CHEM1212.2016-2017": {
+        "source_id": "course.CHEM1212.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=48393",
+        "edition": "2016-2017",
+        "locator": "CHEM 1212 / course description",
+        "retrieved_at": "2026-12-18T07:09:28.623725+00:00",
+        "content_hash": "b784d6ea3f3523ed68a8515035d0b7b8219052efed5bdcb5a70c794d74284513",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CHEM1212L.2016-2017": {
+        "source_id": "course.CHEM1212L.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=48394",
+        "edition": "2016-2017",
+        "locator": "CHEM 1212L / course description",
+        "retrieved_at": "2026-12-18T07:11:31.172040+00:00",
+        "content_hash": "605c7e0060cc5b8d2d4ee9178b89b1f0fd6b4d11ddaf5a86feb6f441324db09e",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CHNS1002.2016-2017": {
+        "source_id": "course.CHNS1002.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=48446",
+        "edition": "2016-2017",
+        "locator": "CHNS 1002 / course description",
+        "retrieved_at": "2026-12-18T06:20:59.341831+00:00",
+        "content_hash": "b9f90e1c550ea80dc717d8cd2174d2bdb8f16ae2997784e51ef72c1282deb45e",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.COM1100.2016-2017": {
+        "source_id": "course.COM1100.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=48453",
+        "edition": "2016-2017",
+        "locator": "COM 1100 / course description",
+        "retrieved_at": "2026-12-18T07:13:33.695463+00:00",
+        "content_hash": "d264022a726f7de3a4b08d511c98bb86a9872dd06866ba13f69f286a8e764776",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CRJU1101.2016-2017": {
+        "source_id": "course.CRJU1101.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=48502",
+        "edition": "2016-2017",
+        "locator": "CRJU 1101 / course description",
+        "retrieved_at": "2026-12-18T07:15:36.550991+00:00",
+        "content_hash": "195078c576580fde016d5044821d83773d17630871cfaa7daa6b26e1b93ee4ad",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CS1301.2016-2017": {
+        "source_id": "course.CS1301.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50234",
+        "edition": "2016-2017",
+        "locator": "CS 1301 / course description",
+        "retrieved_at": "2026-12-18T07:17:39.253774+00:00",
+        "content_hash": "4c61629384d80d4d332441e3fb8ad7e61a2d0cec068649ce4a5c5b92731a33c0",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CS1302.2016-2017": {
+        "source_id": "course.CS1302.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=49985",
+        "edition": "2016-2017",
+        "locator": "CS 1302 / course description",
+        "retrieved_at": "2026-12-18T07:19:42.201424+00:00",
+        "content_hash": "d4843a5a00310b3f5cffa354e7de7f58ecb6595d14ee95edf7a0ed0ff2ad84e4",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CS3304.2016-2017": {
+        "source_id": "course.CS3304.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50144",
+        "edition": "2016-2017",
+        "locator": "CS 3304 / course description",
+        "retrieved_at": "2026-12-18T07:21:44.849040+00:00",
+        "content_hash": "2a63b59b3a663439d6ae7561fc9f6f6504f1ea992bbb23582b80c6be8315c2cd",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CS3410.2016-2017": {
+        "source_id": "course.CS3410.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=49997",
+        "edition": "2016-2017",
+        "locator": "CS 3410 / course description",
+        "retrieved_at": "2026-12-18T07:23:47.429610+00:00",
+        "content_hash": "295e46c4911ec11bf931b9f96bd9afa6a29d0ac926b00bbd110f06c46b61ab85",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CS3501.2016-2017": {
+        "source_id": "course.CS3501.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50241",
+        "edition": "2016-2017",
+        "locator": "CS 3501 / course description",
+        "retrieved_at": "2026-12-18T07:25:50.159628+00:00",
+        "content_hash": "585f58547ae46bef5930b60f3002b9ce0d14c21cb89855163167fef81172e009",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CS3502.2016-2017": {
+        "source_id": "course.CS3502.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50224",
+        "edition": "2016-2017",
+        "locator": "CS 3502 / course description",
+        "retrieved_at": "2026-12-18T07:27:52.892544+00:00",
+        "content_hash": "b8a21ca383ade4c8739c61eab6911dbb9fe65ac2d7f209950f8c72586f83faef",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CS4242.2016-2017": {
+        "source_id": "course.CS4242.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50446",
+        "edition": "2016-2017",
+        "locator": "CS 4242 / course description",
+        "retrieved_at": "2026-12-18T07:29:55.496063+00:00",
+        "content_hash": "54683e8e9925b0c91c301f3f088f799fc9d14b955146a0df95db2eb8ed0dfbb5",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CS4305.2016-2017": {
+        "source_id": "course.CS4305.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50143",
+        "edition": "2016-2017",
+        "locator": "CS 4305 / course description",
+        "retrieved_at": "2026-12-18T07:31:58.225604+00:00",
+        "content_hash": "ac14d4d29cafa1eea350162b74dbeaf220b21f0f6218177811066b0fcdefea99",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CS4306.2016-2017": {
+        "source_id": "course.CS4306.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50138",
+        "edition": "2016-2017",
+        "locator": "CS 4306 / course description",
+        "retrieved_at": "2026-12-18T07:34:00.864682+00:00",
+        "content_hash": "ab12c63c47b41ace35f9c2ba06090e5940b5082260f3513eb09a9fd3404bcc0a",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CS4308.2016-2017": {
+        "source_id": "course.CS4308.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=49996",
+        "edition": "2016-2017",
+        "locator": "CS 4308 / course description",
+        "retrieved_at": "2026-12-18T07:37:11.678884+00:00",
+        "content_hash": "a471123372b3ab2679f9f003141ca5c547067aae8a6b7d52a957e299801acf6d",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CS4322.2016-2017": {
+        "source_id": "course.CS4322.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50152",
+        "edition": "2016-2017",
+        "locator": "CS 4322 / course description",
+        "retrieved_at": "2026-12-18T07:39:14.341979+00:00",
+        "content_hash": "d806dd331ebd54b113c5c68a5c7567ea320b4b9e3ece4ce7917bcfacf8ed207d",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CS4400.2016-2017": {
+        "source_id": "course.CS4400.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=48536",
+        "edition": "2016-2017",
+        "locator": "CS 4400 / course description",
+        "retrieved_at": "2026-12-18T07:41:16.946464+00:00",
+        "content_hash": "af42a502ee355b03b89a053a4487c18bd8512f6de05378ee05f9ee1adac4d5dd",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CS4412.2016-2017": {
+        "source_id": "course.CS4412.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=49998",
+        "edition": "2016-2017",
+        "locator": "CS 4412 / course description",
+        "retrieved_at": "2026-12-18T07:43:20.545356+00:00",
+        "content_hash": "51640d7ab42f9e26e6c2a655b7395799b9b1075183582b4f1287e94142962eba",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CS4472.2016-2017": {
+        "source_id": "course.CS4472.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50440",
+        "edition": "2016-2017",
+        "locator": "CS 4472 / course description",
+        "retrieved_at": "2026-12-18T07:45:23.323118+00:00",
+        "content_hash": "b40c2be2cc98945cca8e99083be8d4f19fe4ef53dcbc0f74be32a1999da2afa0",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CS4491.2016-2017": {
+        "source_id": "course.CS4491.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=48537",
+        "edition": "2016-2017",
+        "locator": "CS 4491 / course description",
+        "retrieved_at": "2026-12-18T07:47:25.833633+00:00",
+        "content_hash": "ab10866fd4e19c803b3de0f5ee34a00b683282f9143becc3f8c4acb33c27fea6",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CS4504.2016-2017": {
+        "source_id": "course.CS4504.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50121",
+        "edition": "2016-2017",
+        "locator": "CS 4504 / course description",
+        "retrieved_at": "2026-12-18T07:49:28.386671+00:00",
+        "content_hash": "0e468e71e9ec4ca60714c8b287a756a4dd3ae402e295113db2cc188abfe8cd26",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CS4512.2016-2017": {
+        "source_id": "course.CS4512.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50139",
+        "edition": "2016-2017",
+        "locator": "CS 4512 / course description",
+        "retrieved_at": "2026-12-18T07:51:30.994291+00:00",
+        "content_hash": "3f0ffc9c890760e76162955989046978d251cd700237dfbb6a63b0ee0033a59a",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CS4514.2016-2017": {
+        "source_id": "course.CS4514.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50147",
+        "edition": "2016-2017",
+        "locator": "CS 4514 / course description",
+        "retrieved_at": "2026-12-18T07:53:33.505319+00:00",
+        "content_hash": "d4f44b5184fdbb7f99088d5a1d21379b4ddc76dd986e989a4d1b11e5a956ecc1",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CS4522.2016-2017": {
+        "source_id": "course.CS4522.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50141",
+        "edition": "2016-2017",
+        "locator": "CS 4522 / course description",
+        "retrieved_at": "2026-12-18T07:55:36.069770+00:00",
+        "content_hash": "1b8a0c6b62a4825f8747368a03566be06c5bfceab83f660c02c915cd33c4feab",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CS4524.2016-2017": {
+        "source_id": "course.CS4524.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50151",
+        "edition": "2016-2017",
+        "locator": "CS 4524 / course description",
+        "retrieved_at": "2026-12-18T07:57:38.540968+00:00",
+        "content_hash": "05e2a36f6595c362a021086e98bc49deaa3c972fa6ba83786ffc499319602f96",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CS4612.2016-2017": {
+        "source_id": "course.CS4612.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=49983",
+        "edition": "2016-2017",
+        "locator": "CS 4612 / course description",
+        "retrieved_at": "2026-12-18T08:01:59.684138+00:00",
+        "content_hash": "547f33ac17d832a9f06453fc4f4a43c4cbb017be7f6ab3f496f82a7a0977966c",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CS4622.2016-2017": {
+        "source_id": "course.CS4622.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50154",
+        "edition": "2016-2017",
+        "locator": "CS 4622 / course description",
+        "retrieved_at": "2026-12-18T08:04:02.305258+00:00",
+        "content_hash": "def59c19a51de8c5fa710d084929a3719c96705e463f0bbde625e06c6d92520d",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CS4632.2016-2017": {
+        "source_id": "course.CS4632.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50146",
+        "edition": "2016-2017",
+        "locator": "CS 4632 / course description",
+        "retrieved_at": "2026-12-18T08:06:04.950850+00:00",
+        "content_hash": "7b27b2c2824a2fb2a089e1d2ca57e49872f0f908eafce0524276b429196e7848",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CS4712.2016-2017": {
+        "source_id": "course.CS4712.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50130",
+        "edition": "2016-2017",
+        "locator": "CS 4712 / course description",
+        "retrieved_at": "2026-12-18T08:08:08.536457+00:00",
+        "content_hash": "c484c223a1e23a8ad23f955cf02d9b6c6a2466ad1d2fda2c2484680ac93cfaa9",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CS4720.2016-2017": {
+        "source_id": "course.CS4720.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=49851",
+        "edition": "2016-2017",
+        "locator": "CS 4720 / course description",
+        "retrieved_at": "2026-12-18T08:10:11.213792+00:00",
+        "content_hash": "5f1c9f156b5557e7dc100325a09fda82db081bdc78c932bd1ea660976f0986d0",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CS4722.2016-2017": {
+        "source_id": "course.CS4722.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50137",
+        "edition": "2016-2017",
+        "locator": "CS 4722 / course description",
+        "retrieved_at": "2026-12-18T08:12:14.271811+00:00",
+        "content_hash": "9b35b3cd836b4d0118f4f45f6043530eeaa7b9dc0c860e13fa9acd7b42da96b3",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CS4732.2016-2017": {
+        "source_id": "course.CS4732.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50920",
+        "edition": "2016-2017",
+        "locator": "CS 4732 / course description",
+        "retrieved_at": "2026-12-18T08:14:16.702327+00:00",
+        "content_hash": "8e6773b77610953f8d020076096d31032bc8be5af3142cae3ae37246d0875d6a",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CS4850.2016-2017": {
+        "source_id": "course.CS4850.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=48542",
+        "edition": "2016-2017",
+        "locator": "CS 4850 / course description",
+        "retrieved_at": "2026-12-18T08:16:19.307824+00:00",
+        "content_hash": "3dce2d5369a354bbd147e7227dbfcce319089a4f3e502d37b79f46e2f4c7454a",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CSE3801.2016-2017": {
+        "source_id": "course.CSE3801.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50119",
+        "edition": "2016-2017",
+        "locator": "CSE 3801 / course description",
+        "retrieved_at": "2026-12-18T08:18:21.958060+00:00",
+        "content_hash": "2053c9877ddb6ea71a98e9f152266915436c0f031f5e3cc85e4e67f79ae768af",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.DANC1107.2016-2017": {
+        "source_id": "course.DANC1107.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50227",
+        "edition": "2016-2017",
+        "locator": "DANC 1107 / course description",
+        "retrieved_at": "2026-12-18T08:20:25.440817+00:00",
+        "content_hash": "66ef9827531d8f44a7b43fee2ff5c3ab4e5cca807dbd1719d592191acbcc3178",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.ECON1000.2016-2017": {
+        "source_id": "course.ECON1000.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=54480",
+        "edition": "2016-2017",
+        "locator": "ECON 1000 / course description",
+        "retrieved_at": "2026-12-18T08:22:27.938136+00:00",
+        "content_hash": "3287fbd12ced773ca519ea44aa88bb3c8c4846be3c2d08ad8fb17fd46b341494",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.ECON2100.2016-2017": {
+        "source_id": "course.ECON2100.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=48620",
+        "edition": "2016-2017",
+        "locator": "ECON 2100 / course description",
+        "retrieved_at": "2026-12-18T08:24:31.572496+00:00",
+        "content_hash": "5b34ef17325800c6f90c74ba5126401a4aa8731555ffc624bb6844d9ef35d1c1",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.ENGL1101.2016-2017": {
+        "source_id": "course.ENGL1101.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=48678",
+        "edition": "2016-2017",
+        "locator": "ENGL 1101 / course description",
+        "retrieved_at": "2026-12-18T08:26:34.118734+00:00",
+        "content_hash": "14e2492a2052c3fd4261b82fd2be9871bd8e0ea1173ff349b61401d61bb2304e",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.ENGL1102.2016-2017": {
+        "source_id": "course.ENGL1102.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=48679",
+        "edition": "2016-2017",
+        "locator": "ENGL 1102 / course description",
+        "retrieved_at": "2026-12-18T08:28:37.070448+00:00",
+        "content_hash": "eb82696b1ac8a3b8f67f0f557f9f89e65869706a9b74611481cf6d58745e677c",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.ENGL2110.2016-2017": {
+        "source_id": "course.ENGL2110.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=48680",
+        "edition": "2016-2017",
+        "locator": "ENGL 2110 / course description",
+        "retrieved_at": "2026-12-18T08:32:34.128948+00:00",
+        "content_hash": "917f60c17b2e2231d14f60fc065d2c80e6ef50fc01241419822cc1ecd6224f41",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.ENGL2111.2016-2017": {
+        "source_id": "course.ENGL2111.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50082",
+        "edition": "2016-2017",
+        "locator": "ENGL 2111 / course description",
+        "retrieved_at": "2026-12-18T08:34:36.603150+00:00",
+        "content_hash": "3be0cb3d7ba4bbbf2fc8dfc6520110c6db90139cfad76fbdf8c31421fe796140",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.ENGL2112.2016-2017": {
+        "source_id": "course.ENGL2112.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50083",
+        "edition": "2016-2017",
+        "locator": "ENGL 2112 / course description",
+        "retrieved_at": "2026-12-18T08:36:39.077109+00:00",
+        "content_hash": "685784fadf634d78da3f52ae30eb7179d4c6c2e2cc861a0a5385c21c8c7c289b",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.ENGL2120.2016-2017": {
+        "source_id": "course.ENGL2120.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50089",
+        "edition": "2016-2017",
+        "locator": "ENGL 2120 / course description",
+        "retrieved_at": "2026-12-18T08:38:41.598713+00:00",
+        "content_hash": "ddbaac50388ab04c21c9269510ce479ce4720b0f3e163c6a9307fc27ca7afa9e",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.ENGL2121.2016-2017": {
+        "source_id": "course.ENGL2121.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50088",
+        "edition": "2016-2017",
+        "locator": "ENGL 2121 / course description",
+        "retrieved_at": "2026-12-18T08:40:44.201949+00:00",
+        "content_hash": "fd1b00a34824e45f7e7616840f400a5881ac0fe519de73fba49bbd64e9c5d4cb",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.ENGL2122.2016-2017": {
+        "source_id": "course.ENGL2122.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50090",
+        "edition": "2016-2017",
+        "locator": "ENGL 2122 / course description",
+        "retrieved_at": "2026-12-18T08:42:46.805610+00:00",
+        "content_hash": "20ae5733e12af19e813dbd6025be98b60be2cba6f3c546d85d5c12cc96cc028c",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.ENGL2130.2016-2017": {
+        "source_id": "course.ENGL2130.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50102",
+        "edition": "2016-2017",
+        "locator": "ENGL 2130 / course description",
+        "retrieved_at": "2026-12-18T08:44:49.345310+00:00",
+        "content_hash": "f969ec9a22fffa2c9f898480a56185e4e70e86c93cec7c41d41c4b93ebeefa13",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.ENGL2131.2016-2017": {
+        "source_id": "course.ENGL2131.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50103",
+        "edition": "2016-2017",
+        "locator": "ENGL 2131 / course description",
+        "retrieved_at": "2026-12-18T08:46:51.802433+00:00",
+        "content_hash": "de63b9236ad58015488272a9191aaeb54bb009fde283e136624cb63ab9ff5abc",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.ENGL2132.2016-2017": {
+        "source_id": "course.ENGL2132.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50104",
+        "edition": "2016-2017",
+        "locator": "ENGL 2132 / course description",
+        "retrieved_at": "2026-12-18T08:48:54.396754+00:00",
+        "content_hash": "e618afef02617a7cd5f5f8453daa93d65c8a0adeda2895dba44b854088ef0743",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.ENGL2300.2016-2017": {
+        "source_id": "course.ENGL2300.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=48684",
+        "edition": "2016-2017",
+        "locator": "ENGL 2300 / course description",
+        "retrieved_at": "2026-12-18T08:50:56.900888+00:00",
+        "content_hash": "eeb878fdeaf3fb52af76a9402d2d1c571da8ecf96102c2e07e83698f4789e129",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.FL1002.2016-2017": {
+        "source_id": "course.FL1002.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=48742",
+        "edition": "2016-2017",
+        "locator": "FL 1002 / course description",
+        "retrieved_at": "2026-12-18T06:42:15.939289+00:00",
+        "content_hash": "4fe400b51256e7f3a44ee33886fffc9df446a25254875e27956781749e963bc6",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.FREN1002.2016-2017": {
+        "source_id": "course.FREN1002.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=48755",
+        "edition": "2016-2017",
+        "locator": "FREN 1002 / course description",
+        "retrieved_at": "2026-12-18T06:23:01.996028+00:00",
+        "content_hash": "906286e50b345b57283026834a9d1c1991334022252afac2c2f1ae4220c7907b",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.GEOG1101.2016-2017": {
+        "source_id": "course.GEOG1101.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=54394",
+        "edition": "2016-2017",
+        "locator": "GEOG 1101 / course description",
+        "retrieved_at": "2026-12-18T08:53:00.327492+00:00",
+        "content_hash": "c3594ab67b0d2a4b39a3701385170830a3dc2e2c48c70f692c61466067071a41",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.GRMN1002.2016-2017": {
+        "source_id": "course.GRMN1002.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=48801",
+        "edition": "2016-2017",
+        "locator": "GRMN 1002 / course description",
+        "retrieved_at": "2026-12-18T06:25:05.004130+00:00",
+        "content_hash": "6ada3f6776a102b777d247c80b88373e7a14e757a2a2995695ed6c3d21022f4f",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.GWST1102.2016-2017": {
+        "source_id": "course.GWST1102.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=49750",
+        "edition": "2016-2017",
+        "locator": "GWST 1102 / course description",
+        "retrieved_at": "2026-12-18T08:55:03.022418+00:00",
+        "content_hash": "431030d1194b357517b80f984ce88336e26ab4754542bb46fa9904724e8baf7e",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.HIST1100.2016-2017": {
+        "source_id": "course.HIST1100.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=49980",
+        "edition": "2016-2017",
+        "locator": "HIST 1100 / course description",
+        "retrieved_at": "2026-12-18T08:57:05.450430+00:00",
+        "content_hash": "9f72dcb7bf0a5ef5c0cb742753b524eaa67283d8a00d87e28f360247ebdb5982",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.HIST1111.2016-2017": {
+        "source_id": "course.HIST1111.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50079",
+        "edition": "2016-2017",
+        "locator": "HIST 1111 / course description",
+        "retrieved_at": "2026-12-18T09:01:11.494724+00:00",
+        "content_hash": "fec3900ffc1259d459fe727ae275d0ca6a130f67636fc7a65db0562bc29e8d38",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.HIST1112.2016-2017": {
+        "source_id": "course.HIST1112.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50080",
+        "edition": "2016-2017",
+        "locator": "HIST 1112 / course description",
+        "retrieved_at": "2026-12-18T09:03:14.030389+00:00",
+        "content_hash": "1fd1d0f6a18852e79f883c0a149a028af581f60deb2244a7ccd9168856e9c2ab",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.HIST2111.2016-2017": {
+        "source_id": "course.HIST2111.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=48837",
+        "edition": "2016-2017",
+        "locator": "HIST 2111 / course description",
+        "retrieved_at": "2026-12-18T09:05:16.506314+00:00",
+        "content_hash": "c8dcefb5dbeb5e96b06b31795a5abec2b83ccb5be91f540824105a7b98c9f42a",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.HIST2112.2016-2017": {
+        "source_id": "course.HIST2112.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=48838",
+        "edition": "2016-2017",
+        "locator": "HIST 2112 / course description",
+        "retrieved_at": "2026-12-18T09:07:19.093052+00:00",
+        "content_hash": "0740d99ed0e609c68a5003f8a85e3d0d6121ac8c2dbd6a90d3b7c65b1ce310ed",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.ITAL1002.2016-2017": {
+        "source_id": "course.ITAL1002.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=49067",
+        "edition": "2016-2017",
+        "locator": "ITAL 1002 / course description",
+        "retrieved_at": "2026-12-18T06:27:07.864320+00:00",
+        "content_hash": "b7d37b85a329ac8d44db6a7a187c95dc0b956e1af499ae6155fb5a4f953edab0",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.JPN1002.2016-2017": {
+        "source_id": "course.JPN1002.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=49084",
+        "edition": "2016-2017",
+        "locator": "JPN 1002 / course description",
+        "retrieved_at": "2026-12-18T06:29:10.600832+00:00",
+        "content_hash": "0d14db1aeda29f7192375732d57500194bba42bc22a1c4aadbc1d1011d36bb9d",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.KOR1002.2016-2017": {
+        "source_id": "course.KOR1002.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=49826",
+        "edition": "2016-2017",
+        "locator": "KOR 1002 / course description",
+        "retrieved_at": "2026-12-18T06:31:13.277725+00:00",
+        "content_hash": "54cf40e743d49d6e147905792e628b5886ffd827036622c7917cfe4edff91142",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.LALS1102.2016-2017": {
+        "source_id": "course.LALS1102.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=49754",
+        "edition": "2016-2017",
+        "locator": "LALS 1102 / course description",
+        "retrieved_at": "2026-12-18T09:09:21.513217+00:00",
+        "content_hash": "1f1f3b2c3743edc60aeb926be93ae9c157de8d6edfa448ff07b6b7a1bc4215d8",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.LATN1002.2016-2017": {
+        "source_id": "course.LATN1002.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=49094",
+        "edition": "2016-2017",
+        "locator": "LATN 1002 / course description",
+        "retrieved_at": "2026-12-18T06:34:04.918792+00:00",
+        "content_hash": "c4be35ecc411d38951a2bfe85a0616b3bd50b5513ba48d847c5e78274ae677c3",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.MATH1101.2016-2017": {
+        "source_id": "course.MATH1101.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=49118",
+        "edition": "2016-2017",
+        "locator": "MATH 1101 / course description",
+        "retrieved_at": "2026-12-18T09:11:23.994924+00:00",
+        "content_hash": "d42e51d1a9f1b4d23497828d72ae18e4521ce1d57dd8b8b459bf561e32c032cd",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.MATH1111.2016-2017": {
+        "source_id": "course.MATH1111.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=49121",
+        "edition": "2016-2017",
+        "locator": "MATH 1111 / course description",
+        "retrieved_at": "2026-12-18T09:13:26.530164+00:00",
+        "content_hash": "02be15c6e9a70d374f40fb01007b611634ea737c2b0d98c9ea92dc76a4c29e76",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.MATH1112.2016-2017": {
+        "source_id": "course.MATH1112.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50213",
+        "edition": "2016-2017",
+        "locator": "MATH 1112 / course description",
+        "retrieved_at": "2026-12-18T09:15:28.890154+00:00",
+        "content_hash": "7a9deb37c273d572729934fd654ff92abf91bb056f90e0cae964101cdbeceba6",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.MATH1113.2016-2017": {
+        "source_id": "course.MATH1113.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=49122",
+        "edition": "2016-2017",
+        "locator": "MATH 1113 / course description",
+        "retrieved_at": "2026-12-18T09:17:32.506325+00:00",
+        "content_hash": "3e6ac6f0359c66fc0f3eb530e164699df9b7f8e4330f3fd8c5d71245af3d4030",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.MATH1190.2016-2017": {
+        "source_id": "course.MATH1190.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=49123",
+        "edition": "2016-2017",
+        "locator": "MATH 1190 / course description",
+        "retrieved_at": "2026-12-18T09:19:34.933378+00:00",
+        "content_hash": "a6b81a8186581fa5d5232e78c3a313fe9b15558e299875f93b8c0dd3a27fc3d6",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.MATH2202.2016-2017": {
+        "source_id": "course.MATH2202.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=49125",
+        "edition": "2016-2017",
+        "locator": "MATH 2202 / course description",
+        "retrieved_at": "2026-12-18T09:21:38.446875+00:00",
+        "content_hash": "9edff5b2e255f1693d2d16bd3ff3e6dc01ebfb876e2516917704cfecc734cea5",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.MATH2345.2016-2017": {
+        "source_id": "course.MATH2345.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50062",
+        "edition": "2016-2017",
+        "locator": "MATH 2345 / course description",
+        "retrieved_at": "2026-12-18T09:23:41.072913+00:00",
+        "content_hash": "e5ad0c5a1b3c49a4bcb1cdd83004b1ecb738f2fa03e553ec3fcee3dfeb9831fd",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.MATH3260.2016-2017": {
+        "source_id": "course.MATH3260.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=49129",
+        "edition": "2016-2017",
+        "locator": "MATH 3260 / course description",
+        "retrieved_at": "2026-12-18T09:25:43.545499+00:00",
+        "content_hash": "7cca634ce723167fc4e6f66aa5f6e01dce874bbabc6fedda47d79e6bce76094a",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.MATH3261.2016-2017": {
+        "source_id": "course.MATH3261.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=49130",
+        "edition": "2016-2017",
+        "locator": "MATH 3261 / course description",
+        "retrieved_at": "2026-12-18T09:27:45.957003+00:00",
+        "content_hash": "d53f7c067cb0381094a55b27d9adf0eb42e9396a1536a000f0343898341803c2",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.MATH3272.2016-2017": {
+        "source_id": "course.MATH3272.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=49131",
+        "edition": "2016-2017",
+        "locator": "MATH 3272 / course description",
+        "retrieved_at": "2026-12-18T09:29:49.544977+00:00",
+        "content_hash": "2cd27a412430b6c02341df180c9041ba72de27c1fb53eb024f20b84488519a69",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.MATH3332.2016-2017": {
+        "source_id": "course.MATH3332.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=49138",
+        "edition": "2016-2017",
+        "locator": "MATH 3332 / course description",
+        "retrieved_at": "2026-12-18T09:33:43.804704+00:00",
+        "content_hash": "590ff46cc09f847c6a78c7712d86e478bbf8421a3ee247777207a3c8eefb5254",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.MUSI1107.2016-2017": {
+        "source_id": "course.MUSI1107.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=49286",
+        "edition": "2016-2017",
+        "locator": "MUSI 1107 / course description",
+        "retrieved_at": "2026-12-18T09:35:46.706024+00:00",
+        "content_hash": "df05eab6ad9e90b10643da1d8c9e910fd0d35c641afa4877e4c9c335c75bdc64",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.PAX1102.2016-2017": {
+        "source_id": "course.PAX1102.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=49753",
+        "edition": "2016-2017",
+        "locator": "PAX 1102 / course description",
+        "retrieved_at": "2026-12-18T09:37:49.150516+00:00",
+        "content_hash": "86ebce5ac4d36fd88a85fef006f66158f7541a6bfe89adf670c1ad4dfa590c9c",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.PHIL2200.2016-2017": {
+        "source_id": "course.PHIL2200.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=49398",
+        "edition": "2016-2017",
+        "locator": "PHIL 2200 / course description",
+        "retrieved_at": "2026-12-18T09:39:51.716257+00:00",
+        "content_hash": "eb3842a6b849907c0ba5b33a232990ee5a874e6f10bb0284bcf3948d3637c413",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.PHYS1111.2016-2017": {
+        "source_id": "course.PHYS1111.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50599",
+        "edition": "2016-2017",
+        "locator": "PHYS 1111 / course description",
+        "retrieved_at": "2026-12-18T09:41:54.175422+00:00",
+        "content_hash": "68f942b0cc44957215904d2c3ad5d227a4b0ea42c746a37346d52218670a6cbe",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.PHYS1111L.2016-2017": {
+        "source_id": "course.PHYS1111L.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50039",
+        "edition": "2016-2017",
+        "locator": "PHYS 1111L / course description",
+        "retrieved_at": "2026-12-18T09:43:56.827021+00:00",
+        "content_hash": "8b7fad52276a3fe1d8ff3f0da29c1174e854a740c28300ea504d39affe400eaa",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.PHYS1112.2016-2017": {
+        "source_id": "course.PHYS1112.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50180",
+        "edition": "2016-2017",
+        "locator": "PHYS 1112 / course description",
+        "retrieved_at": "2026-12-18T09:45:59.332709+00:00",
+        "content_hash": "ca15e40f23a441623e5c68d39f9e3af256f234ef7a2678cbe832f420aab6cc01",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.PHYS1112L.2016-2017": {
+        "source_id": "course.PHYS1112L.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50040",
+        "edition": "2016-2017",
+        "locator": "PHYS 1112L / course description",
+        "retrieved_at": "2026-12-18T09:48:01.811959+00:00",
+        "content_hash": "879a66da3ff798917b6c8e1659436a011ab98c7bc164e9c91a9baf131cd6d957",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.PHYS2211.2016-2017": {
+        "source_id": "course.PHYS2211.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=49420",
+        "edition": "2016-2017",
+        "locator": "PHYS 2211 / course description",
+        "retrieved_at": "2026-12-18T09:50:04.531099+00:00",
+        "content_hash": "af7ed45646a4fa68f9bf220607f7ac331538d700fd581124376176eab7c2a5f4",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.PHYS2211L.2016-2017": {
+        "source_id": "course.PHYS2211L.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50041",
+        "edition": "2016-2017",
+        "locator": "PHYS 2211L / course description",
+        "retrieved_at": "2026-12-18T09:52:06.915296+00:00",
+        "content_hash": "9e690afd187091cb1d794c16d75341a9b55f935dd6e3679c5051966a69b0f914",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.PHYS2212.2016-2017": {
+        "source_id": "course.PHYS2212.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50181",
+        "edition": "2016-2017",
+        "locator": "PHYS 2212 / course description",
+        "retrieved_at": "2026-12-18T09:54:10.411359+00:00",
+        "content_hash": "7094a35e74868e0f729cf71ca55ef16b0a455312dc1eb1a3640fcc78329d6d02",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.PHYS2212L.2016-2017": {
+        "source_id": "course.PHYS2212L.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50042",
+        "edition": "2016-2017",
+        "locator": "PHYS 2212L / course description",
+        "retrieved_at": "2026-12-18T09:57:16.107921+00:00",
+        "content_hash": "277e8c2384cf82650e43d16a26ca2557b1169bc9b568adefd3f8ecb1a8bffbe1",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.POLS1101.2016-2017": {
+        "source_id": "course.POLS1101.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=49430",
+        "edition": "2016-2017",
+        "locator": "POLS 1101 / course description",
+        "retrieved_at": "2026-12-18T09:59:18.594503+00:00",
+        "content_hash": "336046465469c513699db8f3623e76eacdfdaebe4b27c3225dc81208daf61321",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.POLS2401.2016-2017": {
+        "source_id": "course.POLS2401.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50073",
+        "edition": "2016-2017",
+        "locator": "POLS 2401 / course description",
+        "retrieved_at": "2026-12-18T10:01:21.100509+00:00",
+        "content_hash": "f95ad94bee09bce66b2cbc388da4b4ea72ae2c9ec8deae222ee930bcbe2c5de6",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.PORT1002.2016-2017": {
+        "source_id": "course.PORT1002.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=49489",
+        "edition": "2016-2017",
+        "locator": "PORT 1002 / course description",
+        "retrieved_at": "2026-12-18T06:36:07.823080+00:00",
+        "content_hash": "0f7ad18f28e75006560004472f6bbba81b34baafcdca924c1428c7b73082424d",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.PSYC1101.2016-2017": {
+        "source_id": "course.PSYC1101.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=49492",
+        "edition": "2016-2017",
+        "locator": "PSYC 1101 / course description",
+        "retrieved_at": "2026-12-18T10:03:23.500648+00:00",
+        "content_hash": "8d3a654107bf9bac906f843d34b851ba8d6ef3b45f1cae236cbfaf0a2f477a9d",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.RELS1102.2016-2017": {
+        "source_id": "course.RELS1102.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=49752",
+        "edition": "2016-2017",
+        "locator": "RELS 1102 / course description",
+        "retrieved_at": "2026-12-18T10:05:26.120279+00:00",
+        "content_hash": "646294870e4fc84a5aff336e9520e1f0c44a38a3d54ebb1f81501625baefd321",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.RUSS1002.2016-2017": {
+        "source_id": "course.RUSS1002.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=49533",
+        "edition": "2016-2017",
+        "locator": "RUSS 1002 / course description",
+        "retrieved_at": "2026-12-18T06:38:10.499949+00:00",
+        "content_hash": "1587cee933b0b728fc6ccfcd5999ab8a4addb591ba3100b4fbf0321e372d82d5",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.SOCI1101.2016-2017": {
+        "source_id": "course.SOCI1101.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=49979",
+        "edition": "2016-2017",
+        "locator": "SOCI 1101 / course description",
+        "retrieved_at": "2026-12-18T10:07:28.597869+00:00",
+        "content_hash": "0e7d2e6ad9a29ec32034904aceb9459557a94dc4a45e7b08d6e5cbae94fbd15e",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.SPAN1002.2016-2017": {
+        "source_id": "course.SPAN1002.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=49585",
+        "edition": "2016-2017",
+        "locator": "SPAN 1002 / course description",
+        "retrieved_at": "2026-12-18T06:40:13.465119+00:00",
+        "content_hash": "12d73d765e5ba22cdadde39b4eeab6c0149c294548eed7507d8238b7527876e3",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.STS1101.2016-2017": {
+        "source_id": "course.STS1101.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50191",
+        "edition": "2016-2017",
+        "locator": "STS 1101 / course description",
+        "retrieved_at": "2026-12-18T10:09:31.067003+00:00",
+        "content_hash": "43fee0d8e3c742e5ba23d9f5c2ed0aef7681398ddcf8102902b650c5a0b6c749",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.SWE3633.2016-2017": {
+        "source_id": "course.SWE3633.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50250",
+        "edition": "2016-2017",
+        "locator": "SWE 3633 / course description",
+        "retrieved_at": "2026-12-18T10:11:33.439902+00:00",
+        "content_hash": "bf37d68ca172b90cfa7c9eef196482414bcc7acdf66c507ccf7409828a967479",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.SWE3643.2016-2017": {
+        "source_id": "course.SWE3643.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50251",
+        "edition": "2016-2017",
+        "locator": "SWE 3643 / course description",
+        "retrieved_at": "2026-12-18T10:13:35.858879+00:00",
+        "content_hash": "4f0d494370ec0f90116fa9a948fe26cce42385d38132804ee18cd17136f4732e",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.SWE3683.2016-2017": {
+        "source_id": "course.SWE3683.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50252",
+        "edition": "2016-2017",
+        "locator": "SWE 3683 / course description",
+        "retrieved_at": "2026-12-18T10:15:38.409074+00:00",
+        "content_hash": "12f04770ce4c70670c5a8be0fe03c25fe33bae19f784cf67da091b35877ee99f",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.SWE3843.2016-2017": {
+        "source_id": "course.SWE3843.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50664",
+        "edition": "2016-2017",
+        "locator": "SWE 3843 / course description",
+        "retrieved_at": "2026-12-18T10:17:40.890087+00:00",
+        "content_hash": "11bc1f3bade184dbf0be86d84e3390e47533990c5c2fe4f996ff95cf797cca05",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.SWE4633.2016-2017": {
+        "source_id": "course.SWE4633.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50253",
+        "edition": "2016-2017",
+        "locator": "SWE 4633 / course description",
+        "retrieved_at": "2026-12-18T10:19:43.413732+00:00",
+        "content_hash": "d76a13daa2b76cc285fc09e4a28197537e27f46bbc890090b6f935a1248d7bc4",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.TCOM2010.2016-2017": {
+        "source_id": "course.TCOM2010.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50839",
+        "edition": "2016-2017",
+        "locator": "TCOM 2010 / course description",
+        "retrieved_at": "2026-12-18T10:21:46.057017+00:00",
+        "content_hash": "d9a0090a895272cadba62173a74bc3662677b6142f6ca38cd131f9a836326b04",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.TPS1107.2016-2017": {
+        "source_id": "course.TPS1107.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50240",
+        "edition": "2016-2017",
+        "locator": "TPS 1107 / course description",
+        "retrieved_at": "2026-12-18T10:23:48.647310+00:00",
+        "content_hash": "743dd135d7f8c0edfbd4782b8158bb21a3c2cfb778c7f689bb222dfa381c950a",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      }
+    },
+    "entries": {
+      "AADS 1102": {
+        "title": "Issues in African and African Diaspora Studies",
+        "hours": [
+          3
+        ],
+        "source_id": "course.AADS1102.2016-2017"
+      },
+      "AMST 1102": {
+        "title": "American Identities",
+        "hours": [
+          3
+        ],
+        "source_id": "course.AMST1102.2016-2017"
+      },
+      "ANTH 1102": {
+        "title": "Introduction to Anthropology",
+        "hours": [
+          3
+        ],
+        "source_id": "course.ANTH1102.2016-2017"
+      },
+      "ART 1107": {
+        "title": "Art in Society",
+        "hours": [
+          3
+        ],
+        "source_id": "course.ART1107.2016-2017"
+      },
+      "ASIA 1102": {
+        "title": "Introduction to Asian Cultures",
+        "hours": [
+          3
+        ],
+        "source_id": "course.ASIA1102.2016-2017"
+      },
+      "BIOL 1107": {
+        "title": "Biological Principles I",
+        "hours": [
+          3
+        ],
+        "source_id": "course.BIOL1107.2016-2017"
+      },
+      "BIOL 1107L": {
+        "title": "Biological Principles I Laboratory",
+        "hours": [
+          1
+        ],
+        "source_id": "course.BIOL1107L.2016-2017"
+      },
+      "BIOL 1108": {
+        "title": "Biological Principles II",
+        "hours": [
+          3
+        ],
+        "source_id": "course.BIOL1108.2016-2017"
+      },
+      "BIOL 1108L": {
+        "title": "Biological Principles II Laboratory",
+        "hours": [
+          1
+        ],
+        "source_id": "course.BIOL1108L.2016-2017"
+      },
+      "CGDD 4203": {
+        "title": "Mobile & Casual Game Development",
+        "hours": [
+          3
+        ],
+        "source_id": "course.CGDD4203.2016-2017"
+      },
+      "CHEM 1211": {
+        "title": "General Chemistry I",
+        "hours": [
+          3
+        ],
+        "source_id": "course.CHEM1211.2016-2017"
+      },
+      "CHEM 1211L": {
+        "title": "General Chemistry I Laboratory",
+        "hours": [
+          1
+        ],
+        "source_id": "course.CHEM1211L.2016-2017"
+      },
+      "CHEM 1212": {
+        "title": "General Chemistry II",
+        "hours": [
+          3
+        ],
+        "source_id": "course.CHEM1212.2016-2017"
+      },
+      "CHEM 1212L": {
+        "title": "General Chemistry II Laboratory",
+        "hours": [
+          1
+        ],
+        "source_id": "course.CHEM1212L.2016-2017"
+      },
+      "CHNS 1002": {
+        "title": "Introduction to Chinese Language and Culture II",
+        "hours": [
+          3
+        ],
+        "source_id": "course.CHNS1002.2016-2017"
+      },
+      "COM 1100": {
+        "title": "Human Communication",
+        "hours": [
+          3
+        ],
+        "source_id": "course.COM1100.2016-2017"
+      },
+      "CRJU 1101": {
+        "title": "Foundations of Criminal Justice",
+        "hours": [
+          3
+        ],
+        "source_id": "course.CRJU1101.2016-2017"
+      },
+      "CS 1301": {
+        "title": "Programming Principles I",
+        "hours": [
+          4
+        ],
+        "source_id": "course.CS1301.2016-2017"
+      },
+      "CS 1302": {
+        "title": "Programming Principles II",
+        "hours": [
+          4
+        ],
+        "source_id": "course.CS1302.2016-2017"
+      },
+      "CS 3304": {
+        "title": "Data Structures",
+        "hours": [
+          4
+        ],
+        "source_id": "course.CS3304.2016-2017"
+      },
+      "CS 3410": {
+        "title": "Introduction to Database Systems",
+        "hours": [
+          3
+        ],
+        "source_id": "course.CS3410.2016-2017"
+      },
+      "CS 3501": {
+        "title": "Computer Organization, Architecture, and Communications",
+        "hours": [
+          4
+        ],
+        "source_id": "course.CS3501.2016-2017"
+      },
+      "CS 3502": {
+        "title": "Operating Systems",
+        "hours": [
+          3
+        ],
+        "source_id": "course.CS3502.2016-2017"
+      },
+      "CS 4242": {
+        "title": "Artificial Intelligence",
+        "hours": [
+          3
+        ],
+        "source_id": "course.CS4242.2016-2017"
+      },
+      "CS 4305": {
+        "title": "Software Engineering",
+        "hours": [
+          3
+        ],
+        "source_id": "course.CS4305.2016-2017"
+      },
+      "CS 4306": {
+        "title": "Algorithm Analysis",
+        "hours": [
+          3
+        ],
+        "source_id": "course.CS4306.2016-2017"
+      },
+      "CS 4308": {
+        "title": "Concepts of Programming Languages",
+        "hours": [
+          3
+        ],
+        "source_id": "course.CS4308.2016-2017"
+      },
+      "CS 4322": {
+        "title": "Mobile Software Development",
+        "hours": [
+          3
+        ],
+        "source_id": "course.CS4322.2016-2017"
+      },
+      "CS 4400": {
+        "title": "Directed Studies",
+        "hours": [
+          1,
+          2,
+          3
+        ],
+        "source_id": "course.CS4400.2016-2017"
+      },
+      "CS 4412": {
+        "title": "Data Mining",
+        "hours": [
+          3
+        ],
+        "source_id": "course.CS4412.2016-2017"
+      },
+      "CS 4472": {
+        "title": "Distributed Computing",
+        "hours": [
+          3
+        ],
+        "source_id": "course.CS4472.2016-2017"
+      },
+      "CS 4491": {
+        "title": "Advanced Topics in Computer Science",
+        "hours": [
+          3
+        ],
+        "source_id": "course.CS4491.2016-2017"
+      },
+      "CS 4504": {
+        "title": "Distributed Computing",
+        "hours": [
+          3
+        ],
+        "source_id": "course.CS4504.2016-2017"
+      },
+      "CS 4512": {
+        "title": "Systems Programming",
+        "hours": [
+          3
+        ],
+        "source_id": "course.CS4512.2016-2017"
+      },
+      "CS 4514": {
+        "title": "Real-Time Systems",
+        "hours": [
+          3
+        ],
+        "source_id": "course.CS4514.2016-2017"
+      },
+      "CS 4522": {
+        "title": "HPC & Parallel Programming",
+        "hours": [
+          3
+        ],
+        "source_id": "course.CS4522.2016-2017"
+      },
+      "CS 4524": {
+        "title": "Cloud Computing",
+        "hours": [
+          3
+        ],
+        "source_id": "course.CS4524.2016-2017"
+      },
+      "CS 4612": {
+        "title": "Secure Software Development",
+        "hours": [
+          3
+        ],
+        "source_id": "course.CS4612.2016-2017"
+      },
+      "CS 4622": {
+        "title": "Computer Networks",
+        "hours": [
+          3
+        ],
+        "source_id": "course.CS4622.2016-2017"
+      },
+      "CS 4632": {
+        "title": "Modeling and Simulation",
+        "hours": [
+          3
+        ],
+        "source_id": "course.CS4632.2016-2017"
+      },
+      "CS 4712": {
+        "title": "User Interface Engineering",
+        "hours": [
+          3
+        ],
+        "source_id": "course.CS4712.2016-2017"
+      },
+      "CS 4720": {
+        "title": "Internet Programming",
+        "hours": [
+          3
+        ],
+        "source_id": "course.CS4720.2016-2017"
+      },
+      "CS 4722": {
+        "title": "Computer Graphics and Multimedia",
+        "hours": [
+          3
+        ],
+        "source_id": "course.CS4722.2016-2017"
+      },
+      "CS 4732": {
+        "title": "Digital Image Processing",
+        "hours": [
+          3
+        ],
+        "source_id": "course.CS4732.2016-2017"
+      },
+      "CS 4850": {
+        "title": "Computer Science Senior Project",
+        "hours": [
+          3
+        ],
+        "source_id": "course.CS4850.2016-2017"
+      },
+      "CSE 3801": {
+        "title": "Professional Practices and Ethics",
+        "hours": [
+          2
+        ],
+        "source_id": "course.CSE3801.2016-2017"
+      },
+      "DANC 1107": {
+        "title": "Dance in Society",
+        "hours": [
+          3
+        ],
+        "source_id": "course.DANC1107.2016-2017"
+      },
+      "ECON 1000": {
+        "title": "Contemporary Economic Issues",
+        "hours": [
+          2
+        ],
+        "source_id": "course.ECON1000.2016-2017"
+      },
+      "ECON 2100": {
+        "title": "Principles of Microeconomics",
+        "hours": [
+          3
+        ],
+        "source_id": "course.ECON2100.2016-2017"
+      },
+      "ENGL 1101": {
+        "title": "Composition I",
+        "hours": [
+          3
+        ],
+        "source_id": "course.ENGL1101.2016-2017"
+      },
+      "ENGL 1102": {
+        "title": "Composition II",
+        "hours": [
+          3
+        ],
+        "source_id": "course.ENGL1102.2016-2017"
+      },
+      "ENGL 2110": {
+        "title": "World Literature",
+        "hours": [
+          3
+        ],
+        "source_id": "course.ENGL2110.2016-2017"
+      },
+      "ENGL 2111": {
+        "title": "Early World Literature",
+        "hours": [
+          3
+        ],
+        "source_id": "course.ENGL2111.2016-2017"
+      },
+      "ENGL 2112": {
+        "title": "World Literature mid 1600s to Present",
+        "hours": [
+          3
+        ],
+        "source_id": "course.ENGL2112.2016-2017"
+      },
+      "ENGL 2120": {
+        "title": "British Literature",
+        "hours": [
+          3
+        ],
+        "source_id": "course.ENGL2120.2016-2017"
+      },
+      "ENGL 2121": {
+        "title": "Early British Literature",
+        "hours": [
+          3
+        ],
+        "source_id": "course.ENGL2121.2016-2017"
+      },
+      "ENGL 2122": {
+        "title": "British Literature late 1700s to Present",
+        "hours": [
+          3
+        ],
+        "source_id": "course.ENGL2122.2016-2017"
+      },
+      "ENGL 2130": {
+        "title": "American Literature",
+        "hours": [
+          3
+        ],
+        "source_id": "course.ENGL2130.2016-2017"
+      },
+      "ENGL 2131": {
+        "title": "Early American Literature",
+        "hours": [
+          3
+        ],
+        "source_id": "course.ENGL2131.2016-2017"
+      },
+      "ENGL 2132": {
+        "title": "American Literature mid 1800s to Present",
+        "hours": [
+          3
+        ],
+        "source_id": "course.ENGL2132.2016-2017"
+      },
+      "ENGL 2300": {
+        "title": "African-American Literature",
+        "hours": [
+          3
+        ],
+        "source_id": "course.ENGL2300.2016-2017"
+      },
+      "FL 1002": {
+        "title": "Introduction to Foreign Language and Culture II",
+        "hours": [
+          3
+        ],
+        "source_id": "course.FL1002.2016-2017"
+      },
+      "FREN 1002": {
+        "title": "Introduction to French Language and Culture II",
+        "hours": [
+          3
+        ],
+        "source_id": "course.FREN1002.2016-2017"
+      },
+      "GEOG 1101": {
+        "title": "Introduction to Human Geography",
+        "hours": [
+          3
+        ],
+        "source_id": "course.GEOG1101.2016-2017"
+      },
+      "GRMN 1002": {
+        "title": "Introduction to German Language and Culture II",
+        "hours": [
+          3
+        ],
+        "source_id": "course.GRMN1002.2016-2017"
+      },
+      "GWST 1102": {
+        "title": "Love and Sex",
+        "hours": [
+          3
+        ],
+        "source_id": "course.GWST1102.2016-2017"
+      },
+      "HIST 1100": {
+        "title": "Introduction to World History",
+        "hours": [
+          3
+        ],
+        "source_id": "course.HIST1100.2016-2017"
+      },
+      "HIST 1111": {
+        "title": "Pre-Modern World History",
+        "hours": [
+          3
+        ],
+        "source_id": "course.HIST1111.2016-2017"
+      },
+      "HIST 1112": {
+        "title": "Modern World History",
+        "hours": [
+          3
+        ],
+        "source_id": "course.HIST1112.2016-2017"
+      },
+      "HIST 2111": {
+        "title": "United States History to 1877",
+        "hours": [
+          3
+        ],
+        "source_id": "course.HIST2111.2016-2017"
+      },
+      "HIST 2112": {
+        "title": "United States History Since 1877",
+        "hours": [
+          3
+        ],
+        "source_id": "course.HIST2112.2016-2017"
+      },
+      "ITAL 1002": {
+        "title": "Introduction to Italian Language and Culture II",
+        "hours": [
+          3
+        ],
+        "source_id": "course.ITAL1002.2016-2017"
+      },
+      "JPN 1002": {
+        "title": "Introduction to Japanese Language and Culture II",
+        "hours": [
+          3
+        ],
+        "source_id": "course.JPN1002.2016-2017"
+      },
+      "KOR 1002": {
+        "title": "Introduction to Korean Language and Culture II",
+        "hours": [
+          3
+        ],
+        "source_id": "course.KOR1002.2016-2017"
+      },
+      "LALS 1102": {
+        "title": "Understanding Latin America",
+        "hours": [
+          3
+        ],
+        "source_id": "course.LALS1102.2016-2017"
+      },
+      "LATN 1002": {
+        "title": "Introduction to Latin Language and Culture II",
+        "hours": [
+          3
+        ],
+        "source_id": "course.LATN1002.2016-2017"
+      },
+      "MATH 1101": {
+        "title": "Introduction to Mathematical Modeling",
+        "hours": [
+          3
+        ],
+        "source_id": "course.MATH1101.2016-2017"
+      },
+      "MATH 1111": {
+        "title": "College Algebra",
+        "hours": [
+          3
+        ],
+        "source_id": "course.MATH1111.2016-2017"
+      },
+      "MATH 1112": {
+        "title": "College Trigonometry",
+        "hours": [
+          3
+        ],
+        "source_id": "course.MATH1112.2016-2017"
+      },
+      "MATH 1113": {
+        "title": "Precalculus",
+        "hours": [
+          3
+        ],
+        "source_id": "course.MATH1113.2016-2017"
+      },
+      "MATH 1190": {
+        "title": "Calculus I",
+        "hours": [
+          4
+        ],
+        "source_id": "course.MATH1190.2016-2017"
+      },
+      "MATH 2202": {
+        "title": "Calculus II",
+        "hours": [
+          4
+        ],
+        "source_id": "course.MATH2202.2016-2017"
+      },
+      "MATH 2345": {
+        "title": "Discrete Mathematics",
+        "hours": [
+          3
+        ],
+        "source_id": "course.MATH2345.2016-2017"
+      },
+      "MATH 3260": {
+        "title": "Linear Algebra I",
+        "hours": [
+          3
+        ],
+        "source_id": "course.MATH3260.2016-2017"
+      },
+      "MATH 3261": {
+        "title": "Numerical Methods I",
+        "hours": [
+          3
+        ],
+        "source_id": "course.MATH3261.2016-2017"
+      },
+      "MATH 3272": {
+        "title": "Introduction to Linear Programming",
+        "hours": [
+          3
+        ],
+        "source_id": "course.MATH3272.2016-2017"
+      },
+      "MATH 3332": {
+        "title": "Probability and Inference",
+        "hours": [
+          3
+        ],
+        "source_id": "course.MATH3332.2016-2017"
+      },
+      "MUSI 1107": {
+        "title": "Music in Society",
+        "hours": [
+          3
+        ],
+        "source_id": "course.MUSI1107.2016-2017"
+      },
+      "PAX 1102": {
+        "title": "Understanding Peace and Conflict",
+        "hours": [
+          3
+        ],
+        "source_id": "course.PAX1102.2016-2017"
+      },
+      "PHIL 2200": {
+        "title": "Ways of Knowing",
+        "hours": [
+          3
+        ],
+        "source_id": "course.PHIL2200.2016-2017"
+      },
+      "PHYS 1111": {
+        "title": "Introductory Physics I",
+        "hours": [
+          3
+        ],
+        "source_id": "course.PHYS1111.2016-2017"
+      },
+      "PHYS 1111L": {
+        "title": "Introductory Physics Laboratory I",
+        "hours": [
+          1
+        ],
+        "source_id": "course.PHYS1111L.2016-2017"
+      },
+      "PHYS 1112": {
+        "title": "Introductory Physics II",
+        "hours": [
+          3
+        ],
+        "source_id": "course.PHYS1112.2016-2017"
+      },
+      "PHYS 1112L": {
+        "title": "Introductory Physics Laboratory II",
+        "hours": [
+          1
+        ],
+        "source_id": "course.PHYS1112L.2016-2017"
+      },
+      "PHYS 2211": {
+        "title": "Principles of Physics I",
+        "hours": [
+          3
+        ],
+        "source_id": "course.PHYS2211.2016-2017"
+      },
+      "PHYS 2211L": {
+        "title": "Principles of Physics Laboratory I",
+        "hours": [
+          1
+        ],
+        "source_id": "course.PHYS2211L.2016-2017"
+      },
+      "PHYS 2212": {
+        "title": "Principles of Physics II",
+        "hours": [
+          3
+        ],
+        "source_id": "course.PHYS2212.2016-2017"
+      },
+      "PHYS 2212L": {
+        "title": "Principles of Physics Laboratory II",
+        "hours": [
+          1
+        ],
+        "source_id": "course.PHYS2212L.2016-2017"
+      },
+      "POLS 1101": {
+        "title": "American Government",
+        "hours": [
+          3
+        ],
+        "source_id": "course.POLS1101.2016-2017"
+      },
+      "POLS 2401": {
+        "title": "Global Issues",
+        "hours": [
+          3
+        ],
+        "source_id": "course.POLS2401.2016-2017"
+      },
+      "PORT 1002": {
+        "title": "Introduction to Portuguese Language and Lusophone Cultures II",
+        "hours": [
+          3
+        ],
+        "source_id": "course.PORT1002.2016-2017"
+      },
+      "PSYC 1101": {
+        "title": "Introduction to General Psychology",
+        "hours": [
+          3
+        ],
+        "source_id": "course.PSYC1101.2016-2017"
+      },
+      "RELS 1102": {
+        "title": "Understanding Religious Studies",
+        "hours": [
+          3
+        ],
+        "source_id": "course.RELS1102.2016-2017"
+      },
+      "RUSS 1002": {
+        "title": "Introduction to Russian Language and Culture II",
+        "hours": [
+          3
+        ],
+        "source_id": "course.RUSS1002.2016-2017"
+      },
+      "SOCI 1101": {
+        "title": "Introduction to Sociology",
+        "hours": [
+          3
+        ],
+        "source_id": "course.SOCI1101.2016-2017"
+      },
+      "SPAN 1002": {
+        "title": "Introduction to Spanish Language and Culture II",
+        "hours": [
+          3
+        ],
+        "source_id": "course.SPAN1002.2016-2017"
+      },
+      "STS 1101": {
+        "title": "Science, Technology, and Society",
+        "hours": [
+          3
+        ],
+        "source_id": "course.STS1101.2016-2017"
+      },
+      "SWE 3633": {
+        "title": "Software Architecture and Design",
+        "hours": [
+          3
+        ],
+        "source_id": "course.SWE3633.2016-2017"
+      },
+      "SWE 3643": {
+        "title": "Software Testing & Quality Assurance",
+        "hours": [
+          3
+        ],
+        "source_id": "course.SWE3643.2016-2017"
+      },
+      "SWE 3683": {
+        "title": "Embedded Systems Analysis and Design",
+        "hours": [
+          3
+        ],
+        "source_id": "course.SWE3683.2016-2017"
+      },
+      "SWE 3843": {
+        "title": "Embedded Systems Construction and Testing",
+        "hours": [
+          3
+        ],
+        "source_id": "course.SWE3843.2016-2017"
+      },
+      "SWE 4633": {
+        "title": "Component-Based Software Development",
+        "hours": [
+          3
+        ],
+        "source_id": "course.SWE4633.2016-2017"
+      },
+      "TCOM 2010": {
+        "title": "Technical Writing",
+        "hours": [
+          3
+        ],
+        "source_id": "course.TCOM2010.2016-2017"
+      },
+      "TPS 1107": {
+        "title": "Theatre in Society",
+        "hours": [
+          3
+        ],
+        "source_id": "course.TPS1107.2016-2017"
+      }
+    }
+  }
 }

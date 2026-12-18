@@ -155,6 +155,19 @@ The check reads the published clauses before each course description. It compare
 
 A passing comparison still needs judgment. Placement, permissions and equivalent credit require student evidence. The check compares the presence of a clearance, leaving its content for individual review. It uses the reviewed math list for the economics requirement, the paired B reading for CSE 2300, and the classification and CCSE internship sources for CSE 4983. Check those interpretations and course notes separately. See [registration evidence](registration.md) for the exact decisions.
 
+## Check programming grades
+
+The [grade table](catalogs.md#programming-grades-in-each-edition) compares 60 course entries. In Audit, open the course hours and programming grades section and choose a course marked Grades. The earlier courses are the ones whose grades matter. For CS 3305 in 2026–27, the B language applies to the two alternate engineering courses. The check does not attach that B to CSE 1322 or its lab.
+
+To replay all rows, keep the source PDF files under their academic years, such as `2018-2019.pdf`. The 2026–27 archive is `soar-2026.pdf`. For the two years with individual course pages use names such as `y16_CS1302.txt` and `y25_CSE1322.txt` with matching `.meta` files. Place the Owl Express captures described below in the same folder.
+
+```sh
+uv run python -m scripts.programming_grades /path/to/captures
+uv run python -m scripts.programming_grades /path/to/captures --year 2019-2020 --candidate /tmp/programming.json
+```
+
+Compare a candidate with the [reviewed records](../data/sources/programming.json), then check both publications and the [independent grade controls](../tests/test_programming_grades.py). The fingerprint binds the course and semester source hashes to the edition, course and assessment. A changed source invalidates that grade comparison. Check it again before revising the evidence. The historical values never enter a current enrollment decision.
+
 ## Check a semester in Owl Express
 
 The [semester ledger](registration.md#registration-in-a-specific-semester) links the reviewed public course detail pages. The [metadata](../data/sources/registration.json) uses keys such as `owl.202701.CS3305`. Keep the original HTML outside the repository. For this example the filenames are `owl-202701-CS3305.html` and `owl-202701-CS3305.meta`. The JSON sidecar contains the exact `url`, a timezone-aware `retrieved_at` and the SHA-256 `content_hash` of the bytes.
@@ -168,7 +181,7 @@ The first command checks the reviewed digests and dates. A fresh download can ch
 
 ### Compare fall credit options across years
 
-In **Audit → Sources and assumptions → Check course hours**, select a course to compare its publication with the fall of the same year. The browser fetches the local [comparison](../packages/planner/semester.py) for the whole edition from `GET /catalogs/{year}/credit-checks` on demand. Selecting a course stays in the browser. The two revision IDs identify the degree and the set of semester captures. If the semester file is missing or belongs to another year, the degree audit still works.
+In **Audit → Sources and assumptions → Check course hours and programming grades**, select a course to compare its publication with the fall of the same year. The browser fetches the local [comparison](../packages/planner/semester.py) for the whole edition from `GET /catalogs/{year}/credit-checks` on demand. Selecting a course stays in the browser. The two revision IDs identify the degree and the set of semester captures. If the semester file is missing or belongs to another year, the degree audit still works.
 
 A separate [semester check](../scripts/semester_credits.py) compares each named course with its own fall entry. Use the same saved file and metadata format. For example, use `owl-201608-CS3304.html` and `owl-201608-CS3304.meta` for Fall 2016. Keep the capture folder local. Each public link identifies a course and semester. The credit field can express a range or separate choices.
 

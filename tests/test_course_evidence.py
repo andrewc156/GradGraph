@@ -220,14 +220,14 @@ def test_a_checked_pdf_must_match_the_years_degree_or_full_archive(bad):
         compile_edition(data)
 
 
-def test_all_published_course_links_are_distinct_in_2025():
-    year = "2025-2026"
+@pytest.mark.parametrize("year, expected,catoid", [("2016-2017", 114, 29), ("2025-2026", 144, 79)])
+def test_each_rendered_course_has_its_own_verified_link(year, expected, catoid):
     stored = facts(year)
     directory = stored.course_details
     edition = catalog(year)
     assert edition.coverage["course_details"] == "checked"
     assert set(edition.courses) == set(directory.entries) == set(stored.titles)
-    assert len({c.detail_url for c in edition.courses.values()}) == 144
+    assert len({c.detail_url for c in edition.courses.values()}) == expected
     for code, entry in directory.entries.items():
         source = directory.sources[entry.source_id]
         course = edition.courses[code]
@@ -235,8 +235,15 @@ def test_all_published_course_links_are_distinct_in_2025():
         assert entry.hours == sorted({course.credits, *course.variable})
         assert course.title == entry.title
         assert entry.page is None and source.url == course.detail_url
+        assert "confirm catalog title" not in course.title
+        assert "confirm catalog title" not in (course.listed_title or "")
+        if code == "PORT 1002" and year == "2016-2017":
+            assert course.title == "Introduction to Portuguese Language and Lusophone Cultures II"
         assert source.url.startswith(
-            "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid="
+            tuple(
+                f"https://catalog.kennesaw.edu/preview_course{suffix}.php?catoid={catoid}&coid="
+                for suffix in ("", "_nopop")
+            )
         )
 
 

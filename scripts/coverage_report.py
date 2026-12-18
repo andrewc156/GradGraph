@@ -9,7 +9,8 @@ from packages.planner.directory import course_directory
 from packages.planner.history import difference
 from packages.planner.library import library
 from packages.planner.semester import DIRECTORY as SEMESTERS
-from packages.planner.semester import SemesterCredits, checked
+from packages.planner.semester import SemesterCredits, checked, compare_credits, programming_reviews
+from scripts.programming_grades import targets
 
 DEST = ROOT / "docs" / "catalogs.md"
 
@@ -62,6 +63,57 @@ def semester_checks(items) -> list[str]:
                     f"- [{code}, {source.effective_from}]({source.url}) · {source.finding}"
                 )
     return [*lines, "", *notes, ""] if notes else [*lines, ""]
+
+
+def programming_checks(items) -> list[str]:
+    lines = [
+        "## Programming grades in each edition",
+        "",
+        (
+            "The degree column is the BSCS minimum for the work in the second column. "
+            "The course column reports only an explicit grade on that route to the next course. "
+            "An entry can leave the grade unstated. Other eligibility rules can still apply. "
+            "The last column is the grade displayed in Owl Express in the opening fall. "
+            "The final two columns link to the original publications."
+        ),
+        "",
+        (
+            "For CS 3410 in 2019–20 and 2020–21 the description calls for B in both components while "
+            "the fall listing shows C. The degree requires B. Confirm any exception with CCSE. "
+            "The 2026–27 Data Structures entry still names a B for the MTRE or CPE route. "
+            "This table concerns only the programming route."
+        ),
+        "",
+        (
+            "These [historical controls](../data/sources/programming.json) help explain differences. "
+            "A registration listing cannot change a degree rule. For planning a future term use the "
+            "[current enrollment checks](registration.md). [Replay the comparisons](import.md#check-programming-grades)."
+        ),
+        "",
+        "| Edition | Earlier work | Degree | Next course | Course | Fall listing |",
+        "|---|---|---|---|---|---|",
+    ]
+    reviews = programming_reviews()
+    for item in items:
+        if not item.available or item.year not in reviews:
+            lines.append(f"| {item.year} | No grade comparison | | | | |")
+            continue
+        degree = catalog(item.year)
+        checked_entries = compare_credits(item.year).courses
+        required = targets(degree)
+        if reviews[item.year].keys() != required.keys():
+            raise ValueError(f"Check the programming coverage for {item.year}")
+        for code, pair in required.items():
+            evidence = checked_entries[code]
+            record = evidence.programming
+            if not record or record.applies_to != pair:
+                raise ValueError(f"Check both grade publications for {code} in {item.year}")
+            label = record.stated_in_course or "Not specified"
+            lines.append(
+                f"| {item.year} | {' and '.join(pair)} | {record.degree_minimum} | {code} | "
+                f"[{label}]({evidence.course.detail_url}) | [{record.in_fall}]({evidence.semester.url}) |"
+            )
+    return [*lines, ""]
 
 
 def report() -> str:
@@ -162,6 +214,7 @@ def report() -> str:
             ),
             "",
             *semester_checks(items),
+            *programming_checks(items),
             "## Courses outside the degree lists",
             "",
             (

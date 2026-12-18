@@ -92,9 +92,12 @@ test("student screens reflow and expose names, roles and states", async ({
     await expect(page.locator(selector).first()).toBeVisible();
     await checkScreen(page, tab + " on phone");
     if (tab === "Audit") {
-      const summary = page.getByText("Check 2026-2027 course hours", {
-        exact: true,
-      });
+      const summary = page.getByText(
+        "Check 2026-2027 course hours and programming grades",
+        {
+          exact: true,
+        },
+      );
       await summary.click();
       await page.getByLabel("Degree or core course").selectOption("CS 3305");
       await summary.evaluate((element) =>

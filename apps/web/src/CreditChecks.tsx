@@ -5,6 +5,47 @@ import { printedHours } from "./recordTypes";
 
 type Comparison = Schema["CreditComparison"];
 
+function GradeComparison({ item }: { item: Schema["CourseCheck"] }) {
+  const grades = item.programming;
+  if (!grades || !item.semester) return null;
+  const { applies_to, degree_minimum, stated_in_course, in_fall } = grades;
+  const mismatch = stated_in_course && stated_in_course !== in_fall;
+  return (
+    <div>
+      <b>Grades for {applies_to.join(" and ")}</b>
+      <ul>
+        <li>BSCS requirement · {degree_minimum} or better</li>
+        <li>
+          {item.course.code} course entry ·{" "}
+          {stated_in_course
+            ? stated_in_course + " or better"
+            : "No grade specified for this route"}
+        </li>
+        <li>
+          {item.semester.effective_from} registration listing · {in_fall} or
+          better
+        </li>
+      </ul>
+      {mismatch && (
+        <p className="note">
+          The course entry and registration listing disagree. Ask CCSE which
+          minimum applied to your enrollment.
+        </p>
+      )}
+      {degree_minimum !== in_fall && (
+        <p>
+          A registration minimum cannot change the degree requirement. Confirm
+          any progression exception with advising.
+        </p>
+      )}
+      <small>
+        These grades describe this edition and semester. Check Graph for
+        registration in a planned term.
+      </small>
+    </div>
+  );
+}
+
 function CourseHours({ item }: { item: Schema["CourseCheck"] }) {
   const { course, captured, semester } = item;
   const publication = course.detail_url;
@@ -40,6 +81,7 @@ function CourseHours({ item }: { item: Schema["CourseCheck"] }) {
           >
             {semester.finding}
           </p>
+          <GradeComparison item={item} />
         </>
       ) : (
         <p>Fall hours have not been checked for this course.</p>
@@ -61,18 +103,25 @@ function CourseSelector({ data }: { data: Comparison }) {
   );
   const unchecked =
     codes.length - conflicts.length - missing.length - matched.length;
+  const gradeConflicts = codes.filter((c) => {
+    const g = data.courses[c].programming;
+    return g?.stated_in_course && g.stated_in_course !== g.in_fall;
+  });
   const [code, setCode] = useState(
-    conflicts[0] ?? missing[0] ?? matched[0] ?? codes[0],
+    conflicts[0] ?? missing[0] ?? gradeConflicts[0] ?? matched[0] ?? codes[0],
   );
   return (
     <>
       <p>
-        {matched.length} of {codes.length} course entries match
+        {matched.length} of {codes.length} course entries match on hours
         {conflicts.length > 0 && (
           <> · {conflicts.length} with different hours</>
         )}
         {missing.length > 0 && <> · {missing.length} without a fall listing</>}
         {unchecked > 0 && <> · {unchecked} unchecked</>}
+        {!!gradeConflicts.length && (
+          <> · Check grades for {gradeConflicts.join(", ")}</>
+        )}
       </p>
       <label className="stack">
         Degree or core course
@@ -89,6 +138,7 @@ function CourseSelector({ data }: { data: Comparison }) {
                     : !state
                       ? " · Unchecked"
                       : ""}
+                {data.courses[c].programming ? " · Grades" : ""}
               </option>
             );
           })}
@@ -122,7 +172,7 @@ export function CreditChecks({
       className="requirement"
       onToggle={(e) => setOpen(e.currentTarget.open)}
     >
-      <summary>Check {year} course hours</summary>
+      <summary>Check {year} course hours and programming grades</summary>
       {open && (
         <div className="trace">
           {query.state === "loading" ? (

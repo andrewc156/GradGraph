@@ -4,8 +4,9 @@ import hashlib
 import json
 from datetime import datetime
 from functools import lru_cache
+from typing import Literal
 
-from pydantic import Field, StrictInt
+from pydantic import Field, StrictInt, TypeAdapter
 
 from .catalog import DATA, YEARS, Course, CourseDirectory, Edition, Source, catalog, edition_version
 from .records import CourseCode, Model
@@ -139,11 +140,51 @@ def checked(degree: Edition, review: SemesterCredits) -> tuple[int, int, int]:
     return matches, total - matches, len(degree.courses) - total
 
 
+class ProgrammingGrades(Model):
+    """Grade for a named programming prerequisite, independently of alternate paths."""
+
+    applies_to: list[CourseCode] = Field(min_length=1, max_length=2)
+    degree_minimum: Literal["B", "C"]
+    stated_in_course: Literal["B", "C"] | None
+    in_fall: Literal["B", "C"]
+    version: str = Field(pattern=r"^[0-9a-f]{16}$")
+
+    def fingerprint(self, year: str, code: str, course_hash: str, fall_hash: str) -> str:
+        record = self.model_dump(exclude={"version"})
+        raw = json.dumps([year, code, course_hash, fall_hash, record], sort_keys=True)
+        return hashlib.sha256(raw.encode()).hexdigest()[:16]
+
+    def supported_by(self, degree: Edition, code: str, course: Source, semester: Source) -> bool:
+        rules = {
+            r.courses[0]: r.grade
+            for r in degree.rules
+            if r.operator == "course" and r.group == "field"
+        }
+        return (
+            len(set(self.applies_to)) == len(self.applies_to)
+            and all(rules.get(c) == self.degree_minimum for c in self.applies_to)
+            and semester.review_state != "unavailable"
+            and self.version
+            == self.fingerprint(degree.year, code, course.content_hash, semester.content_hash)
+        )
+
+
+GRADES = DATA / "sources" / "programming.json"
+
+
+@lru_cache(maxsize=1)
+def programming_reviews() -> dict[str, dict[str, ProgrammingGrades]]:
+    return TypeAdapter(dict[str, dict[CourseCode, ProgrammingGrades]]).validate_json(
+        GRADES.read_bytes()
+    )
+
+
 class CourseCheck(Model):
     course: Course
     captured: str | None
     content_hash: str | None
     semester: Listing | Source | None
+    programming: ProgrammingGrades | None = Field(default=None, exclude_if=lambda x: x is None)
 
 
 class CreditComparison(Model):
@@ -183,18 +224,24 @@ def compare_credits(year: str) -> CreditComparison:
     sources: dict[str, Source] = {}
     if path.exists():
         raw = path.read_bytes()
-        semester = SemesterCredits.model_validate_json(raw)
-        checked(degree, semester)
+        review = SemesterCredits.model_validate_json(raw)
+        checked(degree, review)
         revision = hashlib.sha256(raw).hexdigest()[:16]
-        sources = semester.entries | semester.unavailable
+        sources = review.entries | review.unavailable
+    grades = programming_reviews().get(year, {})
     courses = {}
     for code, course in sorted(degree.courses.items()):
         source = primary.get(code)
+        semester = sources.get(code)
+        row = grades.get(code) if semester and source else None
+        if row and not row.supported_by(degree, code, source, semester):
+            row = None
         courses[code] = CourseCheck(
             course=course,
             captured=source.retrieved_at if source else None,
             content_hash=source.content_hash if source else None,
-            semester=sources.get(code),
+            semester=semester,
+            programming=row,
         )
     return CreditComparison(
         year=degree.year, degree_version=degree.version, semester_version=revision, courses=courses

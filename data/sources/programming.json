@@ -1,0 +1,618 @@
+{
+  "2016-2017": {
+    "CS 1302": {
+      "applies_to": [
+        "CS 1301"
+      ],
+      "degree_minimum": "C",
+      "stated_in_course": null,
+      "in_fall": "C",
+      "version": "a3aa1186b7127131"
+    },
+    "CS 3304": {
+      "applies_to": [
+        "CS 1302"
+      ],
+      "degree_minimum": "C",
+      "stated_in_course": null,
+      "in_fall": "C",
+      "version": "8d5ffadcb0c76e0b"
+    },
+    "CS 3501": {
+      "applies_to": [
+        "CS 1302"
+      ],
+      "degree_minimum": "C",
+      "stated_in_course": null,
+      "in_fall": "C",
+      "version": "b367729143686266"
+    }
+  },
+  "2017-2018": {
+    "CS 1302": {
+      "applies_to": [
+        "CS 1301"
+      ],
+      "degree_minimum": "C",
+      "stated_in_course": null,
+      "in_fall": "C",
+      "version": "703c29334364165d"
+    },
+    "CS 3304": {
+      "applies_to": [
+        "CS 1302"
+      ],
+      "degree_minimum": "C",
+      "stated_in_course": null,
+      "in_fall": "C",
+      "version": "ea8a94f8e43bd234"
+    },
+    "CS 3501": {
+      "applies_to": [
+        "CS 1302"
+      ],
+      "degree_minimum": "C",
+      "stated_in_course": null,
+      "in_fall": "C",
+      "version": "0d19bdeecf8689cc"
+    }
+  },
+  "2018-2019": {
+    "CSE 1322": {
+      "applies_to": [
+        "CSE 1321",
+        "CSE 1321L"
+      ],
+      "degree_minimum": "C",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "c87d7dfde6d7e54e"
+    },
+    "CSE 1322L": {
+      "applies_to": [
+        "CSE 1321",
+        "CSE 1321L"
+      ],
+      "degree_minimum": "C",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "61f5a852b6ac7ea6"
+    },
+    "CS 3305": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": null,
+      "in_fall": "C",
+      "version": "2a48a0f30d1f0116"
+    },
+    "CS 3410": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "b4aabb91aac17dde"
+    },
+    "CS 3503": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": null,
+      "in_fall": "C",
+      "version": "5ebc8cb79c2c7de3"
+    },
+    "SWE 3313": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": null,
+      "in_fall": "C",
+      "version": "b2fb7ad4cca92dd0"
+    }
+  },
+  "2019-2020": {
+    "CSE 1322": {
+      "applies_to": [
+        "CSE 1321",
+        "CSE 1321L"
+      ],
+      "degree_minimum": "C",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "eaf79f8f4f2e8129"
+    },
+    "CSE 1322L": {
+      "applies_to": [
+        "CSE 1321",
+        "CSE 1321L"
+      ],
+      "degree_minimum": "C",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "a92576a8b34f73d7"
+    },
+    "CS 3305": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": null,
+      "in_fall": "C",
+      "version": "d7d403c0d3f0f759"
+    },
+    "CS 3410": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": "B",
+      "in_fall": "C",
+      "version": "c4677d63ba1cb1ce"
+    },
+    "CS 3503": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": null,
+      "in_fall": "C",
+      "version": "b0761b61afe53cff"
+    },
+    "SWE 3313": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": null,
+      "in_fall": "C",
+      "version": "c4a6a31efc46dbef"
+    }
+  },
+  "2020-2021": {
+    "CSE 1322": {
+      "applies_to": [
+        "CSE 1321",
+        "CSE 1321L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "6ba926c1e057ba36"
+    },
+    "CSE 1322L": {
+      "applies_to": [
+        "CSE 1321",
+        "CSE 1321L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "39a041c15ad44014"
+    },
+    "CS 3305": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "9b42e3ac51736646"
+    },
+    "CS 3410": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": "B",
+      "in_fall": "C",
+      "version": "7f42aeffa3855517"
+    },
+    "CS 3503": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "17cb6aa545e03044"
+    },
+    "SWE 3313": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": null,
+      "in_fall": "C",
+      "version": "121d7388e726c065"
+    }
+  },
+  "2021-2022": {
+    "CSE 1322": {
+      "applies_to": [
+        "CSE 1321",
+        "CSE 1321L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "dc386a2c2a53ad88"
+    },
+    "CSE 1322L": {
+      "applies_to": [
+        "CSE 1321",
+        "CSE 1321L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "358f0afb47b3ee95"
+    },
+    "CS 3305": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "613c89521cbde00b"
+    },
+    "CS 3410": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "6e3cadad85b467d3"
+    },
+    "CS 3503": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "e84bbd3e409fac1b"
+    },
+    "SWE 3313": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": null,
+      "in_fall": "C",
+      "version": "11ebb3162f8d32f5"
+    }
+  },
+  "2022-2023": {
+    "CSE 1322": {
+      "applies_to": [
+        "CSE 1321",
+        "CSE 1321L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "b6b5eb804458aac2"
+    },
+    "CSE 1322L": {
+      "applies_to": [
+        "CSE 1321",
+        "CSE 1321L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "50d0955e9495a921"
+    },
+    "CS 3305": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "3753f5b3a25ee047"
+    },
+    "CS 3410": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "f723313b257ef203"
+    },
+    "CS 3503": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "84487915d73c24ec"
+    },
+    "SWE 3313": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": null,
+      "in_fall": "C",
+      "version": "16acfd4e7f7b35a8"
+    }
+  },
+  "2023-2024": {
+    "CSE 1322": {
+      "applies_to": [
+        "CSE 1321",
+        "CSE 1321L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "d8c8c38d3c6dfe7a"
+    },
+    "CSE 1322L": {
+      "applies_to": [
+        "CSE 1321",
+        "CSE 1321L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "39c2adecd8e08c24"
+    },
+    "CS 3305": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "4e0953a9bfd6a782"
+    },
+    "CS 3410": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "92ec25b4dcce18de"
+    },
+    "CS 3503": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "6c445babb1a1a4ce"
+    },
+    "SWE 3313": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": null,
+      "in_fall": "C",
+      "version": "e7fd923a54a4402b"
+    }
+  },
+  "2024-2025": {
+    "CSE 1322": {
+      "applies_to": [
+        "CSE 1321",
+        "CSE 1321L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "7130bd4ab645f87f"
+    },
+    "CSE 1322L": {
+      "applies_to": [
+        "CSE 1321",
+        "CSE 1321L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "85a58d22ffc429e6"
+    },
+    "CS 3305": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "e44593f6ed8968e6"
+    },
+    "CS 3410": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "0743f9da12fed832"
+    },
+    "CS 3503": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "cdef9690b6937af9"
+    },
+    "SWE 3313": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": null,
+      "in_fall": "C",
+      "version": "2d6e6a5c6059ef23"
+    }
+  },
+  "2025-2026": {
+    "CSE 1322": {
+      "applies_to": [
+        "CSE 1321",
+        "CSE 1321L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "3a82bf8c69ab8ad8"
+    },
+    "CSE 1322L": {
+      "applies_to": [
+        "CSE 1321",
+        "CSE 1321L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "32f76782b999652d"
+    },
+    "CS 3305": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "d3ab4a9ac91ff719"
+    },
+    "CS 3410": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "24221d4c2e4e2ec1"
+    },
+    "CS 3503": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": "B",
+      "in_fall": "B",
+      "version": "efb677a37e4e3bab"
+    },
+    "SWE 3313": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "B",
+      "stated_in_course": null,
+      "in_fall": "C",
+      "version": "858995edcadb47c6"
+    }
+  },
+  "2026-2027": {
+    "CSE 1322": {
+      "applies_to": [
+        "CSE 1321",
+        "CSE 1321L"
+      ],
+      "degree_minimum": "C",
+      "stated_in_course": null,
+      "in_fall": "C",
+      "version": "e00440f8e6823e83"
+    },
+    "CSE 1322L": {
+      "applies_to": [
+        "CSE 1321",
+        "CSE 1321L"
+      ],
+      "degree_minimum": "C",
+      "stated_in_course": null,
+      "in_fall": "C",
+      "version": "a52033139296e562"
+    },
+    "CS 3305": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "C",
+      "stated_in_course": null,
+      "in_fall": "C",
+      "version": "6e0eb268465ee4c9"
+    },
+    "CS 3410": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "C",
+      "stated_in_course": null,
+      "in_fall": "C",
+      "version": "e380ec0db93ea699"
+    },
+    "CS 3503": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "C",
+      "stated_in_course": null,
+      "in_fall": "C",
+      "version": "d58de066d8b7a77e"
+    },
+    "SWE 3313": {
+      "applies_to": [
+        "CSE 1322",
+        "CSE 1322L"
+      ],
+      "degree_minimum": "C",
+      "stated_in_course": null,
+      "in_fall": "C",
+      "version": "947f37a4dbe6f609"
+    }
+  }
+}

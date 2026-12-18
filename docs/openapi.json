@@ -1969,6 +1969,16 @@
               }
             ],
             "title": "Semester"
+          },
+          "programming": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProgrammingGrades"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,
@@ -4847,6 +4857,66 @@
           "text"
         ],
         "title": "ProgramAdvice"
+      },
+      "ProgrammingGrades": {
+        "properties": {
+          "applies_to": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 1,
+            "title": "Applies To"
+          },
+          "degree_minimum": {
+            "type": "string",
+            "enum": [
+              "B",
+              "C"
+            ],
+            "title": "Degree Minimum"
+          },
+          "stated_in_course": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "B",
+                  "C"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stated In Course"
+          },
+          "in_fall": {
+            "type": "string",
+            "enum": [
+              "B",
+              "C"
+            ],
+            "title": "In Fall"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{16}$",
+            "title": "Version"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "applies_to",
+          "degree_minimum",
+          "stated_in_course",
+          "in_fall",
+          "version"
+        ],
+        "title": "ProgrammingGrades",
+        "description": "Grade for a named programming prerequisite, independently of alternate paths."
       },
       "Progress": {
         "properties": {
