@@ -38,6 +38,16 @@ def test_comparison_requires_all_audits_and_a_separate_count_of_incomplete_proje
     proof = verify("comparison", body)
     assert proof["proofs"] == {"optimal": 6, "incomplete": 5}
     rows = body["rows"]
+    assert list(proof["applied"].values()) == [67, 67, 81, 81, 87, 90, 93, 93, 93, 93, 93]
+    old_numbers = ["CS 1301", "CS 1302", "CS 3304", "CS 3501", "CS 4305"]
+    labs = ["CS 3305L", "CS 3503L"]
+    for row, missing in zip(
+        rows[:5], [old_numbers, old_numbers, labs, labs, ["MATH 2332"]], strict=True
+    ):
+        for course in missing:
+            assert any(f"{course} has no current offering" in q for q in row["questions"])
+    assert all(r["eligibility"]["label"] == "Needs confirmation" for r in rows[:-1])
+    assert rows[-1]["eligibility"]["label"] == "Current record"
     with pytest.raises(ValueError, match="Missing catalog"):
         verify("comparison", {"rows": rows[1:]})
     for update in (
@@ -45,9 +55,20 @@ def test_comparison_requires_all_audits_and_a_separate_count_of_incomplete_proje
         {"questions": []},
         {"status": "infeasible"},
         {"applied": None},
+        {"applied": 93},
+        {"delta": 0},
+        {"remaining_load": 53},
         {"version_used": None},
     ):
         with pytest.raises(ValueError):
             verify("comparison", {"rows": [rows[0] | update, *rows[1:]]})
+    for update in (
+        {"validated": False},
+        {"finish": "Fall 2027"},
+        {"applied": 93, "remaining_load": 27, "delta": 0},
+        {"remaining_load": 29},
+    ):
+        with pytest.raises(ValueError):
+            verify("comparison", {"rows": [*rows[:5], rows[5] | update, *rows[6:]]})
     with pytest.raises(ValueError):
         verify("comparison", {"rows": [*rows[:-1], rows[-1] | {"validated": False}]})

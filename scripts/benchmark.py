@@ -30,32 +30,61 @@ WORKLOADS = {
     ),
 }
 
+# General education, field, major, additional requirements, SWE electives and free
+# credit. Each row uses the same 93 posted hours, with no automatic renumbering.
+APPLIED = {
+    "2016-2017": 36 + 6 + 5 + 9 + 6 + 5,
+    "2017-2018": 36 + 6 + 5 + 9 + 6 + 5,
+    "2018-2019": 36 + 14 + 11 + 9 + 6 + 5,
+    "2019-2020": 36 + 14 + 11 + 9 + 6 + 5,
+    "2020-2021": 39 + 18 + 19 + 0 + 6 + 5,
+    "2021-2022": 39 + 18 + 22 + 0 + 6 + 5,
+    "2022-2023": 42 + 18 + 22 + 0 + 6 + 5,
+    "2023-2024": 42 + 18 + 22 + 0 + 6 + 5,
+    "2024-2025": 42 + 18 + 22 + 0 + 6 + 5,
+    "2025-2026": 42 + 18 + 22 + 0 + 6 + 5,
+    "2026-2027": 42 + 18 + 22 + 0 + 6 + 5,
+}
+
 
 def verify(name: str, body: dict) -> dict:
     """Fail the run if a rejection, timeout or omitted edition looks like a fast response."""
     if name == "comparison":
         rows = body["rows"]
-        if [row["eligibility"]["year"] for row in rows] != list(YEARS):
+        if [row["eligibility"]["year"] for row in rows] != list(YEARS) or list(APPLIED) != list(
+            YEARS
+        ):
             raise ValueError("Missing catalog comparison")
         result = {}
         for row in rows:
             year = row["eligibility"]["year"]
             if (
-                row["applied"] is None
+                row["applied"] != APPLIED[year]
+                or row["delta"] != APPLIED[year] - 93
                 or not row["version_used"]
                 or row["version_used"]["degree"] != row["version"]
             ):
                 raise ValueError(f"Missing audit or wrong degree in {year}")
-            if row["status"] == "incomplete":
-                if year >= "2021-2022" or row["validated"] or row["finish"] or not row["questions"]:
+            if year < "2021-2022":
+                if (
+                    row["status"] != "incomplete"
+                    or row["validated"]
+                    or row["finish"] is not None
+                    or row["remaining_load"] is not None
+                    or not row["questions"]
+                ):
                     raise ValueError(f"Unsupported comparison claim for {year}")
-            elif row["status"] != "optimal" or not row["validated"] or not row["finish"]:
+            elif (
+                row["status"] != "optimal"
+                or not row["validated"]
+                or row["finish"] != ("Spring 2028" if year == "2021-2022" else "Fall 2027")
+                or row["remaining_load"] != 120 - APPLIED[year]
+            ):
                 raise ValueError(f"Unverified result for {year}")
             result[year] = [row["status"], row["finish"], row["remaining_load"]]
-        if result["2026-2027"] != ["optimal", "Fall 2027", 27]:
-            raise ValueError("Changed 93-credit control")
         return {
             "rows": result,
+            "applied": {row["eligibility"]["year"]: row["applied"] for row in rows},
             "proofs": dict(Counter(row["status"] for row in rows)),
             "versions": {row["eligibility"]["year"]: row["version"] for row in rows},
             "controls": rows[-1]["version_used"],
