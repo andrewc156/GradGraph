@@ -216,7 +216,7 @@ def test_quota_topic_carryover_and_exclusion_changes():
     quota.min_cs, quota.max_other, quota.count = 0, 0, 5
     previous.pathways["ai"][-1].topic_for = ["CS 4491"]
     next(r for r in previous.rules if r.id == "carry.science").donor = "core.applied"
-    previous.exclusions.pop()
+    previous.exclusions.remove(["PHYS 1112L", "PHYS 2212L"])
     changes = difference(previous, catalog(CURRENT)).changes
     old = {c.rule_id: c.before for c in changes if c.kind == "rule"}
     assert (

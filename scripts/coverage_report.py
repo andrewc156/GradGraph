@@ -137,8 +137,9 @@ def report() -> str:
         "",
         (
             "The degree and general education entries were checked separately in each reviewed edition. "
-            "The archived KSU undergraduate PDFs supply the program and core for 2017–18 through 2024–25. "
-            "For the other three years the sources are the rendered program and core entries. "
+            "Each edition has a separate check of the online BSCS, general education and policy index. "
+            "The archived undergraduate PDFs provide a second publication for 2017–18 through 2024–25. "
+            "The notes below explain how the audit handles differences between publications. "
             "Each revision has a content digest and source ledger in its [source file](../data/sources/editions). "
             "A catalog on record stays visible even if attendance appears inconsistent."
         ),
@@ -278,9 +279,15 @@ def report() -> str:
                     f". {len(m.non_stem)} entries [exclude STEM majors]"
                     f"({m.source.url}#page={min(m.non_stem.values())})"
                 )
+            missing = sorted(e.courses.keys() - supplement.entries.keys())
+            scope = (
+                "The degree has separate online entries for " + ", ".join(missing) + "."
+                if missing
+                else "All named degree courses appear in that index."
+            )
             lines.append(
                 f"The [wider credit index](../data/sources/course_hours/{e.year}.csv) covers {m.count:,} "
-                f"undergraduate entries including the named courses. The manifest marks {len(m.directed_study)} directed study entries "
+                f"undergraduate entries. {scope} The manifest marks {len(m.directed_study)} directed study entries "
                 f"and {limit}. "
                 f"[Archive and checksums](../data/sources/course_hours/{e.year}.json), "
                 f"[PDF pp. {m.first}–{m.last}]({m.source.url}#page={m.first}). "

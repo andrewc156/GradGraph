@@ -3630,7 +3630,7 @@
           },
           "url": {
             "type": "string",
-            "pattern": "^https://(?:[\\w-]+\\.)?kennesaw\\.edu/",
+            "pattern": "^https://(?:(?:[\\w-]+\\.)?kennesaw\\.edu/|pxl-usgedu\\.terminalfour\\.net/prod01/channel_4/media/usg/advisory-committees/minutes/ActionsTaken[A-Za-z0-9_-]+\\.pdf(?:#page=[1-9][0-9]*)?$)",
             "title": "Url"
           },
           "edition": {
@@ -4692,7 +4692,7 @@
           },
           "url": {
             "type": "string",
-            "pattern": "^https://(?:[\\w-]+\\.)?kennesaw\\.edu/",
+            "pattern": "^https://(?:(?:[\\w-]+\\.)?kennesaw\\.edu/|pxl-usgedu\\.terminalfour\\.net/prod01/channel_4/media/usg/advisory-committees/minutes/ActionsTaken[A-Za-z0-9_-]+\\.pdf(?:#page=[1-9][0-9]*)?$)",
             "title": "Url"
           },
           "edition": {
@@ -6188,7 +6188,7 @@
           },
           "url": {
             "type": "string",
-            "pattern": "^https://(?:[\\w-]+\\.)?kennesaw\\.edu/",
+            "pattern": "^https://(?:(?:[\\w-]+\\.)?kennesaw\\.edu/|pxl-usgedu\\.terminalfour\\.net/prod01/channel_4/media/usg/advisory-committees/minutes/ActionsTaken[A-Za-z0-9_-]+\\.pdf(?:#page=[1-9][0-9]*)?$)",
             "title": "Url"
           },
           "edition": {

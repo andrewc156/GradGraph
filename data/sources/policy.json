@@ -23,7 +23,13 @@
     "effective_until": "Summer 2027",
     "review_state": "checked",
     "format": "rendered text",
-    "finding": "University GPA, residence, upper division credit, grade floors, writing, continuous enrollment, duplicate credit and legislation."
+    "finding": "University GPA, residence, upper division credit, grade floors, writing, continuous enrollment, duplicate credit and legislation. The July 2018 USG council decision (pp. 2 and 4) changes the prefix on the existing Chinese course. Apply §5.6 once across the two codes.",
+    "exclusions": [
+      [
+        "CHNS 1002",
+        "CHIN 1002"
+      ]
+    ]
   },
   {
     "source_id": "registration.2026-2027",

@@ -456,7 +456,15 @@ def general_education(lines: list[str], facts: Facts) -> dict[str, int]:
         printed = codes(blocks[key])
         if key == "choice":
             printed.update(codes([s for s in blocks[key] if "FL 1002" in s], REFERENCE))
-        if facts.year == "2024-2025" and key in {"math", "applied"}:
+        if facts.year == "2018-2019" and key == "choice":
+            # Fall used the previous prefix for the same Area B2 course.
+            if not {"CHNS 1002", "CHIN 1002"} <= set(choices) or not any(
+                s.source_id == "usg.actions.2018-2019" and s.review_state == "checked"
+                for s in facts.sources
+            ):
+                raise ValueError("Review the approved Chinese prefix change in Area B2")
+            counts[key] = compare(key, printed, set(choices) - {"CHNS 1002"})
+        elif facts.year == "2024-2025" and key in {"math", "applied"}:
             # Both online pages recommend a floor that the same year's PDF requires.
             # Check every broader choice against its specific review question.
             extra = {

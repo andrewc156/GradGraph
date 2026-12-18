@@ -261,12 +261,24 @@ def test_credit_comparison_links_each_course_to_its_own_fall_and_publication(yea
         assert entry["course"]["credits"] == 3
         assert entry["semester"]["review_state"] == "unavailable"
         assert "hours" not in entry["semester"]
-        assert any(missing[year] in r.candidates for r in degree.requirements("general"))
+        candidate = any(missing[year] in r.candidates for r in degree.requirements("general"))
+        assert candidate == (year == "2016-2017")
     if year == "2018-2019":
         assert any(
-            "CS 4265" in lead.courses and "4365" in lead.question for lead in degree.review_leads
+            "CS 4365" in lead.courses and "4265" in lead.question for lead in degree.review_leads
         )
-        assert "CS 4265" not in body["courses"]
+        for code, expected in {
+            "CS 4265": [3, 3, 3],
+            "CS 4365": [None, None, None],
+            "CHIN 1002": [None, 3, 3],
+            "CHNS 1002": [3, None, None],
+        }.items():
+            course = body["courses"][code]
+            terms = [course["semester"], *course["later_terms"]]
+            assert [r["url"] for r in terms] == [
+                locator(t, code)[1] for t in ("201808", "201901", "201905")
+            ]
+            assert [r.get("hours", [None])[0] for r in terms] == expected
 
 
 def test_missing_or_stale_comparison_cannot_leak_another_edition_or_break_audit(

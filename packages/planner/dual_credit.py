@@ -13,7 +13,7 @@ CREDIT_QUESTIONS = (
     ("MATH 2332", "STAT 2332"),
     ("COM 1100", "COMM 1100"),
     ("JPN 1002", "JAPN 1002"),
-    ("CHNS 1002", "CHIN 1002"),
+    ("CS 4365", "CS 4265"),
 )
 
 

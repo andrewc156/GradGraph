@@ -105,7 +105,13 @@ Group = Literal["core", "field", "major", "additional", "electives", "free"]
 
 class Source(Model):
     source_id: Identifier
-    url: str = Field(pattern=r"^https://(?:[\w-]+\.)?kennesaw\.edu/")
+    url: str = Field(
+        pattern=(
+            r"^https://(?:(?:[\w-]+\.)?kennesaw\.edu/|"
+            r"pxl-usgedu\.terminalfour\.net/prod01/channel_4/media/usg/advisory-committees/"
+            r"minutes/ActionsTaken[A-Za-z0-9_-]+\.pdf(?:#page=[1-9][0-9]*)?$)"
+        )
+    )
     edition: str
     locator: str
     retrieved_at: str | None
@@ -129,6 +135,10 @@ class Source(Model):
     def evidence(self) -> Self:
         if self.review_state != "unavailable" and not (self.content_hash and self.retrieved_at):
             raise ValueError("A reviewed source needs a dated digest")
+        if urlsplit(self.url).netloc == "pxl-usgedu.terminalfour.net" and not (
+            self.source_id.startswith("usg.actions.") and self.format == "PDF"
+        ):
+            raise ValueError("USG actions can only support a council decision")
         return self
 
 

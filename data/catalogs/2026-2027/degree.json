@@ -1,5 +1,5 @@
 {
-  "version": "19c3a3b2a2e2e012",
+  "version": "e0142c0a83442132",
   "year": "2026-2027",
   "program": "Computer Science, B.S.",
   "institution": "Kennesaw State University",
@@ -4173,6 +4173,10 @@
     [
       "PHYS 1112L",
       "PHYS 2212L"
+    ],
+    [
+      "CHNS 1002",
+      "CHIN 1002"
     ]
   ],
   "sources": [
@@ -4304,7 +4308,7 @@
       "effective_until": "Summer 2027",
       "review_state": "checked",
       "format": "rendered text",
-      "finding": "University GPA, residence, upper division credit, grade floors, writing, continuous enrollment, duplicate credit and legislation."
+      "finding": "University GPA, residence, upper division credit, grade floors, writing, continuous enrollment, duplicate credit and legislation. The July 2018 USG council decision (pp. 2 and 4) changes the prefix on the existing Chinese course. Apply §5.6 once across the two codes."
     }
   ],
   "notes": [

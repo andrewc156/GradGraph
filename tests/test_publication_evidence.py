@@ -529,3 +529,25 @@ def test_candidate_requires_the_linked_policy_article_not_just_the_right_year(tm
             check(other)
     with pytest.raises(ValueError, match="ledger"):
         check(article_url("grading", YEAR), False)
+
+
+def test_area_b2_replay_requires_the_approved_change_and_an_exact_online_match():
+    from scripts.publication_evidence import AREAS
+
+    facts = edition("2018-2019")
+    lines = ["General Education"]
+    for key, area in AREAS.items():
+        lines.append(f"Area {area}: Synthetic")
+        if key == "writing":
+            lines.extend(labels(["ENGL 1101", "ENGL 1102"]))
+        elif key == "science":
+            lines.extend(labels({c for pair in facts.science_pairs for c in pair}))
+        else:
+            lines.extend(labels([c for c in facts.core[key] if c != "CHNS 1002"]))
+    assert general_education(lines, facts)["choice"] == len(facts.core["choice"]) - 1
+    for other in ("HEBR 1002", "CHNS 1002"):
+        with pytest.raises(ValueError, match="choice"):
+            general_education([s.replace("CHIN 1002", other) for s in lines], facts)
+    facts.sources = [s for s in facts.sources if not s.source_id.startswith("usg.actions.")]
+    with pytest.raises(ValueError, match="approved Chinese"):
+        general_education(lines, facts)

@@ -184,7 +184,7 @@ def test_directed_studies_credits_can_be_free_but_one_is_not_a_three_hour_course
     [
         ("2016-2017", "CS 1301", "CSE 1321", "field.CS1301"),
         ("2017-2018", "CS 3304", "CS 3305", "major.CS3304"),
-        ("2018-2019", "CS 4365", "CS 4265", "electives.general"),
+        ("2018-2019", "CS 4265", "CS 4365", "electives.general"),
         ("2019-2020", "MATH 1113", "MATH 1112", "core.math"),
     ],
 )
@@ -241,7 +241,7 @@ def test_every_grade_threshold_has_evidence_in_its_own_edition(year):
 @pytest.mark.parametrize("shift", [0, 1, 13])
 def test_required_major_choice_precedes_the_elective_pool_when_credit_totals_tie(reverse, shift):
     req = passing_record("2018-2019")
-    next(a for a in req.attempts if a.course == "CS 4365").course = "CS 4265"
+    next(a for a in req.attempts if a.course == "CS 4265").course = "CS 4365"
     req.attempts = req.attempts[shift:] + req.attempts[:shift]
     if reverse:
         req.attempts.reverse()
@@ -253,12 +253,12 @@ def test_required_major_choice_precedes_the_elective_pool_when_credit_totals_tie
 
     normal = slots()
     assert [a.course for a in normal["major.choice"].evidence] == ["CS 4504"]
-    assert any("CS 4265" in note for note in normal["electives.general"].issues)
+    assert any("CS 4365" in note for note in normal["electives.general"].issues)
     req.allocation_pins = {"CS4504": "electives.general"}
     pinned = slots()
     assert pinned["major.choice"].missing == 3
     assert pinned["electives.general"].state == "met"
-    assert "CS 4265" not in {a.course for a in pinned["electives.general"].evidence}
+    assert "CS 4365" not in {a.course for a in pinned["electives.general"].evidence}
 
 
 @pytest.mark.parametrize(
@@ -361,3 +361,35 @@ def test_using_the_same_higher_math_placement_can_require_different_review_by_ye
     if conflict:
         assert questions[0] in result.posted.review
     assert not check_audit(record, result.posted.model_dump(mode="json"))
+
+
+@pytest.mark.parametrize("code", ["CHNS 1002", "CHIN 1002", "FL 1002", "HEBR 1002"])
+def test_area_b2_in_2018_uses_the_approved_chinese_prefix_and_distinguishes_hebrew(code):
+    req = passing_record("2018-2019")
+    next(a for a in req.attempts if a.course == "COM 1100").course = code
+    view = audit(req).posted
+    assert view.validated
+    areas = {s.rule.id: s for s in view.progress}
+    b2 = areas["core.choice"]
+    assert b2.rule.source_id == "live.core.2018-2019"
+    assert areas["electives.general"].rule.source_id == "live.2018-2019"
+    if code == "HEBR 1002":
+        assert not view.complete and b2.state == "review"
+        assert any("FL 1002" in issue and code in issue for issue in b2.issues)
+    else:
+        assert view.complete and b2.state == "met"
+        assert [a.course for a in b2.evidence] == [code]
+
+
+def test_prefix_change_does_not_create_three_additional_credits():
+    req = passing_record("2018-2019")
+    language = next(a for a in req.attempts if a.course == "COM 1100")
+    language.course = "CHNS 1002"
+    language.term = "Fall 2018"
+    req.attempts.append(
+        language.model_copy(update={"id": "new", "course": "CHIN 1002", "term": "Spring 2019"})
+    )
+    view = audit(req).posted
+    assert view.validated and view.complete and view.earned == view.applied == 120
+    assert any("CHIN 1002" in note and "CHNS 1002" in note for note in view.review)
+    assert not check_audit(req, view.model_dump(mode="json"))

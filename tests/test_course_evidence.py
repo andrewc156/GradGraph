@@ -23,7 +23,10 @@ def test_match_the_entire_published_directory_in_each_pdf_edition(year):
     directory = stored.course_details
     assert edition.coverage["course_details"] == "checked"
     assert directory.entries.keys() == edition.courses.keys()
-    assert set(directory.sources) == {f"courses.{year}"}
+    extra = {"CS 4265", "CHIN 1002"} if year == "2018-2019" else set()
+    assert set(directory.sources) == {f"courses.{year}"} | {
+        f"course.{code.replace(' ', '')}.{year}" for code in extra
+    }
     source = directory.sources[f"courses.{year}"]
     if year != CURRENT:
         program = next(s for s in edition.sources if s.source_id == f"degree.{year}")
@@ -33,7 +36,11 @@ def test_match_the_entire_published_directory_in_each_pdf_edition(year):
         course = edition.courses[code]
         assert entry.title == course.title
         assert entry.hours == sorted({course.credits, *course.variable})
-        assert course.detail_url == source.url + f"#page={entry.page}"
+        if code in extra:
+            assert entry.page is None
+            assert course.detail_url == directory.sources[entry.source_id].url
+        else:
+            assert entry.page and course.detail_url == source.url + f"#page={entry.page}"
         assert "confirm catalog title" not in course.title
 
 
@@ -320,3 +327,43 @@ def test_rendered_page_can_fill_an_archive_gap_but_never_overwrite_the_pdf(tmp_p
         recover(path, edition, "verified_", supplement=folder)
     with pytest.raises(ValueError, match="separate directory"):
         recover(folder, edition, supplement=folder)
+
+
+@pytest.mark.parametrize("change", ["rule", "duplicate", "url", "state", "omitted"])
+def test_prefer_an_online_rule_only_when_its_own_publication_has_been_reviewed(change):
+    data = facts("2018-2019")
+    source = next(s for s in data.sources if s.source_id == "live.core.2018-2019")
+    if change == "rule":
+        data.online_rules.append("unknown")
+    elif change == "duplicate":
+        data.online_rules.append("core.choice")
+    elif change == "url":
+        source.url = next(s for s in data.sources if s.source_id == "live.2018-2019").url
+    elif change == "state":
+        source.review_state = "partial"
+    else:
+        data.sources.remove(source)
+    with pytest.raises(ValueError, match="online"):
+        compile_edition(data)
+
+
+@pytest.mark.parametrize("change", ["id", "format", "folder", "host", "query"])
+def test_usg_council_pdf_cannot_impersonate_a_ksu_publication(change):
+    from packages.planner.catalog import Source
+
+    data = facts("2018-2019")
+    s = next(s for s in data.sources if s.source_id == "usg.actions.2018-2019")
+    item = s.located().model_dump()
+    assert Source.model_validate(item).url.endswith(".pdf#page=2")
+    if change == "id":
+        item["source_id"] = "degree.2018-2019"
+    elif change == "format":
+        item["format"] = "rendered text"
+    elif change == "folder":
+        item["url"] = s.url.replace("/minutes/", "/other/")
+    elif change == "host":
+        item["url"] = s.url.replace(".net/", ".net.invalid/")
+    else:
+        item["url"] = s.url + "?next=other"
+    with pytest.raises(ValueError):
+        Source.model_validate(item)

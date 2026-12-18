@@ -25,10 +25,10 @@
       "PHIL 2200",
       "POLS 2401",
       "RELS 1102",
+      "CHIN 1002",
       "CHNS 1002",
       "FREN 1002",
       "GRMN 1002",
-      "HEBR 1002",
       "ITAL 1002",
       "JPN 1002",
       "KOR 1002",
@@ -207,7 +207,7 @@
   ],
   "elective_list": [
     "CS 4242",
-    "CS 4365",
+    "CS 4265",
     "CS 4267",
     "CS 4270",
     "CS 4322",
@@ -251,6 +251,10 @@
     [
       "PHYS 1112L",
       "PHYS 2212L"
+    ],
+    [
+      "CHNS 1002",
+      "CHIN 1002"
     ]
   ],
   "titles": {
@@ -372,7 +376,9 @@
     "PHYS 1111": "Introductory Physics I",
     "PHYS 1111L": "Introductory Physics Laboratory I",
     "PHYS 1112": "Introductory Physics II",
-    "PHYS 1112L": "Introductory Physics Laboratory II"
+    "PHYS 1112L": "Introductory Physics Laboratory II",
+    "CHIN 1002": "Introduction to Chinese Language and Culture II",
+    "CS 4265": "Big Data Analytics"
   },
   "credit_overrides": {
     "MATH 1190": 4,
@@ -500,6 +506,58 @@
       "effective_until": "Summer 2019",
       "review_state": "checked",
       "finding": "Verified the undergraduate policy index and graduation section for this edition. Grade thresholds have separate sources."
+    },
+    {
+      "source_id": "ksu.gened.2018-2019",
+      "edition": "2018-2019",
+      "locator": "General Education Council, April 18 / PDF pp. 5–6",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/committees/docs/gened-080918.pdf",
+      "retrieved_at": "2026-12-18T12:28:26.271908+00:00",
+      "content_hash": "50eba70044c69d0c21490ad968061545a2605ea3c3b17d07a7fde578f3d48444",
+      "effective_from": "Fall 2018",
+      "effective_until": "Summer 2019",
+      "review_state": "checked",
+      "format": "PDF",
+      "finding": "KSU approved a change from CHNS to CHIN for the same course. Page 4 lists the July 20 review date."
+    },
+    {
+      "source_id": "usg.actions.2018-2019",
+      "edition": "2018-2019",
+      "locator": "USG Council on General Education, July 20 / PDF pp. 2, 4",
+      "url": "https://pxl-usgedu.terminalfour.net/prod01/channel_4/media/usg/advisory-committees/minutes/ActionsTakenJuly2018.pdf",
+      "retrieved_at": "2026-12-18T12:57:53.251891+00:00",
+      "content_hash": "5c03df77150c5c5f2b24129bbb8ff0ae95ee47f0387518c492ee47221134da1d",
+      "effective_from": "Fall 2018",
+      "effective_until": "Summer 2019",
+      "review_state": "checked",
+      "format": "PDF",
+      "finding": "The council approved CHIN 1002 as a prefix change to an existing three-hour Area B course at KSU."
+    },
+    {
+      "source_id": "live.2018-2019",
+      "edition": "2018-2019",
+      "locator": "Online BSCS / major electives",
+      "retrieved_at": "2026-12-18T12:03:24.608491+00:00",
+      "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=38&poid=4678&returnto=3040",
+      "content_hash": "38a84673a48004afcf7625c984bfb36699c1afee6bddcf03359527ba5ec35c51",
+      "format": "rendered text",
+      "effective_from": "Fall 2018",
+      "effective_until": "Summer 2019",
+      "review_state": "conflict",
+      "finding": "The online degree uses CS 4265. The archived PDF lists CS 4365 on pages 174 and 564. The advising sheet and semester records support the online entry."
+    },
+    {
+      "source_id": "live.core.2018-2019",
+      "edition": "2018-2019",
+      "locator": "Online general education / Area B2",
+      "retrieved_at": "2026-12-18T12:07:08.964138+00:00",
+      "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=38&poid=4757",
+      "content_hash": "7b3b5fffa929d1279dd9d2dce602c764af64355d133ffdd022ca9832cabffd4f",
+      "format": "rendered text",
+      "effective_from": "Fall 2018",
+      "effective_until": "Summer 2019",
+      "review_state": "conflict",
+      "finding": "The online core uses CHIN 1002 and permits Hebrew sections of FL 1002. PDF page 100 lists both CHNS 1002 and HEBR 1002. Only the Chinese prefix change has a council decision here."
     }
   ],
   "notes": [
@@ -509,8 +567,9 @@
     "A different 3000- or 4000-level math course needs advising confirmation before replacing a listed math elective.",
     "The four-hour Area F elective has no exhaustive BSCS list. The advising sheet points to a different Area D lecture and lab. Confirm the choice, especially PHYS 1111 or 1112, before enrollment.",
     "The sheet permits MATH 1112 at A2 and shows B for both programming pairs. The BSCS entry names MATH 1113 and places the B admission rule on the second pair.",
-    "The degree and course entry use CS 4365 for Big Data Analytics. The advising sheet uses CS 4265. Confirm the number with CCSE.",
-    "KSU removed the separate wellness and first-year requirements in Summer 2019 for all prior editions. WELL 1000 may count as a free elective."
+    "KSU removed the separate wellness and first-year requirements in Summer 2019 for all prior editions. WELL 1000 may count as a free elective.",
+    "The online BSCS lists CS 4265 for Big Data Analytics. The advising sheet and all three semester listings agree. If your transcript uses the PDF number CS 4365, ask CCSE to confirm it.",
+    "Area B2 accepts the original CHNS 1002 and its approved new prefix CHIN 1002 for a single three-hour credit. Owl Express uses CHNS in Fall 2018 and CHIN from Spring 2019. Confirm standalone HEBR 1002, which appears only in the PDF list of B2 options."
   ],
   "recommendations": [],
   "coverage": {
@@ -552,11 +611,11 @@
     },
     {
       "courses": [
-        "CS 4265"
+        "CS 4365"
       ],
       "rule": "electives.general",
-      "source_id": "advising.2018-2019",
-      "question": "Can CS 4265 replace CS 4365 for Big Data Analytics on the 2018–19 audit? The curriculum sheet uses CS 4265."
+      "source_id": "degree.2018-2019",
+      "question": "The catalog PDF prints CS 4365 for Big Data Analytics. The online BSCS, advising sheet and semester listings use CS 4265. Did KSU approve the printed number for this elective?"
     },
     {
       "rule": "core.science",
@@ -568,6 +627,14 @@
       ],
       "source_id": "degree.2018-2019",
       "question": "The BSCS physics sequence starts with PHYS 2211 and its lab. Did KSU authorize an exception for Area D2? Check whether a separate introductory pair can count in Area F."
+    },
+    {
+      "rule": "core.choice",
+      "courses": [
+        "HEBR 1002"
+      ],
+      "source_id": "core.2018-2019",
+      "question": "The printed core lists HEBR 1002. The online core mentions Hebrew sections of FL 1002 and omits standalone HEBR 1002. Does KSU accept this attempt for B2?"
     }
   ],
   "course_details": {
@@ -583,6 +650,32 @@
         "effective_until": "Summer 2019",
         "review_state": "checked",
         "format": "PDF",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CHIN1002.2018-2019": {
+        "source_id": "course.CHIN1002.2018-2019",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=38&coid=65467",
+        "edition": "2018-2019",
+        "locator": "CHIN 1002 / course description",
+        "retrieved_at": "2026-12-18T20:24:52.439010+00:00",
+        "content_hash": "60eb9c791144543b18989e91cfda324355b2f78810c120ad78c80e4c0be44e31",
+        "effective_from": "Fall 2018",
+        "effective_until": "Summer 2019",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.CS4265.2018-2019": {
+        "source_id": "course.CS4265.2018-2019",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=38&coid=71432",
+        "edition": "2018-2019",
+        "locator": "CS 4265 / course description",
+        "retrieved_at": "2026-12-18T20:22:48.560175+00:00",
+        "content_hash": "5a784ec7041b9f7a68203722178ab679be3c5e072a3a6225f203c61a1725518f",
+        "effective_from": "Fall 2018",
+        "effective_until": "Summer 2019",
+        "review_state": "checked",
+        "format": "rendered text",
         "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
       }
     },
@@ -1540,6 +1633,22 @@
         ],
         "source_id": "courses.2018-2019",
         "page": 924
+      },
+      "CHIN 1002": {
+        "title": "Introduction to Chinese Language and Culture II",
+        "hours": [
+          3
+        ],
+        "source_id": "course.CHIN1002.2018-2019",
+        "page": null
+      },
+      "CS 4265": {
+        "title": "Big Data Analytics",
+        "hours": [
+          3
+        ],
+        "source_id": "course.CS4265.2018-2019",
+        "page": null
       }
     }
   },
@@ -1547,5 +1656,9 @@
     "math": "degree.2018-2019",
     "applied": "degree.2018-2019",
     "science": "degree.2018-2019"
-  }
+  },
+  "online_rules": [
+    "electives.general",
+    "core.choice"
+  ]
 }

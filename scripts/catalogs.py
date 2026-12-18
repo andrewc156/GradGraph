@@ -79,6 +79,7 @@ class Facts(Model):
     cautions: dict[CourseCode, str] = Field(
         default_factory=dict, exclude_if=lambda value: not value
     )
+    online_rules: list[Identifier] = Field(default_factory=list, exclude_if=lambda v: not v)
     coverage: dict[str, str]
 
 
@@ -404,9 +405,24 @@ def compile_edition(f: Facts) -> Edition:
                 locator=path + " / elective courses",
             )
         ]
-    sources, coverage = grade_evidence(
-        f, rules + [r for branch in pathways.values() for r in branch]
-    )
+    all_rules = rules + [r for branch in pathways.values() for r in branch]
+    selected = {rule.id: rule for rule in all_rules if rule.id in f.online_rules}
+    if len(selected) != len(f.online_rules):
+        raise ValueError("Unknown or repeated online rule")
+    for rule in selected.values():
+        use_core = rule.group == "core"
+        ref = f"live.core.{f.year}" if use_core else f"live.{f.year}"
+        url = entry["general_education_url" if use_core else "bs_cs_url"]
+        if ref not in sources or not any(
+            s.source_id == ref
+            and s.url == url
+            and s.edition == f.year
+            and s.format == "rendered text"
+            for s in f.sources
+        ):
+            raise ValueError(f"Missing reviewed online source for {rule.id}")
+        rule.source_id = ref
+    sources, coverage = grade_evidence(f, all_rules)
     edition = Edition(
         version="",
         year=f.year,

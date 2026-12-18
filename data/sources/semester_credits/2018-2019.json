@@ -1,6 +1,295 @@
 {
   "edition": "2018-2019",
   "entries": {
+    "AADS 1102": {
+      "source_id": "owl.201808.AADS1102.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201808&crse_numb_in=1102&subj_code_in=AADS",
+      "edition": "2018-2019",
+      "locator": "Owl Express · AADS 1102 · Fall 2018 credit hours",
+      "retrieved_at": "2026-12-18T20:27:51.662545+00:00",
+      "content_hash": "d9559587c5bb6b5b7079e7cbe611e77a1e9312de0b8a6f9c8e969fe114577287",
+      "effective_from": "Fall 2018",
+      "effective_until": "Fall 2018",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Issues in African Diaspora Stu",
+      "hours": [
+        3
+      ]
+    },
+    "AMST 1102": {
+      "source_id": "owl.201808.AMST1102.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201808&crse_numb_in=1102&subj_code_in=AMST",
+      "edition": "2018-2019",
+      "locator": "Owl Express · AMST 1102 · Fall 2018 credit hours",
+      "retrieved_at": "2026-12-18T20:27:57.949410+00:00",
+      "content_hash": "0fd77ff887f8efb853a8c12cc759f2feb22241e30c06463b6a7c16e5e25c947a",
+      "effective_from": "Fall 2018",
+      "effective_until": "Fall 2018",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "American Identities",
+      "hours": [
+        3
+      ]
+    },
+    "ANTH 1102": {
+      "source_id": "owl.201808.ANTH1102.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201808&crse_numb_in=1102&subj_code_in=ANTH",
+      "edition": "2018-2019",
+      "locator": "Owl Express · ANTH 1102 · Fall 2018 credit hours",
+      "retrieved_at": "2026-12-18T20:28:04.244500+00:00",
+      "content_hash": "3ccf9aab76d5547a4299b9b2a53b3b11df02be55bb4896593670307b2d6bcc60",
+      "effective_from": "Fall 2018",
+      "effective_until": "Fall 2018",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Introduction to Anthropology",
+      "hours": [
+        3
+      ]
+    },
+    "ART 1107": {
+      "source_id": "owl.201808.ART1107.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201808&crse_numb_in=1107&subj_code_in=ART",
+      "edition": "2018-2019",
+      "locator": "Owl Express · ART 1107 · Fall 2018 credit hours",
+      "retrieved_at": "2026-12-18T20:28:10.527916+00:00",
+      "content_hash": "2a59fd3a16cbf96d6a43a48043d7408bccfbf69940c793cb4a73886204b3cf16",
+      "effective_from": "Fall 2018",
+      "effective_until": "Fall 2018",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Art in Society",
+      "hours": [
+        3
+      ]
+    },
+    "ASIA 1102": {
+      "source_id": "owl.201808.ASIA1102.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201808&crse_numb_in=1102&subj_code_in=ASIA",
+      "edition": "2018-2019",
+      "locator": "Owl Express · ASIA 1102 · Fall 2018 credit hours",
+      "retrieved_at": "2026-12-18T20:28:16.819066+00:00",
+      "content_hash": "60e41743f11535afe7e84b378a137fa1eff0a2e09b5373be7c0e7632a3bb6530",
+      "effective_from": "Fall 2018",
+      "effective_until": "Fall 2018",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Intro to Asian Cultures",
+      "hours": [
+        3
+      ]
+    },
+    "BIOL 1107": {
+      "source_id": "owl.201808.BIOL1107.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201808&crse_numb_in=1107&subj_code_in=BIOL",
+      "edition": "2018-2019",
+      "locator": "Owl Express · BIOL 1107 · Fall 2018 credit hours",
+      "retrieved_at": "2026-12-18T20:28:23.112706+00:00",
+      "content_hash": "a685f61fae611ed06a6ae7bff521e4cce144595a43fc744da26197ef139861c6",
+      "effective_from": "Fall 2018",
+      "effective_until": "Fall 2018",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Biological Principles I",
+      "hours": [
+        3
+      ]
+    },
+    "BIOL 1107L": {
+      "source_id": "owl.201808.BIOL1107L.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201808&crse_numb_in=1107L&subj_code_in=BIOL",
+      "edition": "2018-2019",
+      "locator": "Owl Express · BIOL 1107L · Fall 2018 credit hours",
+      "retrieved_at": "2026-12-18T20:28:29.395288+00:00",
+      "content_hash": "6cbf1f86ee6cfd5d72589149c943d9872f05eede8caa1b09daf9a0a78e62502a",
+      "effective_from": "Fall 2018",
+      "effective_until": "Fall 2018",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Biological Principles I Lab",
+      "hours": [
+        1
+      ]
+    },
+    "BIOL 1108": {
+      "source_id": "owl.201808.BIOL1108.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201808&crse_numb_in=1108&subj_code_in=BIOL",
+      "edition": "2018-2019",
+      "locator": "Owl Express · BIOL 1108 · Fall 2018 credit hours",
+      "retrieved_at": "2026-12-18T20:28:35.698180+00:00",
+      "content_hash": "5881a0b2e12d99167f91ae5fba1a0fd3870cc93ca47f0f2c97d0b5e1c127a6c4",
+      "effective_from": "Fall 2018",
+      "effective_until": "Fall 2018",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Biological Principles II",
+      "hours": [
+        3
+      ]
+    },
+    "BIOL 1108L": {
+      "source_id": "owl.201808.BIOL1108L.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201808&crse_numb_in=1108L&subj_code_in=BIOL",
+      "edition": "2018-2019",
+      "locator": "Owl Express · BIOL 1108L · Fall 2018 credit hours",
+      "retrieved_at": "2026-12-18T20:28:41.986242+00:00",
+      "content_hash": "b1b63982517d564dcfe937730b5a4f5522169f8958e180dcc8af1b0136749f62",
+      "effective_from": "Fall 2018",
+      "effective_until": "Fall 2018",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Biological Principles II Lab",
+      "hours": [
+        1
+      ]
+    },
+    "CGDD 4203": {
+      "source_id": "owl.201808.CGDD4203.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201808&crse_numb_in=4203&subj_code_in=CGDD",
+      "edition": "2018-2019",
+      "locator": "Owl Express · CGDD 4203 · Fall 2018 credit hours",
+      "retrieved_at": "2026-12-18T20:28:48.276398+00:00",
+      "content_hash": "a0eb84cf6622771ca9272df7d4d69723df96162d290bb7827b0b327aee226588",
+      "effective_from": "Fall 2018",
+      "effective_until": "Fall 2018",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Mobile & Casual Game Develop",
+      "hours": [
+        3
+      ]
+    },
+    "CHEM 1211": {
+      "source_id": "owl.201808.CHEM1211.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201808&crse_numb_in=1211&subj_code_in=CHEM",
+      "edition": "2018-2019",
+      "locator": "Owl Express · CHEM 1211 · Fall 2018 credit hours",
+      "retrieved_at": "2026-12-18T20:28:54.570841+00:00",
+      "content_hash": "8a881d621b8bf1f5d71b6339aeaf69e55f047ab16f8f5e61c909fe938a732028",
+      "effective_from": "Fall 2018",
+      "effective_until": "Fall 2018",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "General Chemistry I",
+      "hours": [
+        3
+      ]
+    },
+    "CHEM 1211L": {
+      "source_id": "owl.201808.CHEM1211L.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201808&crse_numb_in=1211L&subj_code_in=CHEM",
+      "edition": "2018-2019",
+      "locator": "Owl Express · CHEM 1211L · Fall 2018 credit hours",
+      "retrieved_at": "2026-12-18T20:29:00.868238+00:00",
+      "content_hash": "6403c217894740bea4ae63b94a64684178933c756d2e5a1c38a47e0b630ab44f",
+      "effective_from": "Fall 2018",
+      "effective_until": "Fall 2018",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "General Chemistry I Lab",
+      "hours": [
+        1
+      ]
+    },
+    "CHEM 1212": {
+      "source_id": "owl.201808.CHEM1212.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201808&crse_numb_in=1212&subj_code_in=CHEM",
+      "edition": "2018-2019",
+      "locator": "Owl Express · CHEM 1212 · Fall 2018 credit hours",
+      "retrieved_at": "2026-12-18T20:29:07.160537+00:00",
+      "content_hash": "f08748a4311e26ef242e7bdf60ea1e29586da14925ce4a3c2593e36b70cca888",
+      "effective_from": "Fall 2018",
+      "effective_until": "Fall 2018",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "General Chemistry II",
+      "hours": [
+        3
+      ]
+    },
+    "CHEM 1212L": {
+      "source_id": "owl.201808.CHEM1212L.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201808&crse_numb_in=1212L&subj_code_in=CHEM",
+      "edition": "2018-2019",
+      "locator": "Owl Express · CHEM 1212L · Fall 2018 credit hours",
+      "retrieved_at": "2026-12-18T20:29:13.449865+00:00",
+      "content_hash": "aaac10cc15abe9822aa55da7bd0356da0375535f86c45b843fc1e19e603fe32b",
+      "effective_from": "Fall 2018",
+      "effective_until": "Fall 2018",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "General Chemistry II Lab",
+      "hours": [
+        1
+      ]
+    },
+    "CHNS 1002": {
+      "source_id": "owl.201808.CHNS1002.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201808&crse_numb_in=1002&subj_code_in=CHNS",
+      "edition": "2018-2019",
+      "locator": "Owl Express · CHNS 1002 · Fall 2018 credit hours",
+      "retrieved_at": "2026-12-18T20:14:35.210462+00:00",
+      "content_hash": "c357060361a3201e13b6b4ccffdf4c6eaad67366f396461332ab13e656b6d658",
+      "effective_from": "Fall 2018",
+      "effective_until": "Fall 2018",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Intr Chin Lang and Culture II",
+      "hours": [
+        3
+      ]
+    },
+    "COM 1100": {
+      "source_id": "owl.201808.COM1100.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201808&crse_numb_in=1100&subj_code_in=COM",
+      "edition": "2018-2019",
+      "locator": "Owl Express · COM 1100 · Fall 2018 credit hours",
+      "retrieved_at": "2026-12-18T20:29:19.747821+00:00",
+      "content_hash": "b8dbba4df63570c0513ab34cedf9ff03eeef04f1bb98ab458c2a206d9564ab65",
+      "effective_from": "Fall 2018",
+      "effective_until": "Fall 2018",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Human Communication",
+      "hours": [
+        3
+      ]
+    },
+    "CRJU 1101": {
+      "source_id": "owl.201808.CRJU1101.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201808&crse_numb_in=1101&subj_code_in=CRJU",
+      "edition": "2018-2019",
+      "locator": "Owl Express · CRJU 1101 · Fall 2018 credit hours",
+      "retrieved_at": "2026-12-18T20:29:26.037529+00:00",
+      "content_hash": "a7c7128236eee89b818e49f2318888eac8276b0a4d3fd10ceb594c05b898653a",
+      "effective_from": "Fall 2018",
+      "effective_until": "Fall 2018",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Foundation of Criminal Justice",
+      "hours": [
+        3
+      ]
+    },
     "CS 3305": {
       "source_id": "owl.201808.CS3305.hours",
       "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201808&crse_numb_in=3305&subj_code_in=CS",
@@ -116,6 +405,23 @@
       "format": "HTML",
       "finding": "The semester and catalog credit options agree.",
       "title": "Artificial Intelligence",
+      "hours": [
+        3
+      ]
+    },
+    "CS 4265": {
+      "source_id": "owl.201808.CS4265.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201808&crse_numb_in=4265&subj_code_in=CS",
+      "edition": "2018-2019",
+      "locator": "Owl Express · CS 4265 · Fall 2018 credit hours",
+      "retrieved_at": "2026-12-18T12:07:29.918669+00:00",
+      "content_hash": "2250b7a04d461710fab29a39d7f619faf31440272ea3663963773c3d871da0d6",
+      "effective_from": "Fall 2018",
+      "effective_until": "Fall 2018",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Big Data Analytics",
       "hours": [
         3
       ]
@@ -581,6 +887,74 @@
         2
       ]
     },
+    "DANC 1107": {
+      "source_id": "owl.201808.DANC1107.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201808&crse_numb_in=1107&subj_code_in=DANC",
+      "edition": "2018-2019",
+      "locator": "Owl Express · DANC 1107 · Fall 2018 credit hours",
+      "retrieved_at": "2026-12-18T20:29:32.305153+00:00",
+      "content_hash": "3df995458e924d9d0b6e1cd4bfb2b49b16db2b9ad307ccf035e5926ff8c6ed8e",
+      "effective_from": "Fall 2018",
+      "effective_until": "Fall 2018",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Dance in Society",
+      "hours": [
+        3
+      ]
+    },
+    "ECON 1000": {
+      "source_id": "owl.201808.ECON1000.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201808&crse_numb_in=1000&subj_code_in=ECON",
+      "edition": "2018-2019",
+      "locator": "Owl Express · ECON 1000 · Fall 2018 credit hours",
+      "retrieved_at": "2026-12-18T20:29:38.598783+00:00",
+      "content_hash": "0b990f457bfbaa5e5a7204f7dbdca116f237e164b7ebff11be13e6b9f2facf9c",
+      "effective_from": "Fall 2018",
+      "effective_until": "Fall 2018",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Contemporary Economic Issues",
+      "hours": [
+        2
+      ]
+    },
+    "ECON 2100": {
+      "source_id": "owl.201808.ECON2100.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201808&crse_numb_in=2100&subj_code_in=ECON",
+      "edition": "2018-2019",
+      "locator": "Owl Express · ECON 2100 · Fall 2018 credit hours",
+      "retrieved_at": "2026-12-18T20:29:44.894435+00:00",
+      "content_hash": "1e45a9a15f877522e76ff98cc77f82947ae6c7aaf91847e1b49b3df9280997d9",
+      "effective_from": "Fall 2018",
+      "effective_until": "Fall 2018",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Principles of Economics-Micro",
+      "hours": [
+        3
+      ]
+    },
+    "HEBR 1002": {
+      "source_id": "owl.201808.HEBR1002.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201808&crse_numb_in=1002&subj_code_in=HEBR",
+      "edition": "2018-2019",
+      "locator": "Owl Express · HEBR 1002 · Fall 2018 credit hours",
+      "retrieved_at": "2026-12-18T20:14:58.356362+00:00",
+      "content_hash": "2665b42d85b124548d347f148b2df01bc9f20c52639c875a4c932c72ea018133",
+      "effective_from": "Fall 2018",
+      "effective_until": "Fall 2018",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Into Hebrew Lang & Culture II",
+      "hours": [
+        3
+      ]
+    },
     "MATH 2202": {
       "source_id": "owl.201808.MATH2202.hours",
       "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201808&crse_numb_in=2202&subj_code_in=MATH",
@@ -702,6 +1076,19 @@
     }
   },
   "unavailable": {
+    "CHIN 1002": {
+      "source_id": "owl.201808.CHIN1002.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201808&crse_numb_in=1002&subj_code_in=CHIN",
+      "edition": "2018-2019",
+      "locator": "Owl Express · CHIN 1002 · Fall 2018 course detail request",
+      "retrieved_at": "2026-12-18T20:14:11.932306+00:00",
+      "content_hash": "39ec7664aa3da50f70592e8979debf60fa4beec54328956d5ea1255772abc2bf",
+      "effective_from": "Fall 2018",
+      "effective_until": "Fall 2018",
+      "review_state": "unavailable",
+      "format": "HTML",
+      "finding": "No semester entry was displayed. The degree option is unchanged."
+    },
     "CS 4365": {
       "source_id": "owl.201808.CS4365.hours",
       "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201808&crse_numb_in=4365&subj_code_in=CS",
@@ -717,6 +1104,106 @@
     }
   },
   "later_terms": {
+    "CHIN 1002": [
+      {
+        "source_id": "owl.201901.CHIN1002.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201901&crse_numb_in=1002&subj_code_in=CHIN",
+        "edition": "2018-2019",
+        "locator": "Owl Express · CHIN 1002 · Spring 2019 credit hours",
+        "retrieved_at": "2026-12-18T20:15:21.530890+00:00",
+        "content_hash": "86bd61904a539ef7a2fbf0666d6e2ae564c61e7b9876ffa4a10d27b7cb218ea2",
+        "effective_from": "Spring 2019",
+        "effective_until": "Spring 2019",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Intro Chinese Lang Culture II",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.201905.CHIN1002.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201905&crse_numb_in=1002&subj_code_in=CHIN",
+        "edition": "2018-2019",
+        "locator": "Owl Express · CHIN 1002 · Summer 2019 credit hours",
+        "retrieved_at": "2026-12-18T20:16:30.876211+00:00",
+        "content_hash": "9667b20a8bd6a2eee56faaebdc3752c754436921da558ccf5582abed4b22701f",
+        "effective_from": "Summer 2019",
+        "effective_until": "Summer 2019",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Intro Chinese Lang Culture II",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "CHNS 1002": [
+      {
+        "source_id": "owl.201901.CHNS1002.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201901&crse_numb_in=1002&subj_code_in=CHNS",
+        "edition": "2018-2019",
+        "locator": "Owl Express · CHNS 1002 · Spring 2019 course detail request",
+        "retrieved_at": "2026-12-18T20:15:44.637965+00:00",
+        "content_hash": "220c862cee2323cb4399829452c1b21116d280d7c0009d897302374ed166b02d",
+        "effective_from": "Spring 2019",
+        "effective_until": "Spring 2019",
+        "review_state": "unavailable",
+        "format": "HTML",
+        "finding": "No semester entry was displayed. The degree option is unchanged."
+      },
+      {
+        "source_id": "owl.201905.CHNS1002.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201905&crse_numb_in=1002&subj_code_in=CHNS",
+        "edition": "2018-2019",
+        "locator": "Owl Express · CHNS 1002 · Summer 2019 course detail request",
+        "retrieved_at": "2026-12-18T20:16:53.992367+00:00",
+        "content_hash": "f3b3aebf730ed24ed6a7904f55279e7fd0594e5669a161afd3d823f486d190fc",
+        "effective_from": "Summer 2019",
+        "effective_until": "Summer 2019",
+        "review_state": "unavailable",
+        "format": "HTML",
+        "finding": "No semester entry was displayed. The degree option is unchanged."
+      }
+    ],
+    "CS 4265": [
+      {
+        "source_id": "owl.201901.CS4265.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201901&crse_numb_in=4265&subj_code_in=CS",
+        "edition": "2018-2019",
+        "locator": "Owl Express · CS 4265 · Spring 2019 credit hours",
+        "retrieved_at": "2026-12-18T12:07:53.133059+00:00",
+        "content_hash": "23ca0f7f2124d1052dd73903b0551a3d32331b94c33a2e73575fde763911471b",
+        "effective_from": "Spring 2019",
+        "effective_until": "Spring 2019",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Big Data Analytics",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.201905.CS4265.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201905&crse_numb_in=4265&subj_code_in=CS",
+        "edition": "2018-2019",
+        "locator": "Owl Express · CS 4265 · Summer 2019 credit hours",
+        "retrieved_at": "2026-12-18T12:08:39.353192+00:00",
+        "content_hash": "aad63923d58fc991494b9c917cdce506e8f7bce247e52708baecf7b127574c79",
+        "effective_from": "Summer 2019",
+        "effective_until": "Summer 2019",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Big Data Analytics",
+        "hours": [
+          3
+        ]
+      }
+    ],
     "CS 4365": [
       {
         "source_id": "owl.201901.CS4365.hours",
@@ -743,6 +1230,42 @@
         "review_state": "unavailable",
         "format": "HTML",
         "finding": "No semester entry was displayed. The degree option is unchanged."
+      }
+    ],
+    "HEBR 1002": [
+      {
+        "source_id": "owl.201901.HEBR1002.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201901&crse_numb_in=1002&subj_code_in=HEBR",
+        "edition": "2018-2019",
+        "locator": "Owl Express · HEBR 1002 · Spring 2019 credit hours",
+        "retrieved_at": "2026-12-18T20:16:07.757925+00:00",
+        "content_hash": "9bd8cfc962774fb071c4472aeb36b44c6c5fe3f4e530f43b68d4d7a853332cdc",
+        "effective_from": "Spring 2019",
+        "effective_until": "Spring 2019",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Into Hebrew Lang & Culture II",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.201905.HEBR1002.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201905&crse_numb_in=1002&subj_code_in=HEBR",
+        "edition": "2018-2019",
+        "locator": "Owl Express · HEBR 1002 · Summer 2019 credit hours",
+        "retrieved_at": "2026-12-18T20:17:17.194407+00:00",
+        "content_hash": "bafe818d8f60caa3495f4329bc8cc2ca3062bf1eceed3b88e3887093c45d0472",
+        "effective_from": "Summer 2019",
+        "effective_until": "Summer 2019",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Into Hebrew Lang & Culture II",
+        "hours": [
+          3
+        ]
       }
     ]
   }
