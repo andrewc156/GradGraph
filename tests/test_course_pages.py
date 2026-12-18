@@ -306,6 +306,12 @@ def test_directed_research_and_directed_study_use_different_published_titles(yea
     "term,code,restriction",
     [
         ("Summer 2017", "ACCT 3398", "BBA"),
+        ("Summer 2017", "ECON 3398", "BBA"),
+        ("Summer 2017", "FIN 3398", "BBA"),
+        ("Summer 2017", "IS 3398", "BBA"),
+        ("Summer 2017", "ISA 3398", "BBA"),
+        ("Summer 2017", "MGT 3398", "BBA"),
+        ("Summer 2017", "MKTG 3398", "BBA"),
         ("Summer 2026", "ISA 3398", "BBA"),
         ("Fall 2025", "ENVS 2202", "STEM"),
     ],

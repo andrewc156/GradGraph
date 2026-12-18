@@ -163,6 +163,129 @@
       "non_stem": false,
       "repeat_condition": null
     },
+    "ECON 3398": {
+      "title": "Internship",
+      "hours": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "source": {
+        "source_id": "course.ECON3398.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=48624",
+        "edition": "2016-2017",
+        "locator": "ECON 3398 / course description",
+        "retrieved_at": "2026-12-18T21:23:14.864476+00:00",
+        "content_hash": "e0b13b095e111de16008787bd054dc020e4aff42918728e1dc4adf583b8c4a3d",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": true,
+      "non_stem": false,
+      "repeat_condition": null
+    },
+    "FIN 3398": {
+      "title": "Internship",
+      "hours": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "source": {
+        "source_id": "course.FIN3398.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=48728",
+        "edition": "2016-2017",
+        "locator": "FIN 3398 / course description",
+        "retrieved_at": "2026-12-18T21:26:04.806567+00:00",
+        "content_hash": "4e55592b0f48920b25427144a25d9f3d17f585b227e5a4437824e72ec234471d",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": true,
+      "non_stem": false,
+      "repeat_condition": null
+    },
+    "IS 3398": {
+      "title": "Internship",
+      "hours": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "source": {
+        "source_id": "course.IS3398.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=49033",
+        "edition": "2016-2017",
+        "locator": "IS 3398 / course description",
+        "retrieved_at": "2026-12-18T21:30:12.854139+00:00",
+        "content_hash": "c357eb835688da4b6f7257e61ea0f72dd0ac4a51a60fb4877519fd4445eac5f3",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": true,
+      "non_stem": false,
+      "repeat_condition": null
+    },
+    "ISA 3398": {
+      "title": "Internships in Information Security and Assurance",
+      "hours": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "source_id": "course.ISA3398.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=49051",
+        "edition": "2016-2017",
+        "locator": "ISA 3398 / course description",
+        "retrieved_at": "2026-12-18T21:28:08.733596+00:00",
+        "content_hash": "a96e3b8b5f454bb3c4b8675bc9a77bbf0a2c4ec19cbc839322ebfa648764a8df",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": true,
+      "non_stem": false,
+      "repeat_condition": null
+    },
     "IT 4400": {
       "title": "Directed Studies",
       "hours": [
@@ -184,6 +307,66 @@
         "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
       },
       "business_only": false,
+      "non_stem": false,
+      "repeat_condition": null
+    },
+    "MGT 3398": {
+      "title": "Internship",
+      "hours": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "source": {
+        "source_id": "course.MGT3398.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=49164",
+        "edition": "2016-2017",
+        "locator": "MGT 3398 / course description",
+        "retrieved_at": "2026-12-18T21:32:16.587892+00:00",
+        "content_hash": "07b6484f8b754d2e61c284e9381f3555a83629289b179d63d1f6a702cc6a8189",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": true,
+      "non_stem": false,
+      "repeat_condition": null
+    },
+    "MKTG 3398": {
+      "title": "Internship",
+      "hours": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "source": {
+        "source_id": "course.MKTG3398.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=49204",
+        "edition": "2016-2017",
+        "locator": "MKTG 3398 / course description",
+        "retrieved_at": "2026-12-18T21:34:20.408190+00:00",
+        "content_hash": "44874497592c4c21db260e050de2c6e64a8b87135d29c4dbfb8494449d3eb525",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": true,
       "non_stem": false,
       "repeat_condition": null
     },
@@ -261,5 +444,5 @@
       "repeat_condition": null
     }
   },
-  "digest": "f1da4c7b20dd8e8057fc8f4a6b07e3c78233789bfb49e1a43c7a73af88ab7132"
+  "digest": "59763e670ee706149716d77abb21fad033ab5c08e60223623e24e93d05c9c320"
 }
