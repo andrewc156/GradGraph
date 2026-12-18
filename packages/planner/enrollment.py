@@ -180,6 +180,7 @@ class SemesterRoutes(Model):
 class Registration(Course):
     placement: MathPlacement | None = Field(default=None, exclude_if=lambda v: v is None)
     semester_routes: SemesterRoutes | None = Field(default=None, exclude_if=lambda v: v is None)
+    semester_corequisite: CourseCode | None = Field(default=None, exclude_if=lambda v: v is None)
     id: Identifier
     rule: Predicate
     source_id: Identifier
@@ -192,6 +193,19 @@ class Registration(Course):
     )
     topic_specific: bool = False
     gpa: GpaMinimum | None = Field(default=None, exclude_if=lambda value: value is None)
+
+    @property
+    def enrollment_rule(self) -> Predicate:
+        """Keep the catalog predicate intact for source comparison."""
+        if not self.semester_corequisite:
+            return self.rule
+        return Predicate(
+            operator="all_of",
+            children=[self.rule, Predicate(operator="same_term", course=self.semester_corequisite)],
+        )
+
+    def pairing_applies(self, course: str | None) -> bool:
+        return bool(course and course in (PAIRS.get(self.code), self.semester_corequisite))
 
 
 class Rulebook(Model):
@@ -222,6 +236,10 @@ class Rulebook(Model):
                 raise ValueError("Invalid registration entry or source")
             if set(entry.supplemental) - self.sources.keys():
                 raise ValueError("Missing supplemental registration source")
+            if entry.semester_corequisite and (
+                entry.semester_corequisite == code or entry.semester_corequisite not in self.courses
+            ):
+                raise ValueError("A semester corequisite needs a separate registration entry")
             source = self.sources[entry.source_id]
             entry.detail_url = self.source_for(entry).url
             if entry.coverage == "current" and (
@@ -267,7 +285,7 @@ def strict_cycles(entries: dict[str, Registration]) -> list[list[str]]:
 
     graph = nx.DiGraph()
     for code, entry in entries.items():
-        for prereq, strict in required(entry.rule).items():
+        for prereq, strict in required(entry.enrollment_rule).items():
             graph.add_edge(prereq, code, strict=strict)
     return [
         sorted(group)
@@ -622,7 +640,7 @@ def enrollment_check(
                         for r in matched
                     ]
                 )
-        if node.course == PAIRS.get(course) and (number := clearance("pairing")):
+        if entry.pairing_applies(node.course) and (number := clearance("pairing")):
             return _Proof(clearances=[number])
         return _Proof(unmet=[node.describe()])
 
@@ -661,17 +679,18 @@ def enrollment_check(
             clearances=[n for part in outcomes for n in part.clearances],
         )
 
-    proof = check(entry.rule)
+    rule = entry.enrollment_rule
+    proof = check(rule)
     if proof.unmet:
         notes.extend(dict.fromkeys(shortfalls))
     if entry.placement and not proof.matches:
         notes.append(entry.placement.describe())
-    if entry.permission and not any(p.operator == "permission" for p in entry.rule.leaves()):
+    if entry.permission and not any(p.operator == "permission" for p in rule.leaves()):
         if number := clearance("permission"):
             proof.clearances.append(number)
         else:
             proof.unmet.append("Document department permission for " + course)
-    condition = entry.rule.describe()
+    condition = rule.describe()
     if entry.campus_restriction:
         condition += (
             ". Excludes Online Learner status"
@@ -730,9 +749,15 @@ def enrollment_check(
             )
     if online_learner or entry.campus_restriction:
         supplemental.append(book.sources["registration.campus"])
-    semester_term = (
-        LAST_TERM if entry.campus_restriction and when > term_number(LAST_TERM) else term
+    if entry.semester_corequisite:
+        notes.append(
+            f"Owl Express lists {entry.semester_corequisite} as a same-term corequisite. "
+            "The lecture catalog entry omits it. Confirm any exception for a previous lab with the department."
+        )
+    projected = when > term_number(LAST_TERM) and (
+        entry.campus_restriction or entry.semester_corequisite
     )
+    semester_term = LAST_TERM if projected else term
     if semester := book.semester_source(course, semester_term):
         supplemental.append(semester)
     if review := entry.semester_routes:
@@ -742,7 +767,7 @@ def enrollment_check(
         # route. An unrelated permission may still be pending, as for CS 4492.
         unresolved = (
             proof.unmet
-            and (not proof.matches or not entry.permission)
+            and (not (required - {entry.semester_corequisite}) or not entry.permission)
             and review.semester_only(eligible_codes(before))
         )
         if not review.semester_only(actual) and (review.catalog_only(required) or unresolved):
@@ -767,7 +792,7 @@ def enrollment_check(
             bypass = True
         if bypass:
             supplemental.append(book.sources[CCSE_BYPASS])
-    if any(node.operator in {"prior_or_same", "same_term"} for node in entry.rule.leaves()):
+    if any(node.operator in {"prior_or_same", "same_term"} for node in rule.leaves()):
         timing = next(
             (s for s in policy_sources() if s.source_id == f"registration.{CURRENT}"), None
         )

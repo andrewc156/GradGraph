@@ -64,6 +64,15 @@ CURRENT_CASES = (
     "CSE 3153",
     "CSE 3801",
     "CSE 4983",
+    "ECET 1001L",
+    "ECET 1101",
+    "ECET 1101L",
+    "ECET 2111",
+    "ECET 2300",
+    "ECET 3400",
+    "EE 2301",
+    "EE 2501",
+    "ENGR 1000",
     "IT 1113",
     "IT 1114",
     "IT 1114L",
@@ -251,6 +260,11 @@ def verify(raw: bytes, entry: Registration, term: str) -> tuple[int, bool]:
         ):
             raise ValueError("Check the senior classification for CSE 4983")
         text = text.replace(SENIOR, "", 1)
+    if entry.semester_corequisite:
+        marker = "Corequisites: " + entry.semester_corequisite
+        if not text.partition("Prerequisites:")[0].rstrip().endswith(marker):
+            raise ValueError("Check the semester corequisite")
+        text = text.replace(marker, "", 1)
     if "Restrictions:" in text or "Corequisites:" in text or text.count("Prerequisites:") > 1:
         raise ValueError("Check eligibility restrictions")
     formula = text.partition("Prerequisites:")[2].strip()
@@ -344,6 +358,13 @@ def inspect(folder: Path, code: str, entry: Registration) -> tuple[Source, int]:
             "CSE 1321 and CSE 1321L" if entry.code.startswith("CSE") else "CSE 1322 and CSE 1322L"
         )
         finding += f" The {pair} route requires {grade} in both."
+    if entry.semester_corequisite:
+        state = "conflict"
+        finding = finding.removesuffix(" Timing follows the catalog.")
+        finding += (
+            f" Owl Express also requires {entry.semester_corequisite} in the same term. "
+            "The lecture catalog entry omits the lab."
+        )
     if entry.campus_restriction == "main":
         finding += " The course excludes the Online Learner campus, including online sections."
     if bypass:

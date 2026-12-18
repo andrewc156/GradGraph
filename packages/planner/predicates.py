@@ -9,7 +9,6 @@ from ortools.sat.python import cp_model
 from .catalog import credit_conflicts
 from .domain import Domain, Option
 from .enrollment import (
-    PAIRS,
     Predicate,
     enrolled_together,
     meets_grade,
@@ -78,11 +77,12 @@ class EnrollmentModel:
         }
         for option in data.options:
             target = option.row.id
+            rule = option.entry.enrollment_rule
             for t, active in placements[target].items():
-                if option.entry.rule.operator in {"standing", "earned"}:
-                    self.credit.require(t, option.entry.rule, active)
+                if rule.operator in {"standing", "earned"}:
+                    self.credit.require(t, rule, active)
                     continue
-                condition = self.compile(option, t, option.entry.rule)
+                condition = self.compile(option, t, rule)
                 self.require(target, active, condition)
         for source, required in self.credit.support():
             self.support[source].append(required)
@@ -216,7 +216,7 @@ class EnrollmentModel:
             if key not in self.hour_checks:
                 self.hour_checks[key] = self.earned_before(*key)
             return self.hour_checks[key]
-        if node.course == PAIRS.get(option.code) and permitted(
+        if entry.pairing_applies(node.course) and permitted(
             approvals, "pairing", option.code, term, option.row.topic, entry.id
         ):
             return Condition(1)

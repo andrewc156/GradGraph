@@ -38,6 +38,7 @@ class Option:
     entry: Registration
     fixed: bool
     residence_only: bool = False
+    companion_only: bool = False
 
     @property
     def code(self):
@@ -90,8 +91,11 @@ def domain(request: PlanRequest) -> Domain:
     for r in rules:
         for c in r.candidates:
             levels[c] = max(levels[c], POINTS[r.grade])
+    companions = set()
     for entry in entries.values():
-        for leaf in entry.rule.leaves():
+        for leaf in entry.enrollment_rule.leaves():
+            if leaf.operator == "same_term":
+                companions.add(leaf.course)
             if leaf.course:
                 levels[leaf.course] = max(levels[leaf.course], POINTS[leaf.minimum_grade])
                 choices.add(leaf.course)
@@ -210,8 +214,9 @@ def domain(request: PlanRequest) -> Domain:
             if spec.gpa.basis == "department":
                 limit += "Both KSU GPAs are checked unless the department confirms one in a course permission. "
             limits.append(limit + "Request any extra course intended solely to improve GPA.")
-        if covered:
+        if covered and code not in companions:
             continue
+        companion_only = covered
         if code in unresolved:
             gaps.append(
                 f"Resolve the {unresolved[code]} in {code} with KSU before planning a new attempt."
@@ -222,8 +227,11 @@ def domain(request: PlanRequest) -> Domain:
             past = earned_by_code[code]
             if past.grade_strength >= level:
                 if past.instruction or past.repeat_credit or POINTS[grade] < past.replacement_floor:
-                    continue
-                residence_only = True
+                    if code not in companions:
+                        continue
+                    companion_only = True
+                else:
+                    residence_only = True
         if code not in entries and code not in known | assumed | imported:
             if code in explicit or any(r.courses == [code] for r in rules):
                 gaps.append(
@@ -240,7 +248,7 @@ def domain(request: PlanRequest) -> Domain:
                 row = Attempt(
                     id=key, course=code, credits=hours, term=prefs.start, grade=grade, topic=topic
                 )
-                options.append(Option(row, spec, False, residence_only))
+                options.append(Option(row, spec, False, residence_only, companion_only))
     duplicates = duplicate_codes(req.approvals)
     if duplicates:
         limits.append(

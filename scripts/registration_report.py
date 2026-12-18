@@ -43,13 +43,14 @@ def semester_review(book):
             ):
                 raise ValueError(f"Check the published topic credit for {course} in {term}")
     for code, entry in book.courses.items():
-        if entry.semester_routes or entry.campus_restriction:
+        conflict = entry.semester_routes or entry.semester_corequisite
+        if conflict or entry.campus_restriction:
             for term in ("Fall 2026", "Spring 2027", "Summer 2027"):
                 source = book.semester_source(code, term)
                 if (
                     term not in by_course.get(code, {})
                     or not source
-                    or (entry.semester_routes and source.review_state != "conflict")
+                    or (conflict and source.review_state != "conflict")
                 ):
                     raise ValueError(
                         f"Missing reviewed registration difference for {code} in {term}"
@@ -82,6 +83,16 @@ def semester_review(book):
             "For MTRE 2710 an approved placement may replace the math course. The app cannot establish "
             "placement from a self-reported test score. CSE 4983 requires senior standing. The semester "
             "pages for CS 4400, CS 4493 and CSE 4983 do not establish the required GPA or permissions."
+        ),
+        "",
+        (
+            "Owl Express requires the matching lab for ECET 2111 and ECET 2300 in all three "
+            "semesters. The lecture entries in the catalog omit that requirement. "
+            "The [timing tests](../tests/test_semester_corequisites.py) enforce same-term enrollment "
+            "even after an earlier lab pass, unless the department confirms a pairing exception. "
+            "A lab taken on its own follows its own catalog entry. An exception to lab timing "
+            "does not establish physics credit. Check PHYS 2212K and the additional introductory "
+            "routes for EE 2301 and EE 2501 with the department."
         ),
         "",
         (
@@ -170,7 +181,7 @@ def degree_options(book) -> list[str]:
     missing = {
         leaf.course
         for entry in book.courses.values()
-        for leaf in entry.rule.leaves()
+        for leaf in entry.enrollment_rule.leaves()
         if leaf.course and leaf.course not in book.courses
     }
     if missing:
@@ -396,6 +407,11 @@ def report() -> str:
         condition = entry.rule.describe()
         if entry.coverage != "current" and not list(entry.rule.leaves()):
             condition = "No modeled prerequisites. Confirm the current entry"
+        if entry.semester_corequisite:
+            condition = (
+                condition.rstrip(".")
+                + f". Owl Express requires {entry.semester_corequisite} in the same term"
+            )
         if entry.gpa:
             condition += ". " + entry.gpa.describe()
         if entry.campus_restriction:

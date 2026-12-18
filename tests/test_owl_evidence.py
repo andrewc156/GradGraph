@@ -114,7 +114,7 @@ def test_replay_requires_the_same_bytes_and_exact_source(tmp_path):
 
 def test_each_control_has_an_individual_dated_source():
     book = rulebook()
-    assert len(set(cases())) == 237
+    assert len(set(cases())) == 264
     for code, course in cases():
         key, url = locator(code, course)
         src = book.sources[key]
@@ -776,3 +776,24 @@ def test_engineering_grade_group_is_conjunctive_for_every_route():
     ]:
         with pytest.raises(ValueError):
             verify(html(entry.code, wrong), entry, "Spring 2027")
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        "",
+        "Corequisites: ECET 2111L",
+        "Corequisites: ECET 2300L and ECET 2111L",
+        "Corequisites: ECET 2300L Corequisites: ECET 2300L",
+    ],
+)
+def test_semester_corequisite_must_be_exact_and_separate_from_the_grade_groups(bad):
+    entry = rulebook().courses["ECET 2300"]
+    raw = html(entry.code, mark("ECET 2111") + " and " + mark("MATH 2202"))
+
+    def page(label):
+        return raw.replace(b"<span>", label.encode() + b" <span>")
+
+    assert verify(page("Corequisites: ECET 2300L"), entry, "Spring 2027") == (1, False)
+    with pytest.raises(ValueError, match="semester corequisite|eligibility restrictions"):
+        verify(page(bad), entry, "Spring 2027")

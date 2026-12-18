@@ -3952,6 +3952,357 @@
       "review_state": "partial",
       "format": "HTML",
       "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202608.ECET1001L": {
+      "source_id": "owl.202608.ECET1001L",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=1001L&subj_code_in=ECET",
+      "edition": "2026-2027",
+      "locator": "Owl Express · ECET 1001L · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T11:04:41.163935+00:00",
+      "content_hash": "7be66f12986fb184b1740653b5d1f9b8ec2b74ba814dba3094357055e3d97a6b",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 1 credit hour. Timing follows the catalog."
+    },
+    "owl.202608.ECET1101": {
+      "source_id": "owl.202608.ECET1101",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=1101&subj_code_in=ECET",
+      "edition": "2026-2027",
+      "locator": "Owl Express · ECET 1101 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T11:05:50.480524+00:00",
+      "content_hash": "f3d48a56c753542be3551f1f0f888e7c0bd0e9f68c30ff04441b421a0099c60a",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog."
+    },
+    "owl.202608.ECET1101L": {
+      "source_id": "owl.202608.ECET1101L",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=1101L&subj_code_in=ECET",
+      "edition": "2026-2027",
+      "locator": "Owl Express · ECET 1101L · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T11:06:59.903744+00:00",
+      "content_hash": "904c6c358814912995b97e097c3a79f43bcd3c082a980aa6afcfb9158d0b5998",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 1 credit hour. Timing follows the catalog."
+    },
+    "owl.202608.ECET2111": {
+      "source_id": "owl.202608.ECET2111",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=2111&subj_code_in=ECET",
+      "edition": "2026-2027",
+      "locator": "Owl Express · ECET 2111 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T11:08:09.253339+00:00",
+      "content_hash": "24d655818fd1474a27a33a139d85acd14da8ce5905c8bc3d9d17a19278ebee9a",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "For ECET 2111, Owl Express lists combined PHYS 2212K in addition to the catalog lecture and lab options. Ask Engineering Technology to confirm the combined course alongside ECET 1101, ECET 1101L and MATH 2202. Owl Express also requires ECET 2111L in the same term. The lecture catalog entry omits the lab. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202608.ECET2300": {
+      "source_id": "owl.202608.ECET2300",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=2300&subj_code_in=ECET",
+      "edition": "2026-2027",
+      "locator": "Owl Express · ECET 2300 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T11:09:18.576959+00:00",
+      "content_hash": "2b4c7a28f7f478034e44b9995ebf026f9454e8cefbc675cd718a26ea1bdf4a8a",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Owl Express also requires ECET 2300L in the same term. The lecture catalog entry omits the lab."
+    },
+    "owl.202608.ECET3400": {
+      "source_id": "owl.202608.ECET3400",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=3400&subj_code_in=ECET",
+      "edition": "2026-2027",
+      "locator": "Owl Express · ECET 3400 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T11:10:28.079479+00:00",
+      "content_hash": "d184e542bb41fb795ad657682adc853e6c13e56f6e1768d6e0d44dcf372bf10a",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 2 graded course routes and 3 credit hours. Timing follows the catalog."
+    },
+    "owl.202608.EE2301": {
+      "source_id": "owl.202608.EE2301",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=2301&subj_code_in=EE",
+      "edition": "2026-2027",
+      "locator": "Owl Express · EE 2301 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T11:13:56.017291+00:00",
+      "content_hash": "1b46a90337b74f3d15d37f71f6fd1f01c585368271e054350cc4f0e175a805c4",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "For EE 2301, Owl Express also lists CPE 1000, EE 1000, EE 1001L or MTRE 1000 in place of ENGR 1000. That route still needs MATH 1190. Ask Electrical Engineering to confirm the alternative. PHYS 2212 is a separate route."
+    },
+    "owl.202608.EE2501": {
+      "source_id": "owl.202608.EE2501",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=2501&subj_code_in=EE",
+      "edition": "2026-2027",
+      "locator": "Owl Express · EE 2501 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T11:15:05.405954+00:00",
+      "content_hash": "e283f9080d63630abed6eaac70d10cd48c2a786ee7c24d258851e8c31e9b5102",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "For EE 2501, the catalog lists EE 2301 or ENGR 1000. Owl Express also lists CPE 1000, EE 1000, EE 1001L or MTRE 1000. Ask Electrical Engineering to confirm an additional option."
+    },
+    "owl.202608.ENGR1000": {
+      "source_id": "owl.202608.ENGR1000",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=1000&subj_code_in=ENGR",
+      "edition": "2026-2027",
+      "locator": "Owl Express · ENGR 1000 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T11:16:14.662610+00:00",
+      "content_hash": "6e39ccafad411b8793d5d315d8c8966bdbd7806db8c1a4db8d2f6db91f4944bc",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 credit hour. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202701.ECET1001L": {
+      "source_id": "owl.202701.ECET1001L",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=1001L&subj_code_in=ECET",
+      "edition": "2026-2027",
+      "locator": "Owl Express · ECET 1001L · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:05:04.257089+00:00",
+      "content_hash": "923d1f7cafd9f7e37e01844274981995b41c79e1d1c55e6877058a4a1534290c",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 1 credit hour. Timing follows the catalog."
+    },
+    "owl.202701.ECET1101": {
+      "source_id": "owl.202701.ECET1101",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=1101&subj_code_in=ECET",
+      "edition": "2026-2027",
+      "locator": "Owl Express · ECET 1101 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:06:13.586470+00:00",
+      "content_hash": "acf096afc84467786530f9544b656bb8e35cc6a1380961e2a82d3ff85447e5e5",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog."
+    },
+    "owl.202701.ECET1101L": {
+      "source_id": "owl.202701.ECET1101L",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=1101L&subj_code_in=ECET",
+      "edition": "2026-2027",
+      "locator": "Owl Express · ECET 1101L · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:07:23.005858+00:00",
+      "content_hash": "66d67108b8ce29222b25c3a2447da68b5fcf8ed8548dbd9cf98274ecdc2b33fb",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 1 credit hour. Timing follows the catalog."
+    },
+    "owl.202701.ECET2111": {
+      "source_id": "owl.202701.ECET2111",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=2111&subj_code_in=ECET",
+      "edition": "2026-2027",
+      "locator": "Owl Express · ECET 2111 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:08:32.316502+00:00",
+      "content_hash": "f7e521868395ffa17299a4875f63ffd670b5c1bd47dbc316989120398974cbb4",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "For ECET 2111, Owl Express lists combined PHYS 2212K in addition to the catalog lecture and lab options. Ask Engineering Technology to confirm the combined course alongside ECET 1101, ECET 1101L and MATH 2202. Owl Express also requires ECET 2111L in the same term. The lecture catalog entry omits the lab. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202701.ECET2300": {
+      "source_id": "owl.202701.ECET2300",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=2300&subj_code_in=ECET",
+      "edition": "2026-2027",
+      "locator": "Owl Express · ECET 2300 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:09:41.686363+00:00",
+      "content_hash": "3cf0df098548b3f5ff1352e7065b947c93a4a19bb1dc77ed7c1a6791614bdcad",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Owl Express also requires ECET 2300L in the same term. The lecture catalog entry omits the lab."
+    },
+    "owl.202701.ECET3400": {
+      "source_id": "owl.202701.ECET3400",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=3400&subj_code_in=ECET",
+      "edition": "2026-2027",
+      "locator": "Owl Express · ECET 3400 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:10:51.198609+00:00",
+      "content_hash": "a0aa6cf9437f12ef66b2408e11edd29287ff9f68a459b169b8d09c1152c3b28f",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 2 graded course routes and 3 credit hours. Timing follows the catalog."
+    },
+    "owl.202701.EE2301": {
+      "source_id": "owl.202701.EE2301",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=2301&subj_code_in=EE",
+      "edition": "2026-2027",
+      "locator": "Owl Express · EE 2301 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:14:19.250534+00:00",
+      "content_hash": "eaa90d957ceadc5a1e711839435e08fff4dc6afb38bda94147cdb4da2c1e1409",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "For EE 2301, Owl Express also lists CPE 1000, EE 1000, EE 1001L or MTRE 1000 in place of ENGR 1000. That route still needs MATH 1190. Ask Electrical Engineering to confirm the alternative. PHYS 2212 is a separate route."
+    },
+    "owl.202701.EE2501": {
+      "source_id": "owl.202701.EE2501",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=2501&subj_code_in=EE",
+      "edition": "2026-2027",
+      "locator": "Owl Express · EE 2501 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:15:28.548889+00:00",
+      "content_hash": "89cab95f00adde40b596aeda3ae968f6208a43064c4b8c2ac00b28879ede1a32",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "For EE 2501, the catalog lists EE 2301 or ENGR 1000. Owl Express also lists CPE 1000, EE 1000, EE 1001L or MTRE 1000. Ask Electrical Engineering to confirm an additional option."
+    },
+    "owl.202701.ENGR1000": {
+      "source_id": "owl.202701.ENGR1000",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=1000&subj_code_in=ENGR",
+      "edition": "2026-2027",
+      "locator": "Owl Express · ENGR 1000 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:16:37.785131+00:00",
+      "content_hash": "2a0d182c025ce2e8a93f07525dc7a2aff86834531131ddf12d37719f13fdbe5d",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 credit hour. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202705.ECET1001L": {
+      "source_id": "owl.202705.ECET1001L",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=1001L&subj_code_in=ECET",
+      "edition": "2026-2027",
+      "locator": "Owl Express · ECET 1001L · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:05:27.367396+00:00",
+      "content_hash": "f9b9077dd3377002aad881c471253beb497011fdfa3483c9e03f0f9a178e0b9e",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 1 credit hour. Timing follows the catalog."
+    },
+    "owl.202705.ECET1101": {
+      "source_id": "owl.202705.ECET1101",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=1101&subj_code_in=ECET",
+      "edition": "2026-2027",
+      "locator": "Owl Express · ECET 1101 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:06:36.774101+00:00",
+      "content_hash": "8e494d0a3e6f8f857b3c04002dc2a431e59b9ed2423d92834e9f2c0e6845388c",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog."
+    },
+    "owl.202705.ECET1101L": {
+      "source_id": "owl.202705.ECET1101L",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=1101L&subj_code_in=ECET",
+      "edition": "2026-2027",
+      "locator": "Owl Express · ECET 1101L · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:07:46.124223+00:00",
+      "content_hash": "5025665b7513fa2d21d7e6334c525d4f1499d2707022bfa2295e5f04dd551469",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 1 credit hour. Timing follows the catalog."
+    },
+    "owl.202705.ECET2111": {
+      "source_id": "owl.202705.ECET2111",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=2111&subj_code_in=ECET",
+      "edition": "2026-2027",
+      "locator": "Owl Express · ECET 2111 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:08:55.435848+00:00",
+      "content_hash": "8303e8393c9d3a54b4945a11b7f6ac17a72acd3dbb64586d86cbdece1e81992e",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "For ECET 2111, Owl Express lists combined PHYS 2212K in addition to the catalog lecture and lab options. Ask Engineering Technology to confirm the combined course alongside ECET 1101, ECET 1101L and MATH 2202. Owl Express also requires ECET 2111L in the same term. The lecture catalog entry omits the lab. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202705.ECET2300": {
+      "source_id": "owl.202705.ECET2300",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=2300&subj_code_in=ECET",
+      "edition": "2026-2027",
+      "locator": "Owl Express · ECET 2300 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:10:04.918855+00:00",
+      "content_hash": "4ca5211d5a5ae06be1a7b27e80e8a11755ca379a5cecf392f53bee76a15a137d",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Owl Express also requires ECET 2300L in the same term. The lecture catalog entry omits the lab."
+    },
+    "owl.202705.ECET3400": {
+      "source_id": "owl.202705.ECET3400",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=3400&subj_code_in=ECET",
+      "edition": "2026-2027",
+      "locator": "Owl Express · ECET 3400 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:11:14.277807+00:00",
+      "content_hash": "b3fd1d3801fe62fd8a33abbbabcd122f5a3deaa9ad53538a309702492caa1ec1",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 2 graded course routes and 3 credit hours. Timing follows the catalog."
+    },
+    "owl.202705.EE2301": {
+      "source_id": "owl.202705.EE2301",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=2301&subj_code_in=EE",
+      "edition": "2026-2027",
+      "locator": "Owl Express · EE 2301 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:14:42.357986+00:00",
+      "content_hash": "5623f19329aee99e19ab24c2b690fbff3babb70c217452878f2f39906e0a8744",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "For EE 2301, Owl Express also lists CPE 1000, EE 1000, EE 1001L or MTRE 1000 in place of ENGR 1000. That route still needs MATH 1190. Ask Electrical Engineering to confirm the alternative. PHYS 2212 is a separate route."
+    },
+    "owl.202705.EE2501": {
+      "source_id": "owl.202705.EE2501",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=2501&subj_code_in=EE",
+      "edition": "2026-2027",
+      "locator": "Owl Express · EE 2501 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:15:51.585428+00:00",
+      "content_hash": "48377907eefa59151b627fa7c7689eeb5bf6482a723f48940b4c87158589608c",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "For EE 2501, the catalog lists EE 2301 or ENGR 1000. Owl Express also lists CPE 1000, EE 1000, EE 1001L or MTRE 1000. Ask Electrical Engineering to confirm an additional option."
+    },
+    "owl.202705.ENGR1000": {
+      "source_id": "owl.202705.ENGR1000",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=1000&subj_code_in=ENGR",
+      "edition": "2026-2027",
+      "locator": "Owl Express · ENGR 1000 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:17:00.884957+00:00",
+      "content_hash": "be5a7fea828c01b988130c94fb98a8f0d3ace440ea09044dcac7c38795eeb881",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 credit hour. Neither the course entry nor the semester listing names a graded course prerequisite."
     }
   },
   "courses": {
@@ -11868,7 +12219,19 @@
       },
       "coverage": "current",
       "source_id": "catalog26",
-      "locator": "ECET 2111 / PDF p. 912"
+      "locator": "ECET 2111 / PDF p. 912",
+      "semester_corequisite": "ECET 2111L",
+      "semester_routes": {
+        "additional": [
+          [
+            "ECET 1101",
+            "ECET 1101L",
+            "MATH 2202",
+            "PHYS 2212K"
+          ]
+        ],
+        "question": "For ECET 2111, Owl Express lists combined PHYS 2212K in addition to the catalog lecture and lab options. Ask Engineering Technology to confirm the combined course alongside ECET 1101, ECET 1101L and MATH 2202."
+      }
     },
     "ECET 2111L": {
       "code": "ECET 2111L",
@@ -11938,7 +12301,8 @@
       },
       "coverage": "current",
       "source_id": "catalog26",
-      "locator": "ECET 2300 / PDF p. 913"
+      "locator": "ECET 2300 / PDF p. 913",
+      "semester_corequisite": "ECET 2300L"
     },
     "ECET 2300L": {
       "code": "ECET 2300L",
@@ -12791,7 +13155,28 @@
       },
       "coverage": "current",
       "source_id": "catalog26",
-      "locator": "EE 2301 / PDF p. 952"
+      "locator": "EE 2301 / PDF p. 952",
+      "semester_routes": {
+        "additional": [
+          [
+            "CPE 1000",
+            "MATH 1190"
+          ],
+          [
+            "EE 1000",
+            "MATH 1190"
+          ],
+          [
+            "EE 1001L",
+            "MATH 1190"
+          ],
+          [
+            "MTRE 1000",
+            "MATH 1190"
+          ]
+        ],
+        "question": "For EE 2301, Owl Express also lists CPE 1000, EE 1000, EE 1001L or MTRE 1000 in place of ENGR 1000. That route still needs MATH 1190. Ask Electrical Engineering to confirm the alternative. PHYS 2212 is a separate route."
+      }
     },
     "EE 2305": {
       "code": "EE 2305",
@@ -12835,7 +13220,24 @@
       },
       "coverage": "current",
       "source_id": "catalog26",
-      "locator": "EE 2501 / PDF p. 954"
+      "locator": "EE 2501 / PDF p. 954",
+      "semester_routes": {
+        "additional": [
+          [
+            "CPE 1000"
+          ],
+          [
+            "EE 1000"
+          ],
+          [
+            "EE 1001L"
+          ],
+          [
+            "MTRE 1000"
+          ]
+        ],
+        "question": "For EE 2501, the catalog lists EE 2301 or ENGR 1000. Owl Express also lists CPE 1000, EE 1000, EE 1001L or MTRE 1000. Ask Electrical Engineering to confirm an additional option."
+      }
     },
     "EE 3501": {
       "code": "EE 3501",
@@ -26727,5 +27129,5 @@
       "locator": "WRIT 4130 / PDF p. 1577"
     }
   },
-  "version": "8865835a9f9262ce"
+  "version": "d76f4e90432a3869"
 }

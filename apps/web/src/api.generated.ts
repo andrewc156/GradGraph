@@ -1776,6 +1776,8 @@ export interface components {
             listed_title?: string | null;
             placement?: components["schemas"]["MathPlacement"] | null;
             semester_routes?: components["schemas"]["SemesterRoutes"] | null;
+            /** Semester Corequisite */
+            semester_corequisite?: string | null;
             /** Id */
             id: string;
             rule: components["schemas"]["Predicate"];

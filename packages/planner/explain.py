@@ -369,7 +369,7 @@ def _assessment(
             ex.kind == "prerequisite"
             and not ex.active(term)
             and entry
-            and any(l.course in ex.substitutes_for for l in entry.rule.leaves())
+            and any(l.course in ex.substitutes_for for l in entry.enrollment_rule.leaves())
         ):
             issues.append(
                 f"Will KSU accept {', '.join(ex.courses)} for {', '.join(ex.substitutes_for)} to enter {course} in {term}? Obtain written confirmation."

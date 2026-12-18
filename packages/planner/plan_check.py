@@ -235,7 +235,9 @@ def extra_reasons(req, projected, assignments, progress, loads):
                 entry = registration(target.course, degree)
                 if not entry or (
                     row.course not in item.enrollment.used
-                    and not any(n.operator in {"standing", "earned"} for n in entry.rule.leaves())
+                    and not any(
+                        n.operator in {"standing", "earned"} for n in entry.enrollment_rule.leaves()
+                    )
                 ):
                     continue
                 if not enrollment_check(

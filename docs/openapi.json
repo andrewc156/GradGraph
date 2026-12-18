@@ -5207,6 +5207,17 @@
               }
             ]
           },
+          "semester_corequisite": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Semester Corequisite"
+          },
           "id": {
             "type": "string",
             "pattern": "^[a-zA-Z0-9_.:-]{1,80}$",

@@ -277,6 +277,12 @@ class PlanningModel:
                 support[row.id].append(counts)
 
         for opt in data.options:
+            if opt.companion_only:
+                # A previous pass cannot satisfy a same-term requirement. Do not start
+                # a repeat simply to replace those hours in a degree slot.
+                key = opt.row.id
+                model.add(self.selected[key] <= sum(self.enrollment.support[key]) + relaxed)
+                continue
             if not opt.residence_only:
                 continue
             key = opt.row.id

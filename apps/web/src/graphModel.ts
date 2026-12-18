@@ -1,7 +1,10 @@
 import type { Schema } from "./profile";
 
 type Predicate = Schema["Predicate"];
-type Registration = Pick<Schema["Registration"], "rule" | "permission" | "gpa">;
+type Registration = Pick<
+  Schema["Registration"],
+  "rule" | "permission" | "gpa" | "semester_corequisite"
+>;
 type Enrollment = Pick<
   Schema["Evidence"],
   "course" | "term" | "used" | "matches"
@@ -114,6 +117,15 @@ function registrationRule(
   }
 
   let text = describe(entry.rule);
+  if (entry.semester_corequisite) {
+    const lab = describe({
+      operator: "same_term",
+      course: entry.semester_corequisite,
+      minimum_grade: "C",
+      note: "",
+    });
+    text += ` AND ${lab} (Owl Express)`;
+  }
   if (entry.permission && !permission) text += " AND department permission";
   if (entry.gpa) {
     const basis =

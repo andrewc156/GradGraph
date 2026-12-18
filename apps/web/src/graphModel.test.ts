@@ -47,6 +47,30 @@ const scenario = {
 };
 
 describe("course dependencies", () => {
+  it("distinguishes a semester lab from catalog prerequisites", () => {
+    const lecture = "ECET 2300";
+    const lab = "ECET 2300L";
+    const result = buildGraph({
+      ...scenario,
+      selected: lecture,
+      courses: {
+        [lecture]: { ...entry(prior("ECET 2111")), semester_corequisite: lab },
+        [lab]: entry(rule("prior_or_same", { course: lecture })),
+      },
+      enrollments: [{ course: lecture, term: terms[0], used: [lab] }],
+    });
+    expect(result.rules.get(lecture)).toContain(
+      "AND ECET 2300L (enroll together) (Owl Express)",
+    );
+    expect(result.links).toContainEqual(
+      expect.objectContaining({
+        source: lab,
+        target: lecture,
+        timing: "same_term",
+        used: true,
+      }),
+    );
+  });
   it("focuses on planned successors while retaining every entry route", () => {
     const input = {
       ...scenario,

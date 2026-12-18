@@ -81,14 +81,15 @@ def project(req: PlanRequest, data: Domain) -> tuple[Domain, Electives | None]:
         entry = option.entry
         if option.fixed or upper_cs(code) or directed_study(option.row):
             keep.add(code)
-        needs[code].update(leaf.course for leaf in entry.rule.leaves() if leaf.course)
+        rule = entry.enrollment_rule
+        needs[code].update(leaf.course for leaf in rule.leaves() if leaf.course)
         if (
             code not in keep
             and entry.coverage == "current"
             and not entry.permission
             and not entry.gpa
-            and entry.rule.operator == "all_of"
-            and not entry.rule.children
+            and rule.operator == "all_of"
+            and not rule.children
         ):
             listed = forecast_terms(code) & calendar
             ordinary[option.row.credits, option.row.level >= 3000].append((-len(listed), code))
