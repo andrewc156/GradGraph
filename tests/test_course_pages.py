@@ -307,23 +307,36 @@ def test_directed_research_and_directed_study_use_different_published_titles(yea
 
 
 @pytest.mark.parametrize(
-    "term,code,restriction",
+    "term,code,restriction,hours",
     [
-        ("Summer 2017", "ACCT 3398", "BBA"),
-        ("Summer 2017", "ECON 3398", "BBA"),
-        ("Summer 2017", "FIN 3398", "BBA"),
-        ("Summer 2017", "IS 3398", "BBA"),
-        ("Summer 2017", "ISA 3398", "BBA"),
-        ("Summer 2017", "MGT 3398", "BBA"),
-        ("Summer 2017", "MKTG 3398", "BBA"),
-        ("Summer 2026", "ISA 3398", "BBA"),
-        ("Fall 2025", "ENVS 2202", "STEM"),
+        ("Summer 2017", "ACCT 3398", "BBA", 3),
+        ("Summer 2017", "ECON 3398", "BBA", 3),
+        ("Summer 2017", "FIN 3398", "BBA", 3),
+        ("Summer 2017", "IS 3398", "BBA", 3),
+        ("Summer 2017", "ISA 3398", "BBA", 3),
+        ("Summer 2017", "MGT 3398", "BBA", 3),
+        ("Summer 2017", "MKTG 3398", "BBA", 3),
+        ("Summer 2026", "ISA 3398", "BBA", 3),
+        ("Fall 2025", "ENVS 2202", "STEM", 3),
+        ("Fall 2025", "BIOL 1011K", "STEM", 4),
+        ("Summer 2026", "BIOL 1012K", "STEM", 4),
     ],
 )
-def test_non_degree_restrictions_link_back_to_the_individual_course(term, code, restriction):
-    row = Attempt(id="posted", course=code, credits=3, term=term, grade="A")
+@pytest.mark.parametrize("confirmed", [False, True])
+def test_non_degree_restrictions_link_back_to_the_individual_course(
+    term, code, restriction, hours, confirmed
+):
+    row = Attempt(
+        id="posted",
+        course=code,
+        credits=hours,
+        term=term,
+        grade="A",
+        credit_confirmed=confirmed,
+        evidence="Confirmed posted hours" if confirmed else "",
+    )
     result = audit(AuditRequest(attempts=[row]))
-    assert result.posted.validated and result.posted.earned == 3
+    assert result.posted.validated and result.posted.earned == hours
     assert result.posted.applied == 0 and restriction in result.posted.unused[0].reason
     citation = result.credit_sources[row.id]
     url = citation.business_url if restriction == "BBA" else citation.non_stem_url

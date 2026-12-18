@@ -67,6 +67,50 @@
       "non_stem": false,
       "repeat_condition": null
     },
+    "BIOL 1011K": {
+      "title": "Introductory Biology and Lab",
+      "hours": [
+        4
+      ],
+      "source": {
+        "source_id": "course.BIOL1011K.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=79&coid=129270",
+        "edition": "2025-2026",
+        "locator": "BIOL 1011K / course description",
+        "retrieved_at": "2026-12-18T21:50:32.342984+00:00",
+        "content_hash": "b9c2d07c733375ac981f13d2ec4ebdfe1990a7fd393a1f6fdf34ae6a39a6ad50",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": false,
+      "non_stem": true,
+      "repeat_condition": null
+    },
+    "BIOL 1012K": {
+      "title": "Introductory Biology and Lab II",
+      "hours": [
+        4
+      ],
+      "source": {
+        "source_id": "course.BIOL1012K.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=79&coid=129271",
+        "edition": "2025-2026",
+        "locator": "BIOL 1012K / course description",
+        "retrieved_at": "2026-12-18T21:52:36.057333+00:00",
+        "content_hash": "71bd7893dd394fea1364e27ae74e75a6ea1e82780151b8fafd25f6f2bf67a57d",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": false,
+      "non_stem": true,
+      "repeat_condition": null
+    },
     "BUSA 1000": {
       "title": "Introduction to Business",
       "hours": [
@@ -326,5 +370,5 @@
       "repeat_condition": null
     }
   },
-  "digest": "c67aa0b0f0edf9af409d6c4e83825d7314ec4e8dc9e19af717c0f6728ad5b200"
+  "digest": "d54bc8a6c98dc2d6de94a70846baa73284e1e36eb907311eb4aaae7c8b9d4b9f"
 }
