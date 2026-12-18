@@ -53,7 +53,10 @@ rebuild:
 	uv run python -m scripts.forecast
 	uv run python -m scripts.registration_report
 
-.PHONY: stress
+.PHONY: stress stress-audits
+stress-audits:
+	GRADGRAPH_ALL_CREDITS=1 uv run pytest -q tests/test_audit_integrity.py
+
 stress:
 	@uv run python -m scripts.stress_plans
 

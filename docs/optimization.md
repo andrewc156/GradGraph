@@ -16,6 +16,12 @@ Each [documented waiver](../tests/test_waiver_hours.py) releases one requirement
 
 For the [waiver cases](../tests/test_credit_bound.py), a seven-hour science requirement still needs two four-hour sciences. A waiver of the carryover creates a replacement hour. The minimum is now 121 raw credits. A student with 97 usable credits already on the record needs at least 24 more. A schedule with three eight-hour terms under a nine-hour cap demonstrates the best finish and peak.
 
+## How to check a balanced ledger
+
+Run `make stress-audits` for the [credit replay tests](../tests/test_audit_integrity.py). They start with the 32 [hand-built degree records](../fixtures/transcripts.py). Each exchange swaps two courses with the same number of applied hours, keeping the hours in both slots unchanged. At least one course falls outside the receiving list. A check that only adds up credits would accept every exchange.
+
+The same run changes allocation pins, authorities, individual totals and the grades behind each carryover. For each carryover or free elective waiver, it recomputes the audit and then removes the waiver while leaving the allocation in place. The ordinary test run samples the exchanges for each pathway and covers both carryovers. These are checks on the validity of an assignment. They do not prove optimality.
+
 ## A bound for a large pool
 
 Each course in a plan must be a real option. To avoid searching hundreds of interchangeable choices on every request, the solver can first ask how well a plan could do with fewer restrictions on unrequested free electives.
