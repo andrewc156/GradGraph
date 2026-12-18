@@ -139,6 +139,8 @@ def semester_review(book):
         (
             "For CHEM 1152L the semester record also pairs CHEM 1211L with CHEM 1152. "
             "For CHEM 1212 it also names CHEM 1211K. Neither discrepancy waives the other conditions. "
+            "For the combined eCore course CHEM 1211K, the semester page adds CHEM 1210 or MATH 1112 at C "
+            "and a separate test option of SAT Math 570 or ACT Math 23. Confirm those routes with KSU. "
             "The chemistry entries for CHEM 1211, its lab and CHEM 1212 group the ALEKS score with "
             "the high school GPA condition. Confirm math placement for the specific chemistry course."
         ),
@@ -331,7 +333,9 @@ def report() -> str:
             "allow either the high school GPA plus a qualifying math test or an approved placement exam. "
             "Check the exact thresholds in the dependency graph. The [ALEKS table](https://campus.kennesaw.edu/colleges-departments/csm/academics/mathematics/placement/interpret-results.php) "
             "names four courses. For MATH 1501, the course entry lists MATH 1113 and §6.10 also allows placement. "
-            "Confirm this with eCore. Enter a documented Course permission limited to the course and approved term. "
+            "For all three terms in 2026–27, Owl Express also shows MATH 1112 at C or an ALEKS score of 76. "
+            "Confirm placement with eCore. MATH 1501 and CHEM 1211K list eCore Orientation. "
+            "Enter a documented Course permission limited to the course and approved term for an approved MATH 1501 placement. "
             "[Placement tests](../tests/test_placement.py) keep enrollment separate from a posted K award."
         ),
         "",

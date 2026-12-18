@@ -52,6 +52,7 @@ CURRENT_CASES = (
     "CHEM 1152",
     "CHEM 1152L",
     "CHEM 1211",
+    "CHEM 1211K",
     "CHEM 1211L",
     "CHEM 1212",
     "CHEM 1212L",
@@ -175,6 +176,7 @@ CURRENT_CASES = (
     "MATH 1179",
     "MATH 1189",
     "MATH 1190",
+    "MATH 1501",
     "MATH 2202",
     "MATH 2203",
     "MATH 2306",
@@ -309,6 +311,7 @@ CHEMISTRY = {"CHEM 1211", "CHEM 1211L", "CHEM 1212"}
 CHEMISTRY_PLACEMENT = "( High School GPA 2.8 and ( ACT Math 23 or MATH SECTION SCORE 570 or Math ALEKS Score for MathPrq 61) )"
 CLEARANCES = {
     **{course: (CHEMISTRY_PLACEMENT, "by placement") for course in CHEMISTRY},
+    "CHEM 1211K": ("( MATH SECTION SCORE 570 or ACT Math 23)", "by placement"),
     "CPE 3000": ("Engineering Standing Y", "Engineering Standing"),
     "MTRE 2710": (
         "( High School GPA 2.8 and ( ACT Math 23 or MATH SECTION SCORE 570) or Math ALEKS Score for MathPrq 61)",
@@ -341,6 +344,10 @@ ARCHITECTURE = (
     "(Major, Minor, or Concentration): Architecture"
 )
 SENIOR = "Restrictions: Must be enrolled in one of the following Classifications: Senior"
+ORIENTATION = (
+    "Restrictions: Must be assigned one of the following Student Attributes: eCore Orientation"
+)
+ECORE_CONTROLS = {"CHEM 1211K", "MATH 1501"}
 
 
 SCORES = re.compile(
@@ -372,6 +379,11 @@ def conditions(
     if bypass:
         text = text.removeprefix("EXXX Y or ")
     remainder = NAME.sub(" ", text)
+    if course == "MATH 1501":
+        if not placement or placement.aleks is not None:
+            raise ValueError("Check the separate KSU and eCore placement records")
+        # The campus table has no ALEKS row here. Compare 76 only with the semester text.
+        placement = placement.model_copy(update={"aleks": 76})
     if course in CLEARANCES or placement:
         gate, label = (
             (math_clearance(text, placement), "by placement") if placement else CLEARANCES[course]
@@ -438,6 +450,9 @@ def expected(entry: Registration, term: str) -> Routes:
         if not removed <= groups or groups & extra:
             raise ValueError(f"Review the catalog and semester routes for {entry.code}")
         groups = (groups - removed - {frozenset()}) | extra
+    if entry.code == "CHEM 1211K":
+        # This test route is present only on the semester page.
+        groups |= {frozenset({"permission"})}
     return groups
 
 
@@ -543,6 +558,14 @@ def verify(raw: bytes, entry: Registration, term: str) -> tuple[int, bool]:
         ):
             raise ValueError("Check the senior classification for CSE 4983")
         text = text.replace(SENIOR, "", 1)
+    if entry.code in ECORE_CONTROLS:
+        if (
+            not text.partition("Prerequisites:")[0].rstrip().endswith(ORIENTATION)
+            or "ecore.orientation" not in entry.supplemental
+            or not entry.semester_routes
+        ):
+            raise ValueError("Check eCore orientation and alternate routes")
+        text = text.replace(ORIENTATION, "", 1)
     if entry.semester_corequisite:
         marker = "Corequisites: " + entry.semester_corequisite
         if not text.partition("Prerequisites:")[0].rstrip().endswith(marker):
@@ -606,7 +629,7 @@ def verify(raw: bytes, entry: Registration, term: str) -> tuple[int, bool]:
         raise ValueError("Check the CHEM 1211K semester route")
     if groups != expected(entry, term):
         raise ValueError(f"Changed course groups or grade minimum for {entry.code} in {term}")
-    if entry.code in CHEMISTRY:
+    if entry.code in CHEMISTRY or entry.code == "CHEM 1211K":
         return sum("permission" not in group for group in groups), bypass
     if entry.placement:
         if frozenset({"permission"}) not in groups:
@@ -703,6 +726,19 @@ def inspect(folder: Path, code: str, entry: Registration) -> tuple[Source, int]:
             "The current catalog lists STAT 2332. Confirm the active course, registration rules "
             "and any degree substitution separately."
         )
+    elif entry.code in ECORE_CONTROLS:
+        state = "conflict"
+        finding = entry.semester_routes.question + " Owl Express requires eCore Orientation. "
+        if entry.code == "MATH 1501":
+            finding += (
+                "The GPA and ACT or SAT thresholds match the placement policy. Owl Express "
+                "also lists ALEKS 76. KSU’s general ALEKS table omits MATH 1501. Confirm with eCore."
+            )
+        else:
+            finding += (
+                "The semester page also lists SAT Math 570 or ACT Math 23. "
+                "Ask KSU to confirm placement before replacing a course prerequisite."
+            )
     elif entry.code in CHEMISTRY:
         state = "conflict" if entry.semester_routes else "partial"
         if entry.semester_routes:
@@ -739,7 +775,7 @@ def inspect(folder: Path, code: str, entry: Registration) -> tuple[Source, int]:
         finding += (
             " Chemistry and biochemistry major exclusions in the listing do not include the BSCS."
         )
-    if entry.placement:
+    if entry.placement and entry.code != "MATH 1501":
         finding += (
             " The high school GPA with ACT or SAT and the separate ALEKS route match the "
             "published thresholds. Placement needs confirmation and awards no credit."

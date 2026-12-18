@@ -67,19 +67,21 @@ export function RegistrationSources({ proof }: { proof: Schema["Evidence"] }) {
         </p>
       )}
       {proof.supplemental?.map((source) => (
-        <p key={source.source_id}>
+        <div className="registration-source" key={source.source_id}>
           <a href={source.url} target="_blank" rel="noreferrer">
             {source.locator} <ExternalLink size={14} />
           </a>
           {source.source_id.startsWith("owl.") &&
-            !proof.notes.includes(source.finding) && (
-              <small>
-                {source.review_state === "conflict"
-                  ? "The semester listing differs from the catalog. Check the course codes with KSU."
-                  : source.finding}
-              </small>
-            )}
-        </p>
+            !proof.notes.includes(source.finding) &&
+            (source.review_state === "conflict" ? (
+              <details>
+                <summary>What differs in {source.effective_from}?</summary>
+                <p>{source.finding}</p>
+              </details>
+            ) : (
+              <small>{source.finding}</small>
+            ))}
+        </div>
       ))}
     </>
   );

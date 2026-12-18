@@ -10270,6 +10270,84 @@
       "review_state": "checked",
       "format": "HTML",
       "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202608.CHEM1211K": {
+      "source_id": "owl.202608.CHEM1211K",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=1211K&subj_code_in=CHEM",
+      "edition": "2026-2027",
+      "locator": "Owl Express · CHEM 1211K · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T21:08:24.468844+00:00",
+      "content_hash": "407b56dc9405b5e1549475f46bdb9f16782bddba99e6c924baf84e9acbef9b03",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Owl Express also lists CHEM 1210 or MATH 1112 at C for CHEM 1211K. Confirm those options with KSU. The course entry names MATH 1113, MATH 1190 or MATH 2202 before or in the same term. Owl Express requires eCore Orientation. The semester page also lists SAT Math 570 or ACT Math 23. Ask KSU to confirm placement before replacing a course prerequisite. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202701.CHEM1211K": {
+      "source_id": "owl.202701.CHEM1211K",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=1211K&subj_code_in=CHEM",
+      "edition": "2026-2027",
+      "locator": "Owl Express · CHEM 1211K · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T21:08:25.514374+00:00",
+      "content_hash": "0822a6b77a01b58edb0a5b60bb869fce51d8c982b9654f66a5bcc138006924c2",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Owl Express also lists CHEM 1210 or MATH 1112 at C for CHEM 1211K. Confirm those options with KSU. The course entry names MATH 1113, MATH 1190 or MATH 2202 before or in the same term. Owl Express requires eCore Orientation. The semester page also lists SAT Math 570 or ACT Math 23. Ask KSU to confirm placement before replacing a course prerequisite. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202705.CHEM1211K": {
+      "source_id": "owl.202705.CHEM1211K",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=1211K&subj_code_in=CHEM",
+      "edition": "2026-2027",
+      "locator": "Owl Express · CHEM 1211K · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T21:08:26.658169+00:00",
+      "content_hash": "85ee54fa4b45118fede21faa2436eb1ff0f0e5f8631cbd4e29bf8e7ad70cc7b2",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Owl Express also lists CHEM 1210 or MATH 1112 at C for CHEM 1211K. Confirm those options with KSU. The course entry names MATH 1113, MATH 1190 or MATH 2202 before or in the same term. Owl Express requires eCore Orientation. The semester page also lists SAT Math 570 or ACT Math 23. Ask KSU to confirm placement before replacing a course prerequisite. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202608.MATH1501": {
+      "source_id": "owl.202608.MATH1501",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=1501&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 1501 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T21:08:34.470934+00:00",
+      "content_hash": "f4721fa0a34422f909c4edff1a0557be3968435bdec7392e02a933ed5e14cd31",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Owl Express also lists MATH 1112 at C for eCore MATH 1501. The course entry names MATH 1113. Confirm a substitution or placement with KSU. Owl Express requires eCore Orientation. The GPA and ACT or SAT thresholds match the placement policy. Owl Express also lists ALEKS 76. KSU’s general ALEKS table omits MATH 1501. Confirm with eCore. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202701.MATH1501": {
+      "source_id": "owl.202701.MATH1501",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=1501&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 1501 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T21:08:35.580953+00:00",
+      "content_hash": "f12d4964cd106f1c7880594193194512ae877196ba698ef01000af39d0c3de65",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Owl Express also lists MATH 1112 at C for eCore MATH 1501. The course entry names MATH 1113. Confirm a substitution or placement with KSU. Owl Express requires eCore Orientation. The GPA and ACT or SAT thresholds match the placement policy. Owl Express also lists ALEKS 76. KSU’s general ALEKS table omits MATH 1501. Confirm with eCore. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202705.MATH1501": {
+      "source_id": "owl.202705.MATH1501",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=1501&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 1501 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T21:08:36.776802+00:00",
+      "content_hash": "ea2f8bfec815b766d041dfefe49f5e8ee8a96d283f03b9add76da7dcffec11d6",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Owl Express also lists MATH 1112 at C for eCore MATH 1501. The course entry names MATH 1113. Confirm a substitution or placement with KSU. Owl Express requires eCore Orientation. The GPA and ACT or SAT thresholds match the placement policy. Owl Express also lists ALEKS 76. KSU’s general ALEKS table omits MATH 1501. Confirm with eCore. EXXX Y is not treated as course credit or permission."
     }
   },
   "courses": {
@@ -14359,7 +14437,18 @@
       "note": "New eCore students must complete the one-time introduction quiz before registration. Check the separate eCore calendar.",
       "supplemental": [
         "ecore.orientation"
-      ]
+      ],
+      "semester_routes": {
+        "additional": [
+          [
+            "CHEM 1210"
+          ],
+          [
+            "MATH 1112"
+          ]
+        ],
+        "question": "Owl Express also lists CHEM 1210 or MATH 1112 at C for CHEM 1211K. Confirm those options with KSU. The course entry names MATH 1113, MATH 1190 or MATH 2202 before or in the same term."
+      }
     },
     "CHEM 1211L": {
       "code": "CHEM 1211L",
@@ -27867,6 +27956,14 @@
         "sat": 620,
         "earlier_sat": 600,
         "aleks": null
+      },
+      "semester_routes": {
+        "additional": [
+          [
+            "MATH 1112"
+          ]
+        ],
+        "question": "Owl Express also lists MATH 1112 at C for eCore MATH 1501. The course entry names MATH 1113. Confirm a substitution or placement with KSU."
       }
     },
     "MATH 2202": {
@@ -33659,5 +33756,5 @@
       "locator": "WRIT 4130 / PDF p. 1577"
     }
   },
-  "version": "fb0bcc9387b66529"
+  "version": "47c68436e786bbe1"
 }

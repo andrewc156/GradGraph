@@ -114,7 +114,7 @@ def test_replay_requires_the_same_bytes_and_exact_source(tmp_path):
 
 def test_each_control_has_an_individual_dated_source():
     book = rulebook()
-    assert len(set(cases())) == 636
+    assert len(set(cases())) == 642
     for code, course in cases():
         key, url = locator(code, course)
         src = book.sources[key]
@@ -1400,3 +1400,59 @@ def test_architecture_restriction_is_material_even_with_no_course_prerequisite()
     ]:
         with pytest.raises(ValueError, match="Architecture"):
             verify(change, entry, "Spring 2027")
+
+
+@pytest.mark.parametrize(
+    "course, alternative, group_count",
+    [("MATH 1501", "MATH 1112", 2), ("CHEM 1211K", "MATH 1112", 5), ("CHEM 1211K", "CHEM 1210", 5)],
+)
+def test_ecore_semester_alternatives_cannot_grant_registration(course, alternative, group_count):
+    entry = rulebook().courses[course]
+    term = "Spring 2027"
+    posted = prior(alternative)
+    view = enrollment_check(course, term, [posted], [])
+    assert not view.qualified and not view.used
+    assert entry.semester_routes.question in view.notes
+    assert any("quiz" in note for note in view.notes)
+    (source,) = (s for s in view.supplemental if s.source_id.startswith("owl."))
+    assert source.effective_from == source.effective_until == term
+    assert source.review_state == "conflict"
+    assert alternative in source.finding and "eCore Orientation" in source.finding
+    direct = enrollment_check(course, term, [posted, prior("MATH 1113")], [])
+    assert direct.qualified and direct.used == ["MATH 1113"]
+    assert entry.semester_routes.question not in direct.notes
+    low = enrollment_check(course, term, [prior(alternative, "D")], [])
+    assert not low.qualified and entry.semester_routes.question not in low.notes
+    assert not enrollment_check(course, term, [], []).qualified
+
+    if course == "MATH 1501":
+        assert "ALEKS 76" in source.finding and entry.placement.aleks is None
+        choices = mark("MATH 1113") + " or " + mark("MATH 1112")
+        score = "( ( High School GPA 3.20) and ( ACT Math 26 or MATH SECTION SCORE 620) ) or ( Math ALEKS Score for MathPrq 76)"
+        formula = f"({choices}) or {score}"
+    else:
+        assert "ACT Math 23" in source.finding
+        choices = " or ".join(
+            mark(c) for c in ("CHEM 1210", "MATH 1113", "MATH 1190", "MATH 2202", "MATH 1112")
+        )
+        score = "( MATH SECTION SCORE 570 or ACT Math 23)"
+        formula = f"{score} or ({choices})"
+    authorization = (
+        b"Restrictions: Must be assigned one of the following Student Attributes: eCore Orientation"
+    )
+    raw = (
+        html(course, f"EXXX Y or ( ( {formula} ) )")
+        .replace(b"3.000 Credit", b"4.000 Credit")
+        .replace(b"<span>Prerequisites:", authorization + b"<span>Prerequisites:")
+    )
+    assert verify(raw, entry, term) == (group_count, True)
+    for wrong in [
+        raw.replace(authorization, b""),
+        raw.replace(b"Orientation", b"Other"),
+        raw.replace(score.encode(), score.replace(" or ", " and ").encode()),
+        raw.replace(alternative.encode(), b"MATH 1101"),
+        raw.replace(b"Grade of C", b"Grade of B", 1),
+        raw.replace(b"Prq 76", b"Prq 75").replace(b"Math 23)", b"Math 22)"),
+    ]:
+        with pytest.raises(ValueError):
+            verify(wrong, entry, term)

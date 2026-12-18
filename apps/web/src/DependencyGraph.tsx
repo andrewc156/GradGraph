@@ -64,6 +64,49 @@ function edge(link: Dependency, index: number): Edge {
   };
 }
 
+function SemesterListings({
+  course,
+  sources,
+}: {
+  course: string;
+  sources: Schema["Rulebook"]["sources"];
+}) {
+  const key = "." + course.replace(" ", "");
+  const rows = Object.values(sources)
+    .filter((s) => s.source_id.startsWith("owl.") && s.source_id.endsWith(key))
+    .sort((a, b) => a.source_id.localeCompare(b.source_id));
+  if (!rows.length) return null;
+  const groups = new Map<string, Schema["Source"][]>();
+  for (const row of rows) {
+    const group = groups.get(row.finding);
+    if (group) group.push(row);
+    else groups.set(row.finding, [row]);
+  }
+  return (
+    <details>
+      <summary>Owl Express listings for {course}</summary>
+      <p>
+        Check the semester you intend to take the course. A listing cannot
+        confirm an offered section or an approved substitution.
+      </p>
+      {Array.from(groups, ([finding, records]) => (
+        <p key={records[0].source_id}>
+          {records.map((s, i) => (
+            <span key={s.source_id}>
+              {i > 0 && " · "}
+              <a href={s.url} target="_blank" rel="noreferrer">
+                {s.effective_from}
+              </a>
+            </span>
+          ))}
+          <br />
+          {finding}
+        </p>
+      ))}
+    </details>
+  );
+}
+
 function PlacementGuide({
   course,
   profile,
@@ -251,6 +294,11 @@ export function DependencyGraph({
             sources={book.sources}
           />
         )}
+        <SemesterListings
+          key={"semester-" + selected}
+          course={selected}
+          sources={book.sources}
+        />
         {entry && entry.coverage !== "current" && (
           <small>
             Confirm this{" "}

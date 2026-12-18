@@ -211,3 +211,51 @@ test("published placement combines GPA with one score and separates eCore", asyn
     await expect(details.locator("input")).toHaveCount(0);
   }
 });
+
+test("dated registration listings keep old grades and eCore placement distinct", async ({
+  page,
+}) => {
+  await page.getByRole("button", { name: "Details for CS 3305" }).click();
+  await page.getByRole("button", { name: "View dependency graph" }).click();
+  const picker = page.getByLabel("Course to inspect");
+  const expand = async (code: string) => {
+    await picker.selectOption(code);
+    const summary = page.getByText("Owl Express listings for " + code, {
+      exact: true,
+    });
+    await expect(summary).toBeVisible();
+    const details = page.locator("details").filter({ has: summary });
+    await expect(details).not.toHaveAttribute("open", "");
+    await summary.focus();
+    await page.keyboard.press("Enter");
+    return details;
+  };
+  const programming = await expand("CSE 1322");
+  await expect(programming.getByRole("link")).toHaveCount(6);
+  const previous = programming.locator("p").filter({ hasText: "Fall 2025" });
+  const current = programming.locator("p").filter({ hasText: "Fall 2026" });
+  await expect(previous).toContainText("requires B in both");
+  await expect(current).toContainText("requires C in both");
+  await expect(previous).not.toContainText("Summer 2027");
+  const calc = await expand("MATH 1501");
+  await expect(calc.getByRole("link")).toHaveCount(3);
+  await expect(calc).toContainText("also lists ALEKS 76");
+  await expect(calc).toContainText("eCore Orientation");
+  await expect(calc.getByRole("link", { name: "Spring 2027" })).toHaveAttribute(
+    "href",
+    /cat_term_in=202701&crse_numb_in=1501&subj_code_in=MATH/,
+  );
+  await page.getByLabel("Term to test").selectOption("Spring 2027");
+  await page.getByRole("button", { name: "Check eligibility" }).click();
+  const review = page.locator(".measured");
+  await review
+    .getByText("What differs in Spring 2027?", { exact: true })
+    .click();
+  await expect(
+    review.getByText(/general ALEKS table omits MATH 1501/),
+  ).toBeVisible();
+  const chemistry = await expand("CHEM 1211K");
+  await expect(chemistry).toContainText("SAT Math 570 or ACT Math 23");
+  await expect(chemistry).toContainText("CHEM 1210 or MATH 1112");
+  await expect(chemistry).not.toContainText("ALEKS 76");
+});

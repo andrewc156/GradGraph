@@ -1,3 +1,10 @@
+.registration-source {
+  margin-block: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.registration-source > small {
+  display: block;
+}
 .dependency-graph {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
