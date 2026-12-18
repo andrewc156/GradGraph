@@ -1,0 +1,57 @@
+{
+  "status": "optimal",
+  "finish": 3,
+  "assignments": [
+    {
+      "course": "CS 3305",
+      "title": "Data Structures",
+      "term": 1,
+      "credits": 3,
+      "section": null
+    },
+    {
+      "course": "CS 3502",
+      "title": "Operating Systems",
+      "term": 2,
+      "credits": 3,
+      "section": null
+    },
+    {
+      "course": "CS 4306",
+      "title": "Algorithm Analysis",
+      "term": 2,
+      "credits": 3,
+      "section": null
+    },
+    {
+      "course": "CS 4308",
+      "title": "Programming Language Concepts",
+      "term": 2,
+      "credits": 3,
+      "section": null
+    },
+    {
+      "course": "CS 4504",
+      "title": "Distributed Computing",
+      "term": 3,
+      "credits": 3,
+      "section": null
+    },
+    {
+      "course": "CS 4850",
+      "title": "Senior Project",
+      "term": 3,
+      "credits": 3,
+      "section": null
+    }
+  ],
+  "validated": true,
+  "explanation": "With Data Structures pinned to Summer 2027, Operating Systems moves to Fall 2027. Senior Project requires Operating Systems first, so it moves to Spring 2028. Keeping the MW 09:00 section preserves the Fall 2027 finish.",
+  "rule_ids": [
+    "prior-3305-3502",
+    "prior-3502-4850"
+  ],
+  "conflicts": [],
+  "repair_finish": null,
+  "fixture_version": "synthetic-2026-12-17-v1"
+}

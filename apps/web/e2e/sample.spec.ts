@@ -1,7 +1,11 @@
 import { test, expect } from "@playwright/test";
+
 test("sample move, compare, restore, recover from a hard deadline", async ({
   page,
 }) => {
+  if (process.env.GRADGRAPH_SCREENSHOT) {
+    await page.setViewportSize({ width: 1440, height: 1142 });
+  }
   await page.goto("/");
   await page.getByRole("button", { name: "Try a sample student" }).click();
   const finish = page.getByTestId("finish");
@@ -10,6 +14,10 @@ test("sample move, compare, restore, recover from a hard deadline", async ({
   await page.getByRole("button", { name: "Move CS 3305 to summer" }).click();
   await expect(finish).toHaveText("Spring 2028");
   await expect(page.locator("article.moved")).toHaveCount(4);
+  if (process.env.GRADGRAPH_SCREENSHOT) {
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({ path: "../../docs/move.png", animations: "disabled" });
+  }
   await page.getByRole("button", { name: /Original Fall/ }).click();
   await expect(finish).toHaveText("Fall 2027");
   await page.getByRole("button", { name: "Restore original" }).click();

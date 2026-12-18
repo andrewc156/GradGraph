@@ -154,6 +154,29 @@ def _explain(request: SampleRequest, result: SampleResult, original: SampleResul
     terms = SAMPLE.terms
     sentences = []
     assert result.finish is not None
+    if (
+        original
+        and result.status == original.status == "optimal"
+        and original.finish is not None
+        and result.finish > original.finish
+        and len(chain) == 3
+        and set(request.pins) == {chain[0]}
+    ):
+        before = {row.course: row for row in original.assignments}
+        first, middle, last = (rows[c] for c in chain)
+        earlier = before[first.course]
+        if (
+            earlier.section
+            and last.term == result.finish
+            and all(before[c].term < rows[c].term for c in chain)
+        ):
+            result.explanation = (
+                f"With {first.title} pinned to {terms[first.term]}, "
+                f"{middle.title} moves to {terms[middle.term]}. "
+                f"{last.title} requires {middle.title} first, so it moves to {terms[last.term]}. "
+                f"Keeping the {earlier.section} section preserves the {terms[original.finish]} finish."
+            )
+            return
     for section in SAMPLE.sections:
         row = rows[section.course]
         label = f"The {section.id} section"

@@ -68,3 +68,19 @@ def test_control_changes_only_one_course():
         result = solve_sample(SampleRequest(caps=[9, 9, 9, 9], pins=pins))
         assert result.finish == 2 and result.validated
         assert {a.course: a.term for a in result.assignments} == pins
+
+
+def test_published_move_example_replays_with_the_cli_and_api():
+    import json
+    from pathlib import Path
+
+    from fastapi.testclient import TestClient
+
+    from apps.api.main import app
+    from packages.planner.__main__ import run
+
+    request = json.loads(Path("fixtures/move.json").read_text())
+    expected = json.loads(Path("fixtures/move.response.json").read_text())
+    assert expected["validated"] and expected["finish"] == 3
+    assert expected == run("plans", request)
+    assert TestClient(app).post("/plans", json=request).json() == expected

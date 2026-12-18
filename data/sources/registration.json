@@ -196,6 +196,19 @@
       "format": "rendered text",
       "finding": "Checked prerequisites and concurrent enrollment conditions."
     },
+    "current.CS3626": {
+      "source_id": "current.CS3626",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=136759",
+      "edition": "2026-2027",
+      "locator": "CS 3626 / course detail",
+      "retrieved_at": "2026-12-18T00:10:59.407382+00:00",
+      "content_hash": "5934b87a7a98e40371279b768b2771562570a715859422e689cc1ebd0a04a32f",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
     "current.CS4265": {
       "source_id": "current.CS4265",
       "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=136678",
@@ -326,6 +339,45 @@
       "format": "rendered text",
       "finding": "Checked prerequisites and concurrent enrollment conditions."
     },
+    "current.CS4612": {
+      "source_id": "current.CS4612",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135770",
+      "edition": "2026-2027",
+      "locator": "CS 4612 / course detail",
+      "retrieved_at": "2026-12-18T00:13:01.309301+00:00",
+      "content_hash": "cc65455464081581fd016ca8f5d92ccfec39be1f979493ebe1e7331d3659e313",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "current.CS4622": {
+      "source_id": "current.CS4622",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135906",
+      "edition": "2026-2027",
+      "locator": "CS 4622 / course detail",
+      "retrieved_at": "2026-12-18T00:15:03.652067+00:00",
+      "content_hash": "fd89a0f0a7203239967326f07c6f46147fd0b66431cebeb650ade6090ddbd748",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "current.CS4626": {
+      "source_id": "current.CS4626",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=136761",
+      "edition": "2026-2027",
+      "locator": "CS 4626 / course detail",
+      "retrieved_at": "2026-12-18T00:17:05.747489+00:00",
+      "content_hash": "46ae59bc1ee343e0879aa0f8a8645b0dcfd08672625fd8ce9c203adfde5a33de",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
     "current.CS4722": {
       "source_id": "current.CS4722",
       "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135893",
@@ -424,6 +476,71 @@
       "locator": "CSE 4983 / course detail",
       "retrieved_at": "2026-12-17T23:42:25.820467+00:00",
       "content_hash": "c898f0a908a18b7cd0eb0e165a827c9752a14495404d03cc70da1b030c14c9bd",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "current.IT4823": {
+      "source_id": "current.IT4823",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135913",
+      "edition": "2026-2027",
+      "locator": "IT 4823 / course detail",
+      "retrieved_at": "2026-12-18T00:20:48.470567+00:00",
+      "content_hash": "2a94d62192b0114f3bda6988af2c8d7a00b021af12a716e97be3e6a3adda659f",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "current.IT4833": {
+      "source_id": "current.IT4833",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135915",
+      "edition": "2026-2027",
+      "locator": "IT 4833 / course detail",
+      "retrieved_at": "2026-12-18T00:22:50.636135+00:00",
+      "content_hash": "9e17c79da2922558c64ef0951ce5368862b879c4054ada69deb6db6e300c8754",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "current.IT4843": {
+      "source_id": "current.IT4843",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135912",
+      "edition": "2026-2027",
+      "locator": "IT 4843 / course detail",
+      "retrieved_at": "2026-12-18T00:24:52.786634+00:00",
+      "content_hash": "7c9d89001e2d2ea4176d4e788b28dcc32d894122178ba9fd92ecf3fb443325ba",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "current.IT4853": {
+      "source_id": "current.IT4853",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=136203",
+      "edition": "2026-2027",
+      "locator": "IT 4853 / course detail",
+      "retrieved_at": "2026-12-18T00:26:54.559018+00:00",
+      "content_hash": "a1e0e8c654f7a88f260ebd4729238a69dd39f002d91ac749a494358bec983d36",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "current.IT4883": {
+      "source_id": "current.IT4883",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=136012",
+      "edition": "2026-2027",
+      "locator": "IT 4883 / course detail",
+      "retrieved_at": "2026-12-18T00:28:56.536216+00:00",
+      "content_hash": "d77c26569190270789e4fa9f2d9a3366e88a2c08663a6f56a7eee3dd75eff35a",
       "effective_from": "Fall 2026",
       "effective_until": "Summer 2027",
       "review_state": "checked",
@@ -1349,9 +1466,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CS 3626 / PDF p. 893"
+      "coverage": "current",
+      "source_id": "current.CS3626",
+      "locator": "CS 3626 / course detail"
     },
     "CS 3642": {
       "code": "CS 3642",
@@ -1821,9 +1938,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CS 4612 / PDF p. 899"
+      "coverage": "current",
+      "source_id": "current.CS4612",
+      "locator": "CS 4612 / course detail"
     },
     "CS 4622": {
       "code": "CS 4622",
@@ -1843,9 +1960,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CS 4622 / PDF p. 899"
+      "coverage": "current",
+      "source_id": "current.CS4622",
+      "locator": "CS 4622 / course detail"
     },
     "CS 4626": {
       "code": "CS 4626",
@@ -1865,9 +1982,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CS 4626 / PDF p. 900"
+      "coverage": "current",
+      "source_id": "current.CS4626",
+      "locator": "CS 4626 / course detail"
     },
     "CS 4632": {
       "code": "CS 4632",
@@ -2844,9 +2961,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "IT 4823 / PDF p. 1256"
+      "coverage": "current",
+      "source_id": "current.IT4823",
+      "locator": "IT 4823 / course detail"
     },
     "IT 4833": {
       "code": "IT 4833",
@@ -2870,9 +2987,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "IT 4833 / PDF p. 1256"
+      "coverage": "current",
+      "source_id": "current.IT4833",
+      "locator": "IT 4833 / course detail"
     },
     "IT 4843": {
       "code": "IT 4843",
@@ -2896,9 +3013,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "IT 4843 / PDF p. 1257"
+      "coverage": "current",
+      "source_id": "current.IT4843",
+      "locator": "IT 4843 / course detail"
     },
     "IT 4853": {
       "code": "IT 4853",
@@ -2914,17 +3031,17 @@
           },
           {
             "operator": "prior",
-            "course": "ECET 3400"
+            "course": "CS 4622"
           },
           {
             "operator": "prior",
-            "course": "CS 4622"
+            "course": "ECET 3400"
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "IT 4853 / PDF p. 1257"
+      "coverage": "current",
+      "source_id": "current.IT4853",
+      "locator": "IT 4853 / course detail"
     },
     "IT 4883": {
       "code": "IT 4883",
@@ -2948,9 +3065,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "IT 4883 / PDF p. 1257"
+      "coverage": "current",
+      "source_id": "current.IT4883",
+      "locator": "IT 4883 / course detail"
     },
     "ITAL 1001": {
       "code": "ITAL 1001",
@@ -4060,5 +4177,5 @@
       "locator": "WLC 2209 / PDF p. 1083"
     }
   },
-  "version": "dcd4300aa6995775"
+  "version": "74279fe3af363ddb"
 }
