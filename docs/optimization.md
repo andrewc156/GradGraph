@@ -56,3 +56,30 @@ With all counts zero, the original GPA, support, allocation and registration con
 A later search can reach a better score using grouped credit and run out of time trying to realize it. The planner keeps the best earlier named plan. For example, the bound might finish in one term using three credits while a real course needs four. If one term is proved, that part still holds. The returned plan reports four credits, a lower bound of three and no proof for later tie breaks.
 
 The [elective tests](../tests/test_elective_bound.py) compare exhaustive placements, the full solve and this bound across all three objectives. They also cover missing prerequisites, real alternatives, GPA and prior credit. The [objective tests](../tests/test_objective_search.py) add timed sections and work. The [marginal credit tests](../tests/test_marginal_hours.py) check when extra enrollment is justified.
+
+
+## Recheck a time limit
+
+Each [stress case](benchmarks/stress.json) has a fixed seed, catalog, pathway and change to the transcript or constraints. Run `make stress` for the complete sweep. The solver can return a valid plan before it proves the best score. A longer limit may settle the proof. It cannot supply missing course equivalences.
+
+The [longer run](benchmarks/recheck.json) covers all 22 cases that lacked an optimal plan in the release sweep. To compare the original status, the recorded 15-second result and a new run, use the following command from the repository root.
+
+```sh
+uv run python - <<'PY'
+import json
+from pathlib import Path
+from packages.planner.plan_check import check_plan
+from packages.planner.solve import solve_plan
+from scripts.stress_plans import problem
+
+for row in json.loads(Path("docs/benchmarks/recheck.json").read_text()):
+    request = problem(row["case"])
+    request.settings.time_limit = 15
+    plan = solve_plan(request, repairs=False)
+    if plan.validated:
+        assert not check_plan(request, plan.model_dump(mode="json"))
+    else:
+        assert not plan.finish and not plan.assignments
+    print(row["case"], row["original"], row["at_15s"], plan.status, plan.finish)
+PY
+```

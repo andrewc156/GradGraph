@@ -1,0 +1,2571 @@
+{
+  "status_counts": {
+    "optimal": 234,
+    "infeasible": 11,
+    "incomplete": 5,
+    "feasible": 6
+  },
+  "replayed": 240,
+  "cases": [
+    {
+      "case": 0,
+      "variant": "missing",
+      "year": "2016-2017",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 1,
+      "variant": "missing",
+      "year": "2017-2018",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 2,
+      "variant": "missing",
+      "year": "2018-2019",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 3,
+      "variant": "missing",
+      "year": "2019-2020",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 4,
+      "variant": "missing",
+      "year": "2020-2021",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 5,
+      "variant": "missing",
+      "year": "2020-2021",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 6,
+      "variant": "missing",
+      "year": "2020-2021",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 7,
+      "variant": "missing",
+      "year": "2020-2021",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 8,
+      "variant": "missing",
+      "year": "2021-2022",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 9,
+      "variant": "missing",
+      "year": "2021-2022",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 10,
+      "variant": "missing",
+      "year": "2021-2022",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 11,
+      "variant": "missing",
+      "year": "2021-2022",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 12,
+      "variant": "missing",
+      "year": "2022-2023",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 13,
+      "variant": "missing",
+      "year": "2022-2023",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 14,
+      "variant": "missing",
+      "year": "2022-2023",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 15,
+      "variant": "missing",
+      "year": "2022-2023",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 16,
+      "variant": "missing",
+      "year": "2023-2024",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 17,
+      "variant": "missing",
+      "year": "2023-2024",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 18,
+      "variant": "missing",
+      "year": "2023-2024",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 19,
+      "variant": "missing",
+      "year": "2023-2024",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 20,
+      "variant": "missing",
+      "year": "2024-2025",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 21,
+      "variant": "missing",
+      "year": "2024-2025",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 22,
+      "variant": "missing",
+      "year": "2024-2025",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 23,
+      "variant": "missing",
+      "year": "2024-2025",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 24,
+      "variant": "missing",
+      "year": "2025-2026",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 25,
+      "variant": "missing",
+      "year": "2025-2026",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 26,
+      "variant": "missing",
+      "year": "2025-2026",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 27,
+      "variant": "missing",
+      "year": "2025-2026",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 28,
+      "variant": "missing",
+      "year": "2026-2027",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 29,
+      "variant": "missing",
+      "year": "2026-2027",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 30,
+      "variant": "missing",
+      "year": "2026-2027",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 31,
+      "variant": "missing",
+      "year": "2026-2027",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 32,
+      "variant": "low_grades",
+      "year": "2016-2017",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 33,
+      "variant": "low_grades",
+      "year": "2017-2018",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 34,
+      "variant": "low_grades",
+      "year": "2018-2019",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 35,
+      "variant": "low_grades",
+      "year": "2019-2020",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 36,
+      "variant": "low_grades",
+      "year": "2020-2021",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 37,
+      "variant": "low_grades",
+      "year": "2020-2021",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": null,
+      "replayed": true
+    },
+    {
+      "case": 38,
+      "variant": "low_grades",
+      "year": "2020-2021",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 39,
+      "variant": "low_grades",
+      "year": "2020-2021",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 40,
+      "variant": "low_grades",
+      "year": "2021-2022",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 41,
+      "variant": "low_grades",
+      "year": "2021-2022",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 42,
+      "variant": "low_grades",
+      "year": "2021-2022",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 43,
+      "variant": "low_grades",
+      "year": "2021-2022",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 44,
+      "variant": "low_grades",
+      "year": "2022-2023",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": null,
+      "replayed": true
+    },
+    {
+      "case": 45,
+      "variant": "low_grades",
+      "year": "2022-2023",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 46,
+      "variant": "low_grades",
+      "year": "2022-2023",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 47,
+      "variant": "low_grades",
+      "year": "2022-2023",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 48,
+      "variant": "low_grades",
+      "year": "2023-2024",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 49,
+      "variant": "low_grades",
+      "year": "2023-2024",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 50,
+      "variant": "low_grades",
+      "year": "2023-2024",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 51,
+      "variant": "low_grades",
+      "year": "2023-2024",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 52,
+      "variant": "low_grades",
+      "year": "2024-2025",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 53,
+      "variant": "low_grades",
+      "year": "2024-2025",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 54,
+      "variant": "low_grades",
+      "year": "2024-2025",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 55,
+      "variant": "low_grades",
+      "year": "2024-2025",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 56,
+      "variant": "low_grades",
+      "year": "2025-2026",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 57,
+      "variant": "low_grades",
+      "year": "2025-2026",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 58,
+      "variant": "low_grades",
+      "year": "2025-2026",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 59,
+      "variant": "low_grades",
+      "year": "2025-2026",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 60,
+      "variant": "low_grades",
+      "year": "2026-2027",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 61,
+      "variant": "low_grades",
+      "year": "2026-2027",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 62,
+      "variant": "low_grades",
+      "year": "2026-2027",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": null,
+      "replayed": true
+    },
+    {
+      "case": 63,
+      "variant": "low_grades",
+      "year": "2026-2027",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 64,
+      "variant": "withdrawals",
+      "year": "2016-2017",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "infeasible",
+      "finish": null,
+      "replayed": false
+    },
+    {
+      "case": 65,
+      "variant": "withdrawals",
+      "year": "2017-2018",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 66,
+      "variant": "withdrawals",
+      "year": "2018-2019",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 67,
+      "variant": "withdrawals",
+      "year": "2019-2020",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 68,
+      "variant": "withdrawals",
+      "year": "2020-2021",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 69,
+      "variant": "withdrawals",
+      "year": "2020-2021",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 70,
+      "variant": "withdrawals",
+      "year": "2020-2021",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 71,
+      "variant": "withdrawals",
+      "year": "2020-2021",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 72,
+      "variant": "withdrawals",
+      "year": "2021-2022",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 73,
+      "variant": "withdrawals",
+      "year": "2021-2022",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 74,
+      "variant": "withdrawals",
+      "year": "2021-2022",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 75,
+      "variant": "withdrawals",
+      "year": "2021-2022",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 76,
+      "variant": "withdrawals",
+      "year": "2022-2023",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 77,
+      "variant": "withdrawals",
+      "year": "2022-2023",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 78,
+      "variant": "withdrawals",
+      "year": "2022-2023",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 79,
+      "variant": "withdrawals",
+      "year": "2022-2023",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 80,
+      "variant": "withdrawals",
+      "year": "2023-2024",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 81,
+      "variant": "withdrawals",
+      "year": "2023-2024",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 82,
+      "variant": "withdrawals",
+      "year": "2023-2024",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 83,
+      "variant": "withdrawals",
+      "year": "2023-2024",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 84,
+      "variant": "withdrawals",
+      "year": "2024-2025",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 85,
+      "variant": "withdrawals",
+      "year": "2024-2025",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 86,
+      "variant": "withdrawals",
+      "year": "2024-2025",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 87,
+      "variant": "withdrawals",
+      "year": "2024-2025",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 88,
+      "variant": "withdrawals",
+      "year": "2025-2026",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 89,
+      "variant": "withdrawals",
+      "year": "2025-2026",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 90,
+      "variant": "withdrawals",
+      "year": "2025-2026",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 91,
+      "variant": "withdrawals",
+      "year": "2025-2026",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 92,
+      "variant": "withdrawals",
+      "year": "2026-2027",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 93,
+      "variant": "withdrawals",
+      "year": "2026-2027",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 94,
+      "variant": "withdrawals",
+      "year": "2026-2027",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 95,
+      "variant": "withdrawals",
+      "year": "2026-2027",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 96,
+      "variant": "commitments",
+      "year": "2016-2017",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "incomplete",
+      "finish": null,
+      "replayed": false
+    },
+    {
+      "case": 97,
+      "variant": "commitments",
+      "year": "2017-2018",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "infeasible",
+      "finish": null,
+      "replayed": false
+    },
+    {
+      "case": 98,
+      "variant": "commitments",
+      "year": "2018-2019",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "infeasible",
+      "finish": null,
+      "replayed": false
+    },
+    {
+      "case": 99,
+      "variant": "commitments",
+      "year": "2019-2020",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 100,
+      "variant": "commitments",
+      "year": "2020-2021",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 101,
+      "variant": "commitments",
+      "year": "2020-2021",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "infeasible",
+      "finish": null,
+      "replayed": false
+    },
+    {
+      "case": 102,
+      "variant": "commitments",
+      "year": "2020-2021",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 103,
+      "variant": "commitments",
+      "year": "2020-2021",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 104,
+      "variant": "commitments",
+      "year": "2021-2022",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 105,
+      "variant": "commitments",
+      "year": "2021-2022",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 106,
+      "variant": "commitments",
+      "year": "2021-2022",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 107,
+      "variant": "commitments",
+      "year": "2021-2022",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 108,
+      "variant": "commitments",
+      "year": "2022-2023",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 109,
+      "variant": "commitments",
+      "year": "2022-2023",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 110,
+      "variant": "commitments",
+      "year": "2022-2023",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 111,
+      "variant": "commitments",
+      "year": "2022-2023",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 112,
+      "variant": "commitments",
+      "year": "2023-2024",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "infeasible",
+      "finish": null,
+      "replayed": false
+    },
+    {
+      "case": 113,
+      "variant": "commitments",
+      "year": "2023-2024",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 114,
+      "variant": "commitments",
+      "year": "2023-2024",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 115,
+      "variant": "commitments",
+      "year": "2023-2024",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 116,
+      "variant": "commitments",
+      "year": "2024-2025",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 117,
+      "variant": "commitments",
+      "year": "2024-2025",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 118,
+      "variant": "commitments",
+      "year": "2024-2025",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "infeasible",
+      "finish": null,
+      "replayed": false
+    },
+    {
+      "case": 119,
+      "variant": "commitments",
+      "year": "2024-2025",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 120,
+      "variant": "commitments",
+      "year": "2025-2026",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 121,
+      "variant": "commitments",
+      "year": "2025-2026",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "infeasible",
+      "finish": null,
+      "replayed": false
+    },
+    {
+      "case": 122,
+      "variant": "commitments",
+      "year": "2025-2026",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 123,
+      "variant": "commitments",
+      "year": "2025-2026",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "infeasible",
+      "finish": null,
+      "replayed": false
+    },
+    {
+      "case": 124,
+      "variant": "commitments",
+      "year": "2026-2027",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 125,
+      "variant": "commitments",
+      "year": "2026-2027",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 126,
+      "variant": "commitments",
+      "year": "2026-2027",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 127,
+      "variant": "commitments",
+      "year": "2026-2027",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 128,
+      "variant": "residence",
+      "year": "2016-2017",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 129,
+      "variant": "residence",
+      "year": "2017-2018",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "incomplete",
+      "finish": null,
+      "replayed": false
+    },
+    {
+      "case": 130,
+      "variant": "residence",
+      "year": "2018-2019",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 131,
+      "variant": "residence",
+      "year": "2019-2020",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 132,
+      "variant": "residence",
+      "year": "2020-2021",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Summer 2031",
+      "replayed": true
+    },
+    {
+      "case": 133,
+      "variant": "residence",
+      "year": "2020-2021",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 134,
+      "variant": "residence",
+      "year": "2020-2021",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 135,
+      "variant": "residence",
+      "year": "2020-2021",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 136,
+      "variant": "residence",
+      "year": "2021-2022",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 137,
+      "variant": "residence",
+      "year": "2021-2022",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 138,
+      "variant": "residence",
+      "year": "2021-2022",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 139,
+      "variant": "residence",
+      "year": "2021-2022",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 140,
+      "variant": "residence",
+      "year": "2022-2023",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 141,
+      "variant": "residence",
+      "year": "2022-2023",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 142,
+      "variant": "residence",
+      "year": "2022-2023",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 143,
+      "variant": "residence",
+      "year": "2022-2023",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 144,
+      "variant": "residence",
+      "year": "2023-2024",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 145,
+      "variant": "residence",
+      "year": "2023-2024",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 146,
+      "variant": "residence",
+      "year": "2023-2024",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 147,
+      "variant": "residence",
+      "year": "2023-2024",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 148,
+      "variant": "residence",
+      "year": "2024-2025",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 149,
+      "variant": "residence",
+      "year": "2024-2025",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 150,
+      "variant": "residence",
+      "year": "2024-2025",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 151,
+      "variant": "residence",
+      "year": "2024-2025",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 152,
+      "variant": "residence",
+      "year": "2025-2026",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 153,
+      "variant": "residence",
+      "year": "2025-2026",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 154,
+      "variant": "residence",
+      "year": "2025-2026",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 155,
+      "variant": "residence",
+      "year": "2025-2026",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Summer 2031",
+      "replayed": true
+    },
+    {
+      "case": 156,
+      "variant": "residence",
+      "year": "2026-2027",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 157,
+      "variant": "residence",
+      "year": "2026-2027",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 158,
+      "variant": "residence",
+      "year": "2026-2027",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 159,
+      "variant": "residence",
+      "year": "2026-2027",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 160,
+      "variant": "skip_summer",
+      "year": "2016-2017",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 161,
+      "variant": "skip_summer",
+      "year": "2017-2018",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "incomplete",
+      "finish": null,
+      "replayed": false
+    },
+    {
+      "case": 162,
+      "variant": "skip_summer",
+      "year": "2018-2019",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 163,
+      "variant": "skip_summer",
+      "year": "2019-2020",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 164,
+      "variant": "skip_summer",
+      "year": "2020-2021",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2031",
+      "replayed": true
+    },
+    {
+      "case": 165,
+      "variant": "skip_summer",
+      "year": "2020-2021",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 166,
+      "variant": "skip_summer",
+      "year": "2020-2021",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 167,
+      "variant": "skip_summer",
+      "year": "2020-2021",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 168,
+      "variant": "skip_summer",
+      "year": "2021-2022",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 169,
+      "variant": "skip_summer",
+      "year": "2021-2022",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 170,
+      "variant": "skip_summer",
+      "year": "2021-2022",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 171,
+      "variant": "skip_summer",
+      "year": "2021-2022",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 172,
+      "variant": "skip_summer",
+      "year": "2022-2023",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 173,
+      "variant": "skip_summer",
+      "year": "2022-2023",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 174,
+      "variant": "skip_summer",
+      "year": "2022-2023",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 175,
+      "variant": "skip_summer",
+      "year": "2022-2023",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 176,
+      "variant": "skip_summer",
+      "year": "2023-2024",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 177,
+      "variant": "skip_summer",
+      "year": "2023-2024",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 178,
+      "variant": "skip_summer",
+      "year": "2023-2024",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 179,
+      "variant": "skip_summer",
+      "year": "2023-2024",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2031",
+      "replayed": true
+    },
+    {
+      "case": 180,
+      "variant": "skip_summer",
+      "year": "2024-2025",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 181,
+      "variant": "skip_summer",
+      "year": "2024-2025",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 182,
+      "variant": "skip_summer",
+      "year": "2024-2025",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 183,
+      "variant": "skip_summer",
+      "year": "2024-2025",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 184,
+      "variant": "skip_summer",
+      "year": "2025-2026",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 185,
+      "variant": "skip_summer",
+      "year": "2025-2026",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 186,
+      "variant": "skip_summer",
+      "year": "2025-2026",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 187,
+      "variant": "skip_summer",
+      "year": "2025-2026",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "infeasible",
+      "finish": null,
+      "replayed": false
+    },
+    {
+      "case": 188,
+      "variant": "skip_summer",
+      "year": "2026-2027",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 189,
+      "variant": "skip_summer",
+      "year": "2026-2027",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 190,
+      "variant": "skip_summer",
+      "year": "2026-2027",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 191,
+      "variant": "skip_summer",
+      "year": "2026-2027",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 192,
+      "variant": "transfer_grades",
+      "year": "2016-2017",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "infeasible",
+      "finish": null,
+      "replayed": false
+    },
+    {
+      "case": 193,
+      "variant": "transfer_grades",
+      "year": "2017-2018",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "infeasible",
+      "finish": null,
+      "replayed": false
+    },
+    {
+      "case": 194,
+      "variant": "transfer_grades",
+      "year": "2018-2019",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 195,
+      "variant": "transfer_grades",
+      "year": "2019-2020",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 196,
+      "variant": "transfer_grades",
+      "year": "2020-2021",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Summer 2031",
+      "replayed": true
+    },
+    {
+      "case": 197,
+      "variant": "transfer_grades",
+      "year": "2020-2021",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 198,
+      "variant": "transfer_grades",
+      "year": "2020-2021",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 199,
+      "variant": "transfer_grades",
+      "year": "2020-2021",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 200,
+      "variant": "transfer_grades",
+      "year": "2021-2022",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 201,
+      "variant": "transfer_grades",
+      "year": "2021-2022",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 202,
+      "variant": "transfer_grades",
+      "year": "2021-2022",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 203,
+      "variant": "transfer_grades",
+      "year": "2021-2022",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 204,
+      "variant": "transfer_grades",
+      "year": "2022-2023",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 205,
+      "variant": "transfer_grades",
+      "year": "2022-2023",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 206,
+      "variant": "transfer_grades",
+      "year": "2022-2023",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 207,
+      "variant": "transfer_grades",
+      "year": "2022-2023",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Summer 2031",
+      "replayed": true
+    },
+    {
+      "case": 208,
+      "variant": "transfer_grades",
+      "year": "2023-2024",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 209,
+      "variant": "transfer_grades",
+      "year": "2023-2024",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 210,
+      "variant": "transfer_grades",
+      "year": "2023-2024",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 211,
+      "variant": "transfer_grades",
+      "year": "2023-2024",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 212,
+      "variant": "transfer_grades",
+      "year": "2024-2025",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 213,
+      "variant": "transfer_grades",
+      "year": "2024-2025",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 214,
+      "variant": "transfer_grades",
+      "year": "2024-2025",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Summer 2031",
+      "replayed": true
+    },
+    {
+      "case": 215,
+      "variant": "transfer_grades",
+      "year": "2024-2025",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 216,
+      "variant": "transfer_grades",
+      "year": "2025-2026",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 217,
+      "variant": "transfer_grades",
+      "year": "2025-2026",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 218,
+      "variant": "transfer_grades",
+      "year": "2025-2026",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 219,
+      "variant": "transfer_grades",
+      "year": "2025-2026",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 220,
+      "variant": "transfer_grades",
+      "year": "2026-2027",
+      "branch": "general",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 221,
+      "variant": "transfer_grades",
+      "year": "2026-2027",
+      "branch": "ai",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 222,
+      "variant": "transfer_grades",
+      "year": "2026-2027",
+      "branch": "data",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Fall 2030",
+      "replayed": true
+    },
+    {
+      "case": 223,
+      "variant": "transfer_grades",
+      "year": "2026-2027",
+      "branch": "cyber",
+      "limit_seconds": 2.0,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 224,
+      "variant": "short_limit",
+      "year": "2016-2017",
+      "branch": "general",
+      "limit_seconds": 0.45,
+      "status": "feasible",
+      "finish": "Summer 2031",
+      "replayed": true
+    },
+    {
+      "case": 225,
+      "variant": "short_limit",
+      "year": "2017-2018",
+      "branch": "general",
+      "limit_seconds": 1.25,
+      "status": "incomplete",
+      "finish": null,
+      "replayed": false
+    },
+    {
+      "case": 226,
+      "variant": "short_limit",
+      "year": "2018-2019",
+      "branch": "general",
+      "limit_seconds": 0.45,
+      "status": "incomplete",
+      "finish": null,
+      "replayed": false
+    },
+    {
+      "case": 227,
+      "variant": "short_limit",
+      "year": "2019-2020",
+      "branch": "general",
+      "limit_seconds": 0.75,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 228,
+      "variant": "short_limit",
+      "year": "2020-2021",
+      "branch": "general",
+      "limit_seconds": 1.25,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 229,
+      "variant": "short_limit",
+      "year": "2020-2021",
+      "branch": "ai",
+      "limit_seconds": 1.25,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 230,
+      "variant": "short_limit",
+      "year": "2020-2021",
+      "branch": "data",
+      "limit_seconds": 1.25,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 231,
+      "variant": "short_limit",
+      "year": "2020-2021",
+      "branch": "cyber",
+      "limit_seconds": 1.25,
+      "status": "optimal",
+      "finish": "Summer 2031",
+      "replayed": true
+    },
+    {
+      "case": 232,
+      "variant": "short_limit",
+      "year": "2021-2022",
+      "branch": "general",
+      "limit_seconds": 0.75,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 233,
+      "variant": "short_limit",
+      "year": "2021-2022",
+      "branch": "ai",
+      "limit_seconds": 0.45,
+      "status": "feasible",
+      "finish": "Fall 2031",
+      "replayed": true
+    },
+    {
+      "case": 234,
+      "variant": "short_limit",
+      "year": "2021-2022",
+      "branch": "data",
+      "limit_seconds": 0.75,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 235,
+      "variant": "short_limit",
+      "year": "2021-2022",
+      "branch": "cyber",
+      "limit_seconds": 0.75,
+      "status": "optimal",
+      "finish": "Summer 2031",
+      "replayed": true
+    },
+    {
+      "case": 236,
+      "variant": "short_limit",
+      "year": "2022-2023",
+      "branch": "general",
+      "limit_seconds": 0.45,
+      "status": "optimal",
+      "finish": "Summer 2031",
+      "replayed": true
+    },
+    {
+      "case": 237,
+      "variant": "short_limit",
+      "year": "2022-2023",
+      "branch": "ai",
+      "limit_seconds": 0.75,
+      "status": "optimal",
+      "finish": "Summer 2031",
+      "replayed": true
+    },
+    {
+      "case": 238,
+      "variant": "short_limit",
+      "year": "2022-2023",
+      "branch": "data",
+      "limit_seconds": 0.45,
+      "status": "feasible",
+      "finish": "Summer 2031",
+      "replayed": true
+    },
+    {
+      "case": 239,
+      "variant": "short_limit",
+      "year": "2022-2023",
+      "branch": "cyber",
+      "limit_seconds": 1.25,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 240,
+      "variant": "short_limit",
+      "year": "2023-2024",
+      "branch": "general",
+      "limit_seconds": 1.25,
+      "status": "optimal",
+      "finish": "Summer 2031",
+      "replayed": true
+    },
+    {
+      "case": 241,
+      "variant": "short_limit",
+      "year": "2023-2024",
+      "branch": "ai",
+      "limit_seconds": 1.25,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 242,
+      "variant": "short_limit",
+      "year": "2023-2024",
+      "branch": "data",
+      "limit_seconds": 0.45,
+      "status": "feasible",
+      "finish": "Summer 2031",
+      "replayed": true
+    },
+    {
+      "case": 243,
+      "variant": "short_limit",
+      "year": "2023-2024",
+      "branch": "cyber",
+      "limit_seconds": 0.45,
+      "status": "optimal",
+      "finish": "Summer 2031",
+      "replayed": true
+    },
+    {
+      "case": 244,
+      "variant": "short_limit",
+      "year": "2024-2025",
+      "branch": "general",
+      "limit_seconds": 1.25,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 245,
+      "variant": "short_limit",
+      "year": "2024-2025",
+      "branch": "ai",
+      "limit_seconds": 0.75,
+      "status": "optimal",
+      "finish": "Summer 2031",
+      "replayed": true
+    },
+    {
+      "case": 246,
+      "variant": "short_limit",
+      "year": "2024-2025",
+      "branch": "data",
+      "limit_seconds": 1.25,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 247,
+      "variant": "short_limit",
+      "year": "2024-2025",
+      "branch": "cyber",
+      "limit_seconds": 1.25,
+      "status": "optimal",
+      "finish": "Summer 2031",
+      "replayed": true
+    },
+    {
+      "case": 248,
+      "variant": "short_limit",
+      "year": "2025-2026",
+      "branch": "general",
+      "limit_seconds": 0.45,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 249,
+      "variant": "short_limit",
+      "year": "2025-2026",
+      "branch": "ai",
+      "limit_seconds": 1.25,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 250,
+      "variant": "short_limit",
+      "year": "2025-2026",
+      "branch": "data",
+      "limit_seconds": 0.45,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 251,
+      "variant": "short_limit",
+      "year": "2025-2026",
+      "branch": "cyber",
+      "limit_seconds": 0.45,
+      "status": "feasible",
+      "finish": "Summer 2031",
+      "replayed": true
+    },
+    {
+      "case": 252,
+      "variant": "short_limit",
+      "year": "2026-2027",
+      "branch": "general",
+      "limit_seconds": 0.45,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 253,
+      "variant": "short_limit",
+      "year": "2026-2027",
+      "branch": "ai",
+      "limit_seconds": 0.45,
+      "status": "feasible",
+      "finish": "Summer 2031",
+      "replayed": true
+    },
+    {
+      "case": 254,
+      "variant": "short_limit",
+      "year": "2026-2027",
+      "branch": "data",
+      "limit_seconds": 0.45,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    },
+    {
+      "case": 255,
+      "variant": "short_limit",
+      "year": "2026-2027",
+      "branch": "cyber",
+      "limit_seconds": 0.45,
+      "status": "optimal",
+      "finish": "Spring 2031",
+      "replayed": true
+    }
+  ]
+}

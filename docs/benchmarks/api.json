@@ -1,0 +1,287 @@
+{
+  "timestamp": "2026-12-18T22:30:21.440571+00:00",
+  "cpu": "Apple M3",
+  "cores": 8,
+  "os": "macOS-27.2-arm64-arm-64bit",
+  "load": [
+    3.31201171875,
+    3.4638671875,
+    3.38330078125
+  ],
+  "python": "3.12.7",
+  "versions": {
+    "ortools": "9.15.6755",
+    "fastapi": "0.168.3",
+    "pydantic": "2.14.4"
+  },
+  "seed": 0,
+  "workers": 1,
+  "limit_seconds_per_solve": {
+    "sample": 5,
+    "first_year": 6,
+    "comparison": 6
+  },
+  "warmups_per_workload": 1,
+  "rounds": 5,
+  "workloads": {
+    "sample": {
+      "proof": {
+        "proof": "optimal",
+        "finish": "Fall 2027",
+        "version": "synthetic-2026-12-17-v1"
+      },
+      "request_sha256": "4db39b818dff6aa47fa931abbacdfdd47bd36ad1e0f85d6353e37b9cec6f1c23",
+      "trials": [
+        {
+          "wall_ms": 3.245,
+          "cpu_ms": 3.136,
+          "http": 200,
+          "response_bytes": 1004
+        },
+        {
+          "wall_ms": 3.212,
+          "cpu_ms": 3.071,
+          "http": 200,
+          "response_bytes": 1004
+        },
+        {
+          "wall_ms": 3.286,
+          "cpu_ms": 3.141,
+          "http": 200,
+          "response_bytes": 1004
+        },
+        {
+          "wall_ms": 3.241,
+          "cpu_ms": 3.121,
+          "http": 200,
+          "response_bytes": 1004
+        },
+        {
+          "wall_ms": 3.157,
+          "cpu_ms": 3.033,
+          "http": 200,
+          "response_bytes": 1004
+        }
+      ],
+      "wall_ms": {
+        "median": 3.241,
+        "min": 3.157,
+        "max": 3.286
+      },
+      "cpu_ms": {
+        "median": 3.121,
+        "min": 3.033,
+        "max": 3.141
+      }
+    },
+    "first_year": {
+      "proof": {
+        "proof": "optimal",
+        "finish": "Summer 2029",
+        "hours": 120,
+        "peak": 17,
+        "capacity_before_finish": 116,
+        "capacity_with_peak_16": 119,
+        "courses": 44,
+        "version": {
+          "degree": "e0142c0a83442132",
+          "registration": "a44af28fd2dcac4f",
+          "forecast": "797e05badf29b176bb5fc897a309982f78fda8adcd7c31d479a82f3e2eaedb28",
+          "sections": null,
+          "policies": "79f27f1ec7937d79",
+          "solver": "OR-Tools 9.15.6755 \u00b7 GradGraph 3079660c43c984a6",
+          "seed": 0,
+          "time_limit": 6.0
+        }
+      },
+      "request_sha256": "35627bf49b00635e6768ff619f7790c1429d6dc811e8d864566638354b761dd2",
+      "trials": [
+        {
+          "wall_ms": 296.425,
+          "cpu_ms": 296.26,
+          "http": 200,
+          "response_bytes": 152290
+        },
+        {
+          "wall_ms": 297.696,
+          "cpu_ms": 297.524,
+          "http": 200,
+          "response_bytes": 152290
+        },
+        {
+          "wall_ms": 296.811,
+          "cpu_ms": 296.611,
+          "http": 200,
+          "response_bytes": 152290
+        },
+        {
+          "wall_ms": 323.951,
+          "cpu_ms": 323.762,
+          "http": 200,
+          "response_bytes": 152290
+        },
+        {
+          "wall_ms": 297.091,
+          "cpu_ms": 296.93,
+          "http": 200,
+          "response_bytes": 152290
+        }
+      ],
+      "wall_ms": {
+        "median": 297.091,
+        "min": 296.425,
+        "max": 323.951
+      },
+      "cpu_ms": {
+        "median": 296.93,
+        "min": 296.26,
+        "max": 323.762
+      }
+    },
+    "comparison": {
+      "proof": {
+        "rows": {
+          "2016-2017": [
+            "incomplete",
+            null,
+            null
+          ],
+          "2017-2018": [
+            "incomplete",
+            null,
+            null
+          ],
+          "2018-2019": [
+            "incomplete",
+            null,
+            null
+          ],
+          "2019-2020": [
+            "incomplete",
+            null,
+            null
+          ],
+          "2020-2021": [
+            "incomplete",
+            null,
+            null
+          ],
+          "2021-2022": [
+            "optimal",
+            "Spring 2028",
+            30
+          ],
+          "2022-2023": [
+            "optimal",
+            "Fall 2027",
+            27
+          ],
+          "2023-2024": [
+            "optimal",
+            "Fall 2027",
+            27
+          ],
+          "2024-2025": [
+            "optimal",
+            "Fall 2027",
+            27
+          ],
+          "2025-2026": [
+            "optimal",
+            "Fall 2027",
+            27
+          ],
+          "2026-2027": [
+            "optimal",
+            "Fall 2027",
+            27
+          ]
+        },
+        "applied": {
+          "2016-2017": 67,
+          "2017-2018": 67,
+          "2018-2019": 81,
+          "2019-2020": 81,
+          "2020-2021": 87,
+          "2021-2022": 90,
+          "2022-2023": 93,
+          "2023-2024": 93,
+          "2024-2025": 93,
+          "2025-2026": 93,
+          "2026-2027": 93
+        },
+        "proofs": {
+          "incomplete": 5,
+          "optimal": 6
+        },
+        "versions": {
+          "2016-2017": "919c4d092dd492d2",
+          "2017-2018": "ef39887e4fd5c71d",
+          "2018-2019": "be6d39a9c9ae31d7",
+          "2019-2020": "9d9735d16d678d6e",
+          "2020-2021": "3c713d1c5296c384",
+          "2021-2022": "a83f4c5a2ba36873",
+          "2022-2023": "bb840d277047e263",
+          "2023-2024": "e55aa95a112d7a7c",
+          "2024-2025": "a65e584d72c93444",
+          "2025-2026": "52e6eed25484bea1",
+          "2026-2027": "e0142c0a83442132"
+        },
+        "controls": {
+          "degree": "e0142c0a83442132",
+          "registration": "a44af28fd2dcac4f",
+          "forecast": "797e05badf29b176bb5fc897a309982f78fda8adcd7c31d479a82f3e2eaedb28",
+          "sections": "62211b934ac8d7a6",
+          "policies": "6fa46060bd471416",
+          "solver": "OR-Tools 9.15.6755 \u00b7 GradGraph 3079660c43c984a6",
+          "seed": 0,
+          "time_limit": 6.0
+        }
+      },
+      "request_sha256": "4cd5bd8cba9dee2b1ec9b0b5097488cb2f52ebb57a0c642de47e7cefb7e265bc",
+      "trials": [
+        {
+          "wall_ms": 2166.578,
+          "cpu_ms": 2166.056,
+          "http": 200,
+          "response_bytes": 23670
+        },
+        {
+          "wall_ms": 2280.083,
+          "cpu_ms": 2248.634,
+          "http": 200,
+          "response_bytes": 23669
+        },
+        {
+          "wall_ms": 2166.034,
+          "cpu_ms": 2165.488,
+          "http": 200,
+          "response_bytes": 23669
+        },
+        {
+          "wall_ms": 2173.649,
+          "cpu_ms": 2173.058,
+          "http": 200,
+          "response_bytes": 23668
+        },
+        {
+          "wall_ms": 2252.215,
+          "cpu_ms": 2205.296,
+          "http": 200,
+          "response_bytes": 23669
+        }
+      ],
+      "wall_ms": {
+        "median": 2173.649,
+        "min": 2166.034,
+        "max": 2280.083
+      },
+      "cpu_ms": {
+        "median": 2173.058,
+        "min": 2165.488,
+        "max": 2248.634
+      }
+    }
+  },
+  "errors": 0
+}

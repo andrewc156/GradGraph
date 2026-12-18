@@ -1,0 +1,201 @@
+[
+  {
+    "case": 96,
+    "original": "incomplete",
+    "at_15s": "incomplete",
+    "finish": null,
+    "replayed": false,
+    "questions": [
+      "The search covers degree choices, modeled prerequisites, and electives with course details in the local registry. Other free or open-list electives could change the result.",
+      "CS 1301 has no current offering evidence. Ask which current course KSU accepts for CS 1301.",
+      "Review required courses, grades, permissions, offerings and time conflicts within this horizon."
+    ]
+  },
+  {
+    "case": 129,
+    "original": "incomplete",
+    "at_15s": "incomplete",
+    "finish": null,
+    "replayed": false,
+    "questions": [
+      "The search covers degree choices, modeled prerequisites, and electives with course details in the local registry. Other free or open-list electives could change the result.",
+      "CS 3304 has no current offering evidence. Ask which current course KSU accepts for CS 3304.",
+      "CS 3501 has no current offering evidence. Ask which current course KSU accepts for CS 3501.",
+      "Review required courses, grades, permissions, offerings and time conflicts within this horizon."
+    ]
+  },
+  {
+    "case": 161,
+    "original": "incomplete",
+    "at_15s": "incomplete",
+    "finish": null,
+    "replayed": false,
+    "questions": [
+      "The search covers degree choices, modeled prerequisites, and electives with course details in the local registry. Other free or open-list electives could change the result.",
+      "CS 4305 has no current offering evidence. Ask which current course KSU accepts for CS 4305.",
+      "Review required courses, grades, permissions, offerings and time conflicts within this horizon."
+    ]
+  },
+  {
+    "case": 225,
+    "original": "incomplete",
+    "at_15s": "incomplete",
+    "finish": null,
+    "replayed": false,
+    "questions": [
+      "The search covers degree choices, modeled prerequisites, and electives with course details in the local registry. Other free or open-list electives could change the result.",
+      "CS 1301 has no current offering evidence. Ask which current course KSU accepts for CS 1301.",
+      "CS 1302 has no current offering evidence. Ask which current course KSU accepts for CS 1302.",
+      "Review required courses, grades, permissions, offerings and time conflicts within this horizon."
+    ]
+  },
+  {
+    "case": 226,
+    "original": "incomplete",
+    "at_15s": "incomplete",
+    "finish": null,
+    "replayed": false,
+    "questions": [
+      "The search covers degree choices, modeled prerequisites, and electives with course details in the local registry. Other free or open-list electives could change the result.",
+      "CS 3305L has no current offering evidence. Ask which current course KSU accepts for CS 3305L.",
+      "CS 3503L has no current offering evidence. Ask which current course KSU accepts for CS 3503L.",
+      "Review required courses, grades, permissions, offerings and time conflicts within this horizon."
+    ]
+  },
+  {
+    "case": 64,
+    "original": "infeasible",
+    "at_15s": "infeasible",
+    "finish": null,
+    "replayed": false,
+    "questions": []
+  },
+  {
+    "case": 97,
+    "original": "infeasible",
+    "at_15s": "infeasible",
+    "finish": null,
+    "replayed": false,
+    "questions": []
+  },
+  {
+    "case": 98,
+    "original": "infeasible",
+    "at_15s": "infeasible",
+    "finish": null,
+    "replayed": false,
+    "questions": []
+  },
+  {
+    "case": 101,
+    "original": "infeasible",
+    "at_15s": "infeasible",
+    "finish": null,
+    "replayed": false,
+    "questions": []
+  },
+  {
+    "case": 112,
+    "original": "infeasible",
+    "at_15s": "infeasible",
+    "finish": null,
+    "replayed": false,
+    "questions": []
+  },
+  {
+    "case": 118,
+    "original": "infeasible",
+    "at_15s": "infeasible",
+    "finish": null,
+    "replayed": false,
+    "questions": []
+  },
+  {
+    "case": 121,
+    "original": "infeasible",
+    "at_15s": "infeasible",
+    "finish": null,
+    "replayed": false,
+    "questions": []
+  },
+  {
+    "case": 123,
+    "original": "infeasible",
+    "at_15s": "infeasible",
+    "finish": null,
+    "replayed": false,
+    "questions": []
+  },
+  {
+    "case": 187,
+    "original": "infeasible",
+    "at_15s": "infeasible",
+    "finish": null,
+    "replayed": false,
+    "questions": []
+  },
+  {
+    "case": 192,
+    "original": "infeasible",
+    "at_15s": "infeasible",
+    "finish": null,
+    "replayed": false,
+    "questions": []
+  },
+  {
+    "case": 193,
+    "original": "infeasible",
+    "at_15s": "infeasible",
+    "finish": null,
+    "replayed": false,
+    "questions": []
+  },
+  {
+    "case": 224,
+    "original": "feasible",
+    "at_15s": "optimal",
+    "finish": "Summer 2031",
+    "replayed": true,
+    "questions": []
+  },
+  {
+    "case": 233,
+    "original": "feasible",
+    "at_15s": "optimal",
+    "finish": "Fall 2031",
+    "replayed": true,
+    "questions": []
+  },
+  {
+    "case": 238,
+    "original": "feasible",
+    "at_15s": "optimal",
+    "finish": "Summer 2031",
+    "replayed": true,
+    "questions": []
+  },
+  {
+    "case": 242,
+    "original": "feasible",
+    "at_15s": "optimal",
+    "finish": "Summer 2031",
+    "replayed": true,
+    "questions": []
+  },
+  {
+    "case": 251,
+    "original": "feasible",
+    "at_15s": "optimal",
+    "finish": "Summer 2031",
+    "replayed": true,
+    "questions": []
+  },
+  {
+    "case": 253,
+    "original": "feasible",
+    "at_15s": "optimal",
+    "finish": "Summer 2031",
+    "replayed": true,
+    "questions": []
+  }
+]
