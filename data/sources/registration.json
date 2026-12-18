@@ -1677,6 +1677,357 @@
       "review_state": "checked",
       "format": "HTML",
       "finding": "Checked 2 graded course routes and 3 credit hours. Timing follows the catalog. The course excludes the Online Learner campus, including online sections."
+    },
+    "owl.202608.AI2000": {
+      "source_id": "owl.202608.AI2000",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=2000&subj_code_in=AI",
+      "edition": "2026-2027",
+      "locator": "Owl Express · AI 2000 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T09:48:21.556186+00:00",
+      "content_hash": "402443f41e8d0aceb9e4e84cc05c75816aae5ae943e505fce65ffe5b3e781500",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog."
+    },
+    "owl.202608.AI3642": {
+      "source_id": "owl.202608.AI3642",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=3642&subj_code_in=AI",
+      "edition": "2026-2027",
+      "locator": "Owl Express · AI 3642 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T09:43:09.306208+00:00",
+      "content_hash": "5330ee623d0c9ff8545855dd63dc848be578eced4f69b8017a849a416469ba92",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 2 graded course routes and 3 credit hours. Timing follows the catalog."
+    },
+    "owl.202608.AI4267": {
+      "source_id": "owl.202608.AI4267",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=4267&subj_code_in=AI",
+      "edition": "2026-2027",
+      "locator": "Owl Express · AI 4267 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T09:43:32.436097+00:00",
+      "content_hash": "3de5bf803348ec4b8576fb2e72513470610415a6bfcc5cae7798f7c3975ce771",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Owl Express also lists CS 3642 with C for AI 4267. The 2026–27 course entry names AI 3642. Confirm permission to use the CS course for this registration. Its use for the AI concentration needs a separate degree decision."
+    },
+    "owl.202608.AI4277": {
+      "source_id": "owl.202608.AI4277",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=4277&subj_code_in=AI",
+      "edition": "2026-2027",
+      "locator": "Owl Express · AI 4277 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T09:43:55.528654+00:00",
+      "content_hash": "b83bed7fd4f48578cf8b3b6b6442bd168681e3a413c55ce52a7be2f3670b354f",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Owl Express lists the pair CS 3642 and CS 4267 at C for AI 4277. The catalog requires AI 3642 before AI 4277 and allows AI 4267 concurrently. Confirm both substitutions and their timing. A mixed CS and AI pair needs its own review."
+    },
+    "owl.202608.AI4732": {
+      "source_id": "owl.202608.AI4732",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=4732&subj_code_in=AI",
+      "edition": "2026-2027",
+      "locator": "Owl Express · AI 4732 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T09:44:18.648744+00:00",
+      "content_hash": "cbadb09ddf53142ac6687d3c68f175ca03b723cc55f2bfbbcb575e2d776b58e5",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Owl Express also lists CS 3642 with C for AI 4732. The 2026–27 course entry names AI 3642. Confirm permission to use the CS course for this registration. Its use for the AI concentration needs a separate degree decision."
+    },
+    "owl.202608.AI4742": {
+      "source_id": "owl.202608.AI4742",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=4742&subj_code_in=AI",
+      "edition": "2026-2027",
+      "locator": "Owl Express · AI 4742 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T09:44:41.774659+00:00",
+      "content_hash": "645b58b7690d72fcf497973cff8f8c445c7f45bdd88019c9cf452b97223b370d",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Owl Express also lists CS 3642 with C for AI 4742. The 2026–27 course entry names AI 3642. Confirm permission to use the CS course for this registration. Its use for the AI concentration needs a separate degree decision."
+    },
+    "owl.202608.CS4491": {
+      "source_id": "owl.202608.CS4491",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=4491&subj_code_in=CS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · CS 4491 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T09:47:46.836023+00:00",
+      "content_hash": "9ee5c4e80b3c9c83cd233f7d7692c0c62931a1285e82c91c0bfe86dd64b3b57a",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Owl Express lists CS 2301, CS 2302, CS 3150 or CS 3401 at C for CS 4491. The catalog sets prerequisites by topic. Confirm the exact topic requirements with the department before enrollment. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202608.CS4492": {
+      "source_id": "owl.202608.CS4492",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=4492&subj_code_in=CS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · CS 4492 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T09:48:09.972701+00:00",
+      "content_hash": "fb26a75cb767d1c11fbb19e078e6d48b7bf972926d21a42a9716ec330f4adab2",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "For CS 4492, Owl Express lists CS 4242, CS 4267 and CS 4732 at C and omits the catalog options AI 4267 and AI 4732. Ask the department to confirm the prerequisite when requesting research permission. This difference cannot establish equivalent degree credit."
+    },
+    "owl.202608.CSE3801": {
+      "source_id": "owl.202608.CSE3801",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=3801&subj_code_in=CSE",
+      "edition": "2026-2027",
+      "locator": "Owl Express · CSE 3801 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T08:29:31.544352+00:00",
+      "content_hash": "544e7b5dd757141f50e8779eb6648d39536a0d88590eb27bd2cb46e1dfb0647a",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 2 graded course routes and 2 credit hours. Timing follows the catalog."
+    },
+    "owl.202701.AI2000": {
+      "source_id": "owl.202701.AI2000",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=2000&subj_code_in=AI",
+      "edition": "2026-2027",
+      "locator": "Owl Express · AI 2000 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T09:48:44.662202+00:00",
+      "content_hash": "9cbdca2e9df52c1bd76ad2a537576e923471b3c936da1d0288fa7c81b5dbbe0f",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog."
+    },
+    "owl.202701.AI3642": {
+      "source_id": "owl.202701.AI3642",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=3642&subj_code_in=AI",
+      "edition": "2026-2027",
+      "locator": "Owl Express · AI 3642 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T09:49:30.872538+00:00",
+      "content_hash": "a098b327c305de90778969d1425ff9c72b96d7e5e6c83f1b7411df83a72e3184",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 2 graded course routes and 3 credit hours. Timing follows the catalog."
+    },
+    "owl.202701.AI4267": {
+      "source_id": "owl.202701.AI4267",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=4267&subj_code_in=AI",
+      "edition": "2026-2027",
+      "locator": "Owl Express · AI 4267 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T09:50:17.209270+00:00",
+      "content_hash": "02fe98f67c4afadaaaada63b737eaaae690034e3fdb6cc102b9f838542233286",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Owl Express also lists CS 3642 with C for AI 4267. The 2026–27 course entry names AI 3642. Confirm permission to use the CS course for this registration. Its use for the AI concentration needs a separate degree decision."
+    },
+    "owl.202701.AI4277": {
+      "source_id": "owl.202701.AI4277",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=4277&subj_code_in=AI",
+      "edition": "2026-2027",
+      "locator": "Owl Express · AI 4277 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T09:51:03.422954+00:00",
+      "content_hash": "abb63ee1ce5a577510076b54562597efe1f19895ff0af1baae44835188f26f3a",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Owl Express lists the pair CS 3642 and CS 4267 at C for AI 4277. The catalog requires AI 3642 before AI 4277 and allows AI 4267 concurrently. Confirm both substitutions and their timing. A mixed CS and AI pair needs its own review."
+    },
+    "owl.202701.AI4732": {
+      "source_id": "owl.202701.AI4732",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=4732&subj_code_in=AI",
+      "edition": "2026-2027",
+      "locator": "Owl Express · AI 4732 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T09:51:49.671326+00:00",
+      "content_hash": "1c5995b8e1eb8b24bb60ed087e93842e7bf728e7b96555154cb637d2de340904",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Owl Express also lists CS 3642 with C for AI 4732. The 2026–27 course entry names AI 3642. Confirm permission to use the CS course for this registration. Its use for the AI concentration needs a separate degree decision."
+    },
+    "owl.202701.AI4742": {
+      "source_id": "owl.202701.AI4742",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=4742&subj_code_in=AI",
+      "edition": "2026-2027",
+      "locator": "Owl Express · AI 4742 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T09:52:35.918113+00:00",
+      "content_hash": "bb2e93b5505c4b40c3fac4016d279fde3fa8102fdcec18bfefbd1a1dd2217a8d",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Owl Express also lists CS 3642 with C for AI 4742. The 2026–27 course entry names AI 3642. Confirm permission to use the CS course for this registration. Its use for the AI concentration needs a separate degree decision."
+    },
+    "owl.202701.CS4491": {
+      "source_id": "owl.202701.CS4491",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=4491&subj_code_in=CS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · CS 4491 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T09:44:07.081188+00:00",
+      "content_hash": "576278c996b6a4ae4a0bb6dc3700eb1a2a05d79d1ac72a975449483de057207d",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Owl Express lists CS 2301, CS 2302, CS 3150 or CS 3401 at C for CS 4491. The catalog sets prerequisites by topic. Confirm the exact topic requirements with the department before enrollment. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202701.CS4492": {
+      "source_id": "owl.202701.CS4492",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=4492&subj_code_in=CS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · CS 4492 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T09:44:53.355940+00:00",
+      "content_hash": "a4ce63c1f8591e0924cc32bcbabc944493f01b55877d35b3878a4c772929c18e",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "For CS 4492, Owl Express lists CS 4242, CS 4267 and CS 4732 at C and omits the catalog options AI 4267 and AI 4732. Ask the department to confirm the prerequisite when requesting research permission. This difference cannot establish equivalent degree credit."
+    },
+    "owl.202701.CSE3801": {
+      "source_id": "owl.202701.CSE3801",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=3801&subj_code_in=CSE",
+      "edition": "2026-2027",
+      "locator": "Owl Express · CSE 3801 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T09:45:39.598887+00:00",
+      "content_hash": "d6cf92bcc767cf3a482fc26aa3513f9f723ff91bd6050051b9b5b952289abca5",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 2 graded course routes and 2 credit hours. Timing follows the catalog."
+    },
+    "owl.202705.AI2000": {
+      "source_id": "owl.202705.AI2000",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=2000&subj_code_in=AI",
+      "edition": "2026-2027",
+      "locator": "Owl Express · AI 2000 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T09:49:07.757194+00:00",
+      "content_hash": "6d3df74b4484c8785c11516dbc9753e55c2b71e6e7b949d5f564708566ae06de",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog."
+    },
+    "owl.202705.AI3642": {
+      "source_id": "owl.202705.AI3642",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=3642&subj_code_in=AI",
+      "edition": "2026-2027",
+      "locator": "Owl Express · AI 3642 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T09:49:54.049398+00:00",
+      "content_hash": "ede6d4406709976a2fd7023d572ff3a288efeae23940b7ebba8178b779d7807c",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 2 graded course routes and 3 credit hours. Timing follows the catalog."
+    },
+    "owl.202705.AI4267": {
+      "source_id": "owl.202705.AI4267",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=4267&subj_code_in=AI",
+      "edition": "2026-2027",
+      "locator": "Owl Express · AI 4267 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T09:50:40.310076+00:00",
+      "content_hash": "b7896f62165e2283ac65f5e641dd5c404cfa99e48c512096061eeeba2908e0b7",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Owl Express also lists CS 3642 with C for AI 4267. The 2026–27 course entry names AI 3642. Confirm permission to use the CS course for this registration. Its use for the AI concentration needs a separate degree decision."
+    },
+    "owl.202705.AI4277": {
+      "source_id": "owl.202705.AI4277",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=4277&subj_code_in=AI",
+      "edition": "2026-2027",
+      "locator": "Owl Express · AI 4277 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T09:51:26.560414+00:00",
+      "content_hash": "bf86287f43f5f12bf04bbd614f2287c4a51a4485f97f6da311b56838204cabc0",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Owl Express lists the pair CS 3642 and CS 4267 at C for AI 4277. The catalog requires AI 3642 before AI 4277 and allows AI 4267 concurrently. Confirm both substitutions and their timing. A mixed CS and AI pair needs its own review."
+    },
+    "owl.202705.AI4732": {
+      "source_id": "owl.202705.AI4732",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=4732&subj_code_in=AI",
+      "edition": "2026-2027",
+      "locator": "Owl Express · AI 4732 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T09:52:12.818690+00:00",
+      "content_hash": "65377c051ee10821be4246668a47cd96db2db03f88612df0c87497029991298c",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Owl Express also lists CS 3642 with C for AI 4732. The 2026–27 course entry names AI 3642. Confirm permission to use the CS course for this registration. Its use for the AI concentration needs a separate degree decision."
+    },
+    "owl.202705.AI4742": {
+      "source_id": "owl.202705.AI4742",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=4742&subj_code_in=AI",
+      "edition": "2026-2027",
+      "locator": "Owl Express · AI 4742 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T09:52:59.124766+00:00",
+      "content_hash": "bc79577abd7e124c53f786f3869e136e9f68bc298ba2e386c3705bfc235fc261",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Owl Express also lists CS 3642 with C for AI 4742. The 2026–27 course entry names AI 3642. Confirm permission to use the CS course for this registration. Its use for the AI concentration needs a separate degree decision."
+    },
+    "owl.202705.CS4491": {
+      "source_id": "owl.202705.CS4491",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=4491&subj_code_in=CS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · CS 4491 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T09:44:30.223149+00:00",
+      "content_hash": "5d8a32eff350958fb0902ff343e42950732ca823a3eb2bc3ccd350324946be49",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Owl Express lists CS 2301, CS 2302, CS 3150 or CS 3401 at C for CS 4491. The catalog sets prerequisites by topic. Confirm the exact topic requirements with the department before enrollment. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202705.CS4492": {
+      "source_id": "owl.202705.CS4492",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=4492&subj_code_in=CS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · CS 4492 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T09:45:16.493243+00:00",
+      "content_hash": "95d2243b22afa5961372021b8bde3972f8605bc99b261dbbdb340451524bb277",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "For CS 4492, Owl Express lists CS 4242, CS 4267 and CS 4732 at C and omits the catalog options AI 4267 and AI 4732. Ask the department to confirm the prerequisite when requesting research permission. This difference cannot establish equivalent degree credit."
+    },
+    "owl.202705.CSE3801": {
+      "source_id": "owl.202705.CSE3801",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=3801&subj_code_in=CSE",
+      "edition": "2026-2027",
+      "locator": "Owl Express · CSE 3801 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T09:46:02.742879+00:00",
+      "content_hash": "e788c6389e3917538efd0b94ef82e4a49ac2c0949ea8ddc37afcc176076f4e0a",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 2 graded course routes and 2 credit hours. Timing follows the catalog."
     }
   },
   "courses": {
@@ -1822,7 +2173,15 @@
       },
       "coverage": "current",
       "source_id": "current.AI4267",
-      "locator": "AI 4267 / course detail"
+      "locator": "AI 4267 / course detail",
+      "semester_routes": {
+        "additional": [
+          [
+            "CS 3642"
+          ]
+        ],
+        "question": "Owl Express also lists CS 3642 with C for AI 4267. The 2026–27 course entry names AI 3642. Confirm permission to use the CS course for this registration. Its use for the AI concentration needs a separate degree decision."
+      }
     },
     "AI 4277": {
       "code": "AI 4277",
@@ -1844,7 +2203,16 @@
       },
       "coverage": "current",
       "source_id": "current.AI4277",
-      "locator": "AI 4277 / course detail"
+      "locator": "AI 4277 / course detail",
+      "semester_routes": {
+        "additional": [
+          [
+            "CS 3642",
+            "CS 4267"
+          ]
+        ],
+        "question": "Owl Express lists the pair CS 3642 and CS 4267 at C for AI 4277. The catalog requires AI 3642 before AI 4277 and allows AI 4267 concurrently. Confirm both substitutions and their timing. A mixed CS and AI pair needs its own review."
+      }
     },
     "AI 4732": {
       "code": "AI 4732",
@@ -1857,7 +2225,15 @@
       },
       "coverage": "current",
       "source_id": "current.AI4732",
-      "locator": "AI 4732 / course detail"
+      "locator": "AI 4732 / course detail",
+      "semester_routes": {
+        "additional": [
+          [
+            "CS 3642"
+          ]
+        ],
+        "question": "Owl Express also lists CS 3642 with C for AI 4732. The 2026–27 course entry names AI 3642. Confirm permission to use the CS course for this registration. Its use for the AI concentration needs a separate degree decision."
+      }
     },
     "AI 4742": {
       "code": "AI 4742",
@@ -1870,7 +2246,15 @@
       },
       "coverage": "current",
       "source_id": "current.AI4742",
-      "locator": "AI 4742 / course detail"
+      "locator": "AI 4742 / course detail",
+      "semester_routes": {
+        "additional": [
+          [
+            "CS 3642"
+          ]
+        ],
+        "question": "Owl Express also lists CS 3642 with C for AI 4742. The 2026–27 course entry names AI 3642. Confirm permission to use the CS course for this registration. Its use for the AI concentration needs a separate degree decision."
+      }
     },
     "AMST 1102": {
       "code": "AMST 1102",
@@ -8484,7 +8868,24 @@
       "source_id": "current.CS4491",
       "locator": "CS 4491 / course detail",
       "permission": true,
-      "topic_specific": true
+      "topic_specific": true,
+      "semester_routes": {
+        "additional": [
+          [
+            "CS 2301"
+          ],
+          [
+            "CS 2302"
+          ],
+          [
+            "CS 3150"
+          ],
+          [
+            "CS 3401"
+          ]
+        ],
+        "question": "Owl Express lists CS 2301, CS 2302, CS 3150 or CS 3401 at C for CS 4491. The catalog sets prerequisites by topic. Confirm the exact topic requirements with the department before enrollment."
+      }
     },
     "CS 4492": {
       "code": "CS 4492",
@@ -8580,7 +8981,29 @@
       "coverage": "current",
       "source_id": "current.CS4492",
       "locator": "CS 4492 / course detail",
-      "permission": true
+      "permission": true,
+      "semester_routes": {
+        "additional": [
+          [
+            "CS 4242"
+          ],
+          [
+            "CS 4267"
+          ],
+          [
+            "CS 4732"
+          ]
+        ],
+        "omitted": [
+          [
+            "AI 4267"
+          ],
+          [
+            "AI 4732"
+          ]
+        ],
+        "question": "For CS 4492, Owl Express lists CS 4242, CS 4267 and CS 4732 at C and omits the catalog options AI 4267 and AI 4732. Ask the department to confirm the prerequisite when requesting research permission. This difference cannot establish equivalent degree credit."
+      }
     },
     "CS 4493": {
       "code": "CS 4493",
@@ -18742,7 +19165,15 @@
       },
       "coverage": "current",
       "source_id": "current.MATH2345",
-      "locator": "MATH 2345 / course detail"
+      "locator": "MATH 2345 / course detail",
+      "semester_routes": {
+        "additional": [
+          [
+            "MATH 1112"
+          ]
+        ],
+        "question": "Owl Express lists MATH 1112 at C for MATH 2345 in 2026–27. The course catalog lists MATH 1113, 1190 or 1179. Ask Mathematics to confirm the prerequisite for your term. Record any approval for MATH 2345 separately from degree credit."
+      }
     },
     "MATH 2390": {
       "code": "MATH 2390",
@@ -23180,7 +23611,22 @@
       },
       "coverage": "current",
       "source_id": "current.SWE3313",
-      "locator": "SWE 3313 / course detail"
+      "locator": "SWE 3313 / course detail",
+      "semester_routes": {
+        "additional": [
+          [
+            "CSE 1302"
+          ],
+          [
+            "IT 1324"
+          ],
+          [
+            "IT 1323",
+            "IT 1323L"
+          ]
+        ],
+        "question": "Owl Express lists CSE 1302, IT 1324 or both IT 1323 and IT 1323L at C for SWE 3313. Its catalog entry requires CSE 1322 and CSE 1322L. Ask CCSE which route applies. Enter a confirmed prerequisite substitution for SWE 3313 separately from degree credit."
+      }
     },
     "SWE 3623": {
       "code": "SWE 3623",
@@ -24222,5 +24668,5 @@
       "locator": "WRIT 4130 / PDF p. 1577"
     }
   },
-  "version": "87e62b8c1d7881ec"
+  "version": "2b0464b3725b02c8"
 }

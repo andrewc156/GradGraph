@@ -12,10 +12,7 @@ from pydantic import Field, model_validator
 from .advising import (
     CCSE,
     CCSE_BYPASS,
-    discrete_question,
     eligible_codes,
-    registration_leads,
-    swe_question,
     trigonometry_question,
 )
 from .catalog import CURRENT, DATA, Course, Source, policy_sources
@@ -130,7 +127,29 @@ class GpaMinimum(Model):
         return f"Minimum {kind} GPA of {self.hundredths / 100:.2f} before this term"
 
 
+class SemesterRoutes(Model):
+    """C-or-better alternatives unique to one publication. Never an enrollment waiver."""
+
+    additional: list[list[CourseCode]] = Field(min_length=1)
+    omitted: list[list[CourseCode]] = Field(default_factory=list)
+    question: str = Field(min_length=1, max_length=600)
+
+    @model_validator(mode="after")
+    def groups(self) -> Self:
+        seen = set()
+        for group in [*self.additional, *self.omitted]:
+            key = frozenset(group)
+            if not group or len(key) != len(group) or key in seen:
+                raise ValueError("List each nonempty grade group once")
+            seen.add(key)
+        return self
+
+    def relevant(self, codes: set[str]) -> bool:
+        return any(set(group) <= codes for group in self.additional)
+
+
 class Registration(Course):
+    semester_routes: SemesterRoutes | None = Field(default=None, exclude_if=lambda v: v is None)
     id: Identifier
     rule: Predicate
     source_id: Identifier
@@ -647,10 +666,11 @@ def enrollment_check(
     )
     if semester := book.semester_source(course, semester_term):
         supplemental.append(semester)
-    if proof.unmet:
-        question = {"SWE 3313": swe_question, "MATH 2345": discrete_question}.get(course)
-        if question and (note := question(eligible_codes(before))):
-            notes.append(note)
+    if review := entry.semester_routes:
+        required = {m.required for m in proof.matches}
+        missing = any(set(group) <= required for group in review.omitted)
+        if missing or (proof.unmet and review.relevant(eligible_codes(before))):
+            notes.append(review.question)
     if course.split()[0] in CCSE:
         bypass = False
         if (
@@ -705,21 +725,31 @@ def enrollment_check(
 
 
 def registration_questions(
-    rows: list[Attempt], approvals: list[Approval], terms: list[str]
+    rows: list[Attempt],
+    approvals: list[Approval],
+    terms: list[str],
+    *,
+    targets: set[str] | None = None,
 ) -> list[str]:
-    """Keep a conflict visible for every term where the alternate route still needs review."""
-    leads = registration_leads(rows)
-    if not any(a.kind == "prerequisite" for a in approvals):
-        return list(leads.values())
-
-    def resolved(course: str, term: str) -> bool:
-        evidence = enrollment_check(course, term, rows, approvals)
+    """Only raise course-specific registration conflicts that can affect the chosen pathway."""
+    codes = eligible_codes(rows)
+    if not codes:
+        return []
+    chosen = targets if targets is not None else {"SWE 3313", "MATH 2345", "CSE 1322"}
+    questions = []
+    for course in sorted(chosen - codes):
+        entry = rulebook().courses.get(course)
+        if not entry:
+            continue
         if course == "CSE 1322":
-            return any(m.required.startswith("MATH ") for m in evidence.matches)
-        return evidence.qualified
-
-    return [
-        question
-        for course, question in leads.items()
-        if any(not resolved(course, term) for term in terms)
-    ]
+            question = trigonometry_question(codes)
+        elif (review := entry.semester_routes) and review.relevant(codes):
+            question = review.question
+        else:
+            continue
+        if question and any(
+            question in enrollment_check(course, term, rows, approvals, entry).notes
+            for term in terms
+        ):
+            questions.append(question)
+    return questions

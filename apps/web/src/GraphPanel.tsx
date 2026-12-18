@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { GitBranch, ExternalLink } from "lucide-react";
-import { RegistrationProof } from "./RegistrationProof";
+import { RegistrationProof, RegistrationSources } from "./RegistrationProof";
 import { DependencyGraph } from "./DependencyGraph";
 import { DeltaFacts } from "./Alternatives";
 import { useApi } from "./client";
@@ -46,6 +46,7 @@ export function GraphPanel({
     { inputs, target, term },
   );
   const result = last?.value;
+  const assessment = result?.action === "why_not" ? result.enrollment : null;
   async function run(
     action: Schema["ExplainRequest"]["action"],
     testTerm = term,
@@ -185,12 +186,15 @@ export function GraphPanel({
           )}
           {result.action === "why_not" && (
             <>
-              <p>{result.enrollment?.condition}</p>
-              {result.enrollment && (
-                <RegistrationProof
-                  proof={result.enrollment}
-                  record={inputs.record}
-                />
+              <p>{assessment?.condition}</p>
+              {assessment && (
+                <>
+                  <RegistrationProof
+                    proof={assessment}
+                    record={inputs.record}
+                  />
+                  <RegistrationSources proof={assessment} />
+                </>
               )}
               <p>{result.offering?.detail}</p>
             </>
@@ -237,7 +241,7 @@ export function GraphPanel({
         }}
         chain={aligned ? (result?.chain ?? []) : []}
       />
-      {entry && source && (
+      {entry && source && !assessment?.source && (
         <p>
           <a
             target="_blank"

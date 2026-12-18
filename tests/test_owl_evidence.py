@@ -114,7 +114,7 @@ def test_replay_requires_the_same_bytes_and_exact_source(tmp_path):
 
 def test_each_control_has_an_individual_dated_source():
     book = rulebook()
-    assert len(set(cases())) == 66
+    assert len(set(cases())) == 93
     for code, course in cases():
         key, url = locator(code, course)
         src = book.sources[key]
@@ -153,7 +153,11 @@ def prior(code, grade="C", origin="KSU"):
         id=code.replace(" ", ""),
         course=code,
         term="Fall 2026",
-        credits=1 if code.endswith("L") else 3,
+        credits=1
+        if code.endswith("L")
+        else 4
+        if code in {"MATH 1179", "MATH 1190", "MATH 2202"}
+        else 3,
         grade=grade,
         origin=origin,
         accepted=True,
@@ -243,18 +247,21 @@ def test_discrete_math_keeps_a_conflicting_semester_route_scoped_to_registration
 
 
 def test_only_a_qualifying_additional_route_needs_a_discrete_math_ruling():
-    from packages.planner.advising import registration_leads
+    from packages.planner.enrollment import registration_questions
 
     trig = prior("MATH 1112")
 
     def questions(*rows):
-        return registration_leads(rows).get("MATH 2345")
+        return registration_questions(list(rows), [], ["Spring 2027"], targets={"MATH 2345"})
 
     assert questions(trig)
     assert not questions(prior("MATH 1112", "D"))
     for code in ("MATH 1113", "MATH 1179", "MATH 1190", "MATH 2345"):
         assert not questions(trig, prior(code))
     assert questions(trig, prior("MATH 2202"))
+    partial = prior("MATH 1179").model_copy(update={"credits": 3})
+    assert questions(trig, partial)
+    assert not enrollment_check("MATH 2345", "Spring 2027", [partial], []).qualified
     proof = enrollment_check("MATH 2345", "Spring 2027", [trig, prior("MATH 1113")], [])
     assert proof.qualified and not any("MATH 1112" in note for note in proof.notes)
 
@@ -372,3 +379,132 @@ def test_cryptography_control_refuses_a_missing_or_changed_campus_restriction():
     ]:
         with pytest.raises(ValueError):
             verify(damaged, entry, "Spring 2027")
+
+
+@pytest.mark.parametrize("target", ["AI 4267", "AI 4732", "AI 4742"])
+@pytest.mark.parametrize("term", ["Spring 2027", "Summer 2027", "Fall 2031"])
+def test_an_owl_express_alternative_for_ai_is_not_an_automatic_prefix_change(target, term):
+    rows = [prior("CS 3642")]
+    review = enrollment_check(target, term, rows, [])
+    assert not review.qualified
+    assert any("CS 3642" in n and target in n and "degree" in n for n in review.notes)
+    if term != "Fall 2031":
+        assert any(
+            s.review_state == "conflict" and "CS 3642" in s.finding for s in review.supplemental
+        )
+    decision = Approval(
+        kind="prerequisite",
+        rule=target,
+        courses=["CS 3642"],
+        substitutes_for=["AI 3642"],
+        status="documented",
+        evidence="Synthetic registration ruling",
+    )
+    admitted = enrollment_check(target, term, rows, [decision])
+    assert admitted.qualified and admitted.used == ["CS 3642"]
+    assert not any("Owl Express" in note for note in admitted.notes)
+    other = "AI 4267" if target != "AI 4267" else "AI 4732"
+    assert not enrollment_check(other, term, rows, [decision]).qualified
+    assert not any(
+        "Owl Express" in note
+        for note in enrollment_check(target, term, [prior("CS 3642", "D")], []).notes
+    )
+
+
+def test_ai_concentration_separates_three_registration_questions_from_the_degree():
+    from packages.planner.audit import AuditRequest, audit
+
+    req = AuditRequest(attempts=[prior("CS 3642")], branch="ai", as_of="Fall 2026")
+    view = audit(req).posted
+
+    def questions(a):
+        return {
+            key
+            for key in ["AI 4267", "AI 4732", "AI 4742", "AI 4277"]
+            if any(key in q and "Owl Express" in q for q in a.review)
+        }
+
+    assert questions(view) == {"AI 4267", "AI 4732", "AI 4742"}
+    req.approvals = [
+        Approval(
+            kind="prerequisite",
+            rule="AI 4267",
+            courses=["CS 3642"],
+            substitutes_for=["AI 3642"],
+            status="documented",
+            evidence="Synthetic registration ruling",
+        )
+    ]
+    updated = audit(req).posted
+    assert questions(updated) == {"AI 4732", "AI 4742"}
+    ai = next(p for p in updated.progress if p.rule.courses == ["AI 3642"])
+    assert ai.state == "review" and ai.applied == 0
+    req.branch = "general"
+    assert not questions(audit(req).posted)
+
+
+def test_deep_learning_has_two_whole_pairs_with_no_unconfirmed_cross_product():
+    entry = rulebook().courses["AI 4277"]
+    left = mark("CS 3642") + " and " + mark("CS 4267")
+    right = mark("AI 3642") + " and " + mark("AI 4267")
+    term = "Spring 2027"
+    assert verify(html(entry.code, f"({left}) or ({right})"), entry, term) == (2, False)
+    mixed = f"({mark('CS 3642')} or {mark('AI 3642')}) and ({mark('CS 4267')} or {mark('AI 4267')})"
+    with pytest.raises(ValueError, match="group"):
+        verify(html(entry.code, mixed), entry, term)
+    for a, b, warn in [
+        ("CS 3642", "CS 4267", True),
+        ("CS 3642", "AI 4267", False),
+        ("AI 3642", "CS 4267", False),
+    ]:
+        result = enrollment_check(entry.code, term, [prior(a), prior(b)], [])
+        assert not result.qualified
+        assert any("Owl Express" in q for q in result.notes) == warn
+    assert enrollment_check(
+        entry.code, term, [prior("AI 3642"), prior("AI 4267").model_copy(update={"term": term})], []
+    ).qualified
+
+
+def test_research_still_requires_clearance_and_distinguishes_old_cs_from_new_ai():
+    decision = Approval(
+        kind="permission",
+        courses=["CS 4492"],
+        status="documented",
+        evidence="Synthetic research permission",
+    )
+    term = "Spring 2027"
+
+    def check(c, approvals):
+        return enrollment_check("CS 4492", term, [prior(c)], approvals)
+
+    for course in ("AI 4267", "AI 4732"):
+        assert not check(course, []).qualified
+        result = check(course, [decision])
+        assert result.qualified and any("Owl Express" in n and "CS 4242" in n for n in result.notes)
+    for course in ("CS 4267", "CS 4732", "CS 4242"):
+        result = check(course, [decision])
+        assert not result.qualified and any(
+            "Owl Express" in n and course in n for n in result.notes
+        )
+    common = check("CS 4412", [decision])
+    assert common.qualified and not any("Owl Express" in n for n in common.notes)
+
+
+def test_topic_course_cannot_be_entered_with_the_old_semester_codes_alone():
+    entry = rulebook().courses["CS 4491"]
+    result = enrollment_check(entry.code, "Spring 2027", [prior("CS 2301")], [], topic="Synthetic")
+    assert not result.qualified
+    assert any("Owl Express" in n and "topic" in n for n in result.notes)
+
+
+def test_registration_conflicts_need_distinct_nonempty_groups_and_a_review_question():
+    from packages.planner.enrollment import SemesterRoutes
+
+    for alternatives, omitted in [
+        ([[]], []),
+        ([["CS 4267", "CS 4267"]], []),
+        ([["CS 3642", "CS 4267"], ["CS 4267", "CS 3642"]], []),
+        ([["CS 4267"]], [["CS 4267"]]),
+    ]:
+        with pytest.raises(ValueError):
+            SemesterRoutes(additional=alternatives, omitted=omitted, question="Review this route.")

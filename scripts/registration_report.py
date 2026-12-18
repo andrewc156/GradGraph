@@ -15,20 +15,36 @@ OUTPUT = ROOT / "docs" / "registration.md"
 
 
 def semester_review(book):
-    by_term = {}
+    by_course = {}
+    terms = []
     for code, course in cases():
         key, url = locator(code, course)
         term = term_for(code)
         source = book.semester_source(course, term)
         if not source or source.source_id != key or source.url != url:
             raise ValueError(f"Check the registration evidence for {course} in {term}")
-        by_term.setdefault(term, []).append(f"[{course}]({url})")
+        if term not in terms:
+            terms.append(term)
+        by_course.setdefault(course, {})[term] = f"[{source.review_state}]({url})"
+    semester_total = sum(len(v) for v in by_course.values())
+    for code, entry in book.courses.items():
+        if entry.semester_routes or entry.campus_restriction:
+            for term in ("Fall 2026", "Spring 2027", "Summer 2027"):
+                source = book.semester_source(code, term)
+                if (
+                    term not in by_course.get(code, {})
+                    or not source
+                    or (entry.semester_routes and source.review_state != "conflict")
+                ):
+                    raise ValueError(
+                        f"Missing reviewed registration difference for {code} in {term}"
+                    )
     return [
         "## Registration in a specific semester",
         "",
         (
             "The [semester checks](../tests/test_owl_evidence.py) cover "
-            f"{sum(len(links) for links in by_term.values())} public Owl Express entries. "
+            f"{semester_total} public Owl Express entries. "
             "For CSE 1322 and its lab, the first programming pair needed B in 2025–26 and C in 2026–27. "
             "CS 3305, CS 3410 and CS 3503 show the same change for the second pair. "
             "MTRE 2710 and CPE 3000 still need B for the alternate CS 3305 route. "
@@ -50,6 +66,14 @@ def semester_review(book):
         ),
         "",
         (
+            "For AI 4267, 4732 and 4742 the catalog requires AI 3642. Owl Express also displays CS 3642. "
+            "For AI 4277 the semester list adds CS 3642 and CS 4267 as one group. It does not support a mixed pair. "
+            "A registration ruling cannot replace a requirement for the AI concentration. "
+            "For CS 4492, ask about CS 4242, CS 4267 and CS 4732 or the catalog's AI 4267 and AI 4732 options. "
+            "Research still requires department permission. CS 4491 prerequisites depend on the actual topic."
+        ),
+        "",
+        (
             "Under the [Registrar's campus rule](https://campus.kennesaw.edu/current-students/registrar/registration/registration-errors.php), "
             "students registered as Online Learners can take only fully online sections. "
             "Select that official status in **Offerings and solver**. A preferred format alone cannot change it. "
@@ -65,9 +89,14 @@ def semester_review(book):
             "[Replay the saved pages](import.md#check-a-semester-in-owl-express) to verify the named grade groups."
         ),
         "",
-        "| Semester | Course pages |",
-        "|---|---|",
-        *(f"| {term} | {', '.join(links)} |" for term, links in by_term.items()),
+        "Each link opens the semester record. A dash means no comparison here. A partial check excludes an unexplained condition. A conflict needs the confirmation described above.",
+        "",
+        "| Course | " + " | ".join(terms) + " |",
+        "|---|" + "---|" * len(terms),
+        *(
+            f"| {course} | " + " | ".join(links.get(term, "—") for term in terms) + " |"
+            for course, links in sorted(by_course.items())
+        ),
         "",
     ]
 
@@ -278,6 +307,8 @@ def report() -> str:
             )
         if entry.note:
             condition += ". " + entry.note
+        if entry.semester_routes:
+            condition = condition.rstrip(".") + ". " + entry.semester_routes.question
         extra = "".join(
             f" · [{book.sources[key].locator}]({book.sources[key].url})"
             for key in entry.supplemental

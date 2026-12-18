@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import { readFile } from "node:fs/promises";
+import degree from "../../../fixtures/degree.json" with { type: "json" };
 import current from "../../../fixtures/current.json" with { type: "json" };
 
 async function demo(page: Page) {
@@ -574,13 +575,11 @@ test("official registration status changes a reserved section without changing t
   };
   await page.goto("/");
   await page.getByRole("button", { name: "Open plan", exact: true }).click();
-  await page
-    .getByLabel("Import plan JSON")
-    .setInputFiles({
-      name: "campus.json",
-      mimeType: "application/json",
-      buffer: Buffer.from(JSON.stringify(data)),
-    });
+  await page.getByLabel("Import plan JSON").setInputFiles({
+    name: "campus.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(data)),
+  });
   page.once("dialog", (d) => d.accept());
   await page.getByRole("button", { name: "Check and open plan" }).click();
   await expect(page.getByText("117 / 120 applied")).toBeVisible();
@@ -615,4 +614,63 @@ test("official registration status changes a reserved section without changing t
     "online_learner",
   );
   expect(saved.result.audit.applied).toBe(120);
+});
+
+test("grade and term evidence distinguish an older AI prerequisite from a degree substitution", async ({
+  page,
+}) => {
+  const record = {
+    ...degree.record,
+    attempts: [
+      ...degree.record.attempts,
+      {
+        id: "older-ai",
+        course: "CS 3642",
+        term: "Fall 2025",
+        grade: "C",
+        credits: 3,
+      },
+    ],
+  };
+  const file = {
+    format: "gradgraph.plan",
+    revision: 1,
+    timeline: {},
+    inputs: { ...degree, record },
+  };
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open plan", exact: true }).click();
+  await page.getByLabel("Import plan JSON").setInputFiles({
+    name: "older-ai.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(file)),
+  });
+  page.once("dialog", (d) => d.accept());
+  await page.getByRole("button", { name: "Check and open plan" }).click();
+  await page.getByRole("button", { name: "Graph", exact: true }).click();
+  await page.getByLabel("Course to inspect").selectOption("AI 4267");
+  const term = page.getByLabel("Term to test");
+  const check = page.getByRole("button", { name: "Check eligibility" });
+  const answer = page.locator(".measured");
+  await term.selectOption("Spring 2027");
+  await check.click();
+  await expect(answer).toContainText("Owl Express also lists CS 3642");
+  await expect(answer).toContainText("separate degree decision");
+  await expect(answer.locator("li")).toContainText([/AI 3642/]);
+  await expect(
+    answer.getByRole("link", { name: /AI 4267.*course detail/ }),
+  ).toHaveAttribute("href", /catalog.kennesaw.edu/);
+  await expect(
+    answer.getByRole("link", { name: /Owl Express/ }),
+  ).toHaveAttribute(
+    "href",
+    /cat_term_in=202701&crse_numb_in=4267&subj_code_in=AI$/,
+  );
+  await term.selectOption("Fall 2027");
+  await expect(answer).toHaveCount(0);
+  await check.click();
+  await expect(answer).toContainText("CS 3642");
+  await expect(answer.getByRole("link", { name: /Owl Express/ })).toHaveCount(
+    0,
+  );
 });

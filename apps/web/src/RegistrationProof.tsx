@@ -1,3 +1,4 @@
+import { ExternalLink } from "lucide-react";
 import { timingLabel } from "./graphModel";
 import type { Profile, Schema } from "./profile";
 
@@ -41,5 +42,43 @@ export function RegistrationProof({
         </li>
       ))}
     </ul>
+  );
+}
+
+export function RegistrationSources({ proof }: { proof: Schema["Evidence"] }) {
+  return (
+    <>
+      {proof.notes.map((note) => (
+        <p className="notice" key={note}>
+          {note}
+        </p>
+      ))}
+      <small>
+        {proof.rule_id} · {proof.coverage.replaceAll("_", " ")}
+      </small>
+      {proof.source && (
+        <p>
+          <a href={proof.source.url} target="_blank" rel="noreferrer">
+            {proof.source.edition} catalog · {proof.source.locator}{" "}
+            <ExternalLink size={14} />
+          </a>
+        </p>
+      )}
+      {proof.supplemental?.map((source) => (
+        <p key={source.source_id}>
+          <a href={source.url} target="_blank" rel="noreferrer">
+            {source.locator} <ExternalLink size={14} />
+          </a>
+          {source.source_id.startsWith("owl.") &&
+            !proof.notes.includes(source.finding) && (
+              <small>
+                {source.review_state === "conflict"
+                  ? "The semester listing differs from the catalog. Check the course codes with KSU."
+                  : source.finding}
+              </small>
+            )}
+        </p>
+      ))}
+    </>
   );
 }

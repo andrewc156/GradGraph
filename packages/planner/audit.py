@@ -86,7 +86,10 @@ def recognized(req: AuditRequest, edition: Edition):
     issues.extend(science_review(rows, edition))
     next_term = max(term_number(FIRST_TERM), term_number(req.as_of) + 1)
     if next_term <= term_number("Fall 2099"):
-        issues.extend(registration_questions(rows, req.approvals, [term_at(next_term)]))
+        targets = {r.courses[0] for r in edition.requirements(req.branch) if r.operator == "course"}
+        issues.extend(
+            registration_questions(rows, req.approvals, [term_at(next_term)], targets=targets)
+        )
     earned_codes = {a.course for a in rows}
     issues.extend(note for code, note in edition.cautions.items() if code in earned_codes)
     for ex in req.approvals:

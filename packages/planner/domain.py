@@ -110,7 +110,10 @@ def domain(request: PlanRequest) -> Domain:
     if not known:
         limits.append(FORECAST_NOTICE)
     gaps = [message for row in earned if (message := credit_issue(row, degree))]
-    gaps.extend(registration_questions(earned, req.approvals, prefs.calendar))
+    targets = {r.courses[0] for r in rules if r.operator == "course"}
+    gaps.extend(
+        registration_questions(earned, req.approvals, prefs.calendar, targets=targets | explicit)
+    )
     resident = [row for row in earned if row.instruction]
     majors = [r for r in rules if r.group in {"major", "electives"}]
     major_potential = sum(

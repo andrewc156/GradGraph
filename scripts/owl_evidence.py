@@ -13,13 +13,22 @@ from packages.planner.catalog import Source
 from packages.planner.enrollment import Registration, rulebook
 from packages.planner.records import academic_year
 from packages.planner.semester import locator, term_for
-from scripts.registration_evidence import Routes, expression, modeled, one
+from scripts.registration_evidence import Routes, expression, modeled
 
 # Limit the controls to the six published semesters reviewed. Historical rows
 # are checks on the change in grade floors, never a historical rule engine.
 PROGRAMMING = ("CSE 1322", "CSE 1322L", "CS 3305", "CS 3410", "CS 3503", "SWE 3313")
 CURRENT_CASES = (
     *PROGRAMMING,
+    "AI 2000",
+    "AI 3642",
+    "AI 4267",
+    "AI 4277",
+    "AI 4732",
+    "AI 4742",
+    "CS 4491",
+    "CS 4492",
+    "CSE 3801",
     "CSE 1321",
     "CSE 1321L",
     "CS 3502",
@@ -34,11 +43,6 @@ CURRENT_CASES = (
 CODES = ("202508", "202601", "202605", "202608", "202701", "202705")
 NAME = re.compile(
     r"Undergraduate Semester level ([A-Z]{2,6} [1-4]\d{3}[A-Z]?) Minimum Grade of ([BC])\b"
-)
-SWE_EXTRA = (
-    one("course/C/CSE 1302")
-    | one("course/C/IT 1324")
-    | one("course/C/IT 1323", "course/C/IT 1323L")
 )
 
 
@@ -70,10 +74,20 @@ def expected(entry: Registration, term: str) -> Routes:
             grade = "B"
         return f"course/{grade}/{course}"
 
-    groups = frozenset(frozenset(floor(x) for x in group) for group in modeled(entry.rule))
-    if entry.code == "MATH 2345":
-        return groups | one("course/C/MATH 1112")
-    return groups | SWE_EXTRA if entry.code == "SWE 3313" else groups
+    groups = frozenset(
+        frozenset(floor(x) for x in group if x != "permission") for group in modeled(entry.rule)
+    )
+    if review := entry.semester_routes:
+
+        def alternatives(routes: list[list[str]]) -> Routes:
+            return frozenset(frozenset(f"course/C/{code}" for code in path) for path in routes)
+
+        extra = alternatives(review.additional)
+        removed = alternatives(review.omitted)
+        if not removed <= groups or groups & extra:
+            raise ValueError(f"Review the catalog and semester routes for {entry.code}")
+        groups = (groups - removed - {frozenset()}) | extra
+    return groups
 
 
 def credit_values(label: str) -> list[int]:
@@ -177,6 +191,9 @@ def inspect(folder: Path, code: str, entry: Registration) -> tuple[Source, int]:
             "Owl Express also permits MATH 1112 at C. The 2026–27 catalog lists MATH 1113, "
             "1190 or 1179. Confirm the additional route with Mathematics."
         )
+    elif entry.semester_routes:
+        state = "conflict"
+        finding = entry.semester_routes.question
     elif entry.code in PROGRAMMING:
         grade = "B" if academic_year(term) == 2025 else "C"
         pair = (

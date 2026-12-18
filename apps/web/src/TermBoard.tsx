@@ -5,12 +5,11 @@ import {
   CalendarCheck,
   ChevronRight,
   Clock3,
-  ExternalLink,
   Pin,
   X,
 } from "lucide-react";
 import { plannedAttempts } from "./gpaModel";
-import { RegistrationProof } from "./RegistrationProof";
+import { RegistrationProof, RegistrationSources } from "./RegistrationProof";
 import { Requirement, requirementGroups } from "./Audit";
 import {
   activeTerms,
@@ -110,27 +109,7 @@ function Detail({
         {proof.condition.endsWith(".") ? "" : "."}
       </p>
       <RegistrationProof proof={proof} record={inputs.record} />
-      <small>
-        {proof.rule_id} · {proof.coverage.replaceAll("_", " ")}
-      </small>
-      {proof.source && (
-        <p>
-          <a href={proof.source.url} target="_blank" rel="noreferrer">
-            {proof.source.edition} catalog · {proof.source.locator}{" "}
-            <ExternalLink size={14} />
-          </a>
-        </p>
-      )}
-      {proof.supplemental?.map((source) => (
-        <p key={source.source_id}>
-          <a href={source.url} target="_blank" rel="noreferrer">
-            {source.locator} <ExternalLink size={14} />
-          </a>
-          {source.source_id.startsWith("owl.") && (
-            <small>{source.finding}</small>
-          )}
-        </p>
-      ))}
+      <RegistrationSources proof={proof} />
       {select && (
         <button
           className="line-btn"
@@ -166,7 +145,7 @@ function Detail({
         </small>
       )}
       {item.warnings
-        .filter((x) => x !== item.offering.detail)
+        .filter((x) => x !== item.offering.detail && !proof.notes.includes(x))
         .map((w) => (
           <p className="notice" key={w}>
             {w}

@@ -1694,6 +1694,7 @@ export interface components {
             detail_url?: string | null;
             /** Listed Title */
             listed_title?: string | null;
+            semester_routes?: components["schemas"]["SemesterRoutes"] | null;
             /** Id */
             id: string;
             rule: components["schemas"]["Predicate"];
@@ -1975,6 +1976,18 @@ export interface components {
              * @default false
              */
             synthetic: boolean;
+        };
+        /**
+         * SemesterRoutes
+         * @description C-or-better alternatives unique to one publication. Never an enrollment waiver.
+         */
+        SemesterRoutes: {
+            /** Additional */
+            additional: string[][];
+            /** Omitted */
+            omitted?: string[][];
+            /** Question */
+            question: string;
         };
         /** SolveVersion */
         SolveVersion: {
