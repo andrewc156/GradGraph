@@ -558,6 +558,32 @@
       "effective_until": "Summer 2019",
       "review_state": "conflict",
       "finding": "The online core uses CHIN 1002 and permits Hebrew sections of FL 1002. PDF page 100 lists both CHNS 1002 and HEBR 1002. Only the Chinese prefix change has a council decision here."
+    },
+    {
+      "source_id": "live.grading.2018-2019",
+      "edition": "2018-2019",
+      "locator": "Grading System / final grades and quality points",
+      "retrieved_at": "2026-12-18T21:02:31.568532+00:00",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=38&navoid=3018",
+      "content_hash": "18a07f83fcfae3bb8cd415ceec55b7610abd9f1b81429028bf3d4c186fac6b8a",
+      "format": "rendered text",
+      "effective_from": "Fall 2018",
+      "effective_until": "Summer 2019",
+      "review_state": "checked",
+      "finding": "The article assigns A through D four through one quality points per hour. D is passing and F earns zero points."
+    },
+    {
+      "source_id": "live.graduation.2018-2019",
+      "edition": "2018-2019",
+      "locator": "Graduation Requirements / ENGL 1101 and 1102, The Campus Writing Requirement",
+      "retrieved_at": "2026-12-18T21:00:27.027990+00:00",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=38&navoid=3020",
+      "content_hash": "71dd3cc22c2b3aa3334c36158351ac7a5ba444c6c2192b2e5d714d56499e9ed0",
+      "format": "rendered text",
+      "effective_from": "Fall 2018",
+      "effective_until": "Summer 2019",
+      "review_state": "checked",
+      "finding": "ENGL 1101 and ENGL 1102 require C. The major C minimum also covers lower division major requirements."
     }
   ],
   "notes": [

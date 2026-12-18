@@ -498,6 +498,32 @@
       "effective_until": "Summer 2020",
       "review_state": "checked",
       "finding": "Verified the undergraduate policy index and graduation section for this edition. Grade thresholds have separate sources."
+    },
+    {
+      "source_id": "live.grading.2019-2020",
+      "edition": "2019-2020",
+      "locator": "Grading System / final grades and quality points",
+      "retrieved_at": "2026-12-18T20:58:23.363204+00:00",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=44&navoid=3167",
+      "content_hash": "109e50f73faa96a6780041b9a6d46dc1c52c3ddb3f0595d925d0e724827fdc5c",
+      "format": "rendered text",
+      "effective_from": "Fall 2019",
+      "effective_until": "Summer 2020",
+      "review_state": "checked",
+      "finding": "The article assigns A through D four through one quality points per hour. D is passing and F earns zero points."
+    },
+    {
+      "source_id": "live.graduation.2019-2020",
+      "edition": "2019-2020",
+      "locator": "Graduation Requirements / ENGL 1101 and 1102, The Campus Writing Requirement",
+      "retrieved_at": "2026-12-18T20:52:48.473392+00:00",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=44&navoid=3169",
+      "content_hash": "cedbfc8e252858a3c24e9cc2ef8087e44b9582d02219c597ddf8f054bafd1234",
+      "format": "rendered text",
+      "effective_from": "Fall 2019",
+      "effective_until": "Summer 2020",
+      "review_state": "checked",
+      "finding": "ENGL 1101 and ENGL 1102 require C. The major C minimum also covers lower division major requirements."
     }
   ],
   "notes": [

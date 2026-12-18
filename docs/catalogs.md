@@ -1,6 +1,6 @@
 # BSCS catalog coverage
 
-The degree and general education entries were checked separately in each reviewed edition. Each edition has a separate check of the online BSCS, general education and policy index. The archived undergraduate PDFs provide a second publication for 2017–18 through 2024–25. The notes below explain how the audit handles differences between publications. Each revision has a content digest and source ledger in its [source file](../data/sources/editions). A catalog on record stays visible even if attendance appears inconsistent.
+Each edition has five [separately checked publications](../tests/test_publication_evidence.py) covering the online BSCS, general education, policy index, grading scale and graduation requirements. The undergraduate PDFs provide a second publication for 2017–18 through 2024–25 and 2026–27. The notes below explain how the audit handles differences between publications. Each revision has a content digest and source ledger in its [source file](../data/sources/editions). A catalog on record stays visible even if attendance appears inconsistent.
 
 Checked means the published block was transcribed and tested with the cases below. Partial means a decision can still require confirmation. Current projection means the university's 2026–27 graduation rules apply for planning. Review [the policy ledger](../data/sources/policy.json) for dates and scopes. The [original index](../GradGraph_KSU_Catalogs.json) supplies discovery links and cross-checks.
 
@@ -54,16 +54,16 @@ Each linked record includes the original URLs, dates and SHA-256 hashes. Counts 
 
 | Edition | Same hours | Different hours | No listing | Unchecked | Later checks | Retrieved | Revision |
 |---|---:|---:|---:|---:|---:|---|---|
-| [2016-2017](../data/sources/semester_credits/2016-2017.json) | 113 | 0 | 1 | 0 | 168 | 2026-12-18 | `f79ba3386b4a8eae` |
-| [2017-2018](../data/sources/semester_credits/2017-2018.json) | 114 | 0 | 0 | 0 | 148 | 2026-12-18 | `cb4dd4d91a2285d9` |
-| [2018-2019](../data/sources/semester_credits/2018-2019.json) | 119 | 0 | 2 | 0 | 110 | 2026-12-18 | `08a9279276c3c2f4` |
-| [2019-2020](../data/sources/semester_credits/2019-2020.json) | 118 | 0 | 0 | 0 | 102 | 2026-12-18 | `112237e5194af480` |
-| [2020-2021](../data/sources/semester_credits/2020-2021.json) | 119 | 0 | 0 | 0 | 104 | 2026-12-18 | `e026f8417d3c83dd` |
-| [2021-2022](../data/sources/semester_credits/2021-2022.json) | 112 | 0 | 0 | 0 | 104 | 2026-12-18 | `58fbe71e1b9e6ff1` |
-| [2022-2023](../data/sources/semester_credits/2022-2023.json) | 112 | 0 | 0 | 0 | 104 | 2026-12-18 | `90908d299e8c2619` |
-| [2023-2024](../data/sources/semester_credits/2023-2024.json) | 113 | 0 | 0 | 0 | 106 | 2026-12-18 | `e0bf2b03a73c23dd` |
-| [2024-2025](../data/sources/semester_credits/2024-2025.json) | 126 | 0 | 0 | 0 | 106 | 2026-12-18 | `68959a0c17c5baaa` |
-| [2025-2026](../data/sources/semester_credits/2025-2026.json) | 144 | 0 | 0 | 0 | 110 | 2026-12-18 | `f99ebc7293686328` |
+| [2016-2017](../data/sources/semester_credits/2016-2017.json) | 113 | 0 | 1 | 0 | 228 | 2026-12-18 | `0e399123ca7fe7f4` |
+| [2017-2018](../data/sources/semester_credits/2017-2018.json) | 114 | 0 | 0 | 0 | 228 | 2026-12-18 | `e78556350bc3128f` |
+| [2018-2019](../data/sources/semester_credits/2018-2019.json) | 119 | 0 | 2 | 0 | 242 | 2026-12-18 | `0bdf5700c6c17e0e` |
+| [2019-2020](../data/sources/semester_credits/2019-2020.json) | 118 | 0 | 0 | 0 | 178 | 2026-12-18 | `bc7343d6e7a4740a` |
+| [2020-2021](../data/sources/semester_credits/2020-2021.json) | 119 | 0 | 0 | 0 | 166 | 2026-12-18 | `59e351ae6131be74` |
+| [2021-2022](../data/sources/semester_credits/2021-2022.json) | 112 | 0 | 0 | 0 | 154 | 2026-12-18 | `1e25762e03a7e15c` |
+| [2022-2023](../data/sources/semester_credits/2022-2023.json) | 112 | 0 | 0 | 0 | 154 | 2026-12-18 | `f922cbbd31b2443f` |
+| [2023-2024](../data/sources/semester_credits/2023-2024.json) | 113 | 0 | 0 | 0 | 156 | 2026-12-18 | `2f788135e2eb0b12` |
+| [2024-2025](../data/sources/semester_credits/2024-2025.json) | 126 | 0 | 0 | 0 | 158 | 2026-12-18 | `8f73aaf225be898a` |
+| [2025-2026](../data/sources/semester_credits/2025-2026.json) | 144 | 0 | 0 | 0 | 174 | 2026-12-18 | `5f37df9aec8a3745` |
 | [2026-2027](../data/sources/semester_credits/2026-2027.json) | 158 | 0 | 0 | 0 | 316 | 2026-12-18 | `2b2c0152ba441d36` |
 
 - [CS 4472, Fall 2016](https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201608&crse_numb_in=4472&subj_code_in=CS) · No semester entry was displayed. The degree option is unchanged.
@@ -213,7 +213,7 @@ The [additional course pages](../data/sources/course_hours/2016-2017.pages.json)
 
 ## 2017-2018
 
-Revision [cced80a181be9c98](../data/sources/editions/2017-2018.json). Options include General electives.
+Revision [ef39887e4fd5c71d](../data/sources/editions/2017-2018.json). Options include General electives.
 
 Course descriptions checked for 114 of 114 named courses. [Dated entries and page numbers](../data/sources/editions/2017-2018.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -230,6 +230,8 @@ The [wider credit index](../data/sources/course_hours/2017-2018.csv) covers 2,77
 - [Online BSCS / General Education / Area D sequences](https://catalog.kennesaw.edu/preview_program.php?catoid=34&poid=3897&returnto=2697) · 2026-12-18 · conflict. The online BSCS entry requires a sequence in biology, chemistry or calculus-based physics. It prints PHYS221 beside PHYS 2211L. The core and CCSE sheet identify the lecture as PHYS 2211. The PDF degree entry only refers to general education.
 - [Online general education / Areas A–E / STEM instructions](https://catalog.kennesaw.edu/preview_program.php?catoid=34&poid=3977) · 2026-12-18 · checked. All twelve groups match the core. The STEM note includes both physics sequences. The separate BSCS entry narrows Area D and retains the additional Area F science elective.
 - [Academic policies / contents](https://catalog.kennesaw.edu/content.php?catoid=34&navoid=2688) · 2026-12-18 · checked. Verified the undergraduate policy index and graduation section for this edition. Grade thresholds have separate sources.
+- [Grading System / final grades and quality points](https://catalog.kennesaw.edu/content.php?catoid=34&navoid=2678) · 2026-12-18 · checked. The article assigns A through D four through one quality points per hour. D is passing and F earns zero points.
+- [Graduation Requirements / ENGL 1101 and 1102, The Campus Writing Requirement](https://catalog.kennesaw.edu/content.php?catoid=34&navoid=2680) · 2026-12-18 · checked. ENGL 1101 and ENGL 1102 require C. The major C minimum also covers lower division major requirements.
 
 - The online BSCS entry narrows Area D2 to BIOL 1107–1108, CHEM 1211–1212 or PHYS 2211–2212 with labs. The general STEM entry also includes PHYS 1111–1112. Confirm any exception for introductory physics. The four-hour Area F elective is separate.
 - The core allows STEM carryover to Area F. One surplus hour each from D1 and D2 is the advising-sheet route. Other science or math credit needs confirmation.
@@ -243,7 +245,7 @@ The [wider credit index](../data/sources/course_hours/2017-2018.csv) covers 2,77
 
 ## 2018-2019
 
-Revision [08c4cfb129d010fe](../data/sources/editions/2018-2019.json). Options include General electives.
+Revision [be6d39a9c9ae31d7](../data/sources/editions/2018-2019.json). Options include General electives.
 
 Course descriptions checked for 121 of 121 named courses. [Dated entries and page numbers](../data/sources/editions/2018-2019.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -261,6 +263,8 @@ The [wider credit index](../data/sources/course_hours/2018-2019.csv) covers 2,82
 - [USG Council on General Education, July 20 / PDF pp. 2, 4](https://pxl-usgedu.terminalfour.net/prod01/channel_4/media/usg/advisory-committees/minutes/ActionsTakenJuly2018.pdf#page=2) · 2026-12-18 · checked. The council approved CHIN 1002 as a prefix change to an existing three-hour Area B course at KSU.
 - [Online BSCS / major electives](https://catalog.kennesaw.edu/preview_program.php?catoid=38&poid=4678&returnto=3040) · 2026-12-18 · conflict. The online degree uses CS 4265. The archived PDF lists CS 4365 on pages 174 and 564. The advising sheet and semester records support the online entry.
 - [Online general education / Area B2](https://catalog.kennesaw.edu/preview_program.php?catoid=38&poid=4757) · 2026-12-18 · conflict. The online core uses CHIN 1002 and permits Hebrew sections of FL 1002. PDF page 100 lists both CHNS 1002 and HEBR 1002. Only the Chinese prefix change has a council decision here.
+- [Grading System / final grades and quality points](https://catalog.kennesaw.edu/content.php?catoid=38&navoid=3018) · 2026-12-18 · checked. The article assigns A through D four through one quality points per hour. D is passing and F earns zero points.
+- [Graduation Requirements / ENGL 1101 and 1102, The Campus Writing Requirement](https://catalog.kennesaw.edu/content.php?catoid=38&navoid=3020) · 2026-12-18 · checked. ENGL 1101 and ENGL 1102 require C. The major C minimum also covers lower division major requirements.
 
 - The catalog assigns two Area D hours to Area F. The CCSE sheet specifies one surplus hour each from D1 and D2. The separate upper-level CS labs remain required.
 - The Area F science elective uses a separate four-hour lecture and lab from the science choices on the CCSE sheet. Confirm other selections.
@@ -272,7 +276,7 @@ The [wider credit index](../data/sources/course_hours/2018-2019.csv) covers 2,82
 
 ## 2019-2020
 
-Revision [e4dfe7ff4a86c29c](../data/sources/editions/2019-2020.json). Options include General electives.
+Revision [9d9735d16d678d6e](../data/sources/editions/2019-2020.json). Options include General electives.
 
 Course descriptions checked for 118 of 118 named courses. [Dated entries and page numbers](../data/sources/editions/2019-2020.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -286,6 +290,8 @@ The [wider credit index](../data/sources/course_hours/2019-2020.csv) covers 2,84
 - [Online BSCS / Areas A2, D1, D2, F and upper division](https://catalog.kennesaw.edu/preview_program.php?catoid=44&poid=5173&returnto=3189) · 2026-12-18 · checked. MATH 1113 in A2 and MATH 1190 in D1. D2 requires the matched biology, chemistry or calculus-based physics sequence. Admission requires B in both CSE 1322 components. Major electives include CS 4265.
 - [Online general education / Areas A–E and D2 exceptions](https://catalog.kennesaw.edu/preview_program.php?catoid=44&poid=5249) · 2026-12-18 · checked. The science list permits introductory physics. The BSCS degree has a narrower D2 sequence. Students cannot count both introductory and calculus-based physics at the same level. Area B2 lists CHIN 1002.
 - [Academic policies / contents](https://catalog.kennesaw.edu/content.php?catoid=44&navoid=3181) · 2026-12-18 · checked. Verified the undergraduate policy index and graduation section for this edition. Grade thresholds have separate sources.
+- [Grading System / final grades and quality points](https://catalog.kennesaw.edu/content.php?catoid=44&navoid=3167) · 2026-12-18 · checked. The article assigns A through D four through one quality points per hour. D is passing and F earns zero points.
+- [Graduation Requirements / ENGL 1101 and 1102, The Campus Writing Requirement](https://catalog.kennesaw.edu/content.php?catoid=44&navoid=3169) · 2026-12-18 · checked. ENGL 1101 and ENGL 1102 require C. The major C minimum also covers lower division major requirements.
 
 - The catalog assigns two Area D hours to Area F. The CCSE sheet specifies one surplus hour each from D1 and D2. The separate upper-level CS labs remain required.
 - The Area F science elective uses a separate four-hour lecture and lab from the science choices on the CCSE sheet. Confirm other selections.

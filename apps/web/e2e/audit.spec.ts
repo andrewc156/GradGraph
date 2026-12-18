@@ -962,6 +962,36 @@ test("course hours are checked locally against the selected edition, including a
   ]);
 });
 
+test("the change from CHNS to CHIN keeps each semester's missing listing separate", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New plan" }).click();
+  await page.getByLabel("Catalog on record").selectOption("2018-2019");
+  await page.getByRole("button", { name: "Audit", exact: true }).click();
+  await page
+    .getByText("Check 2018-2019 course hours and programming grades", {
+      exact: true,
+    })
+    .click();
+  const choice = page.getByLabel("Degree or core course");
+  const view = page.locator("details").filter({ has: choice });
+  await expect(view).toContainText(
+    "357 of 363 semester checks match the catalog hours",
+  );
+  await expect(view).toContainText("6 without a listing");
+  await choice.selectOption({ label: "CHIN 1002 · No listing in Fall 2018" });
+  await expect(view).toContainText("Fall 2018 · No listing");
+  await expect(view).toContainText("Spring 2019 · 3 cr");
+  await expect(view).toContainText("Summer 2019 · 3 cr");
+  await choice.selectOption({
+    label: "CHNS 1002 · No listing in Spring 2019, Summer 2019",
+  });
+  await expect(view).toContainText("Fall 2018 · 3 cr");
+  await expect(view).toContainText("Spring 2019 · No listing");
+  await expect(view).toContainText("Summer 2019 · No listing");
+});
+
 test("a confirmed KSU topic uses only the semester hours for that topic", async ({
   page,
 }) => {

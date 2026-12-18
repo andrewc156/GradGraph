@@ -2026,6 +2026,42 @@
     }
   },
   "later_terms": {
+    "BIOL 1107": [
+      {
+        "source_id": "owl.202101.BIOL1107.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=1107&subj_code_in=BIOL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · BIOL 1107 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T20:59:58.995430+00:00",
+        "content_hash": "ca574b02d407d41566ecbce337b246787eca4ace4f3aae22cafcffce8f2ea8ee",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Biological Principles I",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202105.BIOL1107.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=1107&subj_code_in=BIOL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · BIOL 1107 · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T20:59:59.549024+00:00",
+        "content_hash": "f77cca55756f2305688a9b046e3cdae22618111a4b9def6c599c7dedd074abd0",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Biological Principles I",
+        "hours": [
+          3
+        ]
+      }
+    ],
     "BIOL 1107L": [
       {
         "source_id": "owl.202101.BIOL1107L.hours",
@@ -2059,6 +2095,42 @@
         "title": "Biological Principles I Lab",
         "hours": [
           1
+        ]
+      }
+    ],
+    "BIOL 1108": [
+      {
+        "source_id": "owl.202101.BIOL1108.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=1108&subj_code_in=BIOL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · BIOL 1108 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:00.101627+00:00",
+        "content_hash": "4895617e34d61d7d8ff39e7720205e4176567a4e5152a89c9c600b52b54b70a8",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Biological Principles II",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202105.BIOL1108.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=1108&subj_code_in=BIOL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · BIOL 1108 · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:00.656059+00:00",
+        "content_hash": "0c0b23bf3d74c869959bcdb6002b08cb0ca2ceef5eeb63e36aa2f5f161ba0e44",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Biological Principles II",
+        "hours": [
+          3
         ]
       }
     ],
@@ -2098,6 +2170,42 @@
         ]
       }
     ],
+    "CHEM 1211": [
+      {
+        "source_id": "owl.202101.CHEM1211.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=1211&subj_code_in=CHEM",
+        "edition": "2020-2021",
+        "locator": "Owl Express · CHEM 1211 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:01.209360+00:00",
+        "content_hash": "41b4b60b69bdade2f4b5f53435768a583ea71b66f19101c78360afe84422de76",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Principles of Chemistry I",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202105.CHEM1211.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=1211&subj_code_in=CHEM",
+        "edition": "2020-2021",
+        "locator": "Owl Express · CHEM 1211 · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:01.754445+00:00",
+        "content_hash": "26fe6828c4a470d93d9e23686ff8751aa5d919a326b0fa8eaff44f1ae80573a8",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Principles of Chemistry I",
+        "hours": [
+          3
+        ]
+      }
+    ],
     "CHEM 1211L": [
       {
         "source_id": "owl.202101.CHEM1211L.hours",
@@ -2134,6 +2242,42 @@
         ]
       }
     ],
+    "CHEM 1212": [
+      {
+        "source_id": "owl.202101.CHEM1212.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=1212&subj_code_in=CHEM",
+        "edition": "2020-2021",
+        "locator": "Owl Express · CHEM 1212 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:02.315205+00:00",
+        "content_hash": "4f162139f8a1df1bfed2beeea244e247c02a90bfaaa9cc39a5de34fb9a50772c",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Principles of Chemistry II",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202105.CHEM1212.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=1212&subj_code_in=CHEM",
+        "edition": "2020-2021",
+        "locator": "Owl Express · CHEM 1212 · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:02.947500+00:00",
+        "content_hash": "d75089ff6ba7f465cabed2e585beb7f36de79b11090e8dfaa4645185daa46985",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Principles of Chemistry II",
+        "hours": [
+          3
+        ]
+      }
+    ],
     "CHEM 1212L": [
       {
         "source_id": "owl.202101.CHEM1212L.hours",
@@ -2167,6 +2311,42 @@
         "title": "Principles of Chemistry Lab II",
         "hours": [
           1
+        ]
+      }
+    ],
+    "CHIN 1002": [
+      {
+        "source_id": "owl.202101.CHIN1002.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=1002&subj_code_in=CHIN",
+        "edition": "2020-2021",
+        "locator": "Owl Express · CHIN 1002 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:03.499133+00:00",
+        "content_hash": "fadc37f15ab73176a92286e7aa661dfd7562935ecf64a5473e3a9ebef28c2007",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Intro Chinese Lang Culture II",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202105.CHIN1002.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=1002&subj_code_in=CHIN",
+        "edition": "2020-2021",
+        "locator": "Owl Express · CHIN 1002 · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:04.048350+00:00",
+        "content_hash": "cc39f3bdd543875be8126ea24d3df819b91e8c8e18fd31be49a8b2f788449f34",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Intro Chinese Lang Culture II",
+        "hours": [
+          3
         ]
       }
     ],
@@ -3322,6 +3502,690 @@
         ]
       }
     ],
+    "ENGL 1101": [
+      {
+        "source_id": "owl.202101.ENGL1101.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=1101&subj_code_in=ENGL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · ENGL 1101 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:04.600456+00:00",
+        "content_hash": "e40644fd4163ee0f601f065d804a7bb575dc3f367655c9a8cd1da388a37573d5",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Composition I",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202105.ENGL1101.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=1101&subj_code_in=ENGL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · ENGL 1101 · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:05.146274+00:00",
+        "content_hash": "12b7fc8a3cf4894c587a774c65b08916b16bd4e9ce97a308d65ad66cb685d88c",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Composition I",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "ENGL 1102": [
+      {
+        "source_id": "owl.202101.ENGL1102.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=1102&subj_code_in=ENGL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · ENGL 1102 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:05.703878+00:00",
+        "content_hash": "dfd5461e6b9db66e5953b083dc004c3915a11c9039503d4d83c0463cd18cf4ec",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Composition II",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202105.ENGL1102.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=1102&subj_code_in=ENGL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · ENGL 1102 · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:06.259664+00:00",
+        "content_hash": "3d86a257c6fbf0d5020fa059399a90bf51056752350da7193557ee164c18573d",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Composition II",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "ENGL 2110": [
+      {
+        "source_id": "owl.202101.ENGL2110.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=2110&subj_code_in=ENGL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · ENGL 2110 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:06.805998+00:00",
+        "content_hash": "279cc1ee7ca4cef2b855dba83a296ec8c8584e6f5581cea2499b960a0180969b",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "World Literature",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202105.ENGL2110.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=2110&subj_code_in=ENGL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · ENGL 2110 · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:07.368480+00:00",
+        "content_hash": "a5ed039e4b8078dcfd1ebf0203cf23831a35f64a179dd04bc8a7fef3b35ea5b0",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "World Literature",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "ENGL 2111": [
+      {
+        "source_id": "owl.202101.ENGL2111.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=2111&subj_code_in=ENGL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · ENGL 2111 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:07.909921+00:00",
+        "content_hash": "3178ee6d6008f8858b3729fe254aa300c766367c4df158b4afb2284a03e9c006",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Early World Literature",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202105.ENGL2111.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=2111&subj_code_in=ENGL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · ENGL 2111 · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:08.460299+00:00",
+        "content_hash": "bbf6a21c04559ba630613dfe7721ae02fd7896707d7080dc1a171a31590b7ff2",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Early World Literature",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "ENGL 2112": [
+      {
+        "source_id": "owl.202101.ENGL2112.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=2112&subj_code_in=ENGL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · ENGL 2112 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:09.018217+00:00",
+        "content_hash": "dec7e970f9bbacd88b0141ba948f15284738c1848e18a63f1658a63d98be3aaa",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "WorldLit Mid1600's to Present",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202105.ENGL2112.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=2112&subj_code_in=ENGL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · ENGL 2112 · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:09.561935+00:00",
+        "content_hash": "e3d28079f4ea8b077177c3582dbb6ab8f7f10b98c864beaac422f3c04c4089ec",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "WorldLit Mid1600's to Present",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "ENGL 2120": [
+      {
+        "source_id": "owl.202101.ENGL2120.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=2120&subj_code_in=ENGL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · ENGL 2120 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:10.112489+00:00",
+        "content_hash": "e308793d2b6b907e48077b31667a877de3ed931785a95ab2b42487314098cdfd",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "British Literature",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202105.ENGL2120.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=2120&subj_code_in=ENGL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · ENGL 2120 · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:10.662852+00:00",
+        "content_hash": "3c2984788e36f8d15bdf29fb588d8745a4f9a416b03fa9d8443b27ed9f5f3ea5",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "British Literature",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "ENGL 2121": [
+      {
+        "source_id": "owl.202101.ENGL2121.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=2121&subj_code_in=ENGL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · ENGL 2121 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:11.209804+00:00",
+        "content_hash": "5cc24143f324cd45e6f7feebac5bee5dc7cf997a9f08239afdab86a29eae3426",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Early British Literature",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202105.ENGL2121.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=2121&subj_code_in=ENGL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · ENGL 2121 · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:11.854100+00:00",
+        "content_hash": "6107119e102e98a6dddb3456e6f5f5c6985a8afeb4a951edc8734eccae75dc05",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Early British Literature",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "ENGL 2122": [
+      {
+        "source_id": "owl.202101.ENGL2122.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=2122&subj_code_in=ENGL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · ENGL 2122 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:12.408833+00:00",
+        "content_hash": "12af78d598f0e055cf5f23d995387d757d70b93df3d66b60bbae2cc2d1ce00a6",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "BritishLit Late1700's/Present",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202105.ENGL2122.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=2122&subj_code_in=ENGL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · ENGL 2122 · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:12.954871+00:00",
+        "content_hash": "f65f859ea5fc6fc1471d1647d8c3a649ccdc257dedbef582f09d77676779cf64",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "BritishLit Late1700's/Present",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "ENGL 2130": [
+      {
+        "source_id": "owl.202101.ENGL2130.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=2130&subj_code_in=ENGL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · ENGL 2130 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:13.511587+00:00",
+        "content_hash": "3105b75b6570e4046ec18fe930cc19a7aad813b7d7d735e76ca454174c6c6224",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "American Literature",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202105.ENGL2130.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=2130&subj_code_in=ENGL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · ENGL 2130 · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:14.051729+00:00",
+        "content_hash": "6388f79b593c55f5b533f9922613c960e0cccdabd26aeaabb0fd39bda381d7cf",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "American Literature",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "ENGL 2131": [
+      {
+        "source_id": "owl.202101.ENGL2131.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=2131&subj_code_in=ENGL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · ENGL 2131 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:14.601301+00:00",
+        "content_hash": "09e9a75ed885e4073d331bdab67225ddfe4e07349a70d870417cfd4dd8fde4e7",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Early American Literature",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202105.ENGL2131.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=2131&subj_code_in=ENGL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · ENGL 2131 · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:15.152558+00:00",
+        "content_hash": "6e8c44f7532611405269b1d737c30aa105b75d022084b029fe66601df9dea065",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Early American Literature",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "ENGL 2132": [
+      {
+        "source_id": "owl.202101.ENGL2132.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=2132&subj_code_in=ENGL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · ENGL 2132 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:15.691901+00:00",
+        "content_hash": "5f0038a7232429b6c44977bb4a8ed2d5357a0a299556edbdb6107e37915025f7",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "AmerLit Mid1800's to Present",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202105.ENGL2132.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=2132&subj_code_in=ENGL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · ENGL 2132 · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:16.232461+00:00",
+        "content_hash": "995d06b7c511beffdf7a786c927a0297cacaf8815b096156731a38b1e25f0754",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "AmerLit Mid1800's to Present",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "ENGL 2300": [
+      {
+        "source_id": "owl.202101.ENGL2300.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=2300&subj_code_in=ENGL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · ENGL 2300 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:16.793622+00:00",
+        "content_hash": "b22a76e460304bd4592716cc625e51d9f7dcb391eb964a84c9f6869fa571f9dc",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "African - American Literature",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202105.ENGL2300.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=2300&subj_code_in=ENGL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · ENGL 2300 · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:17.350659+00:00",
+        "content_hash": "01491db858e90cf914a3a85f97379dc01ad80f9c4e0f7dd2fe6fea50ea752666",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "African - American Literature",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "FL 1002": [
+      {
+        "source_id": "owl.202101.FL1002.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=1002&subj_code_in=FL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · FL 1002 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:17.904036+00:00",
+        "content_hash": "6f269c3ec9df3d028c81cf185eeae8e2d846a66b4510bec3e9469151fe72c9c2",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Introduction to FL II",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202105.FL1002.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=1002&subj_code_in=FL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · FL 1002 · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:18.450555+00:00",
+        "content_hash": "b6d3615409c1c103b07299127203527893d404fda13fac71312bed159fafb18b",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Introduction to FL II",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "FREN 1002": [
+      {
+        "source_id": "owl.202101.FREN1002.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=1002&subj_code_in=FREN",
+        "edition": "2020-2021",
+        "locator": "Owl Express · FREN 1002 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:18.993505+00:00",
+        "content_hash": "cfabc12c6b1c546aac2d0568dd62c074c72bca46424a5c7dff753bce1eee2b9b",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Introduction to French II",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202105.FREN1002.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=1002&subj_code_in=FREN",
+        "edition": "2020-2021",
+        "locator": "Owl Express · FREN 1002 · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:19.533811+00:00",
+        "content_hash": "0903232d63adbd28a3f57795aec06d8f338c96df1939434ecc45039cfe59ce3d",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Introduction to French II",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "GRMN 1002": [
+      {
+        "source_id": "owl.202101.GRMN1002.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=1002&subj_code_in=GRMN",
+        "edition": "2020-2021",
+        "locator": "Owl Express · GRMN 1002 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:20.072812+00:00",
+        "content_hash": "251a2169ea89ee4d8ed6a419106bd5abe3971a463bbd05b91a6bc2f08e62c027",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Introduction to German II",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202105.GRMN1002.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=1002&subj_code_in=GRMN",
+        "edition": "2020-2021",
+        "locator": "Owl Express · GRMN 1002 · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:20.631303+00:00",
+        "content_hash": "385eedb71962fab51b3062064c11e66aef3e4d16e22c05301c4c908c806cec1d",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Introduction to German II",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "ITAL 1002": [
+      {
+        "source_id": "owl.202101.ITAL1002.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=1002&subj_code_in=ITAL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · ITAL 1002 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:21.180738+00:00",
+        "content_hash": "bea0b4855f36564b2e164f5c7e2d7764d86ce421a5d4bd229a9e0f0e3fda3f72",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Introduction to Italian II",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202105.ITAL1002.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=1002&subj_code_in=ITAL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · ITAL 1002 · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:21.811553+00:00",
+        "content_hash": "0e0130014856c7a84111c590cbad92cb69291303661958aa2aef431fc9bf4f5c",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Introduction to Italian II",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "JPN 1002": [
+      {
+        "source_id": "owl.202101.JPN1002.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=1002&subj_code_in=JPN",
+        "edition": "2020-2021",
+        "locator": "Owl Express · JPN 1002 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:22.385815+00:00",
+        "content_hash": "c4ee54532335f52b9ccb72271cd92ba15629f3648dd9c44547b869a873bba612",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Introduction to Japanese II",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202105.JPN1002.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=1002&subj_code_in=JPN",
+        "edition": "2020-2021",
+        "locator": "Owl Express · JPN 1002 · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:22.931208+00:00",
+        "content_hash": "b45bfccbe77f0c5c1448fefbe6256d6ee6fcf61b35c86704a72277cf818463c4",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Introduction to Japanese II",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "KOR 1002": [
+      {
+        "source_id": "owl.202101.KOR1002.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=1002&subj_code_in=KOR",
+        "edition": "2020-2021",
+        "locator": "Owl Express · KOR 1002 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:23.481360+00:00",
+        "content_hash": "e7e1c3e178b1b61b58077c3156efb55cb98bd8b5c3c891d1f4d1de388871fb94",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Intro to Korean Lang & Cul II",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202105.KOR1002.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=1002&subj_code_in=KOR",
+        "edition": "2020-2021",
+        "locator": "Owl Express · KOR 1002 · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:24.026154+00:00",
+        "content_hash": "e7b1957d381164c5939a4335566af63970e4fd4cba940b611b94554fda1793c1",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Intro to Korean Lang & Cul II",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "LATN 1002": [
+      {
+        "source_id": "owl.202101.LATN1002.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=1002&subj_code_in=LATN",
+        "edition": "2020-2021",
+        "locator": "Owl Express · LATN 1002 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:24.563394+00:00",
+        "content_hash": "3a085085908b7450a73ae5e230dd764de1b90b1f275ccc0901a6496488cc5404",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Intro Latin Lan and Culture II",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202105.LATN1002.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=1002&subj_code_in=LATN",
+        "edition": "2020-2021",
+        "locator": "Owl Express · LATN 1002 · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:25.104425+00:00",
+        "content_hash": "b826389b6935adde457b6259060e69acbe9bb72f793b6c56ab853dd0a15dae3a",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Intro Latin Lan and Culture II",
+        "hours": [
+          3
+        ]
+      }
+    ],
     "MATH 1113": [
       {
         "source_id": "owl.202101.MATH1113.hours",
@@ -3538,6 +4402,42 @@
         ]
       }
     ],
+    "PHYS 1111": [
+      {
+        "source_id": "owl.202101.PHYS1111.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=1111&subj_code_in=PHYS",
+        "edition": "2020-2021",
+        "locator": "Owl Express · PHYS 1111 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:25.659328+00:00",
+        "content_hash": "a4158f321b50bf8dc2f7977e88ba7d1fee548ec6d6bed8fa2f5abfe47b12d209",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Introductory Physics I",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202105.PHYS1111.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=1111&subj_code_in=PHYS",
+        "edition": "2020-2021",
+        "locator": "Owl Express · PHYS 1111 · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:26.216535+00:00",
+        "content_hash": "2b0e9bbfe900928d0ae8a238dd96b7191f2bd0d5fcf814b654558c559502efcd",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Introductory Physics I",
+        "hours": [
+          3
+        ]
+      }
+    ],
     "PHYS 1111L": [
       {
         "source_id": "owl.202101.PHYS1111L.hours",
@@ -3571,6 +4471,42 @@
         "title": "Introductory Physics I Lab",
         "hours": [
           1
+        ]
+      }
+    ],
+    "PHYS 1112": [
+      {
+        "source_id": "owl.202101.PHYS1112.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=1112&subj_code_in=PHYS",
+        "edition": "2020-2021",
+        "locator": "Owl Express · PHYS 1112 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:26.775180+00:00",
+        "content_hash": "8f03b63874e5cfd416e1ff68514dfae6698da28452639f5e4047b4225eeaf438",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Introductory Physics II",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202105.PHYS1112.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=1112&subj_code_in=PHYS",
+        "edition": "2020-2021",
+        "locator": "Owl Express · PHYS 1112 · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:27.317243+00:00",
+        "content_hash": "5750f0fcc545817c3a33eb16c7dd2c58f6356c25971e011883f570a921ec9c84",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Introductory Physics II",
+        "hours": [
+          3
         ]
       }
     ],
@@ -3610,6 +4546,42 @@
         ]
       }
     ],
+    "PHYS 2211": [
+      {
+        "source_id": "owl.202101.PHYS2211.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=2211&subj_code_in=PHYS",
+        "edition": "2020-2021",
+        "locator": "Owl Express · PHYS 2211 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:27.860015+00:00",
+        "content_hash": "2904d5df5b8d92671391d9f5dfc2147579a4a579c7a74740534d3b3972a0d790",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Principles of Physics I",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202105.PHYS2211.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=2211&subj_code_in=PHYS",
+        "edition": "2020-2021",
+        "locator": "Owl Express · PHYS 2211 · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:28.413038+00:00",
+        "content_hash": "9919468a44891f5642fd0ef389c5e2c71db7da70a3d4383b9424bd786d83a362",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Principles of Physics I",
+        "hours": [
+          3
+        ]
+      }
+    ],
     "PHYS 2211L": [
       {
         "source_id": "owl.202101.PHYS2211L.hours",
@@ -3646,6 +4618,42 @@
         ]
       }
     ],
+    "PHYS 2212": [
+      {
+        "source_id": "owl.202101.PHYS2212.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=2212&subj_code_in=PHYS",
+        "edition": "2020-2021",
+        "locator": "Owl Express · PHYS 2212 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:28.964924+00:00",
+        "content_hash": "c1c83343180683907a7d3f33150c21c9d423a128cb5fd16d64af6b3221f1b329",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Principles of Physics II",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202105.PHYS2212.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=2212&subj_code_in=PHYS",
+        "edition": "2020-2021",
+        "locator": "Owl Express · PHYS 2212 · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:29.503130+00:00",
+        "content_hash": "e332db8a1d6cc283cc5cae15a3e0ac5abed281ede1f8f518470cef7b2dc4d92f",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Principles of Physics II",
+        "hours": [
+          3
+        ]
+      }
+    ],
     "PHYS 2212L": [
       {
         "source_id": "owl.202101.PHYS2212L.hours",
@@ -3679,6 +4687,114 @@
         "title": "Principles of Physics II Lab",
         "hours": [
           1
+        ]
+      }
+    ],
+    "PORT 1002": [
+      {
+        "source_id": "owl.202101.PORT1002.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=1002&subj_code_in=PORT",
+        "edition": "2020-2021",
+        "locator": "Owl Express · PORT 1002 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:30.057899+00:00",
+        "content_hash": "9db5a869bee3a9eed09ed464267479f8e299af2e98262ec459c1acd12e566d43",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Intro Port Lang & Luso C II",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202105.PORT1002.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=1002&subj_code_in=PORT",
+        "edition": "2020-2021",
+        "locator": "Owl Express · PORT 1002 · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:30.610268+00:00",
+        "content_hash": "cb44f105fe7aca5439e760d15b34dd571ebdaf0f118ec914b62f690acfaed548",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Intro Port Lang & Luso C II",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "RUSS 1002": [
+      {
+        "source_id": "owl.202101.RUSS1002.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=1002&subj_code_in=RUSS",
+        "edition": "2020-2021",
+        "locator": "Owl Express · RUSS 1002 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:31.255115+00:00",
+        "content_hash": "d1c70e3a87629efaace910a8306dd3dd98a2091faf131fc8ce3edf790a749c96",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Introduction to Russian II",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202105.RUSS1002.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=1002&subj_code_in=RUSS",
+        "edition": "2020-2021",
+        "locator": "Owl Express · RUSS 1002 · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:31.806699+00:00",
+        "content_hash": "ef67999d0cec473e829fa62e751eaac0423e770143e917fcfad03c20be51936e",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Introduction to Russian II",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "SPAN 1002": [
+      {
+        "source_id": "owl.202101.SPAN1002.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=1002&subj_code_in=SPAN",
+        "edition": "2020-2021",
+        "locator": "Owl Express · SPAN 1002 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:32.360388+00:00",
+        "content_hash": "e8cc988075debcfe760f92a79807f818bb1b2e2465f4e81bcb7d48876f15c99d",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Introduction to Spanish II",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202105.SPAN1002.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=1002&subj_code_in=SPAN",
+        "edition": "2020-2021",
+        "locator": "Owl Express · SPAN 1002 · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T21:00:32.910236+00:00",
+        "content_hash": "ccdd73656ffcd860922fd1e04caa069f47cecc012dcb5e9a2acbe8a558a15446",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Introduction to Spanish II",
+        "hours": [
+          3
         ]
       }
     ],

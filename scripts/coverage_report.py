@@ -141,9 +141,9 @@ def report() -> str:
         "# BSCS catalog coverage",
         "",
         (
-            "The degree and general education entries were checked separately in each reviewed edition. "
-            "Each edition has a separate check of the online BSCS, general education and policy index. "
-            "The archived undergraduate PDFs provide a second publication for 2017–18 through 2024–25. "
+            "Each edition has five [separately checked publications](../tests/test_publication_evidence.py) "
+            "covering the online BSCS, general education, policy index, grading scale and graduation requirements. "
+            "The undergraduate PDFs provide a second publication for 2017–18 through 2024–25 and 2026–27. "
             "The notes below explain how the audit handles differences between publications. "
             "Each revision has a content digest and source ledger in its [source file](../data/sources/editions). "
             "A catalog on record stays visible even if attendance appears inconsistent."

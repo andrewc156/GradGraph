@@ -5,11 +5,30 @@ import { printedHours } from "./recordTypes";
 
 type Comparison = Schema["CreditComparison"];
 
+function termListings({
+  semester,
+  later_terms,
+}: Schema["CourseCheck"]): NonNullable<Schema["CourseCheck"]["later_terms"]> {
+  return semester ? [semester, ...(later_terms ?? [])] : [];
+}
+
+function hoursNote(item: Schema["CourseCheck"]) {
+  const terms = termListings(item);
+  if (terms.some((t) => t.review_state === "conflict"))
+    return " · Different hours";
+  if (terms.length < 3) return " · Checks incomplete";
+  const missing = terms
+    .filter((t) => t.review_state === "unavailable")
+    .map((t) => t.effective_from);
+  if (missing.length === 3) return " · No listings";
+  return missing.length ? " · No listing in " + missing.join(", ") : "";
+}
+
 function GradeComparison({ item }: { item: Schema["CourseCheck"] }) {
   const grades = item.programming;
   if (!grades || !item.semester) return null;
   const { applies_to, degree_minimum, stated_in_course, listings } = grades;
-  const terms = [item.semester, ...(item.later_terms ?? [])];
+  const terms = termListings(item);
   const levels = Object.values(listings);
   const mismatch =
     stated_in_course && levels.some((g) => g !== stated_in_course);
@@ -59,9 +78,7 @@ function GradeComparison({ item }: { item: Schema["CourseCheck"] }) {
 function CourseHours({ item }: { item: Schema["CourseCheck"] }) {
   const { course, captured, semester } = item;
   const publication = course.detail_url;
-  const terms: NonNullable<Schema["CourseCheck"]["later_terms"]> = semester
-    ? [semester, ...(item.later_terms ?? [])]
-    : [];
+  const terms = termListings(item);
   const sameFinding = terms.every((row) => row.finding === semester?.finding);
   return (
     <div aria-live="polite" aria-atomic="true">
@@ -114,7 +131,7 @@ function CourseHours({ item }: { item: Schema["CourseCheck"] }) {
           <GradeComparison item={item} />
         </>
       ) : (
-        <p>Fall hours have not been checked for this course.</p>
+        <p>Semester hours have not been checked for this course.</p>
       )}
     </div>
   );
@@ -122,17 +139,12 @@ function CourseHours({ item }: { item: Schema["CourseCheck"] }) {
 
 function CourseSelector({ data }: { data: Comparison }) {
   const codes = Object.keys(data.courses);
-  const conflicts = codes.filter(
-    (code) => data.courses[code].semester?.review_state === "conflict",
-  );
-  const missing = codes.filter(
-    (code) => data.courses[code].semester?.review_state === "unavailable",
-  );
-  const matched = codes.filter(
-    (code) => data.courses[code].semester?.review_state === "checked",
-  );
-  const unchecked =
-    codes.length - conflicts.length - missing.length - matched.length;
+  const terms = Object.values(data.courses).flatMap(termListings);
+  const matched = terms.filter((t) => t.review_state === "checked").length;
+  const conflicts = terms.filter((t) => t.review_state === "conflict");
+  const missing = terms.filter((t) => t.review_state === "unavailable");
+  const expected = 3 * codes.length;
+  const unchecked = expected - matched - conflicts.length - missing.length;
   const gradeConflicts = codes.filter((c) => {
     const g = data.courses[c].programming;
     return (
@@ -141,16 +153,21 @@ function CourseSelector({ data }: { data: Comparison }) {
     );
   });
   const [code, setCode] = useState(
-    conflicts[0] ?? missing[0] ?? gradeConflicts[0] ?? matched[0] ?? codes[0],
+    codes.find((c) =>
+      termListings(data.courses[c]).some((t) => t.review_state === "conflict"),
+    ) ??
+      codes.find((c) => hoursNote(data.courses[c])) ??
+      gradeConflicts[0] ??
+      codes[0],
   );
   return (
     <>
       <p>
-        {matched.length} of {codes.length} course entries match on fall hours
+        {matched} of {expected} semester checks match the catalog hours
         {conflicts.length > 0 && (
           <> · {conflicts.length} with different hours</>
         )}
-        {missing.length > 0 && <> · {missing.length} without a fall listing</>}
+        {missing.length > 0 && <> · {missing.length} without a listing</>}
         {unchecked > 0 && <> · {unchecked} unchecked</>}
         {!!gradeConflicts.length && (
           <> · Check grades for {gradeConflicts.join(", ")}</>
@@ -160,17 +177,10 @@ function CourseSelector({ data }: { data: Comparison }) {
         Degree or core course
         <select value={code} onChange={(e) => setCode(e.target.value)}>
           {codes.map((c) => {
-            const state = data.courses[c].semester?.review_state;
             return (
               <option key={c} value={c}>
                 {c}
-                {state === "unavailable"
-                  ? " · No listing"
-                  : state === "conflict"
-                    ? " · Different hours"
-                    : !state
-                      ? " · Unchecked"
-                      : ""}
+                {hoursNote(data.courses[c])}
                 {data.courses[c].programming ? " · Grades" : ""}
               </option>
             );
@@ -179,9 +189,9 @@ function CourseSelector({ data }: { data: Comparison }) {
       </label>
       {data.courses[code] && <CourseHours item={data.courses[code]} />}
       <small>
-        Counts use the opening fall. Later listings appear when checked. These
-        descriptions cannot confirm a scheduled section, a transfer award or
-        permission to register.
+        Each course has a fall, spring and summer check. These descriptions
+        cannot confirm a scheduled section, a transfer award or permission to
+        register.
         {data.semester_version && <> Revision {data.semester_version}.</>}
       </small>
     </>

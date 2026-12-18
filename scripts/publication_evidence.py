@@ -558,7 +558,7 @@ def grading(lines: list[str], facts: Facts) -> dict[str, int]:
     if "grading" not in lines[0].lower():
         raise ValueError("Expected the grading article")
     cells = " ".join(lines)
-    if facts.year == "2016-2017":
+    if facts.year <= "2018-2019":
         labels = [
             "Excellent",
             "Good",
@@ -566,11 +566,11 @@ def grading(lines: list[str], facts: Facts) -> dict[str, int]:
             "Passing, but less than satisfactory",
             "Failing",
         ]
-    elif "2020" <= facts.year < "2023":
+    elif "2019" <= facts.year < "2023":
         labels = ["Excellent", "Good", "Satisfactory", "Passing", "Failure"]
     else:
         labels = ["(Excellent)", "(Good)", "(Satisfactory)", "(Passing)", "(Failure)"]
-    separator = "- " if "2020" <= facts.year < "2023" else " "
+    separator = "- " if "2019" <= facts.year < "2023" else " "
     rows = [
         f"{grade}{separator}{label} {4 - i}.00"
         for i, (grade, label) in enumerate(zip("ABCDF", labels, strict=True))
