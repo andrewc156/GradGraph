@@ -25,6 +25,13 @@ from .records import (
 )
 from .schedule import Section
 
+FIRST_TERM = f"Fall {CURRENT[:4]}"
+LAST_TERM = f"Summer {CURRENT[-4:]}"
+PAST_REGISTRATION = (
+    f"Registration rules start in {FIRST_TERM}. Enter earlier work in Record "
+    f"and choose {FIRST_TERM} or a later term for planning."
+)
+
 Timing = Literal["prior", "prior_or_same", "same_term"]
 GradeFloor = Literal["A", "B", "C", "D"]
 PAIR_COURSES = ("CSE 1321", "CSE 1322")
@@ -314,7 +321,9 @@ def enrollment_check(
 ) -> Evidence:
     """Replay one course from posted or explicitly projected attempts, without CP-SAT."""
     entry = entry or rulebook().courses.get(course)
-    if entry is None:
+    when = term_number(term)
+    historical = when < term_number(FIRST_TERM)
+    if entry is None or historical:
         return Evidence(
             rule_id="unconfirmed",
             course=course,
@@ -322,18 +331,21 @@ def enrollment_check(
             qualified=False,
             coverage="unconfirmed",
             condition="Registration details unavailable",
-            unmet=["Confirm the current course and eligibility with KSU."],
+            unmet=[
+                PAST_REGISTRATION
+                if historical
+                else "Confirm the current course and eligibility with KSU."
+            ],
             used=[],
             notes=[],
             source=None,
         )
-    when = term_number(term)
     before = [r for r in rows if r.earned and term_number(r.term) < when]
     same = [r for r in rows if r.earned and r.course != course and term_number(r.term) == when]
     notes = [entry.note] if entry.note else []
     if entry.coverage != "current":
         notes.append("Check current registration rules. This course has partial evidence.")
-    if when > term_number("Summer 2027"):
+    if when > term_number(LAST_TERM):
         notes.append("Assumes the 2026–27 registration rules continue.")
 
     def clearance(kind: str) -> int | None:

@@ -197,3 +197,34 @@ test("documented approvals require evidence and scope", async ({ page }) => {
     .click();
   await expect(page.getByText(/Approvals \(0\)/)).toBeVisible();
 });
+
+test("historical audits stay available before the registration snapshot starts", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New plan" }).click();
+  await page.getByLabel("Catalog on record").selectOption("2019-2020");
+  await page.getByRole("button", { name: "Plan", exact: true }).click();
+  await expect(
+    page.getByText(
+      "Registration rules start in Fall 2026. Use Record for earlier coursework.",
+    ),
+  ).toBeVisible();
+  await page.getByLabel("Horizon (terms)").selectOption("1");
+  await page.getByLabel("Start year").selectOption("2026");
+  await page
+    .getByRole("combobox", { name: "Start term", exact: true })
+    .selectOption("Summer");
+  await expect(page.locator(".solve-failure")).toContainText(
+    "Registration rules start in Fall 2026",
+  );
+  await page
+    .getByRole("combobox", { name: "Start term", exact: true })
+    .selectOption("Fall");
+  await expect(page.locator(".solve-failure")).toContainText(
+    "No feasible plan",
+  );
+  await page.getByRole("button", { name: "Record", exact: true }).click();
+  await expect(page.getByLabel("Catalog on record")).toHaveValue("2019-2020");
+  await expect(page.getByText("0 / 120 applied")).toBeVisible();
+});

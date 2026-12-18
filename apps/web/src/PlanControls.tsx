@@ -16,6 +16,7 @@ type Props = {
   settings: Settings;
   onChange: (value: Settings) => void;
   courses: Courses;
+  registration?: string;
 };
 type EditorProps = Pick<Props, "settings" | "onChange"> & { terms: string[] };
 
@@ -762,9 +763,15 @@ function CourseRules({
   );
 }
 
-export function PlanControls({ settings: s, onChange, courses }: Props) {
+export function PlanControls({
+  settings: s,
+  onChange,
+  courses,
+  registration,
+}: Props) {
   const terms = planningTerms(s);
   const [season, year] = s.start.split(" ");
+  const first = Number(registration?.split("-")[0]);
   const [error, setError] = useState("");
   const editor = { settings: s, terms, onChange };
   function pinConflict(code: string, term: string) {
@@ -823,11 +830,17 @@ export function PlanControls({ settings: s, onChange, courses }: Props) {
           />
           <Select
             label="Start year"
-            options={range(1900, 2099)}
+            options={range(first ? Math.min(Number(year), first) : 1900, 2099)}
             value={year}
             change={(v) => validateChange({ start: season + " " + v })}
           />
         </div>
+        {first > 0 && (
+          <small>
+            Registration rules start in Fall {first}. Use Record for earlier
+            coursework.
+          </small>
+        )}
         <Select
           label="Horizon (terms)"
           options={range(1, 21)}

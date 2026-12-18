@@ -103,3 +103,25 @@ def test_special_topics_and_independent_introductory_lab_use_different_evidence(
     assert enrollment_check(
         "CS 2290", "Spring 2027", [], [decision], topic=decision.topic
     ).qualified
+
+
+def test_archived_degree_is_kept_but_the_registration_snapshot_has_an_earliest_term():
+    record = passing_record("2019-2020")
+    record.attempts = [r for r in record.attempts if r.course != "CS 4850"]
+    for term in ("Fall 2025", "Summer 2026"):
+        old = enrollment_check("CS 4850", term, record.attempts, [])
+        assert old.coverage == "unconfirmed" and not old.qualified
+        assert "Fall 2026" in " ".join(old.unmet)
+        req = PlanRequest(record=record, settings={"start": term, "terms": 2})
+        result = solve_plan(req, repairs=False)
+        assert result.status == "incomplete" and not result.validated
+        assert "Fall 2026" in " ".join(result.conflicts)
+        assert not result.assignments and not result.finish
+    req = PlanRequest(record=record, settings={"start": "Fall 2026", "terms": 1})
+    result = solve_plan(req, repairs=False)
+    assert result.validated and result.finish == "Fall 2026"
+    assert result.assignments[0].enrollment.coverage == "current"
+    assert result.version.degree == catalog("2019-2020").version
+    assert not check_plan(req, result.model_dump(mode="json"))
+    later = enrollment_check("CS 4850", "Fall 2027", record.attempts, [])
+    assert later.qualified and any("Assumes" in message for message in later.notes)

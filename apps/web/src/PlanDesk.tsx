@@ -128,6 +128,9 @@ export function PlanDesk({
             <>
               <PlanControls
                 settings={inputs.settings}
+                registration={
+                  book.state === "ready" ? book.value.edition : undefined
+                }
                 onChange={change}
                 courses={{
                   ...degree.courses,

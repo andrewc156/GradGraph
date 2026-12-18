@@ -6,7 +6,7 @@ from time import perf_counter
 
 from .audit import ledger_view, recognized
 from .domain import domain
-from .enrollment import enrollment_check, section_approval
+from .enrollment import FIRST_TERM, PAST_REGISTRATION, enrollment_check, section_approval
 from .model import PlanningModel
 from .optimize import Search, conflict_set, optimize
 from .outcome import Placement, PlanResult, Repair
@@ -335,6 +335,14 @@ def _withheld(req, problems):
 def solve_plan(request: PlanRequest, *, repairs: bool = True) -> PlanResult:
     start = perf_counter()
     stop = start + request.settings.time_limit
+    if term_number(request.settings.start) < term_number(FIRST_TERM):
+        return PlanResult(
+            status="incomplete",
+            label=LABELS["incomplete"],
+            version=versions(request),
+            conflicts=[PAST_REGISTRATION],
+            solve_seconds=round(perf_counter() - start, 4),
+        )
     data = domain(request)
     fixed = {option.row.id for option in data.options if option.fixed}
     if any(

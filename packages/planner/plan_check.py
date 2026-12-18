@@ -9,7 +9,7 @@ from .audit_check import check_audit
 from .catalog import catalog
 from .credits import unsupported_hours
 from .domain import registration
-from .enrollment import enrollment_check, permitted, section_approval
+from .enrollment import FIRST_TERM, PAST_REGISTRATION, enrollment_check, permitted, section_approval
 from .gpa import PENDING
 from .outcome import PlanResult
 from .planning_data import (
@@ -195,6 +195,8 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
     errors = []
     prefs = req.settings
     terms = prefs.calendar
+    if term_number(prefs.start) < term_number(FIRST_TERM):
+        return [PAST_REGISTRATION]
     if plan.status not in {"optimal", "feasible"} or not plan.audit or not plan.audit.complete:
         return ["No complete recommendation to verify"]
     if versions(req) != plan.version:
