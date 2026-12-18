@@ -191,7 +191,7 @@ class PlanningModel:
             model, req_at_finish, data.degree, eligible, earning, require_all=True
         )
         self.allocation = allocation
-        model.add(sum(allocation.major) >= 21)
+        model.add(sum(allocation.major.values()) >= 21)
 
         support = defaultdict(list)
         for minimum, include in [
@@ -209,6 +209,16 @@ class PlanningModel:
                     needed = model.new_bool_var("graduation_hours")
                     model.add(total - gain < minimum).only_enforce_if(needed)
                     support[row.id].append(needed)
+
+        for opt in data.options:
+            if not opt.residence_only:
+                continue
+            key = opt.row.id
+            necessary = model.new_bool_var("major_residence")
+            model.add(allocation.major_without(model, key) < 21).only_enforce_if(necessary)
+            support[key].append(necessary)
+            # Existing transfer credit already covers the academic requirement.
+            model.add(self.selected[key] <= sum(support[key] + self.enrollment.support[key]))
 
         if prefs.minimum:
             # An active-term minimum can top up a necessary term, never start one.

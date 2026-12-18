@@ -101,7 +101,8 @@ class AllocationModel:
         pins = defaultdict(list)
         self.consumed = defaultdict(list)
         self.selected = []
-        self.major = []
+        self.major = {}
+        self.resident_parts = {}
         self.available_hours = sum(row.credits for row in rows)
         for rule in sorted(self.rules, key=lambda r: r.donor is not None):
             choices = []
@@ -128,11 +129,12 @@ class AllocationModel:
                             and row.instruction
                             and rule.group in {"major", "electives"}
                         ):
-                            resident.append(hours * take)
+                            resident.append((row.id, hours * take))
             if resident:
                 credited = model.new_int_var(0, rule.hours, rule.id + ".resident")
-                model.add_min_equality(credited, [rule.hours, sum(resident)])
-                self.major.append(credited)
+                model.add_min_equality(credited, [rule.hours, sum(h for _, h in resident)])
+                self.major[rule.id] = credited
+                self.resident_parts[rule.id] = resident
             donor = self.matches[rule.donor] if rule.donor else None
             match = _match(model, req, rule, choices, donor)
             self.matches[rule.id] = match
@@ -161,10 +163,24 @@ class AllocationModel:
         self.specific = sum(m.hours for m in self.matches.values() if m.rule.group != "free")
         self.raw = sum(self.selected)
 
+    def major_without(self, model: cp_model.CpModel, attempt: str):
+        """Reapply each bucket cap before deciding if a resident repeat is necessary."""
+        total = 0
+        for rid, credited in self.major.items():
+            parts = self.resident_parts[rid]
+            if not any(key == attempt for key, _ in parts):
+                total += credited
+                continue
+            cap = self.matches[rid].rule.hours
+            other = model.new_int_var(0, cap, rid + ".other_residence")
+            model.add_min_equality(other, [cap, sum(h for key, h in parts if key != attempt)])
+            total += other
+        return total
+
     def maximize(self, model: cp_model.CpModel):
         total = (self.applied * (len(self.rules) + 1) + self.met) * 121 + self.specific
         earned = model.new_int_var(0, 21, "major.residence")
-        model.add_min_equality(earned, [21, sum(self.major)])
+        model.add_min_equality(earned, [21, sum(self.major.values())])
         # Each multiplier exceeds the entire range of the less important objective.
         model.maximize((total * 22 + earned) * (self.available_hours + 1) - self.raw)
 

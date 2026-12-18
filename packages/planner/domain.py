@@ -35,6 +35,7 @@ class Option:
     row: Attempt
     entry: Registration
     fixed: bool
+    residence_only: bool = False
 
     @property
     def code(self):
@@ -95,6 +96,34 @@ def domain(request: PlanRequest) -> Domain:
         "The search covers degree choices, modeled prerequisites, and electives with course details in the local registry. Other free or open-list electives could change the result."
     ]
     gaps = []
+    resident = [row for row in earned if row.instruction]
+    majors = [r for r in rules if r.group in {"major", "electives"}]
+    major_potential = sum(
+        row.credits
+        for row in resident
+        if row.level >= 3000 and any(r.accepts(row.course) for r in majors)
+    )
+    missing_residence = sum(row.credits for row in resident) < 30
+    if any(
+        not row.instruction
+        and row.course in choices
+        and row.course not in prefs.excluded
+        and row.id not in req.allocation_pins
+        and POINTS[new_grade(request, row.course)] < row.credit_rank[0]
+        and (
+            missing_residence
+            or (
+                major_potential < 21
+                and row.level >= 3000
+                and any(r.accepts(row.course) for r in majors)
+            )
+        )
+        for row in earned
+    ):
+        gaps.append(
+            "A lower projected grade leaves the higher external credit in place. "
+            "Ask KSU whether a later repeat could count toward residence in this case."
+        )
     options = []
     assumed = {x.course for x in prefs.assume_offered}
     imported = {s.course for s in request.snapshot.sections} if request.snapshot else set()
@@ -123,10 +152,13 @@ def domain(request: PlanRequest) -> Domain:
                 f"Resolve the {unresolved[code]} in {code} with KSU before planning a new attempt."
             )
             continue
+        residence_only = False
         if code in earned_by_code and code not in explicit:
             past = earned_by_code[code]
             if POINTS.get(past.grade, 4 if past.approved else 0) >= level:
-                continue
+                if past.instruction or past.repeat_credit or POINTS[grade] < past.credit_rank[0]:
+                    continue
+                residence_only = True
         if code not in entries and code not in known | assumed | imported:
             if code in explicit or any(r.courses == [code] for r in rules):
                 gaps.append(
@@ -145,5 +177,5 @@ def domain(request: PlanRequest) -> Domain:
                 key = "x" + key
             occupied.add(key)
             row = Attempt(id=key, course=code, credits=hours, term=prefs.start, grade=grade)
-            options.append(Option(row, spec, False))
+            options.append(Option(row, spec, False, residence_only))
     return Domain(degree, earlier, earned, options, limits, gaps)

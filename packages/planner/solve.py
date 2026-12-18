@@ -129,6 +129,8 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
             for a in projected.attempts
         ):
             reasons.append("Repeat attempt")
+        if opt.residence_only:
+            reasons.append("KSU residence")
         if applied[row.id]:
             reasons.append("Degree requirement")
         assignments.append(
@@ -144,7 +146,7 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
             )
         )
     loads = {t: solver.value(x) for t, x in zip(terms, instance.loads, strict=True)}
-    extra = extra_reasons(req, projected, assignments, applied, loads)
+    extra = extra_reasons(req, projected, assignments, progress, loads)
     for item in assignments:
         reason = extra.get(item.attempt.id)
         if not reason and used[item.attempt.course] and item.attempt.grade in {"A", "B", "C"}:
@@ -185,6 +187,11 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
     ):
         assumptions.append(
             f"Course overrides apply to recorded commitments. A later retake uses the default grade of {prefs.grade}."
+        )
+    if any(opt.residence_only for _, _, opt in rows):
+        assumptions.append(
+            "Confirm with KSU before repeating transferred or exam credit for residence. "
+            "The projected KSU attempt replaces the prior credit and earns no duplicate hours."
         )
     if any(a.offering.state == "unknown" for a in assignments):
         assumptions.append(

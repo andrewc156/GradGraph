@@ -21,7 +21,7 @@ from .planning_data import (
     projected_record,
     versions,
 )
-from .records import term_number
+from .records import POINTS, term_number
 from .scenario import PlanRequest, credit_limit
 from .week_check import check_weeks
 
@@ -57,18 +57,50 @@ def _metrics(req: PlanRequest, plan: PlanResult, unlisted: int):
     }
 
 
-def extra_reasons(req, projected, assignments, ledger, loads):
+def _degree_support(req, projected, progress) -> set[str]:
+    """A slot already covered by equally good credit cannot justify an extra repeat."""
+    prior = {r.key: r for r in earned_rows(history(req))}
+    rows = {r.id: r for r in projected.attempts}
+    sources = set()
+    instruction = Counter()
+    for item in progress:
+        for unit in item.evidence:
+            row = rows[unit.attempt_id]
+            old = prior.get(row.key)
+            if item.rule.group in {"major", "electives"} and row.instruction and row.level >= 3000:
+                instruction[row.id] += unit.hours
+            if (
+                unit.substitution
+                or not old
+                or old.id == row.id
+                or old.credits != row.credits
+                or old.topic != row.topic
+                or POINTS.get(old.grade, -1) < POINTS[item.rule.grade]
+            ):
+                sources.update(unit.input_ids)
+    total = instruction.total()
+    sources.update(
+        key
+        for key, hours in instruction.items()
+        if total - hours < 21
+        and not (prior.get(rows[key].key) and prior[rows[key].key].instruction)
+    )
+    return sources
+
+
+def extra_reasons(req, projected, assignments, progress, loads):
     """Build an independent chain of necessity from each unallocated attempt to a goal."""
     degree = catalog(req.record.year)
     prefs = req.settings
     existing = {a.id for a in req.record.attempts}
+    degree_sources = _degree_support(req, projected, progress)
     future = [item.attempt for item in assignments]
     fixed = {r.course for r in future if r.id in existing}
     reasons = {
         r.id: ""
         for r in future
         if (
-            ledger[r.id]
+            r.id in degree_sources
             or r.id in existing
             or prefs.pins.get(r.course) == r.term
             or r.course in prefs.requested
@@ -264,7 +296,7 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
             errors.append("Section identifier mismatch")
         if set(item.requirements) != ledger[row.id]:
             errors.append("Incorrect applied requirements")
-    justified = extra_reasons(req, projected, plan.assignments, ledger, credits)
+    justified = extra_reasons(req, projected, plan.assignments, plan.audit.progress, credits)
     for row in future:
         if row.id not in justified:
             errors.append("Unexplained extra enrollment")
