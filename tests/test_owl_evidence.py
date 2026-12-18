@@ -114,7 +114,7 @@ def test_replay_requires_the_same_bytes_and_exact_source(tmp_path):
 
 def test_each_control_has_an_individual_dated_source():
     book = rulebook()
-    assert len(set(cases())) == 174
+    assert len(set(cases())) == 216
     for code, course in cases():
         key, url = locator(code, course)
         src = book.sources[key]
@@ -488,6 +488,21 @@ def test_research_still_requires_clearance_and_distinguishes_old_cs_from_new_ai(
         )
     common = check("CS 4412", [decision])
     assert common.qualified and not any("Owl Express" in n for n in common.notes)
+    alternative = Approval(
+        kind="prerequisite",
+        rule="CS 4492",
+        courses=["CS 4267"],
+        substitutes_for=["AI 4267"],
+        status="documented",
+        evidence="Synthetic research prerequisite decision",
+    )
+    pending = check("CS 4267", [alternative])
+    assert not pending.qualified and pending.used == ["CS 4267"]
+    assert "permission" in " ".join(pending.unmet).lower()
+    accepted = check("CS 4267", [alternative, decision])
+    assert accepted.qualified and accepted.clearances == [2]
+    for proof in (pending, accepted):
+        assert not any("Owl Express" in note for note in proof.notes)
 
 
 def test_topic_course_cannot_be_entered_with_the_old_semester_codes_alone():
@@ -641,3 +656,74 @@ def test_discrete_structures_does_not_infer_a_math_or_programming_waiver(term, o
     full = check(lecture, lab, math, row(old))
     assert full.qualified
     assert not any("scope of the math" in q for q in full.notes)
+
+
+@pytest.mark.parametrize("term", ["Fall 2026", "Spring 2027", "Summer 2027"])
+@pytest.mark.parametrize(
+    ("target", "listed", "older"),
+    [
+        ("SWE 3683", "CS 3305", "CS 3304"),
+        ("SWE 4633", "CS 3305", "CS 3304"),
+        ("IT 4323", "CS 3503", "CS 3501"),
+    ],
+)
+def test_registration_mismatch_applies_to_the_selected_prerequisite_only(
+    term, target, listed, older
+):
+    from packages.planner.enrollment import registration_questions
+
+    entry = rulebook().courses[target]
+    question = entry.semester_routes.question
+    current = prior(listed).model_copy(update={"term": "Fall 2024", "credit_confirmed": False})
+    earlier = prior(older).model_copy(
+        update={"term": "Fall 2017", "credits": 4, "credit_confirmed": False}
+    )
+    actual = enrollment_check(target, term, [current], [])
+    assert actual.qualified and question in actual.notes
+    assert any(
+        s.effective_from == term and s.review_state == "conflict" and older in s.finding
+        for s in actual.supplemental
+    )
+    proposed = enrollment_check(target, term, [earlier], [])
+    assert not proposed.qualified and question in proposed.notes
+    for row in (current, earlier):
+        assert registration_questions([row], [], [term], targets={target}) == [question]
+
+    ruling = Approval(
+        kind="prerequisite",
+        rule=target,
+        courses=[older],
+        substitutes_for=[listed],
+        status="documented",
+        evidence="Synthetic decision for this course",
+    )
+    allowed = enrollment_check(target, term, [earlier], [ruling])
+    assert allowed.qualified and question not in allowed.notes
+    assert allowed.used == [older] and allowed.matches[0].approval == 1
+    assert not registration_questions([earlier], [ruling], [term], targets={target})
+    assert not enrollment_check(
+        target, term, [earlier.model_copy(update={"grade": "D"})], [ruling]
+    ).qualified
+    if target == "IT 4323":
+        other = prior("IT 3123").model_copy(update={"term": "Fall 2024"})
+        proof = enrollment_check(target, term, [other, current], [])
+        assert proof.qualified and proof.used == ["IT 3123"] and question not in proof.notes
+    else:
+        other = "SWE 3683" if target == "SWE 4633" else "SWE 4633"
+        assert not enrollment_check(other, term, [earlier], [ruling]).qualified
+
+
+def test_blank_grade_list_must_agree_with_the_catalog_and_any_restrictions():
+    entry = rulebook().courses["IT 1113"]
+    blank = html(entry.code, "").replace(b"<span>Prerequisites:</span>", b"")
+    assert verify(blank, entry, "Spring 2027") == (0, False)
+    for variant in [
+        html(entry.code, mark("CS 1301")),
+        blank.replace(b"Levels:", b"Restrictions: approval required. Levels:"),
+        blank.replace(b"Levels:", b"Corequisites: IT 1114. Levels:"),
+    ]:
+        with pytest.raises(ValueError):
+            verify(variant, entry, "Spring 2027")
+    other = rulebook().courses["IT 4323"]
+    with pytest.raises(ValueError, match="eligibility"):
+        verify(html(other.code, ""), other, "Spring 2027")

@@ -63,10 +63,24 @@ CURRENT_CASES = (
     "CSE 3153",
     "CSE 3801",
     "CSE 4983",
+    "IT 1113",
+    "IT 1114",
+    "IT 1114L",
+    "IT 3123",
+    "IT 4323",
+    "IT 4823",
+    "IT 4833",
+    "IT 4843",
+    "IT 4853",
+    "IT 4883",
     "MATH 2202",
     "MATH 2345",
     "MTRE 2710",
     "STAT 2332",
+    "SWE 3633",
+    "SWE 3643",
+    "SWE 3683",
+    "SWE 4633",
 )
 CODES = ("202508", "202601", "202605", "202608", "202701", "202705")
 NAME = re.compile(
@@ -238,6 +252,14 @@ def verify(raw: bytes, entry: Registration, term: str) -> tuple[int, bool]:
             raise ValueError(f"Check the ungraded registration conditions for {entry.code}")
         return 0, False
     if not formula:
+        if (
+            modeled(entry.rule) == ALWAYS
+            and not entry.permission
+            and not entry.gpa
+            and not entry.semester_routes
+            and not entry.topic_specific
+        ):
+            return 0, False
         raise ValueError("Check eligibility restrictions")
     if entry.code == "CSE 2300":
         # The unparenthesized AND after two ORs makes the scope of math ambiguous.
@@ -286,6 +308,11 @@ def inspect(folder: Path, code: str, entry: Registration) -> tuple[Source, int]:
     if entry.code in NO_GRADED_COURSES:
         state = "conflict" if entry.code == "CS 2290" else "partial"
         finding = NO_GRADED_COURSES[entry.code]
+    elif not count and not entry.semester_routes:
+        finding = (
+            f"Checked {entry.credits} credit hour{'s' if entry.credits != 1 else ''}. "
+            "Neither the course entry nor the semester listing names a graded course prerequisite."
+        )
     elif entry.code in CLEARANCES:
         state = "partial"
         if entry.code == "CPE 3000":

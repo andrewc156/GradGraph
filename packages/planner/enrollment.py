@@ -145,8 +145,11 @@ class SemesterRoutes(Model):
             seen.add(key)
         return self
 
-    def relevant(self, codes: set[str]) -> bool:
+    def semester_only(self, codes: set[str]) -> bool:
         return any(set(group) <= codes for group in self.additional)
+
+    def catalog_only(self, codes: set[str]) -> bool:
+        return any(set(group) <= codes for group in self.omitted)
 
 
 class Registration(Course):
@@ -667,8 +670,15 @@ def enrollment_check(
         supplemental.append(semester)
     if review := entry.semester_routes:
         required = {m.required for m in proof.matches}
-        missing = any(set(group) <= required for group in review.omitted)
-        if missing or (proof.unmet and review.relevant(eligible_codes(before))):
+        actual = {m.course for m in proof.matches}
+        # A scoped decision can satisfy the published requirement with the semester
+        # route. An unrelated permission may still be pending, as for CS 4492.
+        unresolved = (
+            proof.unmet
+            and (not proof.matches or not entry.permission)
+            and review.semester_only(eligible_codes(before))
+        )
+        if not review.semester_only(actual) and (review.catalog_only(required) or unresolved):
             notes.append(review.question)
     if course.split()[0] in CCSE:
         bypass = False
@@ -742,7 +752,9 @@ def registration_questions(
             continue
         if course == "CSE 1322":
             question = trigonometry_question(codes)
-        elif (review := entry.semester_routes) and review.relevant(codes):
+        elif (review := entry.semester_routes) and (
+            review.semester_only(codes) or review.catalog_only(codes)
+        ):
             question = review.question
         else:
             continue

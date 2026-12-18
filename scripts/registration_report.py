@@ -87,6 +87,18 @@ def semester_review(book):
         ),
         "",
         (
+            "For both SWE 3683 and SWE 4633 all three 2026–27 semester listings name CS 3304. "
+            "Both catalog entries name CS 3305. The planner keeps CS 3305 and highlights the "
+            "difference when that path is used. Check either Data Structures code with the department."
+        ),
+        "",
+        (
+            "For IT 4323, all three listings agree with the catalog on IT 3123. The alternative is "
+            "CS 3501 in Owl Express and CS 3503 in the catalog. A scoped prerequisite decision "
+            "can resolve the difference for registration without changing degree credit."
+        ),
+        "",
+        (
             "For CSE 2300 the catalog requires B in CSE 1321 and its lab plus C in MATH 1113, 1190 or 1179. "
             "Owl Express also shows CSE 1301 and CSE 1311 at C. Its parentheses leave unclear which "
             "options require math. The replay checks the exact grade sequence and grouping and counts "

@@ -3081,6 +3081,552 @@
       "review_state": "checked",
       "format": "HTML",
       "finding": "Checked 3 graded course routes and 3 credit hours. Timing follows the catalog."
+    },
+    "owl.202608.IT1113": {
+      "source_id": "owl.202608.IT1113",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=1113&subj_code_in=IT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · IT 1113 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T10:13:02.098979+00:00",
+      "content_hash": "db43d299b65e9a8f99ff468b40da5b7629f8848e498fb107cac70dbdf0158b24",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202608.IT1114": {
+      "source_id": "owl.202608.IT1114",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=1114&subj_code_in=IT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · IT 1114 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T10:14:11.569472+00:00",
+      "content_hash": "18362462655fdbb6e7c465023d7310cfa474a94bb3655c0f3700c23a5d1e1911",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog."
+    },
+    "owl.202608.IT1114L": {
+      "source_id": "owl.202608.IT1114L",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=1114L&subj_code_in=IT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · IT 1114L · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T10:15:20.960479+00:00",
+      "content_hash": "c84c9aa952722f24e219441ce8ad7abecdf2c972533edc71655a34a343dd19ec",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 1 credit hour. Timing follows the catalog."
+    },
+    "owl.202608.IT3123": {
+      "source_id": "owl.202608.IT3123",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=3123&subj_code_in=IT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · IT 3123 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T10:16:30.348890+00:00",
+      "content_hash": "9eed2b4416a894dbc8b12789b3ba257580be624079885d10f6109821dbdd2579",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 graded course routes and 3 credit hours. Timing follows the catalog."
+    },
+    "owl.202608.IT4323": {
+      "source_id": "owl.202608.IT4323",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=4323&subj_code_in=IT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · IT 4323 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T10:17:39.786572+00:00",
+      "content_hash": "2c3d3f5268a64a49a1bb0660201cb28b630d9740b9f0ca6099b11dd069349de2",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "For IT 4323, both publications list IT 3123. The catalog also lists CS 3503, while Owl Express lists CS 3501 at C. Ask Information Technology which Computer Organization credit will clear registration. Check degree credit separately. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202608.IT4823": {
+      "source_id": "owl.202608.IT4823",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=4823&subj_code_in=IT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · IT 4823 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T09:53:56.927500+00:00",
+      "content_hash": "c4603f76752a47ebc4d1f0ced38d39d5a8becdc2b5396d21aff0c8d728b6ed8b",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 4 graded course routes and 3 credit hours. Timing follows the catalog."
+    },
+    "owl.202608.IT4833": {
+      "source_id": "owl.202608.IT4833",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=4833&subj_code_in=IT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · IT 4833 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T09:54:20.016230+00:00",
+      "content_hash": "8353f2f6a94f29c4b3b3ff6151b4dd99b23d04176fab1ca6e8b190332b7455d7",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 3 graded course routes and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202608.IT4843": {
+      "source_id": "owl.202608.IT4843",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=4843&subj_code_in=IT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · IT 4843 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T09:54:43.104031+00:00",
+      "content_hash": "722740250e0c05df0b5bfe37bdf380c3319baeeef05cd32e49b9fc7514d6c2cf",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 3 graded course routes and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202608.IT4853": {
+      "source_id": "owl.202608.IT4853",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=4853&subj_code_in=IT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · IT 4853 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T09:55:06.216738+00:00",
+      "content_hash": "cfc1b375767367075a581ece9a1c7aac4b855f29d6bc6c8c58ad019f49441b62",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 3 graded course routes and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202608.IT4883": {
+      "source_id": "owl.202608.IT4883",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=4883&subj_code_in=IT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · IT 4883 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T09:55:29.339630+00:00",
+      "content_hash": "562620253421b8ee60d0615ca1bdf3326e5407c969a370162428cc96b415c731",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 3 graded course routes and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202608.SWE3633": {
+      "source_id": "owl.202608.SWE3633",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=3633&subj_code_in=SWE",
+      "edition": "2026-2027",
+      "locator": "Owl Express · SWE 3633 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T09:55:52.452761+00:00",
+      "content_hash": "29908ecf9d02b4cb16c63dc7d16e0d3a04604df08ea31cbaef2d58a6071c8259",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 2 graded course routes and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202608.SWE3643": {
+      "source_id": "owl.202608.SWE3643",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=3643&subj_code_in=SWE",
+      "edition": "2026-2027",
+      "locator": "Owl Express · SWE 3643 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T09:56:15.580948+00:00",
+      "content_hash": "1aac3b8e734895a0c106daa160fdb15fed7a5204af01d06442aba52490e58dd9",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 2 graded course routes and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202608.SWE3683": {
+      "source_id": "owl.202608.SWE3683",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=3683&subj_code_in=SWE",
+      "edition": "2026-2027",
+      "locator": "Owl Express · SWE 3683 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T09:56:38.709124+00:00",
+      "content_hash": "64e3563eee207ba73aa4d226d8035c82dfa82cfdb3a4ebb47a9e613a96e408b2",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "For SWE 3683, Owl Express lists CS 3304 at C while the catalog requires CS 3305. Ask Software Engineering which Data Structures credit will clear registration. A degree substitution is a separate decision. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202608.SWE4633": {
+      "source_id": "owl.202608.SWE4633",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=4633&subj_code_in=SWE",
+      "edition": "2026-2027",
+      "locator": "Owl Express · SWE 4633 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T09:57:01.911330+00:00",
+      "content_hash": "5598cca165836f5d193736c532c53769ea520bbb3387ff34aad135534d00ab9c",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "For SWE 4633, Owl Express lists CS 3304 at C while the catalog requires CS 3305. Ask Software Engineering which Data Structures credit will clear registration. A degree substitution is a separate decision. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202701.IT1113": {
+      "source_id": "owl.202701.IT1113",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=1113&subj_code_in=IT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · IT 1113 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:13:25.256984+00:00",
+      "content_hash": "a009f9bba0d0a4c0de2c4b585b41906b1bb23a2ad457da92b124b5fe1b489ba6",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202701.IT1114": {
+      "source_id": "owl.202701.IT1114",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=1114&subj_code_in=IT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · IT 1114 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:14:34.686805+00:00",
+      "content_hash": "d6228b2723ee10c1a57db0c597d3419a7492b438163643fc3877437d70a3e1a8",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog."
+    },
+    "owl.202701.IT1114L": {
+      "source_id": "owl.202701.IT1114L",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=1114L&subj_code_in=IT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · IT 1114L · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:15:44.072040+00:00",
+      "content_hash": "edeca52a49c748cc5d8bffda2ef7900b97afd21a3b63823be21cba06211cf7a3",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 1 credit hour. Timing follows the catalog."
+    },
+    "owl.202701.IT3123": {
+      "source_id": "owl.202701.IT3123",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=3123&subj_code_in=IT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · IT 3123 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:16:53.464078+00:00",
+      "content_hash": "2ed0e9fc11fccb5511b9fbef9f149da0f8ef9f3bfe7bfc41af4307ab916aa03d",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 graded course routes and 3 credit hours. Timing follows the catalog."
+    },
+    "owl.202701.IT4323": {
+      "source_id": "owl.202701.IT4323",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=4323&subj_code_in=IT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · IT 4323 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:18:02.861455+00:00",
+      "content_hash": "5cebc7cd006912c67de779f8ede10534a82c34cfcad4c5700e6b05283040d3a5",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "For IT 4323, both publications list IT 3123. The catalog also lists CS 3503, while Owl Express lists CS 3501 at C. Ask Information Technology which Computer Organization credit will clear registration. Check degree credit separately. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202701.IT4823": {
+      "source_id": "owl.202701.IT4823",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=4823&subj_code_in=IT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · IT 4823 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:18:49.150451+00:00",
+      "content_hash": "cad59697b9fe137b28c5b2125828f9af5e2db0e2afdb1f3ea2ef60428218a126",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 4 graded course routes and 3 credit hours. Timing follows the catalog."
+    },
+    "owl.202701.IT4833": {
+      "source_id": "owl.202701.IT4833",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=4833&subj_code_in=IT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · IT 4833 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:19:35.413844+00:00",
+      "content_hash": "310adf3bbdf0f4313748638525e117e2ee40d5efa62a5c0d1e11d8ce0c6b3150",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 3 graded course routes and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202701.IT4843": {
+      "source_id": "owl.202701.IT4843",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=4843&subj_code_in=IT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · IT 4843 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:20:21.718279+00:00",
+      "content_hash": "8793e46ea97ee22791cc2f81ef8dbfdb8cc9538d97c88f5268f783494f6e422e",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 3 graded course routes and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202701.IT4853": {
+      "source_id": "owl.202701.IT4853",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=4853&subj_code_in=IT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · IT 4853 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:21:07.946471+00:00",
+      "content_hash": "7223a3207acad4343e7a1ce7c92257d6f21524499267fd4158e6d360291629f5",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 3 graded course routes and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202701.IT4883": {
+      "source_id": "owl.202701.IT4883",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=4883&subj_code_in=IT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · IT 4883 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:21:54.176251+00:00",
+      "content_hash": "6da308fd14a8e9d84b42e31abb56261110c8cce22cb518361f668df4c1490614",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 3 graded course routes and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202701.SWE3633": {
+      "source_id": "owl.202701.SWE3633",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=3633&subj_code_in=SWE",
+      "edition": "2026-2027",
+      "locator": "Owl Express · SWE 3633 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:22:40.412217+00:00",
+      "content_hash": "55bc1c3e19003a641e6ebc25012372655fe8663b97681a0ea81b0477fde93f4c",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 2 graded course routes and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202701.SWE3643": {
+      "source_id": "owl.202701.SWE3643",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=3643&subj_code_in=SWE",
+      "edition": "2026-2027",
+      "locator": "Owl Express · SWE 3643 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:23:26.629729+00:00",
+      "content_hash": "45c92733db69a5f472b024e8888a2d6097074555371947bbbe70afa23c2dc8d6",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 2 graded course routes and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202701.SWE3683": {
+      "source_id": "owl.202701.SWE3683",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=3683&subj_code_in=SWE",
+      "edition": "2026-2027",
+      "locator": "Owl Express · SWE 3683 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:24:12.981617+00:00",
+      "content_hash": "f5c2f30769829dd88dad3665f039ca5e3ea3a7d1a43a57847a2a731e041f97aa",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "For SWE 3683, Owl Express lists CS 3304 at C while the catalog requires CS 3305. Ask Software Engineering which Data Structures credit will clear registration. A degree substitution is a separate decision. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202701.SWE4633": {
+      "source_id": "owl.202701.SWE4633",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=4633&subj_code_in=SWE",
+      "edition": "2026-2027",
+      "locator": "Owl Express · SWE 4633 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:24:59.150284+00:00",
+      "content_hash": "4c617b0d4beca07693206e1f6ae5d62cde762479f698d3d290cebb5eb44b4b07",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "For SWE 4633, Owl Express lists CS 3304 at C while the catalog requires CS 3305. Ask Software Engineering which Data Structures credit will clear registration. A degree substitution is a separate decision. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202705.IT1113": {
+      "source_id": "owl.202705.IT1113",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=1113&subj_code_in=IT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · IT 1113 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:13:48.360504+00:00",
+      "content_hash": "a149ab6e2d75564be9cc3102e7f213770b2ecfd89a684fce889e0bbe2c354d62",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202705.IT1114": {
+      "source_id": "owl.202705.IT1114",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=1114&subj_code_in=IT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · IT 1114 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:14:57.840886+00:00",
+      "content_hash": "6b01e72e4292d6ff7695fb5d1c1dd7854cf0f8deb144f23273c7ff2df37ced50",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog."
+    },
+    "owl.202705.IT1114L": {
+      "source_id": "owl.202705.IT1114L",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=1114L&subj_code_in=IT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · IT 1114L · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:16:07.204368+00:00",
+      "content_hash": "80c4b2cbc33cda425a1e24e757a306151a819b0e454af80dda8fcdf1f420e742",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 1 credit hour. Timing follows the catalog."
+    },
+    "owl.202705.IT3123": {
+      "source_id": "owl.202705.IT3123",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=3123&subj_code_in=IT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · IT 3123 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:17:16.548302+00:00",
+      "content_hash": "103b3b60a0a2e677d56c82eca00e1876a38a3f404265616885560d20af53e407",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 graded course routes and 3 credit hours. Timing follows the catalog."
+    },
+    "owl.202705.IT4323": {
+      "source_id": "owl.202705.IT4323",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=4323&subj_code_in=IT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · IT 4323 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:18:25.989237+00:00",
+      "content_hash": "306c39ee8c099b4bb9d40d6df16dd13d0769627ba1d25a09bc521ec056b93086",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "For IT 4323, both publications list IT 3123. The catalog also lists CS 3503, while Owl Express lists CS 3501 at C. Ask Information Technology which Computer Organization credit will clear registration. Check degree credit separately. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202705.IT4823": {
+      "source_id": "owl.202705.IT4823",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=4823&subj_code_in=IT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · IT 4823 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:19:12.310372+00:00",
+      "content_hash": "25172a669b3cd7a2f335f390aa0ce34c0481738ebadfbb0baf5d85a44438cf53",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 4 graded course routes and 3 credit hours. Timing follows the catalog."
+    },
+    "owl.202705.IT4833": {
+      "source_id": "owl.202705.IT4833",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=4833&subj_code_in=IT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · IT 4833 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:19:58.508766+00:00",
+      "content_hash": "1376feda421b0902ced5b5479bb50167efe3928fbfa9b13614a327194fdd789c",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 3 graded course routes and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202705.IT4843": {
+      "source_id": "owl.202705.IT4843",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=4843&subj_code_in=IT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · IT 4843 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:20:44.836498+00:00",
+      "content_hash": "bd27d9e13833e801d6c2a5973298892decaeeeb443a00915919915855809dac4",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 3 graded course routes and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202705.IT4853": {
+      "source_id": "owl.202705.IT4853",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=4853&subj_code_in=IT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · IT 4853 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:21:31.064870+00:00",
+      "content_hash": "103123b130078683f6350008e81b45574157dcb301e946569a4d04488ee4326a",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 3 graded course routes and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202705.IT4883": {
+      "source_id": "owl.202705.IT4883",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=4883&subj_code_in=IT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · IT 4883 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:22:17.305334+00:00",
+      "content_hash": "c470b4ca9f0413a4dd13d8cdb8f8718a7a283230c120b3e38af8ab7e01a916cc",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 3 graded course routes and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202705.SWE3633": {
+      "source_id": "owl.202705.SWE3633",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=3633&subj_code_in=SWE",
+      "edition": "2026-2027",
+      "locator": "Owl Express · SWE 3633 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:23:03.540616+00:00",
+      "content_hash": "ab3173a9d501e8a355f2852704abed92a4936f387b231fa649559b57b2a9dd53",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 2 graded course routes and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202705.SWE3643": {
+      "source_id": "owl.202705.SWE3643",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=3643&subj_code_in=SWE",
+      "edition": "2026-2027",
+      "locator": "Owl Express · SWE 3643 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:23:49.755212+00:00",
+      "content_hash": "5c2de7dde7d673b85c42ff612bd2a87a8f8073709a90e0eed0748a853d5cac0c",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 2 graded course routes and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202705.SWE3683": {
+      "source_id": "owl.202705.SWE3683",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=3683&subj_code_in=SWE",
+      "edition": "2026-2027",
+      "locator": "Owl Express · SWE 3683 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:24:36.243701+00:00",
+      "content_hash": "d1c665c9eb312abb013753ba3e3e91237044859de74caf12c94c79f1aa1adfc3",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "For SWE 3683, Owl Express lists CS 3304 at C while the catalog requires CS 3305. Ask Software Engineering which Data Structures credit will clear registration. A degree substitution is a separate decision. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202705.SWE4633": {
+      "source_id": "owl.202705.SWE4633",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=4633&subj_code_in=SWE",
+      "edition": "2026-2027",
+      "locator": "Owl Express · SWE 4633 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:25:22.252662+00:00",
+      "content_hash": "40cd43a3533d03c6478eb3a2dafa03d5b5ad60c67fe07cd9f79b408fa6b7e0c9",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "For SWE 4633, Owl Express lists CS 3304 at C while the catalog requires CS 3305. Ask Software Engineering which Data Structures credit will clear registration. A degree substitution is a separate decision. EXXX Y is not treated as course credit or permission."
     }
   },
   "courses": {
@@ -18365,7 +18911,20 @@
       },
       "coverage": "current",
       "source_id": "catalog26",
-      "locator": "IT 4323 / PDF p. 1210"
+      "locator": "IT 4323 / PDF p. 1210",
+      "semester_routes": {
+        "additional": [
+          [
+            "CS 3501"
+          ]
+        ],
+        "omitted": [
+          [
+            "CS 3503"
+          ]
+        ],
+        "question": "For IT 4323, both publications list IT 3123. The catalog also lists CS 3503, while Owl Express lists CS 3501 at C. Ask Information Technology which Computer Organization credit will clear registration. Check degree credit separately."
+      }
     },
     "IT 4333": {
       "code": "IT 4333",
@@ -24788,7 +25347,20 @@
       },
       "coverage": "current",
       "source_id": "current.SWE3683",
-      "locator": "SWE 3683 / course detail"
+      "locator": "SWE 3683 / course detail",
+      "semester_routes": {
+        "additional": [
+          [
+            "CS 3304"
+          ]
+        ],
+        "omitted": [
+          [
+            "CS 3305"
+          ]
+        ],
+        "question": "For SWE 3683, Owl Express lists CS 3304 at C while the catalog requires CS 3305. Ask Software Engineering which Data Structures credit will clear registration. A degree substitution is a separate decision."
+      }
     },
     "SWE 4324": {
       "code": "SWE 4324",
@@ -24814,7 +25386,20 @@
       },
       "coverage": "current",
       "source_id": "current.SWE4633",
-      "locator": "SWE 4633 / course detail"
+      "locator": "SWE 4633 / course detail",
+      "semester_routes": {
+        "additional": [
+          [
+            "CS 3304"
+          ]
+        ],
+        "omitted": [
+          [
+            "CS 3305"
+          ]
+        ],
+        "question": "For SWE 4633, Owl Express lists CS 3304 at C while the catalog requires CS 3305. Ask Software Engineering which Data Structures credit will clear registration. A degree substitution is a separate decision."
+      }
     },
     "SWE 4663": {
       "code": "SWE 4663",
@@ -25733,5 +26318,5 @@
       "locator": "WRIT 4130 / PDF p. 1577"
     }
   },
-  "version": "1f2eb11e37c66ad6"
+  "version": "7776b257a6f1b8a7"
 }
