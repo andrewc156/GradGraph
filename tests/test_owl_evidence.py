@@ -114,7 +114,7 @@ def test_replay_requires_the_same_bytes_and_exact_source(tmp_path):
 
 def test_each_control_has_an_individual_dated_source():
     book = rulebook()
-    assert len(set(cases())) == 273
+    assert len(set(cases())) == 315
     for code, course in cases():
         key, url = locator(code, course)
         src = book.sources[key]
@@ -924,3 +924,85 @@ def test_legacy_data_structures_conditions_must_include_both_components():
     ):
         with pytest.raises(ValueError):
             verify(changed, entry, "Spring 2027")
+
+
+@pytest.mark.parametrize(
+    "language",
+    [
+        "ARAB",
+        "ASL",
+        "CHIN",
+        "FREN",
+        "GRMN",
+        "HEBR",
+        "ITAL",
+        "JAPN",
+        "KOR",
+        "LATN",
+        "PORT",
+        "RUSS",
+        "SPAN",
+        "WLC",
+    ],
+)
+def test_second_language_course_accepts_prior_credit_or_a_separate_confirmed_placement(language):
+    first, second = language + " 1001", language + " 1002"
+    term = "Spring 2027"
+    proof = enrollment_check(second, term, [prior(first)], [])
+    assert proof.qualified and proof.used == [first]
+    assert not enrollment_check(second, term, [prior(first, "D")], []).qualified
+    assert not enrollment_check(
+        second, term, [prior(first).model_copy(update={"term": term})], []
+    ).qualified
+    clearance = Approval(
+        kind="permission", courses=[second], evidence="Synthetic placement", start=term, until=term
+    )
+    assert not enrollment_check(second, term, [], [clearance]).qualified
+    clearance.status = "documented"
+    placed = enrollment_check(second, term, [], [clearance])
+    assert placed.qualified and placed.clearances == [1] and not placed.matches
+    assert not enrollment_check(second, "Summer 2027", [], [clearance]).qualified
+
+
+@pytest.mark.parametrize("language", ["ASL", "ARAB"])
+def test_language_listing_checks_the_course_without_erasing_placement(language):
+    code = language + " 1002"
+    entry = rulebook().courses[code]
+    assert verify(html(code, mark(language + " 1001")), entry, "Spring 2027") == (1, False)
+    result = enrollment_check(code, "Spring 2027", [], [])
+    assert not result.qualified
+    assert any(
+        s.review_state == "partial" and "placement" in s.finding for s in result.supplemental
+    )
+    for changed in (
+        mark(language + " 1001", "B"),
+        mark("SPAN 1001"),
+        "",
+        mark(language + " 1001") + " or EXXX Y",
+    ):
+        with pytest.raises(ValueError):
+            verify(html(code, changed), entry, "Spring 2027")
+    old = entry.model_copy(deep=True)
+    old.rule = old.rule.children[0]
+    with pytest.raises(ValueError, match="placement"):
+        verify(html(code, mark(language + " 1001")), old, "Spring 2027")
+
+
+def test_same_2332_title_has_two_different_prerequisite_lists_in_owl_express():
+    for code in ("202608", "202701", "202705"):
+        term = term_for(code)
+        past = prior("MATH 1179").model_copy(update={"term": "Summer 2026"})
+        current = enrollment_check("STAT 2332", term, [past], [])
+        assert current.qualified and current.used == ["MATH 1179"]
+        old = enrollment_check("MATH 2332", term, [past], [])
+        assert old.qualified is None and old.coverage == "unconfirmed"
+        support = next(s for s in old.supplemental if s.source_id == locator(code, "MATH 2332")[0])
+        assert support.review_state == "conflict" and support.finding in old.notes
+        assert "MATH 1190" in support.finding and "STAT 2332" in support.finding
+    entry = rulebook().courses["MATH 2332"]
+    actual = html(entry.code, f"EXXX Y or ({mark('MATH 1190')})").replace(
+        b"Example", entry.title.encode()
+    )
+    assert verify(actual, entry, "Spring 2027") == (1, True)
+    with pytest.raises(ValueError, match="MATH 2332"):
+        verify(actual.replace(b"1190", b"1179"), entry, "Spring 2027")

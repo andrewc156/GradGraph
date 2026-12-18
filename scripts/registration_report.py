@@ -127,6 +127,11 @@ def semester_review(book):
         ),
         "",
         (
+            "For introductory language courses ending in 1002, a C in the corresponding 1001 "
+            "course is the graded route. A documented placement or approved equivalent may also "
+            "allow registration. It awards no extra credit. "
+            "MATH 2332 appears in all three semesters. Its listing calls for MATH 1190. "
+            "STAT 2332 also permits MATH 1179. The shared number establishes no substitution. "
             "For MATH 2345 all three 2026–27 semesters also allow MATH 1112 at C. "
             "The catalog only lists MATH 1113, 1190 or 1179. Ask Mathematics about MATH 1112 before "
             "using it for Discrete Mathematics. A CCSE programming bypass cannot approve this route."

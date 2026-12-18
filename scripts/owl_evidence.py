@@ -28,6 +28,19 @@ CURRENT_CASES = (
     "AI 4277",
     "AI 4732",
     "AI 4742",
+    "AMST 1102",
+    "ANTH 1102",
+    "ANTH 1105",
+    "ARAB 1001",
+    "ARAB 1002",
+    "ART 1107",
+    "ASIA 1102",
+    "ASL 1001",
+    "ASL 1002",
+    "BIOL 1107",
+    "BIOL 1107L",
+    "BIOL 1108",
+    "BIOL 1108L",
     "CPE 2200",
     "CPE 3000",
     "CS 2290",
@@ -92,6 +105,7 @@ CURRENT_CASES = (
     "MATH 2202",
     "MATH 2203",
     "MATH 2306",
+    "MATH 2332",
     "MATH 2345",
     "MATH 3260",
     "MTRE 2710",
@@ -103,6 +117,7 @@ CURRENT_CASES = (
     "TCOM 2010",
 )
 HISTORICAL_CODES = (
+    "AADS 1102",
     "CS 1301",
     "CS 1302",
     "CS 3304",
@@ -117,7 +132,36 @@ HISTORICAL_CODES = (
     "CS 4472",
     "CS 4732",
     "CS 4742",
+    "MATH 1112",
+    "SCI 1101",
+    "SWE 3843",
 )
+SEMESTER_ONLY = {
+    "CS 4242": {
+        frozenset({"course/C/CS 3305", "course/C/CS 3305L"}),
+        frozenset({"course/C/CS 3304"}),
+    },
+    "MATH 2332": {frozenset({"course/C/MATH 1190"})},
+}
+LANGUAGE_PLACEMENT = {
+    f"{subject} 1002"
+    for subject in (
+        "ARAB",
+        "ASL",
+        "CHIN",
+        "FREN",
+        "GRMN",
+        "HEBR",
+        "ITAL",
+        "JAPN",
+        "KOR",
+        "LATN",
+        "PORT",
+        "RUSS",
+        "SPAN",
+        "WLC",
+    )
+}
 CODES = ("202508", "202601", "202605", "202608", "202701", "202705")
 NAME = re.compile(
     r"Undergraduate Semester level ([A-Z]{2,6} [1-4]\d{3}[A-Z]?) Minimum Grade of ([BC])\b"
@@ -229,6 +273,12 @@ def expected(entry: Registration, term: str) -> Routes:
         )
         for group in modeled(entry.rule)
     )
+    if entry.code in LANGUAGE_PLACEMENT:
+        first = entry.code.removesuffix("2") + "1"
+        if modeled(entry.rule) != {frozenset({"permission"}), frozenset({f"prior/C/{first}"})}:
+            raise ValueError(f"Check the placement and prior language courses for {entry.code}")
+        # The catalog offers documented placement outside the semester's graded course groups.
+        groups -= {frozenset()}
     if review := entry.semester_routes:
 
         def alternatives(routes: list[list[str]]) -> Routes:
@@ -341,19 +391,15 @@ def verify(raw: bytes, entry: Registration, term: str) -> tuple[int, bool]:
     if "Restrictions:" in text or "Corequisites:" in text or text.count("Prerequisites:") > 1:
         raise ValueError("Check eligibility restrictions")
     formula = text.partition("Prerequisites:")[2].strip()
-    if entry.code == "CS 4242":
+    if entry.code in SEMESTER_ONLY:
         routes, bypass = conditions(formula)
         if (
             entry.coverage != "unconfirmed"
             or title != entry.title
             or not bypass
-            or routes
-            != {
-                frozenset({"course/C/CS 3305", "course/C/CS 3305L"}),
-                frozenset({"course/C/CS 3304"}),
-            }
+            or routes != SEMESTER_ONLY[entry.code]
         ):
-            raise ValueError("Review the semester-only evidence for CS 4242")
+            raise ValueError(f"Review the semester-only evidence for {entry.code}")
         return len(routes), bypass
     if entry.code in NO_GRADED_COURSES:
         if formula or not entry.permission or expected(entry, term) != ALWAYS:
@@ -442,12 +488,27 @@ def inspect(folder: Path, code: str, entry: Registration) -> tuple[Source, int]:
             f"Checked {entry.credits} credit hour{'s' if entry.credits != 1 else ''}. "
             "Neither the course entry nor the semester listing names a graded course prerequisite."
         )
+    elif entry.code in LANGUAGE_PLACEMENT:
+        state = "conflict" if entry.semester_routes else "partial"
+        if entry.semester_routes:
+            finding = entry.semester_routes.question
+        finding += (
+            " Owl Express lists the graded course route. The catalog also allows placement "
+            "or an equivalent. Confirm that decision separately."
+        )
     elif entry.code == "CS 4242":
         state = "conflict"
         finding = (
             f"Owl Express lists CS 4242 in {term} for three hours, with C or better in CS 3304 "
             "or in both CS 3305 and CS 3305L. The current catalog has no matching entry. "
             "Confirm the active course number and requirements with CCSE."
+        )
+    elif entry.code == "MATH 2332":
+        state = "conflict"
+        finding = (
+            f"Owl Express lists MATH 2332 in {term} for three hours with C or better in MATH 1190. "
+            "The current catalog lists STAT 2332. Confirm the active course, registration rules "
+            "and any degree substitution separately."
         )
     elif entry.code in CLEARANCES:
         state = "partial"
