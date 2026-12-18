@@ -235,3 +235,27 @@ def test_every_grade_threshold_has_evidence_in_its_own_edition(year):
     assert degree.coverage["grades"] == "checked"
     record = audit(passing_record(year))
     assert len({s.source_id for s in record.sources}) == len(record.sources)
+
+
+@pytest.mark.parametrize("reverse", [True, False])
+@pytest.mark.parametrize("shift", [0, 1, 13])
+def test_required_major_choice_precedes_the_elective_pool_when_credit_totals_tie(reverse, shift):
+    req = passing_record("2018-2019")
+    next(a for a in req.attempts if a.course == "CS 4365").course = "CS 4265"
+    req.attempts = req.attempts[shift:] + req.attempts[:shift]
+    if reverse:
+        req.attempts.reverse()
+
+    def slots():
+        result = audit(req).posted
+        assert result.validated and result.applied == 117 and not result.complete
+        return {p.rule.id: p for p in result.progress}
+
+    normal = slots()
+    assert [a.course for a in normal["major.choice"].evidence] == ["CS 4504"]
+    assert any("CS 4265" in note for note in normal["electives.general"].issues)
+    req.allocation_pins = {"CS4504": "electives.general"}
+    pinned = slots()
+    assert pinned["major.choice"].missing == 3
+    assert pinned["electives.general"].state == "met"
+    assert "CS 4265" not in {a.course for a in pinned["electives.general"].evidence}

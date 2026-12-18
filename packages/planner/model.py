@@ -220,11 +220,12 @@ class PlanningModel:
 
         # The transcript keeps reported credit. An unverified claim cannot
         # unlock a threshold unless a selected substitution documents it.
-        balance = dict(earning)
+        conditional = {}
         for row in eligible:
             if credit_issue(row, data.degree):
                 uses = allocation.consumed[row.id]
-                balance[row.id] = self.enrollment.gate(uses, any_of=True) if uses else 0
+                conditional[row.id] = self.enrollment.gate(uses, any_of=True) if uses else 0
+        balance = earning | conditional
 
         support = defaultdict(list)
         for minimum, include in [
@@ -234,6 +235,9 @@ class PlanningModel:
         ]:
             total = sum(r.credits * balance.get(r.id, 1) for r in eligible if include(r))
             model.add(total >= minimum)
+            # Removing a given number of credits has the same effect on this
+            # threshold for every option with that net gain.
+            by_gain = {}
             for row in future:
                 previous = earlier.get(data.identity(row))
                 prior_hours = (
@@ -242,11 +246,16 @@ class PlanningModel:
                     else 0
                 )
                 gain = row.credits - prior_hours if include(row) else 0
-                if gain > 0:
+                if gain <= 0:
+                    continue
+                if gain not in by_gain:
                     needed = model.new_bool_var("graduation_hours")
-                    model.add(needed <= balance[row.id])
-                    model.add(total - gain < minimum).only_enforce_if(needed)
-                    support[row.id].append(needed)
+                    model.add(total < minimum + gain).only_enforce_if(needed)
+                    by_gain[gain] = needed
+                counts = by_gain[gain]
+                if row.id in conditional:
+                    counts = self.enrollment.gate([counts, conditional[row.id]], any_of=False)
+                support[row.id].append(counts)
 
         for opt in data.options:
             if not opt.residence_only:

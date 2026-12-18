@@ -59,8 +59,13 @@ def _match(
     if rule.operator in {"course", "any_of"}:
         model.add(count <= 1)
     if rule.operator == "credits_from" and not limited:
+        by_hours = defaultdict(list)
         for choice in choices:
-            model.add(amount - choice.credit.hours < rule.hours).only_enforce_if(choice.take)
+            by_hours[choice.credit.hours].append(choice.take)
+        for hours, flags in by_hours.items():
+            picked = model.new_bool_var("selected_amount")
+            model.add_max_equality(picked, flags)
+            model.add(amount < rule.hours + hours).only_enforce_if(picked)
     if rule.count:
         model.add(count <= rule.count)
         model.add(count == rule.count).only_enforce_if(met)
@@ -204,8 +209,14 @@ class AllocationModel:
         total = (self.applied * (len(self.rules) + 1) + self.met) * 121 + self.specific
         earned = model.new_int_var(0, 21, "major.residence")
         model.add_min_equality(earned, [21, sum(self.major.values())])
+        # Protect a required course or one-course choice before using it
+        # in a wider pool, such as science labs or major electives.
+        required = sum(
+            m.hours for m in self.matches.values() if m.rule.operator in {"course", "any_of"}
+        )
         # Each multiplier exceeds the entire range of the less important objective.
-        model.maximize((total * 22 + earned) * (self.available_hours + 1) - self.raw)
+        coverage = (total * 22 + earned) * 121 + required
+        model.maximize(coverage * (self.available_hours + 1) - self.raw)
 
     def read(self, solver: cp_model.CpSolver) -> list[Progress]:
         ledger = defaultdict(list)

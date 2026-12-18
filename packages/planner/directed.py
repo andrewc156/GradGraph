@@ -1,5 +1,6 @@
 """Registration policy §2.13 limits directed study used toward the degree."""
 
+from collections import defaultdict
 from typing import TYPE_CHECKING
 
 from ortools.sat.python import cp_model
@@ -44,14 +45,19 @@ def _limit_free(model, match: "Match", course_hours, budget):
     model.add_min_equality(match.hours, [match.rule.hours, normal + special, normal + budget])
     # Removing any chosen course must reduce the credited total. A four-hour
     # directed study can contribute three, leaving room for two ordinary hours.
-    without = {}
+    # Equal amounts of ordinary and directed credit have identical effects.
+    by_hours = defaultdict(list)
     for choice, n in course_hours:
+        by_hours[choice.credit.hours - n, n].append(choice.take)
+    without = {}
+    for (ordinary, n), flags in by_hours.items():
         if n not in without:
             available = model.new_int_var(-n, 3, "available_directed_credit")
             model.add_min_equality(available, [budget, special - n])
             without[n] = available
-        reduced = normal - (choice.credit.hours - n) + without[n]
-        model.add(reduced < match.hours).only_enforce_if(choice.take)
+        picked = model.new_bool_var("selected_free_amount")
+        model.add_max_equality(picked, flags)
+        model.add(normal + without[n] < match.hours + ordinary).only_enforce_if(picked)
 
 
 def limit_directed(model: cp_model.CpModel, matches: dict[str, "Match"], directed: set[str]):
