@@ -1,4 +1,4 @@
-"""Cross-check degree course hours against a separate Fall Owl Express listing."""
+"""Cross-check degree course hours against dated Owl Express listings."""
 
 import argparse
 from pathlib import Path
@@ -6,7 +6,9 @@ from pathlib import Path
 from packages.planner.catalog import YEARS, Edition, catalog
 from packages.planner.semester import (
     DIRECTORY,
+    Listing,
     SemesterCredits,
+    academic_terms,
     checked,
     listing,
     locator,
@@ -17,22 +19,31 @@ from scripts.owl_evidence import course_detail, empty_result, read_detail
 
 
 def capture(folder: Path, degree: Edition) -> SemesterCredits:
-    """Read only named courses from this term. Preserve the catalog as a separate authority."""
-    semester = degree.year[:4] + "08"
-    entries = {}
-    unavailable = {}
+    """Compare the opening fall and any later lookups for the same course and edition."""
+    fall, spring, summer = academic_terms(degree.year)
+    review = SemesterCredits(edition=degree.year, entries={})
     for code in sorted(degree.courses):
-        key, _ = locator(semester, code)
-        path = folder / (key.replace(".", "-") + ".html")
-        if not path.exists():
-            continue
-        raw, stamp, digest = read_detail(folder, semester, code)
-        if empty_result(raw, term_for(semester)):
-            unavailable[code] = unavailable_listing(degree, code, stamp, digest)
-            continue
-        title, hours, _ = course_detail(raw, code, term_for(semester))
-        entries[code] = listing(degree, code, title, hours, stamp, digest)
-    return SemesterCredits(edition=degree.year, entries=entries, unavailable=unavailable)
+        for semester in (fall, spring, summer):
+            key, _ = locator(semester, code)
+            path = folder / (key.replace(".", "-") + ".html")
+            if not path.exists():
+                if semester == fall:
+                    break
+                continue
+            raw, stamp, digest = read_detail(folder, semester, code)
+            term = term_for(semester)
+            if empty_result(raw, term):
+                row = unavailable_listing(degree, code, stamp, digest, semester=semester)
+            else:
+                title, hours, _ = course_detail(raw, code, term)
+                row = listing(degree, code, title, hours, stamp, digest, semester=semester)
+            if semester != fall:
+                review.later_terms.setdefault(code, []).append(row)
+            elif isinstance(row, Listing):
+                review.entries[code] = row
+            else:
+                review.unavailable[code] = row
+    return review
 
 
 def stage(folder: Path, degree: Edition, candidate: Path) -> SemesterCredits:
@@ -67,13 +78,18 @@ def main():
                 raise ValueError("The semester evidence differs. Stage a new candidate for review.")
         matches, different, missing = checked(degree, review)
         print(
-            f"{args.year} · {matches} match · {different} differ · {missing} without a semester check"
+            f"{args.year} · {matches} match · {different} differ · {missing} without fall hours"
+            f" · {sum(map(len, review.later_terms.values()))} later checks"
         )
         for code, row in review.unavailable.items():
             print(code, row.finding)
         for code, row in review.entries.items():
             if row.review_state != "checked":
                 print(code, row.finding)
+        for code, rows in review.later_terms.items():
+            for row in rows:
+                if row.review_state != "checked":
+                    print(code, row.effective_from, row.finding)
     except (ValueError, OSError, KeyError, TypeError) as error:
         parser.error(str(error))
 

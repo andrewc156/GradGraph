@@ -47,10 +47,34 @@ class SemesterCredits(Model):
     unavailable: dict[CourseCode, Source] = Field(
         default_factory=dict, exclude_if=lambda rows: not rows
     )
+    later_terms: dict[CourseCode, list[Listing | Source]] = Field(
+        default_factory=dict, exclude_if=lambda rows: not rows
+    )
+
+
+def academic_terms(edition: str) -> tuple[str, str, str]:
+    """Order the semester identifiers within one academic year."""
+    return edition[:4] + "08", edition[5:] + "01", edition[5:] + "05"
+
+
+def _semester(degree: Edition, term: str | None) -> str:
+    terms = academic_terms(degree.year)
+    if term is None:
+        return terms[0]
+    if term not in terms:
+        raise ValueError("Semester outside the selected academic year")
+    return term
 
 
 def listing(
-    degree: Edition, course: str, title: str, hours: list[int], retrieved: str, digest: str
+    degree: Edition,
+    course: str,
+    title: str,
+    hours: list[int],
+    retrieved: str,
+    digest: str,
+    *,
+    semester: str | None = None,
 ) -> Listing:
     if (
         course not in degree.courses
@@ -63,7 +87,7 @@ def listing(
         or datetime.fromisoformat(retrieved).tzinfo is None
     ):
         raise ValueError(f"Check the dated credit entry for {course}")
-    semester = degree.year[:4] + "08"
+    semester = _semester(degree, semester)
     key, url = locator(semester, course)
     term = term_for(semester)
     expected = degree.courses[course]
@@ -92,7 +116,12 @@ def listing(
 
 
 def unavailable_listing(
-    degree: Edition, code: str, stamp: str | None, digest: str | None
+    degree: Edition,
+    code: str,
+    stamp: str | None,
+    digest: str | None,
+    *,
+    semester: str | None = None,
 ) -> Source:
     if (
         code not in degree.courses
@@ -101,7 +130,7 @@ def unavailable_listing(
         or datetime.fromisoformat(stamp).tzinfo is None
     ):
         raise ValueError(f"Check the missing listing for {code}")
-    semester = degree.year[:4] + "08"
+    semester = _semester(degree, semester)
     key, url = locator(semester, code)
     term = term_for(semester)
     return Source(
@@ -136,6 +165,35 @@ def checked(degree: Edition, review: SemesterCredits) -> tuple[int, int, int]:
         if entry != expected:
             raise ValueError(f"Review changed semester evidence for {code} in {degree.year}")
         matches += int(entry.review_state == "checked")
+    _, spring, summer = academic_terms(degree.year)
+    available = {term_for(term): term for term in (spring, summer)}
+    for code, rows in review.later_terms.items():
+        terms = [available.get(row.effective_from) for row in rows]
+        if (code not in review.entries and code not in review.unavailable) or terms not in (
+            [spring],
+            [summer],
+            [spring, summer],
+        ):
+            raise ValueError(f"Check later terms against the fall record for {code}")
+        for semester, row in zip(terms, rows, strict=True):
+            if isinstance(row, Listing):
+                expected = listing(
+                    degree,
+                    code,
+                    row.title,
+                    row.hours,
+                    row.retrieved_at,
+                    row.content_hash,
+                    semester=semester,
+                )
+            else:
+                expected = unavailable_listing(
+                    degree, code, row.retrieved_at, row.content_hash, semester=semester
+                )
+            if row != expected:
+                raise ValueError(
+                    f"Review changed semester evidence for {code} in {row.effective_from}"
+                )
     total = len(review.entries)
     return matches, total - matches, len(degree.courses) - total
 
@@ -184,6 +242,9 @@ class CourseCheck(Model):
     captured: str | None
     content_hash: str | None
     semester: Listing | Source | None
+    later_terms: list[Listing | Source] = Field(
+        default_factory=list, exclude_if=lambda rows: not rows
+    )
     programming: ProgrammingGrades | None = Field(default=None, exclude_if=lambda x: x is None)
 
 
@@ -222,12 +283,14 @@ def compare_credits(year: str) -> CreditComparison:
     path = DIRECTORY / f"{year}.json"
     revision = None
     sources: dict[str, Source] = {}
+    later = {}
     if path.exists():
         raw = path.read_bytes()
         review = SemesterCredits.model_validate_json(raw)
         checked(degree, review)
         revision = hashlib.sha256(raw).hexdigest()[:16]
         sources = review.entries | review.unavailable
+        later = review.later_terms
     grades = programming_reviews().get(year, {})
     courses = {}
     for code, course in sorted(degree.courses.items()):
@@ -241,6 +304,7 @@ def compare_credits(year: str) -> CreditComparison:
             captured=source.retrieved_at if source else None,
             content_hash=source.content_hash if source else None,
             semester=semester,
+            later_terms=later.get(code, []),
             programming=row,
         )
     return CreditComparison(

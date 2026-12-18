@@ -10,8 +10,8 @@ from packages.planner.semester import DIRECTORY, SemesterCredits, checked, locat
 from scripts.semester_credits import capture, stage
 
 
-def page(folder, year, course, label, name="Synthetic course", term=None):
-    stamp = year[:4] + "08"
+def page(folder, year, course, label, name="Synthetic course", term=None, stamp=None):
+    stamp = stamp or year[:4] + "08"
     key, url = locator(stamp, course)
     stem = folder / (key.replace(".", "-") + ".html")
     raw = f"""
@@ -303,3 +303,74 @@ def test_missing_or_stale_comparison_cannot_leak_another_edition_or_break_audit(
         assert client.post("/audit", json={"year": CURRENT, "attempts": []}).status_code == 200
     finally:
         semester.compare_credits.cache_clear()
+
+
+def three_terms(tmp_path):
+    degree = catalog(CURRENT)
+    page(tmp_path, CURRENT, "CS 3305", "3.000")
+    page(tmp_path, CURRENT, "CS 3305", "4.000", term="Spring Semester 2027", stamp="202701")
+    page(tmp_path, CURRENT, "CS 3305", "3.000", term="Summer Semester 2027", stamp="202705")
+    return degree, stage(tmp_path, degree, tmp_path / "review.json")
+
+
+def test_a_changed_spring_listing_neither_rewrites_the_degree_nor_inflates_the_fall_count(tmp_path):
+    degree, review = three_terms(tmp_path)
+    assert checked(degree, review) == (1, 0, len(degree.courses) - 1)
+    assert degree.courses["CS 3305"].credits == 3
+    assert review.entries["CS 3305"].effective_from == "Fall 2026"
+    assert review.entries["CS 3305"].hours == [3]
+    spring, summer = review.later_terms["CS 3305"]
+    assert spring.hours == [4] and spring.review_state == "conflict"
+    assert summer.hours == [3] and summer.review_state == "checked"
+    assert spring.url == locator("202701", "CS 3305")[1]
+    assert summer.url == locator("202705", "CS 3305")[1]
+    assert capture(tmp_path, degree) == review
+
+
+@pytest.mark.parametrize(
+    "fault",
+    [
+        "reordered",
+        "repeated",
+        "other year",
+        "absent fall",
+        "rewritten",
+        "url",
+        "wrong course",
+        "unknown term",
+    ],
+)
+def test_later_terms_require_their_own_identity_and_same_year_fall_record(tmp_path, fault):
+    degree, review = three_terms(tmp_path)
+    key = "CS 3305"
+    rows = review.later_terms[key]
+    match fault:
+        case "reordered":
+            rows.reverse()
+        case "repeated":
+            rows[1] = rows[0]
+        case "other year":
+            rows[0].effective_from = "Spring 2028"
+        case "absent fall":
+            review.entries.clear()
+        case "rewritten":
+            rows[0].hours = [3]
+        case "url":
+            rows[1].url = rows[0].url
+        case "wrong course":
+            review.later_terms = {"CS 3304": rows}
+        case "unknown term":
+            rows[0].effective_from = "May 2027"
+    with pytest.raises(ValueError):
+        checked(degree, review)
+
+
+def test_later_lookups_keep_a_blank_response_separate_from_three_hour_credit():
+    from packages.planner.semester import compare_credits
+
+    entry = compare_credits("2016-2017").courses["CS 4472"]
+    assert entry.course.credits == 3
+    all_terms = [entry.semester, *entry.later_terms]
+    assert [s.effective_from for s in all_terms] == ["Fall 2016", "Spring 2017", "Summer 2017"]
+    assert all(s.review_state == "unavailable" and not hasattr(s, "hours") for s in all_terms)
+    assert len({s.source_id for s in all_terms}) == len({s.url for s in all_terms}) == 3

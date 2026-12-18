@@ -1939,5 +1939,35 @@
       "format": "HTML",
       "finding": "No semester entry was displayed. The degree option is unchanged."
     }
+  },
+  "later_terms": {
+    "CS 4472": [
+      {
+        "source_id": "owl.201701.CS4472.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201701&crse_numb_in=4472&subj_code_in=CS",
+        "edition": "2016-2017",
+        "locator": "Owl Express · CS 4472 · Spring 2017 course detail request",
+        "retrieved_at": "2026-12-18T12:09:25.719743+00:00",
+        "content_hash": "0ab668259c306880474324eb6859e829fb09a0af6910eea80dae64ddeac7bf9e",
+        "effective_from": "Spring 2017",
+        "effective_until": "Spring 2017",
+        "review_state": "unavailable",
+        "format": "HTML",
+        "finding": "No semester entry was displayed. The degree option is unchanged."
+      },
+      {
+        "source_id": "owl.201705.CS4472.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201705&crse_numb_in=4472&subj_code_in=CS",
+        "edition": "2016-2017",
+        "locator": "Owl Express · CS 4472 · Summer 2017 course detail request",
+        "retrieved_at": "2026-12-18T12:09:48.806410+00:00",
+        "content_hash": "ecc00154cdfd440121583993f3f625b7a48b98c252951ea5df8a7aa81ba5cca7",
+        "effective_from": "Summer 2017",
+        "effective_until": "Summer 2017",
+        "review_state": "unavailable",
+        "format": "HTML",
+        "finding": "No semester entry was displayed. The degree option is unchanged."
+      }
+    ]
   }
 }

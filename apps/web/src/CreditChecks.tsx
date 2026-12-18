@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { useApi } from "./client";
 import type { Schema } from "./profile";
 import { printedHours } from "./recordTypes";
@@ -49,6 +49,10 @@ function GradeComparison({ item }: { item: Schema["CourseCheck"] }) {
 function CourseHours({ item }: { item: Schema["CourseCheck"] }) {
   const { course, captured, semester } = item;
   const publication = course.detail_url;
+  const terms: NonNullable<Schema["CourseCheck"]["later_terms"]> = semester
+    ? [semester, ...(item.later_terms ?? [])]
+    : [];
+  const sameFinding = terms.every((row) => row.finding === semester?.finding);
   return (
     <div aria-live="polite" aria-atomic="true">
       <p>
@@ -67,20 +71,31 @@ function CourseHours({ item }: { item: Schema["CourseCheck"] }) {
       </p>
       {semester ? (
         <>
-          <p>
-            {semester.effective_from} ·{" "}
-            {"hours" in semester
-              ? semester.hours.join(", ") + " cr"
-              : "No listing"}{" "}
-            <a href={semester.url} target="_blank" rel="noreferrer">
-              Owl Express · {semester.retrieved_at?.slice(0, 10)}
-            </a>
-          </p>
-          <p
-            className={semester.review_state === "checked" ? undefined : "note"}
-          >
-            {semester.finding}
-          </p>
+          {terms.map((row, i) => (
+            <Fragment key={row.source_id}>
+              <p>
+                {row.effective_from} ·{" "}
+                {"hours" in row ? row.hours.join(", ") + " cr" : "No listing"}{" "}
+                <a
+                  href={row.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Owl Express · ${course.code} · ${row.effective_from} · captured ${row.retrieved_at?.slice(0, 10)}`}
+                >
+                  Owl Express · {row.retrieved_at?.slice(0, 10)}
+                </a>
+              </p>
+              {(!sameFinding || i === terms.length - 1) && (
+                <p
+                  className={
+                    row.review_state === "checked" ? undefined : "note"
+                  }
+                >
+                  {row.finding}
+                </p>
+              )}
+            </Fragment>
+          ))}
           <GradeComparison item={item} />
         </>
       ) : (
@@ -113,7 +128,7 @@ function CourseSelector({ data }: { data: Comparison }) {
   return (
     <>
       <p>
-        {matched.length} of {codes.length} course entries match on hours
+        {matched.length} of {codes.length} course entries match on fall hours
         {conflicts.length > 0 && (
           <> · {conflicts.length} with different hours</>
         )}
@@ -146,8 +161,9 @@ function CourseSelector({ data }: { data: Comparison }) {
       </label>
       {data.courses[code] && <CourseHours item={data.courses[code]} />}
       <small>
-        The comparison uses fall course descriptions. It cannot confirm a
-        scheduled section, a transfer award or permission to register.
+        Counts use the opening fall. Later listings appear when checked. These
+        descriptions cannot confirm a scheduled section, a transfer award or
+        permission to register.
         {data.semester_version && <> Revision {data.semester_version}.</>}
       </small>
     </>

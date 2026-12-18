@@ -30,12 +30,13 @@ def semester_checks(items) -> list[str]:
         "",
         (
             "Each linked record includes the original URLs, dates and SHA-256 hashes. "
+            "Counts cover fall, with spring and summer lookups shown separately under Later checks. "
             "The table shows the first 16 hash digits for the comparison file. "
             "[Replay instructions](import.md#compare-fall-credit-options-across-years) cover new or changed pages."
         ),
         "",
-        "| Edition | Same hours | Different hours | No listing | Unchecked | Retrieved | Revision |",
-        "|---|---:|---:|---:|---:|---|---|",
+        "| Edition | Same hours | Different hours | No listing | Unchecked | Later checks | Retrieved | Revision |",
+        "|---|---:|---:|---:|---:|---:|---|---|",
     ]
     notes = []
     for item in items:
@@ -46,9 +47,9 @@ def semester_checks(items) -> list[str]:
         raw = path.read_bytes()
         review = SemesterCredits.model_validate_json(raw)
         same, different, missing = checked(catalog(item.year), review)
-        dates = sorted(
-            {s.retrieved_at[:10] for s in [*review.entries.values(), *review.unavailable.values()]}
-        )
+        later = [(code, row) for code, rows in review.later_terms.items() for row in rows]
+        rows = [*(review.entries | review.unavailable).items(), *later]
+        dates = sorted({s.retrieved_at[:10] for _, s in rows})
         if not dates:
             raise ValueError(f"Missing semester controls for {item.year}")
         unavailable = len(review.unavailable)
@@ -56,9 +57,9 @@ def semester_checks(items) -> list[str]:
         revision = hashlib.sha256(raw).hexdigest()[:16]
         lines.append(
             f"| [{item.year}]({link}) | {same} | {different} | {unavailable} | "
-            f"{missing - unavailable} | {', '.join(dates)} | `{revision}` |"
+            f"{missing - unavailable} | {len(later)} | {', '.join(dates)} | `{revision}` |"
         )
-        for code, source in sorted((review.entries | review.unavailable).items()):
+        for code, source in sorted(rows, key=lambda pair: pair[0]):
             if source.review_state != "checked":
                 notes.append(
                     f"- [{code}, {source.effective_from}]({source.url}) · {source.finding}"

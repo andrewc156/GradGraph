@@ -689,6 +689,8 @@ export interface components {
             content_hash: string | null;
             /** Semester */
             semester: components["schemas"]["Listing"] | components["schemas"]["Source"] | null;
+            /** Later Terms */
+            later_terms?: (components["schemas"]["Listing"] | components["schemas"]["Source"])[];
             programming?: components["schemas"]["ProgrammingGrades"] | null;
         };
         /** CourseHeading */

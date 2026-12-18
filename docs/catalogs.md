@@ -50,24 +50,28 @@ The editor limits new degree decisions to the catalog on record by default. Only
 
 These [checks](../tests/test_semester_credits.py) compare each degree and core course with the public Owl Express catalog for the fall of the same year. An exact match requires every allowed credit value, including ranges. Semester titles can be abbreviated. A blank response confirms neither credit nor availability. The degree and course publications remain the primary evidence. A missing semester listing cannot remove an elective.
 
-Each linked record includes the original URLs, dates and SHA-256 hashes. The table shows the first 16 hash digits for the comparison file. [Replay instructions](import.md#compare-fall-credit-options-across-years) cover new or changed pages.
+Each linked record includes the original URLs, dates and SHA-256 hashes. Counts cover fall, with spring and summer lookups shown separately under Later checks. The table shows the first 16 hash digits for the comparison file. [Replay instructions](import.md#compare-fall-credit-options-across-years) cover new or changed pages.
 
-| Edition | Same hours | Different hours | No listing | Unchecked | Retrieved | Revision |
-|---|---:|---:|---:|---:|---|---|
-| [2016-2017](../data/sources/semester_credits/2016-2017.json) | 113 | 0 | 1 | 0 | 2026-12-18 | `683d3aa4f6349799` |
-| [2017-2018](../data/sources/semester_credits/2017-2018.json) | 35 | 0 | 0 | 79 | 2026-12-18 | `f0c48a3d379fe993` |
-| [2018-2019](../data/sources/semester_credits/2018-2019.json) | 41 | 0 | 1 | 77 | 2026-12-18 | `06db53c3bdfd50d2` |
-| [2019-2020](../data/sources/semester_credits/2019-2020.json) | 42 | 0 | 0 | 76 | 2026-12-18 | `4b78bd1f2f7959e7` |
-| [2020-2021](../data/sources/semester_credits/2020-2021.json) | 47 | 0 | 0 | 72 | 2026-12-18 | `9f0330b73201156f` |
-| [2021-2022](../data/sources/semester_credits/2021-2022.json) | 47 | 0 | 0 | 65 | 2026-12-18 | `417c98ff14f03465` |
-| [2022-2023](../data/sources/semester_credits/2022-2023.json) | 47 | 0 | 0 | 65 | 2026-12-18 | `01ba2c6c02786768` |
-| [2023-2024](../data/sources/semester_credits/2023-2024.json) | 47 | 0 | 0 | 66 | 2026-12-18 | `a3eb5668c53ceb4f` |
-| [2024-2025](../data/sources/semester_credits/2024-2025.json) | 47 | 0 | 0 | 79 | 2026-12-18 | `f36335be44bf97aa` |
-| [2025-2026](../data/sources/semester_credits/2025-2026.json) | 49 | 0 | 0 | 95 | 2026-12-18 | `329b1c48d6d9eb95` |
-| [2026-2027](../data/sources/semester_credits/2026-2027.json) | 57 | 0 | 0 | 101 | 2026-12-18 | `038eb54043791db2` |
+| Edition | Same hours | Different hours | No listing | Unchecked | Later checks | Retrieved | Revision |
+|---|---:|---:|---:|---:|---:|---|---|
+| [2016-2017](../data/sources/semester_credits/2016-2017.json) | 113 | 0 | 1 | 0 | 2 | 2026-12-18 | `c4238102b00ed6a2` |
+| [2017-2018](../data/sources/semester_credits/2017-2018.json) | 35 | 0 | 0 | 79 | 0 | 2026-12-18 | `f0c48a3d379fe993` |
+| [2018-2019](../data/sources/semester_credits/2018-2019.json) | 41 | 0 | 1 | 77 | 2 | 2026-12-18 | `36494ff4c5516207` |
+| [2019-2020](../data/sources/semester_credits/2019-2020.json) | 42 | 0 | 0 | 76 | 0 | 2026-12-18 | `4b78bd1f2f7959e7` |
+| [2020-2021](../data/sources/semester_credits/2020-2021.json) | 47 | 0 | 0 | 72 | 0 | 2026-12-18 | `9f0330b73201156f` |
+| [2021-2022](../data/sources/semester_credits/2021-2022.json) | 47 | 0 | 0 | 65 | 0 | 2026-12-18 | `417c98ff14f03465` |
+| [2022-2023](../data/sources/semester_credits/2022-2023.json) | 47 | 0 | 0 | 65 | 0 | 2026-12-18 | `01ba2c6c02786768` |
+| [2023-2024](../data/sources/semester_credits/2023-2024.json) | 47 | 0 | 0 | 66 | 0 | 2026-12-18 | `a3eb5668c53ceb4f` |
+| [2024-2025](../data/sources/semester_credits/2024-2025.json) | 47 | 0 | 0 | 79 | 0 | 2026-12-18 | `f36335be44bf97aa` |
+| [2025-2026](../data/sources/semester_credits/2025-2026.json) | 124 | 0 | 0 | 20 | 12 | 2026-12-18 | `3523bc6ac89338ff` |
+| [2026-2027](../data/sources/semester_credits/2026-2027.json) | 57 | 0 | 0 | 101 | 114 | 2026-12-18 | `4d2a84989f06fdcd` |
 
 - [CS 4472, Fall 2016](https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201608&crse_numb_in=4472&subj_code_in=CS) · No semester entry was displayed. The degree option is unchanged.
+- [CS 4472, Spring 2017](https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201701&crse_numb_in=4472&subj_code_in=CS) · No semester entry was displayed. The degree option is unchanged.
+- [CS 4472, Summer 2017](https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201705&crse_numb_in=4472&subj_code_in=CS) · No semester entry was displayed. The degree option is unchanged.
 - [CS 4365, Fall 2018](https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201808&crse_numb_in=4365&subj_code_in=CS) · No semester entry was displayed. The degree option is unchanged.
+- [CS 4365, Spring 2019](https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201901&crse_numb_in=4365&subj_code_in=CS) · No semester entry was displayed. The degree option is unchanged.
+- [CS 4365, Summer 2019](https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201905&crse_numb_in=4365&subj_code_in=CS) · No semester entry was displayed. The degree option is unchanged.
 
 ## Programming grades in each edition
 

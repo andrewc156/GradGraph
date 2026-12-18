@@ -1973,6 +1973,20 @@
             ],
             "title": "Semester"
           },
+          "later_terms": {
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/Listing"
+                },
+                {
+                  "$ref": "#/components/schemas/Source"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Later Terms"
+          },
           "programming": {
             "anyOf": [
               {

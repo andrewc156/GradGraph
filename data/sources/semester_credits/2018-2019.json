@@ -715,5 +715,35 @@
       "format": "HTML",
       "finding": "No semester entry was displayed. The degree option is unchanged."
     }
+  },
+  "later_terms": {
+    "CS 4365": [
+      {
+        "source_id": "owl.201901.CS4365.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201901&crse_numb_in=4365&subj_code_in=CS",
+        "edition": "2018-2019",
+        "locator": "Owl Express · CS 4365 · Spring 2019 course detail request",
+        "retrieved_at": "2026-12-18T12:08:16.234567+00:00",
+        "content_hash": "220c862cee2323cb4399829452c1b21116d280d7c0009d897302374ed166b02d",
+        "effective_from": "Spring 2019",
+        "effective_until": "Spring 2019",
+        "review_state": "unavailable",
+        "format": "HTML",
+        "finding": "No semester entry was displayed. The degree option is unchanged."
+      },
+      {
+        "source_id": "owl.201905.CS4365.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201905&crse_numb_in=4365&subj_code_in=CS",
+        "edition": "2018-2019",
+        "locator": "Owl Express · CS 4365 · Summer 2019 course detail request",
+        "retrieved_at": "2026-12-18T12:09:02.475535+00:00",
+        "content_hash": "f3b3aebf730ed24ed6a7904f55279e7fd0594e5669a161afd3d823f486d190fc",
+        "effective_from": "Summer 2019",
+        "effective_until": "Summer 2019",
+        "review_state": "unavailable",
+        "format": "HTML",
+        "finding": "No semester entry was displayed. The degree option is unchanged."
+      }
+    ]
   }
 }

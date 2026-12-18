@@ -222,6 +222,8 @@ In **Audit → Sources and assumptions → Check course hours and programming gr
 
 A separate [semester check](../scripts/semester_credits.py) compares each named course with its own fall entry. Use the same saved file and metadata format. For example, use `owl-201608-CS3304.html` and `owl-201608-CS3304.meta` for Fall 2016. Keep the capture folder local. Each public link identifies a course and semester. The credit field can express a range or separate choices.
 
+After a fall lookup, include any spring or summer captures from the same academic year in the same folder. For example, the check for CS 4472 uses terms `201608`, `201701` and `201705`. Each has its own URL, digest, retrieval time and disposition. `later_terms` keeps these additional checks in order. The fall totals and programming comparisons always use the original fall page. An entry in spring cannot fill a blank fall response.
+
 ```sh
 uv run python -m scripts.semester_credits /path/to/captures --year 2016-2017
 uv run python -m scripts.semester_credits /path/to/captures --year 2016-2017 --candidate /tmp/fall-review.json

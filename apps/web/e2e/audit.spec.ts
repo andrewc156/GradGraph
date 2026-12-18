@@ -914,10 +914,21 @@ test("course hours are checked locally against the selected edition, including a
   await expect(
     view.getByRole("link", { name: /Course entry/ }),
   ).toHaveAttribute("href", /soar\.kennesaw\.edu.*#page=\d+/);
-  await expect(view.getByRole("link", { name: /Owl Express/ })).toHaveAttribute(
-    "href",
-    /cat_term_in=202608&crse_numb_in=3305&subj_code_in=CS/,
-  );
+  for (const [term, id] of [
+    ["Fall 2026", "202608"],
+    ["Spring 2027", "202701"],
+    ["Summer 2027", "202705"],
+  ]) {
+    await expect(
+      view.getByRole("link", {
+        name: new RegExp("Owl Express · CS 3305 · " + term),
+      }),
+    ).toHaveAttribute(
+      "href",
+      new RegExp("cat_term_in=" + id + "&crse_numb_in=3305&subj_code_in=CS"),
+    );
+    await expect(view).toContainText(term + " · 3 cr");
+  }
   await page.getByRole("button", { name: "Record", exact: true }).click();
   await page.getByLabel("Catalog on record").selectOption("2016-2017");
   await page.getByRole("button", { name: "Audit", exact: true }).click();
@@ -929,6 +940,11 @@ test("course hours are checked locally against the selected edition, including a
   await choice.selectOption("CS 4472");
   await expect(view).toContainText("Catalog · 3 cr");
   await expect(view).toContainText("Fall 2016 · No listing");
+  await expect(view).toContainText("Spring 2017 · No listing");
+  await expect(view).toContainText("Summer 2017 · No listing");
+  await expect(
+    view.getByRole("link", { name: /Owl Express · CS 4472/ }),
+  ).toHaveCount(3);
   await expect(view).toContainText("The degree option is unchanged.");
   await expect(view).not.toContainText("Fall 2026");
   await choice.selectOption("CS 3304");
