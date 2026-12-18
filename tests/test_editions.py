@@ -342,3 +342,21 @@ def test_online_2020_math_minimums_allow_higher_placements_without_reusing_calcu
     record.allocation_pins.pop("MATH1190")
     d1_only = audit(record).posted
     assert d1_only.review == slots["core.applied"].issues
+
+
+@pytest.mark.parametrize(
+    "year,conflict", [("2020-2021", True), ("2021-2022", False), ("2022-2023", True)]
+)
+def test_using_the_same_higher_math_placement_can_require_different_review_by_year(year, conflict):
+    record = passing_record(year)
+    assert not audit(record).posted.review
+    record.allocation_pins = {"MATH1190": "core.math"}
+    result = audit(record)
+    slot = next(p for p in result.posted.progress if p.rule.id == "core.math")
+    assert slot.state == "met" and slot.rule.program_source_id == "live." + year
+    assert [a.course for a in slot.evidence] == ["MATH 1190"]
+    questions = [q for q in slot.issues if "MATH 1190 count in A2" in q]
+    assert len(questions) == int(conflict)
+    if conflict:
+        assert questions[0] in result.posted.review
+    assert not check_audit(record, result.posted.model_dump(mode="json"))

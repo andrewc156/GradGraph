@@ -16,6 +16,8 @@ from scripts.publication_evidence import (
     major_carryovers,
     program,
     review,
+    science_math_notes,
+    science_table,
     sequence_list,
     stem_pairs,
 )
@@ -362,3 +364,60 @@ def test_each_areas_degree_has_exactly_one_major_hour_from_each_donor(year):
     facts.transfer_to = "field"
     with pytest.raises(ValueError, match="carryovers"):
         major_carryovers([d1, d2], facts)
+
+
+@pytest.mark.parametrize("year", ["2022-2023", "2023-2024"])
+def test_major_table_cannot_borrow_a_lab_from_health_or_another_subject(year):
+    choices = (
+        "BIOL 1107",
+        "BIOL 1108",
+        "CHEM 1211",
+        "CHEM 1212",
+        "PHYS 1111",
+        "PHYS 1112",
+        "PHYS 2211",
+        "PHYS 2212",
+    )
+    facts = edition(year)
+    heading = "Science Majors and Engineering Majors: Select two course pairs from the following (8 Credit Hours)"
+    rows = [f"{c}: Lecture and {c}L: Lab" for c in choices]
+    footnote = "Please note: Students cannot take both PHYS 1111/L and PHYS 2211/L nor PHYS 1112/L and PHYS 2212/L."
+    other = ["Health Majors:", "CHEM 1151: Lecture and CHEM 1151L: Lab", *rows]
+    assert science_table([heading, *rows, footnote, *other], facts) == 8
+    for changed in (
+        [heading, *rows[1:], footnote, *other],
+        [heading, *rows[1:], other[1], footnote, *other],
+        [heading.replace("two", "one"), *rows, footnote, *other],
+        [heading, rows[0].replace("1107L", "1108L"), *rows[1:], footnote, *other],
+        [heading, rows[0].replace(" and ", " or "), *rows[1:], footnote, *other],
+        [heading, *rows, footnote.replace("1111", "1112"), *other],
+        [heading, *rows],
+    ):
+        with pytest.raises(ValueError):
+            science_table(changed, facts)
+
+
+@pytest.mark.parametrize(
+    "start,first,second",
+    [
+        (2019, "1113", "1190"),
+        (2020, "1113", "1190"),
+        (2021, "1113 or higher", "1190"),
+        (2022, "1113", "1190"),
+        (2023, "1113", "1179"),
+    ],
+)
+def test_core_science_math_note_is_checked_against_its_own_publication(start, first, second):
+    facts = edition(f"{start}-{start + 1}")
+    rows = [
+        f"Science Majors: Students must take MATH {first}",
+        f"Science Majors: Students must take MATH {second} or higher",
+    ]
+    assert science_math_notes(rows, facts) == 2
+    for changed in (
+        [rows[0].replace("must", "should"), rows[1]],
+        [rows[0], rows[1].removesuffix(" or higher")],
+        rows[::-1],
+    ):
+        with pytest.raises(ValueError, match="footnotes"):
+            science_math_notes(changed, facts)

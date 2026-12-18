@@ -348,6 +348,50 @@ IMPACTS = {
 }
 
 
+PHYSICS_NOTE = (
+    r"Students cannot take both (PHYS \d{4})/L and (PHYS \d{4})/L nor "
+    r"(PHYS \d{4})/L and (PHYS \d{4})/L\."
+)
+
+
+def physics_exclusions(courses: tuple[str, ...], facts: Facts) -> None:
+    first, second, third, fourth = courses
+    conflict = {
+        frozenset((left + end, right + end))
+        for left, right in ((first, second), (third, fourth))
+        for end in ("", "L")
+    }
+    restrictions = {
+        frozenset(pair) for pair in facts.exclusions if any(c.startswith("PHYS ") for c in pair)
+    }
+    if conflict != restrictions:
+        raise ValueError("Review the physics exclusions for both lectures and labs")
+
+
+def science_table(lines: list[str], facts: Facts) -> int:
+    """Read only the science and engineering rows, even if other majors list the same codes."""
+    label = "Science Majors and Engineering Majors: Select two course pairs from the following (8 Credit Hours)"
+    if lines.count(label) != 1:
+        raise ValueError("Review the science and engineering selection count")
+    found = []
+    for row in lines[lines.index(label) + 1 :]:
+        if note := re.fullmatch("Please note: " + PHYSICS_NOTE, row):
+            physics_exclusions(note.groups(), facts)
+            break
+        heading = LABEL.findall(row)
+        if len(heading) != 2 or not re.search(r" and [A-Z]+ *\d{4}L *:", row):
+            raise ValueError("Check the science and engineering lecture and lab connectors")
+        lecture, lab = (f"{prefix} {number}" for prefix, number in heading)
+        if lab != lecture + "L":
+            raise ValueError("Review the science major lab code")
+        found.append([lecture, lab])
+    else:
+        raise ValueError("Missing the physics exclusions")
+    if sorted(found) != sorted(facts.science_pairs):
+        raise ValueError("Review the approved lecture and lab combinations")
+    return len(found)
+
+
 def stem_pairs(lines: list[str], facts: Facts) -> int:
     """Check the major-specific sentence and its physics footnote within the same block."""
     normalized = " ".join(lines)
@@ -356,9 +400,7 @@ def stem_pairs(lines: list[str], facts: Facts) -> int:
     normalized = re.sub(r"\s+,", ",", normalized)
     match = re.search(
         r"\btwo four-hour laboratory sciences(?: in Area D2| in Natural Sciences| in core IMPACTS)?[.,] "
-        r"Students (?:must|may) choose from ([^.]+)\. \*\s*"
-        r"Students cannot take both (PHYS \d{4})/L and (PHYS \d{4})/L nor "
-        r"(PHYS \d{4})/L and (PHYS \d{4})/L\.",
+        r"Students (?:must|may) choose from ([^.]+)\. \*\s*" + PHYSICS_NOTE,
         normalized,
     )
     if not match or ", or " not in match[1]:
@@ -375,17 +417,21 @@ def stem_pairs(lines: list[str], facts: Facts) -> int:
         expected = guidance.groups
     if sorted([c, c + "L"] for c in options) != sorted(expected):
         raise ValueError("Review the list of approved lab pairs")
-    conflict = {
-        frozenset((left + end, right + end))
-        for left, right in ((match[2], match[3]), (match[4], match[5]))
-        for end in ("", "L")
-    }
-    restrictions = {
-        frozenset(pair) for pair in facts.exclusions if any(c.startswith("PHYS ") for c in pair)
-    }
-    if conflict != restrictions:
-        raise ValueError("Review the physics exclusions for both lectures and labs")
+    physics_exclusions(match.groups()[1:], facts)
     return len(options)
+
+
+def science_math_notes(lines: list[str], facts: Facts) -> int:
+    """Keep the university's own two notes independently of the BSCS math floors."""
+    notes = [s for s in lines if s.startswith("Science Majors: Students must take MATH")]
+    second = "1179" if facts.year >= "2023" else "1190"
+    first = "1113 or higher" if facts.year == "2021-2022" else "1113"
+    if notes != [
+        f"Science Majors: Students must take MATH {first}",
+        f"Science Majors: Students must take MATH {second} or higher",
+    ]:
+        raise ValueError("Review the A2 and D1 science-major footnotes independently")
+    return len(notes)
 
 
 def general_education(lines: list[str], facts: Facts) -> dict[str, int]:
@@ -407,7 +453,11 @@ def general_education(lines: list[str], facts: Facts) -> dict[str, int]:
         counts[key] = compare(key, printed, choices, subset=restricted)
     labs = blocks["science"]
     if "2019" <= facts.year < "2024":
+        counts["science math notes"] = science_math_notes(lines, facts)
+    if "2019" <= facts.year < "2022":
         counts["science major pairs"] = stem_pairs(labs, facts)
+    if "2022" <= facts.year < "2024":
+        counts["science major pairs"] = science_table(labs, facts)
     if facts.year < "2025":
         counts["science"] = compare(
             "approved science",
