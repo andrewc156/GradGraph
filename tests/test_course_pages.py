@@ -317,6 +317,11 @@ def test_directed_research_and_directed_study_use_different_published_titles(yea
         ("Summer 2017", "MGT 3398", "BBA", 3),
         ("Summer 2017", "MKTG 3398", "BBA", 3),
         ("Summer 2026", "ISA 3398", "BBA", 3),
+        ("Spring 2026", "ISA 3396", "BBA", 3),
+        ("Summer 2026", "ACCT 3397", "BBA", 12),
+        ("Fall 2025", "BUSA 3397", "BBA", 3),
+        ("Spring 2026", "ECON 3397", "BBA", 9),
+        ("Fall 2025", "FIN 3397", "BBA", 9),
         ("Fall 2025", "ENVS 2202", "STEM", 3),
         ("Fall 2025", "BIOL 1011K", "STEM", 4),
         ("Summer 2026", "BIOL 1012K", "STEM", 4),
@@ -331,7 +336,7 @@ def test_non_degree_restrictions_link_back_to_the_individual_course(
         course=code,
         credits=hours,
         term=term,
-        grade="A",
+        grade="S" if restriction == "BBA" else "A",
         credit_confirmed=confirmed,
         evidence="Confirmed posted hours" if confirmed else "",
     )
@@ -341,6 +346,21 @@ def test_non_degree_restrictions_link_back_to_the_individual_course(
     citation = result.credit_sources[row.id]
     url = citation.business_url if restriction == "BBA" else citation.non_stem_url
     assert url == citation.url and "preview_course_nopop.php" in url
+
+
+@pytest.mark.parametrize(
+    "code,maximum", [("ACCT 3397", 12), ("BUSA 3397", 3), ("ECON 3397", 9), ("FIN 3397", 9)]
+)
+def test_variable_business_internship_keeps_its_published_range_and_su_accounting(code, maximum):
+    assert load_pages(YEAR).entries[code].hours == list(range(maximum + 1))
+    for amount in range(maximum + 1):
+        row = Attempt(id="work", course=code, credits=amount, term="Spring 2026", grade="S")
+        result = audit(AuditRequest(attempts=[row]))
+        assert row.shows_enrollment and not row.gpa_bearing
+        assert result.posted.validated and result.posted.earned == result.posted.resident == amount
+        assert result.posted.applied == 0
+        assert sum(item.hours for item in result.posted.unused) == amount
+        assert business_only(row) == load_pages(YEAR).entries[code].source.url
 
 
 def test_page_for_a_noncredit_internship_cannot_grant_billable_hours():

@@ -383,7 +383,11 @@
       "SA 4490": "optional"
     },
     "2025-2026": {
-      "ENGR 3398": "only"
+      "ACCT 3397": "optional",
+      "BUSA 3397": "optional",
+      "ECON 3397": "optional",
+      "ENGR 3398": "only",
+      "FIN 3397": "optional"
     },
     "2026-2027": {
       "ACCT 3397": "optional",

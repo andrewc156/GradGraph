@@ -1,6 +1,40 @@
 {
   "edition": "2025-2026",
   "entries": {
+    "ACCT 3397": {
+      "title": "Internship and Experiential Learning in Accountancy",
+      "hours": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "source": {
+        "source_id": "course.ACCT3397.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=79&coid=129308",
+        "edition": "2025-2026",
+        "locator": "ACCT 3397 / course description",
+        "retrieved_at": "2026-12-18T21:56:43.565918+00:00",
+        "content_hash": "5af99f0554642662dc2df8fea58fa241a9d329481c0921d2a32b9f9c619acb58",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": true,
+      "non_stem": false,
+      "repeat_condition": null
+    },
     "AMST 3740": {
       "title": "American Popular Culture",
       "hours": [
@@ -133,6 +167,31 @@
       "non_stem": false,
       "repeat_condition": null
     },
+    "BUSA 3397": {
+      "title": "Internship and Experiential Learning in Business Administration",
+      "hours": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "source": {
+        "source_id": "course.BUSA3397.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=79&coid=129364",
+        "edition": "2025-2026",
+        "locator": "BUSA 3397 / course description",
+        "retrieved_at": "2026-12-18T21:58:47.313677+00:00",
+        "content_hash": "cd9e0c7ddbf7ca5d5e9c38e38f149859309b5ff240a9c2f13a5fd6eff65c55c8",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": true,
+      "non_stem": false,
+      "repeat_condition": null
+    },
     "CM 1000": {
       "title": "Orientation to Construction and Development",
       "hours": [
@@ -201,6 +260,37 @@
       "non_stem": false,
       "repeat_condition": null
     },
+    "ECON 3397": {
+      "title": "Internship and Experiential Learning in Economics",
+      "hours": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "source": {
+        "source_id": "course.ECON3397.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=79&coid=129369",
+        "edition": "2025-2026",
+        "locator": "ECON 3397 / course description",
+        "retrieved_at": "2026-12-18T22:00:51.049813+00:00",
+        "content_hash": "810184508dd248ac88e71ee8ae0b3e64e9aa62a0c34382d2bf29fb7586905bca",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": true,
+      "non_stem": false,
+      "repeat_condition": null
+    },
     "ENGR 3398": {
       "title": "Experiential Engineering Internship",
       "hours": [
@@ -243,6 +333,59 @@
       },
       "business_only": false,
       "non_stem": true,
+      "repeat_condition": null
+    },
+    "FIN 3397": {
+      "title": "Internship and Experiential Learning in Finance",
+      "hours": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "source": {
+        "source_id": "course.FIN3397.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=79&coid=129374",
+        "edition": "2025-2026",
+        "locator": "FIN 3397 / course description",
+        "retrieved_at": "2026-12-18T22:02:54.848795+00:00",
+        "content_hash": "61e253113a4a9f22a9e0118db5e6609c5a0a6b4b4551d538589fb4a0c990f9ab",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": true,
+      "non_stem": false,
+      "repeat_condition": null
+    },
+    "ISA 3396": {
+      "title": "Cooperative Study in Information Security and Assurance",
+      "hours": [
+        3
+      ],
+      "source": {
+        "source_id": "course.ISA3396.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=79&coid=126666",
+        "edition": "2025-2026",
+        "locator": "ISA 3396 / course description",
+        "retrieved_at": "2026-12-18T21:54:39.719188+00:00",
+        "content_hash": "33007aae3d49286efb77cd361085dde26ad3442568883abed722fed556e3c199",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": true,
+      "non_stem": false,
       "repeat_condition": null
     },
     "ISA 3398": {
@@ -370,5 +513,5 @@
       "repeat_condition": null
     }
   },
-  "digest": "d54bc8a6c98dc2d6de94a70846baa73284e1e36eb907311eb4aaae7c8b9d4b9f"
+  "digest": "4ab78e7b120e95636eb7f4ad0b971310b3198a8adc6098541212d9801f3cf52b"
 }
