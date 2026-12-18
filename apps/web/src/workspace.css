@@ -167,9 +167,16 @@ nav.tabbar {
   max-width: 100%;
 }
 @media (max-width: 620px) {
+  nav.tabbar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2px;
+  }
   .tabbar button {
-    padding: 11px;
-    font-size: 0.85rem;
+    padding: 8px 2px;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.81rem;
   }
   .intro .actions {
     flex-wrap: wrap;

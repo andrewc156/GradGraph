@@ -38,6 +38,7 @@ export function PlanDesk({
   children,
 }: Props) {
   const [mobile, setMobile] = useState(false);
+  const [mobileTerm, setMobileTerm] = useState<string>();
   const book = useApi<Schema["Rulebook"]>("/registration");
   const { baseline, original, response, result } = planner;
   const plan = original && baseline ? baseline.result : result;
@@ -196,6 +197,8 @@ export function PlanDesk({
                 ) : (
                   <TermBoard
                     plan={plan}
+                    mobileTerm={mobileTerm}
+                    setMobileTerm={setMobileTerm}
                     inputs={shown}
                     baseline={original ? undefined : baseline?.result}
                     degree={degree}

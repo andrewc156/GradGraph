@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import type { Schema } from "./profile";
 
-const groups: Record<Schema["Rule"]["group"], string> = {
+export const requirementGroups: Record<Schema["Rule"]["group"], string> = {
   core: "General education",
   field: "Field of study",
   major: "Major requirements",
@@ -185,7 +185,7 @@ export function Audit({ result }: { result: Schema["AuditResult"] }) {
           </details>
         )}
       </section>
-      {Object.entries(groups).map(([group, title]) => {
+      {Object.entries(requirementGroups).map(([group, title]) => {
         const rows = view.progress.filter((p) => p.rule.group === group);
         if (!rows.length) return null;
         return (

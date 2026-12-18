@@ -10,6 +10,9 @@
   margin: 6px 0 0;
   padding-left: 1.4rem;
 }
+.dependency-graph [aria-pressed] {
+  transition: none;
+}
 .dependency-graph [aria-pressed="true"] {
   background: var(--ink);
   color: white;

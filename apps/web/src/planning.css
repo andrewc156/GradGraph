@@ -252,12 +252,33 @@
   }
 }
 @media (max-width: 620px) {
+  .degree-switch.compare-switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .degree-switch .plain {
+    flex-direction: row;
+    min-height: 36px;
+    border: 0;
+    background: transparent;
+  }
+  :root:has(.compare-switch) {
+    scroll-padding-top: 120px;
+  }
   .degree-terms {
     grid-template-columns: minmax(0, 1fr);
   }
   .board .mobile-term {
     display: flex;
     margin-bottom: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    padding-block: 5px;
+    background: #faf9f5;
+  }
+  .degree-switch ~ .planning .board .mobile-term {
+    top: 110px;
   }
   .degree-terms .term:not(.visible) {
     display: none;

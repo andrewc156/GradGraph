@@ -372,7 +372,7 @@ export function Sample({ moved }: { moved: boolean }) {
                             {!original && (
                               <details className="move">
                                 <summary aria-label={"Move " + row.course}>
-                                  Move course
+                                  Move {row.course}
                                 </summary>
                                 {terms.map((term, j) => (
                                   <button

@@ -9,7 +9,7 @@ import {
   Pin,
   X,
 } from "lucide-react";
-import { Requirement } from "./Audit";
+import { Requirement, requirementGroups } from "./Audit";
 import {
   activeTerms,
   changes,
@@ -36,6 +36,8 @@ type BoardProps = {
   degree: Schema["Edition"];
   change?: (s: Settings) => void;
   select?: (code: string) => void;
+  mobileTerm?: string;
+  setMobileTerm: (term: string) => void;
 };
 function Detail({
   item,
@@ -182,14 +184,16 @@ export function TermBoard({
   degree,
   change,
   select,
+  mobileTerm,
+  setMobileTerm,
 }: BoardProps) {
   const [focus, setFocus] = useState<string>();
-  const [mobile, setMobile] = useState<string>();
   const [held, setHeld] = useState<string>();
   const [message, setMessage] = useState("");
   const settings = inputs.settings,
     periods = activeTerms(settings, plan);
-  const active = periods.includes(mobile ?? "") ? mobile : periods[0];
+  const active =
+    mobileTerm && periods.includes(mobileTerm) ? mobileTerm : periods[0];
   const rows = plan.assignments ?? [];
   const detail = rows.find((x) => x.attempt.id === focus);
   const changesById = new Map(
@@ -215,7 +219,7 @@ export function TermBoard({
       return;
     }
     setHeld(undefined);
-    if (next) setMobile(next);
+    if (next) setMobileTerm(next);
     change(move(settings, course, next));
   }
   function drop(e: DragEvent, term: string) {
@@ -244,7 +248,7 @@ export function TermBoard({
       </div>
       <label className="mobile-term">
         Term to display
-        <select value={active} onChange={(e) => setMobile(e.target.value)}>
+        <select value={active} onChange={(e) => setMobileTerm(e.target.value)}>
           {periods.map((t) => (
             <option key={t}>{t}</option>
           ))}
@@ -330,7 +334,7 @@ export function TermBoard({
                     )}
                     <button
                       className="course-main plain"
-                      aria-label={"Details for " + row.course}
+                      aria-label={`Details for ${row.course} ${item.title}`}
                       onClick={() => setFocus(row.id)}
                     >
                       <span className="row">
@@ -343,7 +347,10 @@ export function TermBoard({
                       <span>{item.title}</span>
                     </button>
                     <small>
-                      {row.credits} cr · {rule?.rule.title ?? item.reason}
+                      {row.credits} cr ·{" "}
+                      {rule?.rule.title.startsWith(row.course + " ·")
+                        ? requirementGroups[rule.rule.group]
+                        : (rule?.rule.title ?? item.reason)}
                     </small>
                     <small className={"evidence-" + item.offering.state}>
                       {offeringNames[item.offering.state]}
