@@ -23,7 +23,7 @@ from .scenario import PlanRequest, credit_limit
 from .week_check import check_weeks
 
 
-def _metrics(req: PlanRequest, plan: PlanResult):
+def _metrics(req: PlanRequest, plan: PlanResult, unlisted: int):
     prefs = req.settings
     soft = sum(w.travel_shortfall for w in plan.weeks)
     for w in plan.weeks:
@@ -45,6 +45,7 @@ def _metrics(req: PlanRequest, plan: PlanResult):
     return {
         "finish": (plan.finish_index if plan.finish_index is not None else -1) + 1,
         "enrolled_hours": sum(plan.loads.values()),
+        "unlisted_sections": unlisted,
         "preference_cost": soft,
         "peak": max(plan.loads.values()),
         "idle_minutes": sum(w.gaps for w in plan.weeks),
@@ -131,7 +132,15 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
         terms[last] if last >= 0 else None
     ):
         errors.append("Finish does not match the last placement")
-    errors.extend(check_weeks(req, future, plan.weeks))
+    listings = {
+        (s.term, s.course)
+        for s in (req.snapshot.sections if req.snapshot else [])
+        if s.status != "canceled"
+    }
+    unlisted = {
+        (a.attempt.term, a.attempt.course) for a in plan.assignments if a.crn is None
+    } & listings
+    errors.extend(check_weeks(req, future, plan.weeks, unlisted=unlisted))
     projected = projected_record(req, future)
     ledger = defaultdict(set)
     for p in plan.audit.progress:
@@ -164,9 +173,10 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
         if not evidence.qualified or item.enrollment != evidence:
             errors.append("Missing or incorrect registration evidence")
         used.update(evidence.used)
-        available = offering(req, row.course, row.term)
+        available = offering(req, row.course, row.term, without_section=item.crn is None)
         if (
             available.state == "not_expected"
+            or (available.state == "scheduled" and item.crn is None)
             or (available.state == "unknown" and not prefs.allow_unknown)
             or item.offering != available
         ):
@@ -205,7 +215,7 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
         if c.id in {"earned_hours", "upper_division", "residence", "major_residence"}
     ):
         errors.append("Graduation hour, level or residence failure")
-    expected = _metrics(req, plan)
+    expected = _metrics(req, plan, len(unlisted))
     if (
         len(plan.objectives) != len(expected)
         or {o.metric: o.value for o in plan.objectives} != expected

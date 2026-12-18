@@ -34,8 +34,19 @@ def versions(request: PlanRequest) -> SolveVersion:
     )
 
 
-def offering(request: PlanRequest, course: str, term: str) -> Availability:
+def offering(
+    request: PlanRequest, course: str, term: str, *, without_section=False
+) -> Availability:
     found = availability(course, term, request.snapshot)
+    if without_section and found.state == "scheduled" and not found.complete:
+        found = found.model_copy(
+            update={
+                "state": "unknown",
+                "formats": [],
+                "detail": ("Synthetic schedule. " if request.snapshot.synthetic else "")
+                + "No listed section selected. This partial schedule cannot establish whether another section will fit.",
+            }
+        )
     if (
         found.state != "scheduled"
         and not (request.snapshot and found.complete and found.source == request.snapshot.source)

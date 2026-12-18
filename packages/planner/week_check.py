@@ -3,7 +3,8 @@
 from collections import Counter, defaultdict
 from datetime import date, timedelta
 
-from .enrollment import PAIR_COURSES, permitted
+from .enrollment import PAIR_COURSES, meets_grade, permitted, rulebook
+from .planning_data import history, projected_attempt
 from .records import Attempt, term_number
 from .scenario import PlanRequest
 from .schedule import FlexibleWork, Meeting, Section, Travel, Week
@@ -94,19 +95,27 @@ def _matches(section: Section, row: Attempt) -> bool:
     return (
         row.course == section.course
         and (section.credits is None or section.credits == row.credits)
-        and (not section.topic or section.topic.casefold() == row.topic.casefold())
+        and section.topic.casefold() == row.topic.casefold()
     )
 
 
 def _check_sections(
-    req: PlanRequest, week: Week, rows: list[Attempt], passed: set[str]
+    req: PlanRequest,
+    week: Week,
+    rows: list[Attempt],
+    passed: set[str],
+    unlisted: set[tuple[str, str]],
 ) -> list[str]:
     settings = req.settings
     term = week.term
     strict = term in settings.strict_terms
     imported = {s.crn: s for s in (req.snapshot.sections if req.snapshot else []) if s.term == term}
     scheduled = {s.course for s in imported.values() if s.status != "canceled"}
-    required = [row for row in rows if strict or row.course in scheduled]
+    required = [
+        row
+        for row in rows
+        if strict or (row.course in scheduled and (term, row.course) not in unlisted)
+    ]
     if Counter(row.course for row in required) != Counter(s.course for s in week.sections):
         return ["Section coverage does not match selected attempts"]
     if len({s.crn for s in week.sections}) != len(week.sections):
@@ -127,6 +136,8 @@ def _check_sections(
         week.sections, key=lambda s: (bool(s.topic), bool(s.credits)), reverse=True
     ):
         code = section.course
+        entry = rulebook().courses.get(code)
+        rule_id = entry.id if entry else "unconfirmed." + code.replace(" ", "")
         row = next((r for r in required if _matches(section, r)), None)
         if row is None:
             return ["Section credits or topic do not match the attempt"]
@@ -140,13 +151,15 @@ def _check_sections(
         if strict and not section.timing_known:
             errors.append("Unverified timing in a strict term")
         if (section.permission or section.status == "permission") and not permitted(
-            req.record.approvals, "permission", code, term, row.topic
+            req.record.approvals, "permission", code, term, row.topic, rule_id
         ):
             errors.append("Missing section permission")
         if settings.hard_start and any(m.start < settings.earliest_start for m in section.meetings):
             errors.append("Section starts too early")
         for other, allowed in section.links.items():
-            if other in passed or permitted(req.record.approvals, "pairing", code, term, row.topic):
+            if other in passed or permitted(
+                req.record.approvals, "pairing", code, term, row.topic, rule_id
+            ):
                 continue
             if selected[other].isdisjoint(allowed):
                 errors.append("Missing or incompatible linked section")
@@ -158,7 +171,13 @@ def _check_sections(
     return errors
 
 
-def check_weeks(req: PlanRequest, attempts: list[Attempt], weeks: list[Week]) -> list[str]:
+def check_weeks(
+    req: PlanRequest,
+    attempts: list[Attempt],
+    weeks: list[Week],
+    *,
+    unlisted: set[tuple[str, str]] | None = None,
+) -> list[str]:
     """Check one week per term against selected future attempts and the original request."""
     settings = req.settings
     if Counter(w.term for w in weeks) != Counter(settings.calendar):
@@ -166,11 +185,7 @@ def check_weeks(req: PlanRequest, attempts: list[Attempt], weeks: list[Week]) ->
 
     errors = []
     jobs = {job.term: job for job in settings.flexible}
-    passed = {
-        row.course
-        for row in req.record.attempts
-        if row.status == "completed" and row.recognized and row.grade in {"A", "B", "C"}
-    }
+    passed = {row.course for row in history(req) if meets_grade(row, "C")}
     for week in sorted(weeks, key=lambda w: term_number(w.term)):
         rows = [row for row in attempts if row.term == week.term]
         fixed = [work for work in settings.fixed if work.term == week.term]
@@ -180,7 +195,7 @@ def check_weeks(req: PlanRequest, attempts: list[Attempt], weeks: list[Week]) ->
             errors.append("Fixed work differs from the request")
         if not _valid_shifts(jobs.get(week.term), week.shifts):
             errors.append("Flexible shifts violate the work request")
-        errors.extend(_check_sections(req, week, rows, passed))
+        errors.extend(_check_sections(req, week, rows, passed, unlisted or set()))
         errors.extend(_check_times(week, settings.travel))
-        passed.update(row.course for row in rows if row.grade in {"A", "B", "C"})
+        passed.update(row.course for row in rows if meets_grade(projected_attempt(req, row), "C"))
     return errors

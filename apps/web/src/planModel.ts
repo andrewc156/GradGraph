@@ -63,6 +63,7 @@ export function activeTerms(settings: Settings, plan: Plan) {
 export const metrics: Record<string, string> = {
   finish: "Calendar terms",
   enrolled_hours: "Enrolled credits",
+  unlisted_sections: "Unlisted alternatives in partial schedules",
   preference_cost: "Preference penalty",
   peak: "Peak credits",
   idle_minutes: "Idle minutes",

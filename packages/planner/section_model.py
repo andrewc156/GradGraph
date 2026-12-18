@@ -40,10 +40,9 @@ class SectionModel:
         if request.snapshot:
             for s in request.snapshot.sections:
                 sections[s.term, s.course].append(s)
-        self.offerings = {}
-        self.choices = defaultdict(list)
+        rules = {o.code: o.entry.id for o in data.options}
         self.penalty = []
-        self.uncertain = []
+        self.unlisted = []
         self.weeks = []
         self.unavailable = set()
         blocked_start = assumption("Hard start-time limit") if prefs.hard_start else None
@@ -56,7 +55,6 @@ class SectionModel:
                 if chosen is None:
                     continue
                 availability = offering(request, code, term)
-                self.offerings[code, i] = availability
                 if availability.state == "not_expected":
                     model.add(chosen == 0)
                     continue
@@ -64,12 +62,10 @@ class SectionModel:
                     self.unavailable.add((code, term))
                     model.add(chosen == 0)
                     continue
-                if availability.state == "unknown":
-                    if not prefs.allow_unknown:
-                        self.unavailable.add((code, term))
-                        model.add(chosen == 0)
-                        continue
-                    self.uncertain.append(chosen)
+                if availability.state == "unknown" and not prefs.allow_unknown:
+                    self.unavailable.add((code, term))
+                    model.add(chosen == 0)
+                    continue
                 if availability.state != "scheduled":
                     continue
                 available = []
@@ -82,16 +78,9 @@ class SectionModel:
                             self.unavailable.add((code, term))
                         continue
                     decision = model.new_bool_var(f"section_{term}_{section.crn}")
-                    if code in prefs.section_locks and section.crn != prefs.section_locks[code]:
-                        model.add(decision == 0).only_enforce_if(
-                            assumption("Section lock for " + code)
-                        )
                     available.append(decision)
-                    self.choices[row.id, i].append((section, decision))
                     components[code].append((section, decision))
                     slots.append((section, decision))
-                    if not section.timing_known or section.status != "open":
-                        self.uncertain.append(decision)
                     if prefs.preferred_delivery and section.delivery != prefs.preferred_delivery:
                         self.penalty.append(decision)
                     for meeting in section.meetings:
@@ -109,11 +98,34 @@ class SectionModel:
                         self.penalty.append(
                             len(set(meeting.days) & set(prefs.avoid_days)) * decision
                         )
+                if not availability.complete and not (
+                    code in prefs.section_locks and prefs.pins[code] == term
+                ):
+                    fallback = offering(request, code, term, without_section=True)
+                    if term not in prefs.strict_terms and (
+                        prefs.allow_unknown or fallback.state == "assumed"
+                    ):
+                        unlisted = model.new_bool_var("unconfirmed_section")
+                        available.append(unlisted)
+                        self.unlisted.append(unlisted)
+                    else:
+                        self.unavailable.add((code, term))
                 model.add(sum(available) == chosen)
+            for code, crn in prefs.section_locks.items():
+                if prefs.pins[code] == term:
+                    locked = [x for s, x in components[code] if s.crn == crn]
+                    model.add(sum(locked) == 1).only_enforce_if(
+                        assumption("Section lock for " + code)
+                    )
             for s, v in slots:
                 for course, allowed in s.links.items():
                     approved = permitted(
-                        request.record.approvals, "pairing", s.course, term, s.topic
+                        request.record.approvals,
+                        "pairing",
+                        s.course,
+                        term,
+                        s.topic,
+                        rules[s.course],
                     )
                     if approved or any(
                         a.course == course and meets_grade(a, "C") for a in data.earlier
@@ -130,7 +142,7 @@ class SectionModel:
                     model.add(v <= sum(linked + passed))
                 if s.course in PAIRS and not s.course.endswith("L"):
                     for lab, w in components[PAIRS[s.course]]:
-                        if lab.status != s.status:
+                        if {lab.status, s.status} == {"open", "waitlisted"}:
                             model.add_at_most_one(v, w)
             fixed = [f for f in prefs.fixed if f.term == term]
             flexible = next((f for f in prefs.flexible if f.term == term), None)

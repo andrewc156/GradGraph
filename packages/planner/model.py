@@ -206,6 +206,7 @@ class PlanningModel:
         priorities = {
             "finish": self.finish,
             "enrolled_hours": sum(self.loads),
+            "unlisted_sections": sum(section.unlisted),
             "preference_cost": soft,
             "peak": self.peak,
             "idle_minutes": section.gaps,

@@ -11,7 +11,7 @@ from .model import PlanningModel
 from .optimize import Search, conflict_set, optimize
 from .outcome import Placement, PlanResult, Repair
 from .plan_check import check_plan
-from .planning_data import projected_checks, projected_record, versions
+from .planning_data import offering, projected_checks, projected_record, versions
 from .scenario import PlanRequest, credit_limit
 
 LABELS = {
@@ -96,7 +96,7 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
     used = defaultdict(list)
     for i, row, opt in rows:
         section = selected.get((row.term, row.course))
-        available = instance.sections.offerings[row.course, i]
+        available = offering(req, row.course, row.term, without_section=section is None)
         proof = enrollment_check(
             row.course, row.term, projected.attempts, req.record.approvals, opt.entry, row.topic
         )
@@ -305,6 +305,21 @@ def solve_plan(request: PlanRequest, *, repairs: bool = True) -> PlanResult:
     start = perf_counter()
     stop = start + request.settings.time_limit
     data = domain(request)
+    fixed = {option.row.id for option in data.options if option.fixed}
+    if any(
+        r.status != "completed" and r.term in request.settings.calendar and r.id not in fixed
+        for r in request.record.attempts
+    ):
+        return PlanResult(
+            status="incomplete",
+            label=LABELS["incomplete"],
+            version=versions(request),
+            limits=data.limits + data.gaps,
+            conflicts=[
+                "A committed course has no registration entry. Confirm its credit and prerequisites with KSU."
+            ],
+            solve_seconds=round(perf_counter() - start, 4),
+        )
     instance, search = _search(request, data, stop)
     if search.solver is None:
         result = _failure(request, data, instance, search.status, repairs, stop)
