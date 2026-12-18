@@ -1382,7 +1382,7 @@ export interface components {
              * Operator
              * @enum {string}
              */
-            operator: "all_of" | "any_of" | "prior" | "prior_or_same" | "same_term" | "permission" | "standing";
+            operator: "all_of" | "any_of" | "prior" | "prior_or_same" | "same_term" | "permission" | "standing" | "earned";
             /** Children */
             children?: components["schemas"]["Predicate"][];
             /** Course */

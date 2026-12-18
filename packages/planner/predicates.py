@@ -40,6 +40,7 @@ class EnrollmentModel:
         self.by_code = defaultdict(list)
         self.support = defaultdict(list)
         self.gates = {}
+        self.hour_checks: dict[tuple[int, int, bool], Condition] = {}
         self.prior = defaultdict(list)
         for row in data.earlier:
             self.prior[row.course].append(row)
@@ -125,7 +126,7 @@ class EnrollmentModel:
             any_of=True,
         )
 
-    def standing(self, t: int, hours: int) -> Condition:
+    def earned_before(self, t: int, hours: int, institutional: bool) -> Condition:
         # Count earned hours only once, before the target term. The degree model
         # excludes conflicting credit groups and allows one new slot per identity.
         data = self.data
@@ -144,7 +145,9 @@ class EnrollmentModel:
                 prior[data.identity(row)] = row
 
         def eligible_hours(row):
-            return row.credits if row and row.instruction and registration_credit(row) else 0
+            if not row or (institutional and not row.instruction):
+                return 0
+            return row.credits if registration_credit(row) else 0
 
         baseline = sum(eligible_hours(r) for r in prior.values())
         gains = {}
@@ -168,7 +171,7 @@ class EnrollmentModel:
             return Condition(int(low >= hours))
 
         # Reuse the total so removing one predecessor takes a single difference.
-        total = self.model.new_int_var(0, high, "institutional_hours")
+        total = self.model.new_int_var(0, high, "earned_before")
         self.model.add(total == baseline + sum(gains.values()))
 
         def reaches(value):
@@ -202,8 +205,11 @@ class EnrollmentModel:
                     )
                 )
             )
-        if node.operator == "standing":
-            return self.standing(t, node.hours)
+        if node.operator in {"standing", "earned"}:
+            key = (t, node.hours, node.operator == "standing")
+            if key not in self.hour_checks:
+                self.hour_checks[key] = self.earned_before(*key)
+            return self.hour_checks[key]
         if node.course == PAIRS.get(option.code) and permitted(
             approvals, "pairing", option.code, term, option.row.topic, entry.id
         ):

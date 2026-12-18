@@ -64,6 +64,8 @@ function registrationRule(
       case "permission":
         permission = true;
         return rule.note;
+      case "earned":
+        return `${rule.hours} earned hours before this term`;
       case "standing":
         return `${rule.hours} earned institutional hours before this term`;
       case "prior":

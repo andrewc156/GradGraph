@@ -44,7 +44,14 @@ PAIRS = {
 
 class Predicate(Model):
     operator: Literal[
-        "all_of", "any_of", "prior", "prior_or_same", "same_term", "permission", "standing"
+        "all_of",
+        "any_of",
+        "prior",
+        "prior_or_same",
+        "same_term",
+        "permission",
+        "standing",
+        "earned",
     ]
     children: list["Predicate"] = Field(default_factory=list)
     course: CourseCode | None = None
@@ -64,7 +71,7 @@ class Predicate(Model):
         elif self.operator == "permission":
             if not self.note or self.course or self.hours:
                 raise ValueError("Specify the decision required")
-        elif self.operator == "standing":
+        elif self.operator in {"standing", "earned"}:
             if not self.hours or self.course:
                 raise ValueError("Specify an earned-hour threshold")
         elif not self.course or self.hours:
@@ -81,6 +88,8 @@ class Predicate(Model):
     def describe(self) -> str:
         if self.operator == "permission":
             return self.note.rstrip(".")
+        if self.operator == "earned":
+            return f"At least {self.hours} earned hours before this term"
         if self.operator == "standing":
             return f"At least {self.hours} earned institutional hours before this term"
         if self.course:
@@ -455,14 +464,20 @@ def enrollment_check(
         if node.operator == "permission":
             number = clearance("permission")
             return _Proof(clearances=[number]) if number else _Proof(unmet=[node.note])
-        if node.operator == "standing":
+        if node.operator in {"standing", "earned"}:
             snapshot = posted_gpa(before, approvals=approvals)
-            counted = {line.attempt_id for line in snapshot.ledger if line.instruction_hours}
+            institutional = node.operator == "standing"
+            counted = {
+                line.attempt_id
+                for line in snapshot.ledger
+                if (line.instruction_hours if institutional else line.earned_hours)
+            }
             earned = sum(row.credits for row in before if row.id in counted and checked(row))
-            if snapshot.ambiguities or any(row.renewal for row in before):
+            basis = "KSU instruction" if institutional else "total"
+            notes.append(f"Counted {earned} earned {basis} hours before {term}.")
+            if snapshot.ambiguities:
                 notes.append(
-                    f"Using {earned} earned KSU instruction hours. Confirm your classification "
-                    "after repeats, exclusions or Academic Renewal with the Registrar."
+                    "Confirm credit after repeats, exclusions or Academic Renewal with the Registrar."
                 )
             return (
                 _Proof()

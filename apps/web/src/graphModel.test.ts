@@ -242,13 +242,14 @@ describe("course dependencies", () => {
         [selected]: entry(
           all(
             rule("standing", { hours: 90 }),
+            rule("earned", { hours: 30 }),
             rule("permission", { note: "Department approval" }),
           ),
         ),
       },
     });
     expect(rules.get(selected)).toBe(
-      "(90 earned institutional hours before this term AND Department approval)",
+      "(90 earned institutional hours before this term AND 30 earned hours before this term AND Department approval)",
     );
     expect(links).toEqual([]);
   });

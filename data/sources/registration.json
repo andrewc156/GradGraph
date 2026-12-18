@@ -90,7 +90,7 @@
       "effective_until": "Summer 2027",
       "review_state": "checked",
       "format": "rendered text",
-      "finding": "Senior classification starts at 90 earned institutional hours."
+      "finding": "Junior standing begins at 60 earned institutional hours and senior standing at 90."
     },
     "current.AI3642": {
       "source_id": "current.AI3642",
@@ -3590,6 +3590,45 @@
       "source_id": "catalog26",
       "locator": "HIST 2112 / PDF p. 1085"
     },
+    "HIST 3304": {
+      "code": "HIST 3304",
+      "id": "registration.2026-27.HIST3304",
+      "title": "History of Georgia",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3304 / PDF p. 1086"
+    },
+    "HIST 3305": {
+      "code": "HIST 3305",
+      "id": "registration.2026-27.HIST3305",
+      "title": "The World Since 1945",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3305 / PDF p. 1086"
+    },
+    "HIST 4503": {
+      "code": "HIST 4503",
+      "id": "registration.2026-27.HIST4503",
+      "title": "Twilight of Antiquity",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4503 / PDF p. 1104"
+    },
     "HPAL 1010": {
       "code": "HPAL 1010",
       "id": "registration.2026-27.HPAL1010",
@@ -3777,6 +3816,22 @@
       "coverage": "current",
       "source_id": "catalog26",
       "locator": "IT 4323 / PDF p. 1210"
+    },
+    "IT 4493": {
+      "code": "IT 4493",
+      "id": "registration.2026-27.IT4493",
+      "title": "IT Undergraduate Research",
+      "credits": 3,
+      "rule": {
+        "operator": "standing",
+        "hours": 60
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "IT 4493 / PDF p. 1211",
+      "supplemental": [
+        "standing"
+      ]
     },
     "IT 4823": {
       "code": "IT 4823",
@@ -5116,5 +5171,5 @@
       "locator": "WLC 2209 / PDF p. 1563"
     }
   },
-  "version": "d00e3345066a2e4f"
+  "version": "6104f77575ba377c"
 }

@@ -31,8 +31,8 @@ def both(a: Routes, b: Routes) -> Routes:
 def modeled(node: Predicate) -> Routes:
     if node.operator == "permission":
         return one("permission")
-    if node.operator == "standing":
-        return one(f"standing.{node.hours}")
+    if node.operator in {"standing", "earned"}:
+        return one(f"{node.operator}.{node.hours}")
     if node.course:
         return one(f"{node.operator}/{node.minimum_grade}/{node.course}")
     if node.operator == "any_of":
@@ -125,6 +125,12 @@ def clause(code: str, timing: str, body: str) -> Routes:
     if timing == "prior":
         if CLEARANCE.get(code) == line:
             return one("permission")
+        if code.startswith("HIST ") and (
+            hours := re.fullmatch(r"Must have earned (?:at least )?(30|45) credit hours", line)
+        ):
+            return one(f"earned.{hours[1]}")
+        if code == "IT 4493" and line == "60 Credit Hour Completion (junior standing)":
+            return one("standing.60")
         if code == "CSE 4983" and line == "Senior standing":
             # Combine classification and the supplemental CCSE internship clearance.
             return one("standing.90", "permission")

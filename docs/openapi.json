@@ -4007,7 +4007,8 @@
               "prior_or_same",
               "same_term",
               "permission",
-              "standing"
+              "standing",
+              "earned"
             ],
             "title": "Operator"
           },

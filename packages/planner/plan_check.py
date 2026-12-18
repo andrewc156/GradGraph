@@ -158,7 +158,7 @@ def extra_reasons(req, projected, assignments, progress, loads):
                 entry = registration(target.course, degree)
                 if not entry or (
                     row.course not in item.enrollment.used
-                    and not any(n.operator == "standing" for n in entry.rule.leaves())
+                    and not any(n.operator in {"standing", "earned"} for n in entry.rule.leaves())
                 ):
                     continue
                 if not enrollment_check(
@@ -238,7 +238,7 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
         course_terms[row.course].append(row.term)
         credits[row.term] += row.credits
     if set(existing) - seen:
-        errors.append("Plan omitted a fixed commitment")
+        return [*errors, "Plan omitted a fixed commitment"]
     generated = [a for a in future if a.id not in existing]
     duplicates = duplicate_codes(req.record.approvals)
     identities = Counter(duplicates.get(a.key, a.key) for a in generated)

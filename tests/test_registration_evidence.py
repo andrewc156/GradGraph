@@ -24,6 +24,9 @@ from scripts.registration_evidence import compare, modeled, printed
         ("PHYS 1111L", "Corequisite: PHYS 1111"),
         ("ECON 2105", "Prerequisite: MATH 1001 or higher"),
         ("HIST 2111", ""),
+        ("HIST 3304", "Prerequisite: Must have earned at least 30 credit hours."),
+        ("HIST 4503", "Prerequisite: Must have earned 45 credit hours."),
+        ("IT 4493", "Prerequisite: 60 Credit Hour Completion (junior standing)"),
     ],
 )
 def test_reviewed_enrollment_expression_has_the_same_sufficient_routes(code, line):

@@ -109,7 +109,7 @@ Use the full [2026–27 KSU repository publication](https://soar.kennesaw.edu/en
 uv run python -m scripts.registration_evidence /tmp/catalog-2026.pdf --candidate
 ```
 
-The check reads the published clauses before each course description. It compares the title, hours, PDF locator when applicable and every sufficient combination of courses, grades and enrollment timing with the reviewed expression tree. It stops on unrecognized wording. No rule files change. The original captured PDF matched 213 current entries and 352 routes, counting a course with no listed condition as one empty route. Five historical entries fall outside the check.
+The check reads the published clauses before each course description. It compares the title, hours, PDF locator when applicable and every sufficient combination of courses, grades and enrollment timing with the reviewed expression tree. It stops on unrecognized wording. No rule files change. The original captured PDF matched 217 current entries and 356 routes, counting a course with no listed condition as one empty route. Five historical entries fall outside the check.
 
 A passing comparison still needs judgment. Placement, permissions and equivalent credit require student evidence. The check compares the presence of a clearance, leaving its content for individual review. It uses the reviewed math list for the economics requirement, the paired B reading for CSE 2300, and the classification and CCSE internship sources for CSE 4983. Check those interpretations and course notes separately. See [registration evidence](registration.md) for the exact decisions.
 
