@@ -46,25 +46,25 @@ An accepted non-letter grade needs evidence that the receiving minimum is met. U
 
 The editor limits new degree decisions to the catalog on record by default. Only choose all catalogs with evidence for that scope. In JSON, set `catalog_year` on a substitution, waiver, topic classification or progression decision. An omitted year has no edition restriction. The [scope tests](../tests/test_grade_scope.py) check the audit, comparison and GPA projection. A progression exception can lower a published B to C within its scope. It cannot grant registration clearance.
 
-## Fall credit cross-checks
+## Credit hours by semester
 
-These [checks](../tests/test_semester_credits.py) compare each degree and core course with the public Owl Express catalog for the fall of the same year. An exact match requires every allowed credit value, including ranges. Semester titles can be abbreviated. A blank response confirms neither credit nor availability. The degree and course publications remain the primary evidence. A missing semester listing cannot remove an elective.
+These [checks](../tests/test_semester_credits.py) compare each degree and core course with Owl Express for fall, spring and summer of that academic year. An exact match requires every allowed credit value, including ranges. Semester titles can be abbreviated. A blank response confirms neither credit nor availability. The degree and course publications remain the primary evidence. A missing semester listing cannot remove an elective.
 
-Each linked record includes the original URLs, dates and SHA-256 hashes. Counts cover fall, with spring and summer lookups shown separately under Later checks. The table shows the first 16 hash digits for the comparison file. [Replay instructions](import.md#compare-fall-credit-options-across-years) cover new or changed pages.
+Each linked record includes the original URLs, dates and SHA-256 hashes. Each term column counts matches against courses in that edition. The next three columns count individual course and term pairs. The table shows the first 16 hash digits for the comparison file. [Replay instructions](import.md#compare-semester-credit-options-across-years) cover new or changed pages.
 
-| Edition | Same hours | Different hours | No listing | Unchecked | Later checks | Retrieved | Revision |
-|---|---:|---:|---:|---:|---:|---|---|
-| [2016-2017](../data/sources/semester_credits/2016-2017.json) | 113 | 0 | 1 | 0 | 228 | 2026-12-18 | `0e399123ca7fe7f4` |
-| [2017-2018](../data/sources/semester_credits/2017-2018.json) | 114 | 0 | 0 | 0 | 228 | 2026-12-18 | `e78556350bc3128f` |
-| [2018-2019](../data/sources/semester_credits/2018-2019.json) | 119 | 0 | 2 | 0 | 242 | 2026-12-18 | `0bdf5700c6c17e0e` |
-| [2019-2020](../data/sources/semester_credits/2019-2020.json) | 118 | 0 | 0 | 0 | 178 | 2026-12-18 | `bc7343d6e7a4740a` |
-| [2020-2021](../data/sources/semester_credits/2020-2021.json) | 119 | 0 | 0 | 0 | 166 | 2026-12-18 | `59e351ae6131be74` |
-| [2021-2022](../data/sources/semester_credits/2021-2022.json) | 112 | 0 | 0 | 0 | 154 | 2026-12-18 | `1e25762e03a7e15c` |
-| [2022-2023](../data/sources/semester_credits/2022-2023.json) | 112 | 0 | 0 | 0 | 154 | 2026-12-18 | `f922cbbd31b2443f` |
-| [2023-2024](../data/sources/semester_credits/2023-2024.json) | 113 | 0 | 0 | 0 | 156 | 2026-12-18 | `2f788135e2eb0b12` |
-| [2024-2025](../data/sources/semester_credits/2024-2025.json) | 126 | 0 | 0 | 0 | 158 | 2026-12-18 | `8f73aaf225be898a` |
-| [2025-2026](../data/sources/semester_credits/2025-2026.json) | 144 | 0 | 0 | 0 | 174 | 2026-12-18 | `5f37df9aec8a3745` |
-| [2026-2027](../data/sources/semester_credits/2026-2027.json) | 158 | 0 | 0 | 0 | 316 | 2026-12-18 | `2b2c0152ba441d36` |
+| Edition | Fall | Spring | Summer | Different hours | No listing | Unchecked | Retrieved | Revision |
+|---|---:|---:|---:|---:|---:|---:|---|---|
+| [2016-2017](../data/sources/semester_credits/2016-2017.json) | 113/114 | 113/114 | 113/114 | 0 | 3 | 0 | 2026-12-18 | `0e399123ca7fe7f4` |
+| [2017-2018](../data/sources/semester_credits/2017-2018.json) | 114/114 | 114/114 | 114/114 | 0 | 0 | 0 | 2026-12-18 | `e78556350bc3128f` |
+| [2018-2019](../data/sources/semester_credits/2018-2019.json) | 119/121 | 119/121 | 119/121 | 0 | 6 | 0 | 2026-12-18 | `0bdf5700c6c17e0e` |
+| [2019-2020](../data/sources/semester_credits/2019-2020.json) | 118/118 | 118/118 | 118/118 | 0 | 0 | 0 | 2026-12-18 | `77dccbbea9c345eb` |
+| [2020-2021](../data/sources/semester_credits/2020-2021.json) | 119/119 | 119/119 | 119/119 | 0 | 0 | 0 | 2026-12-18 | `155f1e73ba4ee839` |
+| [2021-2022](../data/sources/semester_credits/2021-2022.json) | 112/112 | 112/112 | 112/112 | 0 | 0 | 0 | 2026-12-18 | `9a89ec4d96dd80fb` |
+| [2022-2023](../data/sources/semester_credits/2022-2023.json) | 112/112 | 112/112 | 112/112 | 0 | 0 | 0 | 2026-12-18 | `541f9d8b4c225c06` |
+| [2023-2024](../data/sources/semester_credits/2023-2024.json) | 113/113 | 113/113 | 113/113 | 0 | 0 | 0 | 2026-12-18 | `9a8f9216725ce59e` |
+| [2024-2025](../data/sources/semester_credits/2024-2025.json) | 126/126 | 126/126 | 126/126 | 0 | 0 | 0 | 2026-12-18 | `9e26e51f671c0563` |
+| [2025-2026](../data/sources/semester_credits/2025-2026.json) | 144/144 | 144/144 | 144/144 | 0 | 0 | 0 | 2026-12-18 | `4be4254bdc664ae3` |
+| [2026-2027](../data/sources/semester_credits/2026-2027.json) | 158/158 | 158/158 | 158/158 | 0 | 0 | 0 | 2026-12-18 | `2b2c0152ba441d36` |
 
 - [CS 4472, Fall 2016](https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201608&crse_numb_in=4472&subj_code_in=CS) · No semester entry was displayed. The degree option is unchanged.
 - [CS 4472, Spring 2017](https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201701&crse_numb_in=4472&subj_code_in=CS) · No semester entry was displayed. The degree option is unchanged.

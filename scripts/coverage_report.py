@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+from collections import Counter
 from itertools import pairwise
 
 from packages.planner.catalog import ROOT, YEARS, catalog, policy_sources
@@ -18,11 +19,11 @@ DEST = ROOT / "docs" / "catalogs.md"
 
 def semester_checks(items) -> list[str]:
     lines = [
-        "## Fall credit cross-checks",
+        "## Credit hours by semester",
         "",
         (
             "These [checks](../tests/test_semester_credits.py) compare each degree and core course "
-            "with the public Owl Express catalog for the fall of the same year. An exact match "
+            "with Owl Express for fall, spring and summer of that academic year. An exact match "
             "requires every allowed credit value, including ranges. Semester titles can be abbreviated. "
             "A blank response confirms neither credit nor availability. The degree and course "
             "publications remain the primary evidence. A missing semester listing cannot remove an elective."
@@ -30,34 +31,40 @@ def semester_checks(items) -> list[str]:
         "",
         (
             "Each linked record includes the original URLs, dates and SHA-256 hashes. "
-            "Counts cover fall, with spring and summer lookups shown separately under Later checks. "
+            "Each term column counts matches against courses in that edition. The next three columns count individual course and term pairs. "
             "The table shows the first 16 hash digits for the comparison file. "
-            "[Replay instructions](import.md#compare-fall-credit-options-across-years) cover new or changed pages."
+            "[Replay instructions](import.md#compare-semester-credit-options-across-years) cover new or changed pages."
         ),
         "",
-        "| Edition | Same hours | Different hours | No listing | Unchecked | Later checks | Retrieved | Revision |",
-        "|---|---:|---:|---:|---:|---:|---|---|",
+        "| Edition | Fall | Spring | Summer | Different hours | No listing | Unchecked | Retrieved | Revision |",
+        "|---|---:|---:|---:|---:|---:|---:|---|---|",
     ]
     notes = []
     for item in items:
         path = SEMESTERS / f"{item.year}.json"
         if not item.available or not path.exists():
-            lines.append(f"| [{item.year}]({item.url}) | — | — | — | All | — | — |")
+            lines.append(f"| [{item.year}]({item.url}) | — | — | — | — | — | All | — | — |")
             continue
         raw = path.read_bytes()
         review = SemesterCredits.model_validate_json(raw)
-        same, different, missing = checked(catalog(item.year), review)
+        degree = catalog(item.year)
+        checked(degree, review)
         later = [(code, row) for code, rows in review.later_terms.items() for row in rows]
         rows = [*(review.entries | review.unavailable).items(), *later]
         dates = sorted({s.retrieved_at[:10] for _, s in rows})
         if not dates:
             raise ValueError(f"Missing semester controls for {item.year}")
-        unavailable = len(review.unavailable)
+        by_term = Counter(
+            s.effective_from.split()[0] for _, s in rows if s.review_state == "checked"
+        )
+        states = Counter(s.review_state for _, s in rows)
+        size = len(degree.courses)
+        counts = " | ".join(f"{by_term[term]}/{size}" for term in ("Fall", "Spring", "Summer"))
         link = "../" + str(path.relative_to(ROOT))
         revision = hashlib.sha256(raw).hexdigest()[:16]
         lines.append(
-            f"| [{item.year}]({link}) | {same} | {different} | {unavailable} | "
-            f"{missing - unavailable} | {len(later)} | {', '.join(dates)} | `{revision}` |"
+            f"| [{item.year}]({link}) | {counts} | {states['conflict']} | {states['unavailable']} | "
+            f"{3 * size - len(rows)} | {', '.join(dates)} | `{revision}` |"
         )
         for code, source in sorted(rows, key=lambda pair: pair[0]):
             if source.review_state != "checked":

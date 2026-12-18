@@ -225,8 +225,37 @@ def test_every_reviewed_semester_has_individual_major_and_math_controls():
     assert "CS 4472" in first.unavailable
 
 
-@pytest.mark.parametrize("year", [y for y in YEARS if y <= CURRENT])
-def test_credit_comparison_links_each_course_to_its_own_fall_and_publication(year):
+# Reviewed against the returned term and course detail, including both language prefixes.
+BLANK_LISTINGS = {
+    ("CS 4472", "Fall 2016"),
+    ("CS 4472", "Spring 2017"),
+    ("CS 4472", "Summer 2017"),
+    ("CS 4365", "Fall 2018"),
+    ("CS 4365", "Spring 2019"),
+    ("CS 4365", "Summer 2019"),
+    ("CHIN 1002", "Fall 2018"),
+    ("CHNS 1002", "Spring 2019"),
+    ("CHNS 1002", "Summer 2019"),
+}
+
+
+@pytest.mark.parametrize(
+    "year,count",
+    [
+        ("2016-2017", 114),
+        ("2017-2018", 114),
+        ("2018-2019", 121),
+        ("2019-2020", 118),
+        ("2020-2021", 119),
+        ("2021-2022", 112),
+        ("2022-2023", 112),
+        ("2023-2024", 113),
+        ("2024-2025", 126),
+        ("2025-2026", 144),
+        ("2026-2027", 158),
+    ],
+)
+def test_credit_comparison_links_each_course_to_all_three_terms_and_publication(year, count):
     from fastapi.testclient import TestClient
 
     from apps.api.main import app
@@ -240,17 +269,31 @@ def test_credit_comparison_links_each_course_to_its_own_fall_and_publication(yea
     path = DIRECTORY / f"{year}.json"
     assert body["semester_version"] == hashlib.sha256(path.read_bytes()).hexdigest()[:16]
     assert list(body["courses"]) == sorted(degree.courses)
+    assert len(body["courses"]) == count
     for code, row in body["courses"].items():
         assert row["course"] == degree.courses[code].model_dump(mode="json")
         if degree.courses[code].detail_url:
             assert row["captured"] and len(row["content_hash"]) == 64
         else:
             assert row["captured"] is row["content_hash"] is None
-        item = row["semester"]
-        if item is not None:
-            assert item["url"] == locator(year[:4] + "08", code)[1]
-            if item["review_state"] == "checked":
-                assert item["hours"] == sorted(
+        terms = [row["semester"], *row["later_terms"]]
+        expected = {
+            "Fall " + year[:4]: year[:4] + "08",
+            "Spring " + year[-4:]: year[-4:] + "01",
+            "Summer " + year[-4:]: year[-4:] + "05",
+        }
+        assert [s["effective_from"] for s in terms] == list(expected)
+        for source in terms:
+            term = source["effective_from"]
+            assert source["effective_until"] == term
+            assert source["url"] == locator(expected[term], code)[1]
+            assert source["retrieved_at"] and len(source["content_hash"]) == 64
+            if (code, term) in BLANK_LISTINGS:
+                assert source["review_state"] == "unavailable"
+                assert "hours" not in source
+            else:
+                assert source["review_state"] == "checked"
+                assert source["hours"] == sorted(
                     {row["course"]["credits"], *row["course"]["variable"]}
                 )
     key = "CS 3304" if year < "2018-2019" else "CS 3305"

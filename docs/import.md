@@ -233,20 +233,20 @@ The first command checks the reviewed digests and dates. A fresh download can ch
 
 A blank entry has its own check. It must be the KSU course detail page for the requested term with an explicit empty result. An access error, a new result or a changed term stops the check. An older course description can still explain posted credit. Use a separate decision with evidence for any proposed replacement.
 
-### Compare fall credit options across years
+### Compare semester credit options across years
 
-In **Audit → Sources and assumptions → Check course hours and programming grades**, select a course to compare its publication with the fall of the same year. The browser fetches the local [comparison](../packages/planner/semester.py) for the whole edition from `GET /catalogs/{year}/credit-checks` on demand. Selecting a course stays in the browser. The two revision IDs identify the degree and the set of semester captures. If the semester file is missing or belongs to another year, the degree audit still works.
+In **Audit → Sources and assumptions → Check course hours and programming grades**, select a course to compare its publication with fall, spring and summer of the same year. The browser fetches the local [comparison](../packages/planner/semester.py) for the whole edition from `GET /catalogs/{year}/credit-checks` on demand. Selecting a course stays in the browser. The two revision IDs identify the degree and the set of semester captures. If the semester file is missing or belongs to another year, the degree audit still works.
 
-A separate [semester check](../scripts/semester_credits.py) compares each named course with its own fall entry. Use the same saved file and metadata format. For example, use `owl-201608-CS3304.html` and `owl-201608-CS3304.meta` for Fall 2016. Keep the capture folder local. Each public link identifies a course and semester. The credit field can express a range or separate choices.
+A separate [semester check](../scripts/semester_credits.py) compares each named course with its dated entries. Use the same saved file and metadata format. For example, use `owl-201608-CS3304.html` and `owl-201608-CS3304.meta` for Fall 2016. Keep the capture folder local. Each public link identifies a course and semester. The credit field can express a range or separate choices.
 
-After a fall lookup, include any spring or summer captures from the same academic year in the same folder. For example, the check for CS 4472 uses terms `201608`, `201701` and `201705`. Each has its own URL, digest, retrieval time and disposition. `later_terms` keeps these additional checks in order. The fall totals and programming comparisons always use the original fall page. An entry in spring cannot fill a blank fall response.
+Keep fall, spring and summer captures from the same academic year together. For example, the check for CS 4472 uses terms `201608`, `201701` and `201705`. Each has its own URL, digest, retrieval time and disposition. `later_terms` keeps these additional checks in order. The report counts matches by semester. Each programming comparison needs a grade for every term. A spring listing cannot fill a blank fall response.
 
 ```sh
 uv run python -m scripts.semester_credits /path/to/captures --year 2016-2017
-uv run python -m scripts.semester_credits /path/to/captures --year 2016-2017 --candidate /tmp/fall-review.json
+uv run python -m scripts.semester_credits /path/to/captures --year 2016-2017 --candidate /tmp/semester-review.json
 ```
 
-The first command matches an exact folder of reviewed pages to the [semester evidence](../data/sources/semester_credits) for that edition. The second stages a new candidate and requires a new output path. Review the differences and the count without a semester check before adopting a candidate. Retain a dated “No course to display” response in `unavailable` only when the semester, page identity and saved URL match. A broken page still fails import. A changed credit value is a conflict. A shorter semester title is retained for comparison. A missing capture establishes nothing about a course offering. The semester check has no power to change a degree rule or award credit. See the [year and course controls](../tests/test_semester_credits.py).
+The first command matches an exact folder of reviewed pages to the [semester evidence](../data/sources/semester_credits) for that edition. The second stages a new candidate and requires a new output path. Review each difference and any unchecked terms before adopting a candidate. Retain a dated “No course to display” response in `unavailable` only when the semester, page identity and saved URL match. A broken page still fails import. A changed credit value is a conflict. A shorter semester title is retained for comparison. A missing capture establishes nothing about a course offering. The semester check has no power to change a degree rule or award credit. See the [year and course controls](../tests/test_semester_credits.py).
 
 ## Cite a grade threshold
 
