@@ -141,6 +141,10 @@ def test_a_broader_math_course_cannot_leak_into_an_earlier_edition():
 def test_advice_cannot_introduce_an_unlisted_course_or_duplicate_a_group():
     data = catalog(YEARS[-1]).model_dump(mode="json")
     rule = next(row for row in data["rules"] if row["id"] == "core.math")
+    rule["guidance"]["source_id"] = "degree.2025-2026"
+    with pytest.raises(ValidationError, match="Missing reference for core.math"):
+        Edition.model_validate(data)
+    rule["guidance"]["source_id"] = "degree.2026-2027"
     rule["guidance"]["groups"][0] = ["MATH 2202"]
     with pytest.raises(ValidationError, match="eligible core courses"):
         Edition.model_validate(data)

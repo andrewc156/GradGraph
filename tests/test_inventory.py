@@ -57,7 +57,14 @@ def test_later_degree_is_discovered_without_enabling_new_policy_or_replacing_an_
     file = tmp_path / "data/sources/editions" / f"{NEXT}.json"
     base = json.loads((file.parent / f"{CURRENT}.json").read_text())
     base.pop("course_details", None)
-    base.update(year=NEXT, notes=["Synthetic"], recommendations=[], review_leads=[])
+    base.update(
+        year=NEXT,
+        notes=["Synthetic"],
+        recommendations=[],
+        review_leads=[],
+        core_guidance={},
+        cautions={},
+    )
     base["sources"] = [
         {
             **s,
@@ -81,6 +88,8 @@ def test_later_degree_is_discovered_without_enabling_new_policy_or_replacing_an_
     inventory = json.loads(invoke("-m", "packages.planner", "catalogs"))
     assert inventory[-1]["available"] and inventory[-1]["version"] != catalog(CURRENT).version
     assert inventory[:-1] == missing[:-1]
+    built = json.loads((tmp_path / "data/catalogs" / NEXT / "degree.json").read_text())
+    assert not any(rule.get("guidance") for rule in built["rules"])
     current = invoke(
         "-c",
         "from packages.planner.enrollment import rulebook; from packages.planner.audit_types import AuditRequest; print(rulebook().edition,AuditRequest().year)",
