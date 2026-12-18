@@ -79,7 +79,8 @@ export function Sample({ moved }: { moved: boolean }) {
   const [original, setOriginal] = useState(false);
   const comparing = JSON.stringify(request) !== JSON.stringify(initial);
   const baseline = useApi<Result>("/plans", initial);
-  const scenario = useApi<Result>("/plans", request);
+  const changedPlan = useApi<Result>("/plans", request, comparing);
+  const scenario = comparing ? changedPlan : baseline;
   const result = original ? baseline : scenario;
   const plan = result.state === "ready" ? result.value : null;
   const preview = scenario.state === "ready" ? scenario.value : null;

@@ -35,3 +35,12 @@ rebuild:
 	uv run python -m scripts.coverage_report
 	uv run python -m scripts.forecast
 	uv run python -m scripts.registration_report
+
+.PHONY: benchmark benchmark-browser
+benchmark:
+	@uv run python -m scripts.benchmark
+
+benchmark-browser: build
+	mkdir -p .cache
+	GRADGRAPH_TIMINGS="$(CURDIR)/.cache/benchmark-browser.json" $(WEB) run e2e -- timings.spec.ts
+	cat .cache/benchmark-browser.json

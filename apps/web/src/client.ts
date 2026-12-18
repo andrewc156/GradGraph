@@ -40,11 +40,16 @@ type Query<T> =
   | { state: "loading" }
   | { state: "error"; message: string }
   | { state: "ready"; value: T };
-export function useApi<T>(path: string, data?: unknown): Query<T> {
+export function useApi<T>(
+  path: string,
+  data?: unknown,
+  enabled = true,
+): Query<T> {
   const payload = JSON.stringify(data);
   const key = path + " " + payload;
   const [result, setResult] = useState<{ key: string; response: Query<T> }>();
   useEffect(() => {
+    if (!enabled) return;
     const task = new AbortController();
     api<T>(path, payload ? JSON.parse(payload) : undefined, task.signal)
       .then((value) => {
@@ -59,6 +64,6 @@ export function useApi<T>(path: string, data?: unknown): Query<T> {
           });
       });
     return () => task.abort();
-  }, [path, payload, key]);
+  }, [path, payload, key, enabled]);
   return result?.key === key ? result.response : { state: "loading" };
 }

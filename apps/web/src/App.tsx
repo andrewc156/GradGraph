@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -12,11 +12,14 @@ import {
   Network,
   X,
 } from "lucide-react";
-import { Workspace } from "./Workspace";
 import { Sample } from "./Sample";
 import { useApi } from "./client";
 import type { components } from "./api.generated";
 import { termName } from "./sampleModel";
+
+const Workspace = lazy(() =>
+  import("./Workspace").then((module) => ({ default: module.Workspace })),
+);
 
 function Brand({ home }: { home: () => void }) {
   return (
@@ -180,10 +183,12 @@ export function App() {
       </header>
       <div className="wrap">
         {personal ? (
-          <Workspace
-            opening={sample === "open"}
-            clear={() => setSample(null)}
-          />
+          <Suspense fallback={<main role="status">Opening planner…</main>}>
+            <Workspace
+              opening={sample === "open"}
+              clear={() => setSample(null)}
+            />
+          </Suspense>
         ) : sample ? (
           <Sample moved={sample === "move"} />
         ) : (
