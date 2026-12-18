@@ -6,6 +6,7 @@ from time import perf_counter
 
 from .audit import ledger_view
 from .audit_notes import recognized
+from .catalog import excluded_credit
 from .domain import domain
 from .elective_bound import project
 from .enrollment import FIRST_TERM, PAST_REGISTRATION, enrollment_check, section_approval
@@ -17,6 +18,7 @@ from .outcome import Placement, PlanResult, Repair
 from .plan_check import check_plan, extra_reasons
 from .plan_notes import LABELS, course_warnings, enrollment_reasons, plan_summary
 from .planning_data import (
+    credit_blocker,
     offering,
     prior_cutoff,
     projected_checks,
@@ -301,6 +303,11 @@ def _failure(req, data, instance, status, repairs, stop):
                     limits.append(
                         "These constraints suffice for a conflict together with the academic and timetable rules. A smaller set may also conflict."
                     )
+            committed = {o.code for o in data.options if o.fixed}
+            held = {r.course for r in data.baseline().values()}
+            for code in sorted((set(prefs.requested) | prefs.pins.keys()) - committed):
+                if retained := excluded_credit(data.degree, code, held):
+                    conflicts.append(credit_blocker(code, retained))
             if not conflicts:
                 conflicts.append(
                     "Review required courses, grades, permissions, offerings and time conflicts within this horizon."

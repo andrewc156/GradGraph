@@ -16,7 +16,7 @@ from .advising import (
     trigonometry_question,
 )
 from .catalog import CURRENT, DATA, Course, Source, policy_sources
-from .directory import published_hours
+from .directory import published_hours, stem_source
 from .dual_credit import dual_credit
 from .gpa import posted_gpa, unconfirmed_grades
 from .records import (
@@ -523,6 +523,23 @@ def enrollment_check(
     entry = entry or rulebook().courses.get(course)
     when = term_number(term)
     historical = when < term_number(FIRST_TERM)
+    if entry is None and not historical and (source := stem_source(course, term)):
+        return Evidence(
+            rule_id=source.source_id,
+            course=course,
+            term=term,
+            qualified=False,
+            coverage="unconfirmed",
+            condition="The catalog excludes STEM majors from this course.",
+            unmet=[
+                f"{course} excludes STEM majors. Ask advising to verify any exception for BSCS."
+            ],
+            used=[],
+            notes=["Assumes the 2026–27 registration rules continue."]
+            if when > term_number(LAST_TERM)
+            else [],
+            source=source,
+        )
     if entry is None or historical:
         return Evidence(
             rule_id="unconfirmed",
@@ -798,9 +815,7 @@ def enrollment_check(
         )
         if timing is None:
             raise ValueError("Registration timing evidence is unavailable")
-        supplemental.append(
-            Source.model_validate(timing.model_dump(include=set(Source.model_fields)))
-        )
+        supplemental.append(timing.citation())
     for match in proof.matches:
         if match.term == term and POINTS.get(match.grade, 0) < POINTS[match.minimum_grade]:
             notes.append(

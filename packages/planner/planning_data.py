@@ -14,7 +14,7 @@ from .catalog import YEARS, UnavailableCatalog, catalog, policy_sources
 from .course_pages import PageDirectory
 from .directory import credit_directory, instruction_year
 from .enrollment import rulebook, topic_override
-from .gpa import posted_gpa
+from .gpa import PENDING, posted_gpa
 from .graduation import graduation_checks
 from .offerings import availability, version
 from .outcome import SolveVersion
@@ -215,6 +215,22 @@ def simultaneous_issues(req: PlanRequest) -> list[str]:
                 "as both first and last term. Confirm separate credit for each topic."
             )
     return issues
+
+
+def pending_grades(rows: list[Attempt]) -> dict[str, str]:
+    """Report the latest unresolved posting even when other attempts have grades."""
+    return {
+        row.course: f"Resolve the {row.grade} in {row.course} with KSU before planning a new attempt."
+        for row in sorted(rows, key=lambda a: (term_number(a.term), a.id))
+        if row.resident and row.grade in PENDING
+    }
+
+
+def credit_blocker(course: str, held: list[str]) -> str:
+    return (
+        f"{course} conflicts with retained credit for {', '.join(held)}. "
+        "GradGraph cannot plan both for credit. Confirm which credit KSU will retain."
+    )
 
 
 def attempts_so_far(rows: list[Attempt], course: str) -> int:

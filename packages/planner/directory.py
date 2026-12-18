@@ -177,14 +177,19 @@ class CreditCitation(Model):
     )
 
 
-def stem_exclusion(course: str, term: str) -> str | None:
+def stem_source(course: str, term: str) -> Source | None:
     directory = credit_directory(instruction_year(term))
     if isinstance(directory, PageDirectory):
         entry = directory.entries.get(course)
-        return entry.source.url if entry and entry.non_stem else None
+        return entry.source if entry and entry.non_stem else None
     if directory and (page := directory.manifest.non_stem.get(course)):
-        return directory.manifest.source.url.partition("#")[0] + f"#page={page}"
+        return directory.manifest.source.located(f"{course} / STEM restriction / PDF p. {page}")
     return None
+
+
+def stem_exclusion(course: str, term: str) -> str | None:
+    source = stem_source(course, term)
+    return source.url if source else None
 
 
 def business_only(row: Attempt) -> str | None:

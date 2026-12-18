@@ -178,3 +178,16 @@ def test_pinning_the_committed_term_does_not_lock_a_different_attempt():
     report = delay(req, "CS 4265")
     assert report.settings.pins == req.settings.pins
     assert report.result.finish == LAST
+
+
+def test_inspecting_a_commitment_in_its_own_term_does_not_move_the_later_retake():
+    req = elective_retake()
+    req.settings.requested = ["CS 4265"]
+    req.settings.requested_after = {"CS 4265": NEXT}
+    req.settings.pins = {"CS 4265": LAST}
+    inspection = explain(
+        ExplainRequest(scenario=req, course="CS 4265", action="why_not", term=FIRST)
+    )
+    assert inspection.proposed == FIRST
+    assert inspection.enrollment.qualified
+    assert not inspection.issues

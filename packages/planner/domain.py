@@ -7,9 +7,8 @@ from .catalog import Edition, catalog, upper_cs
 from .directory import confirmed_topic_hours, credit_issue, stem_exclusion
 from .enrollment import Predicate, Registration, registration_questions, rulebook
 from .external import transfer_entry
-from .gpa import PENDING
 from .offerings import FORECAST_NOTICE, forecast_courses
-from .planning_data import earned_rows, history, new_grade, projected_attempt
+from .planning_data import earned_rows, history, new_grade, pending_grades, projected_attempt
 from .records import LEARNING_SUPPORT, POINTS, Attempt, duplicate_codes, term_number
 from .scenario import PlanRequest
 
@@ -100,7 +99,7 @@ def domain(request: PlanRequest) -> Domain:
                 levels[leaf.course] = max(levels[leaf.course], POINTS[leaf.minimum_grade])
                 choices.add(leaf.course)
     earlier = history(request)
-    unresolved = {a.course: a.grade for a in earlier if a.resident and a.grade in PENDING}
+    unresolved = pending_grades(earlier)
     earned = earned_rows(earlier, req.approvals)
     earned_by_code = {a.course: a for a in earned}
     occupied = {r.id for r in req.attempts}
@@ -218,9 +217,7 @@ def domain(request: PlanRequest) -> Domain:
             continue
         companion_only = covered
         if code in unresolved:
-            gaps.append(
-                f"Resolve the {unresolved[code]} in {code} with KSU before planning a new attempt."
-            )
+            gaps.append(unresolved[code])
             continue
         residence_only = False
         if code in earned_by_code and code not in explicit:

@@ -7,13 +7,21 @@ import networkx as nx
 from pydantic import Field, model_validator
 
 from .alternatives import PlanDelta, plan_delta
-from .catalog import catalog
+from .catalog import CURRENT, catalog, excluded_credit, policy_sources
 from .directory import confirmed_topic_hours, topic_listing
 from .domain import registration
 from .enrollment import PAIRS, Evidence, enrollment_check, meets_grade, permitted, section_obstacle
 from .external import commitment_issues, transfer_evidence, transfer_offering
 from .outcome import PlanResult, Status
-from .planning_data import attempts_so_far, offering, projected_record
+from .planning_data import (
+    attempts_so_far,
+    credit_blocker,
+    earned_rows,
+    history,
+    offering,
+    pending_grades,
+    projected_record,
+)
 from .records import CourseCode, Model, Term, term_number
 from .scenario import PlanRequest, PlanSettings, credit_limit
 from .schedule import Availability, CourseTerm
@@ -274,6 +282,41 @@ def _section_issues(request, base, report, entry, current):
     return issues
 
 
+def _retake_issues(request, rows, current, proof: Evidence) -> list[str]:
+    """Check credit restrictions without reclassifying them as prerequisite failures."""
+    record = request.record
+    course = proof.course
+    known = {a.id for a in record.attempts}
+    if current and current.id in known:
+        return []
+    issues = []
+    if issue := pending_grades(history(request)).get(course):
+        issues.append(issue)
+        proof.supplemental.extend(
+            s.citation() for s in policy_sources() if s.source_id == f"grading.{CURRENT}"
+        )
+    if any(r.course == course and r.repeat_credit for r in record.attempts):
+        issues.append(
+            f"Enter the new {course} topic and evidence in Record before planning another enrollment."
+        )
+    degree = catalog(record.year)
+    retained = earned_rows([r for r in rows if r.id in known], record.approvals)
+    held = excluded_credit(degree, course, {r.course for r in retained})
+    other = excluded_credit(degree, course, {r.course for r in rows if r.id not in known})
+    if held:
+        issues.append(credit_blocker(course, held))
+    elif other:
+        issues.append(
+            f"{course} conflicts with planned credit for {', '.join(other)}. "
+            "The other course would have to leave the plan."
+        )
+    if held or other:
+        proof.supplemental.extend(
+            s.citation() for s in policy_sources() if any(course in pair for pair in s.exclusions)
+        )
+    return issues
+
+
 def _assessment(
     request: PlanRequest, base: PlanResult, course: str, term: str, report: Explanation
 ):
@@ -287,6 +330,7 @@ def _assessment(
         None,
     )
     if outside:
+        report.proposed = term
         report.term = term
         report.issues = commitment_issues([outside], prefs)
         if outside.origin == "transfer":
@@ -297,7 +341,10 @@ def _assessment(
     future = [x.attempt for x in base.assignments]
     projected = projected_record(request, future)
     entry = registration(course, catalog(request.record.year))
-    current = next((x for x in reversed(future) if x.course == course), None)
+    copies = [x for x in future if x.course == course]
+    current = next((x for x in copies if x.term == term), copies[-1] if copies else None)
+    if current:
+        report.proposed = current.term
     topic = current.topic if current else ""
     rows = [r for r in projected.attempts if not current or r.id != current.id]
     proof = enrollment_check(
@@ -316,6 +363,7 @@ def _assessment(
     report.offering = found
     issues = report.issues
     issues.extend(proof.unmet)
+    issues.extend(_retake_issues(request, rows, current, proof))
     if not base.validated:
         issues.append(
             "No full plan is available. The prerequisite check uses only work before the horizon."
@@ -325,19 +373,20 @@ def _assessment(
         for a in request.record.attempts
         if a.course == course and a.status != "completed" and (not current or a.id != current.id)
     }
-    if prefs.pins.get(course, term) != term and prefs.pins[course] not in committed:
-        issues.append("Pinned to " + prefs.pins[course] + ".")
-    if (
-        current
-        and current.term != term
-        and any(a.id == current.id for a in request.record.attempts)
-    ):
+    fixed = current and any(a.id == current.id for a in request.record.attempts)
+    others = {x.term for x in copies if x != current}
+    pinned = prefs.pins.get(course)
+    if pinned and pinned != term and pinned not in committed | others:
+        issues.append("Pinned to " + pinned + ".")
+    if fixed and current.term != term:
         issues.append(
             f"The record fixes this attempt in {current.term}. Check that commitment before moving it."
         )
-    if current and any(term_number(t) >= term_number(term) for t in committed):
+    if current and not fixed and any(term_number(t) >= term_number(term) for t in committed):
         issues.append("A retake must follow the existing commitment.")
-    if course in prefs.requested_after and not prefs.satisfies_request(course, term):
+    if course in prefs.requested_after and not any(
+        prefs.satisfies_request(course, t) for t in others | {term}
+    ):
         issues.append("Requested after " + prefs.requested_after[course] + ".")
     if course in prefs.excluded or any(
         t.course == course and t.term == term for t in prefs.forbidden
@@ -357,7 +406,7 @@ def _assessment(
     earlier = [r for r in rows if term_number(r.term) < term_number(term)]
     if (
         attempts_so_far(earlier, course) >= 2
-        and not (current and (current.repeatable or current.status == "in_progress"))
+        and not (current and (current.repeat_credit or current.status == "in_progress"))
         and not permitted(request.record.approvals, "repeat", course, term, topic)
     ):
         issues.append("Document permission for a third KSU attempt.")
@@ -369,6 +418,7 @@ def _assessment(
             ex.kind == "prerequisite"
             and not ex.active(term)
             and entry
+            and (not ex.rule or ex.rule in (entry.id, course))
             and any(l.course in ex.substitutes_for for l in entry.enrollment_rule.leaves())
         ):
             issues.append(

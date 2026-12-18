@@ -396,6 +396,9 @@ class PolicySource(Source):
     )
     cautions: list[CourseCode] = Field(default_factory=list, exclude_if=lambda v: not v)
 
+    def citation(self) -> Source:
+        return Source.model_validate(self.model_dump(include=set(Source.model_fields)))
+
     @model_validator(mode="after")
     def validate_scope(self) -> Self:
         if self.review_pairs and (
@@ -422,6 +425,17 @@ def credit_conflicts(edition: Edition | None = None):
             yield (a, a + "L"), (b, b + "L")
         else:
             yield (a,), (b,)
+
+
+def excluded_credit(edition: Edition, course: str, held: set[str]) -> list[str]:
+    """Courses on the opposite side of a published credit restriction."""
+    others = set()
+    for left, right in credit_conflicts(edition):
+        if course in left:
+            others.update(right)
+        if course in right:
+            others.update(left)
+    return sorted(held & others)
 
 
 @lru_cache(maxsize=1)

@@ -85,10 +85,17 @@ export function GraphPanel({
   const entry = book.value.courses[target];
   const source = entry && book.value.sources[entry.source_id];
   const actionLabel = placement ? "Test a delay" : "Check eligibility";
+  const inspected =
+    result?.action === "why_not"
+      ? rows.find(
+          (row) =>
+            row.attempt.course === target && row.attempt.term === result.term,
+        )
+      : undefined;
   const aligned =
     result &&
     result.baseline_finish === plan.finish &&
-    result.proposed === (placement?.attempt.term ?? null);
+    result.proposed === ((inspected ?? placement)?.attempt.term ?? null);
   const replay = experiments.find((x) => x.course === target);
   return (
     <section className="panel graph-panel">
