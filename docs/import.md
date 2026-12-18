@@ -218,7 +218,7 @@ uv run python -m scripts.fetch_owl /path/to/captures fall
 uv run python -m scripts.fetch_owl /path/to/captures later
 ```
 
-Both workers share a file lock and a deadline. After each response they wait at least two seconds before the next request. Transient failures trigger waits of 6, 12, 24, 48, 96, 192 and 300 seconds. Server retry and quota deadlines can extend these waits. After the last failure the worker exits with the unfinished entry pending. Reuse the same command to resume. Request starts, completion times, responses, minimum delays and deadlines are in `.owl-requests.jsonl` in the capture directory.
+Both workers share a file lock and a deadline. After each response they wait at least one second before the next request. An HTTP 429 or 503, an exhausted quota, or a server request to wait raises that minimum to two seconds for both workers. The cache records this change in `.owl-throttled` so a restart keeps the longer interval. Transient failures trigger waits of 6, 12, 24, 48, 96, 192 and 300 seconds. Server retry and quota deadlines can extend these waits. After the last failure the worker exits with the unfinished entry pending. Reuse the same command to resume. Request starts, completion times, responses, minimum delays and deadlines are in `.owl-requests.jsonl` in the capture directory.
 
 A repeated run verifies and reuses the original files, including confirmed blank responses. It never refreshes a reviewed capture. Use a separate directory for a new revision and keep the old one. The offline build, CI and planner do not run the downloader. After both queues finish, repeat each command with `--check` for an offline check of the shared deadline history, hashes, course codes, terms and hours.
 

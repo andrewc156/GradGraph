@@ -17,7 +17,8 @@ from packages.planner.records import normalize_course
 from packages.planner.semester import academic_terms, locator, term_for
 from scripts.owl_evidence import cases, course_detail, empty_result, missing_cases, read_detail
 
-INTERVAL = 2.0
+INTERVAL = 1.0
+THROTTLED_INTERVAL = 2.0
 INITIAL_BACKOFF = 6.0
 MAX_RETRIES = 7
 TERMS = {term for year in YEARS for term in academic_terms(year)}
@@ -85,6 +86,11 @@ def save_capture(path: Path, url: str, raw: bytes, code: str, course: str):
     pending.replace(path)
 
 
+def minimum_interval(folder: Path) -> float:
+    """A throttle persists across both workers, retries and resumptions of this cache."""
+    return THROTTLED_INTERVAL if (folder / ".owl-throttled").exists() else INTERVAL
+
+
 def request(client: httpx.Client, folder: Path, url: str) -> bytes:
     """Caller holds the shared cache lock. Every HTTP attempt reserves a slot first."""
     state = folder / ".owl-next"
@@ -93,12 +99,22 @@ def request(client: httpx.Client, folder: Path, url: str) -> bytes:
             deadline = float(state.read_text())
             while (delay := deadline - time.time()) > 0:
                 time.sleep(delay)
+        interval = minimum_interval(folder)
         start = time.time()
-        write(state, str(start + INTERVAL).encode())
+        write(state, str(start + interval).encode())
         try:
             response = client.get(url)
             status = response.status_code
             wait = server_delay(response.headers, time.time())
+            throttled = status in {429, 503} or (wait > 0 and "retry-after" in response.headers)
+            for header in ("ratelimit-remaining", "x-ratelimit-remaining"):
+                remaining = response.headers.get(header, "").strip()
+                if remaining.isdecimal() and int(remaining) == 0:
+                    throttled = True
+            if throttled and interval < THROTTLED_INTERVAL:
+                write(folder / ".owl-throttled", str(start).encode())
+                interval = THROTTLED_INTERVAL
+                print("Server limit. Both workers now wait at least two seconds.", flush=True)
             transient = status in {408, 425, 429, 500, 502, 503, 504} or (
                 status == 403 and wait > 0
             )
@@ -107,7 +123,7 @@ def request(client: httpx.Client, folder: Path, url: str) -> bytes:
         if transient:
             wait = max(wait, min(300.0, INITIAL_BACKOFF * 2**attempt))
         finished = time.time()
-        deadline = finished + max(INTERVAL, wait)
+        deadline = finished + max(interval, wait)
         write(state, str(deadline).encode())
         with (folder / ".owl-requests.jsonl").open("a") as stream:
             print(
@@ -117,7 +133,8 @@ def request(client: httpx.Client, folder: Path, url: str) -> bytes:
                         "start": start,
                         "finished": finished,
                         "status": status,
-                        "interval": INTERVAL,
+                        "interval": interval,
+                        "throttled": interval == THROTTLED_INTERVAL,
                         "next": deadline,
                     }
                 ),
@@ -179,13 +196,16 @@ def check_cache(folder: Path, todo: list[tuple[str, str]]):
     events = [
         json.loads(line) for line in (folder / ".owl-requests.jsonl").read_text().splitlines()
     ]
+    floor = INTERVAL
     for event in events:
+        if event.get("throttled") or event["status"] in {429, 503}:
+            floor = THROTTLED_INTERVAL
         # Earlier logs recorded only the start and the shared three-second deadline.
         finished = event.get("finished", event["start"])
         interval = event.get("interval", 3.0)
         if not (
             finished >= event["start"]
-            and interval >= INTERVAL
+            and interval >= floor
             and event["next"] >= finished + interval
         ):
             raise ValueError("Invalid shared request deadline")
@@ -230,7 +250,7 @@ def main():
         return
     args.cache.mkdir(parents=True, exist_ok=True)
     print(
-        f"{len(todo)} unique requests in {args.part}. Shared minimum delay {INTERVAL:g}s.",
+        f"{len(todo)} unique requests in {args.part}. Shared minimum delay {minimum_interval(args.cache):g}s.",
         flush=True,
     )
     with httpx.Client(timeout=35, follow_redirects=False) as client:
