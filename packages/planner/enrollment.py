@@ -227,7 +227,13 @@ def section_approval(approvals: list[Approval], section: Section | None, rule: s
     return None
 
 
-def prerequisite_routes(leaf: Predicate, entry: Registration, term: str, approvals: list[Approval]):
+def prerequisite_routes(
+    leaf: Predicate,
+    entry: Registration,
+    term: str,
+    approvals: list[Approval],
+    notes: list[str] | None = None,
+):
     if not leaf.course:
         return
     yield [leaf.course], None
@@ -238,6 +244,10 @@ def prerequisite_routes(leaf: Predicate, entry: Registration, term: str, approva
             and ex.active(term)
             and (not ex.rule or ex.rule in (entry.id, entry.code))
         ):
+            if issue := ex.level_issue:
+                if notes is not None and issue not in notes:
+                    notes.append(issue)
+                continue
             yield ex.courses, ex
 
 
@@ -393,7 +403,7 @@ def enrollment_check(
             if node.operator == "same_term"
             else before + same
         )
-        for route, ex in prerequisite_routes(node, entry, term, approvals):
+        for route, ex in prerequisite_routes(node, entry, term, approvals, notes):
             matched = []
             for code in route:
                 options = [

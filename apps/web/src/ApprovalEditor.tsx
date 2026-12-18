@@ -238,12 +238,12 @@ function ApprovalForm({
                 {field("crn", "Section CRN (optional)", "12345")}
               </>
             )}
-            {kind === "degree" && (
+            {substitution && (
               <small>
                 KSU allows at most one course level of difference. All courses
-                in one substitution must qualify together. Their excess hours
-                stay unused. Enter separate decisions for independent
-                replacements.
+                in one substitution must qualify together.
+                {kind === "degree" && " Their excess hours stay unused."} Enter
+                separate decisions for independent replacements.
               </small>
             )}
             {field(

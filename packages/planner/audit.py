@@ -81,12 +81,8 @@ def recognized(req: AuditRequest, edition: Edition):
                 f"The {ex.kind} decision for {', '.join(ex.courses) or ex.rule} covers "
                 f"{ex.catalog_year}. Would KSU also approve it for {req.year}?"
             )
-        elif not ex.compatible_levels:
-            issues.append(
-                f"Registration §2.5 limits degree substitutions to one course level. "
-                f"Confirm the mapping from {', '.join(ex.courses)} to {', '.join(ex.substitutes_for)} "
-                "with KSU. Enter independent decisions separately."
-            )
+        elif issue := ex.level_issue:
+            issues.append(issue)
         elif not ex.active(req.as_of, req.year):
             issues.append(
                 f"Confirm {ex.kind} approval for {', '.join(ex.courses) or ex.rule} as of {req.as_of}."

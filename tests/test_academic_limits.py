@@ -80,3 +80,32 @@ def test_pending_nonessential_course_stays_in_the_graduation_check():
     assert plan.validated and not plan.assignments
     pending = next(c for c in plan.checks if c.id == "pending_grades")
     assert pending.state == "unmet" and "CS 4270" in pending.detail
+
+
+@pytest.mark.parametrize("level,allowed", [(1, False), (2, True), (3, True), (4, True)])
+def test_coursework_offered_in_place_of_a_prerequisite_obeys_the_level_boundary(level, allowed):
+    from packages.planner.enrollment import enrollment_check
+
+    r, project = example()
+    r.attempts.remove(project)
+    prior = next(row for row in r.attempts if row.course == "CS 3502")
+    prior.course = f"TEST {level}023"
+    r.approvals = [
+        Approval(
+            kind=kind,
+            courses=[prior.course],
+            substitutes_for=["CS 3502"],
+            rule=scope,
+            status="documented",
+            evidence="Synthetic course substitution",
+        )
+        for kind, scope in (("prerequisite", "CS 4850"), ("degree", "major.CS3502"))
+    ]
+    evidence = enrollment_check("CS 4850", "Fall 2030", r.attempts, r.approvals)
+    assert evidence.qualified == allowed
+    if not allowed:
+        assert "2.5" in " ".join(evidence.notes)
+        assert "TEST 1023" in " ".join(evidence.notes)
+    req = PlanRequest(record=r, settings={"start": "Fall 2030", "terms": 1})
+    result = solve_plan(req, repairs=False)
+    assert result.validated == allowed

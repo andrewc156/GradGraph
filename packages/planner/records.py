@@ -287,11 +287,21 @@ class Approval(Model):
 
     @property
     def compatible_levels(self) -> bool:
-        """KSU registration §2.5 limits a degree substitution to one course level."""
-        return self.kind != "degree" or all(
+        """Section 2.5 applies when one course is used as a substitute for another."""
+        return self.kind not in {"degree", "prerequisite"} or all(
             abs(int(source.split()[1][0]) - int(target.split()[1][0])) <= 1
             for source in self.courses
             for target in self.substitutes_for
+        )
+
+    @property
+    def level_issue(self) -> str | None:
+        if self.compatible_levels:
+            return None
+        return (
+            "Registration §2.5 limits course substitutions to one level. "
+            f"Confirm the mapping from {', '.join(self.courses)} to {', '.join(self.substitutes_for)} "
+            "with KSU. Enter independent decisions separately."
         )
 
     def active(self, term: str, year: str | None = None) -> bool:
