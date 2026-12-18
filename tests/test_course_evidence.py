@@ -170,3 +170,14 @@ def test_a_missing_historical_grading_scale_downgrades_only_the_affected_rules()
     assert edition.coverage["grades"] == "partial"
     for rule in edition.requirements("general"):
         assert bool(rule.grade_source_id) is (rule.grade != "D")
+
+def test_the_original_cs_artificial_intelligence_course_has_its_own_last_published_entry():
+    year = "2025-2026"
+    directory = facts(year).course_details
+    entry = directory.entries["CS 3642"]
+    source = directory.sources[entry.source_id]
+    assert source.url.endswith("preview_course.php?catoid=79&coid=128041")
+    assert source.edition == year and source.review_state == "checked"
+    assert entry.title == "Artificial Intelligence" and entry.hours == [3]
+    assert catalog(year).courses["CS 3642"].detail_url == source.url
+    assert "CS 3642" not in catalog(CURRENT).courses

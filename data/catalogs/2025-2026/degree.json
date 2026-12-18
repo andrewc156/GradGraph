@@ -1,5 +1,5 @@
 {
-  "version": "373fbd7f4e58b0ff",
+  "version": "3b773b752a9fb46c",
   "year": "2025-2026",
   "program": "Computer Science, B.S.",
   "institution": "Kennesaw State University",
@@ -2447,7 +2447,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128867"
     },
     "CSE 1321L": {
       "code": "CSE 1321L",
@@ -2455,7 +2456,8 @@
       "credits": 1,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128858"
     },
     "CSE 1322": {
       "code": "CSE 1322",
@@ -2463,7 +2465,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128868"
     },
     "CSE 1322L": {
       "code": "CSE 1322L",
@@ -2471,7 +2474,8 @@
       "credits": 1,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128859"
     },
     "MATH 2202": {
       "code": "MATH 2202",
@@ -2479,7 +2483,8 @@
       "credits": 4,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126741"
     },
     "MATH 2345": {
       "code": "MATH 2345",
@@ -2487,7 +2492,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127672"
     },
     "TCOM 2010": {
       "code": "TCOM 2010",
@@ -2495,7 +2501,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128415"
     },
     "CS 3305": {
       "code": "CS 3305",
@@ -2503,7 +2510,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127748"
     },
     "CS 3503": {
       "code": "CS 3503",
@@ -2511,7 +2519,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128869"
     },
     "CS 3502": {
       "code": "CS 3502",
@@ -2519,7 +2528,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127827"
     },
     "SWE 3313": {
       "code": "SWE 3313",
@@ -2527,7 +2537,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127851"
     },
     "CS 3410": {
       "code": "CS 3410",
@@ -2535,7 +2546,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127609"
     },
     "CS 4306": {
       "code": "CS 4306",
@@ -2543,7 +2555,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127742"
     },
     "CS 3622": {
       "code": "CS 3622",
@@ -2551,7 +2564,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128953"
     },
     "CS 4504": {
       "code": "CS 4504",
@@ -2559,7 +2573,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127725"
     },
     "CS 4308": {
       "code": "CS 4308",
@@ -2567,7 +2582,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127608"
     },
     "CSE 3801": {
       "code": "CSE 3801",
@@ -2575,7 +2591,8 @@
       "credits": 2,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127723"
     },
     "CS 4850": {
       "code": "CS 4850",
@@ -2583,7 +2600,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126161"
     },
     "STAT 2332": {
       "code": "STAT 2332",
@@ -2591,7 +2609,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127402"
     },
     "MATH 3260": {
       "code": "MATH 3260",
@@ -2599,7 +2618,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126745"
     },
     "SWE 3633": {
       "code": "SWE 3633",
@@ -2607,7 +2627,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127853"
     },
     "SWE 3643": {
       "code": "SWE 3643",
@@ -2615,7 +2636,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127854"
     },
     "SWE 3683": {
       "code": "SWE 3683",
@@ -2623,7 +2645,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127855"
     },
     "SWE 4633": {
       "code": "SWE 4633",
@@ -2631,7 +2654,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127856"
     },
     "CSE 4983": {
       "code": "CSE 4983",
@@ -2639,7 +2663,8 @@
       "credits": 3,
       "variable": [],
       "permission": true,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128047"
     },
     "CS 3642": {
       "code": "CS 3642",
@@ -2647,7 +2672,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128041"
     },
     "CS 4267": {
       "code": "CS 4267",
@@ -2655,7 +2681,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128871"
     },
     "CS 4732": {
       "code": "CS 4732",
@@ -2663,7 +2690,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128493"
     },
     "CS 4742": {
       "code": "CS 4742",
@@ -2671,7 +2699,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128961"
     },
     "CS 4277": {
       "code": "CS 4277",
@@ -2679,7 +2708,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128978"
     },
     "CS 4491": {
       "code": "CS 4491",
@@ -2687,7 +2717,8 @@
       "credits": 3,
       "variable": [],
       "permission": true,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126156"
     },
     "CS 4492": {
       "code": "CS 4492",
@@ -2695,7 +2726,8 @@
       "credits": 3,
       "variable": [],
       "permission": true,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128976"
     },
     "CS 4265": {
       "code": "CS 4265",
@@ -2703,7 +2735,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128870"
     },
     "CS 4412": {
       "code": "CS 4412",
@@ -2711,7 +2744,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127610"
     },
     "CS 4422": {
       "code": "CS 4422",
@@ -2719,7 +2753,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128955"
     },
     "CS 4522": {
       "code": "CS 4522",
@@ -2727,7 +2762,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127745"
     },
     "CS 4524": {
       "code": "CS 4524",
@@ -2735,7 +2771,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127755"
     },
     "CS 4722": {
       "code": "CS 4722",
@@ -2743,7 +2780,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127741"
     },
     "CS 3626": {
       "code": "CS 3626",
@@ -2751,7 +2789,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128954"
     },
     "CS 4612": {
       "code": "CS 4612",
@@ -2759,7 +2798,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127595"
     },
     "CS 4622": {
       "code": "CS 4622",
@@ -2767,7 +2807,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127758"
     },
     "CS 4626": {
       "code": "CS 4626",
@@ -2775,7 +2816,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128956"
     },
     "IT 4823": {
       "code": "IT 4823",
@@ -2783,7 +2825,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127768"
     },
     "IT 4833": {
       "code": "IT 4833",
@@ -2791,7 +2834,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127770"
     },
     "IT 4843": {
       "code": "IT 4843",
@@ -2799,7 +2843,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127767"
     },
     "IT 4853": {
       "code": "IT 4853",
@@ -2807,7 +2852,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128161"
     },
     "IT 4883": {
       "code": "IT 4883",
@@ -2815,7 +2861,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127879"
     },
     "ECON 1000": {
       "code": "ECON 1000",
@@ -2823,7 +2870,8 @@
       "credits": 2,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128576"
     },
     "AMST 1102": {
       "code": "AMST 1102",
@@ -2831,7 +2879,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127294"
     },
     "ASIA 1102": {
       "code": "ASIA 1102",
@@ -2839,7 +2888,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127452"
     },
     "BLCK 1102": {
       "code": "BLCK 1102",
@@ -2847,7 +2897,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127367"
     },
     "COMM 1100": {
       "code": "COMM 1100",
@@ -2855,7 +2906,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126072"
     },
     "GWST 1102": {
       "code": "GWST 1102",
@@ -2983,7 +3035,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126064"
     },
     "CHIN 1002": {
       "code": "CHIN 1002",
@@ -2991,7 +3044,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126065"
     },
     "ENGL 2110": {
       "code": "ENGL 2110",
@@ -2999,7 +3053,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126298"
     },
     "ENGL 2120": {
       "code": "ENGL 2120",
@@ -3007,7 +3062,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127697"
     },
     "ENGL 2130": {
       "code": "ENGL 2130",
@@ -3015,7 +3071,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127706"
     },
     "ENGL 2140": {
       "code": "ENGL 2140",
@@ -3023,7 +3080,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=129280"
     },
     "FREN 1001": {
       "code": "FREN 1001",
@@ -3031,7 +3089,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126372"
     },
     "FREN 1002": {
       "code": "FREN 1002",
@@ -3039,7 +3098,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126373"
     },
     "GRMN 1001": {
       "code": "GRMN 1001",
@@ -3047,7 +3107,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126418"
     },
     "GRMN 1002": {
       "code": "GRMN 1002",
@@ -3223,7 +3284,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=125885"
     },
     "DANC 1107": {
       "code": "DANC 1107",
@@ -3231,7 +3293,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127830"
     },
     "MUSI 1107": {
       "code": "MUSI 1107",
@@ -3255,7 +3318,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126296"
     },
     "ENGL 1102": {
       "code": "ENGL 1102",
@@ -3263,7 +3327,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126297"
     },
     "DATA 1501": {
       "code": "DATA 1501",
@@ -3271,7 +3336,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=129184"
     },
     "MATH 1160": {
       "code": "MATH 1160",
@@ -3287,7 +3353,8 @@
       "credits": 4,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=129278"
     },
     "BIOL 1107": {
       "code": "BIOL 1107",
@@ -3295,7 +3362,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=125942"
     },
     "BIOL 1107L": {
       "code": "BIOL 1107L",
@@ -3303,7 +3371,8 @@
       "credits": 1,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127500"
     },
     "BIOL 1108": {
       "code": "BIOL 1108",
@@ -3311,7 +3380,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=125943"
     },
     "BIOL 1108L": {
       "code": "BIOL 1108L",
@@ -3319,7 +3389,8 @@
       "credits": 1,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127796"
     },
     "CHEM 1151": {
       "code": "CHEM 1151",
@@ -3327,7 +3398,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126007"
     },
     "CHEM 1151L": {
       "code": "CHEM 1151L",
@@ -3335,7 +3407,8 @@
       "credits": 1,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126008"
     },
     "CHEM 1152": {
       "code": "CHEM 1152",
@@ -3343,7 +3416,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126009"
     },
     "CHEM 1152L": {
       "code": "CHEM 1152L",
@@ -3351,7 +3425,8 @@
       "credits": 1,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126010"
     },
     "CHEM 1211": {
       "code": "CHEM 1211",
@@ -3359,7 +3434,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126011"
     },
     "CHEM 1211L": {
       "code": "CHEM 1211L",
@@ -3367,7 +3443,8 @@
       "credits": 1,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126012"
     },
     "CHEM 1212": {
       "code": "CHEM 1212",
@@ -3375,7 +3452,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126013"
     },
     "CHEM 1212L": {
       "code": "CHEM 1212L",
@@ -3383,7 +3461,8 @@
       "credits": 1,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126014"
     },
     "GEOG 1112K": {
       "code": "GEOG 1112K",
@@ -3391,7 +3470,8 @@
       "credits": 4,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126392"
     },
     "GEOG 1113K": {
       "code": "GEOG 1113K",
@@ -3399,7 +3479,8 @@
       "credits": 4,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126393"
     },
     "PHYS 1111": {
       "code": "PHYS 1111",
@@ -3479,7 +3560,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=129284"
     },
     "GEOG 1110": {
       "code": "GEOG 1110",
@@ -3487,7 +3569,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=129290"
     },
     "GEOG 1125": {
       "code": "GEOG 1125",
@@ -3495,7 +3578,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128876"
     },
     "SCI 1102": {
       "code": "SCI 1102",
@@ -3535,7 +3619,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127780"
     },
     "CRJU 1101": {
       "code": "CRJU 1101",
@@ -3543,7 +3628,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126121"
     },
     "ECON 2105": {
       "code": "ECON 2105",
@@ -3551,7 +3637,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126239"
     },
     "ECON 2106": {
       "code": "ECON 2106",
@@ -3559,7 +3646,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126238"
     },
     "GEOG 1101": {
       "code": "GEOG 1101",
@@ -3567,7 +3655,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128518"
     },
     "PSYC 1101": {
       "code": "PSYC 1101",

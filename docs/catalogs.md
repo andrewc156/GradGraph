@@ -250,13 +250,13 @@ The [wider credit index](../data/sources/course_hours/2024-2025.csv) covers 3,09
 
 ## 2025-2026
 
-Revision [373fbd7f4e58b0ff](../data/sources/editions/2025-2026.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [3b773b752a9fb46c](../data/sources/editions/2025-2026.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
-Course descriptions checked for 0 of 144 named courses. [Dated entries and page numbers](../data/sources/editions/2025-2026.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
+Course descriptions checked for 89 of 144 named courses. [Dated entries and page numbers](../data/sources/editions/2025-2026.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
 No wider credit index for this year. Confirm unlisted credit with KSU.
 
-Unconfirmed course details include 144 codes. See the edition file for all course labels.
+Unconfirmed course details include 55 codes. See the edition file for all course labels.
 
 - [Computer Science, B.S. / Admission, progression and program course requirements](https://catalog.kennesaw.edu/preview_program.php?catoid=79&poid=10777&returnto=8280) · 2026-12-17 · checked. The published field and progression rules require B grades in both programming lectures and labs. Confirm any documented exception with advising.
 - [General Education Core IMPACTS / I, M, P, A, C, T and S](https://catalog.kennesaw.edu/content.php?catoid=79&navoid=8105) · 2026-12-17 · checked. 42 hours across seven areas. A course can apply only once.
