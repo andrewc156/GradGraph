@@ -17,7 +17,8 @@ from packages.planner.records import normalize_course
 from packages.planner.semester import academic_terms, locator, term_for
 from scripts.owl_evidence import cases, course_detail, empty_result, missing_cases, read_detail
 
-INTERVAL = 3.0
+INTERVAL = 2.0
+INITIAL_BACKOFF = 6.0
 MAX_RETRIES = 7
 TERMS = {term for year in YEARS for term in academic_terms(year)}
 
@@ -104,13 +105,22 @@ def request(client: httpx.Client, folder: Path, url: str) -> bytes:
         except httpx.TransportError:
             status, wait, transient = 0, 0.0, True
         if transient:
-            wait = max(wait, min(300.0, INTERVAL * 2 ** (attempt + 1)))
+            wait = max(wait, min(300.0, INITIAL_BACKOFF * 2**attempt))
         finished = time.time()
         deadline = finished + max(INTERVAL, wait)
         write(state, str(deadline).encode())
         with (folder / ".owl-requests.jsonl").open("a") as stream:
             print(
-                json.dumps({"url": url, "start": start, "status": status, "next": deadline}),
+                json.dumps(
+                    {
+                        "url": url,
+                        "start": start,
+                        "finished": finished,
+                        "status": status,
+                        "interval": INTERVAL,
+                        "next": deadline,
+                    }
+                ),
                 file=stream,
             )
         if transient:
@@ -169,8 +179,18 @@ def check_cache(folder: Path, todo: list[tuple[str, str]]):
     events = [
         json.loads(line) for line in (folder / ".owl-requests.jsonl").read_text().splitlines()
     ]
+    for event in events:
+        # Earlier logs recorded only the start and the shared three-second deadline.
+        finished = event.get("finished", event["start"])
+        interval = event.get("interval", 3.0)
+        if not (
+            finished >= event["start"]
+            and interval >= INTERVAL
+            and event["next"] >= finished + interval
+        ):
+            raise ValueError("Invalid shared request deadline")
     for previous, current in pairwise(events):
-        if not current["start"] >= previous["next"] >= previous["start"] + INTERVAL:
+        if not current["start"] >= previous["next"]:
             raise ValueError("A request started before the shared deadline")
     gaps = [cur["start"] - prev["start"] for prev, cur in pairwise(events)]
     if gaps:

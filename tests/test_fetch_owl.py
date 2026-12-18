@@ -49,7 +49,7 @@ def test_workers_share_retry_deadlines_and_exact_cache_hits(tmp_path, clock):
     with ThreadPoolExecutor(max_workers=2) as pool:
         outcomes = list(pool.map(worker, ["CS 3305", "CS 3305", "CS 3410"]))
     assert sorted(outcomes) == ["cached", "unavailable", "unavailable"]
-    assert [t - starts[0] for t in starts] == [0, 9, 21, 45, 48]
+    assert [t - starts[0] for t in starts] == [0, 9, 21, 45, 47]
     cached = {p: p.read_bytes() for p in tmp_path.glob("owl-*")}
     assert len(cached) == 6
     assert worker("CS 3410") == "cached" and len(starts) == 5
@@ -192,3 +192,33 @@ def test_the_two_queues_cover_every_edition_semester_and_registration_control():
         for code in owl.catalog(year).courses:
             assert (first, code) in fall
             assert {(spring, code), (summer, code)} <= later
+
+
+def test_resume_after_three_second_worker_respects_old_reservation_and_response_time(
+    tmp_path, clock
+):
+    log = tmp_path / ".owl-requests.jsonl"
+    legacy = {"start": clock.now, "next": clock.now + 3, "status": 200, "url": "prior"}
+    log.write_text(json.dumps(legacy) + "\n")
+    (tmp_path / ".owl-next").write_text(str(legacy["next"]))
+    starts = []
+
+    def transport(request):
+        starts.append(clock.now)
+        clock.now += 0.75
+        return httpx.Response(200, content=PAGE)
+
+    requests = [(TERM, "CS 3305"), (TERM, "CS 3410")]
+    for term, code in requests:
+        with httpx.Client(transport=httpx.MockTransport(transport)) as client:
+            assert owl.fetch(client, tmp_path, term, code) == "unavailable"
+    assert [t - legacy["start"] for t in starts] == [3, 5.75]
+    events = [json.loads(line) for line in log.read_text().splitlines()]
+    assert events[0] == legacy
+    assert all(e["interval"] == 2 and e["next"] == e["finished"] + 2 for e in events[1:])
+    owl.check_cache(tmp_path, requests)
+    # Reject a log that reserves two seconds from send but less than two from completion.
+    events[-1]["next"] = events[-1]["start"] + 2
+    log.write_text("".join(json.dumps(e) + "\n" for e in events))
+    with pytest.raises(ValueError, match="deadline"):
+        owl.check_cache(tmp_path, requests)
