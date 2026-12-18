@@ -322,3 +322,35 @@ test("a job in a bordering term is visible in the actual week and affects travel
   );
   await expect(page.locator(".week-travel")).toContainText("10 min available");
 });
+
+test("a blocked section and its term pin can be released separately after a failed solve", async ({
+  page,
+}) => {
+  await open(page);
+  await page.getByRole("button", { name: "Week", exact: true }).click();
+  await page.getByLabel("CRN for CS 3305").selectOption("SYN-02");
+  await page.getByRole("button", { name: "Lock SYN-02 and recompute" }).click();
+  await expect(page.locator(".solve-failure")).toContainText(
+    "No feasible plan",
+    { timeout: 10000 },
+  );
+  const pins = page.getByRole("group", { name: "Pinned courses" });
+  await expect(pins).toContainText("CS 3305 · Spring 2027", { timeout: 2500 });
+  await pins
+    .getByRole("button", { name: "Release section SYN-02 for CS 3305" })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Lock SYN-01 and recompute" }),
+  ).toBeVisible();
+  await expect(pins).toContainText("CS 3305 · Spring 2027");
+  await page.getByText("Class preferences", { exact: true }).click();
+  await page.getByLabel("Require this start or later").check();
+  await expect(page.locator(".solve-failure")).toContainText(
+    "No feasible plan",
+    { timeout: 10000 },
+  );
+  await pins.getByRole("button", { name: "Release term for CS 3305" }).click();
+  await expect(page.locator(".plan-summary h2")).toHaveText("Spring 2028");
+  await expect(pins).toHaveCount(0);
+  await expect(page.getByLabel("Require this start or later")).toBeChecked();
+});

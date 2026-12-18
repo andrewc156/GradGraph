@@ -1,6 +1,8 @@
 import { useId, useState, type FormEvent, type ReactNode } from "react";
 import { Pencil, Trash2 } from "lucide-react";
 import { matches } from "./recordImport";
+import { move } from "./planModel";
+import { releaseSection } from "./weekModel";
 import { seasons } from "./profile";
 import { normalizeCode, type Courses } from "./recordTypes";
 import {
@@ -810,16 +812,44 @@ export function PlanControls({
   }
   return (
     <div className="plan-controls">
-      {Object.entries(s.pins).map(([code, term]) => {
-        const message = pinConflict(code, term);
-        return (
-          message && (
-            <small key={code} role="status">
-              {code} is pinned to {term}. {message}
-            </small>
-          )
-        );
-      })}
+      {Object.keys(s.pins).length > 0 && (
+        <Group title="Pinned courses" count={Object.keys(s.pins).length} open>
+          {Object.entries(s.pins).map(([code, term]) => {
+            const message = pinConflict(code, term);
+            const lock = s.section_locks[code];
+            return (
+              <div className="stack" key={code}>
+                <b>
+                  {code} · {term}
+                </b>
+                {message && (
+                  <small role="status">
+                    {code} is pinned to {term}. {message}
+                  </small>
+                )}
+                {lock && (
+                  <button
+                    type="button"
+                    className="line-btn"
+                    aria-label={`Release section ${lock} for ${code}`}
+                    onClick={() => onChange(releaseSection(s, code))}
+                  >
+                    Release section {lock}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="line-btn"
+                  aria-label={`Release ${lock ? "section and term" : "term"} for ${code}`}
+                  onClick={() => onChange(move(s, code, null))}
+                >
+                  {lock ? "Release section and term" : "Release term"}
+                </button>
+              </div>
+            );
+          })}
+        </Group>
+      )}
       <Group title="Plan and deadline" open>
         <div className="plan-pair">
           <Select
