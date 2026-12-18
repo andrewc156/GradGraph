@@ -45,6 +45,7 @@ describe("plan settings", () => {
       excluded: [],
       forbidden: [],
       requested: [],
+      requested_after: {},
       assume_offered: [],
       strict_terms: [],
       waitlist: false,
@@ -116,6 +117,7 @@ describe("plan settings", () => {
     { section_locks: { "CS 3503": "abc" } },
     { grades: { "CS 3503": "P" } },
     { requested: ["bad code"] },
+    { requested_after: { "CS 3503": term } },
     { requested: Array(81).fill("CS 3503") },
     { preferred_delivery: "remote" },
     { preferred_campus: "Online" },
@@ -133,6 +135,7 @@ describe("plan settings", () => {
     { deadline: outside },
     { assume_offered: [placement] },
     { forbidden: [placement] },
+    { requested: ["CS 3503"], requested_after: { "CS 3503": outside } },
     { fixed: [{ term: outside, meeting }] },
     { flexible: [{ ...job, term: outside }] },
   ])("rejects shortening the horizon past %j", (data) => {
@@ -218,6 +221,8 @@ it("shows saved work, course choices and blocked pins in the editor", () => {
     pins: { "CS 3503": term },
     assume_offered: [{ course: "CS 4300", term: "Fall 2027" }],
     requested: ["MATH 2202"],
+    requested_after: { "MATH 2202": term },
+    forbidden: [{ course: "CS 4850", term }],
     excluded: ["CSE 1321L"],
   });
   const html = renderToStaticMarkup(
@@ -230,6 +235,7 @@ it("shows saved work, course choices and blocked pins in the editor", () => {
   expect(html).toContain("Flexible · 600 min/week");
   expect(html).toContain("09:00 to 12:00");
   expect(html).toContain("Assume CS 4300 · Fall 2027");
-  expect(html).toContain("Request MATH 2202");
+  expect(html).toContain("Request MATH 2202 after Spring 2027");
+  expect(html).toContain("Forbid CS 4850 in Spring 2027");
   expect(html).toContain("Exclude CSE 1321L");
 });

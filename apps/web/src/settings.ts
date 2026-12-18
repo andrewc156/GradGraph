@@ -85,6 +85,7 @@ const fields = z.strictObject({
   excluded: z.array(course).max(200).default([]),
   forbidden: courseTerms.default([]),
   requested: z.array(course).max(80).default([]),
+  requested_after: limitedRecord(course, term, 80).default({}),
   assume_offered: courseTerms.default([]),
   strict_terms: z.array(term).max(21).default([]),
   waitlist: z.boolean().default(false),
@@ -196,6 +197,15 @@ export const settingsSchema = fields.superRefine((value, ctx) => {
   check("blocked", "skip setting", value.blocked);
   check("strict_terms", "verified section setting", value.strict_terms);
   check("pins", "course pin", Object.values(value.pins));
+  check(
+    "requested_after",
+    "course delay",
+    Object.values(value.requested_after),
+  );
+  for (const code of Object.keys(value.requested_after)) {
+    if (!value.requested.includes(code))
+      issue("requested_after", `Request ${code} to keep its delay condition.`);
+  }
   check(
     "assume_offered",
     "assumed offering",

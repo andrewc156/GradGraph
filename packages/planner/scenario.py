@@ -38,6 +38,7 @@ class PlanSettings(Model):
     excluded: list[CourseCode] = Field(default_factory=list, max_length=200)
     forbidden: list[CourseTerm] = Field(default_factory=list, max_length=200)
     requested: list[CourseCode] = Field(default_factory=list, max_length=80)
+    requested_after: dict[CourseCode, Term] = Field(default_factory=dict, max_length=80)
     assume_offered: list[CourseTerm] = Field(default_factory=list, max_length=200)
     strict_terms: list[Term] = Field(default_factory=list, max_length=21)
     waitlist: bool = False
@@ -61,6 +62,10 @@ class PlanSettings(Model):
     def calendar(self) -> list[str]:
         return [term_at(term_number(self.start) + i) for i in range(self.terms)]
 
+    def satisfies_request(self, course: str, term: str) -> bool:
+        after = self.requested_after.get(course)
+        return course in self.requested and (not after or term_number(term) > term_number(after))
+
     @model_validator(mode="after")
     def valid_schedule(self) -> Self:
         if self.objective != "earliest" and not self.deadline:
@@ -74,6 +79,7 @@ class PlanSettings(Model):
             *self.standing,
             *self.blocked,
             *self.pins.values(),
+            *self.requested_after.values(),
             *self.strict_terms,
             *(c.term for c in [*self.fixed, *self.flexible, *self.forbidden, *self.assume_offered]),
         }
@@ -85,6 +91,8 @@ class PlanSettings(Model):
             )
         if len({r.term for r in self.flexible}) != len(self.flexible):
             raise ValueError("One flexible job can be planned per term")
+        if self.requested_after.keys() - set(self.requested):
+            raise ValueError("Only requested courses can have a delay condition")
         if set(self.section_locks) - self.pins.keys():
             raise ValueError("Lock a section and its course term together")
         for shift in [*self.fixed, *self.flexible]:

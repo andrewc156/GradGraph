@@ -1226,6 +1226,10 @@ export interface components {
             forbidden?: components["schemas"]["CourseTerm"][];
             /** Requested */
             requested?: string[];
+            /** Requested After */
+            requested_after?: {
+                [key: string]: string;
+            };
             /** Assume Offered */
             assume_offered?: components["schemas"]["CourseTerm"][];
             /** Strict Terms */

@@ -650,7 +650,12 @@ function CourseRules({
   return (
     <Group
       title="Course choices"
-      count={s.requested.length + s.excluded.length + s.assume_offered.length}
+      count={
+        s.requested.length +
+        s.excluded.length +
+        s.assume_offered.length +
+        s.forbidden.length
+      }
     >
       <label className="stack">
         Course code or title
@@ -713,28 +718,45 @@ function CourseRules({
         An assumption gives no proof of a section, seat or meeting time.
       </small>
       {error && <small role="alert">{error}</small>}
-      {(["requested", "excluded", "assume_offered"] as const).map((key) =>
-        s[key].map((row, i) => {
-          const label =
-            typeof row === "string"
-              ? (key === "requested" ? "Request " : "Exclude ") + row
-              : `Assume ${row.course} · ${row.term}`;
-          return (
-            <button
-              key={key + i}
-              className="plain"
-              type="button"
-              aria-label={"Remove choice · " + label}
-              onClick={() => {
-                setError("");
-                onChange({ ...s, [key]: s[key].filter((_, n) => n !== i) });
-              }}
-            >
-              <Trash2 size={14} />
-              {label}
-            </button>
-          );
-        }),
+      {(["requested", "excluded", "assume_offered", "forbidden"] as const).map(
+        (key) =>
+          s[key].map((row, i) => {
+            let label;
+            if (typeof row === "string") {
+              const after = s.requested_after[row];
+              label =
+                key === "requested"
+                  ? "Request " + row + (after ? " after " + after : "")
+                  : "Exclude " + row;
+            } else {
+              label =
+                key === "forbidden"
+                  ? `Forbid ${row.course} in ${row.term}`
+                  : `Assume ${row.course} · ${row.term}`;
+            }
+            return (
+              <button
+                key={key + i}
+                className="plain"
+                type="button"
+                aria-label={"Remove choice · " + label}
+                onClick={() => {
+                  setError("");
+                  const requested_after = { ...s.requested_after };
+                  if (key === "requested" && typeof row === "string")
+                    delete requested_after[row];
+                  onChange({
+                    ...s,
+                    requested_after,
+                    [key]: s[key].filter((_, n) => n !== i),
+                  });
+                }}
+              >
+                <Trash2 size={14} />
+                {label}
+              </button>
+            );
+          }),
       )}
     </Group>
   );

@@ -63,47 +63,69 @@ class Explanation(Model):
 
 
 def _chain(request: PlanRequest, base: PlanResult, result: PlanResult, root: str) -> list[Link]:
+    """Draw only timing dependencies that can invalidate the target's old term."""
     degree = catalog(request.record.year)
-    before = {p.attempt.course: p.attempt.term for p in base.assignments}
-    after = {p.attempt.course: p.attempt.term for p in result.assignments}
+    before = {p.attempt.id: p.attempt for p in base.assignments}
+    after = {p.attempt.id: p.attempt for p in result.assignments}
     delayed = {
-        code
-        for code in before.keys() & after.keys()
-        if term_number(after[code]) > term_number(before[code])
+        key
+        for key in before.keys() & after.keys()
+        if term_number(after[key].term) > term_number(before[key].term)
     }
-    if root not in delayed:
+    start = next(r.id for r in reversed(before.values()) if r.course == root)
+    if start not in delayed:
         return []
+    original = projected_record(request, list(before.values())).attempts
+    changed = projected_record(request, list(after.values())).attempts
     graph = nx.DiGraph()
-    graph.add_node(root)
+    graph.add_node(start)
+
+    def eligible(row, rows, move=None):
+        history = [
+            a.model_copy(update={"term": move.term}) if move and a.id == move.id else a
+            for a in rows
+            if a.id != row.id
+        ]
+        return enrollment_check(
+            row.course,
+            before[row.id].term,
+            history,
+            request.record.approvals,
+            registration(row.course, degree),
+            row.topic,
+        ).qualified
+
     for item in result.assignments:
-        code = item.attempt.course
-        if code not in delayed or not (entry := registration(code, degree)):
+        row = item.attempt
+        if row.id not in delayed or eligible(row, changed):
             continue
-        for prereq in item.enrollment.used:
-            if prereq not in delayed:
+        old_term = before[row.id].term
+        for match in item.enrollment.matches:
+            key = match.attempt_id
+            if key not in delayed:
                 continue
-            timings = {leaf.operator for leaf in entry.rule.leaves() if leaf.course == prereq}
-            if len(timings) != 1:
+            if term_number(match.term) < term_number(old_term) or (
+                match.timing != "prior" and match.term == old_term
+            ):
                 continue
-            when = timings.pop()
-            if when == "prior" and term_number(after[code]) <= term_number(after[prereq]):
-                continue
-            if when != "prior" and after[code] != after[prereq]:
+            # Several mandatory inputs can move together. Test one move in
+            # either direction so one still-blocked input cannot mask another.
+            if eligible(row, original, after[key]) and not eligible(row, changed, before[key]):
                 continue
             graph.add_edge(
-                prereq,
-                code,
+                key,
+                row.id,
                 link=Link(
-                    source=prereq,
-                    target=code,
+                    source=match.course,
+                    target=row.course,
                     rule_id=item.enrollment.rule_id,
-                    timing=when,
-                    before=before[code],
-                    after=after[code],
+                    timing=match.timing,
+                    before=old_term,
+                    after=row.term,
                 ),
             )
-    paths = nx.single_source_shortest_path(graph, root)
-    finishes = [path for key, path in paths.items() if after[key] == result.finish]
+    paths = nx.single_source_shortest_path(graph, start)
+    finishes = [path for key, path in paths.items() if after[key].term == result.finish]
     path = max(finishes, key=len, default=[])
     return [graph.edges[a, b]["link"] for a, b in itertools.pairwise(path)]
 
@@ -203,8 +225,17 @@ def _assessment(
         issues.append(
             "No full plan is available. The prerequisite check uses only work before the horizon."
         )
-    if prefs.pins.get(course, term) != term:
+    committed = {
+        a.term
+        for a in request.record.attempts
+        if a.course == course and a.status != "completed" and (not current or a.id != current.id)
+    }
+    if prefs.pins.get(course, term) != term and prefs.pins[course] not in committed:
         issues.append("Pinned to " + prefs.pins[course] + ".")
+    if current and any(term_number(t) >= term_number(term) for t in committed):
+        issues.append("A retake must follow the existing commitment.")
+    if course in prefs.requested_after and not prefs.satisfies_request(course, term):
+        issues.append("Requested after " + prefs.requested_after[course] + ".")
     if course in prefs.excluded or any(
         t.course == course and t.term == term for t in prefs.forbidden
     ):
@@ -247,31 +278,25 @@ def _change(req: ExplainRequest, term: str):
     commitments = {
         a.term for a in req.scenario.record.attempts if a.course == code and a.status != "completed"
     }
-    if code in prefs.pins or term in commitments:
+    if term in commitments or prefs.pins.get(code) == term:
         raise ValueError(
             "This course is already pinned or recorded. Release its commitment before testing a different placement."
         )
     patch = {}
     if req.action == "move":
+        if code in prefs.pins or any(term_number(t) >= term_number(req.term) for t in commitments):
+            raise ValueError(
+                "Keep a retake after its original commitment and release any separate course pin first."
+            )
         patch["pins"] = prefs.pins | {code: req.term}
         label = f"Pin {code} to {req.term}"
+    elif req.action == "delay":
+        patch["requested"] = list(dict.fromkeys([*prefs.requested, code]))
+        patch["requested_after"] = prefs.requested_after | {code: term}
+        label = f"Keep {code} and require a term after {term}"
     else:
-        excluded = [term]
         label = f"Forbid {code} in {term}"
-        if req.action == "delay":
-            excluded = [
-                t for t in prefs.calendar[: prefs.calendar.index(term) + 1] if t not in commitments
-            ]
-            patch["requested"] = list(dict.fromkeys([*prefs.requested, code]))
-            label = f"Keep {code} and require a term after {term}"
-        patch["forbidden"] = [
-            *prefs.forbidden,
-            *(
-                CourseTerm(course=code, term=t)
-                for t in excluded
-                if not any(p.course == code and p.term == t for p in prefs.forbidden)
-            ),
-        ]
+        patch["forbidden"] = [*prefs.forbidden, CourseTerm(course=code, term=term)]
     settings = PlanSettings.model_validate(prefs.model_dump() | patch)
     return settings, label
 

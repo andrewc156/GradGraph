@@ -119,7 +119,9 @@ def extra_reasons(req, projected, assignments, progress, loads):
     existing = {a.id for a in req.record.attempts}
     degree_sources = _degree_support(req, projected, progress)
     future = [item.attempt for item in assignments]
-    fixed = {r.course for r in future if r.id in existing}
+    fixed = {
+        r.course for r in future if r.id in existing and prefs.satisfies_request(r.course, r.term)
+    }
     reasons = {
         r.id: ""
         for r in future
@@ -127,7 +129,7 @@ def extra_reasons(req, projected, assignments, progress, loads):
             r.id in degree_sources
             or r.id in existing
             or prefs.pins.get(r.course) == r.term
-            or r.course in prefs.requested
+            or prefs.satisfies_request(r.course, r.term)
             and r.course not in fixed
         )
     }
@@ -253,7 +255,10 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
     if any(t not in course_terms[c] for c, t in prefs.pins.items()):
         errors.append("Course pin violated")
     if set(prefs.excluded) & {r.course for r in future} or set(prefs.requested) - {
-        r.course for r in future
+        r.course
+        for r in future
+        if r.course not in prefs.requested_after
+        or term_number(r.term) > term_number(prefs.requested_after[r.course])
     }:
         errors.append("Explicit course constraint violated")
     if plan.loads != {t: credits[t] for t in terms}:

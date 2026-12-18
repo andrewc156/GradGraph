@@ -125,7 +125,7 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
             reasons.append("Existing commitment")
         if prefs.pins.get(row.course) == row.term:
             reasons.append("Pinned term")
-        if row.course in prefs.requested:
+        if prefs.satisfies_request(row.course, row.term):
             reasons.append("Requested course")
         if any(
             a.course == row.course and term_number(a.term) < term_number(row.term)

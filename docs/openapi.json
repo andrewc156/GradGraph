@@ -3581,6 +3581,14 @@
             "maxItems": 80,
             "title": "Requested"
           },
+          "requested_after": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "maxProperties": 80,
+            "title": "Requested After"
+          },
           "assume_offered": {
             "items": {
               "$ref": "#/components/schemas/CourseTerm"

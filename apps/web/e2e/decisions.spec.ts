@@ -56,6 +56,32 @@ test("a timed delay traces actual rule IDs and is carried to advising", async ({
   );
 });
 
+for (const [action, restriction] of [
+  ["Test a delay", "Request CS 3305 after Spring 2027"],
+  ["Forbid this placement", "Forbid CS 3305 in Spring 2027"],
+]) {
+  test(
+    action + " can be applied and released without restoring the whole plan",
+    async ({ page }) => {
+      await page.getByRole("button", { name: "Details for CS 3305" }).click();
+      await page.getByRole("button", { name: "View dependency graph" }).click();
+      await page.getByRole("button", { name: action }).click();
+      await page.getByRole("button", { name: "Try tested settings" }).click();
+      await page.getByRole("button", { name: "Plan", exact: true }).click();
+      await expect(page.locator(".plan-summary h2")).toHaveText("Spring 2028");
+      await page
+        .locator("summary")
+        .filter({ hasText: "Course choices" })
+        .click();
+      await page
+        .getByRole("button", { name: "Remove choice · " + restriction })
+        .click();
+      await expect(page.locator(".plan-summary h2")).toHaveText("Fall 2027");
+      await expect(page.getByText(restriction, { exact: true })).toHaveCount(0);
+    },
+  );
+}
+
 test("compare against all catalogs without electing a different edition", async ({
   page,
 }) => {

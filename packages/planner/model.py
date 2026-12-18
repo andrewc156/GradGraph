@@ -108,9 +108,19 @@ class PlanningModel:
                 self.assumption(f"Keep {course} in {term}")
             )
         for course in prefs.requested:
-            model.add(sum(by_code[course]) >= 1).only_enforce_if(
-                self.assumption("Include " + course)
+            after = prefs.requested_after.get(course)
+            eligible = (
+                [
+                    x
+                    for i, t in enumerate(terms)
+                    if prefs.satisfies_request(course, t)
+                    for x in term_codes[course, i]
+                ]
+                if after
+                else by_code[course]
             )
+            label = "Include " + course + (f" after {after}" if after else "")
+            model.add(sum(eligible) >= 1).only_enforce_if(self.assumption(label))
 
         self.loads = []
         for i, term in enumerate(terms):
@@ -247,7 +257,9 @@ class PlanningModel:
                     support[row.id].append(needed)
                 model.add(sum(anchors) >= self.active[i])
 
-        committed = {o.code for o in data.options if o.fixed}
+        committed = {
+            o.code for o in data.options if o.fixed and prefs.satisfies_request(o.code, o.row.term)
+        }
         for opt in data.options:
             row = opt.row
             if opt.fixed or (opt.code in prefs.requested and opt.code not in committed):
