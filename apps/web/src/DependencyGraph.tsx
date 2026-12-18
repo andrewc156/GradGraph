@@ -137,7 +137,8 @@ export function DependencyGraph({
             {related && (
               <span>
                 {timingLabel(related.timing)}
-                {related.minimum && ` · ≥ ${related.minimum}`}
+                {related.minimum &&
+                  ` · ${related.timing === "prior_or_same" ? "prior " : ""}≥ ${related.minimum}`}
               </span>
             )}
           </>
@@ -254,8 +255,9 @@ export function DependencyGraph({
                     {incoming.map((link, i) => (
                       <li key={i}>
                         {link.source} · {timingLabel(link.timing)}
-                        {link.minimum && ` · ${link.minimum} or better`} ·{" "}
-                        {status(link)} in baseline
+                        {link.minimum &&
+                          ` · ${link.minimum} or better${link.timing === "prior_or_same" ? " if prior" : ""}`}{" "}
+                        · {status(link)} in baseline
                         {link.approval &&
                           ` · Approval ${link.approval} for ${link.replaces}`}
                         {link.delay && " · Measured delay"}

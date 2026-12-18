@@ -1424,11 +1424,8 @@ export interface components {
             course: string;
             /** Term */
             term: string;
-            /**
-             * Grade
-             * @enum {string}
-             */
-            grade: "A" | "B" | "C" | "D" | "F" | "WF" | "W" | "WM" | "W#" | "I" | "IP" | "NR" | "NA" | "S" | "U" | "V" | "K" | "T" | "EX" | "P";
+            /** Grade */
+            grade: ("A" | "B" | "C" | "D" | "F" | "WF" | "W" | "WM" | "W#" | "I" | "IP" | "NR" | "NA" | "S" | "U" | "V" | "K" | "T" | "EX" | "P") | null;
             /** Approval */
             approval?: number | null;
         };

@@ -104,6 +104,7 @@ describe("course dependencies", () => {
   it("keeps both directions of a concurrent pair without duplicating nodes", () => {
     const { links, codes } = buildGraph({ ...scenario, selected: "CSE 1322" });
     expect(codes.sort()).toEqual([selected, "CSE 1322", "CSE 1322L"]);
+    expect(links.find((l) => l.timing === "same_term")?.minimum).toBeNull();
     expect(links.map((l) => timingLabel(l.timing))).toEqual([
       "Prior term",
       "Prior or same term",

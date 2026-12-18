@@ -9,6 +9,7 @@ from .domain import Domain, Option
 from .enrollment import (
     PAIRS,
     Predicate,
+    enrolled_together,
     meets_grade,
     permitted,
     prerequisite_routes,
@@ -232,14 +233,21 @@ class EnrollmentModel:
                     continue
                 choices = [("", past, 1)] if past else []
                 for other in self.by_code[code]:
-                    if other.row.id != option.row.id and qualifies(other.row):
-                        choices.append(
-                            (
-                                other.row.id,
-                                other.row.credits,
-                                self.available(other, t, node.operator),
-                            )
+                    row = other.row
+                    if row.id == option.row.id:
+                        continue
+                    prior = node.operator != "same_term" and qualifies(row)
+                    same = (
+                        node.operator != "prior"
+                        and enrolled_together(row)
+                        and registration_credit(row, substituted=ex is not None)
+                        and (not ex or not ex.topic or ex.topic.casefold() == row.topic.casefold())
+                    )
+                    if prior or same:
+                        timing = (
+                            "prior_or_same" if prior and same else "prior" if prior else "same_term"
                         )
+                        choices.append((row.id, row.credits, self.available(other, t, timing)))
                 groups.append(choices)
                 parts.append(
                     self.group(

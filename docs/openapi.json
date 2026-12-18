@@ -4105,28 +4105,35 @@
             "title": "Term"
           },
           "grade": {
-            "type": "string",
-            "enum": [
-              "A",
-              "B",
-              "C",
-              "D",
-              "F",
-              "WF",
-              "W",
-              "WM",
-              "W#",
-              "I",
-              "IP",
-              "NR",
-              "NA",
-              "S",
-              "U",
-              "V",
-              "K",
-              "T",
-              "EX",
-              "P"
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "A",
+                  "B",
+                  "C",
+                  "D",
+                  "F",
+                  "WF",
+                  "W",
+                  "WM",
+                  "W#",
+                  "I",
+                  "IP",
+                  "NR",
+                  "NA",
+                  "S",
+                  "U",
+                  "V",
+                  "K",
+                  "T",
+                  "EX",
+                  "P"
+                ]
+              },
+              {
+                "type": "null"
+              }
             ],
             "title": "Grade"
           },

@@ -72,7 +72,9 @@ def report() -> str:
         "",
         (
             "The [reviewed facts](../data/sources/registration.json) contain the expression trees, section restrictions and original source digests. "
-            "A prior course must be completed successfully. A concurrent course may be completed before or alongside the target. A same-term requirement needs both in that term. "
+            "A prior course must meet its grade threshold. Under [§2.8](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9270), "
+            "a concurrent prerequisite can also be met by enrolling together. A corequisite requires enrollment together. "
+            "A projected failure can leave a [retake](../tests/test_concurrent_credit.py) without undoing that enrollment. "
             "Documented exceptions are scoped separately for the degree and for registration. "
             "A concentration topic decision for CS 4491 or CSE 4983 must match the exact topic, course "
             "and requirement at audit or completion. Registration permission is checked in the term of enrollment. "

@@ -80,7 +80,7 @@ function registrationRule(
         const gate = {
           target,
           timing: rule.operator,
-          minimum: rule.minimum_grade,
+          minimum: rule.operator === "same_term" ? null : rule.minimum_grade,
           option,
         };
         links.push({
@@ -103,7 +103,10 @@ function registrationRule(
             approval: m.approval,
           });
         }
-        return `${source} (${rule.minimum_grade} or better, ${timingLabel(rule.operator).toLowerCase()})`;
+        if (rule.operator === "same_term") return `${source} (enroll together)`;
+        if (rule.operator === "prior_or_same")
+          return `${source} (${rule.minimum_grade} or better in a prior term, or enroll together)`;
+        return `${source} (${rule.minimum_grade} or better, prior term)`;
       }
     }
   }

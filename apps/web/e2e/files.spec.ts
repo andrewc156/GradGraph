@@ -211,3 +211,59 @@ test("a GPA target uses whole grades and the selected catalog's progression rule
     page.getByText(/12 of 12 quality points across 3 graded credits/),
   ).toHaveCount(2);
 });
+
+test("a projected lab failure preserves co-enrollment but leaves a one-credit retake", async ({
+  page,
+}) => {
+  const attempts = current.attempts.map((row) =>
+    ["CSE 1321", "CSE 1321L"].includes(row.course)
+      ? {
+          ...row,
+          term: "Fall 2030",
+          status: "in_progress",
+          grade: row.course.endsWith("L") ? "F" : "B",
+        }
+      : row,
+  );
+  const file = {
+    format: "gradgraph.plan",
+    revision: 1,
+    timeline: {},
+    inputs: {
+      kind: "degree",
+      record: { ...current, attempts },
+      settings: { start: "Fall 2030", terms: 3 },
+    },
+  };
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open plan", exact: true }).click();
+  await page.getByLabel("Import plan JSON").setInputFiles({
+    name: "synthetic.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(file)),
+  });
+  page.once("dialog", (d) => d.accept());
+  await page.getByRole("button", { name: "Check and open plan" }).click();
+  await expect(page.getByText("116 / 120 applied")).toBeVisible();
+  await page.getByRole("button", { name: "Plan", exact: true }).click();
+  await expect(page.locator(".plan-summary h2")).toHaveText("Spring 2031");
+  await expect(
+    page.getByRole("button", { name: /^Details for CSE 1321L / }),
+  ).toHaveCount(2);
+  await page.getByRole("button", { name: /^Details for CSE 1321 / }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText(
+    "CSE 1321L · Fall 2030 · F · Projected · Same-term enrollment",
+  );
+  await expect(
+    dialog.getByRole("link", { name: /Registration .*2.8/ }),
+  ).toHaveAttribute("href", /navoid=9270$/);
+  await page.keyboard.press("Escape");
+  await page
+    .getByRole("button", { name: /^Details for CSE 1321L / })
+    .last()
+    .click();
+  await expect(dialog).toContainText(
+    "CSE 1321 · Fall 2030 · B · Projected · Prior or same term · C minimum",
+  );
+});

@@ -84,14 +84,12 @@ class Predicate(Model):
         if self.operator == "standing":
             return f"At least {self.hours} earned institutional hours before this term"
         if self.course:
-            when = {
-                "prior": "before",
-                "prior_or_same": "before or with",
-                "same_term": "in the same term as",
-            }
-            return (
-                f"{self.course} ({self.minimum_grade} or better) {when[self.operator]} this course"
-            )
+            if self.operator == "same_term":
+                return f"Enroll in {self.course} in the same term"
+            earlier = f"{self.course} ({self.minimum_grade} or better) before this course"
+            if self.operator == "prior_or_same":
+                return earlier + " or enroll in both together"
+            return earlier
         if not self.children:
             return "No listed course prerequisites"
         joiner = " or " if self.operator == "any_of" else " and "
@@ -270,6 +268,14 @@ def meets_grade(row: Attempt, minimum: GradeFloor, *, substituted: bool = False)
     )
 
 
+ENROLLED_GRADES = frozenset({"A", "B", "C", "D", "F", "I", "IP", "NR", "P", "S", "U", None})
+
+
+def enrolled_together(row: Attempt) -> bool:
+    """Section 2.8 tests same-term registration, independently of eventual credit."""
+    return row.resident and not row.renewal and row.grade in ENROLLED_GRADES
+
+
 def advising_caution(code: str) -> bool:
     return any(code in source.cautions for source in policy_sources())
 
@@ -283,7 +289,7 @@ class PrerequisiteMatch(Model):
     attempt_id: Identifier
     course: CourseCode
     term: Term
-    grade: Grade
+    grade: Grade | None
     approval: int | None = Field(default=None, ge=1, le=100)
 
 
@@ -341,7 +347,11 @@ def enrollment_check(
             source=None,
         )
     before = [r for r in rows if r.earned and term_number(r.term) < when]
-    same = [r for r in rows if r.earned and r.course != course and term_number(r.term) == when]
+    same = [
+        r
+        for r in rows
+        if r.course != course and term_number(r.term) == when and enrolled_together(r)
+    ]
     notes = [entry.note] if entry.note else []
     if entry.coverage != "current":
         notes.append("Check current registration rules. This course has partial evidence.")
@@ -390,7 +400,7 @@ def enrollment_check(
                     r
                     for r in pool
                     if r.course == code
-                    and r.grade_strength >= POINTS[node.minimum_grade]
+                    and (r.term == term or r.grade_strength >= POINTS[node.minimum_grade])
                     and checked(r, ex is not None)
                     and (not ex or not ex.topic or ex.topic.casefold() == r.topic.casefold())
                 ]
@@ -466,6 +476,22 @@ def enrollment_check(
             proof.clearances.append(number)
         else:
             proof.unmet.append("Document department permission for " + course)
+    supplemental = [rulebook().sources[key] for key in entry.supplemental]
+    if any(node.operator in {"prior_or_same", "same_term"} for node in entry.rule.leaves()):
+        timing = next(
+            (s for s in policy_sources() if s.source_id == f"registration.{CURRENT}"), None
+        )
+        if timing is None:
+            raise ValueError("Registration timing evidence is unavailable")
+        supplemental.append(
+            Source.model_validate(timing.model_dump(include=set(Source.model_fields)))
+        )
+    for match in proof.matches:
+        if match.term == term and POINTS.get(match.grade, 0) < POINTS[match.minimum_grade]:
+            notes.append(
+                f"{match.course} counts as same-term enrollment only. "
+                "Recheck credit and later prerequisites when its grade is final."
+            )
     return Evidence(
         rule_id=entry.id,
         course=course,
@@ -480,5 +506,5 @@ def enrollment_check(
         clearances=list(dict.fromkeys(proof.clearances)),
         notes=notes,
         source=rulebook().source_for(entry),
-        supplemental=[rulebook().sources[key] for key in entry.supplemental],
+        supplemental=supplemental,
     )

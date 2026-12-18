@@ -36,7 +36,7 @@
     "effective_until": "Summer 2027",
     "review_state": "checked",
     "format": "rendered text",
-    "finding": "Undergraduate substitutions and transfers must be within one course level. C is the default prerequisite minimum. Check third-attempt permission and approved overloads."
+    "finding": "Undergraduate substitutions and transfers must be within one course level. C is the default prerequisite minimum. Concurrent prerequisites allow same-term enrollment. Corequisites require it. Check third-attempt permission and approved overloads."
   },
   {
     "source_id": "legislative_requirements.2026-2027",

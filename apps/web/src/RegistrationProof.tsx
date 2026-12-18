@@ -23,9 +23,11 @@ export function RegistrationProof({
         );
         return (
           <li key={index}>
-            <b>{m.course}</b> · {m.term} · {m.grade} ·{" "}
-            {posted ? "Posted" : "Projected"} · {timingLabel(m.timing)} ·{" "}
-            {m.minimum_grade} minimum
+            <b>{m.course}</b> · {m.term} · {m.grade ?? "Grade pending"} ·{" "}
+            {posted ? "Posted" : "Projected"} ·{" "}
+            {m.term === proof.term
+              ? "Same-term enrollment"
+              : `${timingLabel(m.timing)} · ${m.minimum_grade} minimum`}
             {m.approval && ` · Approval ${m.approval} for ${m.required}`}
           </li>
         );
