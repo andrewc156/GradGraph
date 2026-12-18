@@ -53,19 +53,20 @@ Each linked record includes the original URLs, dates and SHA-256 hashes. The tab
 
 | Edition | Same hours | Different hours | No listing | Unchecked | Retrieved | Revision |
 |---|---:|---:|---:|---:|---|---|
-| [2016-2017](../data/sources/semester_credits/2016-2017.json) | 31 | 0 | 1 | 82 | 2026-12-18 | `db7d56b297689922` |
-| [2017-2018](../data/sources/semester_credits/2017-2018.json) | 13 | 0 | 0 | 101 | 2026-12-18 | `26dbc345f69d86cf` |
-| [2018-2019](../data/sources/semester_credits/2018-2019.json) | 17 | 0 | 0 | 102 | 2026-12-18 | `054199a22f98b221` |
-| [2019-2020](../data/sources/semester_credits/2019-2020.json) | 17 | 0 | 0 | 101 | 2026-12-18 | `201eba1eb89cc74e` |
+| [2016-2017](../data/sources/semester_credits/2016-2017.json) | 35 | 0 | 1 | 78 | 2026-12-18 | `b46d943b9ae4a772` |
+| [2017-2018](../data/sources/semester_credits/2017-2018.json) | 35 | 0 | 0 | 79 | 2026-12-18 | `f0c48a3d379fe993` |
+| [2018-2019](../data/sources/semester_credits/2018-2019.json) | 41 | 0 | 1 | 77 | 2026-12-18 | `06db53c3bdfd50d2` |
+| [2019-2020](../data/sources/semester_credits/2019-2020.json) | 20 | 0 | 0 | 98 | 2026-12-18 | `98f9493bdaea3ee4` |
 | [2020-2021](../data/sources/semester_credits/2020-2021.json) | 20 | 0 | 0 | 99 | 2026-12-18 | `2c843217b33601f3` |
 | [2021-2022](../data/sources/semester_credits/2021-2022.json) | 20 | 0 | 0 | 92 | 2026-12-18 | `7e7ebefbc82f8099` |
 | [2022-2023](../data/sources/semester_credits/2022-2023.json) | 20 | 0 | 0 | 92 | 2026-12-18 | `8a7881b30c3004a1` |
 | [2023-2024](../data/sources/semester_credits/2023-2024.json) | 20 | 0 | 0 | 93 | 2026-12-18 | `d96c6bdadca503b0` |
 | [2024-2025](../data/sources/semester_credits/2024-2025.json) | 20 | 0 | 0 | 106 | 2026-12-18 | `4602d9dfe01d4c08` |
-| [2025-2026](../data/sources/semester_credits/2025-2026.json) | 20 | 0 | 0 | 124 | 2026-12-18 | `e7a0fcaee98b78eb` |
-| [2026-2027](../data/sources/semester_credits/2026-2027.json) | 20 | 0 | 0 | 138 | 2026-12-18 | `a4ae3c2fc47a77b0` |
+| [2025-2026](../data/sources/semester_credits/2025-2026.json) | 47 | 0 | 0 | 97 | 2026-12-18 | `c374e6d49a71c91c` |
+| [2026-2027](../data/sources/semester_credits/2026-2027.json) | 57 | 0 | 0 | 101 | 2026-12-18 | `038eb54043791db2` |
 
 - [CS 4472, Fall 2016](https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201608&crse_numb_in=4472&subj_code_in=CS) · No semester entry was displayed. The degree option is unchanged.
+- [CS 4365, Fall 2018](https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201808&crse_numb_in=4365&subj_code_in=CS) · No semester entry was displayed. The degree option is unchanged.
 
 ## Courses outside the degree lists
 

@@ -529,6 +529,74 @@
       "hours": [
         3
       ]
+    },
+    "SWE 3643": {
+      "source_id": "owl.201608.SWE3643.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201608&crse_numb_in=3643&subj_code_in=SWE",
+      "edition": "2016-2017",
+      "locator": "Owl Express · SWE 3643 · Fall 2016 credit hours",
+      "retrieved_at": "2026-12-18T09:31:12.076628+00:00",
+      "content_hash": "bb838258ffb8f1870771b42b6e1ce84b3673d1dc7a0c48d4bff0b7454a209fe0",
+      "effective_from": "Fall 2016",
+      "effective_until": "Fall 2016",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Software Testing & QA",
+      "hours": [
+        3
+      ]
+    },
+    "SWE 3683": {
+      "source_id": "owl.201608.SWE3683.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201608&crse_numb_in=3683&subj_code_in=SWE",
+      "edition": "2016-2017",
+      "locator": "Owl Express · SWE 3683 · Fall 2016 credit hours",
+      "retrieved_at": "2026-12-18T09:31:35.227469+00:00",
+      "content_hash": "c20dadaa5f974cb8edbd58065c9bbfb5cf41af3e3740114824c80977822137c3",
+      "effective_from": "Fall 2016",
+      "effective_until": "Fall 2016",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Embedded Sys. Analysis and Des",
+      "hours": [
+        3
+      ]
+    },
+    "SWE 3843": {
+      "source_id": "owl.201608.SWE3843.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201608&crse_numb_in=3843&subj_code_in=SWE",
+      "edition": "2016-2017",
+      "locator": "Owl Express · SWE 3843 · Fall 2016 credit hours",
+      "retrieved_at": "2026-12-18T09:31:58.346502+00:00",
+      "content_hash": "7ca2f2a8a17aea5c33d0dc6ba34df0e19f912a723e3f6955c54a58e09d4e14d8",
+      "effective_from": "Fall 2016",
+      "effective_until": "Fall 2016",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Embedded Systems Constrc Test",
+      "hours": [
+        3
+      ]
+    },
+    "SWE 4633": {
+      "source_id": "owl.201608.SWE4633.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201608&crse_numb_in=4633&subj_code_in=SWE",
+      "edition": "2016-2017",
+      "locator": "Owl Express · SWE 4633 · Fall 2016 credit hours",
+      "retrieved_at": "2026-12-18T09:32:21.481852+00:00",
+      "content_hash": "faef20b17bb8fedf295264aef61d25ffc96a13411ffdfbcdeba1f3b630da1bb3",
+      "effective_from": "Fall 2016",
+      "effective_until": "Fall 2016",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "CompBasedSoftwareDevelopment",
+      "hours": [
+        3
+      ]
     }
   },
   "unavailable": {

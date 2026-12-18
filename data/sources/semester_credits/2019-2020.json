@@ -103,6 +103,57 @@
         1
       ]
     },
+    "CS 4242": {
+      "source_id": "owl.201908.CS4242.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201908&crse_numb_in=4242&subj_code_in=CS",
+      "edition": "2019-2020",
+      "locator": "Owl Express · CS 4242 · Fall 2019 credit hours",
+      "retrieved_at": "2026-12-18T10:15:32.538303+00:00",
+      "content_hash": "bdfddc846559fbaf50b93996a23d5d54e39b9670a150d73f4d420ba7f726e422",
+      "effective_from": "Fall 2019",
+      "effective_until": "Fall 2019",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Artificial Intelligence",
+      "hours": [
+        3
+      ]
+    },
+    "CS 4265": {
+      "source_id": "owl.201908.CS4265.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201908&crse_numb_in=4265&subj_code_in=CS",
+      "edition": "2019-2020",
+      "locator": "Owl Express · CS 4265 · Fall 2019 credit hours",
+      "retrieved_at": "2026-12-18T10:15:55.665151+00:00",
+      "content_hash": "de03c90b0dd3b71b6f69354a165890d17d4d6e91a93be73f0ccf7d4eaa9d1a62",
+      "effective_from": "Fall 2019",
+      "effective_until": "Fall 2019",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Big Data Analytics",
+      "hours": [
+        3
+      ]
+    },
+    "CS 4267": {
+      "source_id": "owl.201908.CS4267.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201908&crse_numb_in=4267&subj_code_in=CS",
+      "edition": "2019-2020",
+      "locator": "Owl Express · CS 4267 · Fall 2019 credit hours",
+      "retrieved_at": "2026-12-18T10:16:18.783429+00:00",
+      "content_hash": "f4f7935437b82218a471dc692e0ee0a1b3569d860dc096a971b09b911686464f",
+      "effective_from": "Fall 2019",
+      "effective_until": "Fall 2019",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Machine Learning",
+      "hours": [
+        3
+      ]
+    },
     "CS 4306": {
       "source_id": "owl.201908.CS4306.hours",
       "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201908&crse_numb_in=4306&subj_code_in=CS",

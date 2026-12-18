@@ -255,11 +255,18 @@ def test_credit_comparison_links_each_course_to_its_own_fall_and_publication(yea
                 )
     key = "CS 3304" if year < "2018-2019" else "CS 3305"
     assert body["courses"][key]["semester"]["hours"] == ([4] if key == "CS 3304" else [3])
-    if year == "2016-2017":
-        entry = body["courses"]["CS 4472"]
+    missing = {"2016-2017": "CS 4472", "2018-2019": "CS 4365"}
+    if year in missing:
+        entry = body["courses"][missing[year]]
         assert entry["course"]["credits"] == 3
         assert entry["semester"]["review_state"] == "unavailable"
         assert "hours" not in entry["semester"]
+        assert any(missing[year] in r.candidates for r in degree.requirements("general"))
+    if year == "2018-2019":
+        assert any(
+            "CS 4265" in lead.courses and "4365" in lead.question for lead in degree.review_leads
+        )
+        assert "CS 4265" not in body["courses"]
 
 
 def test_missing_or_stale_comparison_cannot_leak_another_edition_or_break_audit(
