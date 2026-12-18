@@ -1,6 +1,6 @@
 """Offline catalog inventory. Never substitute an edition that happens to be present."""
 
-from .catalog import DATA, EDITIONS, PATHS, Edition, Source, catalog
+from .catalog import EDITIONS, PATHS, Edition, Source, UnavailableCatalog, catalog
 from .records import Model
 
 
@@ -34,9 +34,9 @@ def library() -> list[CatalogSummary]:
     summaries = []
     for year, entry in EDITIONS.items():
         url = entry["bs_cs_url"]
-        if (DATA / "catalogs" / year / "degree.json").exists():
+        try:
             summaries.append(summarize(catalog(year), url))
-        else:
+        except UnavailableCatalog as issue:
             summaries.append(
                 CatalogSummary(
                     year=year,
@@ -46,7 +46,7 @@ def library() -> list[CatalogSummary]:
                     framework=entry["expected_general_education_framework"],
                     pathways={},
                     coverage={},
-                    notes=["This edition has no reviewed rule file. Check the original catalog."],
+                    notes=[str(issue)],
                     sources=[],
                 )
             )

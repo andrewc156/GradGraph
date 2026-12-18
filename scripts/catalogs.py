@@ -1,7 +1,6 @@
 """Build executable rules from small, independently reviewed KSU edition snapshots."""
 
 import argparse
-import hashlib
 import json
 from itertools import combinations
 from typing import Literal
@@ -18,6 +17,7 @@ from packages.planner.catalog import (
     ReviewLead,
     Rule,
     Source,
+    edition_version,
 )
 from packages.planner.records import CourseCode, Model
 
@@ -364,8 +364,6 @@ def compile_edition(f: Facts) -> Edition:
         review_leads=f.review_leads,
         cumulative_minimum=f.cumulative_minimum,
     )
-    revision = [f.model_dump(), edition.model_dump(exclude={"version"})]
-    edition.version = hashlib.sha256(json.dumps(revision, sort_keys=True).encode()).hexdigest()[:16]
     for key, hours in entry["expected_bucket_hours"].items():
         group = {
             "general_education": "core",
@@ -381,10 +379,12 @@ def compile_edition(f: Facts) -> Edition:
 
 def build(year: str, check: bool):
     source = SOURCES / f"{year}.json"
-    facts = Facts.model_validate_json(source.read_bytes())
+    raw = source.read_bytes()
+    facts = Facts.model_validate_json(raw)
     if facts.year != year:
         raise ValueError("Source path and edition disagree")
     result = compile_edition(facts)
+    result.version = edition_version(json.loads(raw), result)
     payload = result.model_dump_json(indent=2) + "\n"
     path = DATA / "catalogs" / year / "degree.json"
     if check:

@@ -47,7 +47,7 @@ A carryover needs an actual fourth math hour or an eighth science hour. For scie
 
 ## 2016-2017
 
-Revision [30075534f0d7c185](../data/sources/editions/2016-2017.json). Options include General electives.
+Revision [328fde051f9ede09](../data/sources/editions/2016-2017.json). Options include General electives.
 
 Course descriptions checked for 0 of 114 named courses. [Dated entries and page numbers](../data/sources/editions/2016-2017.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -72,7 +72,7 @@ Unconfirmed course details include 114 codes. See the edition file for all cours
 
 ## 2017-2018
 
-Revision [f3a01afe9413ba4f](../data/sources/editions/2017-2018.json). Options include General electives.
+Revision [c724b48274731de7](../data/sources/editions/2017-2018.json). Options include General electives.
 
 Course descriptions checked for 114 of 114 named courses. [Dated entries and page numbers](../data/sources/editions/2017-2018.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -96,7 +96,7 @@ Course descriptions checked for 114 of 114 named courses. [Dated entries and pag
 
 ## 2018-2019
 
-Revision [2d778d24c97751c5](../data/sources/editions/2018-2019.json). Options include General electives.
+Revision [de8f6e991b6b0b9e](../data/sources/editions/2018-2019.json). Options include General electives.
 
 Course descriptions checked for 119 of 119 named courses. [Dated entries and page numbers](../data/sources/editions/2018-2019.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -117,7 +117,7 @@ Course descriptions checked for 119 of 119 named courses. [Dated entries and pag
 
 ## 2019-2020
 
-Revision [9a774f108356a715](../data/sources/editions/2019-2020.json). Options include General electives.
+Revision [f98174d903846ba2](../data/sources/editions/2019-2020.json). Options include General electives.
 
 Course descriptions checked for 118 of 118 named courses. [Dated entries and page numbers](../data/sources/editions/2019-2020.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -134,7 +134,7 @@ Course descriptions checked for 118 of 118 named courses. [Dated entries and pag
 
 ## 2020-2021
 
-Revision [9a12f620ee268418](../data/sources/editions/2020-2021.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [1b727fee05f4832f](../data/sources/editions/2020-2021.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 119 of 119 named courses. [Dated entries and page numbers](../data/sources/editions/2020-2021.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -149,7 +149,7 @@ Course descriptions checked for 119 of 119 named courses. [Dated entries and pag
 
 ## 2021-2022
 
-Revision [88348bfcebcca922](../data/sources/editions/2021-2022.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [4311a72299185235](../data/sources/editions/2021-2022.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 112 of 112 named courses. [Dated entries and page numbers](../data/sources/editions/2021-2022.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -164,7 +164,7 @@ Course descriptions checked for 112 of 112 named courses. [Dated entries and pag
 
 ## 2022-2023
 
-Revision [f11e8f6dad5ff5ba](../data/sources/editions/2022-2023.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [3e975ab8d7f5c911](../data/sources/editions/2022-2023.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 112 of 112 named courses. [Dated entries and page numbers](../data/sources/editions/2022-2023.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -181,7 +181,7 @@ Course descriptions checked for 112 of 112 named courses. [Dated entries and pag
 
 ## 2023-2024
 
-Revision [d240034155ba017e](../data/sources/editions/2023-2024.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [d419f1971c491869](../data/sources/editions/2023-2024.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 113 of 113 named courses. [Dated entries and page numbers](../data/sources/editions/2023-2024.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -200,7 +200,7 @@ Course descriptions checked for 113 of 113 named courses. [Dated entries and pag
 
 ## 2024-2025
 
-Revision [177fbc83ea97e8dd](../data/sources/editions/2024-2025.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [d0fd8b7459de7247](../data/sources/editions/2024-2025.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 126 of 126 named courses. [Dated entries and page numbers](../data/sources/editions/2024-2025.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -219,7 +219,7 @@ Course descriptions checked for 126 of 126 named courses. [Dated entries and pag
 
 ## 2025-2026
 
-Revision [eb92ec34aa8c2919](../data/sources/editions/2025-2026.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [98d09fc11702f323](../data/sources/editions/2025-2026.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 0 of 144 named courses. [Dated entries and page numbers](../data/sources/editions/2025-2026.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -238,7 +238,7 @@ Unconfirmed course details include 144 codes. See the edition file for all cours
 
 ## 2026-2027
 
-Revision [d07ae2c07a12a291](../data/sources/editions/2026-2027.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [2bf74d57e9115ca1](../data/sources/editions/2026-2027.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 158 of 158 named courses. [Dated entries and page numbers](../data/sources/editions/2026-2027.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 

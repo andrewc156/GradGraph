@@ -29,7 +29,7 @@ class SamplePlan(SampleRequest):
     kind: Literal["sample"]
 
 
-app = FastAPI(title="GradGraph", version="1.0.0")
+app = FastAPI(title="GradGraph", version="1.0.0", docs_url=None, redoc_url=None)
 api = APIRouter(max_body_size=REQUEST_BYTES)
 
 

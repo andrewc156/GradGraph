@@ -1,5 +1,6 @@
 """Degree requirements and public evidence, independent of registration dates."""
 
+import hashlib
 import json
 from functools import lru_cache
 from pathlib import Path
@@ -247,13 +248,30 @@ class Edition(Model):
         return self
 
 
+class UnavailableCatalog(ValueError):
+    """An indexed edition cannot be used until its local evidence is restored."""
+
+
+def edition_version(facts: dict, edition: Edition) -> str:
+    revision = [facts, edition.model_dump(mode="json", exclude={"version"})]
+    return hashlib.sha256(json.dumps(revision, sort_keys=True).encode()).hexdigest()[:16]
+
+
 @lru_cache(maxsize=len(YEARS))
 def catalog(year: str) -> Edition:
     if year not in YEARS:
         raise ValueError("Choose an edition in the BSCS source inventory")
-    data = Edition.model_validate_json((DATA / "catalogs" / year / "degree.json").read_bytes())
-    if data.year != year:
-        raise ValueError("Wrong edition in catalog file")
+    try:
+        data = Edition.model_validate_json((DATA / "catalogs" / year / "degree.json").read_bytes())
+        facts = json.loads((DATA / "sources" / "editions" / f"{year}.json").read_bytes())
+    except (OSError, ValueError) as exc:
+        raise UnavailableCatalog(
+            f"The {year} catalog or its evidence is unavailable. Check the original catalog."
+        ) from exc
+    if data.year != year or data.version != edition_version(facts, data):
+        raise UnavailableCatalog(
+            f"The {year} catalog does not match its local evidence. Review and rebuild this edition."
+        )
     return data
 
 
