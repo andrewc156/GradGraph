@@ -56,10 +56,10 @@ Each linked record includes the original URLs, dates and SHA-256 hashes. The tab
 | [2016-2017](../data/sources/semester_credits/2016-2017.json) | 35 | 0 | 1 | 78 | 2026-12-18 | `b46d943b9ae4a772` |
 | [2017-2018](../data/sources/semester_credits/2017-2018.json) | 35 | 0 | 0 | 79 | 2026-12-18 | `f0c48a3d379fe993` |
 | [2018-2019](../data/sources/semester_credits/2018-2019.json) | 41 | 0 | 1 | 77 | 2026-12-18 | `06db53c3bdfd50d2` |
-| [2019-2020](../data/sources/semester_credits/2019-2020.json) | 20 | 0 | 0 | 98 | 2026-12-18 | `98f9493bdaea3ee4` |
-| [2020-2021](../data/sources/semester_credits/2020-2021.json) | 20 | 0 | 0 | 99 | 2026-12-18 | `2c843217b33601f3` |
-| [2021-2022](../data/sources/semester_credits/2021-2022.json) | 20 | 0 | 0 | 92 | 2026-12-18 | `7e7ebefbc82f8099` |
-| [2022-2023](../data/sources/semester_credits/2022-2023.json) | 20 | 0 | 0 | 92 | 2026-12-18 | `8a7881b30c3004a1` |
+| [2019-2020](../data/sources/semester_credits/2019-2020.json) | 42 | 0 | 0 | 76 | 2026-12-18 | `4b78bd1f2f7959e7` |
+| [2020-2021](../data/sources/semester_credits/2020-2021.json) | 47 | 0 | 0 | 72 | 2026-12-18 | `9f0330b73201156f` |
+| [2021-2022](../data/sources/semester_credits/2021-2022.json) | 47 | 0 | 0 | 65 | 2026-12-18 | `417c98ff14f03465` |
+| [2022-2023](../data/sources/semester_credits/2022-2023.json) | 28 | 0 | 0 | 84 | 2026-12-18 | `30c29dff12079ba5` |
 | [2023-2024](../data/sources/semester_credits/2023-2024.json) | 20 | 0 | 0 | 93 | 2026-12-18 | `d96c6bdadca503b0` |
 | [2024-2025](../data/sources/semester_credits/2024-2025.json) | 20 | 0 | 0 | 106 | 2026-12-18 | `4602d9dfe01d4c08` |
 | [2025-2026](../data/sources/semester_credits/2025-2026.json) | 47 | 0 | 0 | 97 | 2026-12-18 | `c374e6d49a71c91c` |

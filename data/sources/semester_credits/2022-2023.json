@@ -86,6 +86,91 @@
         3
       ]
     },
+    "CS 3626": {
+      "source_id": "owl.202208.CS3626.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202208&crse_numb_in=3626&subj_code_in=CS",
+      "edition": "2022-2023",
+      "locator": "Owl Express · CS 3626 · Fall 2022 credit hours",
+      "retrieved_at": "2026-12-18T10:45:58.723813+00:00",
+      "content_hash": "40cfb9c08ad94eaf08941e02aac0bc44828be2630fb367f4d867b806d79178e1",
+      "effective_from": "Fall 2022",
+      "effective_until": "Fall 2022",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Cryptography",
+      "hours": [
+        3
+      ]
+    },
+    "CS 3642": {
+      "source_id": "owl.202208.CS3642.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202208&crse_numb_in=3642&subj_code_in=CS",
+      "edition": "2022-2023",
+      "locator": "Owl Express · CS 3642 · Fall 2022 credit hours",
+      "retrieved_at": "2026-12-18T10:46:21.851195+00:00",
+      "content_hash": "ca4bb8cf5ab5c551196f22563c323d0c44a811007c8644b839e03686d08d3b73",
+      "effective_from": "Fall 2022",
+      "effective_until": "Fall 2022",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Artificial Intelligence",
+      "hours": [
+        3
+      ]
+    },
+    "CS 4265": {
+      "source_id": "owl.202208.CS4265.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202208&crse_numb_in=4265&subj_code_in=CS",
+      "edition": "2022-2023",
+      "locator": "Owl Express · CS 4265 · Fall 2022 credit hours",
+      "retrieved_at": "2026-12-18T10:46:44.973121+00:00",
+      "content_hash": "0847c82d4f0c01b94f8033f60c7cef8b992097b03c14d058816ea63bec75118d",
+      "effective_from": "Fall 2022",
+      "effective_until": "Fall 2022",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Big Data Analytics",
+      "hours": [
+        3
+      ]
+    },
+    "CS 4267": {
+      "source_id": "owl.202208.CS4267.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202208&crse_numb_in=4267&subj_code_in=CS",
+      "edition": "2022-2023",
+      "locator": "Owl Express · CS 4267 · Fall 2022 credit hours",
+      "retrieved_at": "2026-12-18T10:47:08.190433+00:00",
+      "content_hash": "f8e5fd38dc940e4b63d853b6f6ae01af9a869660ceecb5fbd3034433affaf82c",
+      "effective_from": "Fall 2022",
+      "effective_until": "Fall 2022",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Machine Learning",
+      "hours": [
+        3
+      ]
+    },
+    "CS 4277": {
+      "source_id": "owl.202208.CS4277.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202208&crse_numb_in=4277&subj_code_in=CS",
+      "edition": "2022-2023",
+      "locator": "Owl Express · CS 4277 · Fall 2022 credit hours",
+      "retrieved_at": "2026-12-18T10:47:31.318352+00:00",
+      "content_hash": "01033356f656e26e6a7bd39563f055ffbaf90910ab8b3a592e02533951b09d22",
+      "effective_from": "Fall 2022",
+      "effective_until": "Fall 2022",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Deep Learning",
+      "hours": [
+        3
+      ]
+    },
     "CS 4306": {
       "source_id": "owl.202208.CS4306.hours",
       "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202208&crse_numb_in=4306&subj_code_in=CS",
@@ -116,6 +201,57 @@
       "format": "HTML",
       "finding": "The semester and catalog credit options agree.",
       "title": "Concepts of Programming Lang",
+      "hours": [
+        3
+      ]
+    },
+    "CS 4412": {
+      "source_id": "owl.202208.CS4412.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202208&crse_numb_in=4412&subj_code_in=CS",
+      "edition": "2022-2023",
+      "locator": "Owl Express · CS 4412 · Fall 2022 credit hours",
+      "retrieved_at": "2026-12-18T10:47:54.436910+00:00",
+      "content_hash": "74bae548a4e91f4120677e92695edcb4542cade767ee6f1597850e2a4c28a6cd",
+      "effective_from": "Fall 2022",
+      "effective_until": "Fall 2022",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Data Mining",
+      "hours": [
+        3
+      ]
+    },
+    "CS 4422": {
+      "source_id": "owl.202208.CS4422.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202208&crse_numb_in=4422&subj_code_in=CS",
+      "edition": "2022-2023",
+      "locator": "Owl Express · CS 4422 · Fall 2022 credit hours",
+      "retrieved_at": "2026-12-18T10:48:17.536382+00:00",
+      "content_hash": "4399d1bd9016e1185c2e8945cd0df5eb6b8b994a169f1bc12de580e11c8e89de",
+      "effective_from": "Fall 2022",
+      "effective_until": "Fall 2022",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Information Retrieval",
+      "hours": [
+        3
+      ]
+    },
+    "CS 4491": {
+      "source_id": "owl.202208.CS4491.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202208&crse_numb_in=4491&subj_code_in=CS",
+      "edition": "2022-2023",
+      "locator": "Owl Express · CS 4491 · Fall 2022 credit hours",
+      "retrieved_at": "2026-12-18T10:48:40.632568+00:00",
+      "content_hash": "17751ca156a005564bdd735b5ee2eb995a0cf0e44496cf8a765b24154411e6ef",
+      "effective_from": "Fall 2022",
+      "effective_until": "Fall 2022",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Special Topics",
       "hours": [
         3
       ]
