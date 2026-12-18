@@ -45,6 +45,12 @@
   font-size: 0.85rem;
   padding: 9px 13px;
 }
+.personal .schedule-origin {
+  font-size: 0.87rem;
+  color: #654b0a;
+  padding-left: 10px;
+  border-left: 3px solid var(--gold);
+}
 .plan-summary {
   border-left: 4px solid var(--gold);
 }
@@ -202,11 +208,16 @@
   text-align: left;
 }
 .personal .delta-list {
-  padding: 15px 20px;
+  padding: 0;
   background: #fffbea;
 }
+.delta-list > summary {
+  min-height: 48px;
+  padding: 15px 20px;
+  border-radius: inherit;
+}
 .delta-list > div {
-  margin-top: 8px;
+  padding: 0 20px 12px;
 }
 @media (min-width: 1200px) {
   .planning .filters {
@@ -284,10 +295,25 @@
     display: none;
   }
   .summary-head {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
     gap: 11px;
+    align-items: start;
   }
   .summary-head > div:first-child {
-    width: 100%;
+    grid-column: 1 / -1;
+  }
+  .summary-head b {
+    font-size: 0.88rem;
+  }
+  .summary-head small {
+    line-height: 1.35;
+  }
+  :root:has(.personal .board .mobile-term) {
+    scroll-padding-top: 62px;
+  }
+  :root:has(.degree-switch ~ .planning .board .mobile-term) {
+    scroll-padding-top: 174px;
   }
   .course-detail {
     padding: 21px;

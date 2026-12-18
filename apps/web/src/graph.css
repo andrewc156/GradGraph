@@ -13,6 +13,19 @@
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
+.graph-panel .dependency-graph .actions {
+  margin: 0;
+}
+.dependency-graph > a,
+.dependency-graph .actions > a {
+  font-size: 0.87rem;
+  justify-self: start;
+  min-height: 32px;
+}
+#registration-evidence {
+  border-top: 1px solid var(--rule);
+  padding-top: 14px;
+}
 .dependency-graph ol {
   margin: 6px 0 0;
   padding-left: 1.4rem;
@@ -62,7 +75,9 @@
   );
 }
 .dependency-map {
-  height: clamp(360px, 58dvh, 560px);
+  --card-height: 96px;
+  min-height: 360px;
+  max-height: min(92dvh, 760px);
   border: 1px solid var(--rule);
   border-radius: 14px;
   overflow: hidden;
@@ -78,7 +93,7 @@
 }
 .dependency-map .dependency-card {
   width: 178px;
-  height: 96px;
+  height: var(--card-height);
   padding: 8px;
   border: 1px solid #aeb4aa;
   border-radius: 12px;

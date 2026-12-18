@@ -151,9 +151,8 @@ export function PlanDesk({
         </aside>
         <div className="results">
           {shown.snapshot?.synthetic && (
-            <p className="notice">
-              Synthetic sections for testing. Other terms use the dated KSU
-              forecast where available.
+            <p className="schedule-origin">
+              Synthetic sections. Other terms use KSU forecasts where available.
             </p>
           )}
           {!original && response.state === "loading" && (
@@ -192,6 +191,7 @@ export function PlanDesk({
               />
             ) : (
               <>
+                {children?.({ plan, inputs: shown, change, frozen: original })}
                 <Summary
                   plan={plan}
                   remaining={remaining}
@@ -200,9 +200,7 @@ export function PlanDesk({
                 {!original && baseline && (
                   <PlanDiff base={baseline.result} next={plan} />
                 )}
-                {children ? (
-                  children({ plan, inputs: shown, change, frozen: original })
-                ) : (
+                {!children && (
                   <TermBoard
                     plan={plan}
                     mobileTerm={mobileTerm}

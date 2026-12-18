@@ -84,7 +84,12 @@ export function Workspace({
 }) {
   const [profile, set] = useState<Profile>(emptyProfile);
   const [timeline, setTimeline] = useState(() => timelineSchema.parse({}));
-  const [tab, setTab] = useState(opening ? "open" : "record");
+  const [tab, selectTab] = useState(opening ? "open" : "record");
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  function setTab(next: string) {
+    if (tab !== next) setDetailsOpen(false);
+    selectTab(next);
+  }
   const [notices, setNotices] = useState<string[]>([]);
   const [course, selectCourse] = useState("");
   const [proofs, setProofs] = useState<{
@@ -216,6 +221,7 @@ export function Workspace({
       ? options.value.find((d) => d.year === profile.year)
       : undefined;
   const missing = edition?.available === false;
+  const canCollapse = !missing && (tab === "audit" || tab === "compare");
   const view =
     !missing && result.state === "ready" ? result.value.posted : undefined;
   const notes: Record<string, string> = {};
@@ -251,37 +257,35 @@ export function Workspace({
           <div className="eyebrow">KSU · B.S. in Computer Science</div>
           <h1>My degree</h1>
         </div>
-        <div className="actions">
-          {!profile.attempts.length && tab === "record" && (
-            <>
-              <button
-                className="line-btn"
-                disabled={exampleLoading}
-                onClick={() => void showExample(false)}
-              >
-                <Files size={16} />
-                Load 120-credit example
-              </button>
-              <button
-                className="dark-btn"
-                disabled={exampleLoading}
-                onClick={() => void showExample(true)}
-              >
-                <CalendarRange size={16} />
-                Try a 93-credit record
-              </button>
-            </>
-          )}
-        </div>
+        {profile.synthetic && (
+          <p className="notice">
+            Synthetic record for demonstration. Start a new plan to enter your
+            own courses.
+          </p>
+        )}
+        {!profile.attempts.length && tab === "record" && (
+          <div className="actions">
+            <button
+              className="line-btn"
+              disabled={exampleLoading}
+              onClick={() => void showExample(false)}
+            >
+              <Files size={16} />
+              Load 120-credit example
+            </button>
+            <button
+              className="dark-btn"
+              disabled={exampleLoading}
+              onClick={() => void showExample(true)}
+            >
+              <CalendarRange size={16} />
+              Try a 93-credit record
+            </button>
+          </div>
+        )}
       </div>
       {example.last?.message && <p role="alert">{example.last.message}</p>}
       {exampleLoading && <p role="status">Loading example sections…</p>}
-      {profile.synthetic && (
-        <p className="notice">
-          Synthetic record for demonstration. Start a new plan to enter your own
-          courses.
-        </p>
-      )}
       {notices.length > 0 && (
         <div className="notice" role="status">
           {notices.map((n) => (
@@ -413,7 +417,18 @@ export function Workspace({
         )
       ) : (
         <div className="dashboard">
-          <aside className="panel settings">
+          {canCollapse && (
+            <button
+              className="line-btn degree-toggle"
+              aria-controls="degree-details"
+              aria-expanded={detailsOpen}
+              onClick={() => setDetailsOpen(!detailsOpen)}
+            >
+              <GraduationCap size={17} />
+              {detailsOpen ? "Hide" : "Edit"} degree details · {profile.year}
+            </button>
+          )}
+          <aside id="degree-details" className="panel settings">
             <h2>
               <GraduationCap />
               Degree details

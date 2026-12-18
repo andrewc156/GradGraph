@@ -76,6 +76,39 @@ test("student screens reflow and expose names, roles and states", async ({
   await button(page, "Graph").click();
   await expect(page.locator(".react-flow__node").first()).toBeVisible();
   await checkScreen(page, "Graph");
+  await page.locator(".dependency-map").scrollIntoViewIfNeeded();
+  const map = page.locator(".dependency-map");
+  await expect
+    .poll(() =>
+      map.evaluate((element) => {
+        const bounds = element.getBoundingClientRect();
+        return Array.from(element.querySelectorAll(".dependency-card"))
+          .filter((node) => {
+            const { top, left, right, bottom } = node.getBoundingClientRect();
+            return (
+              top < bounds.top ||
+              left < bounds.left ||
+              right > bounds.right ||
+              bottom > bounds.bottom
+            );
+          })
+          .map((n) => n.textContent);
+      }),
+    )
+    .toEqual([]);
+  await checkScreen(page, "Course links");
+  const evidence = page.getByRole("link", {
+    name: "Registration evidence",
+    exact: true,
+  });
+  await evidence.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#registration-evidence")).toBeFocused();
+  await expect(page.locator("#registration-evidence h3")).toContainText(
+    "CS 3305",
+  );
+  await page.getByRole("link", { name: "Back to dependencies" }).click();
+  await expect(page.locator("#graph-tools")).toBeFocused();
   await button(page, "Text view").click();
   await expect(page.locator(".dependency-list")).toContainText("CS 3305");
   await page.setViewportSize({ width: 375, height: 812 });
@@ -90,7 +123,31 @@ test("student screens reflow and expose names, roles and states", async ({
   ]) {
     await button(page, tab).click();
     await expect(page.locator(selector).first()).toBeVisible();
+    if (tab === "Week") {
+      await expect(page.getByLabel("Week of")).toBeInViewport();
+    }
+    if (tab === "Compare" || tab === "Audit") {
+      await expect(page.locator(selector).first()).toBeInViewport();
+    }
     await checkScreen(page, tab + " on phone");
+    if (tab === "Compare") {
+      const details = page.getByRole("button", { name: /degree details ·/ });
+      await expect(details).toHaveAttribute("aria-expanded", "false");
+      await details.focus();
+      await page.keyboard.press("Enter");
+      await expect(details).toHaveAttribute("aria-expanded", "true");
+      const catalog = page.getByLabel("Catalog on record");
+      await expect(catalog).toHaveValue("2026-2027");
+      const path = page.getByRole("combobox", { name: "Pathway", exact: true });
+      await path.selectOption("cyber");
+      await details.click();
+      await expect(catalog).not.toBeVisible();
+      await expect(page.locator(".attendance")).toBeInViewport();
+      await details.click();
+      await expect(path).toHaveValue("cyber");
+      await path.selectOption("general");
+      await details.click();
+    }
     if (tab === "Audit") {
       const summary = page.getByText(
         "Check 2026-2027 course hours and programming grades",
@@ -133,6 +190,20 @@ test("narrow screens show one term and keep the comparison within reach", async 
   await page.locator(".term:visible").scrollIntoViewIfNeeded();
   const original = page.getByRole("button", { name: /Original Fall 2027/ });
   await expect(original).toBeInViewport();
+  const term = page.locator(".term:visible");
+  const chooser = page.locator(".board .mobile-term");
+  const compare = page.locator(".degree-switch");
+  const box = async (target: typeof term) =>
+    target.evaluate((element) => {
+      const { top, bottom } = element.getBoundingClientRect();
+      return { top, bottom };
+    });
+  expect((await box(chooser)).top).toBeGreaterThanOrEqual(
+    (await box(compare)).bottom - 1,
+  );
+  expect((await box(term)).top).toBeGreaterThanOrEqual(
+    (await box(chooser)).bottom,
+  );
   await checkScreen(page, "Pinned course on phone");
   await original.click();
   await expect(finish).toHaveText("Fall 2027");
