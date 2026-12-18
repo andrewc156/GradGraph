@@ -76,6 +76,12 @@ test("a waiver moves its hours to the degree minimum without adding a second req
   await expect(section("Free electives").locator(".tag")).toContainText(
     "8 / 8 cr",
   );
+  const free = section("Free electives").locator("details.requirement");
+  await expect(free).toHaveCount(1);
+  await free.locator("summary").first().click();
+  await expect(free).toContainText(
+    "5 published free-elective credits plus 3 replacement credits",
+  );
   await expect(page.getByText("120 / 120 applied")).toBeVisible();
 });
 

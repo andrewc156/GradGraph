@@ -137,6 +137,8 @@ export const approvalSchema = z
         issue("courses", "Enter substitutions or credit limits separately.");
     } else if (row.kind === "waiver") {
       if (!row.rule) issue("rule", "Choose the waived requirement.");
+      if (row.rule.startsWith("minimum."))
+        issue("rule", "A waiver cannot reduce the 120-hour minimum.");
     } else {
       if (!row.courses.length) issue("courses", "Enter at least one course.");
       if (

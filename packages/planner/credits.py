@@ -201,19 +201,28 @@ def waiver_approval(request: AuditRequest, rule: Rule) -> int | None:
 
 def requirements(request: AuditRequest, edition: Edition) -> list[Rule]:
     rules = edition.requirements(request.branch)
-    replacements = [
-        Rule(
-            id="minimum." + rule.id,
-            group="free",
-            title=f"Hours toward 120 after waiver of {rule.title}",
-            hours=rule.hours,
-            operator="credits_from",
-            grade="D",
-            source_id=rule.source_id,
-            grade_source_id=next(r.grade_source_id for r in rules if r.id == "free"),
-            locator="Program total / 120 hours",
+    # Every waived hour has the same eligibility as an open elective. A separate
+    # bucket per waiver would force an unnecessary split of ordinary courses.
+    waived = {r.id: r.hours for r in rules if waiver_approval(request, r)}
+    if not waived:
+        return rules
+    free = next(r for r in rules if r.id == "free")
+    if free.id in waived:
+        minimum = free.model_copy(
+            update={
+                "id": "minimum.total",
+                "title": "Hours toward 120 after waivers",
+                "hours": sum(waived.values()),
+                "waiver_hours": waived,
+                "locator": "Program total / 120 hours",
+            }
         )
-        for rule in rules
-        if waiver_approval(request, rule)
-    ]
-    return rules + replacements
+        return [*rules, minimum]
+    flexible = free.model_copy(
+        update={
+            "title": "Free electives and replacement hours",
+            "hours": free.hours + sum(waived.values()),
+            "waiver_hours": waived,
+        }
+    )
+    return [flexible if rule.id == free.id else rule for rule in rules]

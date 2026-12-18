@@ -145,6 +145,10 @@ export function Requirement({
   const gradeSource = sources.find((s) => s.source_id === rule.grade_source_id);
   const bundles = rule.bundles ?? [];
   const choices = rule.courses ?? [];
+  const replacement = Object.values(rule.waiver_hours ?? {}).reduce(
+    (total, n) => total + n,
+    0,
+  );
   return (
     <details className="requirement">
       <summary>
@@ -157,6 +161,16 @@ export function Requirement({
         <State state={item.state} />
       </summary>
       <div className="trace">
+        {replacement > 0 && (
+          <p className="note">
+            {rule.hours > replacement
+              ? `${rule.hours - replacement} published free-elective credits plus `
+              : ""}
+            {replacement} replacement {replacement === 1 ? "credit" : "credits"}{" "}
+            for waived requirements. Each eligible course counts once toward
+            this combined total. Confirm the replacement courses with advising.
+          </p>
+        )}
         {item.waiver_approval && (
           <p className="note">
             Approval {item.waiver_approval} waives this requirement and awards

@@ -12,6 +12,8 @@ For example, start in Spring 2027 with no credit, a 15-hour regular cap and a 13
 
 Without sections or work, first try to reach those bounds using named courses. For an exact fit at the minimum raw hours, every earned hour must count once. A donor must cover its own requirement plus its carryover. A documented substitution can split its actual hours across several requirements. A waiver leaves replacement hours. Uncertain courses are allowed in this trial and carry their normal cost. The trial prefers one fewer uncertain course over every possible change in repeated hours, using the 30-hour maximum times the horizon plus one. The full search must separately prove any positive tie-break cost.
 
+Each [documented waiver](../tests/test_waiver_hours.py) releases one requirement. Its approved hours join the free-elective total for allocation. For example, a one-hour waiver raises the flexible total from five to six. Two three-credit courses can fill this total once each, without splitting a course across rules or moving a required lab. The audit reports the original and replacement amounts separately. This assumes the replacement hours follow the free-elective eligibility rules. Check any more specific conditions with advising. Neither extra hours nor a waiver can erase a missing required course.
+
 For the [waiver cases](../tests/test_credit_bound.py), a seven-hour science requirement still needs two four-hour sciences. A waiver of the carryover creates a replacement hour. The minimum is now 121 raw credits. A student with 97 usable credits already on the record needs at least 24 more. A schedule with three eight-hour terms under a nine-hour cap demonstrates the best finish and peak.
 
 ## A bound for a large pool

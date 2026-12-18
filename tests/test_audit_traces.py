@@ -71,7 +71,7 @@ def test_waived_rule_trace_identifies_the_documented_decision_without_adding_hou
     waiver = stat[key]
     assert waiver.waiver_approval == 2
     assert waiver.state == "waived" and waiver.missing == waiver.applied == 0
-    assert stat["minimum." + key].applied == 3
+    assert stat["free"].applied == 8 and stat["free"].rule.waiver_hours == {key: 3}
     assert sum(p.rule.hours for p in view.progress if p.state != "waived") == 120
     waiver.waiver_approval = 1
     assert any("waiver" in e for e in check_audit(req, view.model_dump(mode="json")))

@@ -1867,6 +1867,10 @@ export interface components {
             operator: "course" | "any_of" | "sequence" | "credits_from" | "carryover";
             /** Hours */
             hours: number;
+            /** Waiver Hours */
+            waiver_hours?: {
+                [key: string]: number;
+            };
             /**
              * Grade
              * @enum {string}

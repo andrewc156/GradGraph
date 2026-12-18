@@ -397,6 +397,8 @@ class Approval(Model):
             or self.credits is not None
         ):
             raise ValueError("Identify one course, its specific topic and the concentration rule")
+        if self.kind == "waiver" and self.rule.startswith("minimum."):
+            raise ValueError("A requirement waiver cannot reduce the 120-hour minimum")
         if self.kind == "waiver" and not self.rule:
             raise ValueError("Identify the waived requirement")
         if self.kind == "overload" and not (

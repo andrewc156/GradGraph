@@ -152,7 +152,7 @@ To stage a review, add `--candidate review.json`. Compare every proposed change 
 
 ## Check decisions with effective dates
 
-A documented degree substitution, waiver, topic decision or progression exception must apply to the selected catalog and rule at completion. Approval dates include the first and last term. A subsequent registration permission has its own scope and date. Pending and hypothetical decisions do not grant credit.
+A documented degree substitution, waiver, topic decision or progression exception must apply to the selected catalog and rule at completion. Approval dates include the first and last term. A waiver supplies no credit. GradGraph counts the replacement toward the combined free-elective and 120-hour minimum, using the same eligibility and directed study limits. Confirm replacement conditions with advising. Do not enter a second waiver against a calculated minimum. A subsequent registration permission has its own scope and date. Pending and hypothetical decisions do not grant credit.
 
 The planner compares the current record with each period in which the same degree decisions apply. The starting audit includes prior in-progress courses at their projected grades. A later audit cutoff cannot bring a future approval back before the planning start. When the last course ends before a decision takes effect, the finish can be a term with zero classes. The deadline still applies. No additional class is required just to reach that date.
 

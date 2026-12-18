@@ -5,7 +5,7 @@ import json
 import re
 from functools import lru_cache
 from pathlib import Path
-from typing import Literal, Self
+from typing import Annotated, Literal, Self
 from urllib.parse import parse_qs, urlsplit
 
 from pydantic import Field, model_validator
@@ -213,7 +213,10 @@ class Rule(Model):
     group: Group
     title: str
     operator: Literal["course", "any_of", "sequence", "credits_from", "carryover"]
-    hours: int = Field(gt=0, le=42)
+    hours: int = Field(gt=0, le=120)
+    waiver_hours: dict[Identifier, Annotated[int, Field(gt=0, le=42, strict=True)]] = Field(
+        default_factory=dict, exclude_if=lambda v: not v
+    )
     grade: Literal["B", "C", "D"]
     courses: list[CourseCode] = Field(default_factory=list)
     bundles: list[list[CourseCode]] = Field(default_factory=list)
@@ -230,6 +233,15 @@ class Rule(Model):
 
     @model_validator(mode="after")
     def shape(self) -> Self:
+        if self.waiver_hours:
+            if (
+                self.group != "free"
+                or self.operator != "credits_from"
+                or sum(self.waiver_hours.values()) > self.hours
+            ):
+                raise ValueError("Check the flexible hours after waivers")
+        elif self.hours > 42:
+            raise ValueError("Check the published requirement hours")
         if self.guidance and (
             self.group != "core"
             or self.operator not in {"course", "any_of", "sequence"}
@@ -309,6 +321,8 @@ class Edition(Model):
             ids = {r.id for r in rules}
             if len(ids) != len(rules) or sum(r.hours for r in rules) != 120:
                 raise ValueError(f"Check {branch} total and unique rule IDs")
+            if any(r.waiver_hours or r.id.startswith("minimum.") for r in rules):
+                raise ValueError("A published degree cannot include a personal waiver")
             donors = [r.donor for r in rules if r.donor]
             if len(set(donors)) != len(donors):
                 raise ValueError("A surplus hour can only have one recipient")

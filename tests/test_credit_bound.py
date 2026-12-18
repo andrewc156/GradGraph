@@ -86,7 +86,7 @@ def test_the_eighth_science_hour_cannot_be_moved_to_a_waiver_replacement(
     rules = {item.rule.id: item for item in plan.audit.progress}
     assert rules["carry.science"].state == "waived"
     assert rules["core.science"].applied == 7
-    assert rules["minimum.carry.science"].applied == 1
+    assert rules["free"].applied == 6 and rules["free"].rule.waiver_hours == {"carry.science": 1}
 
 
 def test_major_residency_can_require_new_enrollment_even_at_120_earned():

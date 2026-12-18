@@ -133,6 +133,8 @@ it.each([
   { kind: "pairing" },
   { kind: "progression", courses: ["CSE 1321", "cse1321"] },
   { kind: "waiver", rule: " " },
+  { kind: "waiver", rule: "minimum.major.CS4850" },
+  { kind: "waiver", rule: "minimum.total" },
   { kind: "topic", rule: "electives.ai", courses: ["CS 4491"] },
   { kind: "topic", rule: "", topic: "Vision", courses: ["CS 4491"] },
   {

@@ -5483,9 +5483,20 @@
           },
           "hours": {
             "type": "integer",
-            "maximum": 42.0,
+            "maximum": 120.0,
             "exclusiveMinimum": 0.0,
             "title": "Hours"
+          },
+          "waiver_hours": {
+            "patternProperties": {
+              "^[a-zA-Z0-9_.:-]{1,80}$": {
+                "type": "integer",
+                "maximum": 42.0,
+                "exclusiveMinimum": 0.0
+              }
+            },
+            "type": "object",
+            "title": "Waiver Hours"
           },
           "grade": {
             "type": "string",

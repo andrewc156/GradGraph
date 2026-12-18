@@ -103,7 +103,9 @@ def test_waiver_with_no_credit_still_allows_earning_the_required_120_hours(prefe
     assert plan.validated, (plan.status, plan.diagnostic)
     assert sum(plan.loads.values()) == 3
     assert plan.audit.earned == 120
-    assert all(a.requirements == ["minimum.major.CS4850"] for a in plan.assignments)
+    assert all(a.requirements == ["free"] for a in plan.assignments)
+    free = next(p for p in plan.audit.progress if p.rule.id == "free")
+    assert free.applied == 8 and free.rule.waiver_hours == {"major.CS4850": 3}
 
 
 def test_extra_credits_can_be_necessary_to_reach_university_residence():
