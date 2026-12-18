@@ -195,6 +195,8 @@ export interface components {
             /** Authorization */
             authorization?: string | null;
             substitution?: components["schemas"]["Substitution"] | null;
+            /** Topic Approval */
+            topic_approval?: number | null;
         };
         /** Alternative */
         Alternative: {
@@ -208,7 +210,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "degree" | "prerequisite" | "waiver" | "overload" | "repeat" | "permission" | "pairing" | "progression";
+            kind: "degree" | "prerequisite" | "waiver" | "overload" | "repeat" | "permission" | "pairing" | "progression" | "topic";
             /** Courses */
             courses?: string[];
             /** Substitutes For */
@@ -1358,6 +1360,11 @@ export interface components {
              * @default
              */
             note: string;
+            /**
+             * Topic Specific
+             * @default false
+             */
+            topic_specific: boolean;
         };
         /** Repair */
         Repair: {

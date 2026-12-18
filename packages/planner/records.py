@@ -173,6 +173,7 @@ class Approval(Model):
         "permission",
         "pairing",
         "progression",
+        "topic",
     ]
     courses: list[CourseCode] = Field(default_factory=list, max_length=10)
     substitutes_for: list[CourseCode] = Field(default_factory=list, max_length=10)
@@ -194,6 +195,14 @@ class Approval(Model):
             raise ValueError("List each course once on each side of a decision")
         if self.kind in {"degree", "prerequisite"} and not (self.courses and self.substitutes_for):
             raise ValueError("Specify both sides of the substitution")
+        if self.kind == "topic" and (
+            not self.topic.strip()
+            or not self.rule.strip()
+            or len(self.courses) != 1
+            or self.substitutes_for
+            or self.credits is not None
+        ):
+            raise ValueError("Identify one course, its specific topic and the concentration rule")
         if self.kind == "waiver" and not self.rule:
             raise ValueError("Identify the waived requirement")
         if self.kind == "overload" and not (

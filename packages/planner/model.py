@@ -67,7 +67,13 @@ class PlanningModel:
                 if i >= end:
                     continue
                 if opt.entry.permission and not permitted(
-                    req.record.approvals, "permission", code, term, row.topic, opt.entry.id
+                    req.record.approvals,
+                    "permission",
+                    code,
+                    term,
+                    row.topic,
+                    opt.entry.id,
+                    specific=opt.entry.topic_specific,
                 ):
                     continue
                 if (

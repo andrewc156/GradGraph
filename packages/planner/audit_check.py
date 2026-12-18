@@ -84,6 +84,8 @@ def check_audit(request: AuditRequest, payload: dict) -> list[str]:
                 a.rule_id == key and credit.authorization != a.authorization
             ):
                 errors.append(f"Unqualified credit in {key}")
+            if a.topic_approval != credit.topic_approval(rule, request):
+                errors.append(f"Missing or mismatched concentration topic approval in {key}")
             amounts[part] += a.hours
             if amounts[part] > limit:
                 errors.append(f"Applied more than the approved credit in {key}")

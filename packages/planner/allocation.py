@@ -103,6 +103,7 @@ class AllocationModel:
         optional: dict[str, cp_model.IntVar] | None = None,
         require_all: bool = False,
     ):
+        self.request = req
         self.rules = requirements(req, edition)
         self.matches: dict[str, Match] = {}
         optional = optional or {}
@@ -222,6 +223,7 @@ class AllocationModel:
                     "course": row.course,
                     "applied_as": credit.code,
                     "substitution": credit.substitution,
+                    "topic_approval": credit.topic_approval(match.rule, self.request),
                 }
                 if credit is source and row is credit.parts[-1][0]:
                     ledger[receiving.id].append(

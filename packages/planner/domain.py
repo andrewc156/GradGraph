@@ -127,6 +127,15 @@ def domain(request: PlanRequest) -> Domain:
     options = []
     assumed = {x.course for x in prefs.assume_offered}
     imported = {s.course for s in request.snapshot.sections} if request.snapshot else set()
+    topics = defaultdict(dict)
+    if request.snapshot:
+        for section in request.snapshot.sections:
+            if section.topic and section.term in prefs.calendar:
+                topics[section.course][section.topic.casefold()] = section.topic
+    for approval in req.approvals:
+        if approval.kind == "permission" and approval.status == "documented" and approval.topic:
+            for code in approval.courses:
+                topics[code][approval.topic.casefold()] = approval.topic
     for code in sorted(choices):
         spec = registration(code, degree)
         if not spec:
@@ -172,10 +181,14 @@ def domain(request: PlanRequest) -> Domain:
         ):
             continue
         for hours in sorted({spec.credits, *spec.variable}):
-            key = "gg." + code.replace(" ", "") + "." + str(hours)
-            while key in occupied:
-                key = "x" + key
-            occupied.add(key)
-            row = Attempt(id=key, course=code, credits=hours, term=prefs.start, grade=grade)
-            options.append(Option(row, spec, False, residence_only))
+            base = "gg." + code.replace(" ", "") + "." + str(hours)
+            for number, topic in enumerate(["", *sorted(topics[code].values())]):
+                key = f"{base}.t{number}" if topic else base
+                while key in occupied:
+                    key = "x" + key
+                occupied.add(key)
+                row = Attempt(
+                    id=key, course=code, credits=hours, term=prefs.start, grade=grade, topic=topic
+                )
+                options.append(Option(row, spec, False, residence_only))
     return Domain(degree, earlier, earned, options, limits, gaps)

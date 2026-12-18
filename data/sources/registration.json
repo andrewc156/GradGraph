@@ -1902,12 +1902,13 @@
       "credits": 3,
       "rule": {
         "operator": "permission",
-        "note": "Document topic-specific prerequisites with grades of C or higher."
+        "note": "Document the exact topic and clearance of its prerequisites with C or better."
       },
       "coverage": "current",
       "source_id": "current.CS4491",
       "locator": "CS 4491 / course detail",
-      "permission": true
+      "permission": true,
+      "topic_specific": true
     },
     "CS 4492": {
       "code": "CS 4492",
@@ -4847,5 +4848,5 @@
       "locator": "WLC 2209 / PDF p. 1563"
     }
   },
-  "version": "557062223cad0673"
+  "version": "bc713443120d0069"
 }

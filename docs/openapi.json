@@ -434,6 +434,19 @@
                 "type": "null"
               }
             ]
+          },
+          "topic_approval": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Topic Approval"
           }
         },
         "additionalProperties": false,
@@ -488,7 +501,8 @@
               "repeat",
               "permission",
               "pairing",
-              "progression"
+              "progression",
+              "topic"
             ],
             "title": "Kind"
           },
@@ -3888,6 +3902,11 @@
             "type": "string",
             "title": "Note",
             "default": ""
+          },
+          "topic_specific": {
+            "type": "boolean",
+            "title": "Topic Specific",
+            "default": false
           }
         },
         "additionalProperties": false,

@@ -89,6 +89,7 @@ class Registration(Course):
     supplemental: list[Identifier] = Field(default_factory=list)
     coverage: Literal["current", "prior_edition", "unconfirmed"]
     note: str = ""
+    topic_specific: bool = False
 
 
 class Rulebook(Model):
@@ -171,12 +172,20 @@ def strict_cycles(entries: dict[str, Registration]) -> list[list[str]]:
 
 
 def permitted(
-    approvals: list[Approval], kind: str, code: str, term: str, topic: str = "", rule: str = ""
+    approvals: list[Approval],
+    kind: str,
+    code: str,
+    term: str,
+    topic: str = "",
+    rule: str = "",
+    *,
+    specific: bool = False,
 ) -> bool:
     return any(
         ex.kind == kind
         and code in ex.courses
         and ex.active(term)
+        and (not specific or bool(ex.topic.strip()))
         and (not ex.topic or ex.topic.casefold() == topic.casefold())
         and (not ex.rule or ex.rule == rule)
         for ex in approvals
@@ -252,7 +261,15 @@ def enrollment_check(
 
     def check(node: Predicate) -> tuple[list[str], list[str]]:
         if node.operator == "permission":
-            ok = permitted(approvals, "permission", course, term, topic, entry.id)
+            ok = permitted(
+                approvals,
+                "permission",
+                course,
+                term,
+                topic,
+                entry.id,
+                specific=entry.topic_specific,
+            )
             return ([] if ok else [node.note]), []
         if node.operator == "standing":
             snapshot = posted_gpa(before)
@@ -306,7 +323,9 @@ def enrollment_check(
     unmet, used = check(entry.rule)
     if (
         entry.permission
-        and not permitted(approvals, "permission", course, term, topic, entry.id)
+        and not permitted(
+            approvals, "permission", course, term, topic, entry.id, specific=entry.topic_specific
+        )
         and not any(p.operator == "permission" for p in entry.rule.leaves())
     ):
         unmet.append("Document department permission for " + course)

@@ -178,7 +178,13 @@ class EnrollmentModel:
             return Condition(
                 int(
                     permitted(
-                        approvals, "permission", option.code, term, option.row.topic, entry.id
+                        approvals,
+                        "permission",
+                        option.code,
+                        term,
+                        option.row.topic,
+                        entry.id,
+                        specific=entry.topic_specific,
                     )
                 )
             )

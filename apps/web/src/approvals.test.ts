@@ -79,6 +79,14 @@ it.each([
   { kind: "pairing" },
   { kind: "progression", courses: ["CSE 1321", "cse1321"] },
   { kind: "waiver", rule: " " },
+  { kind: "topic", rule: "electives.ai", courses: ["CS 4491"] },
+  { kind: "topic", rule: "", topic: "Vision", courses: ["CS 4491"] },
+  {
+    kind: "topic",
+    rule: "electives.ai",
+    topic: "Vision",
+    courses: ["CS 4491", "CSE 4983"],
+  },
   { kind: "overload", start: "Fall 2026", until: "Spring 2027", credits: 20 },
 ])("rejects incomplete or conflicting $kind scope", (value) => {
   expect(approvalSchema.safeParse(value).success).toBe(false);

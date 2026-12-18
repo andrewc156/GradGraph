@@ -111,6 +111,7 @@ export function Requirement({
             <b>{a.course}</b>
             {a.applied_as !== a.course && " as " + a.applied_as} · {a.hours} cr
             · {a.reason}
+            {a.topic_approval && " · Topic approval " + a.topic_approval}
             {a.substitution && (
               <>
                 {" · Approval " + a.substitution.approval}

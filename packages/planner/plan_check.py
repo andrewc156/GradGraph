@@ -194,7 +194,6 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
             or row.approved
             or row.renewal
             or row.repeatable
-            or row.topic
             or row.evidence
             or row.original_course
             or row.accepted is not None
@@ -279,6 +278,21 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
             and not permitted(req.record.approvals, "repeat", row.course, row.term, row.topic)
         ):
             errors.append("Third KSU attempt without permission")
+        if (
+            row.id not in existing
+            and row.topic
+            and not item.crn
+            and not permitted(
+                req.record.approvals,
+                "permission",
+                row.course,
+                row.term,
+                row.topic,
+                entry.id,
+                specific=True,
+            )
+        ):
+            errors.append("Unlisted topic lacks topic-specific permission")
         evidence = enrollment_check(
             row.course, row.term, projected.attempts, req.record.approvals, entry, row.topic
         )

@@ -41,6 +41,7 @@ class Allocation(Model):
     applied_as: CourseCode
     authorization: str | None = None
     substitution: Substitution | None = None
+    topic_approval: int | None = Field(default=None, ge=1, le=100, exclude_if=lambda x: x is None)
 
     @property
     def input_ids(self) -> list[str]:

@@ -28,6 +28,7 @@ export const approvalSchema = z
       "permission",
       "pairing",
       "progression",
+      "topic",
     ]),
     courses,
     substitutes_for: courses,
@@ -53,6 +54,16 @@ export const approvalSchema = z
       if (!row.start || row.start !== row.until)
         issue("start", "An overload applies to exactly one term.");
       if (!row.credits) issue("credits", "Enter the term credit limit.");
+    } else if (row.kind === "topic") {
+      if (!row.rule) issue("rule", "Choose the concentration requirement.");
+      if (!row.topic)
+        issue(
+          "topic",
+          "Enter the specific topic shown on the record or section.",
+        );
+      if (row.courses.length !== 1) issue("courses", "Identify one course.");
+      if (row.substitutes_for.length || row.credits != null)
+        issue("courses", "Enter substitutions or credit limits separately.");
     } else if (row.kind === "waiver") {
       if (!row.rule) issue("rule", "Choose the waived requirement.");
     } else {

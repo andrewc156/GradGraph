@@ -28,7 +28,9 @@ LABELS = {
 
 def _windows(req: PlanRequest):
     """Partition finish dates where the degree approvals differ. Never extend an expired approval."""
-    approvals = [x for x in req.record.approvals if x.kind in {"degree", "progression", "waiver"}]
+    approvals = [
+        x for x in req.record.approvals if x.kind in {"degree", "progression", "waiver", "topic"}
+    ]
     start, previous = 0, None
     for i, term in enumerate([req.record.as_of, *req.settings.calendar]):
         current = tuple(x.active(term) for x in approvals)

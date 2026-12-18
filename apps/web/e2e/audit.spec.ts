@@ -58,3 +58,49 @@ test("preview before apply, remove and undo", async ({ page }) => {
   await page.getByRole("button", { name: "Undo" }).click();
   await expect(page.getByText("1 / 120 applied")).toBeVisible();
 });
+
+test("a documented topic decision stays within its concentration", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New plan" }).click();
+  await page.getByLabel("Pathway").selectOption("ai");
+  await page.getByRole("button", { name: "Paste or import CSV" }).click();
+  await page
+    .locator("textarea")
+    .fill(
+      "course,term,credits,grade,origin,status,topic\nCS4491,Fall 2026,3,A,KSU,completed,Vision for Robotics",
+    );
+  await page.getByRole("button", { name: "Review courses" }).click();
+  await page.getByRole("button", { name: "Apply import" }).click();
+  await expect(page.getByText("3 / 120 applied")).toBeVisible();
+  await page.locator(".approvals summary").first().click();
+  await page.getByRole("button", { name: "Add approval" }).click();
+  const form = page
+    .locator("form.approval-fields")
+    .filter({ hasText: "Approval type" });
+  await form.getByLabel("Approval type").selectOption("topic");
+  await form.getByLabel("Status").selectOption("documented");
+  await form.getByLabel("Topic course").fill("CS 4492");
+  await form.getByLabel("Specific topic").fill("Vision for Robotics");
+  await form.getByLabel("Degree requirement").selectOption("electives.ai");
+  await form.getByLabel("Evidence").fill("Synthetic advising decision");
+  await form.getByRole("button", { name: "Save approval" }).click();
+  await expect(
+    form.getByText("Choose a topic course listed for this concentration."),
+  ).toBeVisible();
+  await form.getByLabel("Topic course").fill("CS 4491");
+  await form.getByRole("button", { name: "Save approval" }).click();
+  await expect(
+    page.getByText("Concentration topic · Documented"),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Audit", exact: true }).click();
+  const row = page
+    .locator("details.requirement")
+    .filter({ hasText: "Concentration elective" });
+  await row.locator("summary").first().click();
+  await expect(row.getByText(/Topic approval 1/)).toBeVisible();
+  await page.getByLabel("Pathway").selectOption("cyber");
+  await expect(row.locator("summary").first()).toContainText(/Review/);
+  await expect(row.getByText(/Topic approval 1/)).toHaveCount(0);
+});

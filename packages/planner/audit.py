@@ -116,7 +116,11 @@ def _trace(progress: Progress, req: AuditRequest, edition: Edition):
                 )
                 progress.state = "review"
             elif a.course in rule.topic_for:
-                progress.issues.append(f"Verify {a.course} topic and concentration approval.")
+                progress.state = "review"
+                progress.issues.append(
+                    f"Will this {a.course} topic count toward {rule.title}? Record the exact topic "
+                    "and its concentration decision separately from registration permission."
+                )
         for code in rule.courses:
             if (
                 a.course != code

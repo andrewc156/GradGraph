@@ -82,6 +82,7 @@ function Detail({
       <h2 id="placement-title">
         {row.course} · {item.title}
       </h2>
+      {row.topic && <p>Topic · {row.topic}</p>}
       <p>
         {item.reason}. Projected grade {row.grade}.
       </p>
@@ -334,7 +335,7 @@ export function TermBoard({
                     )}
                     <button
                       className="course-main plain"
-                      aria-label={`Details for ${row.course} ${item.title}`}
+                      aria-label={`Details for ${row.course} ${item.title}${row.topic ? " · " + row.topic : ""}`}
                       onClick={() => setFocus(row.id)}
                     >
                       <span className="row">
@@ -344,7 +345,7 @@ export function TermBoard({
                         </b>
                         <ChevronRight size={15} />
                       </span>
-                      <span>{item.title}</span>
+                      <span>{row.topic || item.title}</span>
                     </button>
                     <small>
                       {row.credits} cr ·{" "}

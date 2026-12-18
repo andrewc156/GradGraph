@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from itertools import product
 
 from .audit_types import AuditRequest, Substitution
-from .catalog import PATHS, Edition, Rule
+from .catalog import Edition, Rule
 from .records import POINTS, Attempt
 
 
@@ -31,6 +31,20 @@ class Credit:
     def hours(self):
         return sum(amount for _, amount in self.parts)
 
+    def topic_approval(self, rule: Rule, request: AuditRequest) -> int | None:
+        if self.code not in rule.topic_for:
+            return None
+        for number, decision in enumerate(request.approvals, 1):
+            if (
+                decision.kind == "topic"
+                and decision.rule == rule.id
+                and decision.courses == [self.code]
+                and decision.active(request.as_of)
+                and all(r.topic.casefold() == decision.topic.casefold() for r in self.inputs)
+            ):
+                return number
+        return None
+
     def eligible(self, rule: Rule, request: AuditRequest) -> bool:
         if rule.min_cs and self.required_major:
             return False
@@ -53,10 +67,7 @@ class Credit:
             for ex in request.approvals
         ):
             minimum = "C"
-        if self.code in rule.topic_for and not all(
-            row.topic.casefold() in {request.branch, PATHS[request.branch].casefold()}
-            for row in self.inputs
-        ):
+        if self.code in rule.topic_for and self.topic_approval(rule, request) is None:
             return False
         return self.meets_grade(minimum)
 

@@ -20,6 +20,7 @@ const kinds = {
   overload: "Credit overload",
   repeat: "Repeat permission",
   permission: "Course permission",
+  topic: "Concentration topic",
   pairing: "Lecture and lab pairing exception",
   progression: "Progression grade exception",
 } satisfies Record<Approval["kind"], string>;
@@ -53,14 +54,33 @@ function ApprovalForm({
   const [errors, setErrors] = useState<Record<string, string>>({});
   const overload = kind === "overload";
   const substitution = kind === "degree" || kind === "prerequisite";
+  const topic = kind === "topic";
   const degreeRule =
-    kind === "degree" || kind === "waiver" || kind === "progression";
+    kind === "degree" || kind === "waiver" || kind === "progression" || topic;
+  const choices = topic ? rules.filter((r) => r.topic_for?.length) : rules;
   const initial = row?.kind === kind ? row : undefined;
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const result = readApproval(new FormData(event.currentTarget));
-    if (result.success) return save(result.data);
+    if (result.success) {
+      const input = result.data;
+      if (
+        topic &&
+        !choices.some(
+          (r) => r.id === input.rule && r.topic_for?.includes(input.courses[0]),
+        )
+      ) {
+        setErrors({
+          courses: "Choose a topic course listed for this concentration.",
+        });
+        event.currentTarget
+          .querySelector<HTMLInputElement>('[name="courses"]')
+          ?.focus();
+        return;
+      }
+      return save(input);
+    }
     const messages: Record<string, string> = {};
     for (const issue of result.error.issues)
       messages[String(issue.path[0])] ??= issue.message;
@@ -124,10 +144,29 @@ function ApprovalForm({
       <div className="approval-scope" key={kind}>
         {kind !== "waiver" && !overload && (
           <>
-            <small>
-              Separate course codes with commas. Leave optional limits blank
-              only if the decision has no such restriction.
-            </small>
+            {topic ? (
+              <small>
+                {choices.length
+                  ? "Use one of " +
+                    choices.flatMap((r) => r.topic_for).join(", ") +
+                    "."
+                  : "Select a concentration with a topic requirement first."}{" "}
+                Match the topic on the record or section. The classification
+                must cover the audit or finish term. Add course permission
+                separately for enrollment.
+              </small>
+            ) : (
+              <small>
+                Separate course codes with commas. Leave optional limits blank
+                only if the decision has no such restriction.
+              </small>
+            )}
+            {kind === "permission" && (
+              <small>
+                For CS 4491, enter the exact topic and evidence of its
+                prerequisite clearance.
+              </small>
+            )}
             {kind === "degree" && (
               <small>
                 KSU allows at most one course level of difference. All courses
@@ -138,8 +177,16 @@ function ApprovalForm({
             )}
             {field(
               "courses",
-              substitution ? "Courses to use" : "Courses covered",
-              substitution ? "CS 1301" : "CSE 1321, CSE 1321L",
+              topic
+                ? "Topic course"
+                : substitution
+                  ? "Courses to use"
+                  : "Courses covered",
+              topic
+                ? "CS 4491"
+                : substitution
+                  ? "CS 1301"
+                  : "CSE 1321, CSE 1321L",
             )}
             {substitution &&
               field(
@@ -148,7 +195,10 @@ function ApprovalForm({
                 "CSE 1321, CSE 1321L",
               )}
             {kind !== "progression" &&
-              field("topic", "Specific topic (optional)")}
+              field(
+                "topic",
+                topic ? "Specific topic" : "Specific topic (optional)",
+              )}
           </>
         )}
         {degreeRule && (
@@ -157,20 +207,20 @@ function ApprovalForm({
             <select
               name="rule"
               defaultValue={initial?.rule ?? ""}
-              required={kind === "waiver"}
+              required={kind === "waiver" || topic}
               aria-invalid={!!errors.rule}
             >
               <option value="">
-                {kind === "waiver"
+                {kind === "waiver" || topic
                   ? "Choose a requirement"
                   : "All matching requirements"}
               </option>
-              {initial?.rule && !rules.some((r) => r.id === initial.rule) && (
+              {initial?.rule && !choices.some((r) => r.id === initial.rule) && (
                 <option value={initial.rule}>
                   Outside this pathway · {initial.rule}
                 </option>
               )}
-              {requirementOptions(rules)}
+              {requirementOptions(choices)}
             </select>
             {errors.rule && <span role="alert">{errors.rule}</span>}
           </label>

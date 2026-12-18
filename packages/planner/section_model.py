@@ -66,7 +66,24 @@ class SectionModel:
                     self.unavailable.add((code, term))
                     model.add(chosen == 0)
                     continue
+                # An imported topic can only support its own listed sections.
+                # Topic-specific clearance can also support a conditional projection.
+                needs_section = (
+                    bool(row.topic)
+                    and not option.fixed
+                    and not permitted(
+                        request.record.approvals,
+                        "permission",
+                        code,
+                        term,
+                        row.topic,
+                        option.entry.id,
+                        specific=True,
+                    )
+                )
                 if availability.state != "scheduled":
+                    if needs_section:
+                        model.add(chosen == 0)
                     continue
                 available = []
                 for section in sections[term, code]:
@@ -98,8 +115,10 @@ class SectionModel:
                         self.penalty.append(
                             len(set(meeting.days) & set(prefs.avoid_days)) * decision
                         )
-                if not availability.complete and not (
-                    code in prefs.section_locks and prefs.pins[code] == term
+                if (
+                    not needs_section
+                    and not availability.complete
+                    and not (code in prefs.section_locks and prefs.pins[code] == term)
                 ):
                     fallback = offering(request, code, term, without_section=True)
                     if term not in prefs.strict_terms and (
