@@ -1,6 +1,6 @@
 # Registration evidence
 
-Revision `d9b979ccd2c0f8dc` contains 203 course records. 198 have a checked 2026-2027 entry, 5 use a provisional older description and 0 have incomplete evidence. Confirm all provisional requirements, permissions and offerings before relying on a plan. The current snapshot is projected into later terms.
+Revision `d00e3345066a2e4f` contains 218 course records. 213 have a checked 2026-2027 entry, 5 use a provisional older description and 0 have incomplete evidence. Confirm all provisional requirements, permissions and offerings before relying on a plan. The current snapshot is projected into later terms.
 
 The [reviewed facts](../data/sources/registration.json) contain the expression trees, section restrictions and original source digests. A prior course must be completed successfully. A concurrent course may be completed before or alongside the target. A same-term requirement needs both in that term. Documented exceptions are scoped separately for the degree and for registration. A concentration topic decision for CS 4491 or CSE 4983 must match the exact topic, course and requirement at audit or completion. Registration permission is checked in the term of enrollment. For CS 4491, document the prerequisites for that particular offering. See the [topic tests](../tests/test_topics.py).
 
@@ -9,6 +9,26 @@ In Record, a documented permission with a CRN covers one course and one term. It
 To check the current book against the archived PDF, follow the [offline prerequisite review](import.md#replay-the-current-enrollment-conditions). The [source tests](../tests/test_registration_evidence.py) compare sufficient routes, including grouped alternatives, minimum grades and concurrency.
 
 The [enrollment suite](../tests/test_enrollment.py) checks timing and grades. [Credit checks](../tests/test_registration_credit.py) compare prerequisites and standing with the hours published for the instruction term. When that entry is missing, a documented value or scoped substitution can supply evidence. Using the identical code in the registration book instead is flagged as an assumption. [Random curricula](../tests/test_random_curricula.py) compare the real solver with exhaustive assignments under two sets of credit caps. [Objective tests](../tests/test_objective_search.py) enumerate schedules with three required and two optional courses under all three profiles. The [integrated plan suite](../tests/test_degree_plan.py) replays eligibility and actual credit use.
+
+## Registration coverage by degree year
+
+Each row compares the exact codes in that degree and core with the current course directory. A current entry supplies registration rules. It does not certify a replacement, an offering or a seat. Confirm the courses in the last column before relying on them. See the [cross-year checks](../tests/test_legacy_registration.py).
+
+| Degree year | Current entries | Only an older entry or no current match |
+|---|---:|---|
+| 2016-2017 | 94 of 114 | AADS 1102, CHNS 1002, COM 1100, CS 1301, CS 1302, CS 3304, CS 3501, CS 4242, CS 4305, CS 4472, CS 4732, ECON 2100, ENGL 2121, ENGL 2122, ENGL 2300, FL 1002, JPN 1002, MATH 1112, PHIL 2200, SWE 3843 |
+| 2017-2018 | 95 of 114 | AADS 1102, CHNS 1002, COM 1100, CS 1301, CS 1302, CS 3304, CS 3501, CS 4242, CS 4305, CS 4732, ECON 2100, ENGL 2121, ENGL 2122, ENGL 2300, FL 1002, JPN 1002, MATH 1112, PHIL 2200, SWE 3843 |
+| 2018-2019 | 103 of 119 | AADS 1102, CHNS 1002, COM 1100, CS 3305L, CS 3503L, CS 4242, CS 4267, CS 4365, CS 4732, ECON 2100, ENGL 2121, ENGL 2122, ENGL 2300, FL 1002, JPN 1002, PHIL 2200 |
+| 2019-2020 | 104 of 118 | AADS 1102, COM 1100, CS 3305L, CS 3503L, CS 4242, CS 4267, CS 4732, ECON 2100, ENGL 2121, ENGL 2122, ENGL 2300, FL 1002, JPN 1002, PHIL 2200 |
+| 2020-2021 | 104 of 119 | AADS 1102, COM 1100, CS 3642, CS 4267, CS 4277, CS 4732, CS 4742, ENGL 2121, ENGL 2122, ENGL 2300, FL 1002, JPN 1002, MATH 2332, PERS 2700, PHIL 2200 |
+| 2021-2022 | 101 of 112 | AADS 1102, COM 1100, CS 3642, CS 4267, CS 4277, CS 4732, CS 4742, ENGL 2300, FL 1002, JPN 1002, PERS 2700 |
+| 2022-2023 | 103 of 112 | AADS 1102, CS 3642, CS 4267, CS 4277, CS 4732, CS 4742, ENGL 2300, FL 1002, PERS 2700 |
+| 2023-2024 | 106 of 113 | CS 3642, CS 4267, CS 4277, CS 4732, CS 4742, FL 1002, PERS 2700 |
+| 2024-2025 | 121 of 126 | CS 3642, CS 4267, CS 4277, CS 4732, CS 4742 |
+| 2025-2026 | 138 of 144 | CS 3642, CS 4267, CS 4277, CS 4732, CS 4742, SCI 1101 |
+| 2026-2027 | 158 of 158 | None |
+
+## Course rules
 
 | Course | Hours | Coverage | Enrollment conditions | Evidence |
 |---|---:|---|---|---|
@@ -36,6 +56,11 @@ The [enrollment suite](../tests/test_enrollment.py) checks timing and grades. [C
 | BIOL 1108L | 1 | current | BIOL 1108 (C or better) before or with this course | [BIOL 1108L / PDF p. 748](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=748) · 2026-12-18 |
 | BIOL 2251 | 3 | current | (CHEM 1151 (C or better) before this course and CHEM 1151L (C or better) before this course) or (CHEM 1211 (C or better) before this course and CHEM 1211L (C or better) before this course) or (PHYS 1111 (C or better) before this course and PHYS 1111L (C or better) before this course) or (BIOL 1107 (C or better) before this course and BIOL 1107L (C or better) before this course) or (BIOL 1108 (C or better) before this course and BIOL 1108L (C or better) before this course) | [BIOL 2251 / PDF p. 749](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=749) · 2026-12-18 |
 | BLCK 1102 | 3 | current | No listed course prerequisites | [BLCK 1102 / PDF p. 771](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=771) · 2026-12-18 |
+| BUSA 1000 | 2 | current | No listed course prerequisites | [BUSA 1000 / PDF p. 778](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=778) · 2026-12-18 |
+| CGDD 2014 | 1 | current | CSE 1322 (C or better) before or with this course | [CGDD 2014 / PDF p. 790](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=790) · 2026-12-18 |
+| CGDD 3103 | 3 | current | CGDD 2014 (C or better) before this course | [CGDD 3103 / PDF p. 791](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=791) · 2026-12-18 |
+| CGDD 4003 | 3 | current | CGDD 3103 (C or better) before this course | [CGDD 4003 / PDF p. 791](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=791) · 2026-12-18 |
+| CGDD 4203 | 3 | current | CGDD 4003 (C or better) before this course | [CGDD 4203 / PDF p. 792](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=792) · 2026-12-18 |
 | CHEM 1151 | 3 | current | No listed course prerequisites | [CHEM 1151 / PDF p. 795](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=795) · 2026-12-18 |
 | CHEM 1151L | 1 | current | CHEM 1151 (C or better) before or with this course | [CHEM 1151L / PDF p. 796](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=796) · 2026-12-18 |
 | CHEM 1152 | 3 | current | CHEM 1151 (C or better) before this course | [CHEM 1152 / PDF p. 796](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=796) · 2026-12-18 |
@@ -51,6 +76,7 @@ The [enrollment suite](../tests/test_enrollment.py) checks timing and grades. [C
 | CPE 2200 | 3 | current | ENGR 1000 (C or better) before this course and EE 2501 (C or better) before this course | [CPE 2200 / PDF p. 838](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=838) · 2026-12-18 |
 | CPE 3000 | 4 | current | MATH 1190 (C or better) before this course and CPE 2200 (C or better) before this course and (CSE 1321 (C or better) before this course and CSE 1321L (C or better) before this course) and Engineering standing required | [CPE 3000 / PDF p. 838](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=838) · 2026-12-18 |
 | CRJU 1101 | 3 | current | No listed course prerequisites | [CRJU 1101 / PDF p. 844](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=844) · 2026-12-18 |
+| CS 2290 | 3 | current | Document instructor, major area committee and department chair approval for this topic | [CS 2290 / PDF p. 850](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=850) · 2026-12-18 |
 | CS 3305 | 3 | current | (MATH 2345 (C or better) before this course or CSE 2300 (C or better) before this course) and ((CSE 1322 (C or better) before this course and CSE 1322L (C or better) before this course) or MTRE 2710 (B or better) before this course or CPE 3000 (B or better) before this course) | [CS 3305 / course detail](https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135898) · 2026-12-17 |
 | CS 3410 | 3 | current | CSE 1322 (C or better) before this course and CSE 1322L (C or better) before this course | [CS 3410 / course detail](https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135783) · 2026-12-17 |
 | CS 3502 | 3 | current | CS 3305 (C or better) before this course and CS 3503 (C or better) before this course | [CS 3502 / course detail](https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135969) · 2026-12-17 |
@@ -87,6 +113,8 @@ The [enrollment suite](../tests/test_enrollment.py) checks timing and grades. [C
 | CS 4732 | 3 | prior edition | CS 3642 (C or better) before this course. This CS code does not appear in the current catalog. Check the active AI code, its prerequisites and separate degree approval with CCSE. | [CS 4732 / course description](https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128493) · 2026-12-18 |
 | CS 4742 | 3 | prior edition | CS 3642 (C or better) before this course. This CS code does not appear in the current catalog. Check the active AI code, its prerequisites and separate degree approval with CCSE. | [CS 4742 / course description](https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128961) · 2026-12-18 |
 | CS 4850 | 3 | current | CS 3502 (C or better) before this course and SWE 3313 (C or better) before this course | [CS 4850 / course detail](https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=134566) · 2026-12-17 |
+| CSE 1101 | 2 | current | No listed course prerequisites. The companion CSE 1101L lab is optional and can be taken separately. | [CSE 1101 / PDF p. 861](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=861) · 2026-12-18 |
+| CSE 1101L | 1 | current | No listed course prerequisites. This lab can be taken independently of CSE 1101. | [CSE 1101L / PDF p. 862](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=862) · 2026-12-18 |
 | CSE 1300 | 3 | current | No listed course prerequisites | [CSE 1300 / PDF p. 862](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=862) · 2026-12-18 |
 | CSE 1321 | 3 | current | CSE 1321L (C or better) before or with this course | [CSE 1321 / course detail](https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=136675) · 2026-12-17 |
 | CSE 1321L | 1 | current | CSE 1321 (C or better) before or with this course | [CSE 1321L / course detail](https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=136668) · 2026-12-17 |
@@ -114,8 +142,12 @@ The [enrollment suite](../tests/test_enrollment.py) checks timing and grades. [C
 | ENGL 1101 | 3 | current | No listed course prerequisites | [ENGL 1101 / PDF p. 968](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=968) · 2026-12-18 |
 | ENGL 1102 | 3 | current | ENGL 1101 (C or better) before this course | [ENGL 1102 / PDF p. 969](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=969) · 2026-12-18 |
 | ENGL 2110 | 3 | current | ENGL 1101 (C or better) before this course | [ENGL 2110 / PDF p. 969](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=969) · 2026-12-18 |
+| ENGL 2111 | 3 | current | ENGL 1102 (C or better) before this course. Offered through eCore. Confirm separate registration steps and dates. | [ENGL 2111 / PDF p. 969](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=969) · 2026-12-18 |
+| ENGL 2112 | 3 | current | ENGL 1102 (C or better) before this course. Offered through eCore. Confirm separate registration steps and dates. | [ENGL 2112 / PDF p. 970](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=970) · 2026-12-18 |
 | ENGL 2120 | 3 | current | ENGL 1101 (C or better) before this course | [ENGL 2120 / PDF p. 970](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=970) · 2026-12-18 |
 | ENGL 2130 | 3 | current | ENGL 1101 (C or better) before this course | [ENGL 2130 / PDF p. 970](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=970) · 2026-12-18 |
+| ENGL 2131 | 3 | current | ENGL 1102 (C or better) before this course. Offered through eCore. Confirm separate registration steps and dates. | [ENGL 2131 / PDF p. 971](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=971) · 2026-12-18 |
+| ENGL 2132 | 3 | current | ENGL 1102 (C or better) before this course. Offered through eCore. Confirm separate registration steps and dates. | [ENGL 2132 / PDF p. 971](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=971) · 2026-12-18 |
 | ENGL 2140 | 3 | current | ENGL 1101 (C or better) before this course | [ENGL 2140 / PDF p. 971](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=971) · 2026-12-18 |
 | ENGR 1000 | 1 | current | No listed course prerequisites | [ENGR 1000 / PDF p. 985](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=985) · 2026-12-18 |
 | ES 2300 | 2 | current | Document an eligible major, minor or interest in exercise science, public health education, biomedical engineering or integrated health science and (BIOL 2251 (C or better) before or with this course or HPAL 2250 (C or better) before or with this course) | [ES 2300 / PDF p. 1009](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=1009) · 2026-12-18 |
@@ -175,6 +207,9 @@ The [enrollment suite](../tests/test_enrollment.py) checks timing and grades. [C
 | MATH 2306 | 3 | current | MATH 2202 (C or better) before this course | [MATH 2306 / PDF p. 1263](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=1263) · 2026-12-18 |
 | MATH 2345 | 3 | current | MATH 1113 (C or better) before this course or MATH 1190 (C or better) before this course or MATH 1179 (C or better) before this course | [MATH 2345 / course detail](https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135840) · 2026-12-17 |
 | MATH 3260 | 3 | current | MATH 1190 (C or better) before this course or (MATH 1179 (C or better) before this course and MATH 1189 (C or better) before this course) | [MATH 3260 / course detail](https://catalog.kennesaw.edu/preview_course.php?catoid=84&coid=135065) · 2026-12-17 |
+| MATH 3261 | 3 | current | MATH 3260 (C or better) before this course and CSE 1321 (C or better) before this course and CSE 1321L (C or better) before this course | [MATH 3261 / PDF p. 1265](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=1265) · 2026-12-18 |
+| MATH 3272 | 3 | current | MATH 3260 (C or better) before this course | [MATH 3272 / PDF p. 1265](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=1265) · 2026-12-18 |
+| MATH 3332 | 3 | current | MATH 2203 (C or better) before this course | [MATH 3332 / PDF p. 1266](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=1266) · 2026-12-18 |
 | MTRE 2710 | 2 | current | (CSE 1321 (C or better) before this course and CSE 1321L (C or better) before this course) and (MATH 1111 (C or better) before this course or MATH 1113 (C or better) before this course or MATH 1190 (C or better) before this course or MATH 2202 (C or better) before this course or Document placement into MATH 1113 or higher) | [MTRE 2710 / PDF p. 1328](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=1328) · 2026-12-18 |
 | MUSI 1107 | 3 | current | No listed course prerequisites | [MUSI 1107 / PDF p. 1359](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=1359) · 2026-12-18 |
 | MUSI 1110 | 2 | current | MUTC 2100 (C or better) before this course. Requires a laboratory component. Confirm the schedule includes it. | [MUSI 1110 / PDF p. 1360](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=1360) · 2026-12-18 |

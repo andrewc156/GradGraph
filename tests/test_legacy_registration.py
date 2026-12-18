@@ -1,0 +1,105 @@
+"""Historical requirements still use current enrollment rules when a code survives."""
+
+import pytest
+
+from fixtures.transcripts import passing_record
+from packages.planner.catalog import CURRENT, YEARS, catalog
+from packages.planner.directory import course_directory
+from packages.planner.enrollment import enrollment_check, rulebook
+from packages.planner.plan_check import check_plan
+from packages.planner.records import Approval, Attempt
+from packages.planner.scenario import PlanRequest
+from packages.planner.solve import solve_plan
+
+
+def prior(code, credits=3, grade="C", term="Fall 2026"):
+    return Attempt(id=code.replace(" ", ""), course=code, term=term, grade=grade, credits=credits)
+
+
+@pytest.mark.parametrize("year", YEARS)
+def test_all_degree_choices_still_printed_in_the_current_book_have_checked_rules(year):
+    directory = course_directory(CURRENT)
+    active = set(catalog(year).courses) & directory.entries.keys()
+    book = rulebook()
+    assert not active - book.courses.keys()
+    for code in active:
+        rule = book.courses[code]
+        assert rule.coverage == "current"
+        assert sorted({rule.credits, *rule.variable}) == directory.entries[code].hours
+        assert rule.title == directory.entries[code].title
+
+
+@pytest.mark.parametrize(
+    "course,inputs,page",
+    [
+        ("ENGL 2111", ["ENGL 1102"], 969),
+        ("ENGL 2112", ["ENGL 1102"], 970),
+        ("ENGL 2131", ["ENGL 1102"], 971),
+        ("ENGL 2132", ["ENGL 1102"], 971),
+        ("MATH 3261", ["MATH 3260", "CSE 1321", "CSE 1321L"], 1265),
+        ("MATH 3272", ["MATH 3260"], 1265),
+        ("MATH 3332", ["MATH 2203"], 1266),
+        ("CGDD 3103", ["CGDD 2014"], 791),
+        ("CGDD 4003", ["CGDD 3103"], 791),
+        ("CGDD 4203", ["CGDD 4003"], 792),
+    ],
+)
+def test_old_options_have_current_grade_evidence_and_strict_order(course, inputs, page):
+    rows = [
+        prior(c, 1 if c in ("CSE 1321L", "CGDD 2014") else 4 if c == "MATH 2203" else 3)
+        for c in inputs
+    ]
+    proof = enrollment_check(course, "Spring 2027", rows, [])
+    assert proof.qualified, proof.notes
+    assert proof.source.edition == CURRENT and proof.source.url.endswith(f"#page={page}")
+    assert proof.used == inputs
+    if course.startswith("ENGL"):
+        assert "eCore" in " ".join(proof.notes)
+    for r in rows:
+        r.grade = "D"
+        assert not enrollment_check(course, "Spring 2027", rows, []).qualified
+        r.grade, r.term = "C", "Spring 2027"
+        assert not enrollment_check(course, "Spring 2027", rows, []).qualified
+        r.term = "Fall 2026"
+
+
+def test_archived_game_elective_uses_an_actual_four_term_path():
+    concurrent = prior("CSE 1322", term="Spring 2027")
+    start = enrollment_check("CGDD 2014", "Spring 2027", [concurrent], [])
+    assert start.qualified and start.matches[0].timing == "prior_or_same"
+    assert not enrollment_check("CGDD 2014", "Fall 2026", [concurrent], []).qualified
+    record = passing_record("2019-2020")
+    record.attempts = [r for r in record.attempts if r.course != "CS 4412"]
+    req = PlanRequest(
+        record=record,
+        settings={"start": "Fall 2030", "terms": 4, "requested": ["CGDD 4203"]},
+    )
+    solved = solve_plan(req, repairs=False)
+    assert solved.validated, (solved.status, solved.limits)
+    assert [(p.attempt.course, p.attempt.credits) for p in solved.assignments] == [
+        ("CGDD 2014", 1),
+        ("CGDD 3103", 3),
+        ("CGDD 4003", 3),
+        ("CGDD 4203", 3),
+    ]
+    assert solved.assignments[-1].requirements == ["electives.general"]
+    assert not check_plan(req, solved.model_dump(mode="json"))
+    req.settings.terms = 3
+    assert not solve_plan(req, repairs=False).validated
+
+
+def test_special_topics_and_independent_introductory_lab_use_different_evidence():
+    for code, credits in [("BUSA 1000", 2), ("CSE 1101", 2), ("CSE 1101L", 1)]:
+        entry = rulebook().courses[code]
+        assert entry.credits == credits and enrollment_check(code, "Spring 2027", [], []).qualified
+    decision = Approval(
+        kind="permission",
+        status="documented",
+        courses=["CS 2290"],
+        topic="An approved topic",
+        evidence="Synthetic instructor, committee and chair decision",
+    )
+    assert not enrollment_check("CS 2290", "Spring 2027", [], [decision], topic="Other").qualified
+    assert enrollment_check(
+        "CS 2290", "Spring 2027", [], [decision], topic=decision.topic
+    ).qualified

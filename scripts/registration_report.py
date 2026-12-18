@@ -3,11 +3,47 @@
 import argparse
 from collections import Counter
 
-from packages.planner.catalog import CURRENT, ROOT, catalog, policy_sources
+from packages.planner.catalog import CURRENT, ROOT, YEARS, catalog, policy_sources
+from packages.planner.directory import load_directory
 from packages.planner.enrollment import rulebook, strict_cycles
 from packages.planner.records import REPEATS
 
 OUTPUT = ROOT / "docs" / "registration.md"
+
+
+def degree_options(book) -> list[str]:
+    directory = load_directory(CURRENT).entries
+    reviewed = {code for code, entry in book.courses.items() if entry.coverage == "current"}
+    missing = {
+        leaf.course
+        for entry in book.courses.values()
+        for leaf in entry.rule.leaves()
+        if leaf.course and leaf.course not in book.courses
+    }
+    if missing:
+        raise ValueError(f"Missing prerequisite details for {sorted(missing)}")
+    lines = [
+        "## Registration coverage by degree year",
+        "",
+        (
+            "Each row compares the exact codes in that degree and core with the current course directory. "
+            "A current entry supplies registration rules. It does not certify a replacement, an offering or a seat. "
+            "Confirm the courses in the last column before relying on them. See the [cross-year checks](../tests/test_legacy_registration.py)."
+        ),
+        "",
+        "| Degree year | Current entries | Only an older entry or no current match |",
+        "|---|---:|---|",
+    ]
+    for year in YEARS:
+        if year > CURRENT:
+            continue
+        named = set(catalog(year).courses)
+        active = named & directory.keys()
+        if missing := active - reviewed:
+            raise ValueError(f"{year} lacks current enrollment conditions for {sorted(missing)}")
+        unavailable = ", ".join(sorted(named - active)) or "None"
+        lines.append(f"| {year} | {len(active)} of {len(named)} | {unavailable} |")
+    return [*lines, "", "## Course rules", ""]
 
 
 def report() -> str:
@@ -68,6 +104,7 @@ def report() -> str:
             "The [integrated plan suite](../tests/test_degree_plan.py) replays eligibility and actual credit use."
         ),
         "",
+        *degree_options(book),
         "| Course | Hours | Coverage | Enrollment conditions | Evidence |",
         "|---|---:|---|---|---|",
     ]

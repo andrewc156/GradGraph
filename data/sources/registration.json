@@ -1146,6 +1146,71 @@
       "source_id": "catalog26",
       "locator": "BLCK 1102 / PDF p. 771"
     },
+    "BUSA 1000": {
+      "code": "BUSA 1000",
+      "id": "registration.2026-27.BUSA1000",
+      "title": "Introduction to Business",
+      "credits": 2,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "BUSA 1000 / PDF p. 778"
+    },
+    "CGDD 2014": {
+      "code": "CGDD 2014",
+      "id": "registration.2026-27.CGDD2014",
+      "title": "Fundamentals of Digital Game Development",
+      "credits": 1,
+      "rule": {
+        "operator": "prior_or_same",
+        "course": "CSE 1322"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CGDD 2014 / PDF p. 790"
+    },
+    "CGDD 3103": {
+      "code": "CGDD 3103",
+      "id": "registration.2026-27.CGDD3103",
+      "title": "Application Extension and Scripting",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "CGDD 2014"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CGDD 3103 / PDF p. 791"
+    },
+    "CGDD 4003": {
+      "code": "CGDD 4003",
+      "id": "registration.2026-27.CGDD4003",
+      "title": "Digital Media and Interaction",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "CGDD 3103"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CGDD 4003 / PDF p. 791"
+    },
+    "CGDD 4203": {
+      "code": "CGDD 4203",
+      "id": "registration.2026-27.CGDD4203",
+      "title": "Introduction to Mobile and Immersive Gaming",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "CGDD 4003"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CGDD 4203 / PDF p. 792"
+    },
     "CHEM 1151": {
       "code": "CHEM 1151",
       "id": "registration.2026-27.CHEM1151",
@@ -1499,6 +1564,21 @@
       "coverage": "current",
       "source_id": "catalog26",
       "locator": "CRJU 1101 / PDF p. 844"
+    },
+    "CS 2290": {
+      "code": "CS 2290",
+      "id": "registration.2026-27.CS2290",
+      "title": "Special Topics",
+      "credits": 3,
+      "rule": {
+        "operator": "permission",
+        "note": "Document instructor, major area committee and department chair approval for this topic."
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CS 2290 / PDF p. 850",
+      "permission": true,
+      "topic_specific": true
     },
     "CS 3305": {
       "code": "CS 3305",
@@ -2377,6 +2457,34 @@
       "source_id": "current.CS4850",
       "locator": "CS 4850 / course detail"
     },
+    "CSE 1101": {
+      "code": "CSE 1101",
+      "id": "registration.2026-27.CSE1101",
+      "title": "Emerging Technology and Artificial Intelligence",
+      "credits": 2,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CSE 1101 / PDF p. 861",
+      "note": "The companion CSE 1101L lab is optional and can be taken separately."
+    },
+    "CSE 1101L": {
+      "code": "CSE 1101L",
+      "id": "registration.2026-27.CSE1101L",
+      "title": "Artificial Intelligence and Technology for Innovation Lab",
+      "credits": 1,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CSE 1101L / PDF p. 862",
+      "note": "This lab can be taken independently of CSE 1101."
+    },
     "CSE 1300": {
       "code": "CSE 1300",
       "id": "registration.2026-27.CSE1300",
@@ -3094,6 +3202,34 @@
       "source_id": "catalog26",
       "locator": "ENGL 2110 / PDF p. 969"
     },
+    "ENGL 2111": {
+      "code": "ENGL 2111",
+      "id": "registration.2026-27.ENGL2111",
+      "title": "World Literature I",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "ENGL 1102"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ENGL 2111 / PDF p. 969",
+      "note": "Offered through eCore. Confirm separate registration steps and dates."
+    },
+    "ENGL 2112": {
+      "code": "ENGL 2112",
+      "id": "registration.2026-27.ENGL2112",
+      "title": "World Literature II",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "ENGL 1102"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ENGL 2112 / PDF p. 970",
+      "note": "Offered through eCore. Confirm separate registration steps and dates."
+    },
     "ENGL 2120": {
       "code": "ENGL 2120",
       "id": "registration.2026-27.ENGL2120",
@@ -3119,6 +3255,34 @@
       "coverage": "current",
       "source_id": "catalog26",
       "locator": "ENGL 2130 / PDF p. 970"
+    },
+    "ENGL 2131": {
+      "code": "ENGL 2131",
+      "id": "registration.2026-27.ENGL2131",
+      "title": "American Literature I",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "ENGL 1102"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ENGL 2131 / PDF p. 971",
+      "note": "Offered through eCore. Confirm separate registration steps and dates."
+    },
+    "ENGL 2132": {
+      "code": "ENGL 2132",
+      "id": "registration.2026-27.ENGL2132",
+      "title": "American Literature II",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "ENGL 1102"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ENGL 2132 / PDF p. 971",
+      "note": "Offered through eCore. Confirm separate registration steps and dates."
     },
     "ENGL 2140": {
       "code": "ENGL 2140",
@@ -4186,6 +4350,58 @@
       "source_id": "current.MATH3260",
       "locator": "MATH 3260 / course detail"
     },
+    "MATH 3261": {
+      "code": "MATH 3261",
+      "id": "registration.2026-27.MATH3261",
+      "title": "Numerical Methods",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "MATH 3260"
+          },
+          {
+            "operator": "prior",
+            "course": "CSE 1321"
+          },
+          {
+            "operator": "prior",
+            "course": "CSE 1321L"
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "MATH 3261 / PDF p. 1265"
+    },
+    "MATH 3272": {
+      "code": "MATH 3272",
+      "id": "registration.2026-27.MATH3272",
+      "title": "Introduction to Linear Programming",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "MATH 3260"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "MATH 3272 / PDF p. 1265"
+    },
+    "MATH 3332": {
+      "code": "MATH 3332",
+      "id": "registration.2026-27.MATH3332",
+      "title": "Probability Theory",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "MATH 2203"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "MATH 3332 / PDF p. 1266"
+    },
     "MTRE 2710": {
       "code": "MTRE 2710",
       "id": "registration.2026-27.MTRE2710",
@@ -4900,5 +5116,5 @@
       "locator": "WLC 2209 / PDF p. 1563"
     }
   },
-  "version": "d9b979ccd2c0f8dc"
+  "version": "d00e3345066a2e4f"
 }

@@ -49,6 +49,7 @@ CLEARANCE = {
     "ARCH 1000": "ARCH Majors and Minors Only",
     "HPAL 2020": "Declared HPAL major",
     "HPAL 2250": "Any General Education D2 core curriculum course",
+    "CS 2290": "Approval of the instructor, major area committee, and department chair",
     "CS 4400": "Approval of the instructor, major area committee, and department chair",
     "CS 4491": 'A grade of "C" or better in any prerequisite course. Prerequisite course(s) vary depending upon the topic',
     "CS 4493": "Department Permission and GPA of 3.0 or higher",
