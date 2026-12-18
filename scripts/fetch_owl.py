@@ -15,7 +15,14 @@ from bs4 import BeautifulSoup
 from packages.planner.catalog import YEARS, catalog
 from packages.planner.records import normalize_course
 from packages.planner.semester import academic_terms, locator, term_for
-from scripts.owl_evidence import cases, course_detail, empty_result, missing_cases, read_detail
+from scripts.owl_evidence import (
+    cases,
+    course_detail,
+    empty_result,
+    missing_cases,
+    read_detail,
+    reference_cases,
+)
 
 INTERVAL = 0.5
 THROTTLED_INTERVAL = 2.0
@@ -189,6 +196,7 @@ def targets(part: str):
     if part == "later":
         yield from cases()
         yield from missing_cases()
+        yield from reference_cases()
 
 
 def check_cache(folder: Path, todo: list[tuple[str, str]]):

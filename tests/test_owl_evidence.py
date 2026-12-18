@@ -8,7 +8,14 @@ import pytest
 from packages.planner.enrollment import enrollment_check, rulebook
 from packages.planner.records import Approval, Attempt
 from packages.planner.semester import locator, term_for
-from scripts.owl_evidence import cases, inspect, missing_cases, verify
+from scripts.owl_evidence import (
+    cases,
+    inspect,
+    missing_cases,
+    reference_cases,
+    reference_source,
+    verify,
+)
 
 
 def html(course, formula, term="Spring Semester 2027"):
@@ -1456,3 +1463,78 @@ def test_ecore_semester_alternatives_cannot_grant_registration(course, alternati
     ]:
         with pytest.raises(ValueError):
             verify(wrong, entry, term)
+
+
+def test_referenced_courses_keep_their_dated_results_without_implying_eligibility():
+    available = {"JPN 1001", "FL 1001", "MATH 2008", "PHYS 1211K", "PHYS 2211K", "PHYS 2212K"}
+    empty = {
+        "CPE 1000",
+        "CS 2301",
+        "CS 2302",
+        "CS 3150",
+        "CS 3401",
+        "CSE 1301",
+        "CSE 1302",
+        "CSE 1311",
+        "EE 1000",
+        "IT 1323",
+        "IT 1323L",
+        "IT 1324",
+        "MTRE 1000",
+    }
+    assert set(reference_cases()) == {
+        (stamp, c) for stamp in ("202608", "202701", "202705") for c in available | empty
+    }
+    assert not set(reference_cases()) & (set(cases()) | set(missing_cases()))
+    for stamp, c in reference_cases():
+        key, url = locator(stamp, c)
+        check = enrollment_check(c, term_for(stamp), [], [])
+        assert not check.qualified and check.coverage == "unconfirmed" and not check.source
+        (source,) = check.supplemental
+        assert source.source_id == key and source.url == url
+        assert source.review_state == ("partial" if c in available else "unavailable")
+        assert source.finding in check.notes
+        assert source.effective_from == source.effective_until == term_for(stamp)
+        if c == "MATH 2008":
+            assert "exclude the BSCS alone" in source.finding
+        for other in ("Spring 2026", "Fall 2027"):
+            assert not enrollment_check(c, other, [], []).supplemental
+
+
+def test_unapproved_historical_programming_pair_shows_only_relevant_lookups():
+    rows = [prior("IT 1323"), prior("IT 1323L")]
+
+    def lookups(attempts):
+        result = enrollment_check("SWE 3313", "Spring 2027", attempts, [])
+        return result.qualified, {
+            s.source_id for s in result.supplemental if s.source_id.startswith("owl.")
+        }
+
+    target = {"owl.202701.SWE3313"}
+    assert lookups(rows[:1]) == (False, target)
+    assert lookups(rows) == (False, target | {"owl.202701.IT1323", "owl.202701.IT1323L"})
+    assert lookups([*rows, prior("CSE 1322"), prior("CSE 1322L")]) == (True, target)
+
+
+def test_changed_reference_title_or_hours_cannot_keep_the_same_review(tmp_path):
+    key, url = locator("202701", "JPN 1001")
+    file = tmp_path / (key.replace(".", "-") + ".html")
+
+    def check(body):
+        file.write_bytes(body)
+        file.with_suffix(".meta").write_text(
+            json.dumps(
+                {
+                    "retrieved_at": "2026-12-18T01:45:22+00:00",
+                    "url": url,
+                    "content_hash": hashlib.sha256(body).hexdigest(),
+                }
+            )
+        )
+        return reference_source(tmp_path, "202701", "JPN 1001")
+
+    good = html("JPN 1001", "").replace(b"Example", b"Introduction to Japanese I")
+    assert check(good).review_state == "partial"
+    for bad in (good.replace(b"Japanese I", b"Japanese II"), good.replace(b"3.000", b"2.000")):
+        with pytest.raises(ValueError, match="title and hours"):
+            check(bad)

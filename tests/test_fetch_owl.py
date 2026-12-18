@@ -186,7 +186,8 @@ def test_absolute_retry_deadline_uses_the_server_clock_if_behind():
 def test_the_two_queues_cover_every_edition_semester_and_registration_control():
     fall = set(owl.targets("fall"))
     later = set(owl.targets("later"))
-    assert set(owl.cases()) | set(owl.missing_cases()) <= later
+    assert set(owl.cases()) | set(owl.missing_cases()) | set(owl.reference_cases()) <= later
+    assert len(fall | later) == 4338
     for year in owl.YEARS:
         first, spring, summer = owl.academic_terms(year)
         for code in owl.catalog(year).courses:

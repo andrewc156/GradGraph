@@ -543,6 +543,7 @@ def enrollment_check(
             source=source,
         )
     if entry is None or historical:
+        listing = None if historical else rulebook().semester_source(course, term)
         return Evidence(
             rule_id="unconfirmed",
             course=course,
@@ -556,8 +557,9 @@ def enrollment_check(
                 else "Confirm the current course and eligibility with KSU."
             ],
             used=[],
-            notes=[],
+            notes=[listing.finding] if listing else [],
             source=None,
+            supplemental=[listing] if listing else [],
         )
     before = [r for r in rows if r.earned and term_number(r.term) < when]
     same = [
@@ -805,16 +807,27 @@ def enrollment_check(
             for node in entry.rule.leaves()
             if node.operator in {"prior_or_same", "same_term"}
         }
+        available = eligible_codes(before, review.additional_grade) | {
+            r.course for r in same if r.course in concurrent
+        }
         unresolved = (
             proof.unmet
             and (not (required - {entry.semester_corequisite}) or not entry.permission)
-            and review.semester_only(
-                eligible_codes(before, review.additional_grade)
-                | {r.course for r in same if r.course in concurrent}
-            )
+            and review.semester_only(available)
         )
         if not review.semester_only(actual) and (review.catalog_only(required) or unresolved):
             notes.append(review.question)
+            if unresolved:
+                referenced = {
+                    code
+                    for route in review.additional
+                    if set(route) <= available
+                    for code in route
+                    if code not in book.courses
+                }
+                for code in sorted(referenced):
+                    if detail := book.semester_source(code, term):
+                        supplemental.append(detail)
     if course.split()[0] in CCSE:
         bypass = False
         if (

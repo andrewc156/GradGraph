@@ -11,7 +11,7 @@ from packages.planner.enrollment import rulebook, strict_cycles
 from packages.planner.records import DEPARTMENT_GPA, REPEATS
 from packages.planner.semester import locator, term_for
 from scripts.course_directory import archive
-from scripts.owl_evidence import cases, missing_cases
+from scripts.owl_evidence import REFERENCE_HOURS, cases, missing_cases, reference_cases
 
 OUTPUT = ROOT / "docs" / "registration.md"
 REPEAT_LINKS = DATA / "repeat_links.json"
@@ -215,6 +215,47 @@ def semester_review(book):
             f"| {course} | " + " | ".join(links.get(term, "—") for term in terms) + " |"
             for course, links in sorted(by_course.items())
         ),
+        "",
+    ]
+
+
+def reference_review(book) -> list[str]:
+    """Dated course details do not establish eligibility or an equivalence."""
+    records = {}
+    for stamp, course in reference_cases():
+        term = term_for(stamp)
+        evidence = book.semester_source(course, term)
+        key, url = locator(stamp, course)
+        label = "No listing"
+        state = "unavailable"
+        if course in REFERENCE_HOURS:
+            label = f"{REFERENCE_HOURS[course][1]} hours"
+            state = "partial"
+        if (
+            course in book.courses
+            or not evidence
+            or evidence.source_id != key
+            or evidence.url != url
+            or evidence.review_state != state
+            or not evidence.retrieved_at
+            or not evidence.content_hash
+        ):
+            raise ValueError(f"Review the dated lookup for {course} in {term}")
+        records.setdefault(course, []).append(f"[{label}]({url})")
+    return [
+        "### Additional course references",
+        "",
+        (
+            "Some registration pages refer to a course code with no confirmed enrollment rule here. "
+            "These individual lookups check the code, semester and hours where available. "
+            "MATH 2008 is a separate elective check. Its listing limits fields of study. "
+            "A listed number of hours cannot establish eligibility, equivalence or a scheduled section. "
+            "A blank response cannot invalidate prior credit."
+        ),
+        "",
+        "| Course | Fall 2026 | Spring 2027 | Summer 2027 |",
+        "|---|---|---|---|",
+        *[f"| {code} | " + " | ".join(rows) + " |" for code, rows in sorted(records.items())],
         "",
     ]
 
@@ -443,6 +484,7 @@ def report() -> str:
         ),
         "",
         *semester_review(book),
+        *reference_review(book),
         *degree_options(book),
         "| Course | Hours | Coverage | Enrollment conditions | Evidence |",
         "|---|---:|---|---|---|",

@@ -292,6 +292,39 @@ NAME = re.compile(
 )
 
 
+# Lookups for course codes mentioned in additional registration routes and an
+# education elective. None has a verified rule in the planner's enrollment book.
+REFERENCE_HOURS = {
+    "FL 1001": ("Introduction to FL I", 3),
+    "JPN 1001": ("Introduction to Japanese I", 3),
+    "MATH 2008": ("Found'tns Number & Oper's", 3),
+    "PHYS 1211K": ("Physics I and Lab", 4),
+    "PHYS 2211K": ("Principles of Physics Lab I", 4),
+    "PHYS 2212K": ("Principles of Physics & Lab II", 4),
+}
+REFERENCE_BLANKS = {
+    "CPE 1000",
+    "CS 2301",
+    "CS 2302",
+    "CS 3150",
+    "CS 3401",
+    "CSE 1301",
+    "CSE 1302",
+    "CSE 1311",
+    "EE 1000",
+    "IT 1323",
+    "IT 1323L",
+    "IT 1324",
+    "MTRE 1000",
+}
+
+
+def reference_cases():
+    for code in ("202608", "202701", "202705"):
+        for course in sorted(REFERENCE_HOURS.keys() | REFERENCE_BLANKS):
+            yield code, course
+
+
 def cases():
     for code in CODES:
         for course in sorted(CURRENT_CASES if code >= "202608" else PROGRAMMING):
@@ -653,6 +686,48 @@ def read_detail(folder: Path, code: str, course: str) -> tuple[bytes, str, str]:
     return raw, meta["retrieved_at"], digest
 
 
+def reference_source(folder: Path, code: str, course: str) -> Source:
+    """Check a reference independently of the rule in which its code appears."""
+    if (code, course) not in reference_cases():
+        raise ValueError("Unknown semester reference")
+    key, url = locator(code, course)
+    term = term_for(code)
+    raw, stamp, digest = read_detail(folder, code, course)
+    if course in REFERENCE_BLANKS:
+        if not empty_result(raw, term):
+            raise ValueError(f"Review a new listing for {course} in {term}")
+        finding = f"Owl Express returned no detail for {course} in {term}. This does not determine how prior credit can be used."
+    else:
+        title, hours, body = course_detail(raw, course, term)
+        label, expected = REFERENCE_HOURS[course]
+        if title != label or hours != [expected]:
+            raise ValueError(f"Review the title and hours for {course} in {term}")
+        finding = f"Owl Express lists {course} for {expected} hours in {term}. "
+        if course == "MATH 2008":
+            fields = (
+                "Must be enrolled in one of the following Fields of Study (Major, Minor, or Concentration): "
+                "Early Birth-Kndergdn Interest Early Childhood Birth to Kinde Early Childhood Educ-Interest "
+                "Early Childhood Education Elementary Education Elementary Education-Interest"
+            )
+            if not body.partition("Prerequisites:")[0].rstrip().endswith(fields):
+                raise ValueError("Review the education program restriction for MATH 2008")
+            finding += "The listed fields of study exclude the BSCS alone. "
+        finding += "Confirm registration conditions and any proposed equivalence with KSU."
+    return Source(
+        source_id=key,
+        url=url,
+        edition="2026-2027",
+        locator=f"Owl Express · {course} · {term} course detail",
+        retrieved_at=stamp,
+        content_hash=digest,
+        effective_from=term,
+        effective_until=term,
+        review_state="unavailable" if course in REFERENCE_BLANKS else "partial",
+        format="HTML",
+        finding=finding,
+    )
+
+
 def inspect(folder: Path, code: str, entry: Registration) -> tuple[Source, int]:
     key, url = locator(code, entry.code)
     term = term_for(code)
@@ -824,13 +899,24 @@ def main():
                 raise ValueError(f"Review the new candidate for {course} in {term_for(code)}")
             sources[source.source_id] = source.model_dump(mode="json")
             routes += n
+        absent = sum(item["review_state"] == "unavailable" for item in sources.values())
+        listed = len(sources) - absent
+        for code, course in reference_cases():
+            source = reference_source(args.folder, code, course)
+            if course in book.courses or source.source_id in sources:
+                raise ValueError(f"Move {course} to the enrollment checks")
+            if not args.candidate and book.sources.get(source.source_id) != source:
+                raise ValueError(f"Review the semester reference for {course} in {term_for(code)}")
+            sources[source.source_id] = source.model_dump(mode="json")
         if args.candidate:
             with args.candidate.open("x", encoding="utf-8") as dest:
                 json.dump(sources, dest, ensure_ascii=False, indent=2)
                 dest.write("\n")
-        absent = sum(item["review_state"] == "unavailable" for item in sources.values())
         print(
-            f"{len(sources) - absent} semester entries checked, {routes} graded course groups, {absent} blank listings"
+            f"{listed} semester entries checked, {routes} graded course groups, {absent} blank listings"
+        )
+        print(
+            f"{len(sources) - listed - absent} additional lookups checked without inferring eligibility."
         )
     except (OSError, ValueError, KeyError, TypeError) as exc:
         parser.error(str(exc))
