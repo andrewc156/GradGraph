@@ -7,6 +7,7 @@ from packages.planner.catalog import CURRENT, ROOT, YEARS, catalog, policy_sourc
 from packages.planner.directory import load_directory
 from packages.planner.enrollment import rulebook, strict_cycles
 from packages.planner.records import DEPARTMENT_GPA, REPEATS
+from scripts.course_directory import archive
 
 OUTPUT = ROOT / "docs" / "registration.md"
 
@@ -169,23 +170,33 @@ def report() -> str:
             "",
             "## Separate credit for distinct topics",
             "",
-            "The [term-specific evidence](../data/sources/repeatability.json) requires a documented, entirely different topic for every attempt. An approved third enrollment does not grant duplicate credit. Unlisted courses retain a single credit identity. Confirm unlisted exceptions with KSU.",
+            (
+                "This [reviewed subset](../data/sources/repeatability.json) covers uncapped credit for "
+                "different course content. Record the topic and supporting evidence on every attempt. "
+                "Repeating the same topic retains one credit identity. Separate rules govern permission to "
+                "enroll. Confirm capped repeats, additional approvals and unlisted cases with KSU."
+            ),
             "",
-            "| Attempt year | Credit policy in that edition |",
-            "|---|---|",
+            (
+                "Use the year of the attempt. [Replay the source checks](import.md#verify-distinct-topic-credit) or "
+                "inspect the [grade and credit examples](../tests/test_topic_credit.py)."
+            ),
+            "",
+            "| Attempt year | Course and rule location | Hours | Evidence needed |",
+            "|---|---|---|---|",
         ]
     )
     for year, policies in sorted(REPEATS.items()):
-        references = {
-            s.source_id: s
-            for s in [*catalog(year).sources, *book.sources.values()]
-            if s.edition == year
-        }
-        links = [
-            f"[{entry.locator}]({references[entry.source_id].located(entry.locator).url})"
-            for entry in policies.values()
-        ]
-        lines.append(f"| {year} | {' · '.join(links)} |")
+        references = {s.source_id: s for s in catalog(year).sources}
+        if pdf := archive(year):
+            references[pdf.source_id] = pdf
+        for code, entry in sorted(policies.items()):
+            source = references[entry.source_id]
+            if source.review_state != "checked" or source.edition != year:
+                raise ValueError(f"Review the repeat credit source for {code} in {year}")
+            url = source.located(entry.locator).url
+            amounts = ", ".join(map(str, entry.hours))
+            lines.append(f"| {year} | [{entry.locator}]({url}) | {amounts} | {entry.condition} |")
     return "\n".join(lines) + "\n"
 
 

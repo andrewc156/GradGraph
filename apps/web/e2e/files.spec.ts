@@ -144,13 +144,11 @@ test("a future degree substitution leaves an empty term and an advising question
   };
   await page.goto("/");
   await page.getByRole("button", { name: "Open plan", exact: true }).click();
-  await page
-    .getByLabel("Import plan JSON")
-    .setInputFiles({
-      name: "decision.json",
-      mimeType: "application/json",
-      buffer: Buffer.from(JSON.stringify(file)),
-    });
+  await page.getByLabel("Import plan JSON").setInputFiles({
+    name: "decision.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(file)),
+  });
   page.once("dialog", (d) => d.accept());
   await page.getByRole("button", { name: "Check and open plan" }).click();
   await expect(page.getByText("117 / 120 applied")).toBeVisible();

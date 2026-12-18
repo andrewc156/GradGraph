@@ -16,6 +16,7 @@ import {
   grades,
   normalizeCode,
   printedHours,
+  repeatPolicy,
   origins,
   statuses,
   type Attempt,
@@ -177,6 +178,16 @@ type FieldsProps = {
 
 function Fields({ row, courses, errors, update }: FieldsProps) {
   const code = normalizeCode(row.course);
+  const repeat = repeatPolicy(code, row.term);
+  const page = repeat?.locator.match(/PDF p\. (\d+)$/)?.[1];
+  const listing = courses[code];
+  const repeatUrl =
+    page &&
+    listing?.hours_year &&
+    listing.detail_url &&
+    inCatalogYear(listing, row.term)
+      ? listing.detail_url.split("#")[0] + "#page=" + page
+      : undefined;
   const suggestions = matches(row.course, courses);
   const outside =
     !courses[code] && attemptSchema.shape.course.safeParse(code).success;
@@ -361,6 +372,22 @@ function Fields({ row, courses, errors, update }: FieldsProps) {
         }
       >
         <summary>Topic, evidence and exceptions</summary>
+        {repeat && (
+          <small>
+            {repeat.condition}. Use {repeat.hours.join(" or ")}{" "}
+            {repeat.hours.length === 1 && repeat.hours[0] === 1
+              ? "credit"
+              : "credits"}{" "}
+            per attempt.{" "}
+            {repeatUrl ? (
+              <a href={repeatUrl} target="_blank" rel="noreferrer">
+                {repeat.locator}
+              </a>
+            ) : (
+              repeat.locator
+            )}
+          </small>
+        )}
         <div className="record-extra">
           <label className="stack">
             Topic

@@ -346,6 +346,34 @@ test("an exception shows its published and effective minima only in its own cata
   ).toBeVisible();
 });
 
+test("a distinct topic links to the repeat note and accepts its variable credits", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New plan" }).click();
+  await page.getByRole("button", { name: "Add course" }).click();
+  const editor = page.locator(".record-compose");
+  await editor.getByLabel("Course code or title").fill("CYBR 4490");
+  await editor.getByLabel("Term", { exact: true }).fill("Fall 2026");
+  await editor.getByLabel("Credits", { exact: true }).fill("2");
+  await editor
+    .getByRole("combobox", { name: "Grade", exact: true })
+    .selectOption("A");
+  await editor.getByText("Topic, evidence and exceptions").click();
+  await expect(
+    editor.getByRole("link", { name: /CYBR 4490 .* Repeat credit/ }),
+  ).toHaveAttribute("href", /#page=873$/);
+  await editor
+    .getByLabel("Topic", { exact: true })
+    .fill("Synthetic case study");
+  await editor
+    .getByLabel("Evidence", { exact: true })
+    .fill("Distinct content confirmed");
+  await editor.getByLabel(/Separate credit for documented/).check();
+  await page.getByRole("button", { name: "Save course", exact: true }).click();
+  await expect(page.getByText("2 / 120 applied")).toBeVisible();
+});
+
 test("search a course beyond the degree lists and correct a mismatched hour claim", async ({
   page,
 }) => {

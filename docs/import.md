@@ -105,6 +105,18 @@ An unmatched code can remain in a transcript. GradGraph shows reported earned ho
 
 The 2016–17 and 2025–26 course details use individual pages. At the time of review, the [KSU repository's undergraduate collection](https://soar.kennesaw.edu/collections/80cbb741-d359-485f-835c-c4175c489f91) listed neither full-year PDF. The former 2016–17 repository handle did not resolve to a publication. No later index fills either gap.
 
+## Verify distinct-topic credit
+
+The [topic ledger](registration.md#separate-credit-for-distinct-topics) applies to the academic year of the recorded attempt. For each attempt, check **Separate credit for documented, distinct topics**, enter the actual topic and reference the evidence for its content. A topic can grant credit only once. The identifier ignores case, whitespace differences and equivalent Unicode encodings. The recorded title stays intact. A different title alone cannot establish different course content.
+
+For a reviewed PDF with a credit index, run the following command against the original and its metadata. It verifies the edition and recorded digest before checking the repeat note in each course description.
+
+```sh
+uv run python -m scripts.topic_evidence --year 2026-2027 --pdf archive.pdf
+```
+
+To stage a review, add `--candidate review.json`. Compare every proposed change with the full course entry. Check the published hours, content condition, permission requirements, exceptions and the page containing the note. The extractor handles explicit, uncapped grants for a different topic. It cannot decide whether two syllabi differ or establish permission to register. Keep capped repeats, material restrictions and unfamiliar wording for manual review. Never grant separate credit solely from a special-topics course number. See the [boundary tests](../tests/test_topic_evidence.py).
+
 ## Check decisions with effective dates
 
 A documented degree substitution, waiver, topic decision or progression exception must apply to the selected catalog and rule at completion. Approval dates include the first and last term. A subsequent registration permission has its own scope and date. Pending and hypothetical decisions do not grant credit.

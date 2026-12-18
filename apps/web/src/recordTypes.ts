@@ -5,8 +5,15 @@ import type { Schema } from "./profile";
 
 const repeats: Record<
   string,
-  Record<string, { credits: number }>
+  Record<string, { hours: number[]; condition: string; locator: string }>
 > = repeatRules;
+
+export function repeatPolicy(course: string, term: string) {
+  const value = termSchema.safeParse(term);
+  return value.success
+    ? repeats[academicYear(value.data)]?.[course]
+    : undefined;
+}
 
 export type Courses = Record<
   string,
@@ -139,7 +146,7 @@ export const attemptSchema = z
       issue("topic", "Enter the distinct repeatable topic.");
     if (
       row.repeatable &&
-      repeats[academicYear(row.term)]?.[row.course]?.credits !== row.credits
+      !repeatPolicy(row.course, row.term)?.hours.includes(row.credits)
     )
       issue(
         "repeatable",

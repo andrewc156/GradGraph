@@ -5,6 +5,7 @@ import re
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Annotated, Literal, Self
+from unicodedata import normalize
 
 from pydantic import (
     BaseModel,
@@ -85,7 +86,9 @@ Identifier = Annotated[str, Field(pattern=r"^[a-zA-Z0-9_.:-]{1,80}$")]
 
 
 class RepeatEvidence(Model):
-    credits: int = Field(ge=1, le=18)
+    hours: list[Annotated[int, Field(ge=1, le=18, strict=True)]] = Field(
+        min_length=1, max_length=18
+    )
     source_id: Identifier
     locator: str = Field(min_length=1)
     condition: str = Field(min_length=1)
@@ -147,7 +150,7 @@ class Attempt(Model):
             return False
         year = academic_year(self.term)
         policy = REPEATS.get(f"{year}-{year + 1}", {}).get(self.course)
-        return bool(policy and policy.credits == self.credits and self.topic and self.evidence)
+        return bool(policy and self.credits in policy.hours and self.topic and self.evidence)
 
     @property
     def resident(self) -> bool:
@@ -181,7 +184,10 @@ class Attempt(Model):
 
     @property
     def key(self) -> str:
-        return f"{self.course}/{self.topic.casefold()}" if self.repeat_credit else self.course
+        if not self.repeat_credit:
+            return self.course
+        topic = normalize("NFC", " ".join(self.topic.split()).casefold())
+        return f"{self.course}/{topic}"
 
     @property
     def level(self) -> int:

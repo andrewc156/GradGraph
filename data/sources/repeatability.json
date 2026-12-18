@@ -1,176 +1,1682 @@
 {
   "2017-2018": {
+    "AADS 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2017-2018",
+      "locator": "AADS 3780 / Repeat credit / PDF p. 409",
+      "condition": "Document different content for each topic"
+    },
+    "AADS 4040": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2017-2018",
+      "locator": "AADS 4040 / Repeat credit / PDF p. 410",
+      "condition": "Document different content for each topic"
+    },
+    "AADS 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2017-2018",
+      "locator": "AADS 4490 / Repeat credit / PDF p. 410",
+      "condition": "Document different content for each topic"
+    },
     "AMST 3740": {
-      "credits": 3,
-      "source_id": "degree.2017-2018",
-      "locator": "AMST 3740 / Notes / PDF p. 411",
-      "condition": "Entirely different content from the previous offering"
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2017-2018",
+      "locator": "AMST 3740 / Repeat credit / PDF p. 411",
+      "condition": "Document entirely different content from the previous offering"
     },
     "AMST 3750": {
-      "credits": 3,
-      "source_id": "degree.2017-2018",
-      "locator": "AMST 3750 / Notes / PDF p. 411",
-      "condition": "Entirely different content from the previous offering"
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2017-2018",
+      "locator": "AMST 3750 / Repeat credit / PDF p. 411",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "AMST 3760": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2017-2018",
+      "locator": "AMST 3760 / Repeat credit / PDF p. 412",
+      "condition": "Document different content for each topic"
+    },
+    "AMST 3770": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2017-2018",
+      "locator": "AMST 3770 / Repeat credit / PDF p. 412",
+      "condition": "Document different content for each topic"
+    },
+    "AMST 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2017-2018",
+      "locator": "AMST 3780 / Repeat credit / PDF p. 412",
+      "condition": "Document different content for each topic"
     },
     "AMST 4490": {
-      "credits": 3,
-      "source_id": "degree.2017-2018",
-      "locator": "AMST 4490 / Notes / PDF p. 412",
-      "condition": "Entirely different content from the previous offering"
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2017-2018",
+      "locator": "AMST 4490 / Repeat credit / PDF p. 412",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "ARH 4000": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2017-2018",
+      "locator": "ARH 4000 / Repeat credit / PDF p. 447",
+      "condition": "Document a different topic for each offering"
+    },
+    "ASIA 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2017-2018",
+      "locator": "ASIA 3780 / Repeat credit / PDF p. 450",
+      "condition": "Document different content for each topic"
+    },
+    "CYBR 4490": {
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source_id": "courses.2017-2018",
+      "locator": "CYBR 4490 / Repeat credit / PDF p. 540",
+      "condition": "Document a different topic for each offering"
+    },
+    "DANC 3001": {
+      "hours": [
+        2
+      ],
+      "source_id": "courses.2017-2018",
+      "locator": "DANC 3001 / Repeat credit / PDF p. 543",
+      "condition": "Document different content for each topic"
+    },
+    "LALS 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2017-2018",
+      "locator": "LALS 4490 / Repeat credit / PDF p. 724",
+      "condition": "Document different content for each topic"
+    },
+    "LDRS 4490": {
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source_id": "courses.2017-2018",
+      "locator": "LDRS 4490 / Repeat credit / PDF p. 727",
+      "condition": "Document different content for each topic"
+    },
+    "PAX 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2017-2018",
+      "locator": "PAX 3780 / Repeat credit / PDF p. 792",
+      "condition": "Document different content for each topic"
+    },
+    "PAX 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2017-2018",
+      "locator": "PAX 4490 / Repeat credit / PDF p. 792",
+      "condition": "Document different content for each topic"
+    },
+    "PHIL 4450": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2017-2018",
+      "locator": "PHIL 4450 / Repeat credit / PDF p. 796",
+      "condition": "Document different content for each topic"
+    },
+    "PHIL 4460": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2017-2018",
+      "locator": "PHIL 4460 / Repeat credit / PDF p. 796",
+      "condition": "Document different content for each topic"
+    },
+    "RELS 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2017-2018",
+      "locator": "RELS 3780 / Repeat credit / PDF p. 825",
+      "condition": "Document different content for each topic"
+    },
+    "RELS 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2017-2018",
+      "locator": "RELS 4490 / Repeat credit / PDF p. 825",
+      "condition": "Document different content for each topic"
+    },
+    "TPS 3243": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2017-2018",
+      "locator": "TPS 3243 / Repeat credit / PDF p. 863",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "TPS 4323": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2017-2018",
+      "locator": "TPS 4323 / Repeat credit / PDF p. 866",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "TPS 4490": {
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source_id": "courses.2017-2018",
+      "locator": "TPS 4490 / Repeat credit / PDF p. 867",
+      "condition": "Document entirely different content from the previous offering"
     }
   },
   "2018-2019": {
+    "AADS 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2018-2019",
+      "locator": "AADS 3780 / Repeat credit / PDF p. 455",
+      "condition": "Document different content for each topic"
+    },
+    "AADS 4040": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2018-2019",
+      "locator": "AADS 4040 / Repeat credit / PDF p. 456",
+      "condition": "Document different content for each topic"
+    },
+    "AADS 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2018-2019",
+      "locator": "AADS 4490 / Repeat credit / PDF p. 456",
+      "condition": "Document different content for each topic"
+    },
     "AMST 3740": {
-      "credits": 3,
-      "source_id": "degree.2018-2019",
-      "locator": "AMST 3740 / Notes / PDF p. 457",
-      "condition": "Entirely different content from the previous offering"
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2018-2019",
+      "locator": "AMST 3740 / Repeat credit / PDF p. 457",
+      "condition": "Document entirely different content from the previous offering"
     },
     "AMST 3750": {
-      "credits": 3,
-      "source_id": "degree.2018-2019",
-      "locator": "AMST 3750 / Notes / PDF p. 457",
-      "condition": "Entirely different content from the previous offering"
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2018-2019",
+      "locator": "AMST 3750 / Repeat credit / PDF p. 457",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "AMST 3760": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2018-2019",
+      "locator": "AMST 3760 / Repeat credit / PDF p. 458",
+      "condition": "Document different content for each topic"
+    },
+    "AMST 3770": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2018-2019",
+      "locator": "AMST 3770 / Repeat credit / PDF p. 458",
+      "condition": "Document different content for each topic"
+    },
+    "AMST 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2018-2019",
+      "locator": "AMST 3780 / Repeat credit / PDF p. 458",
+      "condition": "Document different content for each topic"
     },
     "AMST 4490": {
-      "credits": 3,
-      "source_id": "degree.2018-2019",
-      "locator": "AMST 4490 / Notes / PDF p. 458",
-      "condition": "Entirely different content from the previous offering"
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2018-2019",
+      "locator": "AMST 4490 / Repeat credit / PDF p. 458",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "ARH 4000": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2018-2019",
+      "locator": "ARH 4000 / Repeat credit / PDF p. 494",
+      "condition": "Document a different topic for each offering"
+    },
+    "ASIA 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2018-2019",
+      "locator": "ASIA 3780 / Repeat credit / PDF p. 498",
+      "condition": "Document different content for each topic"
+    },
+    "CYBR 4490": {
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source_id": "courses.2018-2019",
+      "locator": "CYBR 4490 / Repeat credit / PDF p. 591",
+      "condition": "Document a different topic for each offering"
+    },
+    "DANC 3001": {
+      "hours": [
+        2
+      ],
+      "source_id": "courses.2018-2019",
+      "locator": "DANC 3001 / Repeat credit / PDF p. 594",
+      "condition": "Document different content for each topic"
+    },
+    "LALS 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2018-2019",
+      "locator": "LALS 4490 / Repeat credit / PDF p. 778",
+      "condition": "Document different content for each topic"
+    },
+    "LDRS 4490": {
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source_id": "courses.2018-2019",
+      "locator": "LDRS 4490 / Repeat credit / PDF p. 781",
+      "condition": "Document different content for each topic"
+    },
+    "PAX 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2018-2019",
+      "locator": "PAX 3780 / Repeat credit / PDF p. 851",
+      "condition": "Document different content for each topic"
+    },
+    "PAX 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2018-2019",
+      "locator": "PAX 4490 / Repeat credit / PDF p. 851",
+      "condition": "Document different content for each topic"
+    },
+    "PHIL 4450": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2018-2019",
+      "locator": "PHIL 4450 / Repeat credit / PDF p. 855",
+      "condition": "Document different content for each topic"
+    },
+    "PHIL 4460": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2018-2019",
+      "locator": "PHIL 4460 / Repeat credit / PDF p. 855",
+      "condition": "Document different content for each topic"
+    },
+    "RELS 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2018-2019",
+      "locator": "RELS 3780 / Repeat credit / PDF p. 886",
+      "condition": "Document different content for each topic"
+    },
+    "RELS 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2018-2019",
+      "locator": "RELS 4490 / Repeat credit / PDF p. 886",
+      "condition": "Document different content for each topic"
+    },
+    "TPS 3243": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2018-2019",
+      "locator": "TPS 3243 / Repeat credit / PDF p. 927",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "TPS 4323": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2018-2019",
+      "locator": "TPS 4323 / Repeat credit / PDF p. 930",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "TPS 4490": {
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source_id": "courses.2018-2019",
+      "locator": "TPS 4490 / Repeat credit / PDF p. 930",
+      "condition": "Document entirely different content from the previous offering"
     }
   },
   "2019-2020": {
+    "AADS 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2019-2020",
+      "locator": "AADS 3780 / Repeat credit / PDF p. 617",
+      "condition": "Document different content for each topic"
+    },
+    "AADS 4040": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2019-2020",
+      "locator": "AADS 4040 / Repeat credit / PDF p. 617",
+      "condition": "Document different content for each topic"
+    },
+    "AADS 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2019-2020",
+      "locator": "AADS 4490 / Repeat credit / PDF p. 618",
+      "condition": "Document different content for each topic"
+    },
     "AMST 3740": {
-      "credits": 3,
-      "source_id": "degree.2019-2020",
-      "locator": "AMST 3740 / Notes / PDF p. 620",
-      "condition": "Entirely different content from the previous offering"
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2019-2020",
+      "locator": "AMST 3740 / Repeat credit / PDF p. 620",
+      "condition": "Document entirely different content from the previous offering"
     },
     "AMST 3750": {
-      "credits": 3,
-      "source_id": "degree.2019-2020",
-      "locator": "AMST 3750 / Notes / PDF p. 620",
-      "condition": "Entirely different content from the previous offering"
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2019-2020",
+      "locator": "AMST 3750 / Repeat credit / PDF p. 620",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "AMST 3760": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2019-2020",
+      "locator": "AMST 3760 / Repeat credit / PDF p. 621",
+      "condition": "Document different content for each topic"
+    },
+    "AMST 3770": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2019-2020",
+      "locator": "AMST 3770 / Repeat credit / PDF p. 621",
+      "condition": "Document different content for each topic"
+    },
+    "AMST 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2019-2020",
+      "locator": "AMST 3780 / Repeat credit / PDF p. 621",
+      "condition": "Document different content for each topic"
     },
     "AMST 4490": {
-      "credits": 3,
-      "source_id": "degree.2019-2020",
-      "locator": "AMST 4490 / Notes / PDF p. 621",
-      "condition": "Entirely different content from the previous offering"
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2019-2020",
+      "locator": "AMST 4490 / Repeat credit / PDF p. 621",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "ARH 4000": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2019-2020",
+      "locator": "ARH 4000 / Repeat credit / PDF p. 677",
+      "condition": "Document a different topic for each offering"
+    },
+    "ASIA 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2019-2020",
+      "locator": "ASIA 3780 / Repeat credit / PDF p. 682",
+      "condition": "Document different content for each topic"
+    },
+    "CYBR 4490": {
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source_id": "courses.2019-2020",
+      "locator": "CYBR 4490 / Repeat credit / PDF p. 822",
+      "condition": "Document a different topic for each offering"
+    },
+    "DANC 3001": {
+      "hours": [
+        2
+      ],
+      "source_id": "courses.2019-2020",
+      "locator": "DANC 3001 / Repeat credit / PDF p. 827",
+      "condition": "Document different content for each topic"
+    },
+    "LALS 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2019-2020",
+      "locator": "LALS 4490 / Repeat credit / PDF p. 1097",
+      "condition": "Document different content for each topic"
+    },
+    "LDRS 4490": {
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source_id": "courses.2019-2020",
+      "locator": "LDRS 4490 / Repeat credit / PDF p. 1102",
+      "condition": "Document different content for each topic"
+    },
+    "PAX 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2019-2020",
+      "locator": "PAX 3780 / Repeat credit / PDF p. 1208",
+      "condition": "Document different content for each topic"
+    },
+    "PAX 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2019-2020",
+      "locator": "PAX 4490 / Repeat credit / PDF p. 1209",
+      "condition": "Document different content for each topic"
+    },
+    "PHIL 4450": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2019-2020",
+      "locator": "PHIL 4450 / Repeat credit / PDF p. 1214",
+      "condition": "Document different content for each topic"
+    },
+    "PHIL 4460": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2019-2020",
+      "locator": "PHIL 4460 / Repeat credit / PDF p. 1214",
+      "condition": "Document different content for each topic"
+    },
+    "RELS 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2019-2020",
+      "locator": "RELS 3780 / Repeat credit / PDF p. 1260",
+      "condition": "Document different content for each topic"
+    },
+    "RELS 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2019-2020",
+      "locator": "RELS 4490 / Repeat credit / PDF p. 1260",
+      "condition": "Document different content for each topic"
+    },
+    "TPS 3243": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2019-2020",
+      "locator": "TPS 3243 / Repeat credit / PDF p. 1322",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "TPS 4323": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2019-2020",
+      "locator": "TPS 4323 / Repeat credit / PDF p. 1327",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "TPS 4490": {
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source_id": "courses.2019-2020",
+      "locator": "TPS 4490 / Repeat credit / PDF p. 1328",
+      "condition": "Document entirely different content from the previous offering"
     }
   },
   "2020-2021": {
+    "AADS 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2020-2021",
+      "locator": "AADS 3780 / Repeat credit / PDF p. 646",
+      "condition": "Document different content for each topic"
+    },
+    "AADS 4040": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2020-2021",
+      "locator": "AADS 4040 / Repeat credit / PDF p. 646",
+      "condition": "Document different content for each topic"
+    },
+    "AADS 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2020-2021",
+      "locator": "AADS 4490 / Repeat credit / PDF p. 647",
+      "condition": "Document different content for each topic"
+    },
     "AMST 3740": {
-      "credits": 3,
-      "source_id": "degree.2020-2021",
-      "locator": "AMST 3740 / Notes / PDF p. 648",
-      "condition": "Entirely different content from the previous offering"
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2020-2021",
+      "locator": "AMST 3740 / Repeat credit / PDF p. 649",
+      "condition": "Document entirely different content from the previous offering"
     },
     "AMST 3750": {
-      "credits": 3,
-      "source_id": "degree.2020-2021",
-      "locator": "AMST 3750 / Notes / PDF p. 649",
-      "condition": "Entirely different content from the previous offering"
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2020-2021",
+      "locator": "AMST 3750 / Repeat credit / PDF p. 649",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "AMST 3760": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2020-2021",
+      "locator": "AMST 3760 / Repeat credit / PDF p. 649",
+      "condition": "Document different content for each topic"
+    },
+    "AMST 3770": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2020-2021",
+      "locator": "AMST 3770 / Repeat credit / PDF p. 650",
+      "condition": "Document different content for each topic"
+    },
+    "AMST 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2020-2021",
+      "locator": "AMST 3780 / Repeat credit / PDF p. 650",
+      "condition": "Document different content for each topic"
     },
     "AMST 4490": {
-      "credits": 3,
-      "source_id": "degree.2020-2021",
-      "locator": "AMST 4490 / Notes / PDF p. 650",
-      "condition": "Entirely different content from the previous offering"
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2020-2021",
+      "locator": "AMST 4490 / Repeat credit / PDF p. 650",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "ARH 4000": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2020-2021",
+      "locator": "ARH 4000 / Repeat credit / PDF p. 707",
+      "condition": "Document a different topic for each offering"
+    },
+    "ASIA 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2020-2021",
+      "locator": "ASIA 3780 / Repeat credit / PDF p. 711",
+      "condition": "Document different content for each topic"
+    },
+    "CYBR 4490": {
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source_id": "courses.2020-2021",
+      "locator": "CYBR 4490 / Repeat credit / PDF p. 849",
+      "condition": "Document a different topic for each offering"
+    },
+    "LALS 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2020-2021",
+      "locator": "LALS 4490 / Repeat credit / PDF p. 1148",
+      "condition": "Document different content for each topic"
+    },
+    "LDRS 4490": {
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source_id": "courses.2020-2021",
+      "locator": "LDRS 4490 / Repeat credit / PDF p. 1153",
+      "condition": "Document different content for each topic"
+    },
+    "PAX 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2020-2021",
+      "locator": "PAX 3780 / Repeat credit / PDF p. 1262",
+      "condition": "Document different content for each topic"
+    },
+    "PAX 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2020-2021",
+      "locator": "PAX 4490 / Repeat credit / PDF p. 1262",
+      "condition": "Document different content for each topic"
+    },
+    "PHIL 4450": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2020-2021",
+      "locator": "PHIL 4450 / Repeat credit / PDF p. 1268",
+      "condition": "Document different content for each topic"
+    },
+    "RELS 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2020-2021",
+      "locator": "RELS 3780 / Repeat credit / PDF p. 1313",
+      "condition": "Document different content for each topic"
+    },
+    "RELS 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2020-2021",
+      "locator": "RELS 4490 / Repeat credit / PDF p. 1314",
+      "condition": "Document different content for each topic"
+    },
+    "TPS 3243": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2020-2021",
+      "locator": "TPS 3243 / Repeat credit / PDF p. 1368",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "TPS 4323": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2020-2021",
+      "locator": "TPS 4323 / Repeat credit / PDF p. 1373",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "TPS 4490": {
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source_id": "courses.2020-2021",
+      "locator": "TPS 4490 / Repeat credit / PDF p. 1373",
+      "condition": "Document entirely different content from the previous offering"
     }
   },
   "2021-2022": {
+    "AADS 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2021-2022",
+      "locator": "AADS 3780 / Repeat credit / PDF p. 511",
+      "condition": "Document different content for each topic"
+    },
+    "AADS 4040": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2021-2022",
+      "locator": "AADS 4040 / Repeat credit / PDF p. 511",
+      "condition": "Document different content for each topic"
+    },
+    "AADS 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2021-2022",
+      "locator": "AADS 4490 / Repeat credit / PDF p. 512",
+      "condition": "Document different content for each topic"
+    },
     "AMST 3740": {
-      "credits": 3,
-      "source_id": "degree.2021-2022",
-      "locator": "AMST 3740 / Notes / PDF p. 513",
-      "condition": "Entirely different content from the previous offering"
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2021-2022",
+      "locator": "AMST 3740 / Repeat credit / PDF p. 514",
+      "condition": "Document entirely different content from the previous offering"
     },
     "AMST 3750": {
-      "credits": 3,
-      "source_id": "degree.2021-2022",
-      "locator": "AMST 3750 / Notes / PDF p. 514",
-      "condition": "Entirely different content from the previous offering"
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2021-2022",
+      "locator": "AMST 3750 / Repeat credit / PDF p. 514",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "AMST 3760": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2021-2022",
+      "locator": "AMST 3760 / Repeat credit / PDF p. 514",
+      "condition": "Document different content for each topic"
+    },
+    "AMST 3770": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2021-2022",
+      "locator": "AMST 3770 / Repeat credit / PDF p. 514",
+      "condition": "Document different content for each topic"
+    },
+    "AMST 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2021-2022",
+      "locator": "AMST 3780 / Repeat credit / PDF p. 515",
+      "condition": "Document different content for each topic"
     },
     "AMST 4490": {
-      "credits": 3,
-      "source_id": "degree.2021-2022",
-      "locator": "AMST 4490 / Notes / PDF p. 515",
-      "condition": "Entirely different content from the previous offering"
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2021-2022",
+      "locator": "AMST 4490 / Repeat credit / PDF p. 515",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "ARH 4000": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2021-2022",
+      "locator": "ARH 4000 / Repeat credit / PDF p. 569",
+      "condition": "Document a different topic for each offering"
+    },
+    "ASIA 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2021-2022",
+      "locator": "ASIA 3780 / Repeat credit / PDF p. 573",
+      "condition": "Document different content for each topic"
+    },
+    "CYBR 4490": {
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source_id": "courses.2021-2022",
+      "locator": "CYBR 4490 / Repeat credit / PDF p. 692",
+      "condition": "Document a different topic for each offering"
+    },
+    "LALS 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2021-2022",
+      "locator": "LALS 4490 / Repeat credit / PDF p. 934",
+      "condition": "Document different content for each topic"
+    },
+    "LDRS 4490": {
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source_id": "courses.2021-2022",
+      "locator": "LDRS 4490 / Repeat credit / PDF p. 938",
+      "condition": "Document different content for each topic"
+    },
+    "PAX 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2021-2022",
+      "locator": "PAX 3780 / Repeat credit / PDF p. 1027",
+      "condition": "Document different content for each topic"
+    },
+    "PAX 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2021-2022",
+      "locator": "PAX 4490 / Repeat credit / PDF p. 1028",
+      "condition": "Document different content for each topic"
+    },
+    "PHIL 4450": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2021-2022",
+      "locator": "PHIL 4450 / Repeat credit / PDF p. 1032",
+      "condition": "Document different content for each topic"
+    },
+    "RELS 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2021-2022",
+      "locator": "RELS 3780 / Repeat credit / PDF p. 1069",
+      "condition": "Document different content for each topic"
+    },
+    "RELS 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2021-2022",
+      "locator": "RELS 4490 / Repeat credit / PDF p. 1069",
+      "condition": "Document different content for each topic"
+    },
+    "TPS 3243": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2021-2022",
+      "locator": "TPS 3243 / Repeat credit / PDF p. 1113",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "TPS 4323": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2021-2022",
+      "locator": "TPS 4323 / Repeat credit / PDF p. 1118",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "TPS 4490": {
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source_id": "courses.2021-2022",
+      "locator": "TPS 4490 / Repeat credit / PDF p. 1119",
+      "condition": "Document entirely different content from the previous offering"
     }
   },
   "2022-2023": {
+    "AADS 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2022-2023",
+      "locator": "AADS 3780 / Repeat credit / PDF p. 574",
+      "condition": "Document different content for each topic"
+    },
+    "AADS 4040": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2022-2023",
+      "locator": "AADS 4040 / Repeat credit / PDF p. 575",
+      "condition": "Document different content for each topic"
+    },
+    "AADS 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2022-2023",
+      "locator": "AADS 4490 / Repeat credit / PDF p. 575",
+      "condition": "Document different content for each topic"
+    },
     "AMST 3740": {
-      "credits": 3,
-      "source_id": "degree.2022-2023",
-      "locator": "AMST 3740 / Notes / PDF p. 577",
-      "condition": "Entirely different content from the previous offering"
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2022-2023",
+      "locator": "AMST 3740 / Repeat credit / PDF p. 577",
+      "condition": "Document entirely different content from the previous offering"
     },
     "AMST 3750": {
-      "credits": 3,
-      "source_id": "degree.2022-2023",
-      "locator": "AMST 3750 / Notes / PDF p. 577",
-      "condition": "Entirely different content from the previous offering"
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2022-2023",
+      "locator": "AMST 3750 / Repeat credit / PDF p. 577",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "AMST 3760": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2022-2023",
+      "locator": "AMST 3760 / Repeat credit / PDF p. 577",
+      "condition": "Document different content for each topic"
+    },
+    "AMST 3770": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2022-2023",
+      "locator": "AMST 3770 / Repeat credit / PDF p. 578",
+      "condition": "Document different content for each topic"
+    },
+    "AMST 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2022-2023",
+      "locator": "AMST 3780 / Repeat credit / PDF p. 578",
+      "condition": "Document different content for each topic"
     },
     "AMST 4490": {
-      "credits": 3,
-      "source_id": "degree.2022-2023",
-      "locator": "AMST 4490 / Notes / PDF p. 578",
-      "condition": "Entirely different content from the previous offering"
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2022-2023",
+      "locator": "AMST 4490 / Repeat credit / PDF p. 578",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "ARH 4000": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2022-2023",
+      "locator": "ARH 4000 / Repeat credit / PDF p. 625",
+      "condition": "Document a different topic for each offering"
+    },
+    "ASIA 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2022-2023",
+      "locator": "ASIA 3780 / Repeat credit / PDF p. 629",
+      "condition": "Document different content for each topic"
+    },
+    "CYBR 4490": {
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source_id": "courses.2022-2023",
+      "locator": "CYBR 4490 / Repeat credit / PDF p. 721",
+      "condition": "Document a different topic for each offering"
+    },
+    "LALS 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2022-2023",
+      "locator": "LALS 4490 / Repeat credit / PDF p. 925",
+      "condition": "Document different content for each topic"
+    },
+    "LDRS 4490": {
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source_id": "courses.2022-2023",
+      "locator": "LDRS 4490 / Repeat credit / PDF p. 928",
+      "condition": "Document different content for each topic"
+    },
+    "LDT 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2022-2023",
+      "locator": "LDT 4490 / Repeat credit / PDF p. 910",
+      "condition": "Document a different topic for each offering"
+    },
+    "PAX 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2022-2023",
+      "locator": "PAX 3780 / Repeat credit / PDF p. 1001",
+      "condition": "Document different content for each topic"
+    },
+    "PAX 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2022-2023",
+      "locator": "PAX 4490 / Repeat credit / PDF p. 1002",
+      "condition": "Document different content for each topic"
+    },
+    "PHIL 4450": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2022-2023",
+      "locator": "PHIL 4450 / Repeat credit / PDF p. 1005",
+      "condition": "Document different content for each topic"
+    },
+    "RELS 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2022-2023",
+      "locator": "RELS 3780 / Repeat credit / PDF p. 1037",
+      "condition": "Document different content for each topic"
+    },
+    "RELS 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2022-2023",
+      "locator": "RELS 4490 / Repeat credit / PDF p. 1037",
+      "condition": "Document different content for each topic"
+    },
+    "TPS 3243": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2022-2023",
+      "locator": "TPS 3243 / Repeat credit / PDF p. 1074",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "TPS 4323": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2022-2023",
+      "locator": "TPS 4323 / Repeat credit / PDF p. 1078",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "TPS 4490": {
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source_id": "courses.2022-2023",
+      "locator": "TPS 4490 / Repeat credit / PDF p. 1078",
+      "condition": "Document entirely different content from the previous offering"
     }
   },
   "2023-2024": {
     "AMST 3740": {
-      "credits": 3,
-      "source_id": "degree.2023-2024",
-      "locator": "AMST 3740 / Notes / PDF p. 605",
-      "condition": "Entirely different content from the previous offering"
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2023-2024",
+      "locator": "AMST 3740 / Repeat credit / PDF p. 605",
+      "condition": "Document entirely different content from the previous offering"
     },
     "AMST 3750": {
-      "credits": 3,
-      "source_id": "degree.2023-2024",
-      "locator": "AMST 3750 / Notes / PDF p. 605",
-      "condition": "Entirely different content from the previous offering"
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2023-2024",
+      "locator": "AMST 3750 / Repeat credit / PDF p. 606",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "AMST 3760": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2023-2024",
+      "locator": "AMST 3760 / Repeat credit / PDF p. 606",
+      "condition": "Document different content for each topic"
+    },
+    "AMST 3770": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2023-2024",
+      "locator": "AMST 3770 / Repeat credit / PDF p. 606",
+      "condition": "Document different content for each topic"
+    },
+    "AMST 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2023-2024",
+      "locator": "AMST 3780 / Repeat credit / PDF p. 606",
+      "condition": "Document different content for each topic"
     },
     "AMST 4490": {
-      "credits": 3,
-      "source_id": "degree.2023-2024",
-      "locator": "AMST 4490 / Notes / PDF p. 606",
-      "condition": "Entirely different content from the previous offering"
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2023-2024",
+      "locator": "AMST 4490 / Repeat credit / PDF p. 607",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "ASIA 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2023-2024",
+      "locator": "ASIA 3780 / Repeat credit / PDF p. 672",
+      "condition": "Document different content for each topic"
+    },
+    "BLCK 4040": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2023-2024",
+      "locator": "BLCK 4040 / Repeat credit / PDF p. 603",
+      "condition": "Document different content for each topic"
+    },
+    "BLCK 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2023-2024",
+      "locator": "BLCK 4490 / Repeat credit / PDF p. 603",
+      "condition": "Document different content for each topic"
+    },
+    "CYBR 4490": {
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source_id": "courses.2023-2024",
+      "locator": "CYBR 4490 / Repeat credit / PDF p. 792",
+      "condition": "Document a different topic for each offering"
+    },
+    "ISD 3002": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2023-2024",
+      "locator": "ISD 3002 / Repeat credit / PDF p. 1046",
+      "condition": "Document different content for each topic"
+    },
+    "LALS 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2023-2024",
+      "locator": "LALS 4490 / Repeat credit / PDF p. 1060",
+      "condition": "Document different content for each topic"
+    },
+    "LDRS 4490": {
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source_id": "courses.2023-2024",
+      "locator": "LDRS 4490 / Repeat credit / PDF p. 1065",
+      "condition": "Document different content for each topic"
+    },
+    "LDT 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2023-2024",
+      "locator": "LDT 4490 / Repeat credit / PDF p. 1040",
+      "condition": "Document a different topic for each offering"
+    },
+    "PAX 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2023-2024",
+      "locator": "PAX 3780 / Repeat credit / PDF p. 1162",
+      "condition": "Document different content for each topic"
+    },
+    "PAX 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2023-2024",
+      "locator": "PAX 4490 / Repeat credit / PDF p. 1163",
+      "condition": "Document different content for each topic"
+    },
+    "PHIL 4450": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2023-2024",
+      "locator": "PHIL 4450 / Repeat credit / PDF p. 1167",
+      "condition": "Document different content for each topic"
+    },
+    "RELS 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2023-2024",
+      "locator": "RELS 3780 / Repeat credit / PDF p. 1209",
+      "condition": "Document different content for each topic"
+    },
+    "RELS 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2023-2024",
+      "locator": "RELS 4490 / Repeat credit / PDF p. 1210",
+      "condition": "Document different content for each topic"
+    },
+    "TPS 3243": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2023-2024",
+      "locator": "TPS 3243 / Repeat credit / PDF p. 1254",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "TPS 4323": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2023-2024",
+      "locator": "TPS 4323 / Repeat credit / PDF p. 1259",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "TPS 4490": {
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source_id": "courses.2023-2024",
+      "locator": "TPS 4490 / Repeat credit / PDF p. 1260",
+      "condition": "Document entirely different content from the previous offering"
     }
   },
   "2024-2025": {
     "AMST 3740": {
-      "credits": 3,
-      "source_id": "degree.2024-2025",
-      "locator": "AMST 3740 / Notes / PDF p. 734",
-      "condition": "Entirely different content from the previous offering"
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2024-2025",
+      "locator": "AMST 3740 / Repeat credit / PDF p. 734",
+      "condition": "Document entirely different content from the previous offering"
     },
     "AMST 3750": {
-      "credits": 3,
-      "source_id": "degree.2024-2025",
-      "locator": "AMST 3750 / Notes / PDF p. 734",
-      "condition": "Entirely different content from the previous offering"
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2024-2025",
+      "locator": "AMST 3750 / Repeat credit / PDF p. 734",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "AMST 3760": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2024-2025",
+      "locator": "AMST 3760 / Repeat credit / PDF p. 735",
+      "condition": "Document different content for each topic"
+    },
+    "AMST 3770": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2024-2025",
+      "locator": "AMST 3770 / Repeat credit / PDF p. 735",
+      "condition": "Document different content for each topic"
+    },
+    "AMST 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2024-2025",
+      "locator": "AMST 3780 / Repeat credit / PDF p. 735",
+      "condition": "Document different content for each topic"
     },
     "AMST 4490": {
-      "credits": 3,
-      "source_id": "degree.2024-2025",
-      "locator": "AMST 4490 / Notes / PDF p. 735",
-      "condition": "Entirely different content from the previous offering"
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2024-2025",
+      "locator": "AMST 4490 / Repeat credit / PDF p. 735",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "ASIA 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2024-2025",
+      "locator": "ASIA 3780 / Repeat credit / PDF p. 809",
+      "condition": "Document different content for each topic"
+    },
+    "BLCK 4040": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2024-2025",
+      "locator": "BLCK 4040 / Repeat credit / PDF p. 730",
+      "condition": "Document different content for each topic"
+    },
+    "BLCK 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2024-2025",
+      "locator": "BLCK 4490 / Repeat credit / PDF p. 731",
+      "condition": "Document different content for each topic"
+    },
+    "CYBR 4490": {
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source_id": "courses.2024-2025",
+      "locator": "CYBR 4490 / Repeat credit / PDF p. 942",
+      "condition": "Document a different topic for each offering"
+    },
+    "ISD 3002": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2024-2025",
+      "locator": "ISD 3002 / Repeat credit / PDF p. 1271",
+      "condition": "Document different content for each topic"
+    },
+    "LALS 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2024-2025",
+      "locator": "LALS 4490 / Repeat credit / PDF p. 1288",
+      "condition": "Document different content for each topic"
+    },
+    "LDRS 4490": {
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source_id": "courses.2024-2025",
+      "locator": "LDRS 4490 / Repeat credit / PDF p. 1293",
+      "condition": "Document different content for each topic"
+    },
+    "LDT 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2024-2025",
+      "locator": "LDT 4490 / Repeat credit / PDF p. 1263",
+      "condition": "Document a different topic for each offering"
+    },
+    "PAX 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2024-2025",
+      "locator": "PAX 3780 / Repeat credit / PDF p. 1411",
+      "condition": "Document different content for each topic"
+    },
+    "PAX 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2024-2025",
+      "locator": "PAX 4490 / Repeat credit / PDF p. 1411",
+      "condition": "Document different content for each topic"
+    },
+    "PHIL 4450": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2024-2025",
+      "locator": "PHIL 4450 / Repeat credit / PDF p. 1417",
+      "condition": "Document different content for each topic"
+    },
+    "RELS 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2024-2025",
+      "locator": "RELS 3780 / Repeat credit / PDF p. 1467",
+      "condition": "Document different content for each topic"
+    },
+    "RELS 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2024-2025",
+      "locator": "RELS 4490 / Repeat credit / PDF p. 1467",
+      "condition": "Document different content for each topic"
+    },
+    "TPS 3243": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2024-2025",
+      "locator": "TPS 3243 / Repeat credit / PDF p. 1523",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "TPS 4323": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2024-2025",
+      "locator": "TPS 4323 / Repeat credit / PDF p. 1530",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "TPS 4490": {
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source_id": "courses.2024-2025",
+      "locator": "TPS 4490 / Repeat credit / PDF p. 1531",
+      "condition": "Document entirely different content from the previous offering"
     }
   },
   "2026-2027": {
     "AMST 3740": {
-      "credits": 3,
-      "source_id": "archive.2026-2027",
-      "locator": "AMST 3740 / Notes / PDF p. 666",
-      "condition": "Entirely different content from the previous offering"
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2026-2027",
+      "locator": "AMST 3740 / Repeat credit / PDF p. 666",
+      "condition": "Document entirely different content from the previous offering"
     },
     "AMST 4490": {
-      "credits": 3,
-      "source_id": "archive.2026-2027",
-      "locator": "AMST 4490 / Notes / PDF p. 666",
-      "condition": "Entirely different content from the previous offering"
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2026-2027",
+      "locator": "AMST 4490 / Repeat credit / PDF p. 666",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "ASIA 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2026-2027",
+      "locator": "ASIA 3780 / Repeat credit / PDF p. 743",
+      "condition": "Document different content for each topic"
+    },
+    "BLCK 4040": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2026-2027",
+      "locator": "BLCK 4040 / Repeat credit / PDF p. 777",
+      "condition": "Document different content for each topic"
+    },
+    "BLCK 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2026-2027",
+      "locator": "BLCK 4490 / Repeat credit / PDF p. 777",
+      "condition": "Document different content for each topic"
+    },
+    "CYBR 4490": {
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source_id": "courses.2026-2027",
+      "locator": "CYBR 4490 / Repeat credit / PDF p. 873",
+      "condition": "Document a different topic for each offering"
+    },
+    "ISD 3002": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2026-2027",
+      "locator": "ISD 3002 / Repeat credit / PDF p. 1196",
+      "condition": "Document different content for each topic"
+    },
+    "LALS 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2026-2027",
+      "locator": "LALS 4490 / Repeat credit / PDF p. 1239",
+      "condition": "Document different content for each topic"
+    },
+    "LDRS 4490": {
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source_id": "courses.2026-2027",
+      "locator": "LDRS 4490 / Repeat credit / PDF p. 1245",
+      "condition": "Document different content for each topic"
+    },
+    "LDT 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2026-2027",
+      "locator": "LDT 4490 / Repeat credit / PDF p. 1248",
+      "condition": "Document a different topic for each offering"
+    },
+    "PAX 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2026-2027",
+      "locator": "PAX 3780 / Repeat credit / PDF p. 1416",
+      "condition": "Document different content for each topic"
+    },
+    "PAX 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2026-2027",
+      "locator": "PAX 4490 / Repeat credit / PDF p. 1417",
+      "condition": "Document different content for each topic"
+    },
+    "PHIL 4450": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2026-2027",
+      "locator": "PHIL 4450 / Repeat credit / PDF p. 1427",
+      "condition": "Document different content for each topic"
+    },
+    "RELS 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2026-2027",
+      "locator": "RELS 3780 / Repeat credit / PDF p. 1483",
+      "condition": "Document different content for each topic"
+    },
+    "RELS 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2026-2027",
+      "locator": "RELS 4490 / Repeat credit / PDF p. 1484",
+      "condition": "Document different content for each topic"
+    },
+    "TPS 3243": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2026-2027",
+      "locator": "TPS 3243 / Repeat credit / PDF p. 1547",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "TPS 4323": {
+      "hours": [
+        3
+      ],
+      "source_id": "courses.2026-2027",
+      "locator": "TPS 4323 / Repeat credit / PDF p. 1556",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "TPS 4490": {
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source_id": "courses.2026-2027",
+      "locator": "TPS 4490 / Repeat credit / PDF p. 1557",
+      "condition": "Document entirely different content from the previous offering"
     }
   }
 }

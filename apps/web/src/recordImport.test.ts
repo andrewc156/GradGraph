@@ -129,6 +129,33 @@ test("only a documented passing non-letter can clear a confirmed grade minimum",
     );
 });
 
+test.each([1, 2, 3])(
+  "a %i-credit CYBR topic follows the attendance year",
+  (credits) => {
+    const topic = {
+      id: "project",
+      course: "CYBR 4490",
+      term: "Summer 2027",
+      grade: "A",
+      topic: "New subject",
+      repeatable: true,
+      credits,
+      evidence: "Synthetic chair confirmation",
+    };
+    expect(attemptSchema.safeParse(topic).success).toBe(true);
+    for (const invalid of [
+      { credits: 4 },
+      { term: "Fall 2027" },
+      { topic: "" },
+      { evidence: "" },
+    ]) {
+      expect(attemptSchema.safeParse({ ...topic, ...invalid }).success).toBe(
+        false,
+      );
+    }
+  },
+);
+
 test("documented exceptions and strict input types match the planner", () => {
   const attempt = {
     id: "test",
