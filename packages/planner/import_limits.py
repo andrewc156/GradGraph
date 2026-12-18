@@ -20,7 +20,6 @@ def _invalid_number(_: str) -> NoReturn:
 
 
 def decode_json(raw: bytes | str):
-    """Decode at the first boundary, before a repeated field can erase its predecessor."""
     try:
         return json.loads(raw, object_pairs_hook=_object, parse_constant=_invalid_number)
     except (json.JSONDecodeError, UnicodeDecodeError, RecursionError) as error:

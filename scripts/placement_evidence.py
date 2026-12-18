@@ -21,7 +21,6 @@ BLOCK = re.compile(
 
 
 def check_catalog(pages: list[str], book: Rulebook) -> None:
-    """Reconstruct all GPA-plus-score routes, including the older SAT column."""
     if len(pages) < 104 or "PDF p. 104" not in book.sources["math.placement"].locator:
         raise ValueError("Check the page of mathematics placement §6.10")
     title = (

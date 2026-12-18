@@ -16,7 +16,6 @@ TRANSFER_NOTE = (
 
 
 def commitment_issues(rows: list[Attempt], prefs: PlanSettings) -> list[str]:
-    """Identify work outside the credit-bearing KSU schedule model."""
     issues = []
     for row in rows:
         if row.status == "completed":
@@ -55,7 +54,6 @@ def commitment_issues(rows: list[Attempt], prefs: PlanSettings) -> list[str]:
 
 
 def transfer_entry(row: Attempt) -> Registration:
-    """Keep a fixed workload in the model without importing KSU enrollment conditions."""
     return Registration(
         code=row.course,
         title="Conditional transfer credit",

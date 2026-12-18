@@ -210,7 +210,6 @@ def test_all_objectives_tie_breakers_and_minimum_loads_against_enumeration(monke
 
 @pytest.mark.parametrize("proven", [0, 1, 2])
 def test_no_proof_transfers_from_omitted_courses_to_a_more_expensive_witness(proven):
-    """Only the relaxed problem can fill the last three hours at exactly three hours."""
     from ortools.sat.python import cp_model
 
     from packages.planner.optimize import Search

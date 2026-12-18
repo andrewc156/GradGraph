@@ -76,7 +76,6 @@ class ProgramAdvice(Model):
 
 
 def program_advice(progress: list[Progress]) -> list[ProgramAdvice]:
-    """Review eligible core credit, including a lab posted only in its carryover."""
     notes = []
     for row in progress:
         advice = row.rule.guidance

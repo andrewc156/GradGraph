@@ -147,7 +147,6 @@ class PlanRequest(Model):
 
 
 def standing_for(request: PlanRequest, term: str) -> Standing | Literal["low_gpa"] | None:
-    """Apply reported status before making a conservative first-term assumption."""
     prefs = request.settings
     if term in prefs.standing:
         return prefs.standing[term]

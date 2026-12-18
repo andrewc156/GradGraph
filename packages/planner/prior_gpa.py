@@ -10,11 +10,6 @@ from .scenario import PlanRequest
 
 
 def _enrollment_cases(model, fixed, options, times, placements):
-    """A higher external repeat starts excluding a grade on the next KSU enrollment.
-
-    The latest new enrollment before the test determines which transfer attempts
-    have been followed by KSU attendance. With no such repeat there is one case.
-    """
     local = {r.key for r in fixed if r.gpa_bearing}
     boundaries = set()
     for row in fixed:

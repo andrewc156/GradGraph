@@ -25,7 +25,6 @@ class Electives:
     forecast: dict[int, set[str]]
 
     def bound(self, model: cp_model.CpModel, request: PlanRequest, end: int) -> Bound:
-        """Relax course identities, permission and timing. Keep credit sizes and caps."""
         prefs = request.settings
         loads, uncertain = [], []
         for t, term in enumerate(prefs.calendar):
@@ -46,11 +45,6 @@ class Electives:
 
 
 def project(req: PlanRequest, data: Domain) -> tuple[Domain, Electives | None]:
-    """Keep every named use and its transitive prerequisite alternatives.
-
-    Only the remaining open electives can enter the optimistic bound. Retaining
-    a few ordinary courses of each size helps realize the bound directly.
-    """
     record, prefs = req.record, req.settings
     keep = {
         *PAIRS,

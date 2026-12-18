@@ -73,7 +73,6 @@ class Explanation(Model):
 
 
 def _chain(request: PlanRequest, base: PlanResult, result: PlanResult, root: str) -> list[Link]:
-    """Draw only timing dependencies that can invalidate the target's old term."""
     degree = catalog(request.record.year)
     before = {p.attempt.id: p.attempt for p in base.assignments}
     after = {p.attempt.id: p.attempt for p in result.assignments}
@@ -141,7 +140,6 @@ def _chain(request: PlanRequest, base: PlanResult, result: PlanResult, root: str
 
 
 def _section_issues(request, base, report, entry, current):
-    """Identify direct obstacles. A conflict with a movable course is conditional."""
     prefs = request.settings
     term, course = report.term, report.course
     strict = term in prefs.strict_terms
@@ -281,7 +279,6 @@ def _section_issues(request, base, report, entry, current):
 
 
 def _retake_issues(request, rows, current, proof: Evidence) -> list[str]:
-    """Check credit restrictions without reclassifying them as prerequisite failures."""
     record = request.record
     course = proof.course
     known = {a.id for a in record.attempts}

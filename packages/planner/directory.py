@@ -128,7 +128,6 @@ def load_directory(year: str, folder: Path = DIRECTORY) -> CreditDirectory:
 
 @lru_cache(maxsize=len(YEARS))
 def course_directory(year: str) -> CreditDirectory | None:
-    """Do not replace a missing edition with the nearest available one."""
     if year not in YEARS:
         return None
     try:
@@ -203,7 +202,6 @@ def business_only(row: Attempt) -> str | None:
 
 
 def directed_study(row: Attempt) -> bool:
-    """Use the reviewed list for the term of instruction. A 4400 number is insufficient."""
     year = instruction_year(row.term)
     index = course_directory(year)
     if index:
@@ -233,7 +231,6 @@ def _hours(entry: Course | CreditEntry | PageEntry) -> list[int]:
 
 
 def credit_citation(row: Attempt, degree: Edition) -> CreditCitation | None:
-    """Resolve one entry; never display another year's citation for open-list credit."""
     spec = degree.courses.get(row.course)
     year = degree.year if spec else instruction_year(row.term)
     entry = spec or term_entry(row)
@@ -270,7 +267,6 @@ def credit_citation(row: Attempt, degree: Edition) -> CreditCitation | None:
 
 
 def published_hours(row: Attempt, degree: Edition | None = None) -> list[int] | None:
-    """Named degree credit has its own explicit value. Open lists use the term of study."""
     spec = degree.courses.get(row.course) if degree else None
     entry = spec or term_entry(row)
     if not spec and confirmed_topic_hours(row):

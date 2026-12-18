@@ -19,7 +19,6 @@ from scripts.owl_evidence import course_detail, empty_result, read_detail
 
 
 def capture(folder: Path, degree: Edition) -> SemesterCredits:
-    """Compare the opening fall and any later lookups for the same course and edition."""
     fall, spring, summer = academic_terms(degree.year)
     review = SemesterCredits(edition=degree.year, entries={})
     for code in sorted(degree.courses):

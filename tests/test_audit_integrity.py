@@ -16,7 +16,6 @@ FULL = os.getenv("GRADGRAPH_ALL_CREDITS") == "1"
 
 
 def invalid_exchanges(ledger):
-    """Only exchange the same number of hours and leave the numerical totals intact."""
     for (i, left), (j, right) in combinations(enumerate(ledger.progress), 2):
         for (u, first), (v, second) in product(enumerate(left.evidence), enumerate(right.evidence)):
             if first.hours != second.hours or first.course == second.course:

@@ -10,11 +10,6 @@ if TYPE_CHECKING:
 
 
 def _charge(model, match: "Match", directed: set[str]):
-    """Mirror the applied-hour order: resident major work, then other work.
-
-    Within each tier ordinary credit comes first. Only the directed hours
-    actually used against the requirement count against the ten-hour limit.
-    """
     major = match.rule.group in {"major", "electives"}
     tiers = {True: ([], []), False: ([], [])}
     for choice in match.choices:
@@ -41,7 +36,6 @@ def _charge(model, match: "Match", directed: set[str]):
 
 
 def _limit_free(model, match: "Match", course_hours, budget):
-    """Unused excess stays on the transcript. No directed credit can move to a second slot."""
     normal = sum((c.credit.hours - n) * c.take for c, n in course_hours) + match.pooled
     special = sum(n * c.take for c, n in course_hours)
     model.add_min_equality(match.hours, [match.rule.hours, normal + special, normal + budget])

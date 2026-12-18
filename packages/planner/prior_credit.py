@@ -75,7 +75,6 @@ class PriorCredit:
         self.conditions[t, node.operator == "standing", node.hours].append(active)
 
     def support(self):
-        """A course can justify an extra slot only if removing that slot breaks its test."""
         possible = defaultdict(list)
         for (t, institutional, minimum), targets in self.conditions.items():
             balance = self.count(t, institutional)

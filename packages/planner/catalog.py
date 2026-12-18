@@ -75,7 +75,6 @@ class IndexRow(Model):
 
 
 def read_inventory(extra: Path = DATA / "sources" / "inventory") -> dict[str, dict]:
-    """Extend the original index without changing policy or replacing a year."""
     entries = json.loads((ROOT / "GradGraph_KSU_Catalogs.json").read_text())["catalogs"]
     for path in sorted(extra.glob("*.json")):
         entry = IndexRow.model_validate_json(path.read_bytes())
@@ -123,7 +122,6 @@ class Source(Model):
     finding: str
 
     def located(self, locator: str | None = None) -> Self:
-        """Link to the first cited page, replacing any broader catalog reference."""
         location = locator or self.locator
         page = re.search(r"PDF pp?\. (\d+)", location)
         if self.format != "PDF" or not page:
@@ -143,7 +141,6 @@ class Source(Model):
 
 
 def course_id(url: str, year: str, code: str) -> int:
-    """Read the Acalog course identity for either public course display."""
     parts = urlsplit(url)
     query = parse_qs(parts.query, keep_blank_values=True)
     value = query.get("coid", [])
@@ -437,7 +434,6 @@ class PolicySource(Source):
 
 
 def credit_conflicts(edition: Edition | None = None):
-    """Group a separately excluded lab pair with the corresponding lecture pair."""
     pairs = {tuple(sorted(pair)) for s in policy_sources() for pair in s.exclusions}
     if edition:
         pairs.update(tuple(sorted(pair)) for pair in edition.exclusions)
@@ -451,7 +447,6 @@ def credit_conflicts(edition: Edition | None = None):
 
 
 def excluded_credit(edition: Edition, course: str, held: set[str]) -> list[str]:
-    """Courses on the opposite side of a published credit restriction."""
     others = set()
     for left, right in credit_conflicts(edition):
         if course in left:

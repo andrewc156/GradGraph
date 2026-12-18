@@ -53,7 +53,6 @@ class SemesterCredits(Model):
 
 
 def academic_terms(edition: str) -> tuple[str, str, str]:
-    """Order the semester identifiers within one academic year."""
     return edition[:4] + "08", edition[5:] + "01", edition[5:] + "05"
 
 
@@ -149,7 +148,6 @@ def unavailable_listing(
 
 
 def checked(degree: Edition, review: SemesterCredits) -> tuple[int, int, int]:
-    """Rebuild all derived metadata and flag a stale comparison after a catalog change."""
     if degree.year != review.edition:
         raise ValueError("Semester comparison belongs to a different catalog")
     if review.entries.keys() & review.unavailable.keys():
@@ -261,7 +259,6 @@ class CreditComparison(Model):
 
 
 def _primary(degree: Edition) -> dict[str, Source]:
-    """Pair each compiled course link with the capture date of its own publication."""
     facts = json.loads((DATA / "sources/editions" / f"{degree.year}.json").read_bytes())
     if edition_version(facts, degree) != degree.version:
         raise ValueError("The degree and its course sources have different revisions")

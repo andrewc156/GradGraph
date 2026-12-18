@@ -34,8 +34,6 @@ AREAS = {
 
 
 class AllocationGuide(Source):
-    """The USG guide is separate from KSU program and registration sources."""
-
     url: Literal[TABLE]
     edition: Literal[YEAR]
     effective_from: Literal["2026-07-01"]

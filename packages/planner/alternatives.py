@@ -77,7 +77,6 @@ def _meetings(plan: PlanResult):
 
 
 def _shifts(plan: PlanResult) -> set[str]:
-    """Compare actual work dates even if one plan splits a recurring shift."""
     active = defaultdict(set)
     for week in plan.weeks:
         shifts = [job.meeting for job in week.fixed] + week.shifts

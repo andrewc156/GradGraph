@@ -86,7 +86,6 @@ def _shifts(model: cp_model.CpModel, work: FlexibleWork, dates: set[date]) -> di
 
 
 def _ordered(model: cp_model.CpModel, blocks: tuple[_Block, ...], shifts: tuple[_Block, ...]):
-    """Each active shift occupies exactly one position among the fixed starts."""
     if not shifts or (not blocks and len(shifts) == 1):
         yield from blocks
         yield from shifts

@@ -51,7 +51,6 @@ def content(text: str, year: str) -> list[str]:
 
 
 def sections(lines: list[str], headings: dict[str, str]) -> dict[str, list[str]]:
-    """Read disjoint blocks in publication order, retaining each heading."""
     output = {}
     remaining = lines
     for name, pattern in headings.items():
@@ -88,7 +87,6 @@ def hours(amount: int) -> str:
 
 
 def sequence_list(lines: list[str], facts: Facts) -> int:
-    """Read 2017–18's three full lecture/lab sequences, including its printed abbreviation."""
     marker = "must take a science course sequence (total 8 credit-hours) in Area D:"
     start = next((i for i, line in enumerate(lines) if line.endswith(marker)), None)
     if start is None:
@@ -115,7 +113,6 @@ def sequence_list(lines: list[str], facts: Facts) -> int:
 
 
 def grouped_sequences(lines: list[str], facts: Facts) -> int:
-    """In 2018–20 each subject has one lecture and its own lab in each group."""
     if not any(
         re.search(r"must take a science course sequence \(total 8 credit hours\) in Area D$", s)
         for s in lines
@@ -159,7 +156,6 @@ def early_major_requirements(blocks: dict[str, list[str]], facts: Facts) -> dict
 
 
 def higher_math(lines: list[str], facts: Facts) -> int:
-    """Check the two BSCS floors against the choices in their own areas."""
     math = [s for s in lines if "in Area A2" in s or "in Area D1" in s]
     if len(math) != 1:
         raise ValueError("Review the BSCS math requirements")
@@ -179,7 +175,6 @@ def higher_math(lines: list[str], facts: Facts) -> int:
 
 
 def major_carryovers(lines: list[str], facts: Facts) -> int:
-    """Check both donor areas inside the forty-hour major, never across sections."""
     if facts.framework == "areas_a_to_e":
         expected = ["One credit hour from Area D1", "One credit hour from Area D2"]
     else:
@@ -199,7 +194,6 @@ def major_carryovers(lines: list[str], facts: Facts) -> int:
 
 
 def impacts_program(lines: list[str], facts: Facts) -> int:
-    """Keep recommendations in the BSCS article distinct from Core IMPACTS requirements."""
     paragraph = " ".join(lines)
     if not re.search(
         r"should take MATH 1113 or higher in Mathematics & Quantitative Skills "
@@ -227,7 +221,6 @@ def impacts_program(lines: list[str], facts: Facts) -> int:
 
 
 def program(lines: list[str], facts: Facts) -> dict[str, int]:
-    """Check courses within their actual slots, including every concentration option."""
     if not TITLE.fullmatch(lines[0]):
         raise ValueError("Expected the Computer Science BSCS program")
     older = facts.year < "2020"
@@ -369,7 +362,6 @@ def physics_exclusions(courses: tuple[str, ...], facts: Facts) -> None:
 
 
 def science_table(lines: list[str], facts: Facts) -> int:
-    """Read only the science and engineering rows, even if other majors list the same codes."""
     label = "Science Majors and Engineering Majors: Select two course pairs from the following (8 Credit Hours)"
     if lines.count(label) != 1:
         raise ValueError("Review the science and engineering selection count")
@@ -393,7 +385,6 @@ def science_table(lines: list[str], facts: Facts) -> int:
 
 
 def stem_pairs(lines: list[str], facts: Facts) -> int:
-    """Check the major-specific sentence and its physics footnote within the same block."""
     normalized = " ".join(lines)
     # Both 1111/L and 1111/1111L identify the lecture and its own lab.
     normalized = re.sub(r"(\d{4})/\1L", r"\1/L", normalized)
@@ -422,7 +413,6 @@ def stem_pairs(lines: list[str], facts: Facts) -> int:
 
 
 def science_math_notes(lines: list[str], facts: Facts) -> int:
-    """Keep the university's own two notes independently of the BSCS math floors."""
     notes = [s for s in lines if s.startswith("Science Majors: Students ") and "take MATH" in s]
     if facts.year == "2024-2025":
         if notes != [
@@ -457,7 +447,6 @@ def general_education(lines: list[str], facts: Facts) -> dict[str, int]:
         if key == "choice":
             printed.update(codes([s for s in blocks[key] if "FL 1002" in s], REFERENCE))
         if facts.year == "2018-2019" and key == "choice":
-            # Fall used the previous prefix for the same Area B2 course.
             if not {"CHNS 1002", "CHIN 1002"} <= set(choices) or not any(
                 s.source_id == "usg.actions.2018-2019" and s.review_state == "checked"
                 for s in facts.sources
@@ -465,8 +454,6 @@ def general_education(lines: list[str], facts: Facts) -> dict[str, int]:
                 raise ValueError("Review the approved Chinese prefix change in Area B2")
             counts[key] = compare(key, printed, set(choices) - {"CHNS 1002"})
         elif facts.year == "2024-2025" and key in {"math", "applied"}:
-            # Both online pages recommend a floor that the same year's PDF requires.
-            # Check every broader choice against its specific review question.
             extra = {
                 code
                 for lead in facts.review_leads
@@ -551,7 +538,6 @@ def article_url(kind: str, year: str) -> str:
 
 
 def grading(lines: list[str], facts: Facts) -> dict[str, int]:
-    """Recheck the passing grade and every column of the ordinary grade scale."""
     if "grading" not in lines[0].lower():
         raise ValueError("Expected the grading article")
     cells = " ".join(lines)
@@ -578,7 +564,6 @@ def grading(lines: list[str], facts: Facts) -> dict[str, int]:
 
 
 def graduation(lines: list[str], facts: Facts) -> dict[str, int]:
-    """Check composition and both divisions of the major, separately from current graduation."""
     if "graduation" not in lines[0].lower():
         raise ValueError("Expected the graduation article")
     if not any("Campus Writing Requirement" in line and "1102" in line for line in lines):

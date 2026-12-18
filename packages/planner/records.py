@@ -240,7 +240,6 @@ class Attempt(Model):
 
     @property
     def shows_enrollment(self) -> bool:
-        """Evidence of KSU enrollment for the recorded or projected term."""
         return self.resident and self.grade not in NON_INSTRUCTION and self.grade != "NA"
 
     @property
@@ -254,7 +253,6 @@ class Attempt(Model):
 
     @property
     def grade_strength(self) -> int:
-        """Compare grade floors without giving non-letter credit any quality points."""
         if self.grade in POINTS:
             return POINTS[self.grade]
         if self.grade in PASSING_NONLETTERS and self.approved:
@@ -267,7 +265,6 @@ class Attempt(Model):
 
     @property
     def replacement_floor(self) -> int:
-        """A completed C supersedes duplicate exam credit, even with a higher approval."""
         return POINTS["C"] if self.exam_credit else self.grade_strength
 
     @property
@@ -425,7 +422,6 @@ class Approval(Model):
 
     @property
     def compatible_levels(self) -> bool:
-        """Section 2.5 applies when one course is used as a substitute for another."""
         return self.kind not in {"degree", "prerequisite"} or all(
             abs(int(source.split()[1][0]) - int(target.split()[1][0])) <= 1
             for source in self.courses
@@ -455,7 +451,6 @@ Legislative = Literal["US history", "Georgia history", "US Constitution", "Georg
 
 
 def duplicate_codes(approvals: Sequence[Approval]) -> dict[str, str]:
-    """Map the suppressed code to the one retained if both earn credit."""
     return {
         a.courses[1]: a.courses[0]
         for a in approvals

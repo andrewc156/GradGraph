@@ -29,11 +29,6 @@ class Condition:
 
 
 def compatible_groups(courses: list[str], duplicates: dict[str, str]) -> list[tuple[str, ...]]:
-    """Largest eligible amounts come from maximal compatible sets of the named sources.
-
-    Every listed code must qualify. Where two designate one award, the retained
-    code has priority over the larger amount. Approvals have at most ten sources.
-    """
     graph = nx.complete_graph(courses)
     for left, right in credit_conflicts():
         graph.remove_edges_from((a, b) for a in left for b in right)
@@ -85,7 +80,6 @@ class EnrollmentModel:
             self.support[source].append(required)
 
     def require(self, target: str, active: cp_model.IntVar, condition: Condition):
-        """Support a course only if losing it breaks this active enrollment or section."""
         self.model.add(active <= condition.valid)
         for source, without in condition.without.items():
             if isinstance(without, int) and without:

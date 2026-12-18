@@ -220,7 +220,6 @@ def semester_review(book):
 
 
 def reference_review(book) -> list[str]:
-    """Dated course details do not establish eligibility or an equivalence."""
     records = {}
     for stamp, course in reference_cases():
         term = term_for(stamp)

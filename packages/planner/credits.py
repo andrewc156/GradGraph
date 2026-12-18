@@ -14,7 +14,6 @@ from .records import POINTS, Approval, Attempt
 def progression_approval(
     rule: Rule, decisions: Sequence[Approval], year: str, term: str
 ) -> int | None:
-    """The published B remains on the rule even when a decision allows C."""
     if rule.operator != "course" or rule.grade != "B":
         return None
     for number, decision in enumerate(decisions, 1):

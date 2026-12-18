@@ -84,7 +84,6 @@ MATH_1001_OR_HIGHER = (
 
 
 def expression(text: str, timing: str, floor: str) -> Routes:
-    """Parse OR of AND groups, recursively respecting parentheses and local grade floors."""
     tokens = [part.strip() for part in re.split(r"([()]|\b(?:and|or)\b)", text) if part.strip()]
     if len(tokens) > 200:
         raise ValueError("Too many terms. Review this entry manually.")
@@ -229,7 +228,6 @@ def printed(code: str, text: str) -> Routes:
 
 
 def compare(text: str, source: Source, book: Rulebook) -> tuple[int, int]:
-    """Fail on an omitted entry, stale PDF locator or any change in sufficient conditions."""
     entries = {code: row for code, row in book.courses.items() if row.coverage == "current"}
     if not entries:
         raise ValueError("Missing current course entries")
@@ -268,8 +266,6 @@ def compare(text: str, source: Source, book: Rulebook) -> tuple[int, int]:
             rule.gpa is None or rule.gpa.hundredths != 300 or rule.gpa.basis != "department"
         ):
             raise ValueError("CS 4493 GPA differs from the course entry")
-        # §6.10 explicitly includes eCore Calculus I. Its course description
-        # names only Precalculus. Keep the two independent sources testable.
         if code == "MATH 1501":
             if routes != one("prior/C/MATH 1113"):
                 raise ValueError("Review the course-level requirement for MATH 1501")

@@ -55,7 +55,6 @@ def _floor(instance: PlanningModel) -> dict[str, int]:
 
 
 def _seed(instance: PlanningModel, floors: dict[str, int], seconds: float) -> Search:
-    """Try the arithmetic bounds for the leading goals, allowing uncertain courses."""
     prefs = instance.request.settings
     if prefs.fixed or prefs.flexible or instance.request.snapshot or seconds < 0.1:
         return Search("timeout")
@@ -181,7 +180,6 @@ def _cost(instance, solver):
 
 
 def concrete(instance: PlanningModel, search: Search, solver: cp_model.CpSolver) -> Search:
-    """A bound remains valid through the first objective that misses the proved prefix."""
     matched = True
     stages = []
     for index, (name, expr) in enumerate(instance.objectives.items()):
@@ -194,7 +192,6 @@ def concrete(instance: PlanningModel, search: Search, solver: cp_model.CpSolver)
 
 
 def realize(instance: PlanningModel, search: Search, stop: float) -> bool:
-    """Require a named witness for every stage we claim to have proved."""
     if not instance.bound or search.status in {"infeasible", "error"}:
         return True
     if search.solver and not search.solver.value(instance.bound.used):

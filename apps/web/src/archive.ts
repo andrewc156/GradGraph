@@ -70,7 +70,6 @@ function readInputs(v: Schema["PlanRequest"]): Inputs {
 }
 
 export async function readFile(text: string, signal: AbortSignal) {
-  // The server needs the original JSON to detect duplicate fields.
   const restored = await sendJson<Schema["Restored"]>("/restore", text, signal);
   const f = restored.document;
   const loaded: Saved = {

@@ -97,7 +97,6 @@ def scenario():
 
 
 def enumerate_plans():
-    """Use only the seven course descriptions, time intervals and student preferences."""
     for choices in product(*(range(len(opts)) for opts in MENU.values())):
         slots = [opts[i] for opts, i in zip(MENU.values(), choices, strict=True)]
         terms = [t for t, _, _, _ in slots]

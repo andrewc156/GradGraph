@@ -96,7 +96,6 @@ class GpaSnapshot(Model):
 
 
 def unconfirmed_grades(attempts: Sequence[Attempt]) -> set[str]:
-    """GPA uses posted KSU values, independent of the student's degree requirements."""
     pending = set()
     for row in attempts:
         if row.resident and not row.learning_support and not row.noncredit:
@@ -110,7 +109,6 @@ def unconfirmed_grades(attempts: Sequence[Attempt]) -> set[str]:
 
 
 def credit_review(snapshot: GpaSnapshot, pending: set[str]) -> GpaCreditReview | None:
-    """Report exactly which computations rely on credit values that still need evidence."""
     unknown = [line for line in snapshot.ledger if line.attempt_id in pending]
     qualifying = snapshot.qualifying_hours
     supported = qualifying - sum(line.qualifying_hours for line in unknown)
@@ -201,7 +199,6 @@ def _simultaneous_repeats(group: list[Attempt], ambiguities: list[str]) -> None:
 def _exam_notes(
     group: list[Attempt], winner: Attempt, reasons: dict[str, str], ambiguities: list[str]
 ) -> None:
-    """Course credit and exam credit for one equivalency can be earned only once."""
     awards = [row for row in group if row.earned and row.exam_credit]
     if not awards:
         return
@@ -229,7 +226,6 @@ def _exam_notes(
 
 
 def _repeats(group: list[Attempt], enrollments: set[int], ambiguities: list[str]) -> dict[str, str]:
-    """Return exclusions from institutional and term GPA for one course or topic."""
     if len(group) > 1:
         _simultaneous_repeats(group, ambiguities)
     excluded = {}
@@ -282,7 +278,6 @@ def posted_gpa(
     approvals: Sequence[Approval] = (),
     additional_enrollment: Term | None = None,
 ) -> GpaSnapshot:
-    """Evaluate validated attempts, including a solver's additional attempt slots."""
     if as_of is not None:
         cutoff = term_number(as_of)
         rows = [row for row in rows if term_number(row.term) <= cutoff]
@@ -341,7 +336,6 @@ def posted_gpa(
         if key in pending or (len(group) > 1 and any(row.grade in PENDING for row in group)):
             ambiguities.append(f"{group[0].course}: pending grades can change repeat exclusions.")
 
-    # Credit exclusions leave each graded course in its applicable GPA.
     omissions, questions = dual_credit(earned_by_course, approvals)
     ambiguities.extend(questions)
     suppressed = {}

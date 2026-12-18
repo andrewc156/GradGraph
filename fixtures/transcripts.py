@@ -24,7 +24,6 @@ PATHS = {
 
 
 def passing_record(year: str, branch: str = "general") -> AuditRequest:
-    """A ledger fixture, not a claim of historic offerings or enrollment permission."""
     start = int(year[:4])
     statistics, communication, fourth, _ = CASES[year]
     early = start <= 2017

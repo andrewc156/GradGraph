@@ -89,7 +89,6 @@ async def invalid_request(_: Request, error: RequestValidationError):
     fields = public_fields()
     messages = []
     for issue in error.errors()[:20]:
-        # Unknown properties and arbitrary mapping keys can contain private text.
         path = [k for k in issue["loc"] if isinstance(k, int) or k in fields]
         messages.append({"loc": path, "msg": issue["msg"]})
     return JSONResponse(status_code=422, content={"detail": messages})

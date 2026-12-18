@@ -47,8 +47,6 @@ def _components(neighbors):
 
 
 def _retained(group, neighbors, awards, preferred):
-    """Maximum independent set on one small credit component, including any lab edges."""
-
     def score(codes):
         rows = [awards[c] for c in codes]
         return (
@@ -76,7 +74,6 @@ def _retained(group, neighbors, awards, preferred):
 def dual_credit(
     awards: dict[str, Attempt], approvals: Sequence[Approval]
 ) -> tuple[dict[str, str], list[str]]:
-    """Return omitted credit identities and any decisions that still need confirmation."""
     neighbors = defaultdict(set)
     decisions = duplicate_codes(approvals)
 

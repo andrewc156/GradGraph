@@ -198,7 +198,6 @@ class Registration(Course):
 
     @property
     def enrollment_rule(self) -> Predicate:
-        """Keep the catalog predicate intact for source comparison."""
         if not self.semester_corequisite:
             return self.rule
         return Predicate(
@@ -267,8 +266,6 @@ def rulebook() -> Rulebook:
 
 
 def strict_cycles(entries: dict[str, Registration]) -> list[list[str]]:
-    """Only mandatory arcs belong here. Alternatives with escape routes stay in the solve."""
-
     def required(node):
         if node.course:
             return {node.course: node.operator == "prior"}
@@ -322,7 +319,6 @@ def permitted(
 
 
 def topic_override(approvals: list[Approval], course: str, term: str, topic: str) -> int | None:
-    """Resolve a repeat override for one additional registration in the same semester."""
     for i, decision in enumerate(approvals, 1):
         if (
             decision.kind == "repeat"
@@ -354,7 +350,6 @@ def gpa_bases(
 
 
 def section_approval(approvals: list[Approval], section: Section | None, rule: str) -> int | None:
-    """A CRN-limited decision cannot authorize a registration predicate."""
     if not section or not (section.permission or section.status == "permission"):
         return None
     for number, decision in enumerate(approvals, 1):
@@ -433,7 +428,6 @@ def prerequisite_routes(
 
 
 def _credit_basis(row: Attempt, substituted: bool) -> tuple[bool, str | None]:
-    """Return eligibility and the edition used if the instruction term lacks an entry."""
     if row.noncredit:
         return False, None
     amounts = published_hours(row)
@@ -465,7 +459,6 @@ ENROLLED_GRADES = frozenset({"A", "B", "C", "D", "F", "I", "IP", "NR", "P", "S",
 
 
 def enrolled_together(row: Attempt) -> bool:
-    """Section 2.8 tests same-term registration, independently of eventual credit."""
     return row.resident and not row.renewal and row.grade in ENROLLED_GRADES
 
 
@@ -881,7 +874,6 @@ def registration_questions(
     *,
     targets: set[str] | None = None,
 ) -> list[str]:
-    """Only raise course-specific registration conflicts that can affect the chosen pathway."""
     if not rows:
         return []
     codes = eligible_codes(rows)

@@ -70,7 +70,6 @@ function timestamp(date: Date) {
 function instant(date: string, minutes: number) {
   const wall = Date.parse(date) + minutes * 60_000;
   const clock = new Date(wall).toISOString().slice(11, 16);
-  // Try daylight time first for repeated clocks. A spring gap has no match.
   for (const offset of [4, 5]) {
     const utc = new Date(wall + offset * 3_600_000);
     if (eastern.format(utc) === clock) return timestamp(utc);

@@ -382,7 +382,6 @@ SCORES = re.compile(
 
 
 def math_clearance(text: str, profile: MathPlacement) -> str:
-    """Keep both published placement alternatives behind a single confirmed decision."""
     matches = list(SCORES.finditer(text))
     if len(matches) != 1:
         raise ValueError("Review the grouping of the placement options")
@@ -407,7 +406,6 @@ def conditions(
     if course == "MATH 1501":
         if not placement or placement.aleks is not None:
             raise ValueError("Check the separate KSU and eCore placement records")
-        # The campus table has no ALEKS row here. Compare 76 only with the semester text.
         placement = placement.model_copy(update={"aleks": 76})
     if course in CLEARANCES or placement:
         gate, label = (
@@ -424,7 +422,6 @@ def conditions(
 
 
 def expected(entry: Registration, term: str) -> Routes:
-    """Compare grade groups only. The course detail page does not encode the catalog timing."""
     pair = "CSE 1321" if entry.code in {"CSE 1322", "CSE 1322L"} else "CSE 1322"
     prior_b = academic_year(term) == 2025 and entry.code in PROGRAMMING and entry.code != "SWE 3313"
 
@@ -451,7 +448,6 @@ def expected(entry: Registration, term: str) -> Routes:
         first = entry.code.removesuffix("2") + "1"
         if modeled(entry.rule) != {frozenset({"permission"}), frozenset({f"prior/C/{first}"})}:
             raise ValueError(f"Check the placement and prior language courses for {entry.code}")
-        # The catalog offers documented placement outside the semester's graded course groups.
         groups -= {frozenset()}
     if review := entry.semester_routes:
 
@@ -475,13 +471,11 @@ def expected(entry: Registration, term: str) -> Routes:
             raise ValueError(f"Review the catalog and semester routes for {entry.code}")
         groups = (groups - removed - {frozenset()}) | extra
     if entry.code == "CHEM 1211K":
-        # This test route is present only on the semester page.
         groups |= {frozenset({"permission"})}
     return groups
 
 
 def credit_values(label: str) -> list[int]:
-    """Recognize the entire credit label, preserving discrete and continuous choices."""
     units = r"(?:[0-9]|1[0-8])\.000"
     if not re.fullmatch(rf"{units}(?:(?: TO | OR ){units})* Credit hours", label):
         raise ValueError("Unrecognized credit hours")
@@ -624,7 +618,6 @@ def verify(raw: bytes, entry: Registration, term: str) -> tuple[int, bool]:
             return 0, False
         raise ValueError("Check eligibility restrictions")
     if entry.code == "ENGL 1102":
-        # Keep the three-digit quarter course out of the semester credit identity.
         published = (
             "EXXX Y or ( (Undergraduate Semester level ENGL 1101 Minimum Grade of C "
             "or Undergraduate Quarter level ENGL 101 Minimum Grade of C) )"
@@ -633,8 +626,6 @@ def verify(raw: bytes, entry: Registration, term: str) -> tuple[int, bool]:
             raise ValueError("Review the semester and quarter requirements for ENGL 1102")
         return 1, True
     if entry.code == "CSE 2300":
-        # The unparenthesized AND after two ORs makes the scope of math ambiguous.
-        # Check the publication exactly, without interpreting it as an extra route.
         printed = NAME.sub(lambda m: f"{m[1]}[{m[2]}]", formula)
         if (
             printed
@@ -678,7 +669,6 @@ def read_detail(folder: Path, code: str, course: str) -> tuple[bytes, str, str]:
 
 
 def reference_source(folder: Path, code: str, course: str) -> Source:
-    """Check a reference independently of the rule in which its code appears."""
     if (code, course) not in reference_cases():
         raise ValueError("Unknown semester reference")
     key, url = locator(code, course)

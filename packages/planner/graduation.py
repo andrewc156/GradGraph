@@ -110,7 +110,6 @@ def _legislative(
 
 
 def _return_after_gap(record: Record, as_of: str) -> list[Check]:
-    """Transcript evidence can prompt a question, never establish a readmission date."""
     terms = sorted(
         {
             row.term

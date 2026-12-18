@@ -33,7 +33,6 @@ POOL_THRESHOLD = 450
 
 
 def _windows(req: PlanRequest):
-    """Partition finish dates where the degree approvals differ. Never extend an expired approval."""
     approvals = [
         x for x in req.record.approvals if x.kind in {"degree", "progression", "waiver", "topic"}
     ]

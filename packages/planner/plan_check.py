@@ -122,7 +122,6 @@ def _metrics(req: PlanRequest, plan: PlanResult, unlisted: int):
 
 
 def _degree_support(req, projected, progress) -> set[str]:
-    """A slot already covered by equally good credit cannot justify an extra repeat."""
     prior = {r.key: r for r in earned_rows(history(req), req.record.approvals)}
     rows = {r.id: r for r in projected.attempts}
     sources = set()
@@ -153,7 +152,6 @@ def _degree_support(req, projected, progress) -> set[str]:
 
 
 def _linked_reasons(req, projected, assignments):
-    """A selected CRN can be the only reason another component is needed."""
     if not req.snapshot:
         return
     listings = {(s.term, s.crn): s for s in req.snapshot.sections if s.links}
@@ -185,7 +183,6 @@ def _linked_reasons(req, projected, assignments):
 
 
 def extra_reasons(req, projected, assignments, progress, loads):
-    """Build an independent chain of necessity from each unallocated attempt to a goal."""
     degree = catalog(req.record.year)
     prefs = req.settings
     existing = {a.id for a in req.record.attempts}

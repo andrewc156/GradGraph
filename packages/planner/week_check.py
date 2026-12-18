@@ -45,7 +45,6 @@ def _valid_shifts(job: FlexibleWork | None, shifts: list[Meeting]) -> bool:
 
 
 def check_meetings(meetings: list[Meeting], travel: Travel) -> list[str]:
-    """Check a proposed section against other commitments on shared dates."""
     return _calendar({"": meetings}, travel, [])
 
 

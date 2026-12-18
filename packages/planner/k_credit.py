@@ -21,7 +21,6 @@ MATH_TARGETS = {
     "MATH 1190": ["MATH 1113"],
     "MATH 2202": ["MATH 1113", "MATH 1190"],
 }
-# Reviewed 2026–27 sequences. ARAB and ASL stop at 1002.
 ELEMENTARY = {"ARAB", "ASL"}
 INTERMEDIATE = {
     "CHIN",

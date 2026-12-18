@@ -58,7 +58,6 @@ GRANTS = [
 
 
 def topic_rule(body: str) -> tuple[str, int] | None:
-    """Return the supported condition and its position in a single description."""
     hits = [(condition, m) for pattern, condition in GRANTS for m in pattern.finditer(body)]
     if not hits or len({note for note, _ in hits}) != 1:
         return None

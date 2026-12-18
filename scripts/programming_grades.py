@@ -28,7 +28,6 @@ def targets(degree: Edition) -> dict[str, list[str]]:
 
 
 def stated(text: str, pair: list[str]) -> str | None:
-    """Only read the named route. A B on an alternate course cannot qualify the pair."""
     line = re.split(
         r" (?:Concurrent:|Corequisite:|Description\b|The second\b|The course\b|This course\b|An introduction\b|Introduction\b)",
         " ".join(text.split()),
@@ -65,7 +64,6 @@ def stated(text: str, pair: list[str]) -> str | None:
 
 
 def semester_grade(text: str, pair: list[str]) -> str:
-    """Require one unambiguous record of the minimum for each named component."""
     prefix, marker, body = text.partition("Prerequisites:")
     if not prefix or not marker or marker in body:
         raise ValueError("Check the semester prerequisite field")

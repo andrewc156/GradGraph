@@ -36,7 +36,6 @@ from .schedule import Availability
 
 @cache
 def planner_revision() -> str:
-    """Distinguish model and replay changes on the same OR-Tools release."""
     digest = hashlib.sha256()
     digest.update(zero_hours().model_dump_json().encode())
     for path in sorted(Path(__file__).parent.glob("*.py")):
@@ -155,7 +154,6 @@ def history(req: PlanRequest) -> list[Attempt]:
 
 
 def prior_cutoff(req: PlanRequest) -> str:
-    """Include earlier commitments without importing decisions from beyond the start."""
     return max(
         [
             min(req.record.as_of, req.settings.start, key=term_number),
@@ -185,7 +183,6 @@ def earned_rows(rows: list[Attempt], approvals: Sequence[Approval] = ()) -> list
 
 
 def simultaneous_issues(req: PlanRequest) -> list[str]:
-    """DUPL CRSE applies even when different topics can both earn credit."""
     groups = defaultdict(list)
     terms = set(req.settings.calendar)
     for row in req.record.attempts:
@@ -217,7 +214,6 @@ def simultaneous_issues(req: PlanRequest) -> list[str]:
 
 
 def pending_grades(rows: list[Attempt]) -> dict[str, str]:
-    """Report the latest unresolved posting even when other attempts have grades."""
     return {
         row.course: f"Resolve the {row.grade} in {row.course} with KSU before planning a new attempt."
         for row in sorted(rows, key=lambda a: (term_number(a.term), a.id))

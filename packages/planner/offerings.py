@@ -39,7 +39,6 @@ def version() -> str:
 
 
 def forecast_terms(course: str) -> set[str]:
-    """Positive cells without student assumptions or section overrides."""
     index, rows = _forecast()
     return {
         term
@@ -49,7 +48,6 @@ def forecast_terms(course: str) -> set[str]:
 
 
 def forecast_courses() -> set[str]:
-    """Retain only the forecast courses in the planner's undergraduate code range."""
     return {
         course
         for course in _forecast()[1]

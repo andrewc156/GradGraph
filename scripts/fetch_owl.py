@@ -45,7 +45,6 @@ def seconds(value: str, now: float, *, reset: bool = False) -> float:
 
 
 def server_delay(headers: httpx.Headers, now: float) -> float:
-    """Keep server deadlines even when they exceed the local exponential ceiling."""
     if stamp := headers.get("date"):
         try:
             # Account for a server clock behind the local clock on absolute deadlines.
@@ -72,7 +71,6 @@ def write(path: Path, data: bytes):
 
 
 def save_capture(path: Path, url: str, raw: bytes, code: str, course: str):
-    """Publish the HTML last. An interrupted publication can finish from the staged page."""
     if len(raw) > 5 * 1024**2:
         raise ValueError("Owl Express page exceeds the offline limit")
     term = term_for(code)
@@ -96,12 +94,10 @@ def save_capture(path: Path, url: str, raw: bytes, code: str, course: str):
 
 
 def minimum_interval(folder: Path) -> float:
-    """A throttle persists across both workers, retries and resumptions of this cache."""
     return THROTTLED_INTERVAL if (folder / ".owl-throttled").exists() else INTERVAL
 
 
 def request(client: httpx.Client, folder: Path, url: str) -> bytes:
-    """Caller holds the shared cache lock. Every HTTP attempt reserves a slot first."""
     state = folder / ".owl-next"
     for attempt in range(MAX_RETRIES + 1):
         if state.exists():
@@ -162,7 +158,6 @@ def request(client: httpx.Client, folder: Path, url: str) -> bytes:
 
 
 def fetch(client: httpx.Client, folder: Path, code: str, course: str) -> str:
-    """Serialize sends across processes, including the response that can change the next slot."""
     import fcntl
 
     if code not in TERMS or course != normalize_course(course):
@@ -201,7 +196,6 @@ def targets(part: str):
 
 
 def check_cache(folder: Path, todo: list[tuple[str, str]]):
-    """Verify both workers' shared timing history and check the requested files offline."""
     events = [
         json.loads(line) for line in (folder / ".owl-requests.jsonl").read_text().splitlines()
     ]
@@ -209,7 +203,6 @@ def check_cache(folder: Path, todo: list[tuple[str, str]]):
     for event in events:
         if event.get("throttled") or event["status"] in {429, 503}:
             floor = THROTTLED_INTERVAL
-        # Earlier logs recorded only the start and the shared three-second deadline.
         finished = event.get("finished", event["start"])
         interval = event.get("interval", 3.0)
         if not (

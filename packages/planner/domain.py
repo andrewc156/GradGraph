@@ -63,7 +63,6 @@ class Domain:
     committed_credit: dict[int, list[Attempt]]
 
     def baseline(self, *, before: str | None = None) -> dict[str, Attempt]:
-        """Awards after all earlier commitments, before any solver-generated attempts."""
         cutoff = term_number(before) if before else None
         last = max((t for t in self.committed_credit if cutoff is None or t < cutoff), default=None)
         rows = self.committed_credit[last] if last is not None else self.earned

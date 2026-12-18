@@ -200,7 +200,6 @@ class AllocationModel:
         self.raw = sum(self.selected)
 
     def major_without(self, model: cp_model.CpModel, attempt: str):
-        """Reapply each bucket cap before deciding if a resident repeat is necessary."""
         total = 0
         for rid, credited in self.major.items():
             parts = self.resident_parts[rid]

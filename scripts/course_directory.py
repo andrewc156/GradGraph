@@ -29,8 +29,6 @@ from packages.planner.records import LEARNING_SUPPORT, REPEATS
 from scripts.catalogs import SOURCES, Facts, reviewed_courses
 from scripts.course_evidence import pages_of, read_pdf
 
-# Start a new segment at every heading, including a title repeated in a prerequisite.
-# Never let the next course's credit line complete the previous one.
 HEADING = re.compile(r"^(Phys|[A-Z]{2,6}) *([1-4]\d{3}[A-Z]?|09\d\d) *: *", re.MULTILINE)
 CREDITS = re.compile(
     r"^(?:[0-9 \-().,a-z]{1,110}\b(?:Class|Laboratory) Hours?\s+)?"
@@ -45,7 +43,6 @@ BAD_TITLE = re.compile(
 
 
 def separate_credit_line(fragment: str) -> str:
-    """Recover a joined title and an explicit optional-credit note in the KSU archive."""
     fragment = re.sub(
         r"(?<=[A-Za-z])(?=\d{1,2}(?:-\d{1,2})?\s+(?:Class|Credit)\s+Hours?\b)",
         "\n",
@@ -92,7 +89,6 @@ def extract(
             title = " ".join(unclear[1].split())
             if title and not BAD_TITLE.search(title):
                 headings[code].append(CourseHeading(title=title, page=page))
-        # Billing units alone cannot establish the academic value of an audit.
         if audit := AUDIT_HOURS.match(fragment):
             title = " ".join(audit[1].split())
             description = body[m.end() : min(stop, m.end() + 2000)]
@@ -147,7 +143,6 @@ NON_STEM = re.compile(r"\bnot\s+allowed\s+for\s+(?P<scope>STEM\s+majors)\b", re.
 def restrictions(
     text: str, source: Source, first: int, last: int, phrase: re.Pattern[str]
 ) -> dict[str, int]:
-    """The restriction can be on the page following the credit line."""
     pages = pages_of(text, source)[first - 1 : last]
     ends = list(accumulate(len(page) + 1 for page in pages))
     body = "\n".join(pages)
@@ -189,7 +184,6 @@ def publication(degree: Edition) -> Source:
 
 
 def verify_grants(book: PageDirectory) -> None:
-    """Keep the small form lookup synchronized with the reviewed original."""
     degree = catalog(book.edition)
     if overlap := book.entries.keys() & degree.courses.keys():
         raise ValueError(f"Use named degree entries for {sorted(overlap)}")

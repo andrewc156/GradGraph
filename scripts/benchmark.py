@@ -65,7 +65,6 @@ APPLIED = {
 
 
 def verify(name: str, body: dict) -> dict:
-    """Fail the run if a rejection, timeout or omitted edition looks like a fast response."""
     if name == "comparison":
         rows = body["rows"]
         if [row["eligibility"]["year"] for row in rows] != list(YEARS) or list(APPLIED) != list(
@@ -162,7 +161,6 @@ def sample(client, name):
 
 
 def profile() -> dict:
-    """Instrument the native CP-SAT boundary on a separate untimed CLI pass."""
     original = cp_model.CpSolver.solve
     output = {}
     durations = []

@@ -7,7 +7,6 @@ from .model import PlanningModel
 
 
 def _smallest(match: Match, donor: bool) -> int:
-    """Minimum raw hours before capping credit at the rule's applied hours."""
     rule = match.rule
     floor = rule.hours + int(donor)
     if rule.operator in {"course", "any_of"}:
@@ -38,7 +37,6 @@ def _required(instance: PlanningModel) -> dict[str, int]:
 
 
 def minimum_workload(instance: PlanningModel) -> int:
-    """Commitments consume load once. Only their surviving credit reduces the deficit."""
     fixed = sum(o.row.credits for o in instance.data.options if o.fixed)
     baseline = {r.id: r for r in instance.data.baseline().values()}
     allocation = instance.allocation
@@ -66,7 +64,6 @@ def minimum_workload(instance: PlanningModel) -> int:
 
 
 def tighten_exact_hours(model: cp_model.CpModel, instance: PlanningModel, enrolled_hours: int):
-    """Only after fixing the load. Equality forces every available credit into a rule."""
     fixed = {o.row.id: o.row.credits for o in instance.data.options if o.fixed}
     prior = sum(row.credits for row in instance.data.baseline().values())
     required = _required(instance)

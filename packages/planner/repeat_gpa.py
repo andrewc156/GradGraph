@@ -43,7 +43,6 @@ class Winner(NamedTuple):
 def outcomes(
     ordered: list[Attempt], variable: set[str], last_enrollment: int
 ) -> dict[Winner | None, int]:
-    """Future repeats see only the current winner. Keep the cheapest way to reach each."""
     states: dict[Winner | None, int] = {None: 0}
     for row in ordered:
         if row.grade not in POINTS:
@@ -100,7 +99,6 @@ def _highest(points: int, hours: int, repeats: list[list[Contribution]]) -> str 
 
 
 def possible_points(choices: Iterable[tuple[int, Iterable[int]]]) -> int:
-    """Bit n is set exactly when a combination of whole grades earns n points."""
     possible = 1
     for credits, scores in choices:
         previous, possible = possible, 0

@@ -123,7 +123,6 @@ def build() -> str:
 
 
 def replay(folder: Path) -> None:
-    """Use a fresh output path and compare both reviewed artifacts byte for byte."""
     with TemporaryDirectory() as temporary:
         candidate = Path(temporary) / "forecast"
         extract(folder / "forecast.html", folder / "forecast.meta", candidate)

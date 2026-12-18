@@ -6,7 +6,6 @@ from packages.planner.records import Approval, Attempt
 
 
 def record(*codes, term="Fall 2026", grade="C"):
-    # Independently transcribed from the 2026-27 archive pp. 838, 1261 and 1328.
     values = {"CPE 3000": 4, "MTRE 2710": 2, "MATH 1179": 4, "MATH 1189": 1, "MATH 1190": 4}
     return [
         Attempt(

@@ -317,7 +317,6 @@ class PlanningModel:
         model.add(sum(self.loads) >= 120 - sum(r.credits for r in data.earned))
 
     def _program_preferences(self):
-        """Score only core choices involving new work. Earlier awards remain eligible."""
         new = {o.row.id for o in self.data.options if not o.fixed}
         penalties = []
         for match in self.allocation.matches.values():
