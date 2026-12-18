@@ -12,7 +12,6 @@ from .catalog import CURRENT, YEARS, catalog, credit_conflicts
 from .credits import progression_approval
 from .directory import published_hours
 from .records import (
-    NON_INSTRUCTION,
     POINTS,
     Approval,
     Attempt,
@@ -168,7 +167,7 @@ def _totals(lines: list[GpaLine]) -> GpaTotals:
 
 
 def _enrolled(row: Attempt) -> bool:
-    return row.resident and row.status != "planned" and row.grade not in NON_INSTRUCTION
+    return row.shows_enrollment and row.status != "planned"
 
 
 def _order(row: Attempt) -> tuple[int, str]:
@@ -261,6 +260,11 @@ def posted_gpa(
         if row.renewal:
             ambiguities.append(
                 f"{row.course}: confirm Academic Renewal credit and residence with the Registrar."
+            )
+        if row.resident and row.grade == "NA":
+            ambiguities.append(
+                f"{row.course} in {row.term}: NA means never attended and changes to W. "
+                "Confirm the enrollment date with KSU. NA alone does not trigger a repeat exclusion here."
             )
         if row.grade in {"WF", "W#", "P"}:
             ambiguities.append(f"{row.course}: verify {row.grade} under the policy for {row.term}.")
@@ -492,7 +496,7 @@ def compute_gpa(request: GpaRequest) -> GpaResult:
                 f"{row.course} has a published B minimum in {request.year}. "
                 "Confirm progression separately from permission to register."
             )
-        elif (grade in POINTS and POINTS[grade] < 2) or grade in {"U", "W", "WM", "W#"}:
+        elif (grade in POINTS and POINTS[grade] < 2) or grade in {"U", "W", "WM", "W#", "NA"}:
             result.recheck_attempt_ids.append(row.id)
         assumed = row.model_copy(update={"status": "completed"}) if grade else row
         scenario.append(assumed)

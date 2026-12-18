@@ -13,11 +13,19 @@ from .audit_types import AuditRequest
 from .catalog import YEARS, UnavailableCatalog, catalog, policy_sources
 from .directory import course_directory, instruction_year
 from .enrollment import rulebook
-from .gpa import NON_INSTRUCTION, posted_gpa
+from .gpa import posted_gpa
 from .graduation import graduation_checks
 from .offerings import availability, version
 from .outcome import SolveVersion
-from .records import POINTS, REPEAT_POLICIES, Approval, Attempt, Letter, term_number
+from .records import (
+    NON_INSTRUCTION,
+    POINTS,
+    REPEAT_POLICIES,
+    Approval,
+    Attempt,
+    Letter,
+    term_number,
+)
 from .scenario import PlanRequest
 from .schedule import Availability
 

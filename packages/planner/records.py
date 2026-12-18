@@ -154,6 +154,11 @@ class Attempt(Model):
         return self.origin == "KSU"
 
     @property
+    def shows_enrollment(self) -> bool:
+        """Evidence of KSU enrollment for the recorded or projected term."""
+        return self.resident and self.grade not in NON_INSTRUCTION and self.grade != "NA"
+
+    @property
     def instruction(self) -> bool:
         return self.resident and self.grade not in NON_INSTRUCTION and not self.renewal
 

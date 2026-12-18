@@ -116,9 +116,7 @@ def _return_after_gap(record: Record, as_of: str) -> list[Check]:
         {
             row.term
             for row in record.attempts
-            if row.resident
-            and row.grade not in NON_INSTRUCTION
-            and row.grade != "NA"
+            if row.shows_enrollment
             and (row.status != "completed" or term_number(row.term) <= term_number(as_of))
         },
         key=term_number,
@@ -157,7 +155,7 @@ def _registration(record: Record, as_of: str) -> list[Check]:
             upcoming.add(row.term)
         elif term_number(row.term) > term_number(as_of):
             continue
-        elif row.grade not in {"W", "WM", "W#"}:
+        elif row.grade not in {"W", "WM", "W#", "NA"}:
             loads[row.term] += row.credits
         if row.repeat_credit:
             continue
@@ -176,6 +174,8 @@ def _registration(record: Record, as_of: str) -> list[Check]:
             missing.append(f"{row.course} in {row.term}")
     repeated = sorted(course for course, count in attempts.items() if count >= 2)
     detail = "KSU attempts include withdrawals. Approved repeatable courses are exempt."
+    if any(row.resident and row.grade == "NA" for row in record.attempts):
+        detail += " NA is counted as a prospective W. Confirm the attempt count with KSU."
     if any(row.grade in {"W#", "WM"} for row in record.attempts):
         detail += " Confirm whether KSU counts WM or W# withdrawals toward the limit."
     if missing:
