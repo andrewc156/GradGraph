@@ -593,6 +593,19 @@
       "review_state": "checked",
       "format": "PDF",
       "finding": "CSCI 1301K, GEOL 1121K, SPAN 2001 and SPAN 2002 earn elective credit only through eCore. The calendar is separate from KSU’s."
+    },
+    {
+      "source_id": "policy.index.2026-2027",
+      "edition": "2026-2027",
+      "locator": "Academic policies / contents",
+      "retrieved_at": "2026-12-18T20:14:40.742815+00:00",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9340",
+      "content_hash": "f33995981c25300e363a02f6ce991612c0e418608438d4f9ec86ce5acbad7ba3",
+      "format": "rendered text",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "finding": "Verified the undergraduate policy index and graduation section for this edition. Grade thresholds have separate sources."
     }
   ],
   "notes": [

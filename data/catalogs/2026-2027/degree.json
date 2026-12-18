@@ -1,5 +1,5 @@
 {
-  "version": "a13a3d9f42ff0d56",
+  "version": "19c3a3b2a2e2e012",
   "year": "2026-2027",
   "program": "Computer Science, B.S.",
   "institution": "Kennesaw State University",
@@ -4266,6 +4266,19 @@
       "review_state": "checked",
       "format": "PDF",
       "finding": "CSCI 1301K, GEOL 1121K, SPAN 2001 and SPAN 2002 earn elective credit only through eCore. The calendar is separate from KSU’s."
+    },
+    {
+      "source_id": "policy.index.2026-2027",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9340",
+      "edition": "2026-2027",
+      "locator": "Academic policies / contents",
+      "retrieved_at": "2026-12-18T20:14:40.742815+00:00",
+      "content_hash": "f33995981c25300e363a02f6ce991612c0e418608438d4f9ec86ce5acbad7ba3",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Verified the undergraduate policy index and graduation section for this edition. Grade thresholds have separate sources."
     },
     {
       "source_id": "grading.2026-2027",

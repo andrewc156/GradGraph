@@ -423,7 +423,7 @@ The [additional course pages](../data/sources/course_hours/2025-2026.pages.json)
 
 ## 2026-2027
 
-Revision [a13a3d9f42ff0d56](../data/sources/editions/2026-2027.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [19c3a3b2a2e2e012](../data/sources/editions/2026-2027.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 158 of 158 named courses. [Dated entries and page numbers](../data/sources/editions/2026-2027.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -436,6 +436,7 @@ The [wider credit index](../data/sources/course_hours/2026-2027.csv) covers 3,15
 - [Core IMPACTS, BSCS and course descriptions / PDF pp. 109–117, 172–176 and individual entries](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=109) · 2026-12-18 · checked. The university archive confirms all named BSCS course hours, including ARAB and ASL. The Applied Math recommendation in the degree differs from the caution for CS majors in MATH 1179.
 - [KSU eCore courses / Course equivalencies](https://www.kennesaw.edu/ecore/courses.php) · 2026-12-18 · checked. KSU links to the USG table. Check the agreement dates, exact posting and program use with your advisor. A shared title does not establish a substitution.
 - [eCore at KSU / PDF pp. 118–119](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=118) · 2026-12-18 · checked. CSCI 1301K, GEOL 1121K, SPAN 2001 and SPAN 2002 earn elective credit only through eCore. The calendar is separate from KSU’s.
+- [Academic policies / contents](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9340) · 2026-12-18 · checked. Verified the undergraduate policy index and graduation section for this edition. Grade thresholds have separate sources.
 - [Grading §§3.1–3.3, 3.7](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9271) · 2026-12-17 · checked. Keep posted grades, institutional repeat treatment and cumulative attempts distinct. Re-enrollment cannot clear an incomplete.
 - [Program Requirements and Graduation §§5.1–5.6, 5.9, 5.11](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9273) · 2026-12-17 · checked. University GPA, residence, upper division credit, grade floors, writing, continuous enrollment, duplicate credit and legislation.
 
