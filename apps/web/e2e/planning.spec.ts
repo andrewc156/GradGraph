@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import path from "node:path";
+import degree from "../../../fixtures/degree.json" with { type: "json" };
 
 async function open(page: Page) {
   await page.goto("/");
@@ -125,6 +126,53 @@ test("preview section file before applying and discard invalid imports", async (
   await expect(page.getByText("Section listed · SYN-01")).toHaveCount(0);
   await page.getByRole("button", { name: "Restore original" }).click();
   await expect(page.getByText("Section listed · SYN-01")).toBeVisible();
+});
+
+test("section permission is visible in Record and tied to the right CRN on a recomputed plan", async ({
+  page,
+}) => {
+  const finish = await open(page);
+  await page.getByRole("button", { name: "Record", exact: true }).click();
+  await page.getByText(/Approvals \(0\)/).click();
+  await page.getByRole("button", { name: "Add approval" }).click();
+  const form = page
+    .locator("form.approval-fields")
+    .filter({ hasText: "Approval type" });
+  await form.getByLabel("Approval type").selectOption("permission");
+  await form.getByLabel("Courses covered").fill("CS 3305");
+  await form.getByLabel("Status").selectOption("documented");
+  await form.getByLabel("Section CRN").fill("SYN-01");
+  await form.getByLabel("Evidence").fill("Synthetic section clearance");
+  await form.getByRole("button", { name: "Save approval" }).click();
+  await expect(form.getByRole("alert")).toContainText("one course");
+  await form.getByLabel("First term").fill("Spring 2027");
+  await form.getByRole("button", { name: "Save approval" }).click();
+  await expect(page.locator(".approvals")).toContainText("CRN SYN-01");
+  await page.getByRole("button", { name: "Plan", exact: true }).click();
+  const snapshot = {
+    ...degree.snapshot,
+    sections: degree.snapshot.sections.map((s) => ({ ...s, permission: true })),
+  };
+  await page.locator(".section-import > summary").click();
+  await page.getByLabel("Import sections").setInputFiles({
+    name: "permissions.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(snapshot)),
+  });
+  await page.getByRole("button", { name: "Replace schedule" }).click();
+  await expect(finish).toHaveText("Fall 2027");
+  await page.getByRole("button", { name: "Details for CS 3305" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText("Section permission · Approval 1");
+  await expect(dialog).not.toContainText("Synthetic section clearance");
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Record", exact: true }).click();
+  await page.getByText(/Approvals \(1\)/).click();
+  await page.getByRole("button", { name: /Edit .*permission 1/i }).click();
+  await form.getByLabel("Section CRN").fill("SYN-02");
+  await form.getByRole("button", { name: "Save changes" }).click();
+  await page.getByRole("button", { name: "Plan", exact: true }).click();
+  await expect(finish).toHaveText("Spring 2028");
 });
 
 test("documented approvals require evidence and scope", async ({ page }) => {

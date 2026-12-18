@@ -34,6 +34,7 @@ export const approvalSchema = z
     courses,
     substitutes_for: courses,
     rule: z.string().trim().max(90).default(""),
+    crn: attemptSchema.shape.id.nullish(),
     catalog_year: z
       .string()
       .regex(/^20\d\d-20\d\d$/)
@@ -60,6 +61,32 @@ export const approvalSchema = z
       !["degree", "progression", "waiver", "topic"].includes(row.kind)
     )
       issue("catalog_year", "Only degree decisions can have a catalog year.");
+    if (
+      row.crn &&
+      (row.kind !== "permission" ||
+        row.courses.length !== 1 ||
+        !row.start ||
+        row.start !== row.until)
+    )
+      issue(
+        "crn",
+        "A section permission needs one course, its CRN and one term.",
+      );
+    if (
+      ["waiver", "overload"].includes(row.kind) &&
+      (row.courses.length || row.substitutes_for.length || row.topic)
+    )
+      issue("courses", "This decision cannot have course or topic limits.");
+    if (["repeat", "overload"].includes(row.kind) && row.rule)
+      issue("rule", "This decision cannot be limited to a specific rule.");
+    if (
+      ["waiver", "repeat", "permission", "pairing"].includes(row.kind) &&
+      (row.substitutes_for.length || row.credits != null)
+    )
+      issue(
+        "credits",
+        "Enter credit limits or substitutions separately from this decision.",
+      );
     if (
       row.kind === "progression" &&
       (row.credits != null || row.substitutes_for.length || row.topic)
@@ -136,8 +163,10 @@ export function readApproval(form: FormData) {
   const kind = value("kind");
   const start = value("start") || null;
   const rule = value("rule");
+  const crn = value("crn");
   return approvalSchema.safeParse({
     ...Object.fromEntries(form),
+    ...(form.has("crn") && { crn: crn || null }),
     ...(form.has("catalog_year") && {
       catalog_year: value("catalog_year") || null,
     }),
@@ -146,7 +175,7 @@ export function readApproval(form: FormData) {
     courses: list("courses"),
     substitutes_for: list("substitutes_for"),
     start,
-    until: kind === "overload" ? start : value("until") || null,
+    until: kind === "overload" ? start : value("until") || (crn ? start : null),
     credits: value("credits") ? Number(value("credits")) : null,
   });
 }

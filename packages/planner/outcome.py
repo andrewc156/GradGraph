@@ -32,6 +32,7 @@ class Placement(Model):
     offering: Availability
     enrollment: Evidence
     crn: str | None
+    section_approval: int | None = Field(default=None, ge=1, le=100, exclude_if=lambda v: v is None)
     warnings: list[str]
 
 

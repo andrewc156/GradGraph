@@ -220,6 +220,8 @@ export interface components {
              * @default
              */
             rule: string;
+            /** Crn */
+            crn?: string | null;
             /** Catalog Year */
             catalog_year?: string | null;
             /**
@@ -1051,6 +1053,8 @@ export interface components {
             enrollment: components["schemas"]["Evidence"];
             /** Crn */
             crn: string | null;
+            /** Section Approval */
+            section_approval?: number | null;
             /** Warnings */
             warnings: string[];
         };

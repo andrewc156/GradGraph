@@ -166,7 +166,13 @@ def _section_issues(request, base, report, entry, current):
         if strict and (s.status != "open" or not s.timing_known):
             return "needs a confirmed open seat and verified timing"
         if (s.permission or s.status == "permission") and not permitted(
-            request.record.approvals, "permission", course, term, s.topic, entry.id if entry else ""
+            request.record.approvals,
+            "permission",
+            course,
+            term,
+            s.topic,
+            entry.id if entry else "",
+            crn=s.crn,
         ):
             return "needs section permission"
         if current and current.topic.casefold() != s.topic.casefold():

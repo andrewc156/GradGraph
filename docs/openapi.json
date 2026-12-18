@@ -529,6 +529,18 @@
             "title": "Rule",
             "default": ""
           },
+          "crn": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_.:-]{1,80}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Crn"
+          },
           "catalog_year": {
             "anyOf": [
               {
@@ -3103,6 +3115,19 @@
               }
             ],
             "title": "Crn"
+          },
+          "section_approval": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Section Approval"
           },
           "warnings": {
             "items": {

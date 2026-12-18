@@ -39,6 +39,13 @@ def report() -> str:
         ),
         "",
         (
+            "In Record, a documented permission with a CRN covers one course and one term. "
+            "It cannot waive a prerequisite, open a different section or apply in a later term. "
+            "A course-wide permission has no CRN. Course details identify the decision by number without displaying the evidence. "
+            "The [approval tests](../tests/test_approval_limits.py) check these limits."
+        ),
+        "",
+        (
             "The [enrollment suite](../tests/test_enrollment.py) checks timing and grades. "
             "[Random curricula](../tests/test_random_curricula.py) compare the real solver with exhaustive assignments under two sets of credit caps. "
             "[Objective tests](../tests/test_objective_search.py) enumerate schedules with three required and two optional courses under all three profiles. "

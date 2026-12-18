@@ -163,7 +163,7 @@ def _check_sections(
         if strict and not section.timing_known:
             errors.append("Unverified timing in a strict term")
         if (section.permission or section.status == "permission") and not permitted(
-            req.record.approvals, "permission", code, term, row.topic, rule_id
+            req.record.approvals, "permission", code, term, row.topic, rule_id, crn=section.crn
         ):
             errors.append("Missing section permission")
         if settings.hard_start and any(m.start < settings.earliest_start for m in section.meetings):

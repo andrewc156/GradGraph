@@ -201,6 +201,7 @@ class Approval(Model):
     courses: list[CourseCode] = Field(default_factory=list, max_length=10)
     substitutes_for: list[CourseCode] = Field(default_factory=list, max_length=10)
     rule: str = Field(default="", max_length=90)
+    crn: Identifier | None = Field(default=None, exclude_if=lambda v: v is None)
     catalog_year: str | None = Field(
         default=None, pattern=r"^20\d\d-20\d\d$", exclude_if=lambda v: v is None
     )
@@ -219,6 +220,23 @@ class Approval(Model):
                 raise ValueError("Use consecutive years for one catalog")
             if self.kind not in {"degree", "progression", "waiver", "topic"}:
                 raise ValueError("Only a degree decision may specify a catalog year")
+        if self.crn and (
+            self.kind != "permission"
+            or len(self.courses) != 1
+            or not self.start
+            or self.start != self.until
+        ):
+            raise ValueError("A section permission needs one course, its CRN and one term")
+        if self.kind in {"waiver", "overload"} and (
+            self.courses or self.substitutes_for or self.topic
+        ):
+            raise ValueError("This decision cannot have course or topic limits")
+        if self.kind in {"repeat", "overload"} and self.rule:
+            raise ValueError("This decision cannot be limited to a specific rule")
+        if self.kind in {"waiver", "repeat", "permission", "pairing"} and (
+            self.substitutes_for or self.credits is not None
+        ):
+            raise ValueError("Enter credit limits or substitutions separately from this decision")
         if self.kind == "progression" and (
             self.credits is not None or self.topic or self.substitutes_for
         ):

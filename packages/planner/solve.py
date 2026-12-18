@@ -6,7 +6,7 @@ from time import perf_counter
 
 from .audit import ledger_view, recognized
 from .domain import domain
-from .enrollment import enrollment_check
+from .enrollment import enrollment_check, section_approval
 from .model import PlanningModel
 from .optimize import Search, conflict_set, optimize
 from .outcome import Placement, PlanResult, Repair
@@ -145,6 +145,7 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
                 offering=available,
                 enrollment=proof,
                 crn=section.crn if section else None,
+                section_approval=section_approval(req.record.approvals, section, opt.entry.id),
                 warnings=warnings,
             )
         )

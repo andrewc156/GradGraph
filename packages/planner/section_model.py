@@ -23,7 +23,13 @@ def can_select(req: PlanRequest, section: Section, option: Option) -> bool:
     if section.status == "waitlisted" and not prefs.waitlist:
         return False
     if (section.permission or section.status == "permission") and not permitted(
-        req.record.approvals, "permission", option.code, section.term, row.topic, option.entry.id
+        req.record.approvals,
+        "permission",
+        option.code,
+        section.term,
+        row.topic,
+        option.entry.id,
+        crn=section.crn,
     ):
         return False
     if section.credits is not None and section.credits != row.credits:

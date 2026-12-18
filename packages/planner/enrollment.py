@@ -22,6 +22,7 @@ from .records import (
     Term,
     term_number,
 )
+from .schedule import Section
 
 Timing = Literal["prior", "prior_or_same", "same_term"]
 GradeFloor = Literal["A", "B", "C", "D"]
@@ -188,16 +189,36 @@ def permitted(
     rule: str = "",
     *,
     specific: bool = False,
+    crn: str | None = None,
 ) -> bool:
     return any(
         ex.kind == kind
         and code in ex.courses
+        and (not ex.crn or ex.crn == crn)
         and ex.active(term)
         and (not specific or bool(ex.topic.strip()))
         and (not ex.topic or ex.topic.casefold() == topic.casefold())
         and (not ex.rule or ex.rule == rule)
         for ex in approvals
     )
+
+
+def section_approval(approvals: list[Approval], section: Section | None, rule: str) -> int | None:
+    """A CRN-limited decision cannot authorize a registration predicate."""
+    if not section or not (section.permission or section.status == "permission"):
+        return None
+    for number, decision in enumerate(approvals, 1):
+        if permitted(
+            [decision],
+            "permission",
+            section.course,
+            section.term,
+            section.topic,
+            rule,
+            crn=section.crn,
+        ):
+            return number
+    return None
 
 
 def prerequisite_routes(leaf: Predicate, entry: Registration, term: str, approvals: list[Approval]):

@@ -68,6 +68,25 @@ it("normalizes the target course without changing a registration rule ID", () =>
   expect(submit({ ...fields, rule }).data?.rule).toBe(rule);
 });
 
+it("keeps section-only permission tied to a single course and term", () => {
+  const fields = {
+    kind: "permission",
+    courses: "CS4850",
+    crn: "SYN-01",
+    start: "Spring 2027",
+  };
+  expect(submit(fields).data).toMatchObject({
+    crn: "SYN-01",
+    courses: ["CS 4850"],
+    start: "Spring 2027",
+    until: "Spring 2027",
+  });
+  expect(submit({ ...fields, start: "" }).success).toBe(false);
+  expect(submit({ ...fields, until: "Fall 2027" }).success).toBe(false);
+  expect(submit({ ...fields, courses: "CS 4850,CS 3502" }).success).toBe(false);
+  expect(submit({ ...fields, crn: "", start: "" }).success).toBe(true);
+});
+
 it("uses one term for an overload and defaults to pending", () => {
   expect(
     submit({ kind: "overload", start: "Summer 2027", credits: "15" }).data,
@@ -80,6 +99,19 @@ it("uses one term for an overload and defaults to pending", () => {
 });
 
 it.each([
+  {
+    kind: "overload",
+    credits: 21,
+    start: "Fall 2027",
+    until: "Fall 2027",
+    courses: ["CS 4850"],
+  },
+  { kind: "waiver", rule: "major.CS4850", credits: 1 },
+  { kind: "waiver", rule: "major.CS4850", topic: "AI" },
+  { kind: "permission", courses: ["CS 3502"], substitutes_for: ["CS 4850"] },
+  { kind: "pairing", courses: ["CSE 1321"], credits: 1 },
+  { kind: "repeat", courses: ["CS 3502"], rule: "major.CS3502" },
+  { kind: "repeat", courses: ["CS 3502"], crn: "1" },
   { kind: "degree", courses: ["CS 1301"] },
   { kind: "prerequisite", substitutes_for: ["CS 3305"] },
   {

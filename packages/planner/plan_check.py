@@ -8,7 +8,7 @@ from pydantic import ValidationError
 from .audit_check import check_audit
 from .catalog import catalog
 from .domain import registration
-from .enrollment import enrollment_check, permitted
+from .enrollment import enrollment_check, permitted, section_approval
 from .gpa import PENDING
 from .outcome import PlanResult
 from .planning_data import (
@@ -290,7 +290,7 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
             for source in unit.input_ids:
                 ledger[source].add(p.rule.id)
     degree = catalog(req.record.year)
-    crns = {(s.course, s.term): s.crn for w in plan.weeks for s in w.sections}
+    sections = {(s.course, s.term): s for w in plan.weeks for s in w.sections}
     for item in plan.assignments:
         row = item.attempt
         earlier = [a for a in projected.attempts if term_number(a.term) < term_number(row.term)]
@@ -337,8 +337,11 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
             or item.offering != available
         ):
             errors.append("Unsupported offering")
-        if item.crn != crns.get((row.course, row.term)):
+        section = sections.get((row.course, row.term))
+        if item.crn != (section.crn if section else None):
             errors.append("Section identifier mismatch")
+        if item.section_approval != section_approval(req.record.approvals, section, entry.id):
+            errors.append("Incorrect section approval")
         if set(item.requirements) != ledger[row.id]:
             errors.append("Incorrect applied requirements")
     justified = extra_reasons(req, projected, plan.assignments, plan.audit.progress, credits)

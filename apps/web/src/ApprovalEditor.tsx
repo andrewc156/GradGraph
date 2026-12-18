@@ -227,10 +227,16 @@ function ApprovalForm({
               </small>
             )}
             {kind === "permission" && (
-              <small>
-                For CS 4491, enter the exact topic and evidence of its
-                prerequisite clearance.
-              </small>
+              <>
+                <small>
+                  For a single section, enter one course, the first term and its
+                  CRN. Leave the last term blank. A section clearance cannot
+                  satisfy a prerequisite. Leave the CRN blank only for
+                  permission covering the course. For CS 4491, include the topic
+                  and evidence of its prerequisite clearance.
+                </small>
+                {field("crn", "Section CRN (optional)", "12345")}
+              </>
             )}
             {kind === "degree" && (
               <small>
@@ -411,6 +417,7 @@ export function Approvals({
                       : "",
                     rules.find((r) => r.id === row.rule)?.title ?? row.rule,
                     row.topic,
+                    row.crn && "CRN " + row.crn,
                     row.catalog_year && row.catalog_year + " only",
                     row.credits && row.credits + " cr",
                     row.start && "From " + row.start,

@@ -148,6 +148,9 @@ function Detail({
         <br />
         {item.offering.detail}
       </p>
+      {item.section_approval && (
+        <p>Section permission · Approval {item.section_approval}</p>
+      )}
       {!!item.offering.formats?.length && (
         <small>
           {item.offering.formats
