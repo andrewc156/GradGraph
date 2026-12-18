@@ -1,0 +1,194 @@
+"""Observable behavior of the shared Owl Express request budget, with no live network."""
+
+import itertools
+import json
+from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime
+from email.utils import format_datetime
+from types import SimpleNamespace
+
+import httpx
+import pytest
+
+from scripts import fetch_owl as owl
+
+TERM = "202608"
+PAGE = b"""<title>Detailed Course Information</title>
+<div class="staticheaders">Fall Semester 2026<br></div>
+<div class="pagebodydiv">No course to display</div>"""
+
+
+@pytest.fixture
+def clock(monkeypatch):
+    state = SimpleNamespace(now=1_800_000_000.0)
+
+    def sleep(seconds):
+        state.now += seconds
+
+    monkeypatch.setattr(owl, "time", SimpleNamespace(time=lambda: state.now, sleep=sleep))
+    return state
+
+
+def test_workers_share_retry_deadlines_and_exact_cache_hits(tmp_path, clock):
+    starts = []
+
+    def transport(req):
+        starts.append(clock.now)
+        if len(starts) == 1:
+            return httpx.Response(429, headers={"Retry-After": "9"})
+        if len(starts) == 2:
+            raise httpx.ReadTimeout("synthetic")
+        if len(starts) == 3:
+            return httpx.Response(503)
+        return httpx.Response(200, content=PAGE)
+
+    def worker(course):
+        with httpx.Client(transport=httpx.MockTransport(transport)) as client:
+            return owl.fetch(client, tmp_path, TERM, course)
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        outcomes = list(pool.map(worker, ["CS 3305", "CS 3305", "CS 3410"]))
+    assert sorted(outcomes) == ["cached", "unavailable", "unavailable"]
+    assert [t - starts[0] for t in starts] == [0, 9, 21, 45, 48]
+    cached = {p: p.read_bytes() for p in tmp_path.glob("owl-*")}
+    assert len(cached) == 6
+    assert worker("CS 3410") == "cached" and len(starts) == 5
+    assert all(p.read_bytes() == v for p, v in cached.items())
+    assert [
+        json.loads(row)["status"]
+        for row in (tmp_path / ".owl-requests.jsonl").read_text().splitlines()
+    ] == [429, 0, 503, 200, 200]
+
+
+@pytest.mark.parametrize(
+    "headers,expected",
+    [
+        ({"Retry-After": "905"}, 905),
+        (
+            {
+                "Retry-After": format_datetime(
+                    datetime.fromtimestamp(1_800_000_700, UTC), usegmt=True
+                )
+            },
+            700,
+        ),
+        ({"RateLimit-Remaining": "0", "RateLimit-Reset": "70"}, 70),
+        ({"X-RateLimit-Remaining": "0", "X-RateLimit-Reset": "1800000820"}, 820),
+        ({"RateLimit-Remaining": "2", "RateLimit-Reset": "60"}, 30),
+        ({"Retry-After": "bad"}, 0),
+    ],
+)
+def test_server_deadlines_outlive_local_backoff(headers, expected):
+    assert owl.server_delay(httpx.Headers(headers), 1_800_000_000) == expected
+
+
+def test_quota_on_success_applies_to_a_second_client_and_the_next_process(tmp_path, clock):
+    starts = []
+
+    def transport(request):
+        starts.append(clock.now)
+        return httpx.Response(200, headers={"Retry-After": "400"}, content=PAGE)
+
+    for code in ["CS 3305", "CS 3410"]:
+        with httpx.Client(transport=httpx.MockTransport(transport)) as client:
+            assert owl.fetch(client, tmp_path, TERM, code) == "unavailable"
+    assert starts[1] - starts[0] == 400
+    requests = [(TERM, "CS 3305"), (TERM, "CS 3410")]
+    owl.check_cache(tmp_path, requests)
+    with pytest.raises(FileNotFoundError):
+        owl.check_cache(tmp_path, [*requests, (TERM, "CS 3503")])
+    log = tmp_path / ".owl-requests.jsonl"
+    a, b = map(json.loads, log.read_text().splitlines())
+    b["start"] -= 1
+    log.write_text(json.dumps(a) + "\n" + json.dumps(b) + "\n")
+    with pytest.raises(ValueError, match="deadline"):
+        owl.check_cache(tmp_path, requests)
+
+
+def test_exhausted_budget_resumes_without_accepting_an_error_page(tmp_path, clock):
+    starts = []
+
+    def transport(request):
+        starts.append(clock.now)
+        return (
+            httpx.Response(503, content=PAGE)
+            if len(starts) <= 8
+            else httpx.Response(200, content=PAGE)
+        )
+
+    with httpx.Client(transport=httpx.MockTransport(transport)) as client:
+        with pytest.raises(RuntimeError, match="Retry limit"):
+            owl.fetch(client, tmp_path, TERM, "CS 3305")
+        assert not list(tmp_path.glob("*.html"))
+        assert owl.fetch(client, tmp_path, TERM, "CS 3305") == "unavailable"
+    assert [b - a for a, b in itertools.pairwise(starts)] == [6, 12, 24, 48, 96, 192, 300, 300]
+
+
+@pytest.mark.parametrize("status", [200, 301, 403, 404])
+def test_access_pages_and_redirects_do_not_replace_public_evidence(tmp_path, clock, status):
+    sends = []
+
+    def transport(request):
+        sends.append(request.url)
+        return httpx.Response(
+            status, content=b"Please sign in", headers={"Location": "https://example.com/"}
+        )
+
+    with (
+        httpx.Client(transport=httpx.MockTransport(transport)) as client,
+        pytest.raises(ValueError),
+    ):
+        owl.fetch(client, tmp_path, TERM, "CS 3305")
+    assert len(sends) == 1 and not list(tmp_path.glob("owl-*"))
+
+
+def test_restart_after_partial_sidecars_and_corrupt_cache_keeps_original_bytes(
+    tmp_path, clock, monkeypatch
+):
+    sends = []
+
+    def transport(request):
+        sends.append(request.url)
+        return httpx.Response(200, content=PAGE)
+
+    write = owl.write
+
+    def interrupt(path, data):
+        if path.suffix == ".txt":
+            raise InterruptedError()
+        write(path, data)
+
+    with httpx.Client(transport=httpx.MockTransport(transport)) as client:
+        monkeypatch.setattr(owl, "write", interrupt)
+        with pytest.raises(InterruptedError):
+            owl.fetch(client, tmp_path, TERM, "CS 3305")
+        monkeypatch.setattr(owl, "write", write)
+        assert owl.fetch(client, tmp_path, TERM, "CS 3305") == "unavailable"
+        (page,) = tmp_path.glob("*.html")
+        assert page.read_bytes() == PAGE
+        page.write_bytes(b"changed")
+        with pytest.raises(ValueError):
+            owl.fetch(client, tmp_path, TERM, "CS 3305")
+        assert page.read_bytes() == b"changed"
+        assert len(sends) == 1
+
+
+def test_absolute_retry_deadline_uses_the_server_clock_if_behind():
+    headers = httpx.Headers(
+        {
+            "Date": "Fri, 18 Dec 2026 20:00:00 GMT",
+            "Retry-After": "Fri, 18 Dec 2026 20:05:00 GMT",
+        }
+    )
+    assert owl.server_delay(headers, datetime(2026, 12, 18, 20, 3, tzinfo=UTC).timestamp()) == 300
+
+
+def test_the_two_queues_cover_every_edition_semester_and_registration_control():
+    fall = set(owl.targets("fall"))
+    later = set(owl.targets("later"))
+    assert set(owl.cases()) | set(owl.missing_cases()) <= later
+    for year in owl.YEARS:
+        first, spring, summer = owl.academic_terms(year)
+        for code in owl.catalog(year).courses:
+            assert (first, code) in fall
+            assert {(spring, code), (summer, code)} <= later

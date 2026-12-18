@@ -209,6 +209,17 @@ Compare a candidate with the [reviewed records](../data/sources/programming.json
 
 ## Check a semester in Owl Express
 
+The optional [downloader](../scripts/fetch_owl.py) reads public course details on macOS or Linux. Run the following commands with the **same capture directory**. They can run together. The first covers all named fall courses. The second covers the other two semesters and the registration controls. Pass `--include extra.json` to check additional pairs such as `[["201808","CS 4265"]]`.
+
+```sh
+uv run python -m scripts.fetch_owl /path/to/captures fall
+uv run python -m scripts.fetch_owl /path/to/captures later
+```
+
+Both workers share a file lock and a deadline. After each response they wait at least three seconds before the next request. Transient failures trigger waits of 6, 12, 24, 48, 96, 192 and 300 seconds. Server retry and quota deadlines can extend these waits. After the last failure the worker exits with the unfinished entry pending. Reuse the same command to resume. Request starts, responses and deadlines are in `.owl-requests.jsonl` in the capture directory.
+
+A repeated run verifies and reuses the original files, including confirmed blank responses. It never refreshes a reviewed capture. Use a separate directory for a new revision and keep the old one. The offline build, CI and planner do not run the downloader. After both queues finish, repeat each command with `--check` for an offline check of the shared deadline history, hashes, course codes, terms and hours.
+
 The [semester ledger](registration.md#registration-in-a-specific-semester) links the reviewed public course detail pages. The [metadata](../data/sources/registration.json) uses keys such as `owl.202701.CS3305`. Keep the original HTML outside the repository. For this example the filenames are `owl-202701-CS3305.html` and `owl-202701-CS3305.meta`. The JSON sidecar contains the exact `url`, a timezone-aware `retrieved_at` and the SHA-256 `content_hash` of the bytes.
 
 ```sh
