@@ -21,6 +21,18 @@ export function CreditLimits({
   );
 }
 
+export function TopicCreditLink({
+  listing,
+}: {
+  listing: Schema["TopicHours"];
+}) {
+  return (
+    <a href={listing.url} target="_blank" rel="noreferrer">
+      Owl Express · {listing.hours.join(", ")} hours
+    </a>
+  );
+}
+
 export function CreditLink({ entry }: { entry?: Schema["CreditCitation"] }) {
   if (!entry) return null;
   return (
@@ -33,6 +45,12 @@ export function CreditLink({ entry }: { entry?: Schema["CreditCitation"] }) {
       {entry.hours.length
         ? "Published hours " + entry.hours.join(", ")
         : "Confirm the credit amount with KSU"}
+      {entry.semester && (
+        <>
+          {" · "}
+          <TopicCreditLink listing={entry.semester} />
+        </>
+      )}
       <CreditLimits entry={entry} />
     </small>
   );

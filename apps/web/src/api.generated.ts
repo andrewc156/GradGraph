@@ -339,7 +339,7 @@ export interface components {
             evidence: string;
             /**
              * Credit Confirmed
-             * @description Evidence confirms the posted code and credit amount when no matching catalog entry is available.
+             * @description KSU evidence confirms the course and credit amount for an unlisted entry or a reviewed, term-specific topic award.
              * @default false
              */
             credit_confirmed: boolean;
@@ -728,6 +728,7 @@ export interface components {
             edition: string;
             /** Url */
             url: string;
+            semester?: components["schemas"]["TopicHours"] | null;
             /** Business Url */
             business_url?: string | null;
             /** Non Stem Url */
@@ -787,6 +788,12 @@ export interface components {
             /** Non Stem */
             non_stem: {
                 [key: string]: number;
+            };
+            /** Topic Hours */
+            topic_hours?: {
+                [key: string]: {
+                    [key: string]: components["schemas"]["TopicHours"];
+                };
             };
         };
         /** Difference */
@@ -2082,6 +2089,18 @@ export interface components {
              * @default false
              */
             terminated: boolean | null;
+        };
+        /**
+         * TopicHours
+         * @description Additional section sizes in one dated registration listing.
+         */
+        TopicHours: {
+            /** Source Id */
+            source_id: string;
+            /** Url */
+            url: string;
+            /** Hours */
+            hours: number[];
         };
         /** Travel */
         Travel: {

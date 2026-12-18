@@ -1,6 +1,11 @@
 import { useState } from "react";
 import { duplicateProblem, type Approval } from "./approvals";
-import { CreditLimits, CreditLink, type CreditSources } from "./CreditLink";
+import {
+  CreditLimits,
+  CreditLink,
+  TopicCreditLink,
+  type CreditSources,
+} from "./CreditLink";
 import {
   BookOpen,
   Download,
@@ -187,6 +192,15 @@ function Fields({ row, courses, errors, update }: FieldsProps) {
   const repeat = repeatPolicy(code, row.term);
   const page = repeat?.locator.match(/PDF p\. (\d+)$/)?.[1];
   const listing = courses[code];
+  const term = attemptSchema.shape.term.safeParse(row.term);
+  const hours =
+    term.success && row.origin === "KSU"
+      ? listing?.topic_hours?.[term.data]
+      : undefined;
+  const alternate =
+    !!hours &&
+    hours.hours.includes(Number(row.credits)) &&
+    !printedHours(listing).includes(Number(row.credits));
   const repeatUrl =
     page &&
     listing?.hours_year &&
@@ -287,6 +301,13 @@ function Fields({ row, courses, errors, update }: FieldsProps) {
         {select("status", statuses.options)}
       </div>
       {courses[code] && <CatalogEntry course={courses[code]} />}
+      {hours && (
+        <small>
+          <TopicCreditLink listing={hours} /> · For a different amount from the
+          catalog, enter the topic and KSU evidence, then confirm the hours
+          below. Permission to enroll is separate.
+        </small>
+      )}
       {zero === "only" ? (
         <small>
           This course carries zero academic credit. Keep audit or billing hours
@@ -313,6 +334,7 @@ function Fields({ row, courses, errors, update }: FieldsProps) {
       ) : (
         courses[code] &&
         row.credits &&
+        !alternate &&
         !printedHours(courses[code]).includes(Number(row.credits)) && (
           <small className="record-error">
             Published hours are {printedHours(courses[code]).join(", ")}. You
@@ -401,6 +423,7 @@ function Fields({ row, courses, errors, update }: FieldsProps) {
         open={
           !!(
             elective ||
+            alternate ||
             row.topic ||
             row.evidence ||
             row.credit_confirmed ||
@@ -465,8 +488,10 @@ function Fields({ row, courses, errors, update }: FieldsProps) {
                 checked={row.credit_confirmed}
                 onChange={(e) => update({ credit_confirmed: e.target.checked })}
               />
-              KSU confirmed the course code and hours for this term. This can
-              fill a gap in the index. Published limits still apply.
+              KSU confirmed the course code and hours for this term.{" "}
+              {alternate
+                ? "This amount applies only to this KSU topic and term."
+                : "This can fill a gap in the index. Published limits still apply."}
             </label>
           )}
           <label>
@@ -811,6 +836,7 @@ export function RecordEditor({
                         ...("course" in change ||
                         "credits" in change ||
                         "term" in change ||
+                        "topic" in change ||
                         "origin" in change ||
                         "original_course" in change
                           ? { credit_confirmed: false, approved: false }

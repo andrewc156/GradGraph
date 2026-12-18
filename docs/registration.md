@@ -36,7 +36,7 @@ SWE 3313 lists C for the programming pair in all six semesters. Owl Express also
 
 The three 2026–27 details for CPE 3000 require Engineering Standing in addition to four courses. For MTRE 2710 an approved placement may replace the math course. The app cannot establish placement from a self-reported test score. CSE 4983 requires senior standing. The semester pages for CS 4400, CS 4493 and CSE 4983 do not establish the required GPA or permissions.
 
-CS 2290 has three hours in the [catalog](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=850) and one to three in Owl Express. GradGraph plans the published three hours. Confirm the topic and awarded hours with CCSE before using this option.
+CS 2290 has three hours in the [catalog](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=850) and one to three in Owl Express. GradGraph plans three hours by default. For a one- or two-hour KSU award in a listed term, enter the attempt, topic and credit evidence in Record and mark the hours confirmed. [The tests](../tests/test_topic_hours.py) keep this decision separate from permission to enroll. Neither decision carries into a different term.
 
 For MATH 2345 all three 2026–27 semesters also allow MATH 1112 at C. The catalog only lists MATH 1113, 1190 or 1179. Ask Mathematics about MATH 1112 before using it for Discrete Mathematics. A CCSE programming bypass cannot approve this route.
 

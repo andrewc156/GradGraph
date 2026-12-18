@@ -31,6 +31,7 @@ from .records import (
     term_number,
 )
 from .schedule import CampusRestriction, Section
+from .semester import locator, term_code
 
 FIRST_TERM = f"Fall {CURRENT[:4]}"
 LAST_TERM = f"Summer {CURRENT[-4:]}"
@@ -175,9 +176,7 @@ class Rulebook(Model):
         return source.located(entry.locator) if source else None
 
     def semester_source(self, course: str, term: str) -> Source | None:
-        season, year = term.split()
-        part = {"Fall": "08", "Spring": "01", "Summer": "05"}[season]
-        key = f"owl.{year}{part}.{course.replace(' ', '')}"
+        key, _ = locator(term_code(term), course)
         source = self.sources.get(key)
         if source and source.effective_from == source.effective_until == term:
             return source

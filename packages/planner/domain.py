@@ -4,7 +4,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 
 from .catalog import Edition, catalog, upper_cs
-from .directory import credit_issue, stem_exclusion
+from .directory import confirmed_topic_hours, credit_issue, stem_exclusion
 from .enrollment import Predicate, Registration, registration_questions, rulebook
 from .external import transfer_entry
 from .gpa import PENDING
@@ -163,7 +163,10 @@ def domain(request: PlanRequest) -> Domain:
             if current.resident:
                 if not spec:
                     continue
-                if current.credits not in [spec.credits, *spec.variable]:
+                if current.credits not in [
+                    spec.credits,
+                    *spec.variable,
+                ] and not confirmed_topic_hours(current):
                     raise ValueError("Check the credit value on a planned or in-progress course")
                 entry = spec
             else:

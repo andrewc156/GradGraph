@@ -17,6 +17,11 @@ def term_for(code: str) -> str:
     return f"{SEASONS[code[-2:]]} {code[:4]}"
 
 
+def term_code(term: str) -> str:
+    season, year = term.split()
+    return year + next(suffix for suffix, name in SEASONS.items() if name == season)
+
+
 def locator(code: str, course: str) -> tuple[str, str]:
     subject, number = course.split()
     key = f"owl.{code}.{subject}{number}"

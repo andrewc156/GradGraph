@@ -152,7 +152,7 @@ class Attempt(Model):
     evidence: str = Field(default="", max_length=240)
     credit_confirmed: StrictBool = Field(
         default=False,
-        description="Evidence confirms the posted code and credit amount when no matching catalog entry is available.",
+        description="KSU evidence confirms the course and credit amount for an unlisted entry or a reviewed, term-specific topic award.",
     )
     repeatable: bool = False
     renewal: bool = False

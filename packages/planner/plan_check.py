@@ -8,7 +8,7 @@ from pydantic import ValidationError
 from .audit_check import check_audit
 from .catalog import catalog, credit_conflicts
 from .credits import unsupported_hours
-from .directory import directed_study
+from .directory import confirmed_topic_hours, directed_study
 from .domain import registration
 from .enrollment import (
     FIRST_TERM,
@@ -430,7 +430,10 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
         entry = registration(row.course, degree)
         if (
             not entry
-            or row.credits not in [entry.credits, *entry.variable]
+            or (
+                row.credits not in [entry.credits, *entry.variable]
+                and not (row.id in existing and confirmed_topic_hours(row))
+            )
             or item.title != entry.title
         ):
             errors.append("Missing registration detail or unsupported credit value")

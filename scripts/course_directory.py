@@ -190,6 +190,8 @@ def publication(degree: Edition) -> Source:
 def verify(book: CreditDirectory, degree: Edition):
     source = publication(degree)
     actual = book.manifest.source
+    if book.manifest.topic_hours.keys() & degree.courses.keys():
+        raise ValueError("Review named degree credit separately from open topic awards")
     if (actual.content_hash, actual.retrieved_at, actual.url) != (
         source.content_hash,
         source.retrieved_at,
@@ -275,8 +277,13 @@ def main():
                 book = load_directory(year, DIRECTORY)
                 verify(book, degree)
                 m = book.manifest
-                if args.pdf and generate(args.pdf, degree, m.first, m.last) != book:
-                    parser.error("Mismatch with the original PDF. Review a new candidate.")
+                if args.pdf:
+                    # The semester listings have their own dated HTML replay in owl_evidence.
+                    primary = book.model_copy(
+                        update={"manifest": m.model_copy(update={"topic_hours": {}})}
+                    )
+                    if generate(args.pdf, degree, m.first, m.last) != primary:
+                        parser.error("Mismatch with the original PDF. Review a new candidate.")
             zero[year] = {
                 code: "only" if entry.hours == [0] else "optional"
                 for code, entry in book.entries.items()

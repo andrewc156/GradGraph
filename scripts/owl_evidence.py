@@ -10,6 +10,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 from packages.planner.catalog import Source
+from packages.planner.directory import topic_listing
 from packages.planner.enrollment import Registration, rulebook
 from packages.planner.records import academic_year
 from packages.planner.semester import locator, term_for
@@ -196,8 +197,10 @@ def course_detail(raw: bytes, course: str, term: str) -> tuple[str, list[int], s
 def verify(raw: bytes, entry: Registration, term: str) -> tuple[int, bool]:
     _, credit, text = course_detail(raw, entry.code, term)
     hours = sorted({entry.credits, *entry.variable})
-    if entry.code == "CS 2290" and hours == [3]:
-        hours = [1, 2, 3]
+    if listing := topic_listing(entry.code, term):
+        if not entry.topic_specific or not set(hours) < set(listing.hours):
+            raise ValueError("Check the special topic hours against the catalog")
+        hours = listing.hours
     if credit != hours:
         raise ValueError("Check course level or hours")
     if entry.campus_restriction == "main":

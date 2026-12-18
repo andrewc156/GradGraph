@@ -872,3 +872,59 @@ test("course hours are checked locally against the selected edition, including a
     "/catalogs/2016-2017/credit-checks",
   ]);
 });
+
+test("a confirmed KSU topic uses only the semester hours for that topic", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New plan" }).click();
+  await page.getByRole("button", { name: "Add course" }).click();
+  const editor = page.locator(".record-compose");
+  await editor.getByLabel("Course code or title").fill("CS 2290");
+  const term = editor.getByLabel("Term", { exact: true });
+  await term.fill("Fall 2026");
+  const semester = editor.getByRole("link", {
+    name: /Owl Express · 1, 2, 3 hours/,
+  });
+  await expect(semester).toHaveAttribute(
+    "href",
+    /cat_term_in=202608&crse_numb_in=2290&subj_code_in=CS/,
+  );
+  const credits = editor.getByLabel("Credits", { exact: true });
+  await expect(credits).toHaveValue("");
+  await credits.fill("2");
+  await editor
+    .getByRole("combobox", { name: "Grade", exact: true })
+    .selectOption("B");
+  await page.getByRole("button", { name: "Save course", exact: true }).click();
+  await page.locator(".record-list summary").first().click();
+  await expect(page.locator(".record-detail")).toContainText("Enter the topic");
+  await expect(page.getByText("0 / 120 applied")).toBeVisible();
+  await page.getByRole("button", { name: "Edit", exact: true }).click();
+  const credit = editor.getByLabel(/KSU confirmed the course code/);
+  const topic = editor.getByLabel("Topic", { exact: true });
+  await topic.fill("Example");
+  await editor
+    .getByLabel("Evidence", { exact: true })
+    .fill("Synthetic confirmation");
+  await credit.check();
+  await topic.fill("Second example");
+  await expect(credit).not.toBeChecked();
+  await term.fill("Spring 2027");
+  await expect(semester).toHaveAttribute("href", /cat_term_in=202701/);
+  await credit.check();
+  await term.fill("Fall 2027");
+  await expect(credit).not.toBeChecked();
+  await expect(semester).toHaveCount(0);
+  await term.fill("Fall 2026");
+  await credit.check();
+  await page.getByRole("button", { name: "Save changes" }).click();
+  await expect(page.getByText("2 / 120 applied")).toBeVisible();
+  const row = page.locator(".record-list details").first();
+  if (!(await row.evaluate((el) => el.hasAttribute("open"))))
+    await row.locator("summary").click();
+  await expect(row.getByRole("link", { name: /Owl Express/ })).toHaveAttribute(
+    "href",
+    /cat_term_in=202608/,
+  );
+});

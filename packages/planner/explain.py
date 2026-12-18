@@ -8,6 +8,7 @@ from pydantic import Field, model_validator
 
 from .alternatives import PlanDelta, plan_delta
 from .catalog import catalog
+from .directory import confirmed_topic_hours, topic_listing
 from .domain import registration
 from .enrollment import PAIRS, Evidence, enrollment_check, meets_grade, permitted, section_obstacle
 from .external import commitment_issues, transfer_evidence, transfer_offering
@@ -213,7 +214,17 @@ def _section_issues(request, base, report, entry, current):
             return why
         if current and current.topic.casefold() != s.topic.casefold():
             return "has a different topic from the planned attempt"
-        if s.credits and entry and s.credits not in [entry.credits, *entry.variable]:
+        if s.credits and current and s.credits != current.credits:
+            return "has a different number of hours from the planned attempt"
+        if (
+            s.credits
+            and entry
+            and s.credits not in [entry.credits, *entry.variable]
+            and not (current and current.term == term and confirmed_topic_hours(current))
+        ):
+            listing = topic_listing(course, term)
+            if listing and s.credits in listing.hours:
+                return "needs the topic and KSU confirmation of this term's hours in Record"
             return "has an unsupported credit value"
         for other, allowed in s.links.items():
             if permitted(
@@ -316,6 +327,14 @@ def _assessment(
     }
     if prefs.pins.get(course, term) != term and prefs.pins[course] not in committed:
         issues.append("Pinned to " + prefs.pins[course] + ".")
+    if (
+        current
+        and current.term != term
+        and any(a.id == current.id for a in request.record.attempts)
+    ):
+        issues.append(
+            f"The record fixes this attempt in {current.term}. Check that commitment before moving it."
+        )
     if current and any(term_number(t) >= term_number(term) for t in committed):
         issues.append("A retake must follow the existing commitment.")
     if course in prefs.requested_after and not prefs.satisfies_request(course, term):
@@ -330,7 +349,8 @@ def _assessment(
         issues.append("This term has no available credit capacity.")
     elif entry:
         load = sum(x.credits for x in future if x.term == term and x != current)
-        if load + min([entry.credits, *entry.variable]) > credit_limit(request, term):
+        hours = current.credits if current else min([entry.credits, *entry.variable])
+        if load + hours > credit_limit(request, term):
             issues.append(
                 "The displayed term would exceed its credit limit. Other courses may need to move."
             )

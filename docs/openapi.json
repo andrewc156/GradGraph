@@ -868,7 +868,7 @@
           "credit_confirmed": {
             "type": "boolean",
             "title": "Credit Confirmed",
-            "description": "Evidence confirms the posted code and credit amount when no matching catalog entry is available.",
+            "description": "KSU evidence confirms the course and credit amount for an unlisted entry or a reviewed, term-specific topic award.",
             "default": false
           },
           "repeatable": {
@@ -2080,6 +2080,16 @@
             "pattern": "^https://(?:[\\w-]+\\.)?kennesaw\\.edu/",
             "title": "Url"
           },
+          "semester": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TopicHours"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "business_url": {
             "anyOf": [
               {
@@ -2266,6 +2276,16 @@
             },
             "type": "object",
             "title": "Non Stem"
+          },
+          "topic_hours": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "$ref": "#/components/schemas/TopicHours"
+              },
+              "type": "object"
+            },
+            "type": "object",
+            "title": "Topic Hours"
           }
         },
         "additionalProperties": false,
@@ -6089,6 +6109,37 @@
         "type": "object",
         "title": "Timeline",
         "description": "Complete means all KSU attendance and latest program events through as_of are known."
+      },
+      "TopicHours": {
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.:-]{1,80}$",
+            "title": "Source Id"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "hours": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "maxItems": 18,
+            "minItems": 1,
+            "title": "Hours"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_id",
+          "url",
+          "hours"
+        ],
+        "title": "TopicHours",
+        "description": "Additional section sizes in one dated registration listing."
       },
       "Travel": {
         "properties": {

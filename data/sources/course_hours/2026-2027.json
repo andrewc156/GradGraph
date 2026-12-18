@@ -114,5 +114,36 @@
     "BIOL 1011K": 746,
     "BIOL 1012K": 746,
     "ENVS 2202": 1003
+  },
+  "topic_hours": {
+    "CS 2290": {
+      "Fall 2026": {
+        "source_id": "owl.202608.CS2290",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=2290&subj_code_in=CS",
+        "hours": [
+          1,
+          2,
+          3
+        ]
+      },
+      "Spring 2027": {
+        "source_id": "owl.202701.CS2290",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=2290&subj_code_in=CS",
+        "hours": [
+          1,
+          2,
+          3
+        ]
+      },
+      "Summer 2027": {
+        "source_id": "owl.202705.CS2290",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=2290&subj_code_in=CS",
+        "hours": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
   }
 }

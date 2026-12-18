@@ -65,6 +65,7 @@ export function suggestedCredit(
 ) {
   return course &&
     inCatalogYear(course, term) &&
+    !course.topic_hours &&
     printedHours(course).length === 1
     ? String(course.credits)
     : "";

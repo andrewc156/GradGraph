@@ -37,6 +37,7 @@ export type Courses = Record<
     listed_title?: string | null;
     variable?: number[];
     hours_year?: string;
+    topic_hours?: Record<string, Schema["TopicHours"]>;
     business_url?: string;
     non_stem_url?: string;
   }
@@ -61,6 +62,7 @@ export function recordCourses(
       variable: amounts.length > 1 ? amounts : [],
       detail_url: source.url.split("#")[0] + "#page=" + entry.page,
       hours_year: source.edition,
+      topic_hours: directory.manifest.topic_hours?.[code],
       non_stem_url: exclusionPage
         ? source.url.split("#")[0] + "#page=" + exclusionPage
         : undefined,

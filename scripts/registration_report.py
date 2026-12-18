@@ -27,6 +27,18 @@ def semester_review(book):
             terms.append(term)
         by_course.setdefault(course, {})[term] = f"[{source.review_state}]({url})"
     semester_total = sum(len(v) for v in by_course.values())
+    for course, options in load_directory(CURRENT).manifest.topic_hours.items():
+        for term, listing in options.items():
+            source = book.semester_source(course, term)
+            if (
+                term not in by_course.get(course, {})
+                or not source
+                or source.source_id != listing.source_id
+                or source.url != listing.url
+                or source.review_state != "conflict"
+                or not book.courses[course].topic_specific
+            ):
+                raise ValueError(f"Check the published topic credit for {course} in {term}")
     for code, entry in book.courses.items():
         if entry.semester_routes or entry.campus_restriction:
             for term in ("Fall 2026", "Spring 2027", "Summer 2027"):
@@ -68,8 +80,10 @@ def semester_review(book):
         "",
         (
             f"CS 2290 has three hours in the [catalog]({book.source_for(book.courses['CS 2290']).url}) "
-            "and one to three in Owl Express. GradGraph plans the published three hours. Confirm the topic "
-            "and awarded hours with CCSE before using this option."
+            "and one to three in Owl Express. GradGraph plans three hours by default. For a one- or "
+            "two-hour KSU award in a listed term, enter the attempt, topic and credit evidence in Record "
+            "and mark the hours confirmed. [The tests](../tests/test_topic_hours.py) keep this decision "
+            "separate from permission to enroll. Neither decision carries into a different term."
         ),
         "",
         (

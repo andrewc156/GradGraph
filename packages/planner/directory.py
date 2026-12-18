@@ -8,10 +8,11 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Self
 
-from pydantic import Field, model_validator
+from pydantic import Field, StrictInt, model_validator
 
 from .catalog import CURRENT, DATA, YEARS, Course, Edition, Source, UnavailableCatalog, catalog
-from .records import Attempt, CourseCode, Model, academic_year, normalize_course
+from .records import Attempt, CourseCode, Identifier, Model, Term, academic_year, normalize_course
+from .semester import locator, term_code
 
 DIRECTORY = DATA / "sources/course_hours"
 
@@ -31,6 +32,14 @@ class CreditEntry(CourseHeading):
         return self
 
 
+class TopicHours(Model):
+    """Additional section sizes in one dated registration listing."""
+
+    source_id: Identifier
+    url: str
+    hours: list[StrictInt] = Field(min_length=1, max_length=18)
+
+
 class CreditManifest(Model):
     source: Source
     first: int = Field(ge=1)
@@ -41,6 +50,9 @@ class CreditManifest(Model):
     directed_study: list[CourseCode]
     business_only: dict[CourseCode, int]
     non_stem: dict[CourseCode, int]
+    topic_hours: dict[CourseCode, dict[Term, TopicHours]] = Field(
+        default_factory=dict, exclude_if=lambda data: not data
+    )
 
 
 def directed_studies(
@@ -74,6 +86,20 @@ class CreditDirectory(Model):
             )
         ):
             raise ValueError("Inconsistent course directory")
+        for code, terms in m.topic_hours.items():
+            if code not in self.entries or not terms:
+                raise ValueError("A semester comparison requires a catalog entry")
+            for term, listing in terms.items():
+                year = academic_year(term)
+                if (
+                    m.source.edition != f"{year}-{year + 1}"
+                    or (listing.source_id, listing.url) != locator(term_code(term), code)
+                    or listing.hours != sorted(set(listing.hours))
+                    or min(listing.hours) < 1
+                    or max(listing.hours) > max(self.entries[code].hours)
+                    or not set(self.entries[code].hours) < set(listing.hours)
+                ):
+                    raise ValueError("Check the same-term topic credit evidence")
         return self
 
 
@@ -114,11 +140,24 @@ def instruction_year(term: str) -> str:
     return CURRENT if year > CURRENT and year not in YEARS else year
 
 
+def topic_listing(course: str, term: str) -> TopicHours | None:
+    directory = course_directory(instruction_year(term))
+    return directory.manifest.topic_hours.get(course, {}).get(term) if directory else None
+
+
+def confirmed_topic_hours(row: Attempt) -> bool:
+    if not (row.credit_confirmed and row.evidence and row.resident and row.topic):
+        return False
+    listing = topic_listing(row.course, row.term)
+    return bool(listing and row.credits in listing.hours)
+
+
 class CreditCitation(Model):
     title: str
     hours: list[int]
     edition: str
     url: str = Field(pattern=r"^https://(?:[\w-]+\.)?kennesaw\.edu/")
+    semester: TopicHours | None = Field(default=None, exclude_if=lambda v: v is None)
     business_url: str | None = Field(
         default=None,
         pattern=r"^https://(?:[\w-]+\.)?kennesaw\.edu/",
@@ -193,6 +232,7 @@ def credit_citation(row: Attempt, degree: Edition) -> CreditCitation | None:
             hours=_hours(entry) if entry else [],
             edition=year,
             url=url,
+            semester=topic_listing(row.course, row.term),
             business_url=business_only(row),
             non_stem_url=stem_exclusion(row.course, row.term),
         )
@@ -206,6 +246,8 @@ def published_hours(row: Attempt, degree: Edition | None = None) -> list[int] | 
     """Named degree credit has its own explicit value. Open lists use the term of study."""
     spec = degree.courses.get(row.course) if degree else None
     entry = spec or term_entry(row)
+    if not spec and confirmed_topic_hours(row):
+        return [row.credits]
     return _hours(entry) if entry else None
 
 
@@ -217,6 +259,16 @@ def credit_issue(row: Attempt, degree: Edition) -> str | None:
             return None
         year = degree.year if row.course in degree.courses else instruction_year(row.term)
         choices = ", ".join(map(str, hours))
+        if (
+            row.course not in degree.courses
+            and row.resident
+            and (listing := topic_listing(row.course, row.term))
+            and row.credits in listing.hours
+        ):
+            return (
+                f"{label} appears in Owl Express. The catalog lists {choices}. "
+                "Enter the topic, record KSU evidence and confirm the awarded hours for this term."
+            )
         return (
             f"{label} differs from the {year} catalog. Published hours are {choices}. "
             "Confirm the posted hours with KSU before applying this credit."
