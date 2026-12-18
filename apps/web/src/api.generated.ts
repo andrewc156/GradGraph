@@ -1243,6 +1243,8 @@ export interface components {
             validated: boolean;
             /** Complete Weeks */
             complete_weeks?: string[];
+            /** Travel Review Terms */
+            travel_review_terms?: string[];
             /** Finish */
             finish?: string | null;
             /** Finish Index */

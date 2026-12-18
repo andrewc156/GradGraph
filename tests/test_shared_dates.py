@@ -159,3 +159,32 @@ def test_shared_days_allow_either_order_of_flexible_shifts(early):
         assert (w.gaps, w.changes) == ((0, 0) if w.term == early else (60, 2))
     req.settings.travel.between = 31
     assert not solve_plan(req, repairs=False).validated
+
+
+@pytest.mark.parametrize("location", ["Other", "TBA"])
+def test_fixed_work_keeps_its_time_but_cannot_verify_a_commute(location):
+    spring = classes(SPRING, "1", meet(540, 600))
+    unclear = FixedWork(term=SUMMER, label="Private employer", meeting=meet(600, 660, location))
+    req = scenario(
+        spring, fixed=[unclear], travel={"between": 45}, objective="trips", deadline=SUMMER
+    )
+    plan = verified(req)
+    assert plan.complete_weeks == [SPRING]
+    assert plan.travel_review_terms == [SPRING, SUMMER]
+    assert any("work location" in a and "travel" in a for a in plan.assumptions)
+    assert "Private employer" not in str(plan.assumptions)
+    assert "known campus" in plan.label.lower()
+    altered = plan.model_dump(mode="json")
+    altered["travel_review_terms"] = [SUMMER]
+    assert "Unverified work location" in check_plan(req, altered)
+    unclear.meeting.start = 599
+    assert solve_plan(req, repairs=False).status == "infeasible"
+
+
+def test_review_only_crosses_terms_on_shared_active_dates():
+    job = FixedWork(term=SUMMER, meeting=meet(600, 660, "Other", exceptions=[FIRST]))
+    plan = verified(scenario(classes(SPRING, "1", meet(540, 600, exceptions=[LAST])), fixed=[job]))
+    assert plan.travel_review_terms == [SUMMER]
+    job.meeting.campus = "Online"
+    online = verified(scenario(classes(SPRING, "1", meet(540, 600)), fixed=[job]))
+    assert online.travel_review_terms == []

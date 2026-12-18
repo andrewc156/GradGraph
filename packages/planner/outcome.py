@@ -56,6 +56,7 @@ class PlanResult(Model):
     version: SolveVersion
     validated: bool = False
     complete_weeks: list[Term] = Field(default_factory=list)
+    travel_review_terms: list[Term] = Field(default_factory=list)
     finish: Term | None = None
     finish_index: int | None = None
     assignments: list[Placement] = Field(default_factory=list)

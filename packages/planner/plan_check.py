@@ -455,6 +455,26 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
         and all(s.timing_known and s.status == "open" for s in w.sections)
         and len(w.sections) == sum(a.term == w.term for a in future)
     ]
+    unlocated_days = set()
+    for week in plan.weeks:
+        for work in week.fixed:
+            if work.meeting.campus not in {"Marietta", "Kennesaw", "Online"}:
+                unlocated_days.update(meeting_dates(work.meeting))
+    unresolved = []
+    if unlocated_days:
+        for week in plan.weeks:
+            days = set()
+            for section in week.sections:
+                for meeting in section.meetings:
+                    days.update(meeting_dates(meeting))
+            for shift in week.shifts:
+                days.update(meeting_dates(shift))
+            for job in week.fixed:
+                days.update(meeting_dates(job.meeting))
+            if not days.isdisjoint(unlocated_days):
+                unresolved.append(week.term)
+    if plan.travel_review_terms != unresolved:
+        errors.append("Unverified work location")
     if expected_weeks != plan.complete_weeks:
         errors.append("Unverified weekly coverage")
     errors.extend(check_audit(projected, plan.audit.model_dump(mode="json")))

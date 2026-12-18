@@ -92,6 +92,12 @@ export function Summary({
           </small>
         </div>
       </div>
+      {!!plan.travel_review_terms?.length && (
+        <p className="notice">
+          Check travel to and from work in {plan.travel_review_terms.join(", ")}
+          .
+        </p>
+      )}
       {first && (
         <p>
           Check {first.attempt.course} for {first.attempt.term} first.{" "}

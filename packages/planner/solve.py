@@ -176,6 +176,22 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
         and len(w.sections) == counts[w.term]
         and all(s.timing_known and s.status == "open" for s in w.sections)
     ]
+    unknown_work = {
+        day
+        for job in prefs.fixed
+        if job.meeting.campus in {"Other", "TBA"}
+        for day in job.meeting.dates()
+    }
+    travel_review = []
+    if unknown_work:
+        for week in weeks:
+            meetings = [
+                *(job.meeting for job in week.fixed),
+                *week.shifts,
+                *(m for section in week.sections for m in section.meetings),
+            ]
+            if any(m.dates() & unknown_work for m in meetings):
+                travel_review.append(week.term)
     finish = solver.value(instance.finish)
     label = LABELS[search.status]
     if search.status == "optimal":
@@ -190,11 +206,16 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
         "Registration and graduation use the 2026–27 policy snapshot. Confirm future changes.",
         "A scheduled section is a dated listing. Seats and registration are not guaranteed.",
     ]
+    if travel_review:
+        assumptions.append(
+            "Check the work location and travel for " + ", ".join(travel_review) + ". "
+            "Shifts marked Other or TBA block time. Travel to and from them is unverified."
+        )
     if prefs.objective == "trips":
         untimed = next(o.value for o in search.stages if o.metric == "untimed_hours")
+        if (travel_review or untimed) and search.status == "optimal" and finish:
+            label = "Fewest known campus days within the deadline"
         if untimed:
-            if search.status == "optimal":
-                label = "Fewest known campus days within the deadline"
             unit = "credit" if untimed == 1 else "credits"
             assumptions.append(
                 f"Meeting details are missing for {untimed} {unit}. Fewer trips first minimizes "
@@ -253,6 +274,7 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
         version=versions(req),
         assignments=assignments,
         complete_weeks=complete,
+        travel_review_terms=travel_review,
         weeks=weeks,
         finish=terms[finish - 1] if finish else None,
         finish_index=finish - 1 if finish else None,

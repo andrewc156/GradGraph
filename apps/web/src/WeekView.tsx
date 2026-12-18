@@ -376,6 +376,12 @@ export function WeekView({ plan, settings, snapshot, onChange }: Props) {
           time. Check weeks marked with a travel warning.
         </div>
       )}
+      {plan.travel_review_terms?.includes(week.term) && (
+        <div className="notice">
+          A work location is unconfirmed. The shift blocks time, but you still
+          need to check travel to and from it.
+        </div>
+      )}
       {(missing.length > 0 || incomplete.length > 0) && (
         <div className="notice">
           <b>Partial schedule. Check these courses against work and travel.</b>

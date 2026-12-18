@@ -127,3 +127,14 @@ def test_shift_changes_include_only_working_dates_and_respect_internal_holidays(
     ]
     same = plan_delta(before, result(scenario(fixed=separate)), FALL)
     assert not same.shifts_added and not same.shifts_removed
+
+
+def test_unknown_job_location_cannot_account_for_a_saved_trip():
+    before = result(scenario(fixed=[JOB]))
+    unknown = JOB | {"meeting": MEETING | {"campus": "TBA"}}
+    after = result(scenario(fixed=[unknown]))
+    delta = plan_delta(before, after, FALL)
+    assert not delta.timing_complete
+    assert delta.campus_days == -1
+    assert "work location" in delta.tradeoff
+    assert "Private work label" not in delta.tradeoff

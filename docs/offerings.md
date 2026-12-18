@@ -67,6 +67,8 @@ A required lab can raise the term load even if the degree has no space left for 
 
 A day follows the New York calendar, even where short sessions from different terms overlap. The Week view labels events from a neighboring term. Calendar export includes each occurrence once. The planner orders all classes, fixed work and proposed shifts on each shared day. A meeting ending at 10 a.m. leaves 30 minutes before a 10:30 a.m. commitment. A live online class in that interval splits the time available for travel.
 
+A shift marked Other or TBA still blocks time. Its location is unknown, so the comparison cannot establish travel savings. Check the commute for each flagged term, including any term with meetings on the same date. The count of terms with timed classes covers open sections with known times and locations.
+
 The planner counts distinct physical weekdays per term. It counts actual idle minutes and trips across the full date range, assigning each gap or transition to the term of the arriving event. See [examples at a term boundary](../tests/test_shared_dates.py) and [3,072 possible shift pairs](../tests/test_shift_orders.py) across 48 schedules.
 
 ## Interpret the dated forecast

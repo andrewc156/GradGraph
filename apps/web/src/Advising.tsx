@@ -145,6 +145,12 @@ function Questions({ inputs, plan, degree }: Props) {
             {[...new Set(rules)].join(", ")}?
           </li>
         )}
+        {!!plan.travel_review_terms?.length && (
+          <li>
+            How much travel time should I allow for shifts with unconfirmed
+            locations in {plan.travel_review_terms.join(", ")}?
+          </li>
+        )}
         {plan.weeks
           ?.filter((w) => w.travel_shortfall > 0)
           .map((w) => (

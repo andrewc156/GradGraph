@@ -261,6 +261,57 @@ test("department GPA basis stays scoped to one course permission", async ({
   );
 });
 
+async function importDegree(page: Page, file: object) {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open plan", exact: true }).click();
+  await page.getByLabel("Import plan JSON").setInputFiles({
+    name: "shared-day.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(file)),
+  });
+  page.once("dialog", (d) => d.accept());
+  await page.getByRole("button", { name: "Check and open plan" }).click();
+  await expect(page.getByText("93 / 120 applied")).toBeVisible();
+  await page.getByRole("button", { name: "Plan", exact: true }).click();
+  await expect(page.locator(".plan-summary h2")).toHaveText("Fall 2027");
+}
+
+test("unconfirmed work locations need a travel check without exposing the employer", async ({
+  page,
+}) => {
+  await importDegree(page, {
+    format: "gradgraph.plan",
+    revision: 1,
+    timeline: {},
+    inputs: {
+      ...degree,
+      settings: {
+        ...degree.settings,
+        fixed: degree.settings.fixed.map((job) => ({
+          ...job,
+          meeting: { ...job.meeting, campus: "Other" },
+        })),
+      },
+    },
+  });
+  await expect(page.locator(".plan-summary")).toContainText(
+    "1 / 3 terms timed",
+  );
+  await expect(page.locator(".plan-summary")).toContainText(
+    "Check travel to and from work in Spring 2027",
+  );
+  await page.getByRole("button", { name: "Week", exact: true }).click();
+  await expect(page.locator(".week-view")).toContainText(
+    "A work location is unconfirmed",
+  );
+  await page.getByRole("button", { name: "Export", exact: true }).click();
+  const sheet = page.locator(".advising-sheet");
+  await expect(sheet).toContainText(
+    "shifts with unconfirmed locations in Spring 2027",
+  );
+  await expect(sheet).not.toContainText("Marietta job");
+});
+
 test("a job in a bordering term is visible in the actual week and affects travel", async ({
   page,
 }) => {
@@ -289,18 +340,7 @@ test("a job in a bordering term is visible in the actual week and affects travel
       },
     },
   };
-  await page.goto("/");
-  await page.getByRole("button", { name: "Open plan", exact: true }).click();
-  await page.getByLabel("Import plan JSON").setInputFiles({
-    name: "shared-day.json",
-    mimeType: "application/json",
-    buffer: Buffer.from(JSON.stringify(file)),
-  });
-  page.once("dialog", (d) => d.accept());
-  await page.getByRole("button", { name: "Check and open plan" }).click();
-  await expect(page.getByText("93 / 120 applied")).toBeVisible();
-  await page.getByRole("button", { name: "Plan", exact: true }).click();
-  await expect(page.locator(".plan-summary h2")).toHaveText("Fall 2027");
+  await importDegree(page, file);
   await page.getByRole("button", { name: "Week", exact: true }).click();
   await page.getByLabel("Week of").selectOption("2027-05-03");
   await expect(page.locator(".week-calendar")).toContainText(

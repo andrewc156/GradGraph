@@ -3661,6 +3661,13 @@
             "type": "array",
             "title": "Complete Weeks"
           },
+          "travel_review_terms": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Travel Review Terms"
+          },
           "finish": {
             "anyOf": [
               {

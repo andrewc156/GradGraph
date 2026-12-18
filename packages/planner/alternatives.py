@@ -176,7 +176,8 @@ def plan_delta(
                 hours_change=(a.attempt.credits if a else 0) - (b.attempt.credits if b else 0),
             )
         )
-    fully_timed = all(
+    unknown_work = before.travel_review_terms or after.travel_review_terms
+    fully_timed = not unknown_work and all(
         set(plan.complete_weeks) == {t for t, load in plan.loads.items() if load}
         for plan in (before, after)
     )
@@ -202,7 +203,9 @@ def plan_delta(
         tradeoff = "Earlier finish under the changed inputs."
     else:
         tradeoff = "Finish unchanged."
-    if not fully_timed:
+    if unknown_work:
+        tradeoff += " Confirm the work location before comparing travel."
+    elif not fully_timed:
         tradeoff += " Timing comparisons omit unknown sections. These figures cannot establish travel savings."
     return PlanDelta(
         **diff,
