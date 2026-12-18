@@ -74,22 +74,17 @@ def domain(request: PlanRequest) -> Domain:
     }
     choices.update(explicit)
     choices.update(code for ex in req.approvals for code in ex.courses)
-    # Free electives are open-ended. Only the finite reviewed course registry is searchable.
-    choices.update(entries.keys() & known)
+    # A forecast constrains individual terms. Its rows cannot delimit a degree's
+    # open electives or the alternatives in a registration predicate.
+    choices.update(entries)
     for r in rules:
         for c in r.candidates:
             levels[c] = max(levels[c], POINTS[r.grade])
-    pending = list(choices)
-    while pending:
-        code = pending.pop()
-        if code not in entries:
-            continue
-        for leaf in entries[code].rule.leaves():
+    for entry in entries.values():
+        for leaf in entry.rule.leaves():
             if leaf.course:
                 levels[leaf.course] = max(levels[leaf.course], POINTS[leaf.minimum_grade])
-                if leaf.course not in choices:
-                    choices.add(leaf.course)
-                    pending.append(leaf.course)
+                choices.add(leaf.course)
     earlier = history(request)
     unresolved = {a.course: a.grade for a in earlier if a.resident and a.grade in PENDING}
     earned = earned_rows(earlier, req.approvals)
@@ -180,12 +175,6 @@ def domain(request: PlanRequest) -> Domain:
                 gaps.append(
                     f"{code} has no current offering evidence. Ask which current course KSU accepts for {code}."
                 )
-            continue
-        if (
-            code not in known | assumed | imported
-            and code not in explicit
-            and not any(code in r.candidates for r in rules)
-        ):
             continue
         for hours in sorted({spec.credits, *spec.variable}):
             base = "gg." + code.replace(" ", "") + "." + str(hours)

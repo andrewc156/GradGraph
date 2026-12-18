@@ -15,6 +15,8 @@ snapshot = import_sections(request)
 assert availability("CSE 1321", "Spring 2027", snapshot).state == "scheduled"
 ```
 
+The planner searches all reviewed registration entries, including prerequisite alternatives and open electives with no forecast row. An imported section can make an eligible elective available without a course pin. The forecast affects availability in its covered terms. [Course selection tests](../tests/test_course_pool.py) exercise these cases across all degree editions.
+
 A non-canceled section takes precedence over the forecast. A scheduled course can have full or closed sections.
 Check seats and times separately. A schedule with no active section rules out the course only if
 the file declares complete coverage for that course or its subject in that term.
