@@ -91,7 +91,7 @@ Check the first and last undergraduate course description pages in that edition.
 
 A separate scan starting at the credit lines reproduced 26,666 of the first 26,667 published ranges and page locations across nine PDFs. The remaining title, ECE 3340, crosses a page boundary in 2017–18. A direct reading confirmed three hours starting on PDF page 551. A second pass recovered seven entries. The [page checks](../tests/test_course_directory.py) cover TPS 3320 in the first four PDFs and ENGR 4490, HIST 4451 and MAED 4490 on pages 776, 863 and 951 of the 2022–23 PDF. TPS 3320 permits a zero-hour election after two attempts. Only the one-hour option can supply degree credit.
 
-The nine indexes now contain 26,674 entries. Of 4,051 distinct codes, 82 have different allowed hours in different years. The indexes cover courses at levels 1000 through 4000 and do not infer enrollment rules. The two editions without an index keep their own BSCS entries.
+The nine indexes now contain 26,714 entries. Of 4,057 distinct codes, 82 have different allowed hours in different years. The indexes cover 1000 through 4000 level courses and six reviewed Learning Support codes. The [support tests](../tests/test_learning_support.py) keep those below 1000 out of degree credit and GPA totals. Check enrollment rules separately. The two editions without an index keep their own BSCS entries.
 
 ### What a course match establishes
 

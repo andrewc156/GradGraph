@@ -11,7 +11,7 @@ from pydantic import ConfigDict, Field, field_validator
 
 from .catalog import DATA
 from .forecast import ForecastIndex, Rows, compile_forecast
-from .records import Model, normalize_course, normalize_term
+from .records import LEARNING_SUPPORT, Model, normalize_course, normalize_term
 from .schedule import Availability, Coverage, Section, SectionSnapshot
 
 FORECAST_NOTICE = (
@@ -39,7 +39,11 @@ def version() -> str:
 
 def forecast_courses() -> set[str]:
     """Retain only the forecast courses in the planner's undergraduate code range."""
-    return {course for course in _forecast()[1] if 1000 <= int(course.split()[1][:4]) < 5000}
+    return {
+        course
+        for course in _forecast()[1]
+        if course in LEARNING_SUPPORT or 1000 <= int(course.split()[1][:4]) < 5000
+    }
 
 
 def availability(course: str, term: str, snapshot: SectionSnapshot | None = None) -> Availability:

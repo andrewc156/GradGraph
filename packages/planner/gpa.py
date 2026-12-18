@@ -98,7 +98,7 @@ def unconfirmed_grades(attempts: Sequence[Attempt]) -> set[str]:
     """GPA uses posted KSU values, independent of the student's degree requirements."""
     pending = set()
     for row in attempts:
-        if row.resident:
+        if row.resident and not row.learning_support:
             hours = published_hours(row)
             confirmed = (
                 row.credits in hours if hours is not None else row.credit_confirmed and row.evidence
@@ -282,6 +282,13 @@ def posted_gpa(
     for row in sorted(rows, key=_order):
         if _enrolled(row):
             enrollments.add(term_number(row.term))
+        if row.learning_support:
+            if row.course in {"MATH 0989", "MATH 0998"}:
+                ambiguities.append(
+                    f"{row.course}: archived Learning Support course. "
+                    f"Verify the exclusion on the transcript for {row.term}."
+                )
+            continue
         if row.status == "in_progress":
             pending.add(row.key)
         if row.status != "completed":
@@ -346,11 +353,13 @@ def posted_gpa(
     ledger = []
     for row in rows:
         completed = row.status == "completed"
-        cumulative = completed and row.resident and row.grade in POINTS
+        cumulative = completed and row.gpa_bearing
         institutional = cumulative and not row.renewal and row.id not in excluded
         credit = row.credits if row.id in earned else 0
         if not completed:
             reason = "No posted grade."
+        elif row.learning_support:
+            reason = "Learning Support. Enrollment only, with no degree or GPA hours under §§3.3 and 6.9."
         elif not row.resident:
             reason = "External work contributes no KSU quality points."
         elif not cumulative:

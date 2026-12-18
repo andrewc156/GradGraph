@@ -10,7 +10,7 @@ from .external import transfer_entry
 from .gpa import PENDING
 from .offerings import FORECAST_NOTICE, forecast_courses
 from .planning_data import earned_rows, history, new_grade, projected_attempt
-from .records import POINTS, Attempt, duplicate_codes
+from .records import LEARNING_SUPPORT, POINTS, Attempt, duplicate_codes
 from .scenario import PlanRequest
 
 
@@ -175,6 +175,13 @@ def domain(request: PlanRequest) -> Domain:
                     "topic and supporting evidence in Record before requesting another enrollment."
                 )
             continue
+        if code in LEARNING_SUPPORT:
+            if code not in explicit:
+                continue
+            limits.append(
+                f"{code} adds to your workload but supplies no degree credit or GPA hours. "
+                "Confirm placement and the paired sections with your advisor."
+            )
         grade = new_grade(request, code)
         level = max(levels[code], 2 if upper_cs(code) else 1)
         covered = bool(grades) and (max(grades) >= min(level, POINTS[grade]))

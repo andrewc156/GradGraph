@@ -142,5 +142,44 @@
         "PHYS 2212L"
       ]
     ]
+  },
+  {
+    "source_id": "support.2026-2027",
+    "url": "https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download",
+    "edition": "2026-2027",
+    "locator": "Academic Policies §6.9 / PDF p. 103",
+    "retrieved_at": "2026-12-18T00:32:11.451936+00:00",
+    "content_hash": "8084ee9a45365513ee7b7eb0612e33118e0acd4a6f04d20a9c16c97bc82ad6ba",
+    "effective_from": "Fall 2026",
+    "effective_until": "Summer 2027",
+    "review_state": "conflict",
+    "format": "PDF",
+    "finding": "Learning Support grades are excluded from both GPAs. §6.9 lists MATH 1101. Use MATH 1001 for MATH 0997 based on the course entry and advising guidance. Confirm the required pair and placement."
+  },
+  {
+    "source_id": "support.2022-2023",
+    "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2022-2023-undergrad-catalog.pdf",
+    "edition": "2022-2023",
+    "locator": "Learning Support / PDF p. 89",
+    "retrieved_at": "2026-12-17T22:30:24.073025+00:00",
+    "content_hash": "3c95ddf73b9eeb8ededab94200515054dce08c7eba4b75ca953ab790f06ecf72",
+    "effective_from": "Fall 2022",
+    "effective_until": "Summer 2023",
+    "review_state": "checked",
+    "format": "PDF",
+    "finding": "Archived grading exclusion for support coursework including MATH 0989 and MATH 0998. Check older records and the exact attempted semester."
+  },
+  {
+    "source_id": "support.advising",
+    "url": "https://campus.kennesaw.edu/current-students/academics/academic-advising/resources/learning-support-advising.php",
+    "edition": "2026-2027",
+    "locator": "Learning Support Advising / LE, LM1 and LM2",
+    "retrieved_at": "2026-12-18T07:07:49.820170+00:00",
+    "content_hash": "2e159cc0124130191e6fb657c2c93f65d4811b7463835bce2d3ff207d0664e40",
+    "effective_from": "Not stated",
+    "effective_until": "Not stated",
+    "review_state": "checked",
+    "format": "HTML",
+    "finding": "Paired registration requires designated sections. Have the advisor confirm placement, section links and any hold."
   }
 ]

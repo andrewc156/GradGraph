@@ -17,7 +17,7 @@ from scripts.import_catalog import TIMESTAMP, check_institution, check_publicati
 
 # Match full course entries, not references inside prerequisite or degree lists.
 HEADER = re.compile(
-    r"^([A-Z]{2,6})\s*([1-4]\d{3}[A-Z]?) *: *([^\n]{1,146}(?:\n[^\n]{1,125}){0,2}?)"
+    r"^([A-Z]{2,6})\s*([1-4]\d{3}[A-Z]?|09\d\d) *: *([^\n]{1,146}(?:\n[^\n]{1,125}){0,2}?)"
     r"\s+(?:[0-9-]+ Class Hours?\s+[0-9-]+ Laboratory Hours?\s+)?"
     r"(?:variable\s+)?(\d+(?: *- *\d+)?)\s+Credit Hours?\b",
     re.MULTILINE | re.IGNORECASE,
@@ -70,7 +70,7 @@ def descriptions(text: str, codes: set[str], source: Source) -> dict[str, Course
         code = subject + " " + number
         if code not in codes:
             continue
-        if code in found or re.search(r"[A-Z]{2,6}\s*[1-4]\d{3}[A-Z]?\s*:", title):
+        if code in found or re.search(r"[A-Z]{2,6}\s*[0-4]\d{3}[A-Z]?\s*:", title):
             raise ValueError(f"Ambiguous course heading for {code}")
         limits = [int(value) for value in hours.split("-")]
         if not 1 <= limits[0] <= limits[-1] <= 18:

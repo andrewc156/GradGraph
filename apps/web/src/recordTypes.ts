@@ -91,6 +91,15 @@ export function normalizeCode(code: string) {
     .replace(/^([A-Z]{2,6})\s*(\d)/, "$1 $2");
 }
 
+export const learningSupport = new Set([
+  "ENGL 0999",
+  "MATH 0989",
+  "MATH 0997",
+  "MATH 0998",
+  "MATH 0999",
+  "STAT 0996",
+]);
+
 export const attemptSchema = z
   .strictObject({
     id: z
@@ -103,8 +112,10 @@ export const attemptSchema = z
       .pipe(
         z
           .string()
-          .regex(
-            /^[A-Z]{2,6} [1-4]\d{3}[A-Z]?$/,
+          .refine(
+            (value) =>
+              learningSupport.has(value) ||
+              /^[A-Z]{2,6} [1-4]\d{3}[A-Z]?$/.test(value),
             "Enter a code such as CSE 1321L.",
           ),
       ),

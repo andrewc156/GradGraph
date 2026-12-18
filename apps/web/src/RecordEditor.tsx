@@ -13,6 +13,7 @@ import {
   attemptSchema,
   documentedMinimum,
   nonletterPass,
+  learningSupport,
   grades,
   normalizeCode,
   printedHours,
@@ -279,6 +280,13 @@ function Fields({ row, courses, errors, update }: FieldsProps) {
         {select("status", statuses.options)}
       </div>
       {courses[code] && <CatalogEntry course={courses[code]} />}
+      {learningSupport.has(code) && (
+        <small>
+          Learning Support counts toward your workload and contributes zero
+          degree or GPA hours. Confirm placement and paired sections with your
+          advisor.
+        </small>
+      )}
       {courses[code] && row.term && !inCatalogYear(courses[code], row.term) ? (
         <small>
           Enter the posted hours for this term. The course listing above is from

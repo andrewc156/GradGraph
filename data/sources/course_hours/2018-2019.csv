@@ -1045,6 +1045,7 @@ ENED 4416,Teaching English Language Arts II,3,660
 ENED 4498,Internship in Teaching English,12,660
 ENED 4650,Yearlong Clinical Experience in ELA I,6,661
 ENED 4660,Yearlong Clinical Experience in ELA II,6,661
+ENGL 0999,Support for English Composition (ENGL 1101),1,648
 ENGL 1101,Composition I,3,648
 ENGL 1102,Composition II,3,648
 ENGL 2110,World Literature,3,648
@@ -1853,6 +1854,9 @@ MAED 4495,Advanced Perspectives on School Mathematics Part II,3,804
 MAED 4498,Internship in Teaching Mathematics (6-12),12,804
 MAED 4650,Yearlong Clinical Experience I,3,804
 MAED 4660,Yearlong Clinical Experience II,9,805
+MATH 0989,Foundations for College Algebra (MATH 1111),3,794
+MATH 0998,Support for Mathematical Modeling (MATH 1101),1,794
+MATH 0999,Support for College Algebra (MATH 1111),1,794
 MATH 1101,Introduction to Mathematical Modeling,3,794
 MATH 1111,College Algebra,3,794
 MATH 1112,College Trigonometry,3,795

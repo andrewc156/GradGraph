@@ -31,6 +31,45 @@ test("pasted codes retain lab suffixes, repeats and catalog hours without invent
   });
 });
 
+test.each([
+  "ENGL 0999",
+  "MATH 0989",
+  "MATH 0998",
+  "MATH 0997",
+  "MATH 0999",
+  "STAT 0996",
+])("CSV keeps the leading zero for %s and the reported grade", (code) => {
+  const hours = code === "MATH 0989" ? 3 : 1;
+  const term = ["MATH 0989", "MATH 0998"].includes(code)
+    ? "Fall 2022"
+    : "Fall 2026";
+  const book = { [code]: { code, title: "Learning Support", credits: hours } };
+  const [entry] = importRows(
+    template +
+      code.toLowerCase().replace(" ", "") +
+      "," +
+      term +
+      "," +
+      hours +
+      ",F,KSU,completed,",
+    book,
+    "csv",
+  );
+  expect(review(entry, book).attempt).toMatchObject({
+    course: code,
+    credits: hours,
+    grade: "F",
+    term,
+  });
+});
+
+test.each(["ENGL 0989", "CS 0997", "MATH 0999L", "STAT 0999"])(
+  "an unknown support code %s needs correction",
+  (code) => {
+    expect(attemptSchema.shape.course.safeParse(code).success).toBe(false);
+  },
+);
+
 test("a template import preserves quoted text and leaves transfer acceptance unresolved", () => {
   expect(template).toBe("course,term,credits,grade,origin,status,topic\r\n");
   const [row] = importRows(

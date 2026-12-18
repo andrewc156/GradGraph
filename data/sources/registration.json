@@ -741,6 +741,19 @@
       "review_state": "checked",
       "format": "rendered text",
       "finding": "Junior standing begins at 60 earned institutional hours and senior standing at 90."
+    },
+    "support.advising": {
+      "source_id": "support.advising",
+      "url": "https://campus.kennesaw.edu/current-students/academics/academic-advising/resources/learning-support-advising.php",
+      "edition": "2026-2027",
+      "locator": "Learning Support Advising / LE, LM1 and LM2",
+      "retrieved_at": "2026-12-18T07:07:49.820170+00:00",
+      "content_hash": "2e159cc0124130191e6fb657c2c93f65d4811b7463835bce2d3ff207d0664e40",
+      "effective_from": "Not stated",
+      "effective_until": "Not stated",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Paired registration requires designated sections. Have the advisor confirm placement, section links and any hold."
     }
   },
   "courses": {
@@ -3425,6 +3438,23 @@
       "source_id": "catalog26",
       "locator": "EE 2501 / PDF p. 954"
     },
+    "ENGL 0999": {
+      "code": "ENGL 0999",
+      "id": "registration.2026-27.ENGL0999",
+      "title": "Support for English Composition (ENGL 1101)",
+      "credits": 1,
+      "rule": {
+        "operator": "same_term",
+        "course": "ENGL 1101"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ENGL 0999 / PDF p. 968",
+      "note": "Learning Support. Confirm placement and the paired ENGL 1101 section with your advisor. No degree or GPA credit.",
+      "supplemental": [
+        "support.advising"
+      ]
+    },
     "ENGL 1101": {
       "code": "ENGL 1101",
       "id": "registration.2026-27.ENGL1101",
@@ -5851,6 +5881,40 @@
       "note": "Separate credit requires documented different content for each topic.",
       "permission": true
     },
+    "MATH 0997": {
+      "code": "MATH 0997",
+      "id": "registration.2026-27.MATH0997",
+      "title": "Support for Quantitative Reasoning",
+      "credits": 1,
+      "rule": {
+        "operator": "same_term",
+        "course": "MATH 1001"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "MATH 0997 / PDF p. 1258",
+      "note": "Learning Support. Confirm placement and the paired MATH 1001 section with your advisor. No degree or GPA credit. The course entry and advising instructions specify MATH 1001. The general list in §6.9 mentions MATH 1101.",
+      "supplemental": [
+        "support.advising"
+      ]
+    },
+    "MATH 0999": {
+      "code": "MATH 0999",
+      "id": "registration.2026-27.MATH0999",
+      "title": "Support for College Algebra (MATH 1111)",
+      "credits": 1,
+      "rule": {
+        "operator": "same_term",
+        "course": "MATH 1111"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "MATH 0999 / PDF p. 1258",
+      "note": "Learning Support. Confirm placement and the paired MATH 1111 section with your advisor. No degree or GPA credit.",
+      "supplemental": [
+        "support.advising"
+      ]
+    },
     "MATH 1001": {
       "code": "MATH 1001",
       "id": "registration.2026-27.MATH1001",
@@ -6739,6 +6803,23 @@
       "source_id": "catalog26",
       "locator": "SPAN 1002 / PDF p. 1510"
     },
+    "STAT 0996": {
+      "code": "STAT 0996",
+      "id": "registration.2026-27.STAT0996",
+      "title": "Support for Elementary Statistics",
+      "credits": 1,
+      "rule": {
+        "operator": "same_term",
+        "course": "STAT 1401"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "STAT 0996 / PDF p. 1521",
+      "note": "Learning Support. Confirm placement and the paired STAT 1401 section with your advisor. No degree or GPA credit.",
+      "supplemental": [
+        "support.advising"
+      ]
+    },
     "STAT 1401": {
       "code": "STAT 1401",
       "id": "registration.2026-27.STAT1401",
@@ -7237,5 +7318,5 @@
       "locator": "WLC 2209 / PDF p. 1563"
     }
   },
-  "version": "e82d596c409811bf"
+  "version": "eab3019dfbe386a5"
 }

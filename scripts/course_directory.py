@@ -21,12 +21,13 @@ from packages.planner.directory import (
     CreditManifest,
     load_directory,
 )
+from packages.planner.records import LEARNING_SUPPORT
 from scripts.catalogs import SOURCES, Facts
 from scripts.course_evidence import pages_of, read_pdf
 
 # Start a new segment at every heading, including a title repeated in a prerequisite.
 # Never let the next course's credit line complete the previous one.
-HEADING = re.compile(r"^(Phys|[A-Z]{2,6}) *([1-4]\d{3}[A-Z]?) *: *", re.MULTILINE)
+HEADING = re.compile(r"^(Phys|[A-Z]{2,6}) *([1-4]\d{3}[A-Z]?|09\d\d) *: *", re.MULTILINE)
 CREDITS = re.compile(
     r"^(?:[0-9 \-().,a-z]{1,110}\b(?:Class|Laboratory) Hours?\s+)?"
     r"(?:variable\s+)?\(?(\d{1,2}(?:\s*(?:-|to|, | or | and |/)\s*\d{1,2})*)\)?[.,]?"
@@ -66,6 +67,8 @@ def extract(
     options = defaultdict(list)
     for i, m in enumerate(headers):
         code = m[1].upper() + " " + m[2]
+        if m[2].startswith("0") and code not in LEARNING_SUPPORT:
+            continue
         choices = options[code]
         stop = headers[i + 1].start() if i + 1 < len(headers) else len(body)
         fragment = body[m.end() : min(stop, m.end() + 365)]

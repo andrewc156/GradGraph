@@ -111,6 +111,15 @@ def report() -> str:
         ),
         "",
         (
+            "For [Learning Support](../tests/test_learning_support.py), request the course or enter it in Record. "
+            "The planner checks the same-term companion and workload. "
+            "[KSU advising](https://campus.kennesaw.edu/current-students/academics/academic-advising/resources/learning-support-advising.php) "
+            "and the [MATH 0997 entry](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=1258) "
+            "specify MATH 1001 despite the general list mentioning MATH 1101. "
+            "Check placement, special sections and holds with your advisor. Import CRN links to check a particular pairing."
+        ),
+        "",
+        (
             "The [return checks](../tests/test_registration_gaps.py) distinguish [registration §2.2](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9270) from [graduation §5.4](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9273). "
             "Spring in one academic year and summer in the next can be three missed terms apart. "
             "A gap in the record prompts review. Only a reported readmission or reinstatement date changes the catalog window on that basis."

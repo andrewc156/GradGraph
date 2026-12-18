@@ -106,6 +106,32 @@ test("a projected attempt shows the assumed grade separately from posted work", 
   await expect(rule).not.toContainText("Projected");
 });
 
+test("Learning Support consumes workload without adding earned hours or GPA points", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New plan" }).click();
+  await page.getByRole("button", { name: "Paste or import CSV" }).click();
+  await page
+    .locator("textarea")
+    .fill(
+      "course,term,credits,grade,origin,status,topic\nengl0999,Fall 2026,1,A,KSU,completed,\nENGL1101,Fall 2026,3,C,KSU,completed,",
+    );
+  await page.getByRole("button", { name: "Review courses" }).click();
+  await expect(
+    page.getByText(/Learning Support counts toward your workload/),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Apply import" }).click();
+  await expect(page.getByText("3 / 120 applied")).toBeVisible();
+  await page.getByRole("button", { name: "GPA", exact: true }).click();
+  await expect(page.locator(".gpa-terms")).toContainText("2.00");
+  const entry = page.locator(".gpa-attempt").filter({ hasText: "ENGL 0999" });
+  await expect(entry).toContainText("1 cr · 0 points");
+  await expect(entry).toContainText("0 earned hours");
+  await expect(entry).toContainText("Excluded from both");
+  await expect(entry).toContainText("6.9");
+});
+
 test("preview before apply, remove and undo", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "New plan" }).click();

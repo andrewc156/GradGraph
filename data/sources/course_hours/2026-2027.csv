@@ -1091,6 +1091,7 @@ ENED 4416,Teaching English Language Arts II,3,966
 ENED 4498,Internship in Teaching English,12,967
 ENED 4650,Yearlong Clinical Experience in ELA I,6,967
 ENED 4660,Yearlong Clinical Experience in ELA II,6,968
+ENGL 0999,Support for English Composition (ENGL 1101),1,968
 ENGL 1101,English Composition I,3,968
 ENGL 1102,English Composition II,3,969
 ENGL 2110,World Literature,3,969
@@ -2069,6 +2070,8 @@ MAED 4498,Internship in Teaching Mathematics (6-12),12,1256
 MAED 4650,Yearlong Clinical Experience I,3,1257
 MAED 4660,Yearlong Clinical Experience II,7,1257
 MAED 4661,Yearlong Clinical Experience II Seminar,1,1257
+MATH 0997,Support for Quantitative Reasoning,1,1258
+MATH 0999,Support for College Algebra (MATH 1111),1,1258
 MATH 1001,Quantitative Reasoning,3,1258
 MATH 1101,Introduction to Mathematical Modeling,3,1259
 MATH 1111,College Algebra,3,1259
@@ -2950,6 +2953,7 @@ SPAN 4450,Spanish Around the World,3,1518
 SPAN 4463,Advanced Spanish Skills,3,1519
 SPAN 4470,Spanish in the USA,3,1519
 SPAN 4490,Special Topics in Spanish,3,1520
+STAT 0996,Support for Elementary Statistics,1,1521
 STAT 1401,Elementary Statistics,3,1521
 STAT 2332,Probability and Data Analysis,3,1521
 STAT 3120,Statistical Methods I,3,1522

@@ -24,7 +24,9 @@ SCHEDULE = {"source": "Synthetic schedule", "snapshot_date": "2027-03-02", "synt
 def test_dated_forecast_is_reproducible():
     subprocess.run([sys.executable, "-m", "scripts.forecast", "--check"], cwd=ROOT, check=True)
     courses = forecast_courses()
-    assert len(courses) == 2116
+    assert len(courses) == 2120
+    assert {"ENGL 0999", "MATH 0997", "MATH 0999", "STAT 0996"} <= courses
+    assert "ARCH 5006" not in courses
     assert {"CPE 3000", "CSE 1321L", "CS 4850", "TPS 3243", "WMBA 1000"} <= courses
     assert "CS 5000" not in courses
     assert version()

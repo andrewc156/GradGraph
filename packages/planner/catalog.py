@@ -10,7 +10,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from pydantic import Field, model_validator
 
-from .records import CourseCode, Identifier, Model
+from .records import LEARNING_SUPPORT, CourseCode, Identifier, Model
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
@@ -197,7 +197,7 @@ class Rule(Model):
         return set(self.courses).union(*self.bundles)
 
     def accepts(self, code: str) -> bool:
-        return (
+        return code not in LEARNING_SUPPORT and (
             self.group == "free" or code in self.candidates or (self.min_cs > 0 and upper_cs(code))
         )
 

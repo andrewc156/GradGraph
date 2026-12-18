@@ -94,7 +94,7 @@ omits that term. The markers `blank`, `note` and `group` identify empty source c
 and courses offered as a group with no individual commitment. Those markers and malformed codes leave
 the subject and term incomplete. Header corrections follow adjacent terms and also mark coverage partial.
 
-An independent check of the December HTML reconciled 19,105 term cells across 2,123 rows, including merged columns. Of those codes, 2,116 fall within the planner’s 1000–4999 range. The CPE rows use the column headings because individual cells lack labels. Three blank CRJU 3312 cells have inconsistent mobile labels in construction terms. They remain unknown.
+An independent check of the December HTML reconciled 19,105 term cells across 2,123 rows, including merged columns. Of those codes, 2,116 fall within the 1000–4999 range. Four more are Learning Support courses. The three remaining ARCH rows are above 4999. The CPE rows use the column headings because individual cells lack labels. Three blank CRJU 3312 cells have inconsistent mobile labels in construction terms. They remain unknown.
 
 KSU marked Fall 2028, Spring 2029 and Summer 2029 under construction. Positive entries remain forecasts.
 In partial terms, a dash or missing course leaves availability unknown. In complete terms, a missing

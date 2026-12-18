@@ -18,11 +18,14 @@ from pydantic import (
 )
 
 SEASONS = ("Spring", "Summer", "Fall")
+LEARNING_SUPPORT = frozenset(
+    {"ENGL 0999", "MATH 0989", "MATH 0997", "MATH 0998", "MATH 0999", "STAT 0996"}
+)
 
 
 def normalize_course(value: object) -> str:
-    code = re.fullmatch(r"([A-Z]{2,6})\s*([1-4]\d{3}[A-Z]?)", str(value).strip().upper())
-    if not code:
+    code = re.fullmatch(r"([A-Z]{2,6})\s*([0-4]\d{3}[A-Z]?)", str(value).strip().upper())
+    if not code or (code[2].startswith("0") and f"{code[1]} {code[2]}" not in LEARNING_SUPPORT):
         raise ValueError("Enter a course code such as CSE 1321L")
     return f"{code[1]} {code[2]}"
 
@@ -157,6 +160,14 @@ class Attempt(Model):
         return self.origin == "KSU"
 
     @property
+    def learning_support(self) -> bool:
+        return self.course in LEARNING_SUPPORT
+
+    @property
+    def gpa_bearing(self) -> bool:
+        return self.resident and not self.learning_support and self.grade in POINTS
+
+    @property
     def shows_enrollment(self) -> bool:
         """Evidence of KSU enrollment for the recorded or projected term."""
         return self.resident and self.grade not in NON_INSTRUCTION and self.grade != "NA"
@@ -198,6 +209,7 @@ class Attempt(Model):
         return (
             self.status == "completed"
             and self.recognized
+            and not self.learning_support
             and (self.grade in {"A", "B", "C", "D"} or self.grade in PASSING_NONLETTERS)
         )
 

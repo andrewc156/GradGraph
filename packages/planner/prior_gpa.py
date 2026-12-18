@@ -15,7 +15,7 @@ def _enrollment_cases(model, fixed, options, times, placements):
     The latest new enrollment before the test determines which transfer attempts
     have been followed by KSU attendance. With no such repeat there is one case.
     """
-    local = {r.key for r in fixed if r.resident and r.grade in POINTS}
+    local = {r.key for r in fixed if r.gpa_bearing}
     boundaries = set()
     for row in fixed:
         if row.origin == "transfer" and row.accepted and row.key in local and row.grade in POINTS:
@@ -85,7 +85,7 @@ def add_prior_gpa(model, req: PlanRequest, data: Domain, placements):
         return
 
     fixed = [*data.earlier, *(o.row for o in data.options if o.fixed)]
-    options = [o.row for o in data.options if not o.fixed and o.row.grade in POINTS]
+    options = [o.row for o in data.options if not o.fixed and o.row.shows_enrollment]
     unknown = unconfirmed_grades([*fixed, *options])
     times = [term_number(term) for term in terms]
     for (t, basis, minimum), targets in tests.items():
@@ -93,7 +93,7 @@ def add_prior_gpa(model, req: PlanRequest, data: Domain, placements):
         generated = [
             (row, sum(x for i, x in placements[row.id].items() if i < t))
             for row in options
-            if any(i < t for i in placements[row.id])
+            if row.gpa_bearing and any(i < t for i in placements[row.id])
         ]
         cases = (
             _enrollment_cases(model, rows, options, times[:t], placements)
