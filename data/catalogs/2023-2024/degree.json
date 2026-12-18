@@ -1,5 +1,5 @@
 {
-  "version": "913fe8cba948c1f2",
+  "version": "ca94423c70673152",
   "year": "2023-2024",
   "program": "Computer Science, B.S.",
   "institution": "Kennesaw State University",
@@ -24,6 +24,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2023-2024",
+      "program_source_id": "live.2023-2024",
       "grade_source_id": "historical.passing.2023-2024",
       "locator": "Area A2 / Mathematics and quantitative skills"
     },
@@ -154,6 +155,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2023-2024",
+      "program_source_id": "live.2023-2024",
       "grade_source_id": "historical.passing.2023-2024",
       "locator": "Area D1 / Applied mathematics"
     },
@@ -458,6 +460,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2023-2024",
+      "program_source_id": "live.2023-2024",
       "grade_source_id": "historical.passing.2023-2024",
       "locator": "Area D2"
     },
@@ -2413,6 +2416,45 @@
       "review_state": "checked",
       "format": "PDF",
       "finding": "D is a passing grade. Apply higher English composition, major, field and progression minimums separately. Check approved transfer equivalencies and prerequisites before enrollment."
+    },
+    {
+      "source_id": "live.2023-2024",
+      "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=68&poid=8282&returnto=5468",
+      "edition": "2023-2024",
+      "locator": "Online BSCS / math and lab requirements and the 40-hour major",
+      "retrieved_at": "2026-12-18T12:35:48.315507+00:00",
+      "content_hash": "300f75974c198172908ae47ca68c3b3ce91240d370e9eee8e4a3d8caf3ee675f",
+      "effective_from": "Fall 2023",
+      "effective_until": "Summer 2024",
+      "review_state": "conflict",
+      "format": "rendered text",
+      "finding": "The BSCS program permits MATH 1113 or higher in A2 and MATH 1179 or higher in D1. Use two approved four-hour lab sciences. Confirm the A2 placement because the general education science note names MATH 1113."
+    },
+    {
+      "source_id": "live.core.2023-2024",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=68&navoid=5466",
+      "edition": "2023-2024",
+      "locator": "Online general education / A2, D1 and D2 for science majors",
+      "retrieved_at": "2026-12-18T12:40:38.654644+00:00",
+      "content_hash": "3327571e49f037b15248e01a9f48d215d6a5f0f39c5e67b55a874913d46dbb28",
+      "effective_from": "Fall 2023",
+      "effective_until": "Summer 2024",
+      "review_state": "conflict",
+      "format": "rendered text",
+      "finding": "The core science note requires MATH 1113 in A2. The BSCS program also permits higher math. D1 permits MATH 1179 or higher. Eight science pairs and two physics exclusions apply."
+    },
+    {
+      "source_id": "policy.index.2023-2024",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=68&navoid=5849",
+      "edition": "2023-2024",
+      "locator": "Academic policies / contents",
+      "retrieved_at": "2026-12-18T12:42:41.423502+00:00",
+      "content_hash": "b17d38c3c349a95be4fff410091093fc873e02f5832175169b72563e0867998b",
+      "effective_from": "Fall 2023",
+      "effective_until": "Summer 2024",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Verified the undergraduate policy index and graduation section for this edition. Grade thresholds have separate sources."
     }
   ],
   "notes": [
@@ -2442,6 +2484,16 @@
     "CSE 1322L"
   ],
   "recommendations": [],
-  "review_leads": [],
+  "review_leads": [
+    {
+      "trigger": "applied",
+      "courses": [
+        "MATH 1190"
+      ],
+      "rule": "core.math",
+      "source_id": "live.core.2023-2024",
+      "question": "Does MATH 1190 count in A2 for 2023–24? The BSCS program permits higher math. The core science note specifies MATH 1113."
+    }
+  ],
   "cumulative_minimum": false
 }

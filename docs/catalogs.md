@@ -349,7 +349,7 @@ The [wider credit index](../data/sources/course_hours/2022-2023.csv) covers 3,03
 
 ## 2023-2024
 
-Revision [913fe8cba948c1f2](../data/sources/editions/2023-2024.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [ca94423c70673152](../data/sources/editions/2023-2024.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 113 of 113 named courses. [Dated entries and page numbers](../data/sources/editions/2023-2024.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -361,6 +361,9 @@ The [wider credit index](../data/sources/course_hours/2023-2024.csv) covers 3,08
 - [Graduation requirements / PDF p. 61](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2023-2024-undergrad-catalog.pdf#page=61) · 2026-12-17 · checked. The archived policy confirms C in both compositions, the major and lower-division major or field courses. Current graduation checks are separate.
 - [MATH 1179 / course notes / PDF p. 1082](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2023-2024-undergrad-catalog.pdf#page=1082) · 2026-12-17 · checked. Count at most one of MATH 1179 and MATH 1190. MATH 1189 can complete the MATH 1179 route to Calculus II.
 - [Grading scale / PDF p. 52](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2023-2024-undergrad-catalog.pdf#page=52) · 2026-12-17 · checked. D is a passing grade. Apply higher English composition, major, field and progression minimums separately. Check approved transfer equivalencies and prerequisites before enrollment.
+- [Online BSCS / math and lab requirements and the 40-hour major](https://catalog.kennesaw.edu/preview_program.php?catoid=68&poid=8282&returnto=5468) · 2026-12-18 · conflict. The BSCS program permits MATH 1113 or higher in A2 and MATH 1179 or higher in D1. Use two approved four-hour lab sciences. Confirm the A2 placement because the general education science note names MATH 1113.
+- [Online general education / A2, D1 and D2 for science majors](https://catalog.kennesaw.edu/content.php?catoid=68&navoid=5466) · 2026-12-18 · conflict. The core science note requires MATH 1113 in A2. The BSCS program also permits higher math. D1 permits MATH 1179 or higher. Eight science pairs and two physics exclusions apply.
+- [Academic policies / contents](https://catalog.kennesaw.edu/content.php?catoid=68&navoid=5849) · 2026-12-18 · checked. Verified the undergraduate policy index and graduation section for this edition. Grade thresholds have separate sources.
 
 - Use two distinct approved laboratory sciences. Overlapping physics sets cannot both count. Each major carryover requires a real surplus.
 - The BSCS entry permits MATH 1113 or higher for A2. The general science note names MATH 1113. Confirm a higher placement before relying on that option.

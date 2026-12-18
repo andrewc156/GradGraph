@@ -345,7 +345,8 @@ def test_online_2020_math_minimums_allow_higher_placements_without_reusing_calcu
 
 
 @pytest.mark.parametrize(
-    "year,conflict", [("2020-2021", True), ("2021-2022", False), ("2022-2023", True)]
+    "year,conflict",
+    [("2020-2021", True), ("2021-2022", False), ("2022-2023", True), ("2023-2024", True)],
 )
 def test_using_the_same_higher_math_placement_can_require_different_review_by_year(year, conflict):
     record = passing_record(year)
