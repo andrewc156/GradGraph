@@ -14,15 +14,12 @@
   },
   "first": 568,
   "last": 1088,
-  "content_hash": "29cbe991ed0442491127c3df3262fe705164add5bd269edeb3bf0b182bed35f9",
-  "count": 3029,
+  "content_hash": "a14f90e6d81ce50b98ff7d472616a3e137b9d65c17e214ef65858ebb6a4258e7",
+  "count": 3032,
   "unresolved": [
     "ENED 4000",
     "ENGR 3398",
-    "ENGR 4490",
-    "FILM 2290",
-    "HIST 4451",
-    "MAED 4490"
+    "FILM 2290"
   ],
   "directed_study": [
     "AADS 4400",

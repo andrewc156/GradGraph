@@ -14,8 +14,8 @@
   },
   "first": 639,
   "last": 1381,
-  "content_hash": "97c0367a9317556bf69a41946013601aae5ad40755b00812c39add306849630d",
-  "count": 2889,
+  "content_hash": "f50b2011761297b1f2629a569599aa044d3bacb9a161a93c48386a70213d5adf",
+  "count": 2890,
   "unresolved": [
     "CHEM 3701",
     "ENED 4000",
@@ -23,8 +23,7 @@
     "FILM 2290",
     "SM 3398",
     "SM 4400",
-    "SM 4490",
-    "TPS 3320"
+    "SM 4490"
   ],
   "directed_study": [
     "AADS 4400",

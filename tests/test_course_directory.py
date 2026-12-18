@@ -74,12 +74,12 @@ def test_wrong_publication_or_no_evidence_never_produces_a_directory(fault):
 @pytest.mark.parametrize(
     "year,total,page",
     [
-        ("2017-2018", 2765, 661),
-        ("2018-2019", 2821, 713),
-        ("2019-2020", 2837, 1001),
-        ("2020-2021", 2889, 1037),
+        ("2017-2018", 2766, 661),
+        ("2018-2019", 2822, 713),
+        ("2019-2020", 2838, 1001),
+        ("2020-2021", 2890, 1037),
         ("2021-2022", 2998, 849),
-        ("2022-2023", 3029, 853),
+        ("2022-2023", 3032, 853),
         ("2023-2024", 3075, 964),
         ("2024-2025", 3099, 1168),
         ("2026-2027", 3154, 1086),
@@ -110,6 +110,13 @@ def test_lookup_keeps_real_credit_differences_and_variable_choices():
     assert "MATH 1189" not in course_directory("2022-2023").entries
     assert "CS 3642" in course_directory("2024-2025").entries
     assert "CS 3642" not in active
+    for y, page in enumerate([863, 927, 1322, 1368], 2017):
+        option = course_directory(f"{y}-{y + 1}").entries["TPS 3320"]
+        assert option.page == page and option.hours == [0, 1]
+    joined = course_directory("2022-2023").entries
+    assert joined["ENGR 4490"].hours == [2, 3, 4]
+    assert joined["HIST 4451"].hours == [3]
+    assert joined["MAED 4490"].hours == list(range(1, 7))
 
 
 @pytest.mark.parametrize("problem", ["csv", "meta", "year", "count", "range"])
@@ -154,3 +161,26 @@ def test_public_credit_index_has_exact_pages_and_leaves_missing_years_empty():
     assert client.get("/course-credits/2016-2017").json() is None
     assert client.get("/course-credits/2025-2026").json() is None
     assert client.get("/course-credits/invalid").status_code == 404
+
+
+def test_joined_heading_and_optional_zero_hour_footnote_keep_the_explicit_credit_line():
+    text = pages(
+        "ENGR 4490: Special Topics in Engineering2-4 Class Hours 0 Laboratory Hours 2-4\nCredit Hours\n"
+        "HIST 4451: Civil War and Reconstruction3 Class Hours 0 Laboratory Hours 3 Credit\nHours\n"
+        "MAED 4490: Special Topics in Mathematics Education1-6 Credit Hours\n"
+        "TPS 3320: Musical Theatre Performance: Applied Voice\n"
+        "0 Class Hours 1 Laboratory Hours 1 (may be elected as 0 hours after taken\ntwice) Credit Hours\n"
+        "ART 4000: Field 2\n3 Credit Hours\n"
+        "ENED 4000: Field practice1-3 Class Hours\nPrerequisite: Approval\n"
+        "FILM 2290: Special Topics\n1-12 Class Hours\n"
+        "ENGR 3398: Experiential Internship\nvariable 3-12 audit hours, but 0 billing hours Credit Hours\n"
+        "CS 3223: Computer Architecture\n3-0-3 Credit Hours\n"
+        "HIST 4500: Unclear\nPrerequisite: Complete3 Credit Hours\n"
+    )
+    entries, omitted = extract(text, publication(catalog(CURRENT)), 1, 1)
+    assert entries["ENGR 4490"].hours == [2, 3, 4]
+    assert entries["HIST 4451"].title == "Civil War and Reconstruction"
+    assert entries["MAED 4490"].hours == [1, 2, 3, 4, 5, 6]
+    assert entries["TPS 3320"].hours == [0, 1]
+    assert entries["ART 4000"].title == "Field 2"
+    assert set(omitted) == {"ENED 4000", "FILM 2290", "ENGR 3398", "CS 3223", "HIST 4500"}

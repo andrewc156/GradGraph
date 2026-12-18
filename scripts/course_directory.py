@@ -30,13 +30,27 @@ HEADING = re.compile(r"^(Phys|[A-Z]{2,6}) *([1-4]\d{3}[A-Z]?) *: *", re.MULTILIN
 CREDITS = re.compile(
     r"^(?:[0-9 \-().,a-z]{1,110}\b(?:Class|Laboratory) Hours?\s+)?"
     r"(?:variable\s+)?\(?(\d{1,2}(?:\s*(?:-|to|, | or | and |/)\s*\d{1,2})*)\)?[.,]?"
-    r"(?:\s+variable)?(?:\s+(?:credit )?hours)?\s+Credit Hours?\.?\s*$",
+    r"(?:\s+variable)?(?:\s+(?:credit )?hours)?\s+Credit\s+Hours?\.?\s*$",
     re.IGNORECASE | re.MULTILINE,
 )
 BAD_TITLE = re.compile(
     r"(?:credit|laboratory|class) hours?|prerequisite:|description:|[A-Z]{2,6} *\d{4}[A-Z]? *:",
     re.IGNORECASE,
 )
+
+
+def separate_credit_line(fragment: str) -> str:
+    """Recover a joined title and an explicit optional-credit note in the KSU archive."""
+    fragment = re.sub(
+        r"(?<=[A-Za-z])(?=\d{1,2}(?:-\d{1,2})?\s+(?:Class|Credit)\s+Hours?\b)",
+        "\n",
+        fragment,
+    )
+    return re.sub(
+        r"\b1 \(may be elected as 0 hours after taken\s+twice\) Credit Hours\b",
+        "0 or 1 Credit Hours",
+        fragment,
+    )
 
 
 def extract(
@@ -56,6 +70,9 @@ def extract(
         stop = headers[i + 1].start() if i + 1 < len(headers) else len(body)
         fragment = body[m.end() : min(stop, m.end() + 365)]
         match = CREDITS.search(fragment)
+        if not match or match.start() == 0:
+            fragment = separate_credit_line(fragment)
+            match = CREDITS.search(fragment)
         if not match:
             continue
         title = " ".join(fragment[: match.start()].split())
