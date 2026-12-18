@@ -84,3 +84,18 @@ def test_no_baseline_for_another_student(file):
     data = file.model_dump(mode="json")
     data["baseline"]["inputs"]["record"]["attempts"][0]["grade"] = "F"
     assert TestClient(app).post("/restore", json=data).status_code == 422
+
+
+def test_model_revision_is_independent_of_ortools_and_invalidates_older_scores(file):
+    data = file.model_dump(mode="json")
+    data["baseline"] = None
+    solver = data["result"]["version"]["solver"]
+    library, separator, revision = solver.partition(" · GradGraph ")
+    assert separator and library.startswith("OR-Tools ")
+    assert len(revision) == 16 and int(revision, 16)
+    data["result"]["version"]["solver"] = library
+    data["result"]["objectives"].pop()
+    result = run("restore", data)
+    assert not result["document"]["result"]
+    assert result["document"]["inputs"] == data["inputs"]
+    assert "different data or solver settings" in result["notices"][0]

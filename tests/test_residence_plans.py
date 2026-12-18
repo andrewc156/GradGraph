@@ -36,19 +36,71 @@ def test_planner_can_find_a_resident_major_repeat_without_a_user_hint():
     )
 
 
-def test_concentration_assignments_can_change_residence_without_extra_credit():
+def transferred_concentration(**settings):
     r = passing_record("2026-2027", "data")
     for a in r.attempts:
         a.grade = "B"
         if a.level >= 3000:
             a.origin, a.accepted = "transfer", True
-    req = PlanRequest(record=r, settings={"start": "Fall 2030", "terms": 2, "cap": 12})
+    return PlanRequest(record=r, settings={"start": "Fall 2030", "terms": 2, "cap": 12, **settings})
+
+
+def test_concentration_assignments_can_change_residence_without_extra_credit():
+    # Exclude the only new unpermissioned elective. The student can meet
+    # the full 21-hour residence minimum without adding any earned hours.
+    req = transferred_concentration(excluded=["CS 4722"])
     plan = solve_plan(req, repairs=False)
     assert plan.status == "optimal" and plan.validated
     assert sum(plan.loads.values()) == 21
     assert plan.finish == "Spring 2031"
     assert plan.audit.earned == plan.audit.applied == 120
     assert all("residence" in item.reason for item in plan.assignments)
+
+
+def test_prefer_fewer_repeated_hours_for_the_same_deadline_cost_and_evidence():
+    req = transferred_concentration()
+    plan = solve_plan(req, repairs=False)
+    assert plan.status == "optimal" and plan.validated
+    assert plan.finish == "Spring 2031" and sum(plan.loads.values()) == 21
+    assert plan.audit.earned == 123 and plan.audit.applied == 120
+    new = [p for p in plan.assignments if "Repeat" not in p.reason]
+    assert [p.attempt.course for p in new] == ["CS 4722"]
+    assert "electives.data" in new[0].requirements
+    assert plan.objectives[-1].metric == "repeated_hours"
+    assert plan.objectives[-1].value == plan.objectives[-1].bound == 18
+    assert not check_plan(req, plan.model_dump(mode="json"))
+    plan.objectives[-1].value = 0
+    assert "Objective totals mismatch" in check_plan(req, plan.model_dump(mode="json"))
+
+
+def test_same_finish_with_fewer_repeats_cannot_displace_a_verified_section():
+    # With full coverage for 4524 and an equally early assumed 4722, prefer evidence.
+    req = transferred_concentration()
+    req.snapshot = PlanRequest.model_validate(
+        req.model_dump()
+        | {
+            "snapshot": {
+                "source": "Synthetic residence schedule",
+                "synthetic": True,
+                "snapshot_date": "2026-12-18",
+                "sections": [
+                    {
+                        "course": "CS 4524",
+                        "term": term,
+                        "status": "open",
+                        "delivery": "asynchronous",
+                        "crn": "A",
+                    }
+                    for term in req.settings.calendar
+                ],
+            }
+        }
+    ).snapshot
+    plan = solve_plan(req, repairs=False)
+    assert plan.status == "optimal" and plan.validated
+    assert plan.finish == "Spring 2031" and sum(plan.loads.values()) == 21
+    assert plan.objectives[-1].metric == "repeated_hours" and plan.objectives[-1].value == 21
+    assert any(p.attempt.course == "CS 4524" and p.crn == "A" for p in plan.assignments)
 
 
 def test_automatic_repeats_respect_attempt_pins():

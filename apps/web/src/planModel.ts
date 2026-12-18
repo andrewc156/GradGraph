@@ -71,4 +71,5 @@ export const metrics: Record<string, string> = {
   campus_days: "Campus weekdays across terms",
   campus_changes: "Campus changes on actual dates",
   uncertain_courses: "Courses with extra uncertainty",
+  repeated_hours: "Proposed repeat hours",
 };

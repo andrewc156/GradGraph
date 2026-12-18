@@ -29,11 +29,18 @@ EARLIEST = (
     "campus_days",
     "campus_changes",
     "uncertain_courses",
+    "repeated_hours",
 )
 ORDERS = {
     "earliest": EARLIEST,
     "balanced": ("peak", *EARLIEST[:4], *EARLIEST[5:]),
-    "trips": ("campus_days", "campus_changes", *EARLIEST[:-3], "uncertain_courses"),
+    "trips": (
+        "campus_days",
+        "campus_changes",
+        *EARLIEST[:-4],
+        "uncertain_courses",
+        "repeated_hours",
+    ),
 }
 
 
@@ -105,7 +112,18 @@ def enumerate_all(rules, slots, caps, minimum):
         yield dict(
             zip(
                 EARLIEST,
-                (max(placement) + 1, sum(loads), 0, cost, max(loads), idle, len(visits), trips, 0),
+                (
+                    max(placement) + 1,
+                    sum(loads),
+                    0,
+                    cost,
+                    max(loads),
+                    idle,
+                    len(visits),
+                    trips,
+                    0,
+                    0,
+                ),
                 strict=True,
             )
         )

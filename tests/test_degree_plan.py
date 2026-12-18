@@ -321,8 +321,8 @@ def test_prefer_an_equally_early_full_plan_with_positive_forecasts_and_current_r
     assert all(row.offering.state == "forecast" for row in result.assignments)
     assert all(row.enrollment.coverage == "current" for row in result.assignments)
     assert "MATH 1190" in terms(result) and "MATH 1179" not in terms(result)
-    assert result.objectives[-1].metric == "uncertain_courses"
-    assert result.objectives[-1].value == 0 and result.complete_weeks == []
+    assert result.objectives[-2].metric == "uncertain_courses"
+    assert result.objectives[-2].value == 0 and result.complete_weeks == []
 
 
 def test_an_earlier_conditional_finish_can_win_over_an_available_later_term():
@@ -347,7 +347,7 @@ def test_an_earlier_conditional_finish_can_win_over_an_available_later_term():
         }
     ).snapshot
     early = proof(req)
-    assert early.finish == "Fall 2030" and early.objectives[-1].value == 1
+    assert early.finish == "Fall 2030" and early.objectives[-2].value == 1
     req.settings.allow_unknown = False
     later = proof(req)
-    assert later.finish == "Spring 2031" and later.objectives[-1].value == 0
+    assert later.finish == "Spring 2031" and later.objectives[-2].value == 0

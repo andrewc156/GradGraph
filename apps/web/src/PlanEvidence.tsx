@@ -141,15 +141,18 @@ export function Evidence({
           ))}
         </div>
         <p>
-          Trip and gap totals cover only known meetings and work. One missed
-          preference adds one point per affected meeting, section or summer.
-          Each missing travel minute adds one point.
+          Trip and gap totals cover only known meetings and work. Each missed
+          start or campus preference costs one point per meeting pattern. Each
+          weekday to avoid costs one point per pattern with an actual class that
+          day. Each missed delivery preference, active summer you wanted to
+          avoid or missing travel minute costs one point.
         </p>
         <p>
-          The last tiebreaker counts a course once for an advising caution,
-          provisional rules, an unknown or assumed offering, or a selected
-          section without open status or known timing. A positive forecast still
-          leaves seats and times unconfirmed.
+          A course counts once toward uncertainty if it has an advising caution,
+          provisional rules, an unknown or assumed offering, or a section
+          without open status or known timing. A forecast leaves seats and times
+          unconfirmed. When every other score ties, GradGraph prefers fewer new
+          hours repeating courses already credited before the planning period.
         </p>
         <Messages items={plan.limits} />
         <small>

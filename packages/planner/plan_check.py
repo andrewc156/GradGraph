@@ -49,6 +49,8 @@ def _metrics(req: PlanRequest, plan: PlanResult, unlisted: int):
                     soft += len(
                         {d.weekday() for d in meeting_dates(interval)} & set(prefs.avoid_days)
                     )
+    earned = {a.key for a in earned_rows(history(req), req.record.approvals)}
+    fixed = {a.id for a in req.record.attempts}
     conditional = {
         (s.course, s.term)
         for week in plan.weeks
@@ -70,6 +72,11 @@ def _metrics(req: PlanRequest, plan: PlanResult, unlisted: int):
             or item.enrollment.advising_caution
             or (item.attempt.course, item.attempt.term) in conditional
             for item in plan.assignments
+        ),
+        "repeated_hours": sum(
+            a.attempt.credits
+            for a in plan.assignments
+            if a.attempt.id not in fixed and a.attempt.key in earned
         ),
     }
 

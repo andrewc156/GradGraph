@@ -4,6 +4,8 @@ import hashlib
 import json
 from collections import Counter
 from collections.abc import Sequence
+from functools import cache
+from pathlib import Path
 
 import ortools
 
@@ -19,6 +21,16 @@ from .scenario import PlanRequest
 from .schedule import Availability
 
 
+@cache
+def planner_revision() -> str:
+    """Distinguish model and replay changes on the same OR-Tools release."""
+    digest = hashlib.sha256()
+    for path in sorted(Path(__file__).parent.glob("*.py")):
+        digest.update(path.name.encode() + b"\0")
+        digest.update(path.read_text(encoding="utf-8").encode() + b"\0")
+    return digest.hexdigest()[:16]
+
+
 def versions(request: PlanRequest) -> SolveVersion:
     def digest(obj):
         return hashlib.sha256(json.dumps(obj, sort_keys=True).encode()).hexdigest()[:16]
@@ -29,7 +41,7 @@ def versions(request: PlanRequest) -> SolveVersion:
         registration=rulebook().version,
         sections=digest(request.snapshot.model_dump(mode="json")) if request.snapshot else None,
         policies=digest([[s.model_dump(mode="json") for s in policy_sources()], REPEAT_POLICIES]),
-        solver="OR-Tools " + ortools.__version__,
+        solver=f"OR-Tools {ortools.__version__} · GradGraph {planner_revision()}",
         seed=request.settings.seed,
         time_limit=request.settings.time_limit,
     )

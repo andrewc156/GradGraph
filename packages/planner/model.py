@@ -270,6 +270,7 @@ class PlanningModel:
             x for t, x in zip(prefs.calendar, self.active, strict=True) if t.startswith("Summer")
         )
         soft = sum(section.penalty) + section.travel + int(prefs.avoid_summer) * summer
+        earned = {a.key for a in self.data.earned}
         priorities = {
             "finish": self.finish,
             "enrolled_hours": sum(self.loads),
@@ -280,6 +281,11 @@ class PlanningModel:
             "campus_days": section.campus_days,
             "campus_changes": section.changes,
             "uncertain_courses": sum(section.uncertain),
+            "repeated_hours": sum(
+                self.selected[o.row.id] * o.row.credits
+                for o in self.data.options
+                if not o.fixed and o.row.key in earned
+            ),
         }
         first = {
             "earliest": ["finish"],
