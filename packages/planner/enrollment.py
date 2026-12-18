@@ -158,6 +158,7 @@ class Rulebook(Model):
         ids = set()
         if self.edition != CURRENT:
             raise ValueError("Expected the active registration rule set")
+        self.sources = {key: source.located() for key, source in self.sources.items()}
         for code, entry in self.courses.items():
             if code != entry.code or entry.id in ids or entry.source_id not in self.sources:
                 raise ValueError("Invalid registration entry or source")

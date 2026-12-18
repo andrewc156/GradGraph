@@ -121,6 +121,7 @@ def report() -> str:
     if loops := strict_cycles(book.courses):
         raise ValueError(f"Mandatory prerequisite cycle {loops}")
     counts = Counter(e.coverage for e in book.courses.values())
+    indexed = len(load_directory(CURRENT).entries)
     lines = [
         "# Registration evidence",
         "",
@@ -212,6 +213,28 @@ def report() -> str:
             "[Random curricula](../tests/test_random_curricula.py) compare the real solver with exhaustive assignments under two sets of credit caps. "
             "[Objective tests](../tests/test_objective_search.py) enumerate schedules with three required and two optional courses under all three profiles. "
             "The [integrated plan suite](../tests/test_degree_plan.py) replays eligibility and actual credit use."
+        ),
+        "",
+        "## Scope of open electives",
+        "",
+        (
+            f"The credit directory has {indexed:,} entries. The search checks enrollment for {counts['current']:,} of them. "
+            "An entry needs a credit value, complete course conditions and every named prerequisite alternative in this book. "
+            "For example, the [open elective tests](../tests/test_additional_courses.py) check the prior accounting course, "
+            "the concurrent data course and a theatre corequisite. Some courses with program restrictions, variable topics, "
+            "placements or ambiguous grouping remain outside the search. Confirm restrictions with the department."
+        ),
+        "",
+        (
+            "The [engineering rules](https://campus.kennesaw.edu/colleges-departments/spceet/advising/engineering-standing.php) "
+            "require separate clearance for Engineering Standing. The base catalog lists the Chemistry I pair, while advising "
+            "also lists a Physics II route. Document the college decision. Any permission covers the course and term on that decision. "
+            "An earned B in CPE 3000 can meet the CS 3305 route without a new application for standing."
+        ),
+        "",
+        (
+            "The [elective bound](optimization.md) can prove the best finish without naming every open option in the first solve. "
+            "Every returned plan uses actual course codes and must pass independent replay."
         ),
         "",
         *semester_review(book),
