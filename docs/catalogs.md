@@ -236,7 +236,7 @@ The [wider credit index](../data/sources/course_hours/2017-2018.csv) covers 2,77
 
 ## 2018-2019
 
-Revision [4897a3e032d81794](../data/sources/editions/2018-2019.json). Options include General electives.
+Revision [530784d4791a593c](../data/sources/editions/2018-2019.json). Options include General electives.
 
 Course descriptions checked for 119 of 119 named courses. [Dated entries and page numbers](../data/sources/editions/2018-2019.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -249,6 +249,7 @@ The [wider credit index](../data/sources/course_hours/2018-2019.csv) covers 2,82
 - [University-Wide Degree Requirements / PDF p. 98](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=98) · 2026-12-17 · checked. Originally CCSE students were exempt from WELL 1000, which could not count as a free elective. A first-year seminar or learning community was required for full-time first-year entrants with fewer than 15 hours.
 - [2016–17 catalog / University-Wide Degree Requirements / Summer 2019 amendment applying to all prior editions](https://catalog.kennesaw.edu/preview_program.php?catoid=29&poid=3491) · 2026-12-18 · checked. KSU discontinued the wellness and first-year requirements retroactively. These courses may count as free electives within the program limit.
 - [Grading scale / PDF p. 45](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=45) · 2026-12-17 · checked. D is a passing grade. Apply higher English composition, major, field and progression minimums separately. Check approved transfer equivalencies and prerequisites before enrollment.
+- [Academic policies / contents](https://catalog.kennesaw.edu/content.php?catoid=38&navoid=3032) · 2026-12-18 · checked. Verified the undergraduate policy index and graduation section for this edition. Grade thresholds have separate sources.
 
 - The catalog assigns two Area D hours to Area F. The CCSE sheet specifies one surplus hour each from D1 and D2. The separate upper-level CS labs remain required.
 - The Area F science elective uses a separate four-hour lecture and lab from the science choices on the CCSE sheet. Confirm other selections.
@@ -259,7 +260,7 @@ The [wider credit index](../data/sources/course_hours/2018-2019.csv) covers 2,82
 
 ## 2019-2020
 
-Revision [315f17208b0774a2](../data/sources/editions/2019-2020.json). Options include General electives.
+Revision [e4dfe7ff4a86c29c](../data/sources/editions/2019-2020.json). Options include General electives.
 
 Course descriptions checked for 118 of 118 named courses. [Dated entries and page numbers](../data/sources/editions/2019-2020.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -270,6 +271,9 @@ The [wider credit index](../data/sources/course_hours/2019-2020.csv) covers 2,84
 - [CCSE curriculum sheet / general education and major](https://campus.kennesaw.edu/colleges-departments/ccse/advising/resources/docs/curriculum-sheets/bscs-2019-2020.pdf) · 2026-12-17 · conflict. The sheet permits MATH 1112 at A2 and shows B for both programming pairs. The BSCS entry names MATH 1113 and places the B admission rule on the second pair.
 - [Graduation requirements / PDF p. 84](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2019-2020-undergrad-catalog.pdf#page=84) · 2026-12-17 · checked. The archived policy confirms C in both compositions, the major and lower-division major or field courses. Current graduation checks are separate.
 - [Grading scale / PDF p. 70](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2019-2020-undergrad-catalog.pdf#page=70) · 2026-12-17 · checked. D is a passing grade. Apply higher English composition, major, field and progression minimums separately. Check approved transfer equivalencies and prerequisites before enrollment.
+- [Online BSCS / Areas A2, D1, D2, F and upper division](https://catalog.kennesaw.edu/preview_program.php?catoid=44&poid=5173&returnto=3189) · 2026-12-18 · checked. MATH 1113 in A2 and MATH 1190 in D1. D2 requires the matched biology, chemistry or calculus-based physics sequence. Admission requires B in both CSE 1322 components. Major electives include CS 4265.
+- [Online general education / Areas A–E and D2 exceptions](https://catalog.kennesaw.edu/preview_program.php?catoid=44&poid=5249) · 2026-12-18 · checked. The science list permits introductory physics. The BSCS degree has a narrower D2 sequence. Students cannot count both introductory and calculus-based physics at the same level. Area B2 lists CHIN 1002.
+- [Academic policies / contents](https://catalog.kennesaw.edu/content.php?catoid=44&navoid=3181) · 2026-12-18 · checked. Verified the undergraduate policy index and graduation section for this edition. Grade thresholds have separate sources.
 
 - The catalog assigns two Area D hours to Area F. The CCSE sheet specifies one surplus hour each from D1 and D2. The separate upper-level CS labs remain required.
 - The Area F science elective uses a separate four-hour lecture and lab from the science choices on the CCSE sheet. Confirm other selections.

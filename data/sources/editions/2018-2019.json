@@ -487,6 +487,19 @@
       "review_state": "checked",
       "format": "PDF",
       "finding": "D is a passing grade. Apply higher English composition, major, field and progression minimums separately. Check approved transfer equivalencies and prerequisites before enrollment."
+    },
+    {
+      "source_id": "policy.index.2018-2019",
+      "edition": "2018-2019",
+      "locator": "Academic policies / contents",
+      "retrieved_at": "2026-12-18T12:09:12.215611+00:00",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=38&navoid=3032",
+      "content_hash": "4215641e71996cfcbd538a78dc0903b9e9811b4caa210237b85f51195b84c136",
+      "format": "rendered text",
+      "effective_from": "Fall 2018",
+      "effective_until": "Summer 2019",
+      "review_state": "checked",
+      "finding": "Verified the undergraduate policy index and graduation section for this edition. Grade thresholds have separate sources."
     }
   ],
   "notes": [
@@ -544,6 +557,17 @@
       "rule": "electives.general",
       "source_id": "advising.2018-2019",
       "question": "Can CS 4265 replace CS 4365 for Big Data Analytics on the 2018–19 audit? The curriculum sheet uses CS 4265."
+    },
+    {
+      "rule": "core.science",
+      "courses": [
+        "PHYS 1111",
+        "PHYS 1111L",
+        "PHYS 1112",
+        "PHYS 1112L"
+      ],
+      "source_id": "degree.2018-2019",
+      "question": "The BSCS physics sequence starts with PHYS 2211 and its lab. Did KSU authorize an exception for Area D2? Check whether a separate introductory pair can count in Area F."
     }
   ],
   "course_details": {
@@ -1518,5 +1542,10 @@
         "page": 924
       }
     }
+  },
+  "core_restrictions": {
+    "math": "degree.2018-2019",
+    "applied": "degree.2018-2019",
+    "science": "degree.2018-2019"
   }
 }

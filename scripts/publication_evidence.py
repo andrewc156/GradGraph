@@ -114,6 +114,50 @@ def sequence_list(lines: list[str], facts: Facts) -> int:
     return len(found)
 
 
+def grouped_sequences(lines: list[str], facts: Facts) -> int:
+    """In 2018–20 each subject has one lecture and its own lab in each group."""
+    if not any(
+        re.search(r"must take a science course sequence \(total 8 credit hours\) in Area D$", s)
+        for s in lines
+    ):
+        raise ValueError("Review the Area D sequence obligation")
+    found = {}
+    for n in (1, 2):
+        prefix = f"Area D2, Group {n}: "
+        rows = [s.removeprefix(prefix) for s in lines if s.startswith(prefix)]
+        if len(rows) != 1:
+            raise ValueError(f"Review Area D2 group {n}")
+        subjects = set()
+        for pair in rows[0].split(" or "):
+            match = re.fullmatch(r"\(([A-Z]+) (\d{4}) and \1 \2L\)", pair)
+            if not match or match[1] in subjects:
+                raise ValueError(f"Review the lecture and lab options in group {n}")
+            subject = match[1]
+            subjects.add(subject)
+            lecture = f"{subject} {match[2]}"
+            found.setdefault(subject, []).extend([lecture, lecture + "L"])
+    if any(len(row) != 4 for row in found.values()) or sorted(found.values()) != sorted(
+        facts.science_sequences
+    ):
+        raise ValueError("Review BSCS science pairs across both groups")
+    return len(found)
+
+
+def early_major_requirements(blocks: dict[str, list[str]], facts: Facts) -> dict[str, int]:
+    lines = blocks["general education"]
+    for area, key in (("A2", "math"), ("D1", "applied")):
+        values = [s.removeprefix(f"Area {area}: ") for s in lines if s.startswith(f"Area {area}:")]
+        if len(values) != 1 or values != facts.core[key]:
+            raise ValueError(f"Review the BSCS-specific math choice in {area}")
+    if (
+        "Two credit hours from Area D" not in blocks["field"]
+        or "Science Elective (4 Credit Hours)" not in blocks["field"]
+        or facts.transfer_to != "field"
+    ):
+        raise ValueError("Review the Area F science elective and carryover")
+    return {"math requirements": 2, "science sequences": grouped_sequences(lines, facts)}
+
+
 def program(lines: list[str], facts: Facts) -> dict[str, int]:
     """Check courses within their actual slots, including every concentration option."""
     if not TITLE.fullmatch(lines[0]):
@@ -145,6 +189,8 @@ def program(lines: list[str], facts: Facts) -> dict[str, int]:
     }
     if facts.year == "2017-2018":
         counts["science sequences"] = sequence_list(blocks["general education"], facts)
+    if facts.year in ("2018-2019", "2019-2020"):
+        counts.update(early_major_requirements(blocks, facts))
     if codes(blocks["free"]):
         raise ValueError("Review a named free elective")
     free = " ".join(blocks["free"])
@@ -221,6 +267,41 @@ IMPACTS = {
 }
 
 
+def stem_pairs(lines: list[str], facts: Facts) -> int:
+    """Check the major-specific sentence and its physics footnote within the same block."""
+    normalized = " ".join(lines)
+    # Both 1111/L and 1111/1111L identify the lecture and its own lab.
+    normalized = re.sub(r"(\d{4})/\1L", r"\1/L", normalized)
+    normalized = re.sub(r"\s+,", ",", normalized)
+    match = re.search(
+        r"\btwo four-hour laboratory sciences(?: in Area D2| in Natural Sciences)?[.,] "
+        r"Students (?:must|may) choose from ([^.]+)\. \*\s*"
+        r"Students cannot take both (PHYS \d{4})/L and (PHYS \d{4})/L nor "
+        r"(PHYS \d{4})/L and (PHYS \d{4})/L\.",
+        normalized,
+    )
+    if not match or ", or " not in match[1]:
+        raise ValueError("Review the major-specific laboratory choices and exclusions")
+    courses = match[1].replace(", or ", ", ").split(", ")
+    if any(not re.fullmatch(r"[A-Z]{2,6} \d{4}/L\*?", c) for c in courses):
+        raise ValueError("Each laboratory selection must include a lecture and matching lab")
+    options = [s.partition("/")[0] for s in courses]
+    expected = facts.extra_science if facts.year == "2019-2020" else facts.science_pairs
+    if sorted([c, c + "L"] for c in options) != sorted(expected):
+        raise ValueError("Review the list of approved lab pairs")
+    conflict = {
+        frozenset((left + end, right + end))
+        for left, right in ((match[2], match[3]), (match[4], match[5]))
+        for end in ("", "L")
+    }
+    restrictions = {
+        frozenset(pair) for pair in facts.exclusions if any(c.startswith("PHYS ") for c in pair)
+    }
+    if conflict != restrictions:
+        raise ValueError("Review the physics exclusions for both lectures and labs")
+    return len(options)
+
+
 def general_education(lines: list[str], facts: Facts) -> dict[str, int]:
     if "general education" not in lines[0].lower():
         raise ValueError("Expected the general education article")
@@ -239,6 +320,8 @@ def general_education(lines: list[str], facts: Facts) -> dict[str, int]:
         restricted = facts.year < "2025" and key in {"math", "applied"}
         counts[key] = compare(key, printed, choices, subset=restricted)
     labs = blocks["science"]
+    if facts.year == "2019-2020":
+        counts["science major pairs"] = stem_pairs(labs, facts)
     if facts.year < "2025":
         counts["science"] = compare(
             "approved science",

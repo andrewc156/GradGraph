@@ -269,6 +269,8 @@ def test_required_major_choice_precedes_the_elective_pool_when_credit_totals_tie
         ("2017-2018", "221", True),
         ("2018-2019", "111", False),
         ("2018-2019", "221", True),
+        ("2019-2020", "111", False),
+        ("2019-2020", "221", True),
     ],
 )
 def test_bscs_can_narrow_a_general_stem_physics_sequence_without_losing_the_field_option(
@@ -288,6 +290,14 @@ def test_bscs_can_narrow_a_general_stem_physics_sequence_without_losing_the_fiel
     assert (area.state == "met") is expected
     assert (slots["carry.science"].state == "met") is expected
     assert not check_audit(record, view.model_dump(mode="json"))
+    if year in ("2018-2019", "2019-2020"):
+        for id in ("core.math", "core.applied", "core.science"):
+            rule = slots[id].rule
+            assert rule.program_source_id == f"degree.{year}"
+            assert rule.source_id == f"core.{year}"
+        if not expected:
+            assert area.state == "review"
+            assert any("PHYS 2211" in issue and "Area D" in issue for issue in area.issues)
     if year == "2017-2018":
         evidence = {s.source_id: s for s in result.sources}
         assert "catoid=34&poid=3897" in evidence[area.rule.program_source_id].url

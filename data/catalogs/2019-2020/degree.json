@@ -1,5 +1,5 @@
 {
-  "version": "315f17208b0774a2",
+  "version": "e4dfe7ff4a86c29c",
   "year": "2019-2020",
   "program": "Computer Science, B.S.",
   "institution": "Kennesaw State University",
@@ -23,6 +23,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2019-2020",
+      "program_source_id": "degree.2019-2020",
       "grade_source_id": "historical.passing.2019-2020",
       "locator": "Area A2 / Mathematics and quantitative skills"
     },
@@ -156,6 +157,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2019-2020",
+      "program_source_id": "degree.2019-2020",
       "grade_source_id": "historical.passing.2019-2020",
       "locator": "Area D1 / Applied mathematics"
     },
@@ -322,6 +324,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2019-2020",
+      "program_source_id": "degree.2019-2020",
       "grade_source_id": "historical.passing.2019-2020",
       "locator": "Area D2"
     },
@@ -2060,6 +2063,45 @@
       "review_state": "checked",
       "format": "PDF",
       "finding": "D is a passing grade. Apply higher English composition, major, field and progression minimums separately. Check approved transfer equivalencies and prerequisites before enrollment."
+    },
+    {
+      "source_id": "live.2019-2020",
+      "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=44&poid=5173&returnto=3189",
+      "edition": "2019-2020",
+      "locator": "Online BSCS / Areas A2, D1, D2, F and upper division",
+      "retrieved_at": "2026-12-18T12:11:14.936249+00:00",
+      "content_hash": "f233e61cfaf68989f7415ba3fbdf9503b7a1fca96e18b03ddb200776ac89624e",
+      "effective_from": "Fall 2019",
+      "effective_until": "Summer 2020",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "MATH 1113 in A2 and MATH 1190 in D1. D2 requires the matched biology, chemistry or calculus-based physics sequence. Admission requires B in both CSE 1322 components. Major electives include CS 4265."
+    },
+    {
+      "source_id": "live.core.2019-2020",
+      "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=44&poid=5249",
+      "edition": "2019-2020",
+      "locator": "Online general education / Areas A–E and D2 exceptions",
+      "retrieved_at": "2026-12-18T12:13:18.932243+00:00",
+      "content_hash": "6f32a710b4307511d21ab6b4d0402b49181f321e00c6f6ab5b6057e9396f52b9",
+      "effective_from": "Fall 2019",
+      "effective_until": "Summer 2020",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "The science list permits introductory physics. The BSCS degree has a narrower D2 sequence. Students cannot count both introductory and calculus-based physics at the same level. Area B2 lists CHIN 1002."
+    },
+    {
+      "source_id": "policy.index.2019-2020",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=44&navoid=3181",
+      "edition": "2019-2020",
+      "locator": "Academic policies / contents",
+      "retrieved_at": "2026-12-18T12:15:21.251435+00:00",
+      "content_hash": "335af8f6067b064c9908e60adc38ab95ab891b5916f83d3ce5a7f8eae039fced",
+      "effective_from": "Fall 2019",
+      "effective_until": "Summer 2020",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Verified the undergraduate policy index and graduation section for this edition. Grade thresholds have separate sources."
     }
   ],
   "notes": [
@@ -2112,6 +2154,17 @@
       "rule": "electives.general",
       "source_id": "advising.2019-2020",
       "question": "Will advising accept earlier CS 4365 for CS 4265 on the 2019–20 audit?"
+    },
+    {
+      "courses": [
+        "PHYS 1111",
+        "PHYS 1111L",
+        "PHYS 1112",
+        "PHYS 1112L"
+      ],
+      "rule": "core.science",
+      "source_id": "degree.2019-2020",
+      "question": "The BSCS physics sequence starts with PHYS 2211 and its lab. Did KSU authorize an exception for Area D2? Check whether a separate introductory pair can count in Area F."
     }
   ],
   "cumulative_minimum": false

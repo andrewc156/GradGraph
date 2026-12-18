@@ -10,10 +10,12 @@ from scripts.publication_evidence import (
     SOURCES,
     Facts,
     content,
+    early_major_requirements,
     general_education,
     program,
     review,
     sequence_list,
+    stem_pairs,
 )
 
 YEAR = "2026-2027"
@@ -237,3 +239,70 @@ def test_2017_program_science_sequences_are_narrower_than_the_general_stem_list(
     facts.science_sequences.append(["PHYS 1111", "PHYS 1111L", "PHYS 1112", "PHYS 1112L"])
     with pytest.raises(ValueError, match="BSCS science"):
         sequence_list(rows, facts)
+
+
+@pytest.mark.parametrize("year", ["2018-2019", "2019-2020"])
+def test_general_stem_choices_do_not_override_program_math_or_lecture_lab_pairing(year):
+    facts = edition(year)
+    lines = [
+        "Area A2: MATH 1113",
+        "Area D1: MATH 1190",
+        "Majors must take a science course sequence (total 8 credit hours) in Area D",
+        "Area D2, Group 1: (BIOL 1107 and BIOL 1107L) or (CHEM 1211 and CHEM 1211L) or (PHYS 2211 and PHYS 2211L)",
+        "Area D2, Group 2: (CHEM 1212 and CHEM 1212L) or (PHYS 2212 and PHYS 2212L) or (BIOL 1108 and BIOL 1108L)",
+    ]
+    field = ["Two credit hours from Area D", "Science Elective (4 Credit Hours)"]
+
+    def verify(rows, other=field):
+        return early_major_requirements({"general education": rows, "field": other}, facts)
+
+    assert verify(lines) == {"math requirements": 2, "science sequences": 3}
+    for original, changed in [
+        ("1113", "1112"),
+        ("1190", "1190 or higher"),
+        ("must take", "should take"),
+        ("Group 1", "Group 2"),
+        (" or ", " and "),
+        ("2211", "1111"),
+        ("2212L", "2211L"),
+        ("8 credit", "7 credit"),
+        ("BIOL 1107 and", "CHEM 1107 and"),
+        ("CHEM 1212", "BIOL 1108"),
+    ]:
+        with pytest.raises(ValueError):
+            verify([s.replace(original, changed) for s in lines])
+    for missing in (field[:1], field[1:]):
+        with pytest.raises(ValueError, match="Area F"):
+            verify(lines, missing)
+    facts.science_sequences[0][2:], facts.science_sequences[1][2:] = (
+        facts.science_sequences[1][2:],
+        facts.science_sequences[0][2:],
+    )
+    with pytest.raises(ValueError, match="both groups"):
+        verify(lines)
+
+
+@pytest.mark.parametrize("year", ["2019-2020", "2020-2021", "2024-2025"])
+def test_stem_list_and_exclusions_apply_to_lecture_lab_combinations(year):
+    facts = edition(year)
+    listing = (
+        "Choose two four-hour laboratory sciences. Students must choose from BIOL 1107/L, "
+        "BIOL 1108/L, CHEM 1211/L, CHEM 1212/L, PHYS 1111/L*, PHYS 1112/L, PHYS 2211/L*, or PHYS 2212/L. "
+        "* Students cannot take both PHYS 1111/L and PHYS 2211/L nor PHYS 1112/L and PHYS 2212/L."
+    )
+    assert stem_pairs([listing], facts) == 8
+    assert stem_pairs([listing.replace("1111/L", "1111/1111L")], facts) == 8
+    for source, replacement in [
+        ("1111/L", "1111/1112L"),
+        ("CHEM 1212/L", "CHEM 1211/L"),
+        ("CHEM 1212/L", "CHEM 1212"),
+        (", or PHYS", ", and PHYS"),
+        ("two four-hour", "one four-hour"),
+        ("cannot", "can"),
+        ("1112/L and PHYS 2212/L", "1112/L and PHYS 2211/L"),
+    ]:
+        with pytest.raises(ValueError):
+            stem_pairs([listing.replace(source, replacement)], facts)
+    facts.exclusions.remove(["PHYS 1111L", "PHYS 2211L"])
+    with pytest.raises(ValueError, match="physics exclusions"):
+        stem_pairs([listing], facts)
