@@ -1,0 +1,345 @@
+{
+  "edition": "2021-2022",
+  "entries": {
+    "CS 3305": {
+      "source_id": "owl.202108.CS3305.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=3305&subj_code_in=CS",
+      "edition": "2021-2022",
+      "locator": "Owl Express · CS 3305 · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T08:22:11.951673+00:00",
+      "content_hash": "88d9bf51e177690b4c29a31862089098a6834ead914be75196b65289739f37f0",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Data Structures",
+      "hours": [
+        3
+      ]
+    },
+    "CS 3410": {
+      "source_id": "owl.202108.CS3410.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=3410&subj_code_in=CS",
+      "edition": "2021-2022",
+      "locator": "Owl Express · CS 3410 · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T08:59:12.966342+00:00",
+      "content_hash": "238c681d7a9c8be5987c3fba68c1278a2cfee620ed5598b7c85c8e8d674026bb",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Intro to Database Systems",
+      "hours": [
+        3
+      ]
+    },
+    "CS 3502": {
+      "source_id": "owl.202108.CS3502.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=3502&subj_code_in=CS",
+      "edition": "2021-2022",
+      "locator": "Owl Express · CS 3502 · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T08:59:36.064514+00:00",
+      "content_hash": "da2c152c6c826de8436fa721caa063aa45b6a984760c40c57f45609a2bf51212",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Operating Systems",
+      "hours": [
+        3
+      ]
+    },
+    "CS 3503": {
+      "source_id": "owl.202108.CS3503.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=3503&subj_code_in=CS",
+      "edition": "2021-2022",
+      "locator": "Owl Express · CS 3503 · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T08:59:59.179691+00:00",
+      "content_hash": "a25c8501407a053e1923c4beaa88e953ca3f7f98ff8b4d606cc0b249f87885ed",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Computer Organization & Arch",
+      "hours": [
+        3
+      ]
+    },
+    "CS 3622": {
+      "source_id": "owl.202108.CS3622.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=3622&subj_code_in=CS",
+      "edition": "2021-2022",
+      "locator": "Owl Express · CS 3622 · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T09:00:22.274808+00:00",
+      "content_hash": "bb968e06487a00d4f84bc6480a503a328b097f6a94af02c9a750f21b225520a3",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Fund of Data Communications",
+      "hours": [
+        3
+      ]
+    },
+    "CS 4306": {
+      "source_id": "owl.202108.CS4306.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=4306&subj_code_in=CS",
+      "edition": "2021-2022",
+      "locator": "Owl Express · CS 4306 · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T09:00:45.366775+00:00",
+      "content_hash": "be244781c099b1f8415f84294f13bc97c2a7c6a91b1d434deb9373a666096ae9",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Algorithm Analysis",
+      "hours": [
+        3
+      ]
+    },
+    "CS 4308": {
+      "source_id": "owl.202108.CS4308.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=4308&subj_code_in=CS",
+      "edition": "2021-2022",
+      "locator": "Owl Express · CS 4308 · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T09:01:08.525880+00:00",
+      "content_hash": "08c0fdf2fa365e83fe83ee98d3e50965db833d0b02725ccd2ff80a3e4fc53995",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Concepts of Programming Lang",
+      "hours": [
+        3
+      ]
+    },
+    "CS 4504": {
+      "source_id": "owl.202108.CS4504.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=4504&subj_code_in=CS",
+      "edition": "2021-2022",
+      "locator": "Owl Express · CS 4504 · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T09:01:31.653273+00:00",
+      "content_hash": "6480ad52c69a32cdd9c4b0d468efc5d091f98582228042decec424a81931bf9e",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Parallel&Distributed Computing",
+      "hours": [
+        3
+      ]
+    },
+    "CS 4850": {
+      "source_id": "owl.202108.CS4850.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=4850&subj_code_in=CS",
+      "edition": "2021-2022",
+      "locator": "Owl Express · CS 4850 · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T08:22:35.065437+00:00",
+      "content_hash": "c89de96150a5785157fa99f49f43f6f1062dabe3e98fb42f3d6c347ae957db0f",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Senior Project",
+      "hours": [
+        3
+      ]
+    },
+    "CSE 1321": {
+      "source_id": "owl.202108.CSE1321.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=1321&subj_code_in=CSE",
+      "edition": "2021-2022",
+      "locator": "Owl Express · CSE 1321 · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T09:01:54.782830+00:00",
+      "content_hash": "f84169cbbe63ad48c4c6f2b3309359ab2bbd81fa82484ad4aa18616f4d0e79f6",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Programming Problem Solving I",
+      "hours": [
+        3
+      ]
+    },
+    "CSE 1321L": {
+      "source_id": "owl.202108.CSE1321L.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=1321L&subj_code_in=CSE",
+      "edition": "2021-2022",
+      "locator": "Owl Express · CSE 1321L · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T09:02:17.899201+00:00",
+      "content_hash": "64c82924f3084acf9298e8eb2f066c52faa1389b03142e8e68970f04dce03e91",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Program Problem Solving I Lab",
+      "hours": [
+        1
+      ]
+    },
+    "CSE 1322": {
+      "source_id": "owl.202108.CSE1322.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=1322&subj_code_in=CSE",
+      "edition": "2021-2022",
+      "locator": "Owl Express · CSE 1322 · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T09:02:41.000701+00:00",
+      "content_hash": "18a77b72163fa8d450b60924fa7b2813458f5c41eb63a98d89c3996dc5000cd4",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Programming Problem Solving II",
+      "hours": [
+        3
+      ]
+    },
+    "CSE 1322L": {
+      "source_id": "owl.202108.CSE1322L.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=1322L&subj_code_in=CSE",
+      "edition": "2021-2022",
+      "locator": "Owl Express · CSE 1322L · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T09:03:04.092351+00:00",
+      "content_hash": "0dfe4fd45dfb4a75f91e0c31043ea046afdcb4058a57ed76acadb7d34036fab6",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Program Problem Solving II Lab",
+      "hours": [
+        1
+      ]
+    },
+    "CSE 3801": {
+      "source_id": "owl.202108.CSE3801.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=3801&subj_code_in=CSE",
+      "edition": "2021-2022",
+      "locator": "Owl Express · CSE 3801 · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T08:22:58.185308+00:00",
+      "content_hash": "3f04bc2d4fec033ccb56c0bbb2a6fad0e70b341560a05617d427128c8cf83ac2",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Professional Practices & Ethic",
+      "hours": [
+        2
+      ]
+    },
+    "MATH 2202": {
+      "source_id": "owl.202108.MATH2202.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=2202&subj_code_in=MATH",
+      "edition": "2021-2022",
+      "locator": "Owl Express · MATH 2202 · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T09:03:27.199075+00:00",
+      "content_hash": "a37010d0f9be79298c4a2555471906e357d922bcee4bb5c5ce0875916e2eb3c5",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Calculus II",
+      "hours": [
+        4
+      ]
+    },
+    "MATH 2345": {
+      "source_id": "owl.202108.MATH2345.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=2345&subj_code_in=MATH",
+      "edition": "2021-2022",
+      "locator": "Owl Express · MATH 2345 · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T08:23:21.310079+00:00",
+      "content_hash": "01ddeb86922f5de532803bacc84874d847b9436220070cf187a6d408bb9a055d",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Discrete Mathematics",
+      "hours": [
+        3
+      ]
+    },
+    "MATH 3260": {
+      "source_id": "owl.202108.MATH3260.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=3260&subj_code_in=MATH",
+      "edition": "2021-2022",
+      "locator": "Owl Express · MATH 3260 · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T09:03:50.318855+00:00",
+      "content_hash": "4f30d1dbcff830f6dd9f78cd8e53648ebd82ec929af73200f625478fdfc8bb67",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Linear Algebra I",
+      "hours": [
+        3
+      ]
+    },
+    "STAT 2332": {
+      "source_id": "owl.202108.STAT2332.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=2332&subj_code_in=STAT",
+      "edition": "2021-2022",
+      "locator": "Owl Express · STAT 2332 · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T09:04:13.440472+00:00",
+      "content_hash": "ee49b87633fc5c4b3b27cc8f359cb7e843b3f964637c470640434e0cc725e64c",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Probability and Data Analysis",
+      "hours": [
+        3
+      ]
+    },
+    "SWE 3313": {
+      "source_id": "owl.202108.SWE3313.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=3313&subj_code_in=SWE",
+      "edition": "2021-2022",
+      "locator": "Owl Express · SWE 3313 · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T09:04:36.562495+00:00",
+      "content_hash": "282195891c16debceb70621ca5ae7ed94653eceae28b268c983f116a1e85efc1",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Intro to Software Engineering",
+      "hours": [
+        3
+      ]
+    },
+    "TCOM 2010": {
+      "source_id": "owl.202108.TCOM2010.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=2010&subj_code_in=TCOM",
+      "edition": "2021-2022",
+      "locator": "Owl Express · TCOM 2010 · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T09:04:59.767520+00:00",
+      "content_hash": "70db97f75a3302cd0b20147e17313ec0413ca0807ffa934c0eceeb251a7973bb",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Technical Writing",
+      "hours": [
+        3
+      ]
+    }
+  }
+}

@@ -1,14 +1,67 @@
 """Rebuild the evidence and change report from the immutable public snapshots."""
 
 import argparse
+import hashlib
 from itertools import pairwise
 
 from packages.planner.catalog import ROOT, YEARS, catalog, policy_sources
 from packages.planner.directory import course_directory
 from packages.planner.history import difference
 from packages.planner.library import library
+from scripts.semester_credits import DIRECTORY as SEMESTERS
+from scripts.semester_credits import SemesterCredits, checked
 
 DEST = ROOT / "docs" / "catalogs.md"
+
+
+def semester_checks(items) -> list[str]:
+    lines = [
+        "## Fall credit cross-checks",
+        "",
+        (
+            "These [checks](../tests/test_semester_credits.py) compare each degree and core course "
+            "with the public Owl Express catalog for the fall of the same year. An exact match "
+            "requires every allowed credit value, including ranges. Semester titles can be abbreviated. "
+            "A blank response confirms neither credit nor availability. The degree and course "
+            "publications remain the primary evidence. A missing semester listing cannot remove an elective."
+        ),
+        "",
+        (
+            "Each linked record includes the original URLs, dates and SHA-256 hashes. "
+            "The table shows the first 16 hash digits for the comparison file. "
+            "[Replay instructions](import.md#compare-fall-credit-options-across-years) cover new or changed pages."
+        ),
+        "",
+        "| Edition | Same hours | Different hours | No listing | Unchecked | Retrieved | Revision |",
+        "|---|---:|---:|---:|---:|---|---|",
+    ]
+    notes = []
+    for item in items:
+        path = SEMESTERS / f"{item.year}.json"
+        if not item.available or not path.exists():
+            lines.append(f"| [{item.year}]({item.url}) | — | — | — | All | — | — |")
+            continue
+        raw = path.read_bytes()
+        review = SemesterCredits.model_validate_json(raw)
+        same, different, missing = checked(catalog(item.year), review)
+        dates = sorted(
+            {s.retrieved_at[:10] for s in [*review.entries.values(), *review.unavailable.values()]}
+        )
+        if not dates:
+            raise ValueError(f"Missing semester controls for {item.year}")
+        unavailable = len(review.unavailable)
+        link = "../" + str(path.relative_to(ROOT))
+        revision = hashlib.sha256(raw).hexdigest()[:16]
+        lines.append(
+            f"| [{item.year}]({link}) | {same} | {different} | {unavailable} | "
+            f"{missing - unavailable} | {', '.join(dates)} | `{revision}` |"
+        )
+        for code, source in sorted((review.entries | review.unavailable).items()):
+            if source.review_state != "checked":
+                notes.append(
+                    f"- [{code}, {source.effective_from}]({source.url}) · {source.finding}"
+                )
+    return [*lines, "", *notes, ""] if notes else [*lines, ""]
 
 
 def report() -> str:
@@ -108,6 +161,7 @@ def report() -> str:
                 "The [scope tests](../tests/test_grade_scope.py) check the audit, comparison and GPA projection. A progression exception can lower a published B to C within its scope. It cannot grant registration clearance."
             ),
             "",
+            *semester_checks(items),
             "## Courses outside the degree lists",
             "",
             (

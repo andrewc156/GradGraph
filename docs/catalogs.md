@@ -45,6 +45,28 @@ An accepted non-letter grade needs evidence that the receiving minimum is met. U
 
 The editor limits new degree decisions to the catalog on record by default. Only choose all catalogs with evidence for that scope. In JSON, set `catalog_year` on a substitution, waiver, topic classification or progression decision. An omitted year has no edition restriction. The [scope tests](../tests/test_grade_scope.py) check the audit, comparison and GPA projection. A progression exception can lower a published B to C within its scope. It cannot grant registration clearance.
 
+## Fall credit cross-checks
+
+These [checks](../tests/test_semester_credits.py) compare each degree and core course with the public Owl Express catalog for the fall of the same year. An exact match requires every allowed credit value, including ranges. Semester titles can be abbreviated. A blank response confirms neither credit nor availability. The degree and course publications remain the primary evidence. A missing semester listing cannot remove an elective.
+
+Each linked record includes the original URLs, dates and SHA-256 hashes. The table shows the first 16 hash digits for the comparison file. [Replay instructions](import.md#compare-fall-credit-options-across-years) cover new or changed pages.
+
+| Edition | Same hours | Different hours | No listing | Unchecked | Retrieved | Revision |
+|---|---:|---:|---:|---:|---|---|
+| [2016-2017](../data/sources/semester_credits/2016-2017.json) | 31 | 0 | 1 | 82 | 2026-12-18 | `db7d56b297689922` |
+| [2017-2018](../data/sources/semester_credits/2017-2018.json) | 13 | 0 | 0 | 101 | 2026-12-18 | `26dbc345f69d86cf` |
+| [2018-2019](../data/sources/semester_credits/2018-2019.json) | 17 | 0 | 0 | 102 | 2026-12-18 | `054199a22f98b221` |
+| [2019-2020](../data/sources/semester_credits/2019-2020.json) | 17 | 0 | 0 | 101 | 2026-12-18 | `201eba1eb89cc74e` |
+| [2020-2021](../data/sources/semester_credits/2020-2021.json) | 20 | 0 | 0 | 99 | 2026-12-18 | `2c843217b33601f3` |
+| [2021-2022](../data/sources/semester_credits/2021-2022.json) | 20 | 0 | 0 | 92 | 2026-12-18 | `7e7ebefbc82f8099` |
+| [2022-2023](../data/sources/semester_credits/2022-2023.json) | 20 | 0 | 0 | 92 | 2026-12-18 | `8a7881b30c3004a1` |
+| [2023-2024](../data/sources/semester_credits/2023-2024.json) | 20 | 0 | 0 | 93 | 2026-12-18 | `d96c6bdadca503b0` |
+| [2024-2025](../data/sources/semester_credits/2024-2025.json) | 20 | 0 | 0 | 106 | 2026-12-18 | `4602d9dfe01d4c08` |
+| [2025-2026](../data/sources/semester_credits/2025-2026.json) | 20 | 0 | 0 | 124 | 2026-12-18 | `e7a0fcaee98b78eb` |
+| [2026-2027](../data/sources/semester_credits/2026-2027.json) | 20 | 0 | 0 | 138 | 2026-12-18 | `a4ae3c2fc47a77b0` |
+
+- [CS 4472, Fall 2016](https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201608&crse_numb_in=4472&subj_code_in=CS) · No semester entry was displayed. The degree option is unchanged.
+
 ## Courses outside the degree lists
 
 The [per-edition credit indexes](../data/sources/course_hours) include course codes, titles, allowed hours and one-based PDF pages. Coverage is partial. A manifest flags unresolved headings and explicit BBA and STEM restrictions for the year of instruction. It preserves distinct options such as 3, 6 or 9 and excludes unclear statements. Zero-credit entries cannot fill a requirement. A matching entry gives no registration permission, course equivalence or repeat authorization. See [the extraction checks](../tests/test_course_directory.py) and [offline replay instructions](import.md).

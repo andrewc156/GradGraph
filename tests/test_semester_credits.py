@@ -145,3 +145,83 @@ def test_an_altered_page_cannot_keep_the_previous_digest(tmp_path):
     path.write_text(path.read_text().replace("2.000 Credit hours", "3.000 Credit hours"))
     with pytest.raises(ValueError, match="digest"):
         capture(tmp_path, catalog(CURRENT))
+
+
+def no_listing(
+    tmp_path,
+    *,
+    term="Fall Semester 2016",
+    title="Detailed Course Information",
+    message="No course to display",
+    extra="",
+):
+    path = page(tmp_path, YEARS[0], "CS 4472", "3.000")
+    path.write_text(f"""<html><head><title>{title}</title></head><body>
+    <div class="staticheaders">{term}<br>Dec 18, 2026</div>
+    <div class="pagebodydiv">{message}{extra}</div></body></html>""")
+    metadata = path.with_suffix(".meta")
+    sidecar = json.loads(metadata.read_bytes())
+    sidecar["content_hash"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    metadata.write_text(json.dumps(sidecar))
+
+
+def test_a_dated_negative_lookup_cannot_remove_an_elective_or_certify_its_hours(tmp_path):
+    degree = catalog(YEARS[0])
+    no_listing(tmp_path)
+    review = stage(tmp_path, degree, tmp_path / "empty-response.json")
+    assert not review.entries
+    assert checked(degree, review) == (0, 0, len(degree.courses))
+    row = review.unavailable["CS 4472"]
+    assert row.url == locator("201608", "CS 4472")[1]
+    assert row.review_state == "unavailable"
+    assert row.content_hash and row.retrieved_at and degree.courses["CS 4472"].credits == 3
+    assert any("CS 4472" in rule.candidates for rule in degree.pathways["general"])
+    row.effective_until = "Fall 2017"
+    with pytest.raises(ValueError, match="unavailable"):
+        checked(degree, review)
+
+
+@pytest.mark.parametrize(
+    "params",
+    [
+        {"title": "Sign in"},
+        {"term": "Spring Semester 2017"},
+        {"message": "Check back later"},
+        {"extra": "<span>3.000 Credit hours</span>"},
+        {"extra": '<div class="nttitle">Different course</div>'},
+    ],
+)
+def test_do_not_confuse_a_broken_capture_with_a_dated_no_result(tmp_path, params):
+    no_listing(tmp_path, **params)
+    with pytest.raises(ValueError):
+        capture(tmp_path, catalog(YEARS[0]))
+
+
+def test_a_course_cannot_be_both_present_and_unavailable(tmp_path):
+    degree = catalog(YEARS[0])
+    no_listing(tmp_path)
+    review = capture(tmp_path, degree)
+    page(tmp_path, YEARS[0], "CS 4472", "3.000")
+    review.entries = capture(tmp_path, degree).entries
+    with pytest.raises(ValueError, match="cannot also"):
+        checked(degree, review)
+
+
+def test_every_reviewed_semester_has_individual_major_and_math_controls():
+    from scripts.semester_credits import DIRECTORY
+
+    for year in YEARS:
+        path = DIRECTORY / f"{year}.json"
+        review = SemesterCredits.model_validate_json(path.read_bytes())
+        degree = catalog(year)
+        same, different, missing = checked(degree, review)
+        assert same + different + missing == len(degree.courses)
+        assert {
+            "CS 4850",
+            "MATH 2345",
+            "CS 3304" if year < "2018-2019" else "CS 3305",
+        } <= review.entries.keys()
+        assert all(row.content_hash and row.retrieved_at for row in review.entries.values())
+        assert not set(review.entries) & set(review.unavailable)
+    first = SemesterCredits.model_validate_json((DIRECTORY / "2016-2017.json").read_bytes())
+    assert "CS 4472" in first.unavailable

@@ -1,0 +1,226 @@
+{
+  "edition": "2017-2018",
+  "entries": {
+    "CS 1301": {
+      "source_id": "owl.201708.CS1301.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201708&crse_numb_in=1301&subj_code_in=CS",
+      "edition": "2017-2018",
+      "locator": "Owl Express · CS 1301 · Fall 2017 credit hours",
+      "retrieved_at": "2026-12-18T08:39:33.191532+00:00",
+      "content_hash": "e2778044a787b0be249d6e93d5b83519ec810d938284e3e907ca44e3c522a45b",
+      "effective_from": "Fall 2017",
+      "effective_until": "Fall 2017",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Programming Principles I",
+      "hours": [
+        4
+      ]
+    },
+    "CS 1302": {
+      "source_id": "owl.201708.CS1302.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201708&crse_numb_in=1302&subj_code_in=CS",
+      "edition": "2017-2018",
+      "locator": "Owl Express · CS 1302 · Fall 2017 credit hours",
+      "retrieved_at": "2026-12-18T08:39:56.325630+00:00",
+      "content_hash": "51c668b0259d04abe572eb4c15b0a7429e6a1282d808de9876ab7bd3cf5e2cfe",
+      "effective_from": "Fall 2017",
+      "effective_until": "Fall 2017",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Programming Principles II",
+      "hours": [
+        4
+      ]
+    },
+    "CS 3304": {
+      "source_id": "owl.201708.CS3304.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201708&crse_numb_in=3304&subj_code_in=CS",
+      "edition": "2017-2018",
+      "locator": "Owl Express · CS 3304 · Fall 2017 credit hours",
+      "retrieved_at": "2026-12-18T08:14:42.505434+00:00",
+      "content_hash": "b4e707ec9158ba15b4cc183b82d2a9f826cd2fff3ff6921bb1037723bb443732",
+      "effective_from": "Fall 2017",
+      "effective_until": "Fall 2017",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Data Structures",
+      "hours": [
+        4
+      ]
+    },
+    "CS 3410": {
+      "source_id": "owl.201708.CS3410.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201708&crse_numb_in=3410&subj_code_in=CS",
+      "edition": "2017-2018",
+      "locator": "Owl Express · CS 3410 · Fall 2017 credit hours",
+      "retrieved_at": "2026-12-18T08:40:19.448676+00:00",
+      "content_hash": "ae7908bdbb61c96a741a1c823499d2c3df5bcf6ba42d5220a7e7f3af3de54260",
+      "effective_from": "Fall 2017",
+      "effective_until": "Fall 2017",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Intro to Database Systems",
+      "hours": [
+        3
+      ]
+    },
+    "CS 3501": {
+      "source_id": "owl.201708.CS3501.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201708&crse_numb_in=3501&subj_code_in=CS",
+      "edition": "2017-2018",
+      "locator": "Owl Express · CS 3501 · Fall 2017 credit hours",
+      "retrieved_at": "2026-12-18T08:40:42.548031+00:00",
+      "content_hash": "417833ac1f986b840fe94ec720c662b56e6627f53ce817da7db624a22ec358a9",
+      "effective_from": "Fall 2017",
+      "effective_until": "Fall 2017",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Comp Organiza, Arch & Comm",
+      "hours": [
+        4
+      ]
+    },
+    "CS 3502": {
+      "source_id": "owl.201708.CS3502.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201708&crse_numb_in=3502&subj_code_in=CS",
+      "edition": "2017-2018",
+      "locator": "Owl Express · CS 3502 · Fall 2017 credit hours",
+      "retrieved_at": "2026-12-18T08:41:05.809812+00:00",
+      "content_hash": "bd539db0b48596f5cf583187a37dde805af01b075e62baa574d6dc791c7cb438",
+      "effective_from": "Fall 2017",
+      "effective_until": "Fall 2017",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Operating Systems",
+      "hours": [
+        3
+      ]
+    },
+    "CS 4305": {
+      "source_id": "owl.201708.CS4305.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201708&crse_numb_in=4305&subj_code_in=CS",
+      "edition": "2017-2018",
+      "locator": "Owl Express · CS 4305 · Fall 2017 credit hours",
+      "retrieved_at": "2026-12-18T08:41:28.958039+00:00",
+      "content_hash": "f91c2001576d6aa5196302789cbefb58a03155977cb1b37767c69bf8d5f59e6f",
+      "effective_from": "Fall 2017",
+      "effective_until": "Fall 2017",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Software Engineering",
+      "hours": [
+        3
+      ]
+    },
+    "CS 4306": {
+      "source_id": "owl.201708.CS4306.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201708&crse_numb_in=4306&subj_code_in=CS",
+      "edition": "2017-2018",
+      "locator": "Owl Express · CS 4306 · Fall 2017 credit hours",
+      "retrieved_at": "2026-12-18T08:41:52.090252+00:00",
+      "content_hash": "9c1577c2f8499ea3dc32c0f18648dc1501f00cab050211c0bd54f719b23876c7",
+      "effective_from": "Fall 2017",
+      "effective_until": "Fall 2017",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Algorithm Analysis",
+      "hours": [
+        3
+      ]
+    },
+    "CS 4308": {
+      "source_id": "owl.201708.CS4308.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201708&crse_numb_in=4308&subj_code_in=CS",
+      "edition": "2017-2018",
+      "locator": "Owl Express · CS 4308 · Fall 2017 credit hours",
+      "retrieved_at": "2026-12-18T08:42:15.231628+00:00",
+      "content_hash": "4cbe919accdf838274103e7e56749d34e0e5d6be0d115eccf5d4dcd996a73cf1",
+      "effective_from": "Fall 2017",
+      "effective_until": "Fall 2017",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Concepts of Programming Lang",
+      "hours": [
+        3
+      ]
+    },
+    "CS 4850": {
+      "source_id": "owl.201708.CS4850.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201708&crse_numb_in=4850&subj_code_in=CS",
+      "edition": "2017-2018",
+      "locator": "Owl Express · CS 4850 · Fall 2017 credit hours",
+      "retrieved_at": "2026-12-18T08:16:48.069445+00:00",
+      "content_hash": "dc3b08743b7fb64754dcc38bd4bbb89d52991584af912edd5dcfda18766c07d9",
+      "effective_from": "Fall 2017",
+      "effective_until": "Fall 2017",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Senior Project",
+      "hours": [
+        3
+      ]
+    },
+    "CSE 3801": {
+      "source_id": "owl.201708.CSE3801.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201708&crse_numb_in=3801&subj_code_in=CSE",
+      "edition": "2017-2018",
+      "locator": "Owl Express · CSE 3801 · Fall 2017 credit hours",
+      "retrieved_at": "2026-12-18T08:17:11.194471+00:00",
+      "content_hash": "fcbb38251b3d9b8cd492ab2c86ec86dfad69c07da246dcced050a522bd4185be",
+      "effective_from": "Fall 2017",
+      "effective_until": "Fall 2017",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Professional Practices & Ethic",
+      "hours": [
+        2
+      ]
+    },
+    "MATH 2202": {
+      "source_id": "owl.201708.MATH2202.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201708&crse_numb_in=2202&subj_code_in=MATH",
+      "edition": "2017-2018",
+      "locator": "Owl Express · MATH 2202 · Fall 2017 credit hours",
+      "retrieved_at": "2026-12-18T08:42:38.353791+00:00",
+      "content_hash": "88c26dcc6d3fa9b097b9cc5eb736ba876d9099817f70b507e693c5120571f1fd",
+      "effective_from": "Fall 2017",
+      "effective_until": "Fall 2017",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Calculus II",
+      "hours": [
+        4
+      ]
+    },
+    "MATH 2345": {
+      "source_id": "owl.201708.MATH2345.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201708&crse_numb_in=2345&subj_code_in=MATH",
+      "edition": "2017-2018",
+      "locator": "Owl Express · MATH 2345 · Fall 2017 credit hours",
+      "retrieved_at": "2026-12-18T08:17:34.286291+00:00",
+      "content_hash": "f035fb01d7f1d89c0fbbf2224c4a07bcf0981d4b5c56f888eaee5bf9cb77f60e",
+      "effective_from": "Fall 2017",
+      "effective_until": "Fall 2017",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Discrete Mathematics",
+      "hours": [
+        3
+      ]
+    }
+  }
+}
