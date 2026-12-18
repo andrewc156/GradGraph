@@ -125,3 +125,26 @@ def test_archived_degree_is_kept_but_the_registration_snapshot_has_an_earliest_t
     assert not check_plan(req, result.model_dump(mode="json"))
     later = enrollment_check("CS 4850", "Fall 2027", record.attempts, [])
     assert later.qualified and any("Assumes" in message for message in later.notes)
+
+
+def test_upper_math_choice_cannot_bypass_a_low_linear_algebra_grade():
+    # Stress case 99. The 2019–20 upper math options are MATH 3260, 3261 and 3272.
+    record = passing_record("2019-2020")
+    record.attempts = [
+        row for row in record.attempts if row.course not in {"ENGL 1101", "ARCH 1000"}
+    ]
+    current = next(row for row in record.attempts if row.course == "MATH 3260")
+    current.term, current.status, current.grade = "Fall 2030", "in_progress", "D"
+    request = PlanRequest(record=record, settings={"start": "Fall 2030", "terms": 3, "cap": 9})
+    result = solve_plan(request, repairs=False)
+    assert result.validated and result.status == "optimal" and result.finish == "Spring 2031"
+    assert [
+        (a.attempt.course, a.attempt.term)
+        for a in result.assignments
+        if "additional.choice" in a.requirements
+    ] == [("MATH 3260", "Spring 2031")]
+    request.settings.terms = 1
+    assert solve_plan(request, repairs=False).status == "infeasible"
+    current.grade = "C"
+    sooner = solve_plan(request, repairs=False)
+    assert sooner.validated and sooner.loads == {"Fall 2030": 8}
