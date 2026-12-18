@@ -119,9 +119,25 @@ def history(req: PlanRequest) -> list[Attempt]:
     ]
 
 
+def prior_cutoff(req: PlanRequest) -> str:
+    """The conditional audit includes work still in progress before the first planning term."""
+    return max(
+        [
+            req.record.as_of,
+            *(
+                row.term
+                for row in req.record.attempts
+                if row.status == "in_progress"
+                and term_number(row.term) < term_number(req.settings.start)
+            ),
+        ],
+        key=term_number,
+    )
+
+
 def projected_record(req: PlanRequest, future: list[Attempt]) -> AuditRequest:
     rows = history(req) + [projected_attempt(req, row) for row in future]
-    as_of = max((a.term for a in future), key=term_number, default=req.record.as_of)
+    as_of = max((a.term for a in future), key=term_number, default=prior_cutoff(req))
     return req.record.model_copy(update={"attempts": rows, "as_of": as_of})
 
 

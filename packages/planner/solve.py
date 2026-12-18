@@ -11,7 +11,7 @@ from .model import PlanningModel
 from .optimize import Search, conflict_set, optimize
 from .outcome import Placement, PlanResult, Repair
 from .plan_check import check_plan, extra_reasons
-from .planning_data import offering, projected_checks, projected_record, versions
+from .planning_data import offering, prior_cutoff, projected_checks, projected_record, versions
 from .records import term_number
 from .scenario import PlanRequest, credit_limit, load_notes
 
@@ -32,7 +32,7 @@ def _windows(req: PlanRequest):
         x for x in req.record.approvals if x.kind in {"degree", "progression", "waiver", "topic"}
     ]
     start, previous = 0, None
-    for i, term in enumerate([req.record.as_of, *req.settings.calendar]):
+    for i, term in enumerate([prior_cutoff(req), *req.settings.calendar]):
         current = tuple(x.active(term, req.record.year) for x in approvals)
         if i and current != previous:
             yield start, i - 1
@@ -185,6 +185,16 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
         "Registration and graduation use the 2026–27 policy snapshot. Confirm future changes.",
         "A scheduled section is a dated listing. Seats and registration are not guaranteed.",
     ]
+    pending = sorted(
+        {a.term for a in existing.values() if a.status == "in_progress" and a.term not in terms},
+        key=term_number,
+    )
+    if pending:
+        if not finish:
+            label = "Coursework projected complete with current courses"
+        assumptions.append(
+            f"Work in progress in {', '.join(pending)} counts only if completed with the projected grades."
+        )
     assumptions.extend(dict.fromkeys(audit.review))
     if not prefs.summer and any(row.term.startswith("Summer") for _, row, _ in rows):
         assumptions.append(

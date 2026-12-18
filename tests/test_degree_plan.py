@@ -359,3 +359,43 @@ def test_an_earlier_conditional_finish_can_win_over_an_available_later_term():
     req.settings.allow_unknown = False
     later = proof(req)
     assert later.finish == "Spring 2031" and later.objectives[-2].value == 0
+
+
+def test_ongoing_completion_before_planning_start_can_finish_after_the_last_posted_term():
+    req = near()
+    current = next(r for r in req.record.attempts if r.course == "CS 4850")
+    current.status, current.term = "in_progress", "Summer 2030"
+    result = proof(req)
+    assert not result.assignments and result.finish is None
+    assert "projected" in result.label.lower()
+    assert any(
+        "Summer 2030" in note and "in progress" in note.lower() for note in result.assumptions
+    )
+    assert req.record.as_of == "Spring 2030"
+
+
+def test_closing_before_the_horizon_checks_a_substitution_on_the_projected_completion_date():
+    req = near("CS 4850", excluded=["CS 4850"])
+    row = Attempt(
+        id="current-substitution",
+        course="CS 3999",
+        term="Summer 2030",
+        credits=3,
+        grade="A",
+        status="in_progress",
+        credit_confirmed=True,
+        evidence="Synthetic transcript confirmation",
+    )
+    req.record.attempts.append(row)
+    ruling = Approval(
+        kind="degree",
+        courses=["CS 3999"],
+        substitutes_for=["CS 4850"],
+        status="documented",
+        evidence="Synthetic approval",
+        until="Spring 2030",
+    )
+    req.record.approvals.append(ruling)
+    assert solve_plan(req, repairs=False).status == "infeasible"
+    ruling.start = ruling.until = "Summer 2030"
+    assert not proof(req).assignments

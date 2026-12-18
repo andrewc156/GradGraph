@@ -71,7 +71,7 @@ def domain(request: PlanRequest) -> Domain:
     explicit = {
         *prefs.requested,
         *prefs.pins,
-        *(r.course for r in req.attempts if r.status != "completed"),
+        *(r.course for r in req.attempts if r.status != "completed" and r.term in prefs.calendar),
     }
     choices.update(explicit)
     choices.update(code for ex in req.approvals for code in ex.courses)

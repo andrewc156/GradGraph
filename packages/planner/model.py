@@ -9,7 +9,7 @@ from .catalog import credit_conflicts
 from .directory import credit_issue, directed_study
 from .domain import Domain
 from .enrollment import permitted
-from .planning_data import attempts_so_far
+from .planning_data import attempts_so_far, prior_cutoff
 from .predicates import EnrollmentModel
 from .prior_gpa import add_prior_gpa
 from .records import term_number
@@ -154,7 +154,7 @@ class PlanningModel:
         add_prior_gpa(model, req, data, self.placements)
         self.enrollment = EnrollmentModel(model, req, data, self.placements)
         self.sections = SectionModel(model, req, data, self.enrollment, self.assumption)
-        self._credits(terms[end - 1] if end else req.record.as_of)
+        self._credits(terms[end - 1] if end else prior_cutoff(req))
         self._objectives()
 
     def assumption(self, label):
