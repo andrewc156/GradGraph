@@ -76,13 +76,13 @@ def test_wrong_publication_or_no_evidence_never_produces_a_directory(fault):
     [
         ("2017-2018", 2770, 661),
         ("2018-2019", 2826, 713),
-        ("2019-2020", 2842, 1001),
-        ("2020-2021", 2894, 1037),
-        ("2021-2022", 3003, 849),
-        ("2022-2023", 3037, 853),
-        ("2023-2024", 3080, 964),
-        ("2024-2025", 3104, 1168),
-        ("2026-2027", 3158, 1086),
+        ("2019-2020", 2843, 1001),
+        ("2020-2021", 2895, 1037),
+        ("2021-2022", 3004, 849),
+        ("2022-2023", 3038, 853),
+        ("2023-2024", 3081, 964),
+        ("2024-2025", 3105, 1168),
+        ("2026-2027", 3159, 1086),
     ],
 )
 def test_each_supplement_matches_its_own_bs_cs_and_pages(year, total, page):
@@ -119,7 +119,9 @@ def test_lookup_keeps_real_credit_differences_and_variable_choices():
     assert joined["MAED 4490"].hours == list(range(1, 7))
 
 
-@pytest.mark.parametrize("problem", ["csv", "meta", "year", "count", "range"])
+@pytest.mark.parametrize(
+    "problem", ["csv", "meta", "year", "count", "range", "directed", "unknown_page", "collision"]
+)
 def test_a_stale_supplement_cannot_supply_credits(tmp_path, problem):
     import json
 
@@ -139,6 +141,12 @@ def test_a_stale_supplement_cannot_supply_credits(tmp_path, problem):
         meta["count"] -= 1
     if problem == "range":
         meta["last"] = 1000
+    if problem == "directed":
+        meta["directed_study"].remove("IT 4400")
+    if problem == "unknown_page":
+        meta["unresolved"]["FILM 2290"]["page"] = 1
+    if problem == "collision":
+        meta["unresolved"]["IT 4400"] = None
     info.write_text(json.dumps(meta))
     with pytest.raises(ValueError):
         load_directory(CURRENT, tmp_path)

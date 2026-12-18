@@ -14,13 +14,18 @@
   },
   "first": 568,
   "last": 1088,
-  "content_hash": "37ab82b2242dfbb10b1f4432f4825c201d3cbaaf428b0ed963654db40a992373",
-  "count": 3037,
-  "unresolved": [
-    "ENED 4000",
-    "ENGR 3398",
-    "FILM 2290"
-  ],
+  "content_hash": "1b160edf594e264ecd47e667ce97749b66ea76d684a3525c69ef1a4670ab64b0",
+  "count": 3038,
+  "unresolved": {
+    "ENED 4000": {
+      "title": "Service Learning in English Education",
+      "page": 792
+    },
+    "FILM 2290": {
+      "title": "Special Topics",
+      "page": 803
+    }
+  },
   "directed_study": [
     "AADS 4400",
     "ACCT 4400",

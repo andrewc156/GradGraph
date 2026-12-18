@@ -43,7 +43,7 @@ def book():
             "last": 2,
             "source": source,
             "count": 2,
-            "unresolved": [],
+            "unresolved": {},
             "directed_study": [],
         }
     )

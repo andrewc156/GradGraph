@@ -10,7 +10,10 @@ export function CreditLink({ entry }: { entry?: Schema["CreditCitation"] }) {
         {entry.title} · KSU course entry
       </a>
       {" · "}
-      {entry.edition} · Published hours {entry.hours.join(", ")}
+      {entry.edition} ·{" "}
+      {entry.hours.length
+        ? "Published hours " + entry.hours.join(", ")
+        : "Confirm the credit amount with KSU"}
     </small>
   );
 }

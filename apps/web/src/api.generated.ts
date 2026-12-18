@@ -647,6 +647,13 @@ export interface components {
             /** Hours Change */
             hours_change: number;
         };
+        /** CourseHeading */
+        CourseHeading: {
+            /** Title */
+            title: string;
+            /** Page */
+            page: number;
+        };
         /** CourseTerm */
         CourseTerm: {
             /** Course */
@@ -691,10 +698,10 @@ export interface components {
         CreditEntry: {
             /** Title */
             title: string;
-            /** Hours */
-            hours: number[];
             /** Page */
             page: number;
+            /** Hours */
+            hours: number[];
         };
         /** CreditManifest */
         CreditManifest: {
@@ -708,7 +715,9 @@ export interface components {
             /** Count */
             count: number;
             /** Unresolved */
-            unresolved: string[];
+            unresolved: {
+                [key: string]: components["schemas"]["CourseHeading"] | null;
+            };
             /** Directed Study */
             directed_study: string[];
         };

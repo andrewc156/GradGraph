@@ -14,14 +14,22 @@
   },
   "first": 503,
   "last": 1130,
-  "content_hash": "9513a88a6e50cf98e64735fbe310773c4cd9201f34c1765c26550b66ecb2061f",
-  "count": 3003,
-  "unresolved": [
-    "CHEM 3701",
-    "ENED 4000",
-    "ENGR 3398",
-    "FILM 2290"
-  ],
+  "content_hash": "b6cc93580baf6bff3d2305c3d967e86a91333b49f5d6695eb97e14324250d5c8",
+  "count": 3004,
+  "unresolved": {
+    "CHEM 3701": {
+      "title": "Atmospheric Chemistry",
+      "page": 604
+    },
+    "ENED 4000": {
+      "title": "Service Learning in English Education",
+      "page": 774
+    },
+    "FILM 2290": {
+      "title": "Special Topics",
+      "page": 788
+    }
+  },
   "directed_study": [
     "AADS 4400",
     "ACCT 4400",

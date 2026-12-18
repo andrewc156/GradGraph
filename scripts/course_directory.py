@@ -16,9 +16,11 @@ from pydantic import ValidationError
 from packages.planner.catalog import YEARS, Edition, Source, catalog
 from packages.planner.directory import (
     DIRECTORY,
+    CourseHeading,
     CreditDirectory,
     CreditEntry,
     CreditManifest,
+    directed_studies,
     load_directory,
 )
 from packages.planner.records import LEARNING_SUPPORT
@@ -54,9 +56,19 @@ def separate_credit_line(fragment: str) -> str:
     )
 
 
+UNKNOWN_HOURS = re.compile(
+    r"^(.{1,146}?)\n+(?:[\d -]+ (?:Class|Credit) Hours?\b|Prerequisite:)", re.DOTALL
+)
+AUDIT_HOURS = re.compile(
+    r"^(.{1,146}?)\n+(?:0 Class Hours 0 Laboratory Hours )?"
+    r"variable 3-12 audit hours, but 0 billing\s+hours Credit\s+Hours\b",
+    re.DOTALL,
+)
+
+
 def extract(
     text: str, source: Source, first: int, last: int
-) -> tuple[dict[str, CreditEntry], list[str]]:
+) -> tuple[dict[str, CreditEntry], dict[str, CourseHeading | None]]:
     pages = pages_of(text, source)
     if not 1 <= first <= last <= len(pages):
         raise ValueError("Check the page range for the course descriptions")
@@ -65,6 +77,7 @@ def extract(
     body = "\n".join(section)
     headers = list(HEADING.finditer(body))
     options = defaultdict(list)
+    headings = defaultdict(list)
     for i, m in enumerate(headers):
         code = m[1].upper() + " " + m[2]
         if m[2].startswith("0") and code not in LEARNING_SUPPORT:
@@ -72,6 +85,22 @@ def extract(
         choices = options[code]
         stop = headers[i + 1].start() if i + 1 < len(headers) else len(body)
         fragment = body[m.end() : min(stop, m.end() + 365)]
+        page = first + bisect_right(ends, m.start())
+        if unclear := UNKNOWN_HOURS.match(fragment):
+            title = " ".join(unclear[1].split())
+            if title and not BAD_TITLE.search(title):
+                headings[code].append(CourseHeading(title=title, page=page))
+        # Billing units alone cannot establish the academic value of an audit.
+        if audit := AUDIT_HOURS.match(fragment):
+            title = " ".join(audit[1].split())
+            description = body[m.end() : min(stop, m.end() + 2000)]
+            if (
+                title
+                and not BAD_TITLE.search(title)
+                and re.search(r"\bnoncredit/no-cost\s+audit course\b", description)
+            ):
+                choices.append(CreditEntry(title=title, hours=[0], page=page))
+            continue
         match = CREDITS.search(fragment)
         if not match or match.start() == 0:
             fragment = separate_credit_line(fragment)
@@ -88,7 +117,7 @@ def extract(
         else:
             hours = [int(n) for n in re.findall(r"\d+", values)]
         try:
-            row = CreditEntry(title=title, hours=hours, page=first + bisect_right(ends, m.start()))
+            row = CreditEntry(title=title, hours=hours, page=page)
         except ValidationError:
             continue
         choices.append(row)
@@ -97,7 +126,10 @@ def extract(
     }
     if not result:
         raise ValueError("No clear course entries in the reviewed range")
-    return result, sorted(options.keys() - result.keys())
+    return result, {
+        code: headings[code][0] if len(headings[code]) == 1 and not options[code] else None
+        for code in sorted(options.keys() - result.keys())
+    }
 
 
 def encode(entries: dict[str, CreditEntry]) -> bytes:
@@ -121,11 +153,6 @@ def publication(degree: Edition) -> Source:
     return match
 
 
-def directed_studies(entries: dict[str, CreditEntry]) -> list[str]:
-    heading = re.compile(r"\bdirected stud(?:y|ies)\b", re.IGNORECASE)
-    return sorted(code for code, entry in entries.items() if heading.search(entry.title))
-
-
 def verify(book: CreditDirectory, degree: Edition):
     source = publication(degree)
     actual = book.manifest.source
@@ -135,8 +162,6 @@ def verify(book: CreditDirectory, degree: Edition):
         source.url,
     ):
         raise ValueError("Check the original edition and digest")
-    if book.manifest.directed_study != directed_studies(book.entries):
-        raise ValueError("Check directed study designations against the course headings")
     for code, course in degree.courses.items():
         entry = book.entries.get(code)
         if (
@@ -165,7 +190,7 @@ def generate(path: Path, degree: Edition, first: int, last: int) -> CreditDirect
         content_hash=hashlib.sha256(encode(entries)).hexdigest(),
         count=len(entries),
         unresolved=unresolved,
-        directed_study=directed_studies(entries),
+        directed_study=directed_studies(entries, unresolved),
     )
     book = CreditDirectory(manifest=manifest, entries=entries)
     verify(book, degree)

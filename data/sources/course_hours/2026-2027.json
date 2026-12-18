@@ -14,12 +14,14 @@
   },
   "first": 638,
   "last": 1577,
-  "content_hash": "71bb48c4b2cfd4b58cc2b137f74aad528bea9cd1a4230d9afe15eb48a0780cce",
-  "count": 3158,
-  "unresolved": [
-    "ENGR 3398",
-    "FILM 2290"
-  ],
+  "content_hash": "0e8708ae767d3d978f4f54b9a501efc2deced255d21c6190473b834f81c0d8f0",
+  "count": 3159,
+  "unresolved": {
+    "FILM 2290": {
+      "title": "Special Topics",
+      "page": 1018
+    }
+  },
   "directed_study": [
     "ACCT 4400",
     "ANTH 4400",

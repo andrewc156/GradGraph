@@ -34,10 +34,10 @@ def free(audit):
 
 def test_checked_codes_depend_on_the_actual_course_heading_and_term():
     for year, expected in [
-        (2017, 65),
-        (2018, 66),
-        (2019, 67),
-        (2020, 70),
+        (2017, 66),
+        (2018, 67),
+        (2019, 68),
+        (2020, 71),
         (2021, 72),
         (2022, 74),
         (2023, 75),

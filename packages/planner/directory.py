@@ -3,6 +3,7 @@
 import csv
 import hashlib
 import io
+import re
 from functools import lru_cache
 from pathlib import Path
 from typing import Self
@@ -15,10 +16,13 @@ from .records import Attempt, CourseCode, Model, academic_year, normalize_course
 DIRECTORY = DATA / "sources/course_hours"
 
 
-class CreditEntry(Model):
+class CourseHeading(Model):
     title: str = Field(min_length=1, max_length=146)
-    hours: list[int] = Field(min_length=1, max_length=19)
     page: int = Field(ge=1)
+
+
+class CreditEntry(CourseHeading):
+    hours: list[int] = Field(min_length=1, max_length=19)
 
     @model_validator(mode="after")
     def values(self) -> Self:
@@ -33,8 +37,17 @@ class CreditManifest(Model):
     last: int = Field(ge=1)
     content_hash: str = Field(pattern="^[0-9a-f]{64}$")
     count: int = Field(ge=1)
-    unresolved: list[CourseCode]
+    unresolved: dict[CourseCode, CourseHeading | None]
     directed_study: list[CourseCode]
+
+
+def directed_studies(
+    entries: dict[str, CreditEntry], unresolved: dict[str, CourseHeading | None]
+) -> list[str]:
+    heading = re.compile(r"\bdirected stud(?:y|ies)\b", re.IGNORECASE)
+    return sorted(
+        code for code, item in (entries | unresolved).items() if item and heading.search(item.title)
+    )
 
 
 class CreditDirectory(Model):
@@ -50,8 +63,8 @@ class CreditDirectory(Model):
             or m.count != len(self.entries)
             or any(not m.first <= entry.page <= m.last for entry in self.entries.values())
             or set(m.unresolved) & self.entries.keys()
-            or m.directed_study != sorted(set(m.directed_study))
-            or set(m.directed_study) - self.entries.keys()
+            or any(item and not m.first <= item.page <= m.last for item in m.unresolved.values())
+            or m.directed_study != directed_studies(self.entries, m.unresolved)
         ):
             raise ValueError("Inconsistent course directory")
         return self
@@ -136,13 +149,18 @@ def credit_citation(row: Attempt, degree: Edition) -> CreditCitation | None:
     spec = degree.courses.get(row.course)
     year = degree.year if spec else instruction_year(row.term)
     entry = spec or term_entry(row)
-    if not entry:
-        return None
-    if isinstance(entry, CreditEntry):
+    if not entry or isinstance(entry, CreditEntry):
         directory = course_directory(year)
-        url = directory.manifest.source.url.partition("#")[0] + f"#page={entry.page}"
-    else:
-        url = entry.detail_url
+        if not directory:
+            return None
+        heading = entry or directory.manifest.unresolved.get(row.course)
+        if not heading:
+            return None
+        url = directory.manifest.source.url.partition("#")[0] + f"#page={heading.page}"
+        return CreditCitation(
+            title=heading.title, hours=_hours(entry) if entry else [], edition=year, url=url
+        )
+    url = entry.detail_url
     if not url:
         return None
     return CreditCitation(title=entry.title, hours=_hours(entry), edition=year, url=url)

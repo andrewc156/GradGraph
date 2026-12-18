@@ -1842,6 +1842,28 @@
         ],
         "title": "CourseChange"
       },
+      "CourseHeading": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 146,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Page"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "page"
+        ],
+        "title": "CourseHeading"
+      },
       "CourseTerm": {
         "properties": {
           "course": {
@@ -1959,6 +1981,11 @@
             "minLength": 1,
             "title": "Title"
           },
+          "page": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Page"
+          },
           "hours": {
             "items": {
               "type": "integer"
@@ -1967,19 +1994,14 @@
             "maxItems": 19,
             "minItems": 1,
             "title": "Hours"
-          },
-          "page": {
-            "type": "integer",
-            "minimum": 1.0,
-            "title": "Page"
           }
         },
         "additionalProperties": false,
         "type": "object",
         "required": [
           "title",
-          "hours",
-          "page"
+          "page",
+          "hours"
         ],
         "title": "CreditEntry"
       },
@@ -2009,10 +2031,17 @@
             "title": "Count"
           },
           "unresolved": {
-            "items": {
-              "type": "string"
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/CourseHeading"
+                },
+                {
+                  "type": "null"
+                }
+              ]
             },
-            "type": "array",
+            "type": "object",
             "title": "Unresolved"
           },
           "directed_study": {

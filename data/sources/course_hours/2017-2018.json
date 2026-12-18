@@ -16,15 +16,36 @@
   "last": 870,
   "content_hash": "31981678159b0218d6b93c3971b4b926eb8e07d8dda9dc897bedac3de50a54ba",
   "count": 2770,
-  "unresolved": [
-    "CHEM 3701",
-    "CS 3223",
-    "ENED 4000",
-    "FILM 2290",
-    "SM 3398",
-    "SM 4400",
-    "SM 4490"
-  ],
+  "unresolved": {
+    "CHEM 3701": {
+      "title": "Atmospheric Chemistry",
+      "page": 476
+    },
+    "CS 3223": {
+      "title": "Computer Architecture",
+      "page": 512
+    },
+    "ENED 4000": {
+      "title": "Service Learning in English Education",
+      "page": 608
+    },
+    "FILM 2290": {
+      "title": "Special Topics",
+      "page": 617
+    },
+    "SM 3398": {
+      "title": "Internship",
+      "page": 844
+    },
+    "SM 4400": {
+      "title": "Directed Study",
+      "page": 845
+    },
+    "SM 4490": {
+      "title": "Special Topics in Sport Management",
+      "page": 845
+    }
+  },
   "directed_study": [
     "AADS 4400",
     "ACCT 4400",
@@ -86,6 +107,7 @@
     "RELS 4400",
     "SA 4400",
     "SED 4400",
+    "SM 4400",
     "SOCI 4400",
     "SPAN 4400",
     "STAT 4400",

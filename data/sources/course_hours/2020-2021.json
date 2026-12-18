@@ -14,17 +14,34 @@
   },
   "first": 639,
   "last": 1381,
-  "content_hash": "e9d3d1cc4d4db03c5550d28ac3b3b58a869f7d302aee6e97777b863a0a73e7b5",
-  "count": 2894,
-  "unresolved": [
-    "CHEM 3701",
-    "ENED 4000",
-    "ENGR 3398",
-    "FILM 2290",
-    "SM 3398",
-    "SM 4400",
-    "SM 4490"
-  ],
+  "content_hash": "2d48480c82c163e81ccf7f54fe357ca8afdae2b459873582d9dda7c1dd78a225",
+  "count": 2895,
+  "unresolved": {
+    "CHEM 3701": {
+      "title": "Atmospheric Chemistry",
+      "page": 750
+    },
+    "ENED 4000": {
+      "title": "Service Learning in English Education",
+      "page": 950
+    },
+    "FILM 2290": {
+      "title": "Special Topics",
+      "page": 967
+    },
+    "SM 3398": {
+      "title": "Internship",
+      "page": 1343
+    },
+    "SM 4400": {
+      "title": "Directed Study",
+      "page": 1345
+    },
+    "SM 4490": {
+      "title": "Special Topics in Sport Management",
+      "page": 1345
+    }
+  },
   "directed_study": [
     "AADS 4400",
     "ACCT 4400",
@@ -91,6 +108,7 @@
     "RELS 4400",
     "SA 4400",
     "SED 4400",
+    "SM 4400",
     "SOCI 4400",
     "SPAN 4400",
     "STAT 4400",
