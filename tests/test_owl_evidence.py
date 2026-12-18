@@ -113,7 +113,7 @@ def test_replay_requires_the_same_bytes_and_exact_source(tmp_path):
 
 def test_each_control_has_an_individual_dated_source():
     book = rulebook()
-    assert len(set(cases())) == 60
+    assert len(set(cases())) == 63
     for code, course in cases():
         key, url = locator(code, course)
         src = book.sources[key]
@@ -121,6 +121,8 @@ def test_each_control_has_an_individual_dated_source():
         assert src.retrieved_at and src.content_hash
         if course == "SWE 3313":
             assert src.review_state == "conflict" and "IT 1323L" in src.finding
+        if course == "MATH 2345":
+            assert src.review_state == "conflict" and "MATH 1112" in src.finding
 
 
 @pytest.mark.parametrize(
@@ -211,6 +213,51 @@ def test_a_transfer_substitution_can_still_need_a_registration_bypass():
     assert regular.qualified and not any("bypass" in note for note in regular.notes)
 
 
+@pytest.mark.parametrize("term", ["Fall 2026", "Spring 2027", "Summer 2027", "Fall 2027"])
+def test_discrete_math_keeps_a_conflicting_semester_route_scoped_to_registration(term):
+    trig = prior("MATH 1112").model_copy(update={"term": "Spring 2026"})
+    proof = enrollment_check("MATH 2345", term, [trig], [])
+    assert not proof.qualified and any(
+        "Owl Express" in note and "MATH 1112" in note for note in proof.notes
+    )
+    semester = [s for s in proof.supplemental if s.source_id.startswith("owl.")]
+    assert len(semester) == int(term != "Fall 2027")
+    clearance = Approval(
+        kind="prerequisite",
+        courses=["MATH 1112"],
+        substitutes_for=["MATH 1113"],
+        rule="MATH 2345",
+        status="documented",
+        evidence="Synthetic department confirmation for discrete math",
+    )
+    approved = enrollment_check("MATH 2345", term, [trig], [clearance])
+    assert approved.qualified and approved.used == [trig.course]
+    assert not any("Owl Express" in note for note in approved.notes)
+    programming = [
+        prior(code).model_copy(update={"term": "Spring 2026"}) for code in ("CSE 1321", "CSE 1321L")
+    ]
+    lab = prior("CSE 1322L").model_copy(update={"term": term})
+    remaining = enrollment_check("CSE 1322", term, [trig, *programming, lab], [clearance])
+    assert not remaining.qualified and any("MATH 1113" in reason for reason in remaining.unmet)
+
+
+def test_only_a_qualifying_additional_route_needs_a_discrete_math_ruling():
+    from packages.planner.advising import registration_leads
+
+    trig = prior("MATH 1112")
+
+    def questions(*rows):
+        return registration_leads(rows).get("MATH 2345")
+
+    assert questions(trig)
+    assert not questions(prior("MATH 1112", "D"))
+    for code in ("MATH 1113", "MATH 1179", "MATH 1190", "MATH 2345"):
+        assert not questions(trig, prior(code))
+    assert questions(trig, prior("MATH 2202"))
+    proof = enrollment_check("MATH 2345", "Spring 2027", [trig, prior("MATH 1113")], [])
+    assert proof.qualified and not any("MATH 1112" in note for note in proof.notes)
+
+
 def test_old_trigonometry_credit_is_a_lead_for_review_only():
     lecture = [prior(c) for c in ("CSE 1321", "CSE 1321L", "CSE 1322L", "MATH 1112")]
     current = enrollment_check("CSE 1322", "Spring 2027", lecture, [])
@@ -274,3 +321,34 @@ def test_ambiguous_credit_lines_do_not_corroborate_an_award(label):
     raw = html("CS 4400", "").replace(b"3.000 Credit", label.encode() + b" Credit")
     with pytest.raises(ValueError):
         course_detail(raw, "CS 4400", "Spring 2027")
+
+
+def test_a_confirmed_route_removes_only_the_resolved_question_in_its_terms():
+    from packages.planner.audit import AuditRequest, audit
+    from packages.planner.enrollment import registration_questions
+
+    trig = prior("MATH 1112")
+    clearance = Approval(
+        kind="prerequisite",
+        courses=[trig.course],
+        substitutes_for=["MATH 1113"],
+        rule="MATH 2345",
+        status="documented",
+        evidence="Synthetic department approval",
+        start="Spring 2027",
+        until="Spring 2027",
+    )
+    req = AuditRequest(year="2026-2027", attempts=[trig], approvals=[clearance], as_of="Fall 2026")
+    questions = audit(req).posted.review
+    assert not any("MATH 2345" in q for q in questions)
+    assert any("CSE 1322" in q for q in questions)
+    both_terms = registration_questions([trig], [clearance], ["Spring 2027", "Summer 2027"])
+    assert any("MATH 2345" in q for q in both_terms)
+    programming = clearance.model_copy(update={"rule": "CSE 1322"})
+    assert not registration_questions([trig], [programming, clearance], ["Spring 2027"])
+    evidence = enrollment_check("CSE 1322", "Spring 2027", [trig], [programming])
+    assert not evidence.qualified and not any("MATH 1112" in note for note in evidence.notes)
+    lab = enrollment_check("CSE 1322L", "Spring 2027", [trig], [])
+    assert not any("MATH 1112" in note for note in lab.notes)
+    req.approvals[0].status = "pending"
+    assert any("MATH 2345" in q for q in audit(req).posted.review)

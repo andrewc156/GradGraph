@@ -26,7 +26,8 @@ def semester_review(book):
         "## Registration in a specific semester",
         "",
         (
-            "The [semester checks](../tests/test_owl_evidence.py) cover 60 public Owl Express entries. "
+            "The [semester checks](../tests/test_owl_evidence.py) cover "
+            f"{sum(len(links) for links in by_term.values())} public Owl Express entries. "
             "For CSE 1322 and its lab, the first programming pair needed B in 2025–26 and C in 2026–27. "
             "CS 3305, CS 3410 and CS 3503 show the same change for the second pair. "
             "MTRE 2710 and CPE 3000 still need B for the alternate CS 3305 route. "
@@ -37,8 +38,14 @@ def semester_review(book):
             "SWE 3313 lists C for the programming pair in all six semesters. Owl Express also lists "
             "CSE 1302, IT 1324 or both IT 1323 and IT 1323L. The course catalog lists only the CSE 1322 pair. "
             "Confirm an alternate route with CCSE and enter any prerequisite substitution for SWE 3313. "
-            "For MATH 1112 or an error after a transfer substitution, see the "
+            "For CSE 1322 with MATH 1112 or an error after a transfer substitution, see the "
             "[CCSE bypass guidance](https://campus.kennesaw.edu/colleges-departments/ccse/advising/forms/prereq-bypass-form.php)."
+        ),
+        "",
+        (
+            "For MATH 2345 all three 2026–27 semesters also allow MATH 1112 at C. "
+            "The catalog only lists MATH 1113, 1190 or 1179. Ask Mathematics about MATH 1112 before "
+            "using it for Discrete Mathematics. A CCSE programming bypass cannot approve this route."
         ),
         "",
         (

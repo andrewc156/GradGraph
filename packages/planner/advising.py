@@ -48,6 +48,17 @@ def swe_question(codes: set[str]) -> str | None:
     return None
 
 
+def discrete_question(codes: set[str]) -> str | None:
+    if "MATH 1112" in codes and not codes & {"MATH 1113", "MATH 1179", "MATH 1190"}:
+        return (
+            "Owl Express lists MATH 1112 at C for MATH 2345 in 2026–27. "
+            "The course catalog lists MATH 1113, 1190 or 1179. "
+            "Ask Mathematics to confirm the prerequisite for your term. "
+            "Record any approval for MATH 2345 separately from degree credit."
+        )
+    return None
+
+
 def trigonometry_question(codes: set[str]) -> str | None:
     if "MATH 1112" in codes and not codes & {"MATH 1113", "MATH 1179", "MATH 1190", "MATH 2202"}:
         return (
@@ -57,11 +68,14 @@ def trigonometry_question(codes: set[str]) -> str | None:
     return None
 
 
-def registration_questions(rows: Sequence[Attempt]) -> list[str]:
+def registration_leads(rows: Sequence[Attempt]) -> dict[str, str]:
     codes = eligible_codes(rows)
-    questions = []
-    if "SWE 3313" not in codes and (question := swe_question(codes)):
-        questions.append(question)
-    if not PROGRAMMING_PAIR <= codes and (question := trigonometry_question(codes)):
-        questions.append(question)
-    return questions
+    return {
+        course: question
+        for course, check in [
+            ("SWE 3313", swe_question),
+            ("MATH 2345", discrete_question),
+            ("CSE 1322", trigonometry_question),
+        ]
+        if course not in codes and (question := check(codes))
+    }

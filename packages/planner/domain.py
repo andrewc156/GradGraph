@@ -3,10 +3,9 @@
 from collections import defaultdict
 from dataclasses import dataclass
 
-from .advising import registration_questions
 from .catalog import Edition, catalog, upper_cs
 from .directory import credit_issue, stem_exclusion
-from .enrollment import Predicate, Registration, rulebook
+from .enrollment import Predicate, Registration, registration_questions, rulebook
 from .external import transfer_entry
 from .gpa import PENDING
 from .offerings import FORECAST_NOTICE, forecast_courses
@@ -111,7 +110,7 @@ def domain(request: PlanRequest) -> Domain:
     if not known:
         limits.append(FORECAST_NOTICE)
     gaps = [message for row in earned if (message := credit_issue(row, degree))]
-    gaps.extend(registration_questions(earned))
+    gaps.extend(registration_questions(earned, req.approvals, prefs.calendar))
     resident = [row for row in earned if row.instruction]
     majors = [r for r in rules if r.group in {"major", "electives"}]
     major_potential = sum(

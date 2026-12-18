@@ -9,7 +9,15 @@ from typing import Literal, Self
 import networkx as nx
 from pydantic import Field, model_validator
 
-from .advising import CCSE, CCSE_BYPASS, eligible_codes, swe_question, trigonometry_question
+from .advising import (
+    CCSE,
+    CCSE_BYPASS,
+    discrete_question,
+    eligible_codes,
+    registration_leads,
+    swe_question,
+    trigonometry_question,
+)
 from .catalog import CURRENT, DATA, Course, Source, policy_sources
 from .directory import published_hours
 from .gpa import posted_gpa, unconfirmed_grades
@@ -597,12 +605,18 @@ def enrollment_check(
     supplemental = [book.sources[key] for key in entry.supplemental]
     if semester := book.semester_source(course, term):
         supplemental.append(semester)
-    if course == "SWE 3313" and proof.unmet and (question := swe_question(eligible_codes(before))):
-        notes.append(question)
+    if proof.unmet:
+        question = {"SWE 3313": swe_question, "MATH 2345": discrete_question}.get(course)
+        if question and (note := question(eligible_codes(before))):
+            notes.append(note)
     if course.split()[0] in CCSE:
         bypass = False
-        if course in {"CSE 1322", "CSE 1322L"} and (
-            question := trigonometry_question(eligible_codes(before) | {a.course for a in same})
+        if (
+            course == "CSE 1322"
+            and not any(m.required.startswith("MATH ") for m in proof.matches)
+            and (
+                question := trigonometry_question(eligible_codes(before) | {a.course for a in same})
+            )
         ):
             notes.append(question)
             bypass = True
@@ -646,3 +660,24 @@ def enrollment_check(
         source=rulebook().source_for(entry),
         supplemental=supplemental,
     )
+
+
+def registration_questions(
+    rows: list[Attempt], approvals: list[Approval], terms: list[str]
+) -> list[str]:
+    """Keep a conflict visible for every term where the alternate route still needs review."""
+    leads = registration_leads(rows)
+    if not any(a.kind == "prerequisite" for a in approvals):
+        return list(leads.values())
+
+    def resolved(course: str, term: str) -> bool:
+        evidence = enrollment_check(course, term, rows, approvals)
+        if course == "CSE 1322":
+            return any(m.required.startswith("MATH ") for m in evidence.matches)
+        return evidence.qualified
+
+    return [
+        question
+        for course, question in leads.items()
+        if any(not resolved(course, term) for term in terms)
+    ]

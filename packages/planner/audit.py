@@ -4,7 +4,7 @@ from collections import Counter
 
 from ortools.sat.python import cp_model
 
-from .advising import registration_questions, transfer_questions
+from .advising import transfer_questions
 from .allocation import AllocationModel
 from .audit_check import check_audit
 from .audit_types import AuditRequest, AuditView, Progress, Unused
@@ -17,10 +17,11 @@ from .directory import (
     directed_study,
     stem_exclusion,
 )
+from .enrollment import FIRST_TERM, registration_questions
 from .gpa import PENDING, posted_gpa
 from .graduation import Check, graduation_checks
 from .k_credit import KCreditQuestion, k_credit_questions
-from .records import POINTS, Model, term_number
+from .records import POINTS, Model, term_at, term_number
 
 
 class AuditResult(Model):
@@ -83,7 +84,9 @@ def recognized(req: AuditRequest, edition: Edition):
                 f"Has KSU accepted {a.course} for {a.credits} hours? Confirm the articulation."
             )
     issues.extend(science_review(rows, edition))
-    issues.extend(registration_questions(rows))
+    next_term = max(term_number(FIRST_TERM), term_number(req.as_of) + 1)
+    if next_term <= term_number("Fall 2099"):
+        issues.extend(registration_questions(rows, req.approvals, [term_at(next_term)]))
     earned_codes = {a.course for a in rows}
     issues.extend(note for code, note in edition.cautions.items() if code in earned_codes)
     for ex in req.approvals:

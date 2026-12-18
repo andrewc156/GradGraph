@@ -26,6 +26,7 @@ CURRENT_CASES = (
     "CS 4504",
     "CS 4850",
     "MATH 2202",
+    "MATH 2345",
     "STAT 2332",
 )
 SEASONS = {"08": "Fall", "01": "Spring", "05": "Summer"}
@@ -83,6 +84,8 @@ def expected(entry: Registration, term: str) -> Routes:
         return f"course/{grade}/{course}"
 
     groups = frozenset(frozenset(floor(x) for x in group) for group in modeled(entry.rule))
+    if entry.code == "MATH 2345":
+        return groups | one("course/C/MATH 1112")
     return groups | SWE_EXTRA if entry.code == "SWE 3313" else groups
 
 
@@ -174,6 +177,12 @@ def inspect(folder: Path, code: str, entry: Registration) -> tuple[Source, int]:
     if entry.code == "SWE 3313":
         state = "conflict"
         finding = "Owl Express additionally lists CSE 1302, IT 1324 or both IT 1323 and IT 1323L at C. Confirm any alternative before changing the catalog route."
+    elif entry.code == "MATH 2345":
+        state = "conflict"
+        finding = (
+            "Owl Express also permits MATH 1112 at C. The 2026–27 catalog lists MATH 1113, "
+            "1190 or 1179. Confirm the additional route with Mathematics."
+        )
     elif entry.code in PROGRAMMING:
         grade = "B" if academic_year(term) == 2025 else "C"
         pair = (

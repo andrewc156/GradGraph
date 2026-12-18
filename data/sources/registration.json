@@ -1586,6 +1586,45 @@
       "review_state": "checked",
       "format": "HTML",
       "finding": "Engineering advising also lists Physics II with lab as a science alternative. Electrical, Industrial and Mechanical Engineering Technology currently have exemptions."
+    },
+    "owl.202608.MATH2345": {
+      "source_id": "owl.202608.MATH2345",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=2345&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 2345 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T08:29:54.782114+00:00",
+      "content_hash": "48355d692b4d17960e3106a816e2f93cebe99ed887ff8dfc4eb73cd495bc7cea",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Owl Express also permits MATH 1112 at C. The 2026–27 catalog lists MATH 1113, 1190 or 1179. Confirm the additional route with Mathematics."
+    },
+    "owl.202701.MATH2345": {
+      "source_id": "owl.202701.MATH2345",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=2345&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 2345 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T09:01:20.116393+00:00",
+      "content_hash": "2dce1d6a9591e1073d341dcd41cd3368a79ea57448a1bc1bee990513cfea5ed8",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Owl Express also permits MATH 1112 at C. The 2026–27 catalog lists MATH 1113, 1190 or 1179. Confirm the additional route with Mathematics."
+    },
+    "owl.202705.MATH2345": {
+      "source_id": "owl.202705.MATH2345",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=2345&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 2345 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T09:01:43.332342+00:00",
+      "content_hash": "90930ed0470728936d34341e03ffff69d93fc13a37cfe52f10ba3aba81cad40e",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Owl Express also permits MATH 1112 at C. The 2026–27 catalog lists MATH 1113, 1190 or 1179. Confirm the additional route with Mathematics."
     }
   },
   "courses": {
@@ -24130,5 +24169,5 @@
       "locator": "WRIT 4130 / PDF p. 1577"
     }
   },
-  "version": "39b24d60ad9ebca0"
+  "version": "6d29469dda52590b"
 }
