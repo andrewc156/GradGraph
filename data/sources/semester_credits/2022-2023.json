@@ -800,5 +800,403 @@
         3
       ]
     }
+  },
+  "later_terms": {
+    "CS 3305": [
+      {
+        "source_id": "owl.202301.CS3305.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202301&crse_numb_in=3305&subj_code_in=CS",
+        "edition": "2022-2023",
+        "locator": "Owl Express · CS 3305 · Spring 2023 credit hours",
+        "retrieved_at": "2026-12-18T20:39:21.582207+00:00",
+        "content_hash": "555a789dacef894a8b6919e3c4fd168e088632960eb51670375e64a0c844be34",
+        "effective_from": "Spring 2023",
+        "effective_until": "Spring 2023",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Data Structures",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202305.CS3305.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202305&crse_numb_in=3305&subj_code_in=CS",
+        "edition": "2022-2023",
+        "locator": "Owl Express · CS 3305 · Summer 2023 credit hours",
+        "retrieved_at": "2026-12-18T20:39:25.809785+00:00",
+        "content_hash": "7ace76640e2b877815f93c2841526ce6ca490d7022e241374ddb056c48561f51",
+        "effective_from": "Summer 2023",
+        "effective_until": "Summer 2023",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Data Structures",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "CS 3503": [
+      {
+        "source_id": "owl.202301.CS3503.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202301&crse_numb_in=3503&subj_code_in=CS",
+        "edition": "2022-2023",
+        "locator": "Owl Express · CS 3503 · Spring 2023 credit hours",
+        "retrieved_at": "2026-12-18T20:39:29.971685+00:00",
+        "content_hash": "15ed3c85662145e200fa872ca34fd0bcd36b577bc94208f01a7324d51f3003be",
+        "effective_from": "Spring 2023",
+        "effective_until": "Spring 2023",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Computer Organization & Arch",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202305.CS3503.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202305&crse_numb_in=3503&subj_code_in=CS",
+        "edition": "2022-2023",
+        "locator": "Owl Express · CS 3503 · Summer 2023 credit hours",
+        "retrieved_at": "2026-12-18T20:39:34.157548+00:00",
+        "content_hash": "2bfdaf2bb6b99707e9d543818aa58d617fe166d1f34bda56d2fe0ccfeeaaf29a",
+        "effective_from": "Summer 2023",
+        "effective_until": "Summer 2023",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Computer Organization & Arch",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "CS 3642": [
+      {
+        "source_id": "owl.202301.CS3642.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202301&crse_numb_in=3642&subj_code_in=CS",
+        "edition": "2022-2023",
+        "locator": "Owl Express · CS 3642 · Spring 2023 credit hours",
+        "retrieved_at": "2026-12-18T20:39:38.359813+00:00",
+        "content_hash": "daaa3eec7491c890740d63596a2638d7de363dd0995d79d8cf64a5bc08de2c37",
+        "effective_from": "Spring 2023",
+        "effective_until": "Spring 2023",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Artificial Intelligence",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202305.CS3642.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202305&crse_numb_in=3642&subj_code_in=CS",
+        "edition": "2022-2023",
+        "locator": "Owl Express · CS 3642 · Summer 2023 credit hours",
+        "retrieved_at": "2026-12-18T20:39:42.553540+00:00",
+        "content_hash": "7d5a8f88fb6bdc83848dc4235074d0f7c5d461f1ec6514b19e42672e315a55bf",
+        "effective_from": "Summer 2023",
+        "effective_until": "Summer 2023",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Artificial Intelligence",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "CS 4308": [
+      {
+        "source_id": "owl.202301.CS4308.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202301&crse_numb_in=4308&subj_code_in=CS",
+        "edition": "2022-2023",
+        "locator": "Owl Express · CS 4308 · Spring 2023 credit hours",
+        "retrieved_at": "2026-12-18T20:39:46.750726+00:00",
+        "content_hash": "f54a2e428a1f1e9096bc49c29dc458dae64c0c7e253dbebe5eada9c45aec9fb0",
+        "effective_from": "Spring 2023",
+        "effective_until": "Spring 2023",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Concepts of Programming Lang",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202305.CS4308.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202305&crse_numb_in=4308&subj_code_in=CS",
+        "edition": "2022-2023",
+        "locator": "Owl Express · CS 4308 · Summer 2023 credit hours",
+        "retrieved_at": "2026-12-18T20:39:50.946445+00:00",
+        "content_hash": "cdb3de4ad03d062fea15de30e73ee79688ca4b1f868e2d782964f38b86050126",
+        "effective_from": "Summer 2023",
+        "effective_until": "Summer 2023",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Concepts of Programming Lang",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "CS 4850": [
+      {
+        "source_id": "owl.202301.CS4850.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202301&crse_numb_in=4850&subj_code_in=CS",
+        "edition": "2022-2023",
+        "locator": "Owl Express · CS 4850 · Spring 2023 credit hours",
+        "retrieved_at": "2026-12-18T20:39:55.141124+00:00",
+        "content_hash": "08fbddc83ab38a1621a040fd9170e4659638eabfe24bbe90855a8acdb618c66e",
+        "effective_from": "Spring 2023",
+        "effective_until": "Spring 2023",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Senior Project",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202305.CS4850.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202305&crse_numb_in=4850&subj_code_in=CS",
+        "edition": "2022-2023",
+        "locator": "Owl Express · CS 4850 · Summer 2023 credit hours",
+        "retrieved_at": "2026-12-18T20:39:59.344520+00:00",
+        "content_hash": "02a7342603c1f7c81fb05c34ca1c8f2508cfa94f8802eab4234eb08b6dd942d7",
+        "effective_from": "Summer 2023",
+        "effective_until": "Summer 2023",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Senior Project",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "CSE 1321": [
+      {
+        "source_id": "owl.202301.CSE1321.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202301&crse_numb_in=1321&subj_code_in=CSE",
+        "edition": "2022-2023",
+        "locator": "Owl Express · CSE 1321 · Spring 2023 credit hours",
+        "retrieved_at": "2026-12-18T20:40:03.528232+00:00",
+        "content_hash": "14feb530d3a8ddf2796a6cbe8c92e39b1d530e68e4144518e86e8479e0ad63cf",
+        "effective_from": "Spring 2023",
+        "effective_until": "Spring 2023",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Programming Problem Solving I",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202305.CSE1321.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202305&crse_numb_in=1321&subj_code_in=CSE",
+        "edition": "2022-2023",
+        "locator": "Owl Express · CSE 1321 · Summer 2023 credit hours",
+        "retrieved_at": "2026-12-18T20:40:07.724539+00:00",
+        "content_hash": "2bd841470834927435e764d05d75b20d5549d58cd7593135802c0273b18432e4",
+        "effective_from": "Summer 2023",
+        "effective_until": "Summer 2023",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Programming Problem Solving I",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "CSE 1321L": [
+      {
+        "source_id": "owl.202301.CSE1321L.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202301&crse_numb_in=1321L&subj_code_in=CSE",
+        "edition": "2022-2023",
+        "locator": "Owl Express · CSE 1321L · Spring 2023 credit hours",
+        "retrieved_at": "2026-12-18T20:40:11.910288+00:00",
+        "content_hash": "62419ea58f36d5637637133faa7d092f6baec7fb00a97a74e61053caa29f481e",
+        "effective_from": "Spring 2023",
+        "effective_until": "Spring 2023",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Program Problem Solving I Lab",
+        "hours": [
+          1
+        ]
+      },
+      {
+        "source_id": "owl.202305.CSE1321L.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202305&crse_numb_in=1321L&subj_code_in=CSE",
+        "edition": "2022-2023",
+        "locator": "Owl Express · CSE 1321L · Summer 2023 credit hours",
+        "retrieved_at": "2026-12-18T20:40:16.103895+00:00",
+        "content_hash": "8dbdbb9fa911442c8d8e7c1d7e89b0a144aab0433e648ea57291539f6a4fa0ff",
+        "effective_from": "Summer 2023",
+        "effective_until": "Summer 2023",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Program Problem Solving I Lab",
+        "hours": [
+          1
+        ]
+      }
+    ],
+    "CSE 1322": [
+      {
+        "source_id": "owl.202301.CSE1322.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202301&crse_numb_in=1322&subj_code_in=CSE",
+        "edition": "2022-2023",
+        "locator": "Owl Express · CSE 1322 · Spring 2023 credit hours",
+        "retrieved_at": "2026-12-18T20:40:20.301410+00:00",
+        "content_hash": "cc030f43d033f7d534cb3191a276fe49e91d2886d9f83143b190afe2c3acb455",
+        "effective_from": "Spring 2023",
+        "effective_until": "Spring 2023",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Programming Problem Solving II",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202305.CSE1322.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202305&crse_numb_in=1322&subj_code_in=CSE",
+        "edition": "2022-2023",
+        "locator": "Owl Express · CSE 1322 · Summer 2023 credit hours",
+        "retrieved_at": "2026-12-18T20:40:24.498656+00:00",
+        "content_hash": "aac8ecb06dcc4ac3e831993f7c11ba7f3b3e01c8bc2735f22ea82d74ca72106d",
+        "effective_from": "Summer 2023",
+        "effective_until": "Summer 2023",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Programming Problem Solving II",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "CSE 1322L": [
+      {
+        "source_id": "owl.202301.CSE1322L.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202301&crse_numb_in=1322L&subj_code_in=CSE",
+        "edition": "2022-2023",
+        "locator": "Owl Express · CSE 1322L · Spring 2023 credit hours",
+        "retrieved_at": "2026-12-18T20:40:28.687454+00:00",
+        "content_hash": "cc5ed17b94f84f55fef5887a5f4a95f50c17af5d31362abbaf15b9e452aec8fb",
+        "effective_from": "Spring 2023",
+        "effective_until": "Spring 2023",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Program Problem Solving II Lab",
+        "hours": [
+          1
+        ]
+      },
+      {
+        "source_id": "owl.202305.CSE1322L.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202305&crse_numb_in=1322L&subj_code_in=CSE",
+        "edition": "2022-2023",
+        "locator": "Owl Express · CSE 1322L · Summer 2023 credit hours",
+        "retrieved_at": "2026-12-18T20:40:32.885033+00:00",
+        "content_hash": "3ee77e00f4c543ee67e4481d42a4b4d54d1f32c75b40055475ecd1e0e1094b86",
+        "effective_from": "Summer 2023",
+        "effective_until": "Summer 2023",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Program Problem Solving II Lab",
+        "hours": [
+          1
+        ]
+      }
+    ],
+    "CSE 3801": [
+      {
+        "source_id": "owl.202301.CSE3801.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202301&crse_numb_in=3801&subj_code_in=CSE",
+        "edition": "2022-2023",
+        "locator": "Owl Express · CSE 3801 · Spring 2023 credit hours",
+        "retrieved_at": "2026-12-18T20:40:37.165955+00:00",
+        "content_hash": "db4bc8170c28a25a590adf53c6412a7e078005ee2c91da82a2200430097f6b55",
+        "effective_from": "Spring 2023",
+        "effective_until": "Spring 2023",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Professional Practices & Ethic",
+        "hours": [
+          2
+        ]
+      },
+      {
+        "source_id": "owl.202305.CSE3801.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202305&crse_numb_in=3801&subj_code_in=CSE",
+        "edition": "2022-2023",
+        "locator": "Owl Express · CSE 3801 · Summer 2023 credit hours",
+        "retrieved_at": "2026-12-18T20:40:41.360679+00:00",
+        "content_hash": "087b3296b5016b0fe13cd9a95c25895dfb9e515cf8b7a9ccefe7c8f71482a2a6",
+        "effective_from": "Summer 2023",
+        "effective_until": "Summer 2023",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Professional Practices & Ethic",
+        "hours": [
+          2
+        ]
+      }
+    ],
+    "STAT 2332": [
+      {
+        "source_id": "owl.202301.STAT2332.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202301&crse_numb_in=2332&subj_code_in=STAT",
+        "edition": "2022-2023",
+        "locator": "Owl Express · STAT 2332 · Spring 2023 credit hours",
+        "retrieved_at": "2026-12-18T20:41:02.240735+00:00",
+        "content_hash": "50c57850d1c7579f51e6e799e116e7ad109d0ea6e1e3ce62fd64b39c3ff98567",
+        "effective_from": "Spring 2023",
+        "effective_until": "Spring 2023",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Probability and Data Analysis",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202305.STAT2332.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202305&crse_numb_in=2332&subj_code_in=STAT",
+        "edition": "2022-2023",
+        "locator": "Owl Express · STAT 2332 · Summer 2023 credit hours",
+        "retrieved_at": "2026-12-18T20:41:06.437901+00:00",
+        "content_hash": "a3b25e6a2ef6797f5ca1116db74ae20316c81ee29f7079a2d513e64b72739da4",
+        "effective_from": "Summer 2023",
+        "effective_until": "Summer 2023",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Probability and Data Analysis",
+        "hours": [
+          3
+        ]
+      }
+    ]
   }
 }

@@ -54,16 +54,16 @@ Each linked record includes the original URLs, dates and SHA-256 hashes. Counts 
 
 | Edition | Same hours | Different hours | No listing | Unchecked | Later checks | Retrieved | Revision |
 |---|---:|---:|---:|---:|---:|---|---|
-| [2016-2017](../data/sources/semester_credits/2016-2017.json) | 113 | 0 | 1 | 0 | 22 | 2026-12-18 | `96ac0de4071e6434` |
-| [2017-2018](../data/sources/semester_credits/2017-2018.json) | 114 | 0 | 0 | 0 | 6 | 2026-12-18 | `b958a69278058d98` |
-| [2018-2019](../data/sources/semester_credits/2018-2019.json) | 63 | 0 | 2 | 56 | 10 | 2026-12-18 | `32cd628db70ae67f` |
-| [2019-2020](../data/sources/semester_credits/2019-2020.json) | 42 | 0 | 0 | 76 | 0 | 2026-12-18 | `4b78bd1f2f7959e7` |
-| [2020-2021](../data/sources/semester_credits/2020-2021.json) | 47 | 0 | 0 | 72 | 0 | 2026-12-18 | `9f0330b73201156f` |
-| [2021-2022](../data/sources/semester_credits/2021-2022.json) | 47 | 0 | 0 | 65 | 0 | 2026-12-18 | `417c98ff14f03465` |
-| [2022-2023](../data/sources/semester_credits/2022-2023.json) | 47 | 0 | 0 | 65 | 0 | 2026-12-18 | `01ba2c6c02786768` |
-| [2023-2024](../data/sources/semester_credits/2023-2024.json) | 47 | 0 | 0 | 66 | 0 | 2026-12-18 | `a3eb5668c53ceb4f` |
-| [2024-2025](../data/sources/semester_credits/2024-2025.json) | 47 | 0 | 0 | 79 | 0 | 2026-12-18 | `f36335be44bf97aa` |
-| [2025-2026](../data/sources/semester_credits/2025-2026.json) | 144 | 0 | 0 | 0 | 12 | 2026-12-18 | `14344e1e7416b782` |
+| [2016-2017](../data/sources/semester_credits/2016-2017.json) | 113 | 0 | 1 | 0 | 54 | 2026-12-18 | `6179558d050a64bd` |
+| [2017-2018](../data/sources/semester_credits/2017-2018.json) | 114 | 0 | 0 | 0 | 20 | 2026-12-18 | `fe71198eb8f297d7` |
+| [2018-2019](../data/sources/semester_credits/2018-2019.json) | 119 | 0 | 2 | 0 | 36 | 2026-12-18 | `1d0366fddfb2a134` |
+| [2019-2020](../data/sources/semester_credits/2019-2020.json) | 118 | 0 | 0 | 0 | 26 | 2026-12-18 | `0030b2a272dab836` |
+| [2020-2021](../data/sources/semester_credits/2020-2021.json) | 119 | 0 | 0 | 0 | 26 | 2026-12-18 | `099802243157bf71` |
+| [2021-2022](../data/sources/semester_credits/2021-2022.json) | 95 | 0 | 0 | 17 | 26 | 2026-12-18 | `0640a3664d47bfcf` |
+| [2022-2023](../data/sources/semester_credits/2022-2023.json) | 47 | 0 | 0 | 65 | 22 | 2026-12-18 | `721cbc8fffbbd602` |
+| [2023-2024](../data/sources/semester_credits/2023-2024.json) | 47 | 0 | 0 | 66 | 22 | 2026-12-18 | `dcee57abe6e0079f` |
+| [2024-2025](../data/sources/semester_credits/2024-2025.json) | 47 | 0 | 0 | 79 | 22 | 2026-12-18 | `be5859adf1c63a33` |
+| [2025-2026](../data/sources/semester_credits/2025-2026.json) | 144 | 0 | 0 | 0 | 32 | 2026-12-18 | `d94d6b238340fc6f` |
 | [2026-2027](../data/sources/semester_credits/2026-2027.json) | 158 | 0 | 0 | 0 | 316 | 2026-12-18 | `2b2c0152ba441d36` |
 
 - [CS 4472, Fall 2016](https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201608&crse_numb_in=4472&subj_code_in=CS) · No semester entry was displayed. The degree option is unchanged.
