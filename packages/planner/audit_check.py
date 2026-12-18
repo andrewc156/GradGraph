@@ -7,6 +7,7 @@ from pydantic import ValidationError
 from .audit_types import AuditRequest, AuditView
 from .catalog import catalog, upper_cs
 from .credits import credit_options, progression_approval, requirements, waiver_approval
+from .directory import directed_study
 from .gpa import posted_gpa
 from .records import POINTS, term_number
 
@@ -30,6 +31,15 @@ def check_audit(request: AuditRequest, payload: dict) -> list[str]:
         for credit in credit_options(list(rows.values()), edition, request)
         for row, amount in credit.parts
     }
+    studies = {i for i, row in rows.items() if directed_study(row)}
+    directed = {
+        key: sum(a.hours for a in p.evidence if a.attempt_id in studies)
+        for key, p in progress.items()
+    }
+    total_study = sum(directed.values())
+    free_study = sum(directed[key] for key, rule in expected.items() if rule.group == "free")
+    if total_study > 10 or free_study > 3:
+        errors.append("Applied directed study exceeds the limit in §2.13")
     applied = Counter()
     used_by = defaultdict(set)
     used_codes = defaultdict(set)
@@ -117,12 +127,24 @@ def check_audit(request: AuditRequest, payload: dict) -> list[str]:
         raw = sum(c.hours for c in selected.values())
         codes = {c.code for c in selected.values()}
         cs = sum(c.hours for c in selected.values() if upper_cs(c.code))
-        if total != min(raw, rule.hours):
-            errors.append(f"Unreconciled credit in {key}")
-        if rule.operator == "credits_from" and any(
-            raw - c.hours >= rule.hours for c in selected.values()
-        ):
-            errors.append(f"Unnecessary partial course in {key}")
+        if rule.group == "free" and studies:
+            values = [
+                (c.hours, sum(n for r, n in c.parts if r.id in studies)) for c in selected.values()
+            ]
+            special = sum(d for _, d in values)
+            available = max(0, min(10 - total_study, 3 - free_study) + directed[key])
+            credited = raw - max(0, special - available)
+            if total != min(credited, rule.hours):
+                errors.append(f"Unreconciled directed study credit in {key}")
+            if any(raw - hours - max(0, special - d - available) >= total for hours, d in values):
+                errors.append(f"Unnecessary partial course in {key}")
+        else:
+            if total != min(raw, rule.hours):
+                errors.append(f"Unreconciled credit in {key}")
+            if rule.operator == "credits_from" and any(
+                raw - c.hours >= rule.hours for c in selected.values()
+            ):
+                errors.append(f"Unnecessary partial course in {key}")
         if any(set(pair) <= codes for pair in edition.exclusions):
             errors.append(f"Excluded combination in {key}")
         met = total == rule.hours

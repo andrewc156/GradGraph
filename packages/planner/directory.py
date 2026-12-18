@@ -34,6 +34,7 @@ class CreditManifest(Model):
     content_hash: str = Field(pattern="^[0-9a-f]{64}$")
     count: int = Field(ge=1)
     unresolved: list[CourseCode]
+    directed_study: list[CourseCode]
 
 
 class CreditDirectory(Model):
@@ -49,6 +50,8 @@ class CreditDirectory(Model):
             or m.count != len(self.entries)
             or any(not m.first <= entry.page <= m.last for entry in self.entries.values())
             or set(m.unresolved) & self.entries.keys()
+            or m.directed_study != sorted(set(m.directed_study))
+            or set(m.directed_study) - self.entries.keys()
         ):
             raise ValueError("Inconsistent course directory")
         return self
@@ -96,6 +99,16 @@ class CreditCitation(Model):
     hours: list[int]
     edition: str
     url: str = Field(pattern=r"^https://(?:[\w-]+\.)?kennesaw\.edu/")
+
+
+def directed_study(row: Attempt) -> bool:
+    """Use the reviewed list for the term of instruction. A 4400 number is insufficient."""
+    year = instruction_year(row.term)
+    index = course_directory(year)
+    if index:
+        return row.course in index.manifest.directed_study
+    # The separately captured 2016–17 program names CS 4400 as Directed Studies.
+    return year == "2016-2017" and row.course == "CS 4400"
 
 
 def term_entry(row: Attempt) -> Course | CreditEntry | None:

@@ -8,6 +8,7 @@ from pydantic import ValidationError
 from .audit_check import check_audit
 from .catalog import catalog
 from .credits import unsupported_hours
+from .directory import directed_study
 from .domain import registration
 from .enrollment import FIRST_TERM, PAST_REGISTRATION, enrollment_check, permitted, section_approval
 from .gpa import PENDING
@@ -213,6 +214,7 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
     seen = {a.id for a in before}
     slots = set()
     credits = Counter()
+    study = Counter()
     course_terms = defaultdict(list)
     for row in future:
         if row.id in seen or (row.course, row.term) in slots:
@@ -243,6 +245,10 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
             errors.append("Projected work cannot be posted")
         course_terms[row.course].append(row.term)
         credits[row.term] += row.credits
+        if row.resident and directed_study(row):
+            study[row.term] += row.credits
+    if any(amount > 3 for amount in study.values()):
+        errors.append("Directed study exceeds the term limit in §2.13")
     if set(existing) - seen:
         return [*errors, "Plan omitted a fixed commitment"]
     generated = [a for a in future if a.id not in existing]

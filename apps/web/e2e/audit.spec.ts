@@ -509,3 +509,32 @@ test("an unsupported credit value keeps the GPA switch provisional", async ({
   await expect(card).toContainText("Meets 2.00 · institutional");
   await expect(card).not.toContainText("Needs credit review");
 });
+
+test("directed study credit stays visible above the three-hour free limit", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New plan" }).click();
+  await page.getByRole("button", { name: "Paste or import CSV" }).click();
+  await page
+    .locator("textarea")
+    .fill(
+      [
+        "course,term,credits,grade,origin,status,topic",
+        "MATH4400,Fall 2026,3,A,KSU,completed,",
+        "PSYC4401,Fall 2026,3,A,KSU,completed,",
+      ].join("\n"),
+    );
+  await page.getByRole("button", { name: "Review courses" }).click();
+  await page.getByRole("button", { name: "Apply import" }).click();
+  await expect(page.getByText("3 / 120 applied")).toBeVisible();
+  await page.getByRole("button", { name: "Audit", exact: true }).click();
+  await expect(
+    page.getByText(/2.13 limits directed study to 10/),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/Fall 2026 has 6 directed study hours/),
+  ).toBeVisible();
+  await page.locator("summary").filter({ hasText: "Unused credit" }).click();
+  await expect(page.getByText(/Unused directed study credit/)).toBeVisible();
+});

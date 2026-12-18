@@ -9,7 +9,7 @@ from .audit_check import check_audit
 from .audit_types import AuditRequest, AuditView, Progress, Unused
 from .catalog import Edition, Source, catalog, policy_sources
 from .credits import reserved_inputs, unsupported_hours
-from .directory import CreditCitation, credit_citation
+from .directory import CreditCitation, credit_citation, directed_study
 from .gpa import PENDING, posted_gpa
 from .graduation import Check, graduation_checks
 from .records import POINTS, Model, term_number
@@ -191,6 +191,28 @@ def ledger_view(req, progress, state, rows, gpa, review) -> AuditView:
     degree = catalog(req.year)
     reserved = reserved_inputs(progress)
     questions = unsupported_hours(rows, degree, progress)
+    studies = [
+        a
+        for a in req.attempts
+        if a.status == "completed"
+        and term_number(a.term) <= term_number(req.as_of)
+        and directed_study(a)
+    ]
+    if studies:
+        review.append(
+            "Registration §2.13 limits directed study to 10 hours toward the degree, "
+            "including at most 3 hours as free electives. Confirm department limits and content."
+        )
+        loads = Counter()
+        for row in studies:
+            if row.instruction:
+                loads[row.term] += row.credits
+        for term, count in loads.items():
+            if count > 3:
+                review.append(
+                    f"{term} has {count} directed study hours. Confirm the record with KSU. "
+                    "Registration §2.13 limits directed study to 3 hours per term."
+                )
     review.extend(dict.fromkeys(questions.values()))
     for item in progress:
         if item.state in ("unmet", "review"):
@@ -204,6 +226,8 @@ def ledger_view(req, progress, state, rows, gpa, review) -> AuditView:
             return "Excess from a documented substitution. Its inputs cannot be reused"
         if row.id in questions:
             return questions[row.id]
+        if directed_study(row):
+            return "Unused directed study credit. Check the slot and the limits in §2.13"
         if applied[row.id]:
             return "Excess hours above the selected requirement"
         return "No remaining eligible requirement or another course filled this slot"

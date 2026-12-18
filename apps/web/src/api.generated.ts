@@ -700,6 +700,8 @@ export interface components {
             count: number;
             /** Unresolved */
             unresolved: string[];
+            /** Directed Study */
+            directed_study: string[];
         };
         /** Difference */
         Difference: {

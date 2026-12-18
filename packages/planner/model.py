@@ -6,7 +6,7 @@ from ortools.sat.python import cp_model
 
 from .allocation import AllocationModel
 from .catalog import credit_conflicts
-from .directory import credit_issue
+from .directory import credit_issue, directed_study
 from .domain import Domain
 from .enrollment import permitted
 from .planning_data import attempts_so_far
@@ -35,6 +35,7 @@ class PlanningModel:
         by_code = defaultdict(list)
         term_codes = defaultdict(list)
         loads = defaultdict(list)
+        study = defaultdict(list)
         by_identity = defaultdict(list)
         self.finish = model.new_int_var(start, end, "finish")
         self.active = []
@@ -50,6 +51,7 @@ class PlanningModel:
             if not opt.fixed:
                 by_identity[data.identity(row)].append(present)
             placements = {}
+            directed = row.resident and directed_study(row)
             attempts = attempts_so_far(data.earlier, code)
             attempts += attempts_so_far(
                 [
@@ -90,6 +92,8 @@ class PlanningModel:
                 x = model.new_bool_var(f"{row.id}@{i}")
                 placements[i] = x
                 loads[i].append(x * row.credits)
+                if directed:
+                    study[i].append(x * row.credits)
                 term_codes[code, i].append(x)
                 if any(block.course == code and block.term == term for block in prefs.forbidden):
                     model.add(x == 0).only_enforce_if(
@@ -129,6 +133,8 @@ class PlanningModel:
             load = model.new_int_var(0, 30, "load")
             self.loads.append(load)
             model.add(load == sum(loads[i]))
+            if study[i]:
+                model.add(sum(study[i]) <= 3)
             active = model.new_bool_var("active")
             self.active.append(active)
             model.add(load >= 1).only_enforce_if(active)
@@ -178,7 +184,7 @@ class PlanningModel:
         future = []
         for opt in data.options:
             row = opt.row
-            if opt.fixed or not row.earned:
+            if opt.fixed or not row.earned or not self.placements[row.id]:
                 continue
             past = earlier.get(data.identity(row))
             if past and data.rank(past) > data.rank(row):

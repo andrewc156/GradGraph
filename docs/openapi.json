@@ -1996,6 +1996,13 @@
             },
             "type": "array",
             "title": "Unresolved"
+          },
+          "directed_study": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Directed Study"
           }
         },
         "additionalProperties": false,
@@ -2006,7 +2013,8 @@
           "last",
           "content_hash",
           "count",
-          "unresolved"
+          "unresolved",
+          "directed_study"
         ],
         "title": "CreditManifest"
       },

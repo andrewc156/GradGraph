@@ -8,6 +8,8 @@ from ortools.sat.python import cp_model
 from .audit_types import Allocation, AuditRequest, Progress
 from .catalog import Edition, Rule, upper_cs
 from .credits import Credit, credit_options, progression_approval, requirements, waiver_approval
+from .directed import limit_directed
+from .directory import directed_study
 from .records import Attempt
 
 
@@ -15,6 +17,7 @@ from .records import Attempt
 class Choice:
     credit: Credit
     take: cp_model.IntVar
+    directed: int = 0
 
 
 @dataclass
@@ -49,11 +52,13 @@ def _match(
 
     amount = sum(c.credit.hours * c.take for c in choices)
     count = sum(c.take for c in choices)
-    model.add_min_equality(used, [rule.hours, amount])
+    limited = rule.group == "free" and any(c.directed for c in choices)
+    if not limited:
+        model.add_min_equality(used, [rule.hours, amount])
     model.add(used == rule.hours).only_enforce_if(met)
     if rule.operator in {"course", "any_of"}:
         model.add(count <= 1)
-    if rule.operator == "credits_from":
+    if rule.operator == "credits_from" and not limited:
         for choice in choices:
             model.add(amount - choice.credit.hours < rule.hours).only_enforce_if(choice.take)
     if rule.count:
@@ -117,6 +122,10 @@ class AllocationModel:
         self.major = {}
         self.resident_parts = {}
         self.available_hours = sum(row.credits for row in rows)
+        self.directed = {row.id for row in rows if directed_study(row)}
+        study_hours = [
+            sum(n for row, n in credit.parts if row.id in self.directed) for credit in options
+        ]
         for rule in sorted(self.rules, key=lambda r: r.donor is not None):
             choices = []
             resident = []
@@ -125,7 +134,7 @@ class AllocationModel:
                     if not credit.eligible(rule, req):
                         continue
                     take = model.new_bool_var(f"{rule.id}_{i}")
-                    choices.append(Choice(credit, take))
+                    choices.append(Choice(credit, take, study_hours[i]))
                     uses[i].append(take)
                     by_code[credit.identity].append(take)
                     self.selected.append(credit.hours * take)
@@ -154,6 +163,7 @@ class AllocationModel:
             if require_all:
                 model.add(match.satisfied == 1)
 
+        limit_directed(model, self.matches, self.directed)
         for variables in uses.values():
             model.add_at_most_one(variables)
         for variables in by_code.values():
@@ -213,6 +223,8 @@ class AllocationModel:
                 # Leave every one-hour lab visible when the eighth hour goes unused.
                 choices.sort(key=lambda c: c.hours)
             parts = [(c, row, hours) for c in choices for row, hours in c.parts]
+            if self.directed:
+                parts.sort(key=lambda item: item[1].id in self.directed)
             if match.rule.group in {"major", "electives"}:
                 parts.sort(
                     key=lambda item: item[1].instruction and item[1].level >= 3000, reverse=True

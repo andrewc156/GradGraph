@@ -72,6 +72,7 @@ def report() -> str:
             "| Equivalence | A shared number calls for review. Substitutions and duplicate credit have different effects. | [Approval cases](../tests/test_audit.py), [duplicate credit](../tests/test_duplicate_credit.py) |",
             "| Grade thresholds | Every requirement cites the program, graduation rules or passing scale for its own year. | [Grade evidence](../tests/test_editions.py), [browser checks](../apps/web/e2e/audit.spec.ts) |",
             "| Course details | Check source digests and PDF pages or dated course links. Require exact allowed credits. | [Checks](../tests/test_course_evidence.py), [verification instructions](import.md) |",
+            "| Directed study | Up to three hours each term, ten toward the degree and three as free electives, including across waivers. | [Credit limits](../tests/test_directed_study.py) |",
             "| Catalog status | A qualifying summer counts. A missed academic year, major change or readmission limits the window. | [Eligibility](../tests/test_history.py), [comparison](../tests/test_compare.py) |",
             "| Missing evidence | Retain the original link. Keep other degrees, the active credit exclusions and registration guidance available. | [API](../tests/test_catalog_availability.py), [browser](../apps/web/e2e/history.spec.ts) |",
             "| Graduation | Verify residence, level, institutional and cumulative GPAs, and the four legislative requirements. | [Checks](../tests/test_graduation.py), [GPA](../tests/test_gpa.py) |",
@@ -140,7 +141,8 @@ def report() -> str:
             m = supplement.manifest
             lines.append(
                 f"The [wider credit index](../data/sources/course_hours/{e.year}.csv) covers {m.count:,} "
-                f"undergraduate entries including the named courses. [Archive and checksums](../data/sources/course_hours/{e.year}.json), "
+                f"undergraduate entries including the named courses. The manifest marks {len(m.directed_study)} directed study entries. "
+                f"[Archive and checksums](../data/sources/course_hours/{e.year}.json), "
                 f"[PDF pp. {m.first}–{m.last}]({m.source.url}#page={m.first}). "
                 "Headings without a clear credit entry include " + ", ".join(m.unresolved) + "."
             )

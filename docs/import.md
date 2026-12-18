@@ -93,6 +93,8 @@ A separate scan starting at the credit lines reproduced 26,666 of the first 26,6
 
 ### What a course match establishes
 
+The nine manifests identify 640 course entries explicitly titled Directed Study or Directed Studies. [Registration §2.13](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9270) caps term enrollment at three hours. Up to ten hours can count toward the degree, including three toward free electives. Verify titles on a new extraction. An independent code check found four additional PSYC listings in 2026–27 and two 4400 entries with different titles in each PDF. Confirm Directed Research and any uncatalogued credit separately. See the [boundary tests](../tests/test_directed_study.py).
+
 Record search combines the selected degree's named courses with positive-credit entries from that year's index. The public endpoint `GET /course-credits/{year}` returns the dated index or `null` for a missing supplement. It receives no transcript. The API returns the applicable entry for each supported attempt under `credit_sources` in the audit response.
 
 The selected degree sets the allowed values for its named courses. Open lists use the student's term of instruction, including summer in the preceding academic year. For example, BUSA 1000 is three hours in Fall 2024 and two in Fall 2026. Projections beyond published years use the active 2026–27 snapshot. The [credit tests](../tests/test_open_credit.py) cover changing values, course suffixes, discrete options, residency, mismatched or missing evidence and stale schedules.

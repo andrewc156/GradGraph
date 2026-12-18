@@ -101,6 +101,11 @@ def publication(degree: Edition) -> Source:
     return match
 
 
+def directed_studies(entries: dict[str, CreditEntry]) -> list[str]:
+    heading = re.compile(r"\bdirected stud(?:y|ies)\b", re.IGNORECASE)
+    return sorted(code for code, entry in entries.items() if heading.search(entry.title))
+
+
 def verify(book: CreditDirectory, degree: Edition):
     source = publication(degree)
     actual = book.manifest.source
@@ -110,6 +115,8 @@ def verify(book: CreditDirectory, degree: Edition):
         source.url,
     ):
         raise ValueError("Check the original edition and digest")
+    if book.manifest.directed_study != directed_studies(book.entries):
+        raise ValueError("Check directed study designations against the course headings")
     for code, course in degree.courses.items():
         entry = book.entries.get(code)
         if (
@@ -138,6 +145,7 @@ def generate(path: Path, degree: Edition, first: int, last: int) -> CreditDirect
         content_hash=hashlib.sha256(encode(entries)).hexdigest(),
         count=len(entries),
         unresolved=unresolved,
+        directed_study=directed_studies(entries),
     )
     book = CreditDirectory(manifest=manifest, entries=entries)
     verify(book, degree)
