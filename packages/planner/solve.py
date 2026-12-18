@@ -6,16 +6,21 @@ from time import perf_counter
 
 from .audit import ledger_view, recognized
 from .domain import domain
+from .elective_bound import project
 from .enrollment import FIRST_TERM, PAST_REGISTRATION, enrollment_check, section_approval
 from .external import TRANSFER_NOTE, commitment_issues, transfer_evidence, transfer_offering
 from .k_credit import k_credit_questions
 from .model import PlanningModel
-from .optimize import Search, conflict_set, optimize
+from .optimize import Search, conflict_set, optimize, realize
 from .outcome import Placement, PlanResult, Repair
 from .plan_check import check_plan, extra_reasons
 from .planning_data import offering, prior_cutoff, projected_checks, projected_record, versions
 from .records import term_number
 from .scenario import PlanRequest, credit_limit, load_notes
+
+# Avoid the extra proof pass on small registries. The threshold only changes
+# search order. Any better pooled bound must be realized by actual courses.
+POOL_THRESHOLD = 450
 
 LABELS = {
     "optimal": "Earliest under these assumptions",
@@ -47,9 +52,19 @@ def _search(req, data, stop):
     best = None
     uncertain = False
     instance = None
+    # The full registry stays available if the optimistic problem has a
+    # better vector than can be attained by its individually modeled courses.
+    named, pool = project(req, data) if len(data.options) > POOL_THRESHOLD else (data, None)
     for window in _windows(req):
-        instance = PlanningModel(req, data, window)
-        search = optimize(instance, stop)
+        instance = PlanningModel(req, named, window, pool=pool)
+        remaining = stop - perf_counter()
+        search = optimize(instance, stop if pool is None else stop - max(remaining, 0) * 0.55)
+        if pool and not realize(instance, search, stop - max(remaining, 0) * 0.45):
+            if perf_counter() >= stop:
+                search = Search("timeout")
+            else:
+                instance = PlanningModel(req, data, window)
+                search = optimize(instance, stop)
         if search.status == "error":
             return instance, search
         if search.status == "infeasible":
@@ -76,6 +91,8 @@ def _search(req, data, stop):
 
 def _read(instance: PlanningModel, search: Search) -> PlanResult:
     req, data, solver = instance.request, instance.data, search.solver
+    if instance.bound and solver.value(instance.bound.used):
+        raise ValueError("Only a named course assignment can be returned")
     prefs = req.settings
     terms = prefs.calendar
     weeks = [w.read(solver) for w in instance.sections.weeks]
@@ -340,7 +357,8 @@ def _repairs(req: PlanRequest, stop: float):
 
 def _missing_schedule(req, data, instance, stop):
     links = instance.sections.missing_links
-    if not instance.sections.unavailable and not links:
+    omitted = instance.pool and (req.settings.strict_terms or not req.settings.allow_unknown)
+    if not instance.sections.unavailable and not links and not omitted:
         return False
     # This diagnostic relaxation cannot supply a recommendation or a suggested repair.
     if stop - perf_counter() < 0.1:

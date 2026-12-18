@@ -30,7 +30,12 @@ class Condition:
 
 class EnrollmentModel:
     def __init__(
-        self, model: cp_model.CpModel, request: PlanRequest, data: Domain, placements: dict
+        self,
+        model: cp_model.CpModel,
+        request: PlanRequest,
+        data: Domain,
+        placements: dict,
+        bound=None,
     ):
         self.model = model
         self.request = request
@@ -40,7 +45,7 @@ class EnrollmentModel:
         self.by_code = defaultdict(list)
         self.support = defaultdict(list)
         self.gates = {}
-        self.credit = PriorCredit(model, data, placements, self.terms)
+        self.credit = PriorCredit(model, data, placements, self.terms, bound)
         self.hour_checks: dict[tuple[int, int, bool], Condition] = {}
         self.prior = defaultdict(list)
         for row in data.earlier:

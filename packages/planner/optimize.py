@@ -102,6 +102,8 @@ def optimize(instance: PlanningModel, stop: float) -> Search:
         model.add(instance.peak >= floors["peak"])
     if not prefs.fixed and not prefs.flexible and not instance.request.snapshot and left >= 0.6:
         probe = model.clone()
+        if instance.bound:
+            probe.add(instance.bound.used == 0)
         for name, expr in instance.objectives.items():
             probe.add(expr == floors.get(name, 0))
         _tighten_exact_hours(probe, instance, floors["enrolled_hours"])
@@ -174,10 +176,32 @@ def optimize(instance: PlanningModel, stop: float) -> Search:
     return best
 
 
+def realize(instance: PlanningModel, search: Search, stop: float) -> bool:
+    """Accept only a full witness or a proof of infeasibility from the relaxation."""
+    if not instance.bound or search.status == "infeasible":
+        return True
+    if not search.solver:
+        return False
+    if not search.solver.value(instance.bound.used):
+        return True
+    if search.status != "optimal" or stop <= perf_counter():
+        return False
+    exact = instance.model.clone()
+    exact.clear_objective()
+    exact.add(instance.bound.used == 0)
+    for stage in search.stages:
+        exact.add(instance.objectives[stage.metric] == stage.value)
+    solver = _solver(instance.request.settings.seed, max(0.001, stop - perf_counter()))
+    if solver.solve(exact) in {cp_model.OPTIMAL, cp_model.FEASIBLE}:
+        search.solver = solver
+        return True
+    return False
+
+
 def conflict_set(instance: PlanningModel, seconds: float) -> list[str]:
     if seconds <= 0:
         return []
-    diagnostic = PlanningModel(instance.request, instance.data, explain=True)
+    diagnostic = PlanningModel(instance.request, instance.data, explain=True, pool=instance.pool)
     solver = _solver(instance.request.settings.seed, seconds)
     if solver.solve(diagnostic.model) != cp_model.INFEASIBLE:
         return []

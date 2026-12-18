@@ -37,6 +37,16 @@ def version() -> str:
     return index.version if index else "unavailable"
 
 
+def forecast_terms(course: str) -> set[str]:
+    """Positive cells without student assumptions or section overrides."""
+    index, rows = _forecast()
+    return {
+        term
+        for term, value in rows.get(course, {}).items()
+        if index and value and all(part in index.formats for part in value.split("/"))
+    }
+
+
 def forecast_courses() -> set[str]:
     """Retain only the forecast courses in the planner's undergraduate code range."""
     return {

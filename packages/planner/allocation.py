@@ -27,6 +27,7 @@ class Match:
     hours: cp_model.IntVar
     satisfied: cp_model.IntVar
     exempt: bool
+    pooled: cp_model.IntVar | int = 0
 
 
 def _match(
@@ -35,6 +36,7 @@ def _match(
     rule: Rule,
     choices: list[Choice],
     donor: Match | None,
+    pool: bool,
 ) -> Match:
     used = model.new_int_var(0, rule.hours, rule.id + ".applied")
     met = model.new_bool_var(rule.id + ".met")
@@ -50,7 +52,12 @@ def _match(
         model.add(met <= sum(c.take for c in donor.choices if c.credit.carries(rule)))
         return Match(rule, [], used, met, False)
 
-    amount = sum(c.credit.hours * c.take for c in choices)
+    pooled = (
+        model.new_int_var(0, rule.hours, "possible_free_credit")
+        if pool and rule.group == "free"
+        else 0
+    )
+    amount = sum(c.credit.hours * c.take for c in choices) + pooled
     count = sum(c.take for c in choices)
     limited = rule.group == "free" and any(c.directed for c in choices)
     if not limited:
@@ -100,7 +107,7 @@ def _match(
         model.add(sum(s for s, _ in selectors) <= 1)
         for code, variables in by_code.items():
             model.add(sum(variables) <= sum(s for s, bundle in selectors if code in bundle))
-    return Match(rule, choices, used, met, False)
+    return Match(rule, choices, used, met, False, pooled)
 
 
 class AllocationModel:
@@ -112,6 +119,7 @@ class AllocationModel:
         rows: list[Attempt],
         optional: dict[str, cp_model.IntVar] | None = None,
         require_all: bool = False,
+        bound=None,
     ):
         self.request = req
         self.rules = requirements(req, edition)
@@ -163,11 +171,13 @@ class AllocationModel:
                 self.major[rule.id] = credited
                 self.resident_parts[rule.id] = resident
             donor = self.matches[rule.donor] if rule.donor else None
-            match = _match(model, req, rule, choices, donor)
+            match = _match(model, req, rule, choices, donor, bound is not None)
             self.matches[rule.id] = match
             if require_all:
                 model.add(match.satisfied == 1)
 
+        if bound is not None:
+            model.add(sum(m.pooled for m in self.matches.values()) <= sum(bound.hours))
         limit_directed(model, self.matches, self.directed)
         for variables in uses.values():
             model.add_at_most_one(variables)

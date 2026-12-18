@@ -1,0 +1,20 @@
+# How the elective search proves a result
+
+The planner generates one course pool from the selected degree, the registration book, student inputs and prerequisites. A missing forecast row never removes a course from that pool. Availability and preferences can still rule out individual placements. Courses outside the registration book may change the result, so the app identifies its search scope.
+
+## A bound for a large pool
+
+Each course in a plan must be a real option. To avoid searching hundreds of interchangeable choices on every request, the solver can first ask how well a plan could do with fewer restrictions on unrequested free electives.
+
+1. Keep each named degree option, upper-level CS course, directed study, student choice, record entry, decision input, section and linked component. Keep every branch of their prerequisite trees. Include a few ordinary courses of each size and level to help find a concrete plan early.
+2. Group the remaining options by credit value. In each term, integer counts represent possible additional courses. A term requiring sections gets no such courses because every imported section already has its own variable. Each count consumes the original number of hours. Without a positive forecast for that size, the model charges for uncertainty or disallows the count when unknowns are off.
+3. Only free or replacement hours can use the grouped credit. Their combined use cannot exceed the grouped enrollment. The bound optimistically allows these hours to count toward upper-level, residence, prior credit and total-hour thresholds. The major and major residence still require named courses. With a positive count, the bound also relaxes prior GPA and course justification because the omitted identities may affect either.
+4. Return a witness only with **all grouped counts zero**. If a better objective vector uses grouped credit, try to match the entire vector with real courses. If the certificate fails, run the full model within the remaining time. A timeout cannot prove infeasibility.
+
+## Why the bound works
+
+Take any feasible full plan. Leave all named placements unchanged. For each remaining course, increment its term and credit-size count. No removed course is an input to a named requirement, an approval, a selected section or a retained prerequisite by course code. It has no section, grade exception or repeat in the record. The mapping preserves term loads, active terms, finish, work and meetings. It preserves enough free credit and can only increase the allowed prior, resident and upper-level credit. Forecast uncertainty can only decrease. The resulting objective vector is at least as good in lexicographic order. Therefore an infeasible relaxation proves full infeasibility, and a concrete plan achieving the relaxed optimum proves the full optimum.
+
+With all counts zero, the original GPA, support, allocation and registration constraints apply to every chosen course. Leaving the other optional variables at zero gives a full solution. The independent checker then replays the serialized plan. For a time-limited witness, only proved stages receive an optimality claim.
+
+The [elective tests](../tests/test_elective_bound.py) compare exhaustive placements, the full solve and this bound across all three objectives. They also cover missing prerequisites, real alternatives, GPA and prior credit. The [objective tests](../tests/test_objective_search.py) add timed sections and work. The [marginal credit tests](../tests/test_marginal_hours.py) check when extra enrollment is justified.

@@ -8,6 +8,7 @@ from .allocation import AllocationModel
 from .catalog import credit_conflicts
 from .directory import credit_issue, directed_study
 from .domain import Domain
+from .elective_bound import Electives
 from .enrollment import permitted
 from .planning_data import attempts_so_far, prior_cutoff
 from .predicates import EnrollmentModel
@@ -19,7 +20,13 @@ from .section_model import SectionModel
 
 class PlanningModel:
     def __init__(
-        self, req: PlanRequest, data: Domain, window: tuple[int, int] | None = None, explain=False
+        self,
+        req: PlanRequest,
+        data: Domain,
+        window: tuple[int, int] | None = None,
+        explain=False,
+        *,
+        pool: Electives | None = None,
     ):
         self.model = model = cp_model.CpModel()
         self.labels = {}
@@ -30,6 +37,8 @@ class PlanningModel:
         prefs = req.settings
         terms = prefs.calendar
         start, end = window or (0, len(terms))
+        self.pool = pool
+        self.bound = pool.bound(model, req, end) if pool is not None else None
         self.placements = {}
         self.selected = {}
         by_code = defaultdict(list)
@@ -133,7 +142,7 @@ class PlanningModel:
         for i, term in enumerate(terms):
             load = model.new_int_var(0, 30, "load")
             self.loads.append(load)
-            model.add(load == sum(loads[i]))
+            model.add(load == sum(loads[i]) + (self.bound.hours[i] if self.bound else 0))
             if study[i]:
                 model.add(sum(study[i]) <= 3)
             active = model.new_bool_var("active")
@@ -156,8 +165,8 @@ class PlanningModel:
                 self.assumption("Finish by " + prefs.deadline)
             )
 
-        add_prior_gpa(model, req, data, self.placements)
-        self.enrollment = EnrollmentModel(model, req, data, self.placements)
+        add_prior_gpa(model, req, data, self.placements, self.bound)
+        self.enrollment = EnrollmentModel(model, req, data, self.placements, self.bound)
         self.sections = SectionModel(model, req, data, self.enrollment, self.assumption)
         self._credits(terms[end - 1] if end else prior_cutoff(req))
         self._objectives()
@@ -212,7 +221,7 @@ class PlanningModel:
         eligible = list(earlier.values()) + future
         req_at_finish = req.record.model_copy(update={"as_of": as_of})
         allocation = AllocationModel(
-            model, req_at_finish, data.degree, eligible, earning, require_all=True
+            model, req_at_finish, data.degree, eligible, earning, require_all=True, bound=self.bound
         )
         self.allocation = allocation
         model.add(sum(allocation.major.values()) >= 21)
@@ -227,12 +236,17 @@ class PlanningModel:
         balance = earning | conditional
 
         support = defaultdict(list)
+        relaxed = self.bound.used if self.bound else 0
         for minimum, include in [
             (39, lambda r: r.level >= 3000),
             (30, lambda r: r.instruction),
             (120, lambda r: True),
         ]:
             total = sum(r.credits * balance.get(r.id, 1) for r in eligible if include(r))
+            if self.bound:
+                # Treat all additional hours as upper division and resident. They
+                # can never satisfy a named major or major-residence constraint.
+                total += sum(self.bound.hours)
             model.add(total >= minimum)
             # Removing a given number of credits has the same effect on this
             # threshold for every option with that net gain.
@@ -264,7 +278,9 @@ class PlanningModel:
             model.add(allocation.major_without(model, key) < 21).only_enforce_if(necessary)
             support[key].append(necessary)
             # Existing transfer credit already covers the academic requirement.
-            model.add(self.selected[key] <= sum(support[key] + self.enrollment.support[key]))
+            model.add(
+                self.selected[key] <= sum(support[key] + self.enrollment.support[key]) + relaxed
+            )
 
         if prefs.minimum:
             # An active-term minimum can top up a necessary term, never start one.
@@ -285,7 +301,7 @@ class PlanningModel:
                     model.add(load - row.credits < prefs.minimum).only_enforce_if(needed)
                     model.add(self.enrollment.rank[row.id] > boundary[i]).only_enforce_if(needed)
                     support[row.id].append(needed)
-                model.add(sum(anchors) >= self.active[i])
+                model.add(sum(anchors) + relaxed >= self.active[i])
 
         committed = {
             o.code for o in data.options if o.fixed and prefs.satisfies_request(o.code, o.row.term)
@@ -298,7 +314,8 @@ class PlanningModel:
                 t = prefs.calendar.index(prefs.pins[opt.code])
                 support[row.id].append(self.placements[row.id].get(t, 0))
             uses = allocation.consumed[row.id] + self.enrollment.support[row.id] + support[row.id]
-            model.add(self.selected[row.id] <= sum(uses))
+            # In the relaxation a retained course may support a pooled course.
+            model.add(self.selected[row.id] <= sum(uses) + relaxed)
         # Tight lower bound on remaining hours also improves proof on a full first-year record.
         model.add(sum(self.loads) >= 120 - sum(r.credits for r in data.earned))
 
@@ -322,7 +339,8 @@ class PlanningModel:
             "idle_minutes": section.gaps,
             "campus_days": section.campus_days,
             "campus_changes": section.changes,
-            "uncertain_courses": sum(section.uncertain),
+            "uncertain_courses": sum(section.uncertain)
+            + (sum(self.bound.uncertain) if self.bound else 0),
             "repeated_hours": sum(
                 self.selected[o.row.id] * o.row.credits
                 for o in self.data.options

@@ -21,6 +21,8 @@ def _charge(model, match: "Match", directed: set[str]):
         for row, amount in choice.credit.parts:
             resident = major and row.instruction and row.level >= 3000
             tiers[resident][int(row.id in directed)].append(amount * choice.take)
+    if not isinstance(match.pooled, int):
+        tiers[False][0].append(match.pooled)
     remaining = match.hours
     charge = []
     for ordinary, special in tiers.values():
@@ -40,7 +42,7 @@ def _charge(model, match: "Match", directed: set[str]):
 
 def _limit_free(model, match: "Match", course_hours, budget):
     """Unused excess stays on the transcript. No directed credit can move to a second slot."""
-    normal = sum((c.credit.hours - n) * c.take for c, n in course_hours)
+    normal = sum((c.credit.hours - n) * c.take for c, n in course_hours) + match.pooled
     special = sum(n * c.take for c, n in course_hours)
     model.add_min_equality(match.hours, [match.rule.hours, normal + special, normal + budget])
     # Removing any chosen course must reduce the credited total. A four-hour

@@ -18,11 +18,14 @@ class Balance:
 
 
 class PriorCredit:
-    def __init__(self, model: cp_model.CpModel, data: Domain, placements: dict, terms: list[str]):
+    def __init__(
+        self, model: cp_model.CpModel, data: Domain, placements: dict, terms: list[str], bound=None
+    ):
         self.model = model
         self.data = data
         self.placements = placements
         self.terms = terms
+        self.bound = bound
         self.snapshots: dict[tuple[int, bool], Balance] = {}
         self.conditions = defaultdict(list)
 
@@ -62,8 +65,11 @@ class PriorCredit:
                 gains[row.id] = gain
                 low += min(0, gain)
                 high += max(0, gain)
-        if not gains:
+        if not gains and self.bound is None:
             return Balance(low, high, baseline, gains)
+        if self.bound is not None:
+            baseline += sum(self.bound.hours[:t])
+            high += 30 * t
         total = self.model.new_int_var(max(low, 0), high, "earned_before")
         self.model.add(total == baseline + sum(n * self.prior(i, t) for i, n in gains.items()))
         return Balance(low, high, total, gains)

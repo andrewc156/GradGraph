@@ -66,7 +66,7 @@ def _require(model, guards, basis, minimum, fixed, ledger, generated, unknown):
     model.add(uncertain == 0).only_enforce_if(guards)
 
 
-def add_prior_gpa(model, req: PlanRequest, data: Domain, placements):
+def add_prior_gpa(model, req: PlanRequest, data: Domain, placements, bound=None):
     tests = defaultdict(list)
     terms = req.settings.calendar
     for opt in data.options:
@@ -105,6 +105,9 @@ def add_prior_gpa(model, req: PlanRequest, data: Domain, placements):
                 rows,
                 additional_enrollment=terms[extra] if extra is not None else None,
             )
+            if bound is not None:
+                # An aggregate elective may change both grades and later enrollment.
+                guards = [*guards, ~bound.used]
             for bit in targets:
                 _require(
                     model, [bit, *guards], basis, minimum, rows, snapshot.ledger, generated, unknown
