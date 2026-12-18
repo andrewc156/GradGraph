@@ -16,6 +16,11 @@ class Search:
     solver: cp_model.CpSolver | None = None
     stages: list[ObjectiveResult] = field(default_factory=list)
     unfinished_bound: float | None = None
+    named: cp_model.CpSolver | None = None
+
+    @property
+    def vector(self) -> tuple[int, ...]:
+        return tuple(stage.value for stage in self.stages)
 
 
 def _solver(seed: int, seconds: float) -> cp_model.CpSolver:
@@ -138,6 +143,12 @@ def optimize(instance: PlanningModel, stop: float) -> Search:
         if status == cp_model.UNKNOWN:
             best.unfinished_bound = max(0, solver.best_objective_bound)
             break
+        if (
+            instance.bound
+            and not solver.value(instance.bound.used)
+            and (best.named is None or _cost(instance, solver) < _cost(instance, best.named))
+        ):
+            best.named = solver
         # A new search can time out with a worse solution than the previous
         # stage. Preserve the best complete vector even when a hint is ignored.
         if best.solver is None or tuple(solver.value(x) for _, x in metrics[i:]) <= tuple(
@@ -176,26 +187,59 @@ def optimize(instance: PlanningModel, stop: float) -> Search:
     return best
 
 
+def _cost(instance, solver):
+    return tuple(solver.value(expr) for expr in instance.objectives.values())
+
+
+def concrete(instance: PlanningModel, search: Search, solver: cp_model.CpSolver) -> Search:
+    """A bound remains valid through the first objective that misses the proved prefix."""
+    matched = True
+    stages = []
+    for index, (name, expr) in enumerate(instance.objectives.items()):
+        value = solver.value(expr)
+        proof = search.stages[index] if matched and index < len(search.stages) else None
+        bound = proof.bound if proof else 0
+        matched = bool(proof and proof.proven and proof.value == value)
+        stages.append(ObjectiveResult(metric=name, value=value, bound=bound, proven=matched))
+    return Search("optimal" if matched else "feasible", solver, stages)
+
+
 def realize(instance: PlanningModel, search: Search, stop: float) -> bool:
-    """Accept only a full witness or a proof of infeasibility from the relaxation."""
-    if not instance.bound or search.status == "infeasible":
+    """Require a named witness for every stage we claim to have proved."""
+    if not instance.bound or search.status in {"infeasible", "error"}:
         return True
-    if not search.solver:
-        return False
-    if not search.solver.value(instance.bound.used):
+    if search.solver and not search.solver.value(instance.bound.used):
         return True
-    if search.status != "optimal" or stop <= perf_counter():
+    if (
+        search.named
+        and search.status == "optimal"
+        and _cost(instance, search.named) == search.vector
+    ):
+        search.solver = search.named
+        return True
+    if stop <= perf_counter():
         return False
     exact = instance.model.clone()
     exact.clear_objective()
+    exact.clear_hints()
     exact.add(instance.bound.used == 0)
+    if not search.stages:
+        exact.minimize(next(iter(instance.objectives.values())))
     for stage in search.stages:
+        if not stage.proven:
+            exact.minimize(instance.objectives[stage.metric])
+            break
         exact.add(instance.objectives[stage.metric] == stage.value)
+    # Only the proven prefix constrains a time-limited incumbent. A witness
+    # from this restricted model cannot certify a later stage of the full one.
     solver = _solver(instance.request.settings.seed, max(0.001, stop - perf_counter()))
-    if solver.solve(exact) in {cp_model.OPTIMAL, cp_model.FEASIBLE}:
-        search.solver = solver
-        return True
-    return False
+    if solver.solve(exact) not in {cp_model.OPTIMAL, cp_model.FEASIBLE}:
+        return False
+    if search.named and _cost(instance, search.named) < _cost(instance, solver):
+        solver = search.named
+    witness = concrete(instance, search, solver)
+    search.status, search.stages, search.solver = witness.status, witness.stages, solver
+    return True
 
 
 def conflict_set(instance: PlanningModel, seconds: float) -> list[str]:

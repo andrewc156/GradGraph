@@ -11,7 +11,7 @@ from .enrollment import FIRST_TERM, PAST_REGISTRATION, enrollment_check, section
 from .external import TRANSFER_NOTE, commitment_issues, transfer_evidence, transfer_offering
 from .k_credit import k_credit_questions
 from .model import PlanningModel
-from .optimize import Search, conflict_set, optimize, realize
+from .optimize import Search, concrete, conflict_set, optimize, realize
 from .outcome import Placement, PlanResult, Repair
 from .plan_check import check_plan, extra_reasons
 from .planning_data import offering, prior_cutoff, projected_checks, projected_record, versions
@@ -59,12 +59,19 @@ def _search(req, data, stop):
         instance = PlanningModel(req, named, window, pool=pool)
         remaining = stop - perf_counter()
         search = optimize(instance, stop if pool is None else stop - max(remaining, 0) * 0.55)
-        if pool and not realize(instance, search, stop - max(remaining, 0) * 0.45):
-            if perf_counter() >= stop:
-                search = Search("timeout")
+        reserve = 0.15 if remaining < 1.0 else 0.45
+        if pool and not realize(instance, search, stop - max(remaining, 0) * reserve):
+            saved = concrete(instance, search, search.named) if search.named else None
+            full, trial = instance, Search("timeout")
+            if perf_counter() < stop:
+                full = PlanningModel(req, data, window)
+                trial = optimize(full, stop)
+            if saved and trial.status in {"infeasible", "error"}:
+                return instance, Search("error")
+            if saved and (trial.solver is None or saved.vector < trial.vector):
+                search = saved
             else:
-                instance = PlanningModel(req, data, window)
-                search = optimize(instance, stop)
+                instance, search = full, trial
         if search.status == "error":
             return instance, search
         if search.status == "infeasible":
@@ -72,9 +79,7 @@ def _search(req, data, stop):
         if search.solver is None:
             uncertain = True
             break
-        if best is None or tuple(s.value for s in search.stages) < tuple(
-            s.value for s in best[1].stages
-        ):
+        if best is None or search.vector < best[1].vector:
             best = instance, search
         if req.settings.objective == "earliest":
             break

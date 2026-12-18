@@ -208,3 +208,86 @@ def test_all_objectives_tie_breakers_and_minimum_loads_against_enumeration(monke
                 plan = solve._read(instance, observed)
                 assert not check_plan(req, plan.model_dump(mode="json"))
     assert states == {"optimal", "infeasible"}
+
+
+@pytest.mark.parametrize("proven", [0, 1, 2])
+def test_no_proof_transfers_from_omitted_courses_to_a_more_expensive_witness(proven):
+    """Only the relaxed problem can fill the last three hours at exactly three hours."""
+    from ortools.sat.python import cp_model
+
+    from packages.planner.optimize import Search
+    from packages.planner.outcome import ObjectiveResult
+
+    req = near_finish("PSYC 1101", terms=1)
+    data = keep(domain(req), ["GEOG 1112K", "HIST 3378"])
+    named, pool = project(req, data)
+    assert pool and [o.code for o in named.options] == ["GEOG 1112K"]
+    instance = PlanningModel(req, named, pool=pool)
+    probe = instance.model.clone()
+    probe.minimize(instance.objectives["enrolled_hours"])
+    incumbent = cp_model.CpSolver()
+    incumbent.parameters.num_search_workers = 1
+    assert incumbent.solve(probe) == cp_model.OPTIMAL
+    assert incumbent.value(instance.bound.used)
+    assert incumbent.value(instance.objectives["enrolled_hours"]) == 3
+    # Recreate interruption before any witness, after finish, or after hours.
+    result = Search("timeout")
+    if proven:
+        result = Search("feasible", incumbent)
+        for i, (name, expr) in enumerate(instance.objectives.items()):
+            value = incumbent.value(expr)
+            result.stages.append(
+                ObjectiveResult(
+                    metric=name, value=value, proven=i < proven, bound=value if i <= proven else 0
+                )
+            )
+    if proven == 2:
+        assert not realize(instance, result, perf_counter() + 1)
+        return
+    assert realize(instance, result, perf_counter() + 1)
+    assert result.status == "feasible"
+    assert not result.solver.value(instance.bound.used)
+    assert [stage.metric for stage in result.stages if stage.proven] == (
+        ["finish"] if proven else []
+    )
+    assert result.stages[1].value == 4 and result.stages[1].bound == (3 if proven else 0)
+    plan = solve._read(instance, result)
+    assert plan.assignments[0].attempt.course == "GEOG 1112K"
+    assert not check_plan(req, plan.model_dump(mode="json"))
+
+
+def test_a_timed_out_full_search_keeps_a_concrete_incumbent_from_a_prior_stage(monkeypatch):
+    from ortools.sat.python import cp_model
+
+    from packages.planner.optimize import Search
+
+    req = near_finish("PSYC 1101", terms=1)
+    data = keep(domain(req), ["GEOG 1112K", "HIST 3378"])
+
+    def interrupt(instance, stop):
+        if not instance.bound:
+            return Search("timeout")
+        earlier = instance.model.clone()
+        earlier.add(instance.bound.used == 0)
+        first = cp_model.CpSolver()
+        first.parameters.num_search_workers = 1
+        assert first.solve(earlier) == cp_model.OPTIMAL
+        best = optimize(instance, stop)
+        assert best.solver.value(instance.bound.used)
+        assert best.vector[:2] == (1, 3)
+        best.named = first
+        return best
+
+    monkeypatch.setattr(solve, "POOL_THRESHOLD", 0)
+    monkeypatch.setattr(solve, "domain", lambda request: data)
+    monkeypatch.setattr(solve, "optimize", interrupt)
+    result = solve.solve_plan(req, repairs=False)
+    assert result.status == "feasible" and result.validated
+    assert [(a.attempt.course, a.attempt.credits) for a in result.assignments] == [
+        ("GEOG 1112K", 4)
+    ]
+    finish, enrolled, *rest = result.objectives
+    assert finish.proven and finish.bound == 1
+    assert not enrolled.proven and (enrolled.bound, enrolled.value) == (3, 4)
+    assert not any(stage.proven or stage.bound for stage in rest)
+    assert not check_plan(req, result.model_dump(mode="json"))
