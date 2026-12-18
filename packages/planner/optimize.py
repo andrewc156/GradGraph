@@ -74,6 +74,16 @@ def _values(instance: PlanningModel, solver: cp_model.CpSolver) -> list[Objectiv
     ]
 
 
+def _bound(name: str, floors: dict[str, int], instance: PlanningModel, witness) -> int:
+    if name != "peak":
+        return floors.get(name, 0)
+    # When a previous stage has given us a plan, finish and hours are
+    # already fixed. A later finish can invalidate the trial's peak bound.
+    finish = witness.value(instance.finish)
+    hours = witness.value(instance.objectives["enrolled_hours"])
+    return (hours + finish - 1) // finish if finish else 0
+
+
 def optimize(instance: PlanningModel, stop: float) -> Search:
     model, prefs = instance.model, instance.request.settings
     left = stop - perf_counter()
@@ -99,10 +109,14 @@ def optimize(instance: PlanningModel, stop: float) -> Search:
     best = Search("timeout")
     metrics = list(instance.objectives.items())
     for i, (name, expr) in enumerate(metrics):
-        if best.solver and best.solver.value(expr) == 0:
-            best.stages.append(ObjectiveResult(metric=name, value=0, bound=0, proven=True))
-            model.add(expr == 0)
-            continue
+        if best.solver:
+            lower = _bound(name, floors, instance, best.solver)
+            if best.solver.value(expr) == lower:
+                best.stages.append(
+                    ObjectiveResult(metric=name, value=lower, bound=lower, proven=True)
+                )
+                model.add(expr == lower)
+                continue
         if isinstance(expr, int):
             best.stages.append(ObjectiveResult(metric=name, value=expr, bound=expr, proven=True))
             continue
@@ -119,8 +133,13 @@ def optimize(instance: PlanningModel, stop: float) -> Search:
         if status == cp_model.UNKNOWN:
             best.unfinished_bound = max(0, solver.best_objective_bound)
             break
-        value = solver.value(expr)
-        best.solver = solver
+        # A new search can time out with a worse solution than the previous
+        # stage. Preserve the best complete vector even when a hint is ignored.
+        if best.solver is None or tuple(solver.value(x) for _, x in metrics[i:]) <= tuple(
+            best.solver.value(x) for _, x in metrics[i:]
+        ):
+            best.solver = solver
+        value = best.solver.value(expr)
         best.status = "feasible"
         best.stages.append(
             ObjectiveResult(
@@ -136,7 +155,7 @@ def optimize(instance: PlanningModel, stop: float) -> Search:
         model.clear_hints()
         for variables in instance.placements.values():
             for x in variables.values():
-                model.add_hint(x, solver.value(x))
+                model.add_hint(x, best.solver.value(x))
     else:
         best.status = "optimal"
     if best.solver:
