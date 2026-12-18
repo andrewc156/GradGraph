@@ -54,7 +54,7 @@ Each linked record includes the original URLs, dates and SHA-256 hashes. The tab
 
 | Edition | Same hours | Different hours | No listing | Unchecked | Retrieved | Revision |
 |---|---:|---:|---:|---:|---|---|
-| [2016-2017](../data/sources/semester_credits/2016-2017.json) | 50 | 0 | 1 | 63 | 2026-12-18 | `975c80df47861e0f` |
+| [2016-2017](../data/sources/semester_credits/2016-2017.json) | 113 | 0 | 1 | 0 | 2026-12-18 | `683d3aa4f6349799` |
 | [2017-2018](../data/sources/semester_credits/2017-2018.json) | 35 | 0 | 0 | 79 | 2026-12-18 | `f0c48a3d379fe993` |
 | [2018-2019](../data/sources/semester_credits/2018-2019.json) | 41 | 0 | 1 | 77 | 2026-12-18 | `06db53c3bdfd50d2` |
 | [2019-2020](../data/sources/semester_credits/2019-2020.json) | 42 | 0 | 0 | 76 | 2026-12-18 | `4b78bd1f2f7959e7` |
@@ -63,7 +63,7 @@ Each linked record includes the original URLs, dates and SHA-256 hashes. The tab
 | [2022-2023](../data/sources/semester_credits/2022-2023.json) | 47 | 0 | 0 | 65 | 2026-12-18 | `01ba2c6c02786768` |
 | [2023-2024](../data/sources/semester_credits/2023-2024.json) | 47 | 0 | 0 | 66 | 2026-12-18 | `a3eb5668c53ceb4f` |
 | [2024-2025](../data/sources/semester_credits/2024-2025.json) | 47 | 0 | 0 | 79 | 2026-12-18 | `f36335be44bf97aa` |
-| [2025-2026](../data/sources/semester_credits/2025-2026.json) | 47 | 0 | 0 | 97 | 2026-12-18 | `c374e6d49a71c91c` |
+| [2025-2026](../data/sources/semester_credits/2025-2026.json) | 49 | 0 | 0 | 95 | 2026-12-18 | `329b1c48d6d9eb95` |
 | [2026-2027](../data/sources/semester_credits/2026-2027.json) | 57 | 0 | 0 | 101 | 2026-12-18 | `038eb54043791db2` |
 
 - [CS 4472, Fall 2016](https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201608&crse_numb_in=4472&subj_code_in=CS) · No semester entry was displayed. The degree option is unchanged.

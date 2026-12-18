@@ -1,6 +1,40 @@
 {
   "edition": "2025-2026",
   "entries": {
+    "AMST 1102": {
+      "source_id": "owl.202508.AMST1102.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202508&crse_numb_in=1102&subj_code_in=AMST",
+      "edition": "2025-2026",
+      "locator": "Owl Express · AMST 1102 · Fall 2025 credit hours",
+      "retrieved_at": "2026-12-18T11:47:16.503041+00:00",
+      "content_hash": "281b8bd1363b6a056a973a3af1500701a16b8e78ffdd69c1d7e7525b49c41a56",
+      "effective_from": "Fall 2025",
+      "effective_until": "Fall 2025",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "American Identities",
+      "hours": [
+        3
+      ]
+    },
+    "ANTH 1102": {
+      "source_id": "owl.202508.ANTH1102.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202508&crse_numb_in=1102&subj_code_in=ANTH",
+      "edition": "2025-2026",
+      "locator": "Owl Express · ANTH 1102 · Fall 2025 credit hours",
+      "retrieved_at": "2026-12-18T11:47:39.585824+00:00",
+      "content_hash": "7da9bbde64cc9d48ea33c822b3e5c9fabb421a69177f3280277d9163d592cad1",
+      "effective_from": "Fall 2025",
+      "effective_until": "Fall 2025",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Introduction to Anthropology",
+      "hours": [
+        3
+      ]
+    },
     "CS 3305": {
       "source_id": "owl.202508.CS3305.hours",
       "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202508&crse_numb_in=3305&subj_code_in=CS",
