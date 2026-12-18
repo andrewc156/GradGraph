@@ -1,6 +1,36 @@
 {
   "edition": "2016-2017",
   "entries": {
+    "ACCT 3398": {
+      "title": "Internship",
+      "hours": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "source": {
+        "source_id": "course.ACCT3398.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=48172",
+        "edition": "2016-2017",
+        "locator": "ACCT 3398 / course description",
+        "retrieved_at": "2026-12-18T21:21:12.059146+00:00",
+        "content_hash": "1fe3f0d5ed2691333715c853c56022a57fb5fd4f1d45a3369aff025b8d8bcdee",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": true,
+      "non_stem": false,
+      "repeat_condition": null
+    },
     "AMST 3740": {
       "title": "American Popular Culture",
       "hours": [
@@ -13,6 +43,50 @@
         "locator": "AMST 3740 / course description",
         "retrieved_at": "2026-12-18T10:54:43.722036+00:00",
         "content_hash": "f9704c12bdb9d1b095ff6f43c2685e01ca14204485fad27ef18c10cb2fcd600f",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": false,
+      "non_stem": false,
+      "repeat_condition": "Document entirely different content from the previous offering"
+    },
+    "AMST 3750": {
+      "title": "Place in American Culture",
+      "hours": [
+        3
+      ],
+      "source": {
+        "source_id": "course.AMST3750.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=48187",
+        "edition": "2016-2017",
+        "locator": "AMST 3750 / course description",
+        "retrieved_at": "2026-12-18T12:48:49.725509+00:00",
+        "content_hash": "e908eaab8d0c720037b759b1f6dc3644491a4851836734c6a285fa3bfaeade09",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": false,
+      "non_stem": false,
+      "repeat_condition": "Document entirely different content from the previous offering"
+    },
+    "AMST 4490": {
+      "title": "Special Topics in American Studies",
+      "hours": [
+        3
+      ],
+      "source": {
+        "source_id": "course.AMST4490.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=48191",
+        "edition": "2016-2017",
+        "locator": "AMST 4490 / course description",
+        "retrieved_at": "2026-12-18T12:50:52.445747+00:00",
+        "content_hash": "14ba28efe3e7fddc5063d9da8a350973edb47edf3df4a81c256216d597c5dbfa",
         "effective_from": "Fall 2016",
         "effective_until": "Summer 2017",
         "review_state": "checked",
@@ -67,6 +141,28 @@
       "non_stem": false,
       "repeat_condition": null
     },
+    "CM 1000": {
+      "title": "Orientation to Construction and Development",
+      "hours": [
+        2
+      ],
+      "source": {
+        "source_id": "course.CM1000.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=50396",
+        "edition": "2016-2017",
+        "locator": "CM 1000 / course description",
+        "retrieved_at": "2026-12-18T12:57:02.165026+00:00",
+        "content_hash": "0450e942836160c946ccc110f7c8e39d9a5362f8d3922ed58d24245746766297",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": false,
+      "non_stem": false,
+      "repeat_condition": null
+    },
     "IT 4400": {
       "title": "Directed Studies",
       "hours": [
@@ -81,6 +177,57 @@
         "locator": "IT 4400 / course description",
         "retrieved_at": "2026-12-18T11:11:05.657212+00:00",
         "content_hash": "20878b28c4d8d14e01855d48e5bf1007636adb8da361c6b80fec1d93c0ef76d0",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": false,
+      "non_stem": false,
+      "repeat_condition": null
+    },
+    "MTRE 4400": {
+      "title": "Directed Research - Mechatronics",
+      "hours": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "source_id": "course.MTRE4400.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=50885",
+        "edition": "2016-2017",
+        "locator": "MTRE 4400 / course description",
+        "retrieved_at": "2026-12-18T21:08:46.005836+00:00",
+        "content_hash": "02d62bfc149b92ce2c916520ca4821bc673059f5dd2ba10e9a1f2f4672b90c7d",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": false,
+      "non_stem": false,
+      "repeat_condition": null
+    },
+    "PSYC 4400": {
+      "title": "Directed Study in Psychology",
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source": {
+        "source_id": "course.PSYC4400.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=49514",
+        "edition": "2016-2017",
+        "locator": "PSYC 4400 / course description",
+        "retrieved_at": "2026-12-18T21:10:49.934666+00:00",
+        "content_hash": "6363e6bc4cb73279ae02d334a676d61ed71a997c138ed5d0b23ae7a480e1535c",
         "effective_from": "Fall 2016",
         "effective_until": "Summer 2017",
         "review_state": "checked",
@@ -114,5 +261,5 @@
       "repeat_condition": null
     }
   },
-  "digest": "569a800db9b9d31efcb62e55a396dac147f11be8ebebe182480892bd55de55c1"
+  "digest": "f1da4c7b20dd8e8057fc8f4a6b07e3c78233789bfb49e1a43c7a73af88ab7132"
 }

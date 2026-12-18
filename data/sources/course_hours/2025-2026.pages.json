@@ -23,6 +23,28 @@
       "non_stem": false,
       "repeat_condition": "Document entirely different content from the previous offering"
     },
+    "AMST 4490": {
+      "title": "Special Topics in American Studies",
+      "hours": [
+        3
+      ],
+      "source": {
+        "source_id": "course.AMST4490.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=79&coid=125813",
+        "edition": "2025-2026",
+        "locator": "AMST 4490 / course description",
+        "retrieved_at": "2026-12-18T12:52:55.232789+00:00",
+        "content_hash": "da8da9b3e68321be34dc4da54bacbb29836df1f7bb1e5125114b87387acb99a9",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": false,
+      "non_stem": false,
+      "repeat_condition": "Document entirely different content from the previous offering"
+    },
     "ARCH 1000": {
       "title": "Introduction to Architecture",
       "hours": [
@@ -67,6 +89,50 @@
       "non_stem": false,
       "repeat_condition": null
     },
+    "CM 1000": {
+      "title": "Orientation to Construction and Development",
+      "hours": [
+        2
+      ],
+      "source": {
+        "source_id": "course.CM1000.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=79&coid=127992",
+        "edition": "2025-2026",
+        "locator": "CM 1000 / course description",
+        "retrieved_at": "2026-12-18T12:54:57.933142+00:00",
+        "content_hash": "144c841ce4cf6f5ba58ed28e971afc92603cc5910f7eae3ee9461ec11fe9d4eb",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": false,
+      "non_stem": false,
+      "repeat_condition": null
+    },
+    "CPE 3000": {
+      "title": "Computer Organization and Interfacing",
+      "hours": [
+        4
+      ],
+      "source": {
+        "source_id": "course.CPE3000.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=79&coid=128665",
+        "edition": "2025-2026",
+        "locator": "CPE 3000 / course description",
+        "retrieved_at": "2026-12-18T21:12:55.164569+00:00",
+        "content_hash": "798d84d9601cbdc46487abea990b06e1f205606fae57506a52c708b0febb4cb2",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": false,
+      "non_stem": false,
+      "repeat_condition": null
+    },
     "CS 4400": {
       "title": "Directed Studies",
       "hours": [
@@ -91,6 +157,77 @@
       "non_stem": false,
       "repeat_condition": null
     },
+    "ENGR 3398": {
+      "title": "Experiential Engineering Internship",
+      "hours": [
+        0
+      ],
+      "source": {
+        "source_id": "course.ENGR3398.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=79&coid=128921",
+        "edition": "2025-2026",
+        "locator": "ENGR 3398 / course description",
+        "retrieved_at": "2026-12-18T21:17:04.113389+00:00",
+        "content_hash": "e8eb1e0fa71f7a2ab39bdefbb5789b7d79baaf4cdd63cb0dd123ce8cbfc0b997",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": false,
+      "non_stem": false,
+      "repeat_condition": null
+    },
+    "ENVS 2202": {
+      "title": "Environmental Science",
+      "hours": [
+        3
+      ],
+      "source": {
+        "source_id": "course.ENVS2202.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=79&coid=129274",
+        "edition": "2025-2026",
+        "locator": "ENVS 2202 / course description",
+        "retrieved_at": "2026-12-18T21:14:58.962432+00:00",
+        "content_hash": "90dc14c05ee98295d072cd16350d927eabe534b62ca91205de58605b36f896ed",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": false,
+      "non_stem": true,
+      "repeat_condition": null
+    },
+    "ISA 3398": {
+      "title": "Internships in Information Security and Assurance",
+      "hours": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "source_id": "course.ISA3398.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=79&coid=126667",
+        "edition": "2025-2026",
+        "locator": "ISA 3398 / course description",
+        "retrieved_at": "2026-12-18T21:19:08.221898+00:00",
+        "content_hash": "44261ff0f079ec2250d6e62e16a3b1e67893a41c4ddb083e2d0751344a73cffd",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": true,
+      "non_stem": false,
+      "repeat_condition": null
+    },
     "IT 4400": {
       "title": "Directed Studies",
       "hours": [
@@ -105,6 +242,57 @@
         "locator": "IT 4400 / course description",
         "retrieved_at": "2026-12-18T11:13:08.228957+00:00",
         "content_hash": "731a4c07e609be1b93c81bec865c6cf2f1223c16213a5a02ab6fab626b271e75",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": false,
+      "non_stem": false,
+      "repeat_condition": null
+    },
+    "MTRE 4400": {
+      "title": "Directed Research - Mechatronics",
+      "hours": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": {
+        "source_id": "course.MTRE4400.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=79&coid=128459",
+        "edition": "2025-2026",
+        "locator": "MTRE 4400 / course description",
+        "retrieved_at": "2026-12-18T12:59:04.813826+00:00",
+        "content_hash": "dfcfaeb1b44a71fdeb158bd2bd1d26da229e31101ef08d65e7f295a6d7c03fe8",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": false,
+      "non_stem": false,
+      "repeat_condition": null
+    },
+    "PSYC 4400": {
+      "title": "Directed Study in Psychology",
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source": {
+        "source_id": "course.PSYC4400.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=79&coid=127130",
+        "edition": "2025-2026",
+        "locator": "PSYC 4400 / course description",
+        "retrieved_at": "2026-12-18T13:14:46.486792+00:00",
+        "content_hash": "b20409e34f966d2d0cbbdc94b26f4fd8ccd71905e88bf261bd3ffadc492c6829",
         "effective_from": "Fall 2025",
         "effective_until": "Summer 2026",
         "review_state": "checked",
@@ -138,5 +326,5 @@
       "repeat_condition": null
     }
   },
-  "digest": "260a373130e0404682b7ba94fec9cfd0428ce213eae9fe693370509a51e22887"
+  "digest": "c67aa0b0f0edf9af409d6c4e83825d7314ec4e8dc9e19af717c0f6728ad5b200"
 }

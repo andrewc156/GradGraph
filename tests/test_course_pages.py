@@ -172,15 +172,24 @@ def test_directed_course_restrictions_are_specific_to_the_attempt_year(tmp_path,
     assert not stem_exclusion(CODE, row.term)
 
 
-@pytest.mark.parametrize("first", [2016, 2025])
-def test_documented_topics_follow_the_term_even_for_a_different_degree(first):
+@pytest.mark.parametrize(
+    "first,course",
+    [
+        (2016, "AMST 3740"),
+        (2016, "AMST 3750"),
+        (2016, "AMST 4490"),
+        (2025, "AMST 3740"),
+        (2025, "AMST 4490"),
+    ],
+)
+def test_documented_topics_follow_the_term_even_for_a_different_degree(first, course):
     year = f"{first}-{first + 1}"
     pages = load_pages(year)
     verify_grants(pages)
     a = Attempt(
         id="one",
         term=f"Fall {first}",
-        course=CODE,
+        course=course,
         credits=3,
         grade="C",
         repeatable=True,
@@ -197,7 +206,7 @@ def test_documented_topics_follow_the_term_even_for_a_different_degree(first):
     source = credit_citation(a, catalog(CURRENT))
     assert (
         source.edition == year
-        and source.url == pages.entries[CODE].source.url
+        and source.url == pages.entries[course].source.url
         and source.hours == [3]
     )
     assert "Published hours are 3" in credit_issue(
@@ -274,3 +283,55 @@ def test_staging_a_page_cannot_authorize_a_repeat_or_replace_an_existing_review(
     with pytest.raises(SystemExit):
         main()
     assert load_pages(YEAR, tmp_path) == book
+
+
+@pytest.mark.parametrize("year", [2016, 2025])
+def test_directed_research_and_directed_study_use_different_published_titles(year):
+    term = f"Summer {year + 1}"
+    psychology = Attempt(id="directed", course="PSYC 4400", credits=3, term=term, grade="A")
+    research = Attempt(id="research", course="MTRE 4400", credits=6, term=term, grade="B")
+    assert directed_study(psychology) and not directed_study(research)
+    source = catalog(CURRENT)
+    assert credit_citation(psychology, source).hours == [1, 2, 3]
+    assert credit_citation(research, source).hours == [1, 2, 3, 4, 5, 6]
+    assert psychology.course not in REPEATS[f"{year}-{year + 1}"]
+    with pytest.raises(ValidationError):
+        Attempt.model_validate(
+            psychology.model_dump()
+            | {"repeatable": True, "topic": "One", "evidence": "Verified topic"}
+        )
+
+
+@pytest.mark.parametrize(
+    "term,code,restriction",
+    [
+        ("Summer 2017", "ACCT 3398", "BBA"),
+        ("Summer 2026", "ISA 3398", "BBA"),
+        ("Fall 2025", "ENVS 2202", "STEM"),
+    ],
+)
+def test_non_degree_restrictions_link_back_to_the_individual_course(term, code, restriction):
+    row = Attempt(id="posted", course=code, credits=3, term=term, grade="A")
+    result = audit(AuditRequest(attempts=[row]))
+    assert result.posted.validated and result.posted.earned == 3
+    assert result.posted.applied == 0 and restriction in result.posted.unused[0].reason
+    citation = result.credit_sources[row.id]
+    url = citation.business_url if restriction == "BBA" else citation.non_stem_url
+    assert url == citation.url and "preview_course_nopop.php" in url
+
+
+def test_page_for_a_noncredit_internship_cannot_grant_billable_hours():
+    for hours in (0, 3, 12):
+        row = Attempt(id="audit", course="ENGR 3398", term="Spring 2026", credits=hours, grade="A")
+        assert row.shows_enrollment and not row.gpa_bearing and not row.earned
+        assert credit_citation(row, catalog(CURRENT)).hours == [0]
+        result = audit(AuditRequest(attempts=[row]))
+        assert result.posted.earned == result.posted.applied == 0
+
+
+def test_separate_engineering_entry_confirms_four_hours_for_a_programming_alternative():
+    entry = Attempt(id="hardware", course="CPE 3000", credits=4, term="Fall 2025", grade="B")
+    source = credit_citation(entry, catalog(CURRENT))
+    assert source.edition == "2025-2026" and source.hours == [4]
+    assert source.url == load_pages(YEAR).entries["CPE 3000"].source.url
+    assert not credit_issue(entry, catalog(CURRENT))

@@ -7,6 +7,22 @@
       "source_id": "course.AMST3740.2016-2017",
       "locator": "AMST 3740 / Repeat credit",
       "condition": "Document entirely different content from the previous offering"
+    },
+    "AMST 3750": {
+      "hours": [
+        3
+      ],
+      "source_id": "course.AMST3750.2016-2017",
+      "locator": "AMST 3750 / Repeat credit",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "AMST 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "course.AMST4490.2016-2017",
+      "locator": "AMST 4490 / Repeat credit",
+      "condition": "Document entirely different content from the previous offering"
     }
   },
   "2017-2018": {
@@ -1544,6 +1560,14 @@
       ],
       "source_id": "course.AMST3740.2025-2026",
       "locator": "AMST 3740 / Repeat credit",
+      "condition": "Document entirely different content from the previous offering"
+    },
+    "AMST 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "course.AMST4490.2025-2026",
+      "locator": "AMST 4490 / Repeat credit",
       "condition": "Document entirely different content from the previous offering"
     }
   },

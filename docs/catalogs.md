@@ -190,7 +190,7 @@ Revision [919c4d092dd492d2](../data/sources/editions/2016-2017.json). Options in
 
 Course descriptions checked for 114 of 114 named courses. [Dated entries and page numbers](../data/sources/editions/2016-2017.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
-The [additional course pages](../data/sources/course_hours/2016-2017.pages.json) cover 5 entries outside the degree lists. These include 1 directed studies, 0 BBA restrictions, 0 STEM exclusions, 0 zero-hour options and 1 conditional repeat rules. Confirm unlisted credit with KSU.
+The [additional course pages](../data/sources/course_hours/2016-2017.pages.json) cover 11 entries outside the degree lists. These include 2 directed studies, 1 BBA restrictions, 0 STEM exclusions, 0 zero-hour options and 3 conditional repeat rules. Confirm unlisted credit with KSU.
 
 - [Computer Science B.S. / program requirements through program total](https://catalog.kennesaw.edu/preview_program.php?catoid=29&poid=3354&returnto=2354) · 2026-12-17 · checked. The program lists CS 1301, 1302, 3304, 3501 and 4305. The revised curriculum sheet uses newer codes. Ask CCSE to document any substitution and its scope before applying it.
 - [General education / Areas A–E](https://catalog.kennesaw.edu/preview_program.php?catoid=29&poid=3434) · 2026-12-17 · checked. 42 applied core hours. Science and math choices are restricted by the program and science-major instructions.
@@ -426,7 +426,7 @@ Revision [52e6eed25484bea1](../data/sources/editions/2025-2026.json). Options in
 
 Course descriptions checked for 144 of 144 named courses. [Dated entries and page numbers](../data/sources/editions/2025-2026.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
-The [additional course pages](../data/sources/course_hours/2025-2026.pages.json) cover 6 entries outside the degree lists. These include 2 directed studies, 0 BBA restrictions, 0 STEM exclusions, 0 zero-hour options and 1 conditional repeat rules. Confirm unlisted credit with KSU.
+The [additional course pages](../data/sources/course_hours/2025-2026.pages.json) cover 14 entries outside the degree lists. These include 3 directed studies, 1 BBA restrictions, 1 STEM exclusions, 1 zero-hour options and 2 conditional repeat rules. Confirm unlisted credit with KSU.
 
 - [Computer Science, B.S. / Admission, progression and program course requirements](https://catalog.kennesaw.edu/preview_program.php?catoid=79&poid=10777&returnto=8280) · 2026-12-17 · checked. The published field and progression rules require B grades in both programming lectures and labs. Confirm any documented exception with advising.
 - [General Education Core IMPACTS / I, M, P, A, C, T and S](https://catalog.kennesaw.edu/content.php?catoid=79&navoid=8105) · 2026-12-17 · checked. 42 hours across seven areas. A course can apply only once.
