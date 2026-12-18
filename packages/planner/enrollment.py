@@ -319,6 +319,8 @@ def prerequisite_routes(
 
 def _credit_basis(row: Attempt, substituted: bool) -> tuple[bool, str | None]:
     """Return eligibility and the edition used if the instruction term lacks an entry."""
+    if row.noncredit:
+        return False, None
     amounts = published_hours(row)
     if amounts is not None:
         return row.credits in amounts, None

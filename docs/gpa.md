@@ -18,6 +18,12 @@ A Learning Support course counts toward your scheduled load. Its grade and hours
 
 Under [graduation §5.1](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9273), 30 earned, non-excluded hours of KSU coursework select the institutional GPA check. Below 30, the university checks cumulative GPA. The program can also require its own cumulative minimum. Residence and total credits are separate checks. Confirm the recorded credit values before relying on a borderline result.
 
+## Record a zero-hour course
+
+Use **0** for a published zero-hour option or an audited V with no hours. An empty cell stays in review. A zero-hour enrollment can document a return to KSU. It contributes no GPA points, earned hours or residence, and leaves earlier credit-bearing grades in place. If a course only carries zero hours, GradGraph keeps a conflicting reported amount visible and flags it for correction.
+
+For example, [ENGR 3398](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=988) uses audit hours and has no academic credit. [IS 3397](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=1184) allows zero or three credits. Use the amount on your transcript. A future noncredit commitment needs separate verification of enrollment and workload. The solver reports incomplete coverage for that case.
+
 ## Check possible K credit
 
 Audit and Plan show [possible K awards](../tests/test_k_credit.py) from posted coursework. Expand a question to see the course, the missing prerequisite and the policy. No question changes the credit totals, GPA, residence or registration checks. If KSU has posted an award, enter it as a separate attempt with grade K. Record which grade minimum it satisfies only when confirmed.

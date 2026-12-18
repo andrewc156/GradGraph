@@ -7,7 +7,7 @@ from time import perf_counter
 from .audit import ledger_view, recognized
 from .domain import domain
 from .enrollment import FIRST_TERM, PAST_REGISTRATION, enrollment_check, section_approval
-from .external import TRANSFER_NOTE, external_issues, transfer_evidence, transfer_offering
+from .external import TRANSFER_NOTE, commitment_issues, transfer_evidence, transfer_offering
 from .k_credit import k_credit_questions
 from .model import PlanningModel
 from .optimize import Search, conflict_set, optimize
@@ -427,7 +427,7 @@ def _withheld(req, problems):
 def solve_plan(request: PlanRequest, *, repairs: bool = True) -> PlanResult:
     start = perf_counter()
     stop = start + request.settings.time_limit
-    conflicts = external_issues(request.record.attempts, request.settings)
+    conflicts = commitment_issues(request.record.attempts, request.settings)
     if term_number(request.settings.start) < term_number(FIRST_TERM):
         conflicts.append(PAST_REGISTRATION)
     if conflicts:

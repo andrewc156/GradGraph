@@ -1,4 +1,5 @@
 import { z } from "zod";
+import zeroHours from "../../../data/zero_hours.json";
 import repeatRules from "../../../data/sources/repeatability.json";
 import { academicYear, termSchema } from "./timeline";
 import type { Schema } from "./profile";
@@ -13,6 +14,17 @@ export function repeatPolicy(course: string, term: string) {
   return value.success
     ? repeats[academicYear(value.data)]?.[course]
     : undefined;
+}
+
+const zeroOptions: Record<string, Record<string, string>> = zeroHours.editions;
+
+export function zeroOption(course: string, term: string) {
+  const parsed = termSchema.safeParse(term);
+  if (!parsed.success) return;
+  const year = academicYear(parsed.data);
+  const edition =
+    year > zeroHours.active && !zeroOptions[year] ? zeroHours.active : year;
+  return zeroOptions[edition]?.[course];
 }
 
 export type Courses = Record<
@@ -37,8 +49,7 @@ export function recordCourses(
   const source = directory.manifest.source;
   for (const [code, entry] of Object.entries(directory.entries)) {
     if (code in named) continue;
-    const amounts = entry.hours.filter((h) => h > 0);
-    if (!amounts.length) continue;
+    const amounts = entry.hours;
     courses[code] = {
       code,
       title: entry.title,
@@ -132,7 +143,7 @@ export const attemptSchema = z
           ),
       ),
     term: termSchema,
-    credits: z.int().min(1).max(18),
+    credits: z.int().min(0).max(18),
     grade: grades.nullable().default(null),
     origin: origins.default("KSU"),
     status: statuses.default("completed"),
@@ -151,6 +162,15 @@ export const attemptSchema = z
     }
     if (row.status === "completed" && !row.grade)
       issue("grade", "Choose a grade for a completed course.");
+    if (
+      row.credits === 0 &&
+      row.grade !== "V" &&
+      !zeroOption(row.course, row.term)
+    )
+      issue(
+        "credits",
+        "Zero hours need a matching catalog option or an audited grade V.",
+      );
     if (transferElective(row.course)) {
       if (row.origin !== "exam" && row.origin !== "transfer")
         issue("origin", "Choose Transfer or Exam for this elective posting.");

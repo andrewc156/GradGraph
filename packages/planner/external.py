@@ -15,11 +15,19 @@ TRANSFER_NOTE = (
 )
 
 
-def external_issues(rows: list[Attempt], prefs: PlanSettings) -> list[str]:
-    """A section file describes KSU seats only. It cannot resolve outside study."""
+def commitment_issues(rows: list[Attempt], prefs: PlanSettings) -> list[str]:
+    """Identify work outside the credit-bearing KSU schedule model."""
     issues = []
     for row in rows:
-        if row.resident or row.status == "completed":
+        if row.status == "completed":
+            continue
+        if row.noncredit:
+            issues.append(
+                f"{row.course} has zero academic credit. Verify its enrollment and workload with KSU. "
+                "Only posted noncredit entries can be included in a course plan."
+            )
+            continue
+        if row.resident:
             continue
         name = f"{row.course} ({row.origin}, {row.term})"
         if row.origin != "transfer":

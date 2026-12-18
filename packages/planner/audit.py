@@ -251,7 +251,7 @@ def ledger_view(req, progress, state, rows, gpa, review) -> AuditView:
         status=state,
         complete=total == 120 and all(p.state in ("met", "waived") for p in progress),
         validated=False,
-        attempted=sum(a.credits for a in posted if a.grade != "V"),
+        attempted=sum(a.credits for a in posted if a.grade != "V" and not a.noncredit),
         earned=gpa.earned_hours,
         in_progress=sum(a.credits for a in req.attempts if a.status == "in_progress"),
         applied=total,

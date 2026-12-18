@@ -10,7 +10,7 @@ from .alternatives import PlanDelta, plan_delta
 from .catalog import catalog
 from .domain import registration
 from .enrollment import PAIRS, Evidence, enrollment_check, meets_grade, permitted, section_obstacle
-from .external import external_issues, transfer_evidence, transfer_offering
+from .external import commitment_issues, transfer_evidence, transfer_offering
 from .outcome import PlanResult, Status
 from .planning_data import attempts_so_far, offering, projected_record
 from .records import CourseCode, Model, Term, term_number
@@ -274,7 +274,7 @@ def _assessment(
     )
     if outside:
         report.term = term
-        report.issues = external_issues([outside], prefs)
+        report.issues = commitment_issues([outside], prefs)
         if outside.origin == "transfer":
             report.enrollment = transfer_evidence(outside)
             report.offering = transfer_offering()

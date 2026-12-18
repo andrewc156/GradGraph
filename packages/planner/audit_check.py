@@ -203,6 +203,7 @@ def check_audit(request: AuditRequest, payload: dict) -> list[str]:
         for a in request.attempts
         if a.status == "completed"
         and a.grade != "V"
+        and not a.noncredit
         and term_number(a.term) <= term_number(request.as_of)
     ):
         errors.append("Attempt total mismatch")

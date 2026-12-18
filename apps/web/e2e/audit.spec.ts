@@ -213,6 +213,45 @@ test("possible K credit changes the audit only after KSU posts it", async ({
   await expect(page.locator(".facts")).toContainText("0Resident");
 });
 
+test("record zero academic hours without turning omitted CSV amounts into zero", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New plan" }).click();
+  await page.getByRole("button", { name: "Paste or import CSV" }).click();
+  await page
+    .locator("textarea")
+    .fill(
+      [
+        "course,term,credits,grade,origin,status,topic",
+        "ENGR3398,Fall 2026,,V,KSU,completed,",
+        "IS3397,Fall 2026,0,S,KSU,completed,",
+        "BUSA3150,Fall 2026,3,A,KSU,completed,",
+      ].join("\n"),
+    );
+  await page.getByRole("button", { name: "Review courses" }).click();
+  await expect(page.getByText(/Keep audit or billing hours/)).toBeVisible();
+  await expect(page.getByText(/Enter whole credits/)).toBeVisible();
+  const apply = page.getByRole("button", { name: "Apply import" });
+  await expect(apply).toBeDisabled();
+  await page.getByLabel("Credits", { exact: true }).fill("0");
+  await apply.click();
+  await expect(page.getByText("0 / 120 applied")).toBeVisible();
+  await page.getByRole("button", { name: "Audit", exact: true }).click();
+  await expect(page.locator(".facts")).toContainText(
+    "0Attempted0Earned0In progress0Resident",
+  );
+  await expect(
+    page
+      .locator(".note")
+      .filter({ hasText: "BUSA 3150 in Fall 2026 has zero academic credit" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "GPA", exact: true }).click();
+  await expect(
+    page.locator('.gpa-card[data-scenario="Posted"]'),
+  ).not.toContainText("4.00");
+});
+
 test("preview before apply, remove and undo", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "New plan" }).click();

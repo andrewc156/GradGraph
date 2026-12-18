@@ -47,6 +47,7 @@ catalogs:
 
 rebuild:
 	uv run python -m scripts.catalogs
+	uv run python -m scripts.course_directory --write-zero
 	uv run python -m scripts.coverage_report
 	uv run python -m scripts.forecast
 	uv run python -m scripts.registration_report

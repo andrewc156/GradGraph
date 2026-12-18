@@ -5,6 +5,7 @@ import json
 import re
 from collections import defaultdict
 from collections.abc import Sequence
+from functools import cache, lru_cache
 from pathlib import Path
 from typing import Annotated, Literal, Self
 from unicodedata import normalize
@@ -100,6 +101,28 @@ class Model(BaseModel):
 Identifier = Annotated[str, Field(pattern=r"^[a-zA-Z0-9_.:-]{1,80}$")]
 
 
+class ZeroHours(Model):
+    active: str
+    editions: dict[str, dict[CourseCode, Literal["only", "optional"]]]
+
+
+@cache
+def zero_hours() -> ZeroHours:
+    return ZeroHours.model_validate_json(
+        (Path(__file__).resolve().parents[2] / "data/zero_hours.json").read_bytes()
+    )
+
+
+@lru_cache(maxsize=8192)
+def zero_option(course: str, term: Term) -> Literal["only", "optional"] | None:
+    rules = zero_hours()
+    start = academic_year(term)
+    year = f"{start}-{start + 1}"
+    if year > rules.active and year not in rules.editions:
+        year = rules.active
+    return rules.editions.get(year, {}).get(course)
+
+
 class RepeatEvidence(Model):
     hours: list[Annotated[int, Field(ge=1, le=18, strict=True)]] = Field(
         min_length=1, max_length=18
@@ -119,7 +142,7 @@ class Attempt(Model):
     id: Identifier
     course: CourseCode
     term: Term
-    credits: int = Field(ge=1, le=18, strict=True)
+    credits: int = Field(ge=0, le=18, strict=True)
     grade: Grade | None = None
     origin: Literal["KSU", "transfer", "exam", "other"] = "KSU"
     status: Literal["completed", "in_progress", "planned"] = "completed"
@@ -142,6 +165,8 @@ class Attempt(Model):
     def consistency(self) -> Self:
         if self.status == "completed" and self.grade is None:
             raise ValueError("Completed attempts need a grade")
+        if self.credits == 0 and self.grade != "V" and not zero_option(self.course, self.term):
+            raise ValueError("Zero hours need a matching catalog option or an audited grade V")
         if transfer_elective(self.course):
             if self.origin not in {"exam", "transfer"}:
                 raise ValueError("Use transfer or exam for an elective posting")
@@ -185,8 +210,17 @@ class Attempt(Model):
         return self.course in LEARNING_SUPPORT
 
     @property
+    def noncredit(self) -> bool:
+        return self.credits == 0 or zero_option(self.course, self.term) == "only"
+
+    @property
     def gpa_bearing(self) -> bool:
-        return self.resident and not self.learning_support and self.grade in POINTS
+        return (
+            self.resident
+            and not self.learning_support
+            and self.grade in POINTS
+            and not self.noncredit
+        )
 
     @property
     def shows_enrollment(self) -> bool:
@@ -195,7 +229,12 @@ class Attempt(Model):
 
     @property
     def instruction(self) -> bool:
-        return self.resident and self.grade not in NON_INSTRUCTION and not self.renewal
+        return (
+            self.resident
+            and self.grade not in NON_INSTRUCTION
+            and not self.renewal
+            and not self.noncredit
+        )
 
     @property
     def grade_strength(self) -> int:
@@ -254,6 +293,7 @@ class Attempt(Model):
             self.status == "completed"
             and self.recognized
             and not self.learning_support
+            and not self.noncredit
             and (
                 not transfer_elective(self.course) or bool(self.credit_confirmed and self.evidence)
             )

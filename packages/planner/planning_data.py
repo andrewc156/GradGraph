@@ -27,6 +27,7 @@ from .records import (
     Term,
     term_number,
     validate_identities,
+    zero_hours,
 )
 from .scenario import PlanRequest
 from .schedule import Availability
@@ -36,6 +37,7 @@ from .schedule import Availability
 def planner_revision() -> str:
     """Distinguish model and replay changes on the same OR-Tools release."""
     digest = hashlib.sha256()
+    digest.update(zero_hours().model_dump_json().encode())
     for path in sorted(Path(__file__).parent.glob("*.py")):
         digest.update(path.name.encode() + b"\0")
         digest.update(path.read_text(encoding="utf-8").encode() + b"\0")

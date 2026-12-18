@@ -16,6 +16,7 @@ import {
   nonletterPass,
   learningSupport,
   transferElective,
+  zeroOption,
   grades,
   normalizeCode,
   printedHours,
@@ -194,6 +195,7 @@ function Fields({ row, courses, errors, update }: FieldsProps) {
       : undefined;
   const suggestions = matches(row.course, courses);
   const elective = transferElective(code);
+  const zero = zeroOption(code, row.term);
   const outside =
     !courses[code] && attemptSchema.shape.course.safeParse(code).success;
   function choose(course: string) {
@@ -284,6 +286,17 @@ function Fields({ row, courses, errors, update }: FieldsProps) {
         {select("status", statuses.options)}
       </div>
       {courses[code] && <CatalogEntry course={courses[code]} />}
+      {zero === "only" ? (
+        <small>
+          This course carries zero academic credit. Keep audit or billing hours
+          out of Credits. The entry adds no degree, residence or GPA hours.
+        </small>
+      ) : zero === "optional" ? (
+        <small>
+          Enter the posted amount, including 0 if you enrolled without credit.
+          Zero hours leave earlier grades in place.
+        </small>
+      ) : null}
       {learningSupport.has(code) && (
         <small>
           Learning Support counts toward your workload and contributes zero

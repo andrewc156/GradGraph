@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { draft, importRows, readCSV, review, template } from "./recordImport";
-import { attemptSchema } from "./recordTypes";
+import { attemptSchema, zeroOption } from "./recordTypes";
 
 const courses = {
   "CSE 1321": { code: "CSE 1321", title: "Programming I", credits: 3 },
@@ -311,6 +311,40 @@ test("paste requests the actual amount for variable hours and other instruction 
     "csv",
   );
   expect(review(old, outsideDegree).attempt?.credits).toBe(3);
+});
+
+test.each(["", "??", "0.1", "-1", "1e2", "3x"])(
+  "a missing or malformed amount %s cannot become an explicit zero",
+  (credits) => {
+    const [item] = importRows(
+      template + "ENGR 3398,Fall 2026," + credits + ",V,KSU,completed,",
+      courses,
+      "csv",
+    );
+    const check = review({ ...item, unmatched: true }, courses);
+    expect(check.errors.credits).toBeTruthy();
+    expect(check.attempt).toBeUndefined();
+  },
+);
+
+test("allow a posted zero for documented options in their own year and for audits", () => {
+  expect(zeroOption("ENGR 3398", "Summer 2019")).toBeUndefined();
+  expect(zeroOption("ENGR 3398", "Fall 2019")).toBe("only");
+  expect(zeroOption("BUSA 3150", "Spring 2031")).toBe("only");
+  expect(zeroOption("IS 3397", "Fall 2026")).toBe("optional");
+  expect(zeroOption("BUSA 3150", "Fall 2016")).toBeUndefined();
+  const base = {
+    id: "a",
+    credits: 0,
+    grade: "A",
+    course: "MATH 1113",
+    term: "Fall 2026",
+  };
+  expect(attemptSchema.safeParse(base).success).toBe(false);
+  expect(attemptSchema.safeParse({ ...base, grade: "V" }).success).toBe(true);
+  expect(
+    attemptSchema.safeParse({ ...base, course: "BUSA 3150" }).success,
+  ).toBe(true);
 });
 
 test("a manual credit confirmation needs evidence and stays separate from acceptance", () => {

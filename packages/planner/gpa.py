@@ -98,7 +98,7 @@ def unconfirmed_grades(attempts: Sequence[Attempt]) -> set[str]:
     """GPA uses posted KSU values, independent of the student's degree requirements."""
     pending = set()
     for row in attempts:
-        if row.resident and not row.learning_support:
+        if row.resident and not row.learning_support and not row.noncredit:
             hours = published_hours(row)
             confirmed = (
                 row.credits in hours if hours is not None else row.credit_confirmed and row.evidence
@@ -313,6 +313,13 @@ def posted_gpa(
     for row in sorted(rows, key=_order):
         if _enrolled(row):
             enrollments.add(term_number(row.term))
+        if row.noncredit:
+            if row.credits:
+                ambiguities.append(
+                    f"{row.course} in {row.term} has zero academic credit. "
+                    f"Check the {row.credits} reported hours. Audit or billing hours cannot count toward the degree."
+                )
+            continue
         if row.learning_support:
             if row.course in {"MATH 0989", "MATH 0998"}:
                 ambiguities.append(
@@ -392,6 +399,8 @@ def posted_gpa(
         credit = row.credits if row.id in earned else 0
         if not completed:
             reason = "No posted grade."
+        elif row.noncredit:
+            reason = "Enrollment with zero academic credit. No earned, residence or GPA hours."
         elif row.learning_support:
             reason = "Learning Support. Enrollment only, with no degree or GPA hours under §§3.3 and 6.9."
         elif not row.resident:
@@ -466,7 +475,7 @@ def _target_choices(
     for row in sorted(rows + future, key=_order):
         if _enrolled(row):
             latest = term_number(row.term)
-        if row.status == "completed":
+        if row.status == "completed" and not row.noncredit:
             groups[row.key].append(row)
 
     institutional = []

@@ -18,7 +18,7 @@ from .enrollment import (
     permitted,
     section_approval,
 )
-from .external import external_issues, transfer_entry, transfer_evidence, transfer_offering
+from .external import commitment_issues, transfer_entry, transfer_evidence, transfer_offering
 from .gpa import PENDING
 from .k_credit import k_credit_questions
 from .outcome import PlanResult
@@ -265,7 +265,7 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
     terms = prefs.calendar
     if term_number(prefs.start) < term_number(FIRST_TERM):
         return [PAST_REGISTRATION]
-    if issues := external_issues(req.record.attempts, prefs):
+    if issues := commitment_issues(req.record.attempts, prefs):
         return issues
     if plan.status not in {"optimal", "feasible"} or not plan.audit or not plan.audit.complete:
         return ["No complete recommendation to verify"]

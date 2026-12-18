@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 import io
+import json
 import re
 from bisect import bisect_right
 from collections import defaultdict
@@ -13,7 +14,7 @@ from subprocess import SubprocessError
 
 from pydantic import ValidationError
 
-from packages.planner.catalog import YEARS, Edition, Source, catalog
+from packages.planner.catalog import CURRENT, DATA, YEARS, Edition, Source, catalog
 from packages.planner.directory import (
     DIRECTORY,
     CourseHeading,
@@ -199,6 +200,7 @@ def generate(path: Path, degree: Edition, first: int, last: int) -> CreditDirect
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write-zero", action="store_true", help="Rebuild the zero-hour lookup")
     parser.add_argument("--year", choices=YEARS)
     parser.add_argument("--pdf", type=Path)
     parser.add_argument("--pages", type=int, nargs=2, metavar=("FIRST", "LAST"))
@@ -215,6 +217,9 @@ def main():
         parser.error(
             "For a new supplement use --year --pdf --pages --candidate. For a PDF check use --year --pdf."
         )
+    if args.write_zero and args.year:
+        parser.error("The zero-hour lookup requires all available indexes")
+    zero = {}
     try:
         for year in [args.year] if args.year else YEARS:
             degree = catalog(year)
@@ -237,9 +242,23 @@ def main():
                 m = book.manifest
                 if args.pdf and generate(args.pdf, degree, m.first, m.last) != book:
                     parser.error("Mismatch with the original PDF. Review a new candidate.")
+            zero[year] = {
+                code: "only" if entry.hours == [0] else "optional"
+                for code, entry in book.entries.items()
+                if 0 in entry.hours
+            }
             print(
                 f"{year} · {book.manifest.count} entries · {len(book.manifest.unresolved)} headings to review"
             )
+        if not args.year:
+            index = DATA / "zero_hours.json"
+            expected = (
+                json.dumps({"active": CURRENT, "editions": zero}, indent=2, sort_keys=True) + "\n"
+            )
+            if args.write_zero:
+                index.write_text(expected)
+            elif not index.exists() or index.read_text() != expected:
+                parser.error("Rebuild zero-hour choices with make rebuild")
     except (OSError, ValueError, csv.Error, SubprocessError) as exc:
         parser.error(str(exc))
 

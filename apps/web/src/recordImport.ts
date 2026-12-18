@@ -96,14 +96,14 @@ export function review({ unmatched, ...row }: Draft, courses: Courses) {
   const parsed = attemptSchema.safeParse({
     ...row,
     grade: row.grade || null,
-    credits: /^\d+$/.test(row.credits) ? Number(row.credits) : 0,
+    credits: /^\d+$/.test(row.credits) ? Number(row.credits) : undefined,
   });
   if (!parsed.success) {
     for (const issue of parsed.error.issues) {
       const field = String(issue.path[0]);
       errors[field] ??=
-        field === "credits"
-          ? "Use whole credits between 1 and 18."
+        field === "credits" && issue.code !== "custom"
+          ? "Enter whole credits between 0 and 18."
           : issue.code === "invalid_value"
             ? "Choose a listed value."
             : issue.message;
