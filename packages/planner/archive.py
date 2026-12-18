@@ -7,7 +7,7 @@ from pydantic import Field, model_validator
 from .catalog import catalog
 from .history import Timeline
 from .outcome import PlanResult
-from .plan_check import check_plan
+from .plan_check import PLAN_TEXT, check_plan
 from .planning_data import versions
 from .records import CourseCode, Model, Term
 from .scenario import PlanRequest
@@ -57,7 +57,10 @@ def _verify(saved: SavedPlan, label: str, notices: list[str]) -> PlanResult | No
             f"{label} used different data or solver settings. Only the inputs were loaded. Solve again to use the current revisions."
         )
         return None
-    if not prior.validated or check_plan(req, prior.model_dump(mode="json")):
+    errors = check_plan(req, prior.model_dump(mode="json"))
+    # Display-only changes are recoverable because the returned plan and all of its
+    # explanations come from a fresh solve. Never reuse an imported recommendation.
+    if not prior.validated or (errors and errors != [PLAN_TEXT]):
         raise ValueError(f"{label} failed independent verification. No record was replaced.")
     # An imported bound or explanation is not evidence of optimality. Only a new
     # solve can renew the proof. Never trust imported labels, URLs or warnings.

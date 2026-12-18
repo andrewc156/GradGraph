@@ -9,7 +9,7 @@ from .audit_check import check_audit
 from .catalog import catalog, credit_conflicts
 from .credits import unsupported_hours
 from .directory import confirmed_topic_hours, directed_study
-from .domain import registration
+from .domain import domain, registration
 from .enrollment import (
     FIRST_TERM,
     PAST_REGISTRATION,
@@ -22,6 +22,7 @@ from .external import commitment_issues, transfer_entry, transfer_evidence, tran
 from .gpa import PENDING
 from .k_credit import k_credit_questions
 from .outcome import PlanResult
+from .plan_notes import course_warnings, enrollment_reasons, plan_summary
 from .planning_data import (
     attempts_so_far,
     earned_rows,
@@ -38,6 +39,8 @@ from .planning_data import (
 from .records import POINTS, duplicate_codes, term_number
 from .scenario import PlanRequest, credit_limit
 from .week_check import check_weeks, meeting_dates
+
+PLAN_TEXT = "Result label, assumptions or placement explanations differ from the evidence"
 
 
 def _metrics(req: PlanRequest, plan: PlanResult, unlisted: int):
@@ -282,6 +285,10 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
         return issues
     if plan.status not in {"optimal", "feasible"} or not plan.audit or not plan.audit.complete:
         return ["No complete recommendation to verify"]
+    if not plan.audit.validated:
+        errors.append("The projected audit is not validated")
+    if plan.conflicts or plan.repairs or plan.diagnostic is not None:
+        errors.append("A successful plan cannot claim a failure or a repair")
     if versions(req) != plan.version:
         errors.append("Input snapshot or solver version differs")
     future = [item.attempt for item in plan.assignments]
@@ -402,7 +409,7 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
         for i in range(last, finish):
             date = terms[i] if i >= 0 else prior_cutoff(req)
             earlier_record = projected.model_copy(update={"as_of": date})
-            if not check_audit(earlier_record, payload):
+            if not check_audit(earlier_record, payload, credit_only=True):
                 errors.append("Unexplained wait for a degree decision")
                 break
     ledger = defaultdict(set)
@@ -414,7 +421,10 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
     sections = {(s.course, s.term, s.topic.casefold()): s for w in plan.weeks for s in w.sections}
     for item in plan.assignments:
         row = item.attempt
-        if set(item.requirements) != ledger[row.id]:
+        if (
+            len(item.requirements) != len(ledger[row.id])
+            or set(item.requirements) != ledger[row.id]
+        ):
             errors.append("Incorrect applied requirements")
         if not row.resident:
             if (
@@ -563,4 +573,32 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
         proven = stage.proven
     if (plan.status == "optimal") != proven or plan.status != plan.audit.status:
         errors.append("Incorrect proof status")
+    if errors:
+        return errors
+    # Rebuild only the finite list of eligible attempts and its limitations.
+    # No constraint model or solver is used to check the student-facing claims.
+    allowed = domain(req)
+    options = {opt.row.id: opt for opt in allowed.options}
+    residence = set()
+    for row in future:
+        opt = options.get(row.id)
+        if not opt or opt.row != row.model_copy(
+            update={"status": opt.row.status, "term": opt.row.term}
+        ):
+            return ["Enrollment differs from the modeled course choices"]
+        if opt.residence_only:
+            residence.add(row.id)
+    if plan.limits != allowed.limits + allowed.gaps:
+        errors.append("Missing or incorrect limits on the search")
+    label, assumptions = plan_summary(req, plan, residence)
+    reasons = enrollment_reasons(req, projected, plan.assignments, justified, residence)
+    if label != plan.label or assumptions != plan.assumptions:
+        return [*errors, PLAN_TEXT]
+    for item in plan.assignments:
+        row = item.attempt
+        section = sections.get((row.course, row.term, row.topic.casefold()))
+        if item.reason != reasons[row.id] or item.warnings != course_warnings(
+            req, item.enrollment, item.offering, section
+        ):
+            return [*errors, PLAN_TEXT]
     return errors

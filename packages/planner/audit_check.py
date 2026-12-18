@@ -4,6 +4,7 @@ from collections import Counter, defaultdict
 
 from pydantic import ValidationError
 
+from .audit_notes import explain_credit
 from .audit_types import AuditRequest, AuditView, program_advice
 from .catalog import catalog, upper_cs
 from .credits import credit_options, progression_approval, requirements, waiver_approval
@@ -12,11 +13,14 @@ from .gpa import posted_gpa
 from .records import POINTS, term_number
 
 
-def check_audit(request: AuditRequest, payload: dict) -> list[str]:
+def check_audit(request: AuditRequest, payload: dict, *, credit_only: bool = False) -> list[str]:
+    """Compare the full audit, or just its allocations at an earlier decision date."""
     try:
         view = AuditView.model_validate(payload, strict=True)
     except ValidationError:
         return ["Invalid audit structure"]
+    if view.status not in {"optimal", "feasible"}:
+        return ["No successful allocation to verify"]
     edition = catalog(request.year)
     expected = {r.id: r for r in requirements(request, edition)}
     progress = {p.rule.id: p for p in view.progress}
@@ -68,13 +72,21 @@ def check_audit(request: AuditRequest, payload: dict) -> list[str]:
             or stat.missing != (0 if exempt else rule.hours - total)
         ):
             errors.append(f"{key} has incorrect waiver or remaining hours")
+        evidence_keys = set()
         for a in stat.evidence:
+            key_part = (a.attempt_id, a.applied_as)
+            if key_part in evidence_keys:
+                errors.append(f"Duplicate use of the same credit within {key}")
+            evidence_keys.add(key_part)
             if (
                 a.rule_id != key
                 or a.attempt_id not in rows
                 or a.course != rows[a.attempt_id].course
             ):
                 return [f"Unknown credit in {key}"]
+            reason = f"One surplus credit from {rule.donor}" if rule.donor else rule.title
+            if not credit_only and a.reason != reason:
+                errors.append(f"Incorrect allocation explanation in {key}")
             applied[a.attempt_id] += a.hours
             used_by[a.attempt_id].add(key)
         if exempt:
@@ -155,7 +167,7 @@ def check_audit(request: AuditRequest, payload: dict) -> list[str]:
         if any(set(pair) <= codes for pair in edition.exclusions):
             errors.append(f"Excluded combination in {key}")
         met = total == rule.hours
-        if rule.operator in {"course", "any_of"} and len(codes) > 1:
+        if rule.operator in {"course", "any_of"} and len(selected) > 1:
             errors.append(f"Too many course choices in {key}")
         if rule.operator == "sequence":
             compatible = any(codes <= set(option) for option in rule.bundles)
@@ -171,6 +183,8 @@ def check_audit(request: AuditRequest, payload: dict) -> list[str]:
                 errors.append(f"Mixed sequence in {key}")
             met = met and complete
         if rule.count:
+            if len(selected) > rule.count:
+                errors.append(f"Too many courses in {key}")
             met = met and len(codes) == rule.count
         if rule.max_other is not None and raw - cs > rule.max_other:
             errors.append("Other electives exceed their limit")
@@ -220,4 +234,15 @@ def check_audit(request: AuditRequest, payload: dict) -> list[str]:
         view.applied == 120 and all(s.state in {"met", "waived"} for s in view.progress)
     ):
         errors.append("Incorrect coursework completion")
+    if not errors and not credit_only:
+        review, annotated, unused_rows = explain_credit(
+            request, edition, list(rows.values()), audit, view.progress, applied, []
+        )
+        if review != view.review or unused_rows != view.unused:
+            errors.append("Incorrect review or explanation of unused credit")
+        if any(
+            (p.state, p.issues) != (a.state, a.issues)
+            for p, a in zip(view.progress, annotated, strict=True)
+        ):
+            errors.append("Incorrect requirement questions or review status")
     return errors

@@ -4,16 +4,18 @@ from collections import Counter, defaultdict
 from hashlib import sha256
 from time import perf_counter
 
-from .audit import ledger_view, recognized
+from .audit import ledger_view
+from .audit_notes import recognized
 from .domain import domain
 from .elective_bound import project
 from .enrollment import FIRST_TERM, PAST_REGISTRATION, enrollment_check, section_approval
-from .external import TRANSFER_NOTE, commitment_issues, transfer_evidence, transfer_offering
+from .external import commitment_issues, transfer_evidence, transfer_offering
 from .k_credit import k_credit_questions
 from .model import PlanningModel
 from .optimize import Search, concrete, conflict_set, optimize, realize
 from .outcome import Placement, PlanResult, Repair
 from .plan_check import check_plan, extra_reasons
+from .plan_notes import LABELS, course_warnings, enrollment_reasons, plan_summary
 from .planning_data import (
     offering,
     prior_cutoff,
@@ -28,16 +30,6 @@ from .scenario import PlanRequest, credit_limit, load_notes
 # Avoid the extra proof pass on small registries. The threshold only changes
 # search order. Any better pooled bound must be realized by actual courses.
 POOL_THRESHOLD = 450
-
-LABELS = {
-    "optimal": "Earliest under these assumptions",
-    "feasible": "Best plan found",
-    "infeasible": "No feasible plan inside this horizon",
-    "incomplete": "More evidence needed",
-    "invalid": "Check the scenario inputs",
-    "timeout": "Time limit reached without a result",
-    "error": "Plan withheld after a solver or verification failure",
-}
 
 
 def _windows(req: PlanRequest):
@@ -122,7 +114,7 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
     finish_term = terms[finish - 1] if finish else None
     projected = projected_record(req, [row for _, row, _ in rows], finish=finish_term)
     progress = instance.allocation.read(solver)
-    audit = ledger_view(projected, progress, search.status, *recognized(projected, data.degree))
+    audit = ledger_view(projected, progress, search.status, *recognized(projected), [])
     applied = defaultdict(list)
     for p in progress:
         for unit in p.evidence:
@@ -130,7 +122,6 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
                 if p.rule.id not in applied[source]:
                     applied[source].append(p.rule.id)
     assignments = []
-    used = defaultdict(list)
     for i, row, opt in rows:
         section = selected.get((row.term, row.course, row.topic.casefold()))
         if row.resident:
@@ -148,59 +139,25 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
         else:
             available = transfer_offering()
             proof = transfer_evidence(row)
-        for match in proof.matches:
-            if row.course not in used[match.attempt_id]:
-                used[match.attempt_id].append(row.course)
-        warnings = list(proof.notes)
-        if not section:
-            warnings.append(available.detail)
-            warnings.append(
-                "No verified meeting schedule. Check the timetable against work and travel."
-            )
-        else:
-            if section.status != "open":
-                warnings.append(f"Registration is conditional. Section status is {section.status}.")
-            if not section.timing_known:
-                warnings.append("Meeting time or location is incomplete. Check for conflicts.")
-            if req.snapshot.synthetic:
-                warnings.append("Synthetic schedule for demonstration only.")
-        reasons = []
-        if opt.fixed:
-            reasons.append("Existing commitment" if row.resident else "Transfer commitment")
-        if prefs.pins.get(row.course) == row.term:
-            reasons.append("Pinned term")
-        if prefs.satisfies_request(row.course, row.term):
-            reasons.append("Requested course")
-        if any(
-            a.course == row.course and term_number(a.term) < term_number(row.term)
-            for a in projected.attempts
-        ):
-            reasons.append("Repeat attempt")
-        if opt.residence_only:
-            reasons.append("KSU residence")
-        if applied[row.id]:
-            reasons.append("Degree requirement")
         assignments.append(
             Placement(
                 attempt=row,
                 title=opt.entry.title,
                 requirements=applied[row.id],
-                reason=" · ".join(reasons),
+                reason="",
                 offering=available,
                 enrollment=proof,
                 crn=section.crn if section else None,
                 section_approval=section_approval(req.record.approvals, section, opt.entry.id),
-                warnings=warnings,
+                warnings=course_warnings(req, proof, available, section),
             )
         )
     loads = {t: solver.value(x) for t, x in zip(terms, instance.loads, strict=True)}
     extra = extra_reasons(req, projected, assignments, progress, loads)
+    residence = {row.id for _, row, opt in rows if opt.residence_only}
+    explanations = enrollment_reasons(req, projected, assignments, extra, residence)
     for item in assignments:
-        reason = extra.get(item.attempt.id)
-        if not reason and used[item.attempt.id]:
-            reason = "Used for " + ", ".join(used[item.attempt.id])
-        if reason:
-            item.reason = " · ".join(filter(None, [item.reason, reason]))
+        item.reason = explanations[item.attempt.id]
     counts = Counter(r.term for _, r, _ in rows)
     complete = [
         w.term
@@ -225,99 +182,9 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
             ]
             if any(m.dates() & unknown_work for m in meetings):
                 travel_review.append(week.term)
-    label = LABELS[search.status]
-    if search.status == "optimal":
-        label = {
-            "balanced": "Lowest peak within the deadline",
-            "trips": "Fewest campus days within the deadline",
-        }.get(prefs.objective, label)
-        if not finish:
-            label = "Coursework already covered"
-    assumptions = [
-        f"Unposted grades use {prefs.grade} unless a course grade is specified. Credit is conditional.",
-        "Registration and graduation use the 2026–27 policy snapshot. Confirm future changes.",
-        "A scheduled section is a dated listing. Seats and registration are not guaranteed.",
-    ]
-    if prefs.online_learner:
-        assumptions.append(
-            "Online Learner status limits KSU registration to fully online sections. "
-            "Confirm each unlisted format and your program eligibility with KSU."
-        )
-    if finish_term and not loads[finish_term]:
-        assumptions.append(
-            f"Completion depends on a documented degree decision as of {finish_term}. "
-            "No enrollment is needed in that term. Confirm the effective date with KSU."
-        )
-    if term_number(req.record.as_of) > term_number(prefs.start):
-        assumptions.append(
-            f"The posted audit runs through {req.record.as_of}, after the planning start. "
-            f"The plan checks decisions as of {prefs.start} or the projected finish."
-        )
-    if travel_review:
-        assumptions.append(
-            "Check the work location and travel for " + ", ".join(travel_review) + ". "
-            "Shifts marked Other or TBA block time. Travel to and from them is unverified."
-        )
-    if prefs.objective == "trips":
-        untimed = next(o.value for o in search.stages if o.metric == "untimed_hours")
-        if (travel_review or untimed) and search.status == "optimal" and finish:
-            label = "Fewest known campus days within the deadline"
-        if untimed:
-            unit = "credit" if untimed == 1 else "credits"
-            assumptions.append(
-                f"Meeting details are missing for {untimed} {unit}. Fewer trips first minimizes "
-                "credits without known times, then counts campus weekdays and changes. "
-                "Actual travel can be higher."
-            )
-    if req.record.synthetic:
-        assumptions.insert(0, "Synthetic record for demonstration. All academic rules still apply.")
-    pending = sorted(
-        {a.term for a in existing.values() if a.status == "in_progress" and a.term not in terms},
-        key=term_number,
-    )
-    if pending:
-        if not finish:
-            label = "Coursework projected complete with current courses"
-        assumptions.append(
-            f"Work in progress in {', '.join(pending)} counts only if completed with the projected grades."
-        )
-    if any(not r.resident and r.status != "completed" for r in existing.values()):
-        assumptions.append(TRANSFER_NOTE)
-    assumptions.extend(dict.fromkeys(audit.review))
-    if not prefs.summer and any(row.term.startswith("Summer") for _, row, _ in rows):
-        assumptions.append(
-            "A summer course already in progress stays in the plan. No new summer enrollments are allowed."
-        )
-    if any(
-        not opt.fixed
-        and any(a.course == row.course and a.status != "completed" for a in existing.values())
-        for _, row, opt in rows
-    ):
-        assumptions.append(
-            f"Course overrides apply to recorded commitments. A later retake uses the default grade of {prefs.grade}."
-        )
-    if any(opt.residence_only for _, _, opt in rows):
-        assumptions.append(
-            "Confirm with KSU before repeating transferred or exam credit for residence. "
-            "The projected KSU attempt replaces the prior credit and earns no duplicate hours."
-        )
-    if any(a.offering.state == "unknown" for a in assignments):
-        assumptions.append(
-            "Unknown offerings are allowed. Confirm the highlighted courses before relying on this finish."
-        )
-    if any(a.offering.state == "assumed" for a in assignments):
-        assumptions.append("Some offerings were assumed for this scenario.")
-    if any(a.enrollment.coverage != "current" for a in assignments):
-        assumptions.append(
-            "Some enrollment rules use older or incomplete sources. Review each course with advising."
-        )
-    if any(w.travel_shortfall for w in weeks):
-        assumptions.append("The proposed week misses a preferred travel buffer.")
-    checks = projected_checks(projected, progress)
-    assumptions.extend(c.detail for c in checks if c.id == "registration_gap")
-    return PlanResult(
+    result = PlanResult(
         status=search.status,
-        label=label,
+        label=LABELS[search.status],
         version=versions(req),
         k_credit=k_credit_questions(req.record),
         assignments=assignments,
@@ -328,11 +195,12 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
         finish_index=finish - 1 if finish else None,
         loads=loads,
         audit=audit,
-        checks=checks,
+        checks=projected_checks(projected, progress),
         objectives=search.stages,
-        assumptions=assumptions + load_notes(req),
         limits=data.limits + data.gaps,
     )
+    result.label, result.assumptions = plan_summary(req, result, residence)
+    return result
 
 
 def _proposals(req: PlanRequest):
