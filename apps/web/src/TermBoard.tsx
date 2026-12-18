@@ -9,6 +9,7 @@ import {
   Pin,
   X,
 } from "lucide-react";
+import { plannedAttempts } from "./gpaModel";
 import { RegistrationProof } from "./RegistrationProof";
 import { Requirement, requirementGroups } from "./Audit";
 import {
@@ -56,6 +57,7 @@ function Detail({
     plan.audit?.progress.filter((p) => item.requirements.includes(p.rule.id)) ??
     [];
   const proof = item.enrollment;
+  const attempts = plannedAttempts(inputs, plan.assignments ?? []);
   const section = plan.weeks
     ?.find((w) => w.term === row.term)
     ?.sections.find((s) => s.crn === item.crn);
@@ -92,7 +94,12 @@ function Detail({
       </h3>
       {rules.length ? (
         rules.map((p) => (
-          <Requirement key={p.rule.id} item={p} sources={degree.sources} />
+          <Requirement
+            key={p.rule.id}
+            item={p}
+            sources={degree.sources}
+            attempts={attempts}
+          />
         ))
       ) : (
         <p>Additional enrollment with no hours applied to this degree.</p>

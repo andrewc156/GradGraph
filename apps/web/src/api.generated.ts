@@ -1367,6 +1367,8 @@ export interface components {
             evidence: components["schemas"]["Allocation"][];
             /** Issues */
             issues: string[];
+            /** Waiver Approval */
+            waiver_approval?: number | null;
             /** Progression Approval */
             progression_approval?: number | null;
         };

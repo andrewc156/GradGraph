@@ -164,10 +164,18 @@ export function Workspace({
           .filter((a) => a.attempt_id === row.attempt_id)
           .map((a) => a.hours + " cr for " + p.rule.title),
       );
+      const unused = view?.unused.find((x) => x.attempt_id === row.attempt_id);
       notes[row.attempt_id] = [
         row.reason,
-        ...(evidence?.length ? evidence : ["No applied credit."]),
-      ].join(" ");
+        ...(evidence ?? []),
+        unused
+          ? `${unused.hours} cr unused. ${unused.reason}.`
+          : view && !evidence?.length
+            ? "No applied credit."
+            : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
     }
   const update = (next: Partial<Profile>) => {
     planner.reset();
@@ -480,7 +488,7 @@ export function Workspace({
             )}
             {tab === "audit" &&
               (result.state === "ready" ? (
-                <Audit result={result.value} />
+                <Audit result={result.value} rows={profile.attempts} />
               ) : (
                 result.state === "loading" && (
                   <p role="status">Matching courses…</p>

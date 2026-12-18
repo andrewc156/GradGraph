@@ -209,7 +209,7 @@ export function PlanDesk({
                 {!children && !original && (
                   <Alternatives inputs={shown} onChange={change} />
                 )}
-                <Evidence plan={plan} degree={degree} />
+                <Evidence plan={plan} degree={degree} inputs={shown} />
               </>
             ))}
         </div>

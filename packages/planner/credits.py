@@ -157,11 +157,11 @@ def credit_options(rows: list[Attempt], edition: Edition, request: AuditRequest)
                 )
 
 
-def waived(request: AuditRequest, rule: Rule) -> bool:
-    return any(
-        ex.kind == "waiver" and ex.rule == rule.id and ex.active(request.as_of, request.year)
-        for ex in request.approvals
-    )
+def waiver_approval(request: AuditRequest, rule: Rule) -> int | None:
+    for number, ex in enumerate(request.approvals, 1):
+        if ex.kind == "waiver" and ex.rule == rule.id and ex.active(request.as_of, request.year):
+            return number
+    return None
 
 
 def requirements(request: AuditRequest, edition: Edition) -> list[Rule]:
@@ -179,6 +179,6 @@ def requirements(request: AuditRequest, edition: Edition) -> list[Rule]:
             locator="Program total / 120 hours",
         )
         for rule in rules
-        if waived(request, rule)
+        if waiver_approval(request, rule)
     ]
     return rules + replacements

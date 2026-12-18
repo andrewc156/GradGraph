@@ -29,7 +29,10 @@ def conditional_record(req: AuditRequest) -> AuditRequest:
         a
         if a.status == "completed"
         else a.model_copy(
-            update={"status": "completed", "grade": a.grade if a.grade in POINTS else "B"}
+            update={
+                "status": "completed",
+                "grade": "B" if a.grade is None or a.grade in PENDING else a.grade,
+            }
         )
         for a in req.attempts
     ]
@@ -264,7 +267,8 @@ def audit(req: AuditRequest) -> AuditResult:
     if any(a.status != "completed" for a in req.attempts):
         conditional = allocate(conditional_record(req))
         notes.append(
-            "The conditional view assumes B for ungraded work. Posted credit is unchanged."
+            "The conditional view assumes B only for unposted courses with no grade, I, IP or NR. "
+            "Other supplied grades and posted credit are unchanged."
         )
     major = Counter()
     for progress in posted.progress:

@@ -7,7 +7,7 @@ from ortools.sat.python import cp_model
 
 from .audit_types import Allocation, AuditRequest, Progress
 from .catalog import Edition, Rule, upper_cs
-from .credits import Credit, credit_options, progression_approval, requirements, waived
+from .credits import Credit, credit_options, progression_approval, requirements, waiver_approval
 from .records import Attempt
 
 
@@ -35,7 +35,7 @@ def _match(
 ) -> Match:
     used = model.new_int_var(0, rule.hours, rule.id + ".applied")
     met = model.new_bool_var(rule.id + ".met")
-    if waived(req, rule):
+    if waiver_approval(req, rule):
         model.add(used == 0)
         model.add(met == 1)
         return Match(rule, [], used, met, True)
@@ -120,7 +120,7 @@ class AllocationModel:
         for rule in sorted(self.rules, key=lambda r: r.donor is not None):
             choices = []
             resident = []
-            if not rule.donor and not waived(req, rule):
+            if not rule.donor and not waiver_approval(req, rule):
                 for i, credit in enumerate(options):
                     if not credit.eligible(rule, req):
                         continue
@@ -261,6 +261,7 @@ class AllocationModel:
                     missing=0 if match.exempt else rule.hours - applied,
                     evidence=ledger[rule.id],
                     issues=[],
+                    waiver_approval=waiver_approval(self.request, rule),
                     progression_approval=None
                     if match.exempt
                     else progression_approval(

@@ -4,7 +4,8 @@ import {
   ExternalLink,
   ListChecks,
 } from "lucide-react";
-import { metrics, type Plan } from "./planModel";
+import { plannedAttempts } from "./gpaModel";
+import { metrics, type Inputs, type Plan } from "./planModel";
 import type { Schema } from "./profile";
 import { Requirement } from "./Audit";
 
@@ -110,11 +111,14 @@ export function Summary({
 export function Evidence({
   plan,
   degree,
+  inputs,
 }: {
   plan: Plan;
+  inputs: Inputs;
   degree: Schema["Edition"];
 }) {
   const v = plan.version;
+  const attempts = plannedAttempts(inputs, plan.assignments ?? []);
   return (
     <section className="panel solve-evidence">
       <h2>
@@ -169,7 +173,12 @@ export function Evidence({
           This ledger assumes the listed grades.
         </p>
         {plan.audit?.progress.map((p) => (
-          <Requirement key={p.rule.id} item={p} sources={degree.sources} />
+          <Requirement
+            key={p.rule.id}
+            item={p}
+            sources={degree.sources}
+            attempts={attempts}
+          />
         ))}
         <Messages items={plan.audit?.review} />
       </details>

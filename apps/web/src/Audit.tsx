@@ -6,6 +6,7 @@ import {
   CircleDashed,
   CircleHelp,
 } from "lucide-react";
+import { pendingGrade } from "./gpaModel";
 import type { Schema } from "./profile";
 
 export const requirementGroups: Record<Schema["Rule"]["group"], string> = {
@@ -40,10 +41,30 @@ function State({ state }: { state: string }) {
   );
 }
 
+type Attempts = ReadonlyMap<string, Schema["Attempt"]>;
+
+function creditLabel(row: Schema["Attempt"] | undefined, code?: string) {
+  if (!row) return code ?? "Unmatched attempt";
+  const posted = row.status === "completed";
+  const grade = !posted && pendingGrade(row.grade) ? "B" : row.grade;
+  return [
+    row.course,
+    row.term,
+    grade,
+    posted ? "Posted" : "Projected",
+    row.origin === "KSU" ? "" : row.origin,
+    row.topic,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+}
+
 export function Requirement({
   item,
   sources,
+  attempts,
 }: {
+  attempts: Attempts;
   item: Schema["Progress"];
   sources: Schema["Source"][];
 }) {
@@ -57,11 +78,21 @@ export function Requirement({
       <summary>
         <span>{rule.title}</span>
         <b>
-          {item.applied} / {rule.hours} cr
+          {item.state === "waived"
+            ? "0 cr earned"
+            : `${item.applied} / ${rule.hours} cr`}
         </b>
         <State state={item.state} />
       </summary>
       <div className="trace">
+        {item.waiver_approval && (
+          <p className="note">
+            Approval {item.waiver_approval} waives this requirement and awards
+            no credit. The degree still needs {rule.hours} replacement{" "}
+            {rule.hours === 1 ? "credit" : "credits"} under Free electives to
+            reach 120.
+          </p>
+        )}
         <p>
           {item.progression_approval ? (
             <>
@@ -124,7 +155,7 @@ export function Requirement({
         )}
         {item.evidence.map((a, i) => (
           <p key={i}>
-            <b>{a.course}</b>
+            <b>{creditLabel(attempts.get(a.attempt_id), a.course)}</b>
             {a.applied_as !== a.course && " as " + a.applied_as} · {a.hours} cr
             · {a.reason}
             {a.topic_approval && " · Topic approval " + a.topic_approval}
@@ -132,9 +163,10 @@ export function Requirement({
               <>
                 {" · Approval " + a.substitution.approval}
                 {a.substitution.attempt_ids.length > 1 &&
-                  " requires all " +
-                    a.substitution.attempt_ids.length +
-                    " attempts"}
+                  " requires " +
+                    a.substitution.attempt_ids
+                      .map((id) => creditLabel(attempts.get(id)))
+                      .join(" and ")}
               </>
             )}
             {a.authorization && " · " + a.authorization}
@@ -156,7 +188,14 @@ export function Requirement({
   );
 }
 
-export function Audit({ result }: { result: Schema["AuditResult"] }) {
+export function Audit({
+  result,
+  rows,
+}: {
+  result: Schema["AuditResult"];
+  rows: Schema["Attempt"][];
+}) {
+  const attempts: Attempts = new Map(rows.map((a) => [a.id, a]));
   const [project, setProject] = useState(false);
   const view =
     project && result.conditional ? result.conditional : result.posted;
@@ -188,11 +227,18 @@ export function Audit({ result }: { result: Schema["AuditResult"] }) {
         <progress max="120" value={view.applied} aria-label="Credits applied" />
         <div className="facts">
           {Object.entries({
-            Attempted: view.attempted,
-            Earned: view.earned,
-            "In progress": view.in_progress,
-            Resident: view.resident,
-            Unused: view.unused.reduce((n, x) => n + x.hours, 0),
+            Attempted: result.posted.attempted,
+            Earned: result.posted.earned,
+            "In progress": result.posted.in_progress,
+            Resident: result.posted.resident,
+            ...(view === result.conditional
+              ? {
+                  "Projected earned": view.earned,
+                  "Projected resident": view.resident,
+                }
+              : {}),
+            [view === result.conditional ? "Projected unused" : "Unused"]:
+              view.unused.reduce((n, x) => n + x.hours, 0),
           }).map(([label, n]) => (
             <div key={label}>
               <b>{n}</b>
@@ -202,8 +248,9 @@ export function Audit({ result }: { result: Schema["AuditResult"] }) {
         </div>
         {view === result.conditional && (
           <p className="note">
-            Conditional only. Ungraded courses assume B. Graduation checks below
-            use posted work.
+            This preview assumes B for unposted courses with no grade, I, IP or
+            NR. Graduation checks below use posted work. Plan grade overrides
+            apply separately.
           </p>
         )}
         {!view.validated && (
@@ -221,7 +268,8 @@ export function Audit({ result }: { result: Schema["AuditResult"] }) {
             <summary>Unused credit</summary>
             {view.unused.map((x) => (
               <p key={x.attempt_id}>
-                {x.attempt_id} · {x.hours} cr · {x.reason}
+                {creditLabel(attempts.get(x.attempt_id))} · {x.hours} cr ·{" "}
+                {x.reason}
               </p>
             ))}
           </details>
@@ -236,11 +284,16 @@ export function Audit({ result }: { result: Schema["AuditResult"] }) {
               <h2>{title}</h2>
               <span className="tag">
                 {rows.reduce((t, r) => t + r.applied, 0)} /{" "}
-                {rows.reduce((t, r) => t + r.rule.hours, 0)} cr
+                {rows.reduce((t, r) => t + r.applied + r.missing, 0)} cr
               </span>
             </div>
             {rows.map((r) => (
-              <Requirement key={r.rule.id} item={r} sources={result.sources} />
+              <Requirement
+                key={r.rule.id}
+                item={r}
+                sources={result.sources}
+                attempts={attempts}
+              />
             ))}
           </section>
         );

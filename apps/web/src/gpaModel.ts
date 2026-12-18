@@ -5,6 +5,22 @@ import { settingsSchema, type Settings } from "./settings";
 export const letters = settingsSchema.shape.grade.unwrap();
 type Attempt = Schema["Attempt"];
 
+export function pendingGrade(grade: Attempt["grade"]) {
+  return grade == null || grade === "I" || grade === "IP" || grade === "NR";
+}
+
+export function plannedAttempts(
+  inputs: Inputs,
+  placements: Schema["Placement"][],
+) {
+  const { attempts, projected } = scenarioRequest(
+    inputs,
+    placements.map((p) => p.attempt),
+    null,
+  );
+  return new Map([...attempts, ...projected].map((a) => [a.id, a]));
+}
+
 export function postedRequest({ attempts, as_of, year, approvals }: Profile) {
   return {
     attempts,
@@ -31,8 +47,11 @@ export function scenarioRequest(
     }
     const entered = letters.safeParse(row.grade);
     commitments.add(row.course);
-    const grade = settings.grades[row.course] ?? entered.data ?? settings.grade;
-    projected.push({ ...row, grade });
+    if (pendingGrade(row.grade) || entered.success) {
+      const grade =
+        settings.grades[row.course] ?? entered.data ?? settings.grade;
+      projected.push({ ...row, grade });
+    } else projected.push(row);
   }
   for (const row of placements) {
     if (seen.has(row.id)) continue;

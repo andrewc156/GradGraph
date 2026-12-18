@@ -11,6 +11,13 @@ test("a whole transcript, distinct grade rules and missing concentration slots",
   await expect(
     page.getByText(/credits applied · Coursework complete/),
   ).toBeVisible();
+  const dataStructures = page.locator("details.requirement").filter({
+    has: page.locator("summary").filter({ hasText: "CS 3305 ·" }),
+  });
+  await dataStructures.locator("summary").click();
+  await expect(dataStructures).toContainText(
+    "CS 3305 · Fall 2027 · B · Posted",
+  );
   await page.getByText("T · Technology and science", { exact: true }).click();
   await page.getByText("Additional one-credit lab option").click();
   await expect(page.getByText(/Additional labs ·/)).toContainText("CSE 1321L");
@@ -23,6 +30,16 @@ test("a whole transcript, distinct grade rules and missing concentration slots",
   ).toBeVisible();
   await page.getByLabel("Pathway").selectOption("ai");
   await expect(page.getByText(/15 credits remaining/)).toBeVisible();
+  const unused = page
+    .locator("details")
+    .filter({
+      has: page.locator("summary").filter({ hasText: "Unused credit" }),
+    });
+  await unused.locator("summary").click();
+  await expect(unused).toContainText(
+    /(SWE|CS) \d{4} · (Fall|Spring|Summer) 20\d{2} · [ABC] · Posted/,
+  );
+  await expect(unused).not.toContainText(/\b[i-j]\d · /);
   await page.getByText(/AI 3642 · Artificial Intelligence/).click();
   await expect(
     page
@@ -31,6 +48,66 @@ test("a whole transcript, distinct grade rules and missing concentration slots",
       .first(),
   ).toBeVisible();
 });
+test("a waiver moves its hours to the degree minimum without adding a second requirement", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New plan" }).click();
+  await page.getByRole("button", { name: "Load 120-credit example" }).click();
+  await page.locator(".approvals summary").first().click();
+  await page.getByRole("button", { name: "Add approval" }).click();
+  const form = page
+    .locator("form.approval-fields")
+    .filter({ hasText: "Approval type" });
+  await form.getByLabel("Approval type").selectOption("waiver");
+  await form.getByLabel("Status").selectOption("documented");
+  await form.getByLabel("Degree requirement").selectOption("major.CS4850");
+  await form.getByLabel("Evidence").fill("Synthetic waiver of the course only");
+  await form.getByRole("button", { name: "Save approval" }).click();
+  await page.getByRole("button", { name: "Audit", exact: true }).click();
+  const section = (heading: string) =>
+    page.locator("section.panel").filter({
+      has: page.getByRole("heading", { name: heading, exact: true }),
+    });
+  const major = section("Major requirements");
+  await expect(major.locator(".tag")).toContainText("37 / 37 cr");
+  const waiver = major.locator("details").filter({ hasText: "CS 4850" });
+  await waiver.locator("summary").click();
+  await expect(waiver).toContainText("Approval 1 waives this requirement");
+  await expect(waiver).toContainText("3 replacement credits");
+  await expect(section("Free electives").locator(".tag")).toContainText(
+    "8 / 8 cr",
+  );
+  await expect(page.getByText("120 / 120 applied")).toBeVisible();
+});
+
+test("a projected attempt shows the assumed grade separately from posted work", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New plan" }).click();
+  await page.getByRole("button", { name: "Paste or import CSV" }).click();
+  await page
+    .locator("textarea")
+    .fill(
+      "course,term,credits,grade,origin,status,topic\nCS3305,Fall 2026,3,IP,KSU,in_progress,",
+    );
+  await page.getByRole("button", { name: "Review courses" }).click();
+  await page.getByRole("button", { name: "Apply import" }).click();
+  await page.getByRole("button", { name: "Audit", exact: true }).click();
+  await page.getByLabel("Include projected work").check();
+  const rule = page.locator("details.requirement").filter({
+    has: page.locator("summary").filter({ hasText: "CS 3305 ·" }),
+  });
+  await rule.locator("summary").click();
+  await expect(rule).toContainText("CS 3305 · Fall 2026 · B · Projected");
+  await expect(page.locator(".facts")).toContainText("3In progress");
+  await expect(page.getByText("0 / 120 applied")).toBeVisible();
+  await page.getByLabel("Include projected work").uncheck();
+  await expect(rule.locator("summary")).toContainText("0 / 3");
+  await expect(rule).not.toContainText("Projected");
+});
+
 test("preview before apply, remove and undo", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "New plan" }).click();

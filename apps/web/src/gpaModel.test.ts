@@ -66,6 +66,23 @@ describe("GPA requests", () => {
       }).success,
     ).toBe(false);
   });
+  it.each(["W", "T", "NA", "U", "V", "K", "WF", "S"])(
+    "retains a supplied %s when previewing a letter-grade scenario",
+    (grade) => {
+      const course = attemptSchema.parse({ ...pending, grade });
+      const settings = withOverride(inputs.settings, course.course, "A");
+      const scenario = scenarioRequest(
+        {
+          ...inputs,
+          settings,
+          record: { ...record, attempts: [course] },
+        },
+        [],
+        3,
+      );
+      expect(scenario.projected[0].grade).toEqual(grade);
+    },
+  );
   it("retains the default for a later retake after the committed course fails", () => {
     const settings = withOverride(inputs.settings, "CS 3502", "F");
     const later = { ...pending, id: "new", term: "Spring 2027" };

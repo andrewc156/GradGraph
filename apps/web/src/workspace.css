@@ -87,7 +87,7 @@ progress {
 .requirement summary span:first-child {
   flex: 1;
 }
-.requirement b {
+.requirement summary b {
   white-space: nowrap;
 }
 .state {

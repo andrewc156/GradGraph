@@ -3949,6 +3949,19 @@
             "type": "array",
             "title": "Issues"
           },
+          "waiver_approval": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Waiver Approval"
+          },
           "progression_approval": {
             "anyOf": [
               {

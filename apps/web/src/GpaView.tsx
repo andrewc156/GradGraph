@@ -60,7 +60,8 @@ function GradeEditor({
       <small>
         For upcoming work, an override takes priority over the letter grade in
         Record. The default fills gaps and applies to a later retake of a
-        recorded commitment. Choose No override to undo a change.
+        recorded commitment. Non-letter outcomes such as W and transfer credit
+        keep their recorded codes. Choose No override to undo a change.
       </small>
       <fieldset className="gpa-overrides">
         <legend>Course overrides</legend>
