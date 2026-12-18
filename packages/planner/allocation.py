@@ -7,7 +7,7 @@ from ortools.sat.python import cp_model
 
 from .audit_types import Allocation, AuditRequest, Progress
 from .catalog import Edition, Rule, upper_cs
-from .credits import Credit, credit_options, requirements, waived
+from .credits import Credit, credit_options, progression_approval, requirements, waived
 from .records import Attempt
 
 
@@ -261,6 +261,11 @@ class AllocationModel:
                     missing=0 if match.exempt else rule.hours - applied,
                     evidence=ledger[rule.id],
                     issues=[],
+                    progression_approval=None
+                    if match.exempt
+                    else progression_approval(
+                        rule, self.request.approvals, self.request.year, self.request.as_of
+                    ),
                 )
             )
         return progress

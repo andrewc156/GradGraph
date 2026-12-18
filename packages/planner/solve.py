@@ -33,7 +33,7 @@ def _windows(req: PlanRequest):
     ]
     start, previous = 0, None
     for i, term in enumerate([req.record.as_of, *req.settings.calendar]):
-        current = tuple(x.active(term) for x in approvals)
+        current = tuple(x.active(term, req.record.year) for x in approvals)
         if i and current != previous:
             yield start, i - 1
             start = i

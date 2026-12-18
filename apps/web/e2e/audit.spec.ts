@@ -226,3 +226,47 @@ test("a non-letter approved at C still needs confirmation for 2025–26 programm
   await expect(row.locator("summary")).toContainText("3 / 3");
   await expect(row).not.toContainText("Ask whether T meets the B minimum");
 });
+
+test("an exception shows its published and effective minima only in its own catalog", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New plan" }).click();
+  await page.getByLabel("Catalog on record").selectOption("2025-2026");
+  await page.getByRole("button", { name: "Paste or import CSV" }).click();
+  await page
+    .locator("textarea")
+    .fill(
+      "course,term,credits,grade,origin,status,topic\nCSE1322,Fall 2025,3,C,KSU,completed,",
+    );
+  await page.getByRole("button", { name: "Review courses" }).click();
+  await page.getByRole("button", { name: "Apply import" }).click();
+  await page.locator(".approvals summary").first().click();
+  await page.getByRole("button", { name: "Add approval" }).click();
+  const form = page
+    .locator("form.approval-fields")
+    .filter({ hasText: "Approval type" });
+  await form.getByLabel("Approval type").selectOption("progression");
+  await form.getByLabel("Status").selectOption("documented");
+  await expect(form.getByLabel("Catalog covered")).toHaveValue("2025-2026");
+  await form.getByLabel("Courses covered").fill("CSE 1322");
+  await form.getByLabel("Degree requirement").selectOption("field.CSE1322");
+  await form.getByLabel("Evidence").fill("Synthetic approval");
+  await form.getByRole("button", { name: "Save approval" }).click();
+  await expect(page.locator(".approvals")).toContainText("2025-2026 only");
+  await page.getByRole("button", { name: "Audit", exact: true }).click();
+  const rule = page.locator("details.requirement").filter({
+    has: page.locator("summary").filter({ hasText: "CSE 1322 ·" }),
+  });
+  await rule.locator("summary").click();
+  await expect(
+    rule.getByText(/Published minimum grade B. Approval 1 permits C/),
+  ).toBeVisible();
+  await expect(rule.locator("summary")).toContainText("3 / 3");
+  await page.getByLabel("Catalog on record").selectOption("2024-2025");
+  await expect(rule.locator("summary")).toContainText("0 / 3");
+  await expect(rule).not.toContainText("Approval 1");
+  await expect(
+    page.getByText(/covers 2025-2026. Would KSU/).first(),
+  ).toBeVisible();
+});

@@ -55,6 +55,9 @@ class Progress(Model):
     missing: int
     evidence: list[Allocation]
     issues: list[str]
+    progression_approval: int | None = Field(
+        default=None, ge=1, le=100, exclude_if=lambda v: v is None
+    )
 
 
 class Unused(Model):

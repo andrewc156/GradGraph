@@ -9,6 +9,7 @@ from typing import Self
 from pydantic import Field, model_validator
 
 from .catalog import CURRENT, YEARS, catalog, credit_conflicts
+from .credits import progression_approval
 from .records import (
     NON_INSTRUCTION,
     POINTS,
@@ -369,13 +370,7 @@ def _progression(request: GpaRequest) -> set[str]:
         for rule in catalog(request.year).rules
         if rule.operator == "course"
         and rule.grade == "B"
-        and not any(
-            approval.kind == "progression"
-            and rule.courses[0] in approval.courses
-            and (not approval.rule or approval.rule == rule.id)
-            and approval.active(end)
-            for approval in request.approvals
-        )
+        and not progression_approval(rule, request.approvals, request.year, end)
     }
 
 

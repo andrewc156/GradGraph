@@ -201,6 +201,9 @@ class Approval(Model):
     courses: list[CourseCode] = Field(default_factory=list, max_length=10)
     substitutes_for: list[CourseCode] = Field(default_factory=list, max_length=10)
     rule: str = Field(default="", max_length=90)
+    catalog_year: str | None = Field(
+        default=None, pattern=r"^20\d\d-20\d\d$", exclude_if=lambda v: v is None
+    )
     status: Literal["documented", "pending", "hypothetical"] = "pending"
     evidence: str = Field(default="", max_length=300)
     start: Term | None = None
@@ -210,6 +213,16 @@ class Approval(Model):
 
     @model_validator(mode="after")
     def scope(self) -> Self:
+        if self.catalog_year:
+            first, last = map(int, self.catalog_year.split("-"))
+            if last != first + 1:
+                raise ValueError("Use consecutive years for one catalog")
+            if self.kind not in {"degree", "progression", "waiver", "topic"}:
+                raise ValueError("Only a degree decision may specify a catalog year")
+        if self.kind == "progression" and (
+            self.credits is not None or self.topic or self.substitutes_for
+        ):
+            raise ValueError("Limit a progression decision by catalog, rule, courses and terms")
         if self.status == "documented" and not self.evidence:
             raise ValueError("Documented decisions require evidence")
         if self.start and self.until and term_number(self.until) < term_number(self.start):
@@ -257,9 +270,10 @@ class Approval(Model):
             for target in self.substitutes_for
         )
 
-    def active(self, term: str) -> bool:
+    def active(self, term: str, year: str | None = None) -> bool:
         return (
             self.status == "documented"
+            and (not self.catalog_year or self.catalog_year == year)
             and (not self.start or term_number(self.start) <= term_number(term))
             and (not self.until or term_number(self.until) >= term_number(term))
         )

@@ -34,6 +34,14 @@ export const approvalSchema = z
     courses,
     substitutes_for: courses,
     rule: z.string().trim().max(90).default(""),
+    catalog_year: z
+      .string()
+      .regex(/^20\d\d-20\d\d$/)
+      .refine(
+        (year) => Number(year.slice(5)) === Number(year.slice(0, 4)) + 1,
+        "Use consecutive years for one catalog.",
+      )
+      .nullish(),
     status: z
       .enum(["pending", "documented", "hypothetical"])
       .default("pending"),
@@ -47,6 +55,19 @@ export const approvalSchema = z
     function issue(field: keyof Schema["Approval"], message: string) {
       ctx.addIssue({ code: "custom", path: [field], message });
     }
+    if (
+      row.catalog_year &&
+      !["degree", "progression", "waiver", "topic"].includes(row.kind)
+    )
+      issue("catalog_year", "Only degree decisions can have a catalog year.");
+    if (
+      row.kind === "progression" &&
+      (row.credits != null || row.substitutes_for.length || row.topic)
+    )
+      issue(
+        "courses",
+        "Limit a progression decision by catalog, rule, courses and terms.",
+      );
     if (row.status === "documented" && !row.evidence)
       issue("evidence", "Cite the decision before marking it documented.");
     if (row.start && row.until && termNumber(row.until) < termNumber(row.start))
@@ -117,6 +138,9 @@ export function readApproval(form: FormData) {
   const rule = value("rule");
   return approvalSchema.safeParse({
     ...Object.fromEntries(form),
+    ...(form.has("catalog_year") && {
+      catalog_year: value("catalog_year") || null,
+    }),
     rule:
       kind === "prerequisite" ? (course.safeParse(rule).data ?? rule) : rule,
     courses: list("courses"),

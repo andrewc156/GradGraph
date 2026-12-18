@@ -529,6 +529,18 @@
             "title": "Rule",
             "default": ""
           },
+          "catalog_year": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^20\\d\\d-20\\d\\d$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Catalog Year"
+          },
           "status": {
             "type": "string",
             "enum": [
@@ -3822,6 +3834,19 @@
             },
             "type": "array",
             "title": "Issues"
+          },
+          "progression_approval": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Progression Approval"
           }
         },
         "additionalProperties": false,

@@ -6,7 +6,7 @@ from pydantic import ValidationError
 
 from .audit_types import AuditRequest, AuditView
 from .catalog import catalog, upper_cs
-from .credits import credit_options, requirements, waived
+from .credits import credit_options, progression_approval, requirements, waived
 from .gpa import posted_gpa
 from .records import POINTS, term_number
 
@@ -41,6 +41,13 @@ def check_audit(request: AuditRequest, payload: dict) -> list[str]:
         if stat.rule != rule or stat.applied != total or total > rule.hours:
             errors.append(f"{key} does not reconcile")
         exempt = waived(request, rule)
+        exception = (
+            None
+            if exempt
+            else progression_approval(rule, request.approvals, request.year, request.as_of)
+        )
+        if stat.progression_approval != exception:
+            errors.append(f"Incorrect progression decision for {key}")
         if (
             (stat.state == "waived") != exempt
             or (exempt and total)

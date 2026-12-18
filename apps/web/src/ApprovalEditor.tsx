@@ -48,10 +48,12 @@ function requirementOptions(rules: Schema["Rule"][]) {
 function ApprovalForm({
   row,
   rules,
+  year,
   save,
   cancel,
 }: {
   row?: Approval;
+  year: string;
   rules: Schema["Rule"][];
   save: (next: Approval) => string | undefined;
   cancel: () => void;
@@ -163,6 +165,33 @@ function ApprovalForm({
         !overload &&
         field("until", "Last term (optional)", "Spring 2027")}
       <div className="approval-scope" key={kind}>
+        {degreeRule && (
+          <label className="stack">
+            Catalog covered
+            <select
+              name="catalog_year"
+              defaultValue={initial ? (initial.catalog_year ?? "") : year}
+            >
+              <option value={year}>{year} only</option>
+              {initial?.catalog_year && initial.catalog_year !== year && (
+                <option value={initial.catalog_year}>
+                  {initial.catalog_year} only
+                </option>
+              )}
+              <option value="">All catalogs covered by one decision</option>
+            </select>
+            <small>
+              Use all catalogs only if the decision explicitly covers every
+              edition.
+            </small>
+          </label>
+        )}
+        {kind === "progression" && (
+          <small>
+            For a published B, this exception permits C for the selected degree
+            requirement. Registration minimums still apply.
+          </small>
+        )}
         {duplicate && (
           <>
             <small>
@@ -372,7 +401,7 @@ export function Approvals({
             <div className="row" key={index}>
               <div>
                 <b>
-                  {kinds[row.kind]} · {statuses[row.status]}
+                  {index + 1}. {kinds[row.kind]} · {statuses[row.status]}
                 </b>
                 <div>
                   {[
@@ -382,6 +411,7 @@ export function Approvals({
                       : "",
                     rules.find((r) => r.id === row.rule)?.title ?? row.rule,
                     row.topic,
+                    row.catalog_year && row.catalog_year + " only",
                     row.credits && row.credits + " cr",
                     row.start && "From " + row.start,
                     row.until && "Through " + row.until,
@@ -433,6 +463,7 @@ export function Approvals({
           key={`decision-${degree.year}-${branch}`}
           row={approvals[editing]}
           rules={rules}
+          year={degree.year}
           save={save}
           cancel={() => setEditing(null)}
         />

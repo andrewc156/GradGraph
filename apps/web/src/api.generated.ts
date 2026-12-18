@@ -220,6 +220,8 @@ export interface components {
              * @default
              */
             rule: string;
+            /** Catalog Year */
+            catalog_year?: string | null;
             /**
              * Status
              * @default pending
@@ -1326,6 +1328,8 @@ export interface components {
             evidence: components["schemas"]["Allocation"][];
             /** Issues */
             issues: string[];
+            /** Progression Approval */
+            progression_approval?: number | null;
         };
         /** Registration */
         Registration: {

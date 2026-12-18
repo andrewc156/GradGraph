@@ -76,13 +76,18 @@ def recognized(req: AuditRequest, edition: Edition):
     earned_codes = {a.course for a in rows}
     issues.extend(note for code, note in edition.cautions.items() if code in earned_codes)
     for ex in req.approvals:
-        if not ex.compatible_levels:
+        if ex.catalog_year and ex.catalog_year != req.year:
+            issues.append(
+                f"The {ex.kind} decision for {', '.join(ex.courses) or ex.rule} covers "
+                f"{ex.catalog_year}. Would KSU also approve it for {req.year}?"
+            )
+        elif not ex.compatible_levels:
             issues.append(
                 f"Registration §2.5 limits degree substitutions to one course level. "
                 f"Confirm the mapping from {', '.join(ex.courses)} to {', '.join(ex.substitutes_for)} "
                 "with KSU. Enter independent decisions separately."
             )
-        elif not ex.active(req.as_of):
+        elif not ex.active(req.as_of, req.year):
             issues.append(
                 f"Confirm {ex.kind} approval for {', '.join(ex.courses) or ex.rule} as of {req.as_of}."
             )
@@ -91,6 +96,7 @@ def recognized(req: AuditRequest, edition: Edition):
 
 def _trace(progress: Progress, req: AuditRequest, edition: Edition):
     rule = progress.rule
+    minimum = "C" if progress.progression_approval else rule.grade
     if progress.state not in ("unmet", "review"):
         return
     for lead in edition.review_leads:
@@ -110,16 +116,17 @@ def _trace(progress: Progress, req: AuditRequest, edition: Edition):
                     f"Resolve the {a.grade} in {a.course} before planning a repeat."
                     + (" Re-enrollment cannot clear an incomplete." if a.grade == "I" else "")
                 )
-            elif a.grade in POINTS and POINTS[a.grade] < POINTS[rule.grade]:
-                progress.issues.append(f"{a.course} has {a.grade}. Published minimum {rule.grade}.")
+            elif a.grade in POINTS and POINTS[a.grade] < POINTS[minimum]:
+                label = "Approved" if progress.progression_approval else "Published"
+                progress.issues.append(f"{a.course} has {a.grade}. {label} minimum {minimum}.")
             elif (
                 a.grade not in POINTS
-                and a.grade_strength < POINTS[rule.grade]
+                and a.grade_strength < POINTS[minimum]
                 and a.earned
-                and rule.grade != "D"
+                and minimum != "D"
             ):
                 progress.issues.append(
-                    f"Ask whether {a.grade} meets the {rule.grade} minimum for {a.course}."
+                    f"Ask whether {a.grade} meets the {minimum} minimum for {a.course}."
                 )
                 progress.state = "review"
             elif a.course in rule.topic_for:

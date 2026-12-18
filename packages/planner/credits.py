@@ -1,12 +1,30 @@
 """Credit identities and scoped substitutions shared by audit and enrollment."""
 
 from collections import defaultdict
+from collections.abc import Sequence
 from dataclasses import dataclass
 from itertools import product
 
 from .audit_types import AuditRequest, Substitution
 from .catalog import Edition, Rule
-from .records import POINTS, Attempt
+from .records import POINTS, Approval, Attempt
+
+
+def progression_approval(
+    rule: Rule, decisions: Sequence[Approval], year: str, term: str
+) -> int | None:
+    """The published B remains on the rule even when a decision allows C."""
+    if rule.operator != "course" or rule.grade != "B":
+        return None
+    for number, decision in enumerate(decisions, 1):
+        if (
+            decision.kind == "progression"
+            and rule.courses[0] in decision.courses
+            and (not decision.rule or decision.rule == rule.id)
+            and decision.active(term, year)
+        ):
+            return number
+    return None
 
 
 @dataclass(frozen=True)
@@ -39,7 +57,7 @@ class Credit:
                 decision.kind == "topic"
                 and decision.rule == rule.id
                 and decision.courses == [self.code]
-                and decision.active(request.as_of)
+                and decision.active(request.as_of, request.year)
                 and all(r.topic.casefold() == decision.topic.casefold() for r in self.inputs)
             ):
                 return number
@@ -59,13 +77,7 @@ class Credit:
         if rule.operator == "any_of" and self.hours < rule.hours:
             return False
         minimum = rule.grade
-        if minimum == "B" and any(
-            ex.kind == "progression"
-            and self.code in ex.courses
-            and (not ex.rule or ex.rule == rule.id)
-            and ex.active(request.as_of)
-            for ex in request.approvals
-        ):
+        if progression_approval(rule, request.approvals, request.year, request.as_of):
             minimum = "C"
         if self.code in rule.topic_for and self.topic_approval(rule, request) is None:
             return False
@@ -98,7 +110,11 @@ def credit_options(rows: list[Attempt], edition: Edition, request: AuditRequest)
             row.course, ((row, row.credits),), (row,), required_major=row.course in reserved
         )
     for number, ex in enumerate(request.approvals, 1):
-        if ex.kind != "degree" or not ex.active(request.as_of) or not ex.compatible_levels:
+        if (
+            ex.kind != "degree"
+            or not ex.active(request.as_of, request.year)
+            or not ex.compatible_levels
+        ):
             continue
         if not set(ex.substitutes_for) <= edition.courses.keys():
             continue
@@ -143,7 +159,7 @@ def credit_options(rows: list[Attempt], edition: Edition, request: AuditRequest)
 
 def waived(request: AuditRequest, rule: Rule) -> bool:
     return any(
-        ex.kind == "waiver" and ex.rule == rule.id and ex.active(request.as_of)
+        ex.kind == "waiver" and ex.rule == rule.id and ex.active(request.as_of, request.year)
         for ex in request.approvals
     )
 

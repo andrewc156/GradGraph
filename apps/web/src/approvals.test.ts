@@ -39,6 +39,24 @@ it("keeps the scope and course order of a documented substitution", () => {
   });
 });
 
+it("keeps a progression exception local to the catalog that granted it", () => {
+  const fields = {
+    kind: "progression",
+    courses: "CSE 1322",
+    rule: "field.CSE1322",
+  };
+  expect(
+    submit({ ...fields, catalog_year: "2025-2026" }).data?.catalog_year,
+  ).toBe("2025-2026");
+  expect(submit({ ...fields, catalog_year: "" }).data?.catalog_year).toBeNull();
+  expect(submit({ ...fields, catalog_year: "2025-2027" }).success).toBe(false);
+  expect(
+    submit({ ...fields, catalog_year: "2025-2026", kind: "permission" })
+      .success,
+  ).toBe(false);
+  expect(submit({ ...fields, topic: "Robotics" }).success).toBe(false);
+});
+
 it("normalizes the target course without changing a registration rule ID", () => {
   const fields = {
     kind: "prerequisite",

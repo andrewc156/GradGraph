@@ -81,10 +81,19 @@ def report() -> str:
                 "Confirm that interpretation with advising. These seven hours produce no surplus. "
                 "For science the model assigns the surplus to a stand-alone lab or a combined laboratory course. "
                 "An ordered sequence uses the second lab. The receiving field or major requires C on that credit. "
-                "The catalog does not settle every mixed-grade combination. Confirm the allocation before repeating any course. "
-                "An accepted non-letter grade still needs evidence that the receiving minimum is met. "
+                "The catalog does not settle every mixed-grade combination. Confirm the allocation before repeating any course."
+            ),
+            "",
+            (
+                "An accepted non-letter grade needs evidence that the receiving minimum is met. "
                 "Use the [documented minimum](../tests/test_nonletter_minimum.py) for degree and enrollment thresholds. "
                 "In a record, `approved` accepts C, B or A. A legacy `true` covers C. A course substitution alone does not certify a grade. None of these entries adds GPA points."
+            ),
+            "",
+            (
+                "The editor limits new degree decisions to the catalog on record by default. Only choose all catalogs with evidence for that scope. "
+                "In JSON, set `catalog_year` on a substitution, waiver, topic classification or progression decision. An omitted year has no edition restriction. "
+                "The [scope tests](../tests/test_grade_scope.py) check the audit, comparison and GPA projection. A progression exception can lower a published B to C within its scope. It cannot grant registration clearance."
             ),
             "",
             "## Dated university policies",

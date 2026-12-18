@@ -63,7 +63,15 @@ export function Requirement({
       </summary>
       <div className="trace">
         <p>
-          Minimum grade {rule.grade}.{" "}
+          {item.progression_approval ? (
+            <>
+              Published minimum grade {rule.grade}. Approval{" "}
+              {item.progression_approval} permits C for this requirement.
+              Registration minimums still apply.
+            </>
+          ) : (
+            <>Minimum grade {rule.grade}.</>
+          )}{" "}
           {gradeSource ? (
             <a href={gradeSource.url} target="_blank" rel="noreferrer">
               {gradeSource.edition} grade rule <ExternalLink size={14} />
