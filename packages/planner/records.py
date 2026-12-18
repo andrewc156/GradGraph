@@ -186,8 +186,26 @@ class Attempt(Model):
         return 0
 
     @property
-    def credit_rank(self) -> tuple[int, bool, int, int, str]:
-        return self.grade_strength, self.instruction, term_number(self.term), -self.credits, self.id
+    def exam_credit(self) -> bool:
+        return self.origin == "exam" or self.grade in {"K", "EX"}
+
+    @property
+    def replacement_floor(self) -> int:
+        """A completed C supersedes duplicate exam credit, even with a higher approval."""
+        return POINTS["C"] if self.exam_credit else self.grade_strength
+
+    @property
+    def credit_rank(self) -> tuple[int, bool, int, int, bool, int, int, str]:
+        return (
+            self.replacement_floor,
+            not self.exam_credit,
+            self.credits if self.exam_credit else 0,
+            self.grade_strength,
+            self.instruction,
+            term_number(self.term),
+            -self.credits,
+            self.id,
+        )
 
     @property
     def recognized(self) -> bool:

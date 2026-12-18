@@ -190,12 +190,43 @@ def _simultaneous_repeats(group: list[Attempt], ambiguities: list[str]) -> None:
             )
         weights = defaultdict(set)
         for row in rows:
-            weights[row.grade_strength, row.instruction].add(row.credits)
+            if not row.exam_credit:
+                weights[row.grade_strength, row.instruction].add(row.credits)
         if any(len(values) > 1 for values in weights.values()):
             ambiguities.append(
                 f"{label}: attempts in the same term have different credit amounts. "
                 "The estimate uses the smaller amount on a tie. Confirm which attempt counts."
             )
+
+
+def _exam_notes(
+    group: list[Attempt], winner: Attempt, reasons: dict[str, str], ambiguities: list[str]
+) -> None:
+    """Course credit and exam credit for one equivalency can be earned only once."""
+    awards = [row for row in group if row.earned and row.exam_credit]
+    if not awards:
+        return
+    for row in awards:
+        if row.id != winner.id:
+            reasons[row.id] = (
+                "Kept the largest exam credit award for this course once."
+                if winner.exam_credit
+                else "A completed course at C or above takes precedence over exam credit."
+            )
+    latest = max(term_number(a.term) for a in awards)
+    if any(
+        r.grade in {"F", "WF", "V"} and term_number(r.term) <= latest and not r.exam_credit
+        for r in group
+    ):
+        ambiguities.append(
+            f"{winner.course}: verify the exam type and posting with KSU. Under §6.7.2 "
+            "a previous failure or audit can prevent CLEP or DSST credit."
+        )
+    if winner.exam_credit and any(r.earned and not r.exam_credit for r in group):
+        ambiguities.append(
+            f"{winner.course}: this estimate uses the exam award. Confirm which credit applies "
+            "when the completed course lacks a confirmed C or higher."
+        )
 
 
 def _repeats(group: list[Attempt], enrollments: set[int], ambiguities: list[str]) -> dict[str, str]:
@@ -307,6 +338,7 @@ def posted_gpa(
             ambiguities.append(f"{row.course}: verify {row.grade} under the policy for {row.term}.")
 
     earned_by_course = {}
+    exam_notes = {}
     qualifying = set()
     excluded = {}
     for key, group in groups.items():
@@ -314,6 +346,8 @@ def posted_gpa(
         passing = [row for row in group if row.earned]
         if passing:
             earned_by_course[key] = max(passing, key=lambda r: r.credit_rank)
+            if len(group) > 1:
+                _exam_notes(group, earned_by_course[key], exam_notes, ambiguities)
         local = [row for row in passing if row.instruction and row.id not in excluded]
         if local:
             qualifying.add(max(local, key=lambda r: r.credit_rank).id)
@@ -368,6 +402,8 @@ def posted_gpa(
             reason = "Academic Renewal. Retained in cumulative GPA."
         else:
             reason = excluded.get(row.id, "Included in both GPAs.")
+        if row.id in exam_notes:
+            reason += " " + exam_notes[row.id]
         if row.id in suppressed:
             reason += f" Documented duplicate. Only {suppressed[row.id]} contributes earned hours."
         ledger.append(

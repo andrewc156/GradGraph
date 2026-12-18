@@ -117,7 +117,7 @@ def domain(request: PlanRequest) -> Domain:
         and row.course in choices
         and row.course not in prefs.excluded
         and row.id not in req.allocation_pins
-        and POINTS[new_grade(request, row.course)] < row.credit_rank[0]
+        and POINTS[new_grade(request, row.course)] < row.replacement_floor
         and (
             missing_residence
             or (
@@ -203,7 +203,7 @@ def domain(request: PlanRequest) -> Domain:
         if code in earned_by_code and code not in explicit:
             past = earned_by_code[code]
             if past.grade_strength >= level:
-                if past.instruction or past.repeat_credit or POINTS[grade] < past.credit_rank[0]:
+                if past.instruction or past.repeat_credit or POINTS[grade] < past.replacement_floor:
                     continue
                 residence_only = True
         if code not in entries and code not in known | assumed | imported:

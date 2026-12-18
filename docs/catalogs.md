@@ -60,6 +60,8 @@ The [per-edition credit indexes](../data/sources/course_hours) contain code, tit
 - [Learning Support / PDF p. 89](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2022-2023-undergrad-catalog.pdf#page=89) · 2026-12-17. Archived grading exclusion for support coursework including MATH 0989 and MATH 0998. Check older records and the exact attempted semester.
 - [Learning Support Advising / LE, LM1 and LM2](https://campus.kennesaw.edu/current-students/academics/academic-advising/resources/learning-support-advising.php) · 2026-12-18. Paired registration requires designated sections. Have the advisor confirm placement, section links and any hold.
 - [CCSE / Prerequisite bypass guidance](https://campus.kennesaw.edu/colleges-departments/ccse/advising/forms/prereq-bypass-form.php) · 2026-12-18. Ask CCSE about prior MATH 1112 credit for CSE 1322 or registration trouble after a transfer substitution. This guidance offers no automatic equivalence.
+- [Office of the Registrar / Credit-by-Exam / Quick Guidelines](https://campus.kennesaw.edu/current-students/registrar/transfer/credit-by-exam.php) · 2026-12-18. For the same course, count one exam award at the highest hour value. A completed C or higher takes precedence. Elective codes ending in T00 can represent distinct awards.
+- [Academic policies §6.7.2 / PDF pp. 101–102](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=101) · 2026-12-18. Check previous failures, audits and the method of assessment before relying on prior learning credit. CLEP and DSST have specific limits.
 
 ## 2016-2017
 
