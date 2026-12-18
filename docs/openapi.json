@@ -66,6 +66,45 @@
         }
       }
     },
+    "/catalogs/{year}/credit-checks": {
+      "get": {
+        "summary": "Credit Checks",
+        "operationId": "credit_checks_catalogs__year__credit_checks_get",
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Year"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreditComparison"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/course-credits/{year}": {
       "get": {
         "summary": "Course Credits",
@@ -1890,6 +1929,58 @@
         ],
         "title": "CourseChange"
       },
+      "CourseCheck": {
+        "properties": {
+          "course": {
+            "$ref": "#/components/schemas/Course"
+          },
+          "captured": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Captured"
+          },
+          "content_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Content Hash"
+          },
+          "semester": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Listing"
+              },
+              {
+                "$ref": "#/components/schemas/Source"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Semester"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "course",
+          "captured",
+          "content_hash",
+          "semester"
+        ],
+        "title": "CourseCheck"
+      },
       "CourseHeading": {
         "properties": {
           "title": {
@@ -2023,6 +2114,45 @@
           "url"
         ],
         "title": "CreditCitation"
+      },
+      "CreditComparison": {
+        "properties": {
+          "year": {
+            "type": "string",
+            "title": "Year"
+          },
+          "degree_version": {
+            "type": "string",
+            "title": "Degree Version"
+          },
+          "semester_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Semester Version"
+          },
+          "courses": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/CourseCheck"
+            },
+            "type": "object",
+            "title": "Courses"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "year",
+          "degree_version",
+          "semester_version",
+          "courses"
+        ],
+        "title": "CreditComparison"
       },
       "CreditDirectory": {
         "properties": {
@@ -3436,6 +3566,110 @@
           "after"
         ],
         "title": "Link"
+      },
+      "Listing": {
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.:-]{1,80}$",
+            "title": "Source Id"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://(?:[\\w-]+\\.)?kennesaw\\.edu/",
+            "title": "Url"
+          },
+          "edition": {
+            "type": "string",
+            "title": "Edition"
+          },
+          "locator": {
+            "type": "string",
+            "title": "Locator"
+          },
+          "retrieved_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retrieved At"
+          },
+          "content_hash": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Content Hash"
+          },
+          "effective_from": {
+            "type": "string",
+            "title": "Effective From"
+          },
+          "effective_until": {
+            "type": "string",
+            "title": "Effective Until"
+          },
+          "review_state": {
+            "type": "string",
+            "enum": [
+              "checked",
+              "partial",
+              "unavailable",
+              "conflict"
+            ],
+            "title": "Review State"
+          },
+          "format": {
+            "type": "string",
+            "title": "Format"
+          },
+          "finding": {
+            "type": "string",
+            "title": "Finding"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "hours": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "maxItems": 19,
+            "minItems": 1,
+            "title": "Hours"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_id",
+          "url",
+          "edition",
+          "locator",
+          "retrieved_at",
+          "content_hash",
+          "effective_from",
+          "effective_until",
+          "review_state",
+          "format",
+          "finding",
+          "title",
+          "hours"
+        ],
+        "title": "Listing"
       },
       "Meeting": {
         "properties": {

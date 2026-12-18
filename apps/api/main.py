@@ -23,6 +23,7 @@ from packages.planner.outcome import PlanResult
 from packages.planner.sample import SampleRequest, SampleResult, solve_sample
 from packages.planner.scenario import PlanRequest
 from packages.planner.schedule import SectionSnapshot
+from packages.planner.semester import CreditComparison, compare_credits
 from packages.planner.solve import solve_plan
 
 
@@ -86,6 +87,16 @@ def edition(year: str) -> Edition:
         return catalog(year)
     except (ValueError, FileNotFoundError) as exc:
         raise HTTPException(404, "Catalog unavailable") from exc
+
+
+@api.get("/catalogs/{year}/credit-checks")
+def credit_checks(year: str) -> CreditComparison:
+    if year not in YEARS:
+        raise HTTPException(404, "Unknown catalog edition")
+    try:
+        return compare_credits(year)
+    except (ValueError, OSError) as exc:
+        raise HTTPException(503, "Credit comparison unavailable") from exc
 
 
 @api.get("/course-credits/{year}")

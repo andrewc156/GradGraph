@@ -16,6 +16,7 @@ from packages.planner.catalog import (
     Branch,
     CoreGuidance,
     Course,
+    CourseDirectory,
     Edition,
     LabRoute,
     ReviewLead,
@@ -33,18 +34,6 @@ class Pathway(Model):
     required: list[CourseCode]
     choice: list[CourseCode]
     topic_for: list[CourseCode]
-
-
-class CourseEntry(Model):
-    title: str = Field(min_length=1, max_length=240)
-    hours: list[int] = Field(min_length=1, max_length=18)
-    source_id: str
-    page: int | None = Field(default=None, ge=1)
-
-
-class CourseDirectory(Model):
-    sources: dict[str, Source]
-    entries: dict[CourseCode, CourseEntry]
 
 
 class Facts(Model):

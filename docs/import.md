@@ -164,6 +164,8 @@ The first command checks the reviewed digests and dates. A fresh download can ch
 
 ### Compare fall credit options across years
 
+In **Audit → Sources and assumptions → Check course hours**, select a course to compare its publication with the fall of the same year. The browser fetches the local [comparison](../packages/planner/semester.py) for the whole edition from `GET /catalogs/{year}/credit-checks` on demand. Selecting a course stays in the browser. The two revision IDs identify the degree and the set of semester captures. If the semester file is missing or belongs to another year, the degree audit still works.
+
 A separate [semester check](../scripts/semester_credits.py) compares each named course with its own fall entry. Use the same saved file and metadata format. For example, use `owl-201608-CS3304.html` and `owl-201608-CS3304.meta` for Fall 2016. Keep the capture folder local. Each public link identifies a course and semester. The credit field can express a range or separate choices.
 
 ```sh

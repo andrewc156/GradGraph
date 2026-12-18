@@ -7,8 +7,9 @@ from packages.planner.catalog import CURRENT, ROOT, YEARS, catalog, policy_sourc
 from packages.planner.directory import load_directory
 from packages.planner.enrollment import rulebook, strict_cycles
 from packages.planner.records import DEPARTMENT_GPA, REPEATS
+from packages.planner.semester import locator, term_for
 from scripts.course_directory import archive
-from scripts.owl_evidence import cases, locator, term_for
+from scripts.owl_evidence import cases
 
 OUTPUT = ROOT / "docs" / "registration.md"
 

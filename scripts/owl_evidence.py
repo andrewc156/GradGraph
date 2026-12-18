@@ -12,6 +12,7 @@ from bs4 import BeautifulSoup
 from packages.planner.catalog import Source
 from packages.planner.enrollment import Registration, rulebook
 from packages.planner.records import academic_year
+from packages.planner.semester import locator, term_for
 from scripts.registration_evidence import Routes, expression, modeled, one
 
 # Limit the controls to the six published semesters reviewed. Historical rows
@@ -29,7 +30,6 @@ CURRENT_CASES = (
     "MATH 2345",
     "STAT 2332",
 )
-SEASONS = {"08": "Fall", "01": "Spring", "05": "Summer"}
 CODES = ("202508", "202601", "202605", "202608", "202701", "202705")
 NAME = re.compile(
     r"Undergraduate Semester level ([A-Z]{2,6} [1-4]\d{3}[A-Z]?) Minimum Grade of ([BC])\b"
@@ -39,20 +39,6 @@ SWE_EXTRA = (
     | one("course/C/IT 1324")
     | one("course/C/IT 1323", "course/C/IT 1323L")
 )
-
-
-def term_for(code: str) -> str:
-    return f"{SEASONS[code[-2:]]} {code[:4]}"
-
-
-def locator(code: str, course: str) -> tuple[str, str]:
-    subject, number = course.split()
-    key = f"owl.{code}.{subject}{number}"
-    url = (
-        "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail"
-        f"?cat_term_in={code}&crse_numb_in={number}&subj_code_in={subject}"
-    )
-    return key, url
 
 
 def cases():

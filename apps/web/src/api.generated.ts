@@ -38,6 +38,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/catalogs/{year}/credit-checks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Credit Checks */
+        get: operations["credit_checks_catalogs__year__credit_checks_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/course-credits/{year}": {
         parameters: {
             query?: never;
@@ -663,6 +680,16 @@ export interface components {
             /** Hours Change */
             hours_change: number;
         };
+        /** CourseCheck */
+        CourseCheck: {
+            course: components["schemas"]["Course"];
+            /** Captured */
+            captured: string | null;
+            /** Content Hash */
+            content_hash: string | null;
+            /** Semester */
+            semester: components["schemas"]["Listing"] | components["schemas"]["Source"] | null;
+        };
         /** CourseHeading */
         CourseHeading: {
             /** Title */
@@ -705,6 +732,19 @@ export interface components {
             business_url?: string | null;
             /** Non Stem Url */
             non_stem_url?: string | null;
+        };
+        /** CreditComparison */
+        CreditComparison: {
+            /** Year */
+            year: string;
+            /** Degree Version */
+            degree_version: string;
+            /** Semester Version */
+            semester_version: string | null;
+            /** Courses */
+            courses: {
+                [key: string]: components["schemas"]["CourseCheck"];
+            };
         };
         /** CreditDirectory */
         CreditDirectory: {
@@ -1157,6 +1197,38 @@ export interface components {
             before: string;
             /** After */
             after: string;
+        };
+        /** Listing */
+        Listing: {
+            /** Source Id */
+            source_id: string;
+            /** Url */
+            url: string;
+            /** Edition */
+            edition: string;
+            /** Locator */
+            locator: string;
+            /** Retrieved At */
+            retrieved_at: string | null;
+            /** Content Hash */
+            content_hash: string | null;
+            /** Effective From */
+            effective_from: string;
+            /** Effective Until */
+            effective_until: string;
+            /**
+             * Review State
+             * @enum {string}
+             */
+            review_state: "checked" | "partial" | "unavailable" | "conflict";
+            /** Format */
+            format: string;
+            /** Finding */
+            finding: string;
+            /** Title */
+            title: string;
+            /** Hours */
+            hours: number[];
         };
         /** Meeting */
         Meeting: {
@@ -2101,6 +2173,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Edition"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    credit_checks_catalogs__year__credit_checks_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                year: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreditComparison"];
                 };
             };
             /** @description Validation Error */

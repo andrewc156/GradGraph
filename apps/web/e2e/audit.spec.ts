@@ -819,3 +819,56 @@ test("a credit decision can retain the lower grade with both grades in the GPA",
     "3.00",
   );
 });
+
+test("course hours are checked locally against the selected edition, including a missing fall listing", async ({
+  page,
+}) => {
+  const requests: string[] = [];
+  page.on("request", (req) => {
+    if (
+      req.url().includes("credit-checks") ||
+      req.url().includes("kennesaw.edu")
+    )
+      requests.push(req.url());
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: "New plan" }).click();
+  await page.getByRole("button", { name: "Audit", exact: true }).click();
+  const summary = page.getByText("Check 2026-2027 course hours", {
+    exact: true,
+  });
+  await expect(summary).toBeVisible();
+  expect(requests).toEqual([]);
+  await summary.focus();
+  await page.keyboard.press("Enter");
+  const choice = page.getByLabel("Degree or core course");
+  await choice.selectOption("CS 3305");
+  const view = page.locator("details").filter({ has: choice });
+  await expect(view).toContainText("Catalog · 3 cr");
+  await expect(view).toContainText("Fall 2026 · 3 cr");
+  await expect(
+    view.getByRole("link", { name: /Course entry/ }),
+  ).toHaveAttribute("href", /soar\.kennesaw\.edu.*#page=\d+/);
+  await expect(view.getByRole("link", { name: /Owl Express/ })).toHaveAttribute(
+    "href",
+    /cat_term_in=202608&crse_numb_in=3305&subj_code_in=CS/,
+  );
+  await page.getByRole("button", { name: "Record", exact: true }).click();
+  await page.getByLabel("Catalog on record").selectOption("2016-2017");
+  await page.getByRole("button", { name: "Audit", exact: true }).click();
+  await page.getByText("Check 2016-2017 course hours", { exact: true }).click();
+  await choice.selectOption("CS 4472");
+  await expect(view).toContainText("Catalog · 3 cr");
+  await expect(view).toContainText("Fall 2016 · No listing");
+  await expect(view).toContainText("The degree option is unchanged.");
+  await expect(view).not.toContainText("Fall 2026");
+  await choice.selectOption("CS 3304");
+  await expect(view).toContainText("Fall 2016 · 4 cr");
+  await expect(view).toContainText(
+    "The semester and catalog credit options agree.",
+  );
+  expect(requests.map((url) => new URL(url).pathname)).toEqual([
+    "/catalogs/2026-2027/credit-checks",
+    "/catalogs/2016-2017/credit-checks",
+  ]);
+});

@@ -6,8 +6,8 @@ import json
 import pytest
 
 from packages.planner.catalog import CURRENT, YEARS, catalog
-from scripts.owl_evidence import locator
-from scripts.semester_credits import SemesterCredits, capture, checked, stage
+from packages.planner.semester import DIRECTORY, SemesterCredits, checked, locator
+from scripts.semester_credits import capture, stage
 
 
 def page(folder, year, course, label, name="Synthetic course", term=None):
@@ -208,9 +208,7 @@ def test_a_course_cannot_be_both_present_and_unavailable(tmp_path):
 
 
 def test_every_reviewed_semester_has_individual_major_and_math_controls():
-    from scripts.semester_credits import DIRECTORY
-
-    for year in YEARS:
+    for year in (y for y in YEARS if y <= CURRENT):
         path = DIRECTORY / f"{year}.json"
         review = SemesterCredits.model_validate_json(path.read_bytes())
         degree = catalog(year)
@@ -225,3 +223,75 @@ def test_every_reviewed_semester_has_individual_major_and_math_controls():
         assert not set(review.entries) & set(review.unavailable)
     first = SemesterCredits.model_validate_json((DIRECTORY / "2016-2017.json").read_bytes())
     assert "CS 4472" in first.unavailable
+
+
+@pytest.mark.parametrize("year", [y for y in YEARS if y <= CURRENT])
+def test_credit_comparison_links_each_course_to_its_own_fall_and_publication(year):
+    from fastapi.testclient import TestClient
+
+    from apps.api.main import app
+
+    r = TestClient(app).get(f"/catalogs/{year}/credit-checks")
+    assert r.status_code == 200
+    body = r.json()
+    degree = catalog(year)
+    assert body["year"] == year
+    assert body["degree_version"] == degree.version
+    path = DIRECTORY / f"{year}.json"
+    assert body["semester_version"] == hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+    assert list(body["courses"]) == sorted(degree.courses)
+    for code, row in body["courses"].items():
+        assert row["course"] == degree.courses[code].model_dump(mode="json")
+        if degree.courses[code].detail_url:
+            assert row["captured"] and len(row["content_hash"]) == 64
+        else:
+            assert row["captured"] is row["content_hash"] is None
+        item = row["semester"]
+        if item is not None:
+            assert item["url"] == locator(year[:4] + "08", code)[1]
+            if item["review_state"] == "checked":
+                assert item["hours"] == sorted(
+                    {row["course"]["credits"], *row["course"]["variable"]}
+                )
+    key = "CS 3304" if year < "2018-2019" else "CS 3305"
+    assert body["courses"][key]["semester"]["hours"] == ([4] if key == "CS 3304" else [3])
+    if year == "2016-2017":
+        entry = body["courses"]["CS 4472"]
+        assert entry["course"]["credits"] == 3
+        assert entry["semester"]["review_state"] == "unavailable"
+        assert "hours" not in entry["semester"]
+
+
+def test_missing_or_stale_comparison_cannot_leak_another_edition_or_break_audit(
+    tmp_path, monkeypatch
+):
+    from fastapi.testclient import TestClient
+
+    from apps.api.main import app
+    from packages.planner import semester
+
+    monkeypatch.setattr(semester, "DIRECTORY", tmp_path)
+    client = TestClient(app)
+    path = f"/catalogs/{CURRENT}/credit-checks"
+    assert client.get("/catalogs/missing/credit-checks").status_code == 404
+    semester.compare_credits.cache_clear()
+    try:
+        body = client.get(path).json()
+        assert body["semester_version"] is None
+        assert all(r["semester"] is None for r in body["courses"].values())
+        assert body["courses"]["CS 3305"]["captured"]
+        page(tmp_path, CURRENT, "CS 3305", "2.000")
+        dest = tmp_path / f"{CURRENT}.json"
+        stage(tmp_path, catalog(CURRENT), dest)
+        semester.compare_credits.cache_clear()
+        row = client.get(path).json()["courses"]["CS 3305"]
+        assert row["semester"]["review_state"] == "conflict"
+        assert row["course"]["credits"] == 3
+        assert row["semester"]["hours"] == [2]
+        dest.write_bytes((DIRECTORY / f"{YEARS[0]}.json").read_bytes())
+        semester.compare_credits.cache_clear()
+        assert client.get(path).status_code == 503
+        assert client.get(f"/catalogs/{CURRENT}").status_code == 200
+        assert client.post("/audit", json={"year": CURRENT, "attempts": []}).status_code == 200
+    finally:
+        semester.compare_credits.cache_clear()

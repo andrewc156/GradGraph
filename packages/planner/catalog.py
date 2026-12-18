@@ -132,6 +132,18 @@ class Source(Model):
         return self
 
 
+class CourseEntry(Model):
+    title: str = Field(min_length=1, max_length=240)
+    hours: list[int] = Field(min_length=1, max_length=18)
+    source_id: str
+    page: int | None = Field(default=None, ge=1)
+
+
+class CourseDirectory(Model):
+    sources: dict[str, Source]
+    entries: dict[CourseCode, CourseEntry]
+
+
 class Course(Model):
     code: CourseCode
     title: str

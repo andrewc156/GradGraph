@@ -1,72 +1,21 @@
 """Cross-check degree course hours against a separate Fall Owl Express listing."""
 
 import argparse
-from datetime import datetime
 from pathlib import Path
 
 from bs4 import BeautifulSoup
-from pydantic import Field, StrictInt
 
-from packages.planner.catalog import DATA, YEARS, Edition, Source, catalog
-from packages.planner.records import CourseCode, Model
-from scripts.owl_evidence import course_detail, locator, read_detail, term_for
-
-DIRECTORY = DATA / "sources" / "semester_credits"
-
-
-class Listing(Source):
-    title: str = Field(min_length=1, max_length=200)
-    hours: list[StrictInt] = Field(min_length=1, max_length=19)
-
-
-class SemesterCredits(Model):
-    edition: str
-    entries: dict[CourseCode, Listing]
-    unavailable: dict[CourseCode, Source] = Field(
-        default_factory=dict, exclude_if=lambda rows: not rows
-    )
-
-
-def listing(
-    degree: Edition, course: str, title: str, hours: list[int], retrieved: str, digest: str
-) -> Listing:
-    if (
-        course not in degree.courses
-        or hours != sorted(set(hours))
-        or not hours
-        or min(hours) < 0
-        or max(hours) > 18
-        or not digest
-        or not retrieved
-        or datetime.fromisoformat(retrieved).tzinfo is None
-    ):
-        raise ValueError(f"Check the dated credit entry for {course}")
-    semester = degree.year[:4] + "08"
-    key, url = locator(semester, course)
-    term = term_for(semester)
-    expected = degree.courses[course]
-    values = sorted({expected.credits, *expected.variable})
-    same = hours == values
-    return Listing(
-        source_id=key + ".hours",
-        url=url,
-        edition=degree.year,
-        locator=f"Owl Express · {course} · {term} credit hours",
-        retrieved_at=retrieved,
-        content_hash=digest,
-        effective_from=term,
-        effective_until=term,
-        review_state="checked" if same else "conflict",
-        format="HTML",
-        title=title,
-        hours=hours,
-        finding="The semester and catalog credit options agree."
-        if same
-        else (
-            f"The catalog allows {', '.join(map(str, values))} hours. "
-            f"The semester record lists {', '.join(map(str, hours))}. Confirm the award with KSU."
-        ),
-    )
+from packages.planner.catalog import YEARS, Edition, catalog
+from packages.planner.semester import (
+    DIRECTORY,
+    SemesterCredits,
+    checked,
+    listing,
+    locator,
+    term_for,
+    unavailable_listing,
+)
+from scripts.owl_evidence import course_detail, read_detail
 
 
 def _empty_result(raw: bytes, term: str) -> bool:
@@ -87,32 +36,6 @@ def _empty_result(raw: bytes, term: str) -> bool:
     )
 
 
-def _missing(degree: Edition, code: str, stamp: str | None, digest: str | None) -> Source:
-    if (
-        code not in degree.courses
-        or not stamp
-        or not digest
-        or datetime.fromisoformat(stamp).tzinfo is None
-    ):
-        raise ValueError(f"Check the missing listing for {code}")
-    semester = degree.year[:4] + "08"
-    key, url = locator(semester, code)
-    term = term_for(semester)
-    return Source(
-        source_id=key + ".hours",
-        url=url,
-        edition=degree.year,
-        locator=f"Owl Express · {code} · {term} course detail request",
-        retrieved_at=stamp,
-        content_hash=digest,
-        effective_from=term,
-        effective_until=term,
-        review_state="unavailable",
-        format="HTML",
-        finding="No semester entry was displayed. The degree option is unchanged.",
-    )
-
-
 def capture(folder: Path, degree: Edition) -> SemesterCredits:
     """Read only named courses from this term. Preserve the catalog as a separate authority."""
     semester = degree.year[:4] + "08"
@@ -125,32 +48,11 @@ def capture(folder: Path, degree: Edition) -> SemesterCredits:
             continue
         raw, stamp, digest = read_detail(folder, semester, code)
         if _empty_result(raw, term_for(semester)):
-            unavailable[code] = _missing(degree, code, stamp, digest)
+            unavailable[code] = unavailable_listing(degree, code, stamp, digest)
             continue
         title, hours, _ = course_detail(raw, code, term_for(semester))
         entries[code] = listing(degree, code, title, hours, stamp, digest)
     return SemesterCredits(edition=degree.year, entries=entries, unavailable=unavailable)
-
-
-def checked(degree: Edition, review: SemesterCredits) -> tuple[int, int, int]:
-    """Rebuild all derived metadata and flag a stale comparison after a catalog change."""
-    if degree.year != review.edition:
-        raise ValueError("Semester comparison belongs to a different catalog")
-    if review.entries.keys() & review.unavailable.keys():
-        raise ValueError("A listing cannot also be unavailable")
-    for code, source in review.unavailable.items():
-        if source != _missing(degree, code, source.retrieved_at, source.content_hash):
-            raise ValueError(f"Check unavailable semester source for {code}")
-    matches = 0
-    for code, entry in review.entries.items():
-        expected = listing(
-            degree, code, entry.title, entry.hours, entry.retrieved_at, entry.content_hash
-        )
-        if entry != expected:
-            raise ValueError(f"Review changed semester evidence for {code} in {degree.year}")
-        matches += int(entry.review_state == "checked")
-    total = len(review.entries)
-    return matches, total - matches, len(degree.courses) - total
 
 
 def stage(folder: Path, degree: Edition, candidate: Path) -> SemesterCredits:

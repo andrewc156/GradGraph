@@ -8,8 +8,8 @@ from packages.planner.catalog import ROOT, YEARS, catalog, policy_sources
 from packages.planner.directory import course_directory
 from packages.planner.history import difference
 from packages.planner.library import library
-from scripts.semester_credits import DIRECTORY as SEMESTERS
-from scripts.semester_credits import SemesterCredits, checked
+from packages.planner.semester import DIRECTORY as SEMESTERS
+from packages.planner.semester import SemesterCredits, checked
 
 DEST = ROOT / "docs" / "catalogs.md"
 

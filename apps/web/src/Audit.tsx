@@ -6,6 +6,7 @@ import {
   CircleDashed,
   CircleHelp,
 } from "lucide-react";
+import { CreditChecks } from "./CreditChecks";
 import { CreditLink, type CreditSources } from "./CreditLink";
 import { pendingGrade } from "./gpaModel";
 import type { Schema } from "./profile";
@@ -407,6 +408,7 @@ export function Audit({
       </section>
       <section className="panel">
         <h2>Sources and assumptions</h2>
+        <CreditChecks year={result.year} version={result.version} />
         {result.notes.map((n, i) => (
           <p key={i}>{n}</p>
         ))}

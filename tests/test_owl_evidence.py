@@ -7,7 +7,8 @@ import pytest
 
 from packages.planner.enrollment import enrollment_check, rulebook
 from packages.planner.records import Approval, Attempt
-from scripts.owl_evidence import cases, inspect, locator, term_for, verify
+from packages.planner.semester import locator, term_for
+from scripts.owl_evidence import cases, inspect, verify
 
 
 def html(course, formula, term="Spring Semester 2027"):
