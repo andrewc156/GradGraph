@@ -142,7 +142,9 @@ def standing_for(request: PlanRequest, term: str) -> Standing | Literal["low_gpa
     if term in prefs.standing:
         return prefs.standing[term]
     if term == prefs.start:
-        totals = posted_gpa(request.record.attempts, request.record.as_of).institutional
+        totals = posted_gpa(
+            request.record.attempts, request.record.as_of, approvals=request.record.approvals
+        ).institutional
         if totals.quality_points < 2 * totals.hours:
             return "low_gpa"
     earlier = (t for t in prefs.standing if term_number(t) < term_number(term))

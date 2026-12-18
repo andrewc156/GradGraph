@@ -22,7 +22,7 @@ def check_audit(request: AuditRequest, payload: dict) -> list[str]:
     if len(view.progress) != len(expected) or progress.keys() != expected.keys():
         return ["Missing or duplicate requirement"]
     errors = []
-    audit = posted_gpa(request.attempts, request.as_of)
+    audit = posted_gpa(request.attempts, request.as_of, approvals=request.approvals)
     earned = {line.attempt_id: line.earned_hours for line in audit.ledger if line.earned_hours}
     rows = {a.id: a for a in request.attempts if a.id in earned}
     credits = {

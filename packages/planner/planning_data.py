@@ -3,6 +3,7 @@
 import hashlib
 import json
 from collections import Counter
+from collections.abc import Sequence
 
 import ortools
 
@@ -13,7 +14,7 @@ from .gpa import NON_INSTRUCTION, posted_gpa
 from .graduation import graduation_checks
 from .offerings import availability, version
 from .outcome import SolveVersion
-from .records import POINTS, REPEAT_POLICIES, Attempt, Letter, term_number
+from .records import POINTS, REPEAT_POLICIES, Approval, Attempt, Letter, term_number
 from .scenario import PlanRequest
 from .schedule import Availability
 
@@ -91,8 +92,8 @@ def projected_record(req: PlanRequest, future: list[Attempt]) -> AuditRequest:
     return req.record.model_copy(update={"attempts": rows, "as_of": as_of})
 
 
-def earned_rows(rows: list[Attempt]) -> list[Attempt]:
-    ids = {r.attempt_id for r in posted_gpa(rows).ledger if r.earned_hours}
+def earned_rows(rows: list[Attempt], approvals: Sequence[Approval] = ()) -> list[Attempt]:
+    ids = {r.attempt_id for r in posted_gpa(rows, approvals=approvals).ledger if r.earned_hours}
     return [a for a in rows if a.id in ids]
 
 

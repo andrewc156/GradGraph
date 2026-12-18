@@ -1,5 +1,10 @@
 import { useState, type FormEvent } from "react";
-import { approvalSchema, readApproval, type Approval } from "./approvals";
+import {
+  approvalSchema,
+  duplicateProblem,
+  readApproval,
+  type Approval,
+} from "./approvals";
 import type { Attempt } from "./recordTypes";
 import type { Profile, Schema } from "./profile";
 import "./approvals.css";
@@ -21,6 +26,7 @@ const kinds = {
   repeat: "Repeat permission",
   permission: "Course permission",
   topic: "Concentration topic",
+  duplicate: "Duplicate credit",
   pairing: "Lecture and lab pairing exception",
   progression: "Progression grade exception",
 } satisfies Record<Approval["kind"], string>;
@@ -47,7 +53,7 @@ function ApprovalForm({
 }: {
   row?: Approval;
   rules: Schema["Rule"][];
-  save: (next: Approval) => void;
+  save: (next: Approval) => string | undefined;
   cancel: () => void;
 }) {
   const [kind, setKind] = useState<Approval["kind"]>(row?.kind ?? "degree");
@@ -55,6 +61,7 @@ function ApprovalForm({
   const overload = kind === "overload";
   const substitution = kind === "degree" || kind === "prerequisite";
   const topic = kind === "topic";
+  const duplicate = kind === "duplicate";
   const degreeRule =
     kind === "degree" || kind === "waiver" || kind === "progression" || topic;
   const choices = topic ? rules.filter((r) => r.topic_for?.length) : rules;
@@ -79,7 +86,14 @@ function ApprovalForm({
           ?.focus();
         return;
       }
-      return save(input);
+      const problem = save(input);
+      if (problem) {
+        setErrors({ courses: problem });
+        event.currentTarget
+          .querySelector<HTMLInputElement>('[name="courses"]')
+          ?.focus();
+      }
+      return;
     }
     const messages: Record<string, string> = {};
     for (const issue of result.error.issues)
@@ -139,10 +153,32 @@ function ApprovalForm({
           ))}
         </select>
       </label>
-      {field("start", overload ? "Term" : "First term (optional)", "Fall 2026")}
-      {!overload && field("until", "Last term (optional)", "Spring 2027")}
+      {!duplicate &&
+        field(
+          "start",
+          overload ? "Term" : "First term (optional)",
+          "Fall 2026",
+        )}
+      {!duplicate &&
+        !overload &&
+        field("until", "Last term (optional)", "Spring 2027")}
       <div className="approval-scope" key={kind}>
-        {kind !== "waiver" && !overload && (
+        {duplicate && (
+          <>
+            <small>
+              List the code KSU retains first, then the duplicate. When both
+              earn credit, only the first counts toward hours. Both grades stay
+              on the record. Enter any substitution or prerequisite approval
+              separately.
+            </small>
+            {field(
+              "courses",
+              "Retained code, duplicate code",
+              "AI 3642, CS 3642",
+            )}
+          </>
+        )}
+        {kind !== "waiver" && !overload && !duplicate && (
           <>
             {topic ? (
               <small>
@@ -305,6 +341,8 @@ export function Approvals({
     if (editing === null) return;
     const next = approvals.slice();
     next[editing] = approval;
+    const problem = duplicateProblem(next, attempts);
+    if (problem) return problem;
     onChange(next, pins);
     setEditing(null);
   }
@@ -392,7 +430,7 @@ export function Approvals({
         </>
       ) : (
         <ApprovalForm
-          key={degree.year + branch}
+          key={`decision-${degree.year}-${branch}`}
           row={approvals[editing]}
           rules={rules}
           save={save}
@@ -438,7 +476,7 @@ export function Approvals({
       {attempts.length ? (
         <form
           className="approval-fields"
-          key={degree.year + branch}
+          key={`pins-${degree.year}-${branch}`}
           onSubmit={pin}
         >
           <label className="stack">

@@ -502,7 +502,8 @@
               "permission",
               "pairing",
               "progression",
-              "topic"
+              "topic",
+              "duplicate"
             ],
             "title": "Kind"
           },

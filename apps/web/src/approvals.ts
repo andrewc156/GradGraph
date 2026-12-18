@@ -29,6 +29,7 @@ export const approvalSchema = z
       "pairing",
       "progression",
       "topic",
+      "duplicate",
     ]),
     courses,
     substitutes_for: courses,
@@ -54,6 +55,20 @@ export const approvalSchema = z
       if (!row.start || row.start !== row.until)
         issue("start", "An overload applies to exactly one term.");
       if (!row.credits) issue("credits", "Enter the term credit limit.");
+    } else if (row.kind === "duplicate") {
+      if (
+        row.courses.length !== 2 ||
+        row.substitutes_for.length ||
+        row.rule ||
+        row.topic ||
+        row.credits != null ||
+        row.start ||
+        row.until
+      )
+        issue(
+          "courses",
+          "List the retained code first and its duplicate second, with no other limits.",
+        );
     } else if (row.kind === "topic") {
       if (!row.rule) issue("rule", "Choose the concentration requirement.");
       if (!row.topic)
@@ -77,6 +92,21 @@ export const approvalSchema = z
   }) satisfies z.ZodType<Schema["Approval"]>;
 
 export type Approval = z.infer<typeof approvalSchema>;
+
+export function duplicateProblem(
+  approvals: Approval[],
+  attempts: { course: string; repeatable?: boolean }[],
+) {
+  const paired = approvals.flatMap((item) =>
+    item.kind === "duplicate" && item.status === "documented"
+      ? item.courses
+      : [],
+  );
+  if (new Set(paired).size !== paired.length)
+    return "A course may appear in only one documented duplicate-credit decision.";
+  if (attempts.some((a) => a.repeatable && paired.includes(a.course)))
+    return "Confirm repeatable topics separately from duplicate course codes.";
+}
 
 export function readApproval(form: FormData) {
   const value = (key: keyof Approval) => String(form.get(key) ?? "").trim();

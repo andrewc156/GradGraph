@@ -22,7 +22,7 @@ from .planning_data import (
     projected_record,
     versions,
 )
-from .records import POINTS, term_number
+from .records import POINTS, duplicate_codes, term_number
 from .scenario import PlanRequest, credit_limit
 from .week_check import check_weeks
 
@@ -60,7 +60,7 @@ def _metrics(req: PlanRequest, plan: PlanResult, unlisted: int):
 
 def _degree_support(req, projected, progress) -> set[str]:
     """A slot already covered by equally good credit cannot justify an extra repeat."""
-    prior = {r.key: r for r in earned_rows(history(req))}
+    prior = {r.key: r for r in earned_rows(history(req), req.record.approvals)}
     rows = {r.id: r for r in projected.attempts}
     sources = set()
     instruction = Counter()
@@ -115,7 +115,7 @@ def extra_reasons(req, projected, assignments, progress, loads):
         if row.id in reasons:
             continue
         remaining = [a for a in projected.attempts if a.id != row.id]
-        earned = earned_rows(remaining)
+        earned = earned_rows(remaining, req.record.approvals)
         if sum(a.credits for a in earned if a.instruction) < 30:
             reasons[row.id] = "KSU residence minimum of 30 hours"
         elif sum(a.credits for a in earned if a.level >= 3000) < 39:
@@ -210,7 +210,9 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
     if set(existing) - seen:
         errors.append("Plan omitted a fixed commitment")
     generated = [a for a in future if a.id not in existing]
-    if any(count > 1 for count in Counter(a.key for a in generated).values()):
+    duplicates = duplicate_codes(req.record.approvals)
+    identities = Counter(duplicates.get(a.key, a.key) for a in generated)
+    if any(count > 1 for count in identities.values()):
         errors.append("Unexpected repeated degree credit")
     pending = {a.course for a in before if a.resident and a.grade in PENDING}
     for a in generated:

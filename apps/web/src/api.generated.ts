@@ -210,7 +210,7 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "degree" | "prerequisite" | "waiver" | "overload" | "repeat" | "permission" | "pairing" | "progression" | "topic";
+            kind: "degree" | "prerequisite" | "waiver" | "overload" | "repeat" | "permission" | "pairing" | "progression" | "topic" | "duplicate";
             /** Courses */
             courses?: string[];
             /** Substitutes For */

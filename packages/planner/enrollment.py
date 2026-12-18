@@ -272,7 +272,7 @@ def enrollment_check(
             )
             return ([] if ok else [node.note]), []
         if node.operator == "standing":
-            snapshot = posted_gpa(before)
+            snapshot = posted_gpa(before, approvals=approvals)
             earned = sum(line.instruction_hours for line in snapshot.ledger)
             if snapshot.ambiguities or any(row.renewal for row in before):
                 notes.append(

@@ -42,6 +42,30 @@ const record = {
 };
 
 describe("GPA requests", () => {
+  it("includes duplicate credit decisions in both ledgers without sending unrelated approvals", () => {
+    const paired = profileSchema.parse({
+      ...record,
+      approvals: [
+        {
+          kind: "duplicate",
+          courses: ["AI3642", "CS3642"],
+          status: "documented",
+          evidence: "Decision on file",
+        },
+        { kind: "permission", courses: ["CS4491"], status: "pending" },
+      ],
+    });
+    expect(postedRequest(paired).approvals).toEqual([paired.approvals[0]]);
+    expect(
+      scenarioRequest({ ...inputs, record: paired }, [], 3).approvals,
+    ).toEqual([paired.approvals[0]]);
+    expect(
+      profileSchema.safeParse({
+        ...paired,
+        approvals: [...paired.approvals, paired.approvals[0]],
+      }).success,
+    ).toBe(false);
+  });
   it("retains the default for a later retake after the committed course fails", () => {
     const settings = withOverride(inputs.settings, "CS 3502", "F");
     const later = { ...pending, id: "new", term: "Spring 2027" };
@@ -68,6 +92,7 @@ describe("GPA requests", () => {
       target: 3.5,
     });
     expect(postedRequest(record)).toEqual({
+      approvals: [],
       year: inputs.record.year,
       attempts: [
         ...inputs.record.attempts,

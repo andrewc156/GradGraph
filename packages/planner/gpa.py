@@ -1,6 +1,7 @@
 """KSU 2026-27 grading policy, sections 3.1-3.3 and 3.7."""
 
 from collections import defaultdict
+from collections.abc import Sequence
 from fractions import Fraction
 from math import ceil
 from typing import Self
@@ -11,11 +12,13 @@ from .catalog import CURRENT, YEARS, catalog, credit_conflicts
 from .records import (
     NON_INSTRUCTION,
     POINTS,
+    Approval,
     Attempt,
     Grade,
     Model,
     Record,
     Term,
+    duplicate_codes,
     term_number,
     validate_identities,
 )
@@ -35,7 +38,7 @@ class GpaRequest(Record):
     def scenario_ids(self) -> Self:
         if self.year not in YEARS:
             raise ValueError("Unknown degree catalog")
-        validate_identities(self.attempts + self.projected)
+        validate_identities(self.attempts + self.projected, self.approvals)
         return self
 
 
@@ -154,7 +157,28 @@ def _repeats(group: list[Attempt], enrollments: set[int], ambiguities: list[str]
     return excluded
 
 
-def posted_gpa(rows: list[Attempt], as_of: Term | None = None) -> GpaSnapshot:
+# Changes across the reviewed editions are prompts, never automatic equivalences.
+CREDIT_QUESTIONS = (
+    *((f"CS {number}", f"AI {number}") for number in (3642, 4267, 4277, 4732, 4742)),
+    ("MATH 2332", "STAT 2332"),
+    ("COM 1100", "COMM 1100"),
+    ("JPN 1002", "JAPN 1002"),
+    ("CHNS 1002", "CHIN 1002"),
+)
+
+
+def duplicate_questions(codes: set[str]) -> list[str]:
+    return [
+        f"Do {old} and {new} carry duplicate credit under graduation §5.6? "
+        "Both currently count. Confirm with KSU and record the retained code if needed."
+        for old, new in CREDIT_QUESTIONS
+        if old in codes and new in codes
+    ]
+
+
+def posted_gpa(
+    rows: list[Attempt], as_of: Term | None = None, *, approvals: Sequence[Approval] = ()
+) -> GpaSnapshot:
     """Evaluate validated attempts, including a solver's additional attempt slots."""
     if as_of is not None:
         cutoff = term_number(as_of)
@@ -214,6 +238,13 @@ def posted_gpa(rows: list[Attempt], as_of: Term | None = None) -> GpaSnapshot:
                 + ", ".join(row.course for row in omitted)
                 + " from earned hours."
             )
+    suppressed = {}
+    for other, retained in duplicate_codes(approvals).items():
+        if other in earned_by_course and retained in earned_by_course:
+            omitted = earned_by_course.pop(other)
+            suppressed[omitted.id] = retained
+            qualifying.difference_update(a.id for a in groups[other])
+    ambiguities.extend(duplicate_questions(set(earned_by_course)))
     earned = {row.id for row in earned_by_course.values()}
     ledger = []
     for row in rows:
@@ -231,6 +262,8 @@ def posted_gpa(rows: list[Attempt], as_of: Term | None = None) -> GpaSnapshot:
             reason = "Academic Renewal. Retained in cumulative GPA."
         else:
             reason = excluded.get(row.id, "Included in both GPAs.")
+        if row.id in suppressed:
+            reason += f" Documented duplicate. Only {suppressed[row.id]} contributes earned hours."
         ledger.append(
             GpaLine(
                 attempt_id=row.id,
@@ -353,7 +386,7 @@ def compute_gpa(request: GpaRequest) -> GpaResult:
         for row in request.attempts
         if request.as_of is None or term_number(row.term) <= term_number(request.as_of)
     ]
-    result = GpaResult(posted=posted_gpa(rows), target=request.target)
+    result = GpaResult(posted=posted_gpa(rows, approvals=request.approvals), target=request.target)
     if not request.projected:
         if request.target is not None:
             result.notes.append("Select remaining graded courses to estimate the average needed.")
@@ -383,8 +416,8 @@ def compute_gpa(request: GpaRequest) -> GpaResult:
         if row.resident and (grade is None or grade in POINTS):
             assumed = row.model_copy(update={"status": "completed", "grade": "A"})
         all_a.append(assumed)
-    result.projected = posted_gpa(rows + scenario)
-    result.all_a = posted_gpa(rows + all_a)
+    result.projected = posted_gpa(rows + scenario, approvals=request.approvals)
+    result.all_a = posted_gpa(rows + all_a, approvals=request.approvals)
     if result.recheck_attempt_ids:
         result.notes.append("Recheck degree credit and prerequisites for the listed grades.")
     if request.target is not None:

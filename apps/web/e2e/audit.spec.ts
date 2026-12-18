@@ -104,3 +104,57 @@ test("a documented topic decision stays within its concentration", async ({
   await expect(row.locator("summary").first()).toContainText(/Review/);
   await expect(row.getByText(/Topic approval 1/)).toHaveCount(0);
 });
+
+test("a documented duplicate changes earned credit and preserves both grades", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New plan" }).click();
+  await page.getByLabel("Pathway").selectOption("ai");
+  await page.getByRole("button", { name: "Paste or import CSV" }).click();
+  await page
+    .locator("textarea")
+    .fill(
+      [
+        "course,term,credits,grade,origin,status,topic",
+        "CS3642,Spring 2026,3,A,KSU,completed,",
+        "AI3642,Fall 2026,3,B,KSU,completed,",
+      ].join("\n"),
+    );
+  await page.getByRole("button", { name: "Review courses" }).click();
+  await page.getByLabel("Keep CS 3642 as an unmatched course").check();
+  await page.getByRole("button", { name: "Apply import" }).click();
+  await expect(page.getByText("6 / 120 applied")).toBeVisible();
+  await page.locator(".approvals summary").first().click();
+  await page.getByRole("button", { name: "Add approval" }).click();
+  const form = page
+    .locator("form.approval-fields")
+    .filter({ hasText: "Approval type" });
+  async function enterPair() {
+    await form.getByLabel("Approval type").selectOption("duplicate");
+    await expect(form.getByLabel("First term")).toHaveCount(0);
+    await form.getByLabel("Status").selectOption("documented");
+    await form
+      .getByLabel("Retained code, duplicate code")
+      .fill("ai3642, cs3642");
+    await form.getByLabel("Evidence").fill("Synthetic Registrar credit ruling");
+    await form.getByRole("button", { name: "Save approval" }).click();
+  }
+  await enterPair();
+  await expect(page.getByText("3 / 120 applied")).toBeVisible();
+  await expect(form).toHaveCount(0);
+  await page.getByRole("button", { name: "Add approval" }).click();
+  await enterPair();
+  await expect(form.getByRole("alert")).toContainText("only one documented");
+  await form.getByRole("button", { name: "Cancel" }).click();
+  await page.getByRole("button", { name: "GPA", exact: true }).click();
+  const old = page.locator(".gpa-attempt").filter({ hasText: "CS 3642" });
+  await expect(old).toContainText("0 earned hours");
+  await expect(old).toContainText("12 points");
+  await expect(old).toContainText("Documented duplicate");
+  const retained = page
+    .locator(".gpa-attempt")
+    .filter({ hasText: "AI 3642 · B" });
+  await expect(retained).toContainText("3 earned hours");
+  await expect(retained).toContainText("9 points");
+});

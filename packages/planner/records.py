@@ -2,6 +2,7 @@
 
 import json
 import re
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Annotated, Literal, Self
 
@@ -174,6 +175,7 @@ class Approval(Model):
         "pairing",
         "progression",
         "topic",
+        "duplicate",
     ]
     courses: list[CourseCode] = Field(default_factory=list, max_length=10)
     substitutes_for: list[CourseCode] = Field(default_factory=list, max_length=10)
@@ -195,6 +197,18 @@ class Approval(Model):
             raise ValueError("List each course once on each side of a decision")
         if self.kind in {"degree", "prerequisite"} and not (self.courses and self.substitutes_for):
             raise ValueError("Specify both sides of the substitution")
+        if self.kind == "duplicate" and (
+            len(self.courses) != 2
+            or self.substitutes_for
+            or self.rule
+            or self.topic
+            or self.credits is not None
+            or self.start
+            or self.until
+        ):
+            raise ValueError(
+                "List the retained code first and its duplicate second, with no other limits"
+            )
         if self.kind == "topic" and (
             not self.topic.strip()
             or not self.rule.strip()
@@ -233,7 +247,26 @@ class Approval(Model):
 Legislative = Literal["US history", "Georgia history", "US Constitution", "Georgia Constitution"]
 
 
-def validate_identities(rows: list[Attempt]):
+def duplicate_codes(approvals: Sequence[Approval]) -> dict[str, str]:
+    """Map the suppressed code to the one retained if both earn credit."""
+    return {
+        a.courses[1]: a.courses[0]
+        for a in approvals
+        if a.kind == "duplicate" and a.status == "documented"
+    }
+
+
+def validate_identities(rows: list[Attempt], approvals: Sequence[Approval] = ()):
+    paired = [
+        code
+        for a in approvals
+        if a.kind == "duplicate" and a.status == "documented"
+        for code in a.courses
+    ]
+    if len(set(paired)) != len(paired):
+        raise ValueError("A course may appear in only one documented duplicate-credit decision")
+    if any(row.repeat_credit and row.course in paired for row in rows):
+        raise ValueError("Confirm repeatable topics separately from duplicate course codes")
     if len({row.id for row in rows}) != len(rows):
         raise ValueError("Every attempt needs a unique ID")
     split = {row.course for row in rows if row.repeat_credit}
@@ -248,5 +281,5 @@ class Record(Model):
 
     @model_validator(mode="after")
     def unique_ids(self) -> Self:
-        validate_identities(self.attempts)
+        validate_identities(self.attempts, self.approvals)
         return self

@@ -120,16 +120,20 @@ class EnrollmentModel:
     def standing(self, t: int, hours: int) -> Condition:
         # Count earned hours only once, before the target term. The degree model
         # excludes conflicting credit groups and allows one new slot per identity.
-        prior = {r.key: r for r in self.data.earned}
+        data = self.data
+        prior = {data.identity(r): r for r in data.earned}
         for other in self.data.options:
             row = other.row
             if (
                 other.fixed
                 and row.earned
                 and term_number(row.term) < term_number(self.terms[t])
-                and (row.key not in prior or row.credit_rank > prior[row.key].credit_rank)
+                and (
+                    data.identity(row) not in prior
+                    or data.rank(row) > data.rank(prior[data.identity(row)])
+                )
             ):
-                prior[row.key] = row
+                prior[data.identity(row)] = row
         baseline = sum(r.credits for r in prior.values() if r.instruction)
         gains = {}
         low = high = baseline
@@ -137,8 +141,8 @@ class EnrollmentModel:
             row = other.row
             if other.fixed or not row.earned:
                 continue
-            previous = prior.get(row.key)
-            if previous and previous.credit_rank > row.credit_rank:
+            previous = prior.get(data.identity(row))
+            if previous and data.rank(previous) > data.rank(row):
                 continue
             gain = (row.credits if row.instruction else 0) - (
                 previous.credits if previous and previous.instruction else 0

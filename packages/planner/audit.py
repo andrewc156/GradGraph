@@ -55,7 +55,7 @@ def science_review(rows, edition: Edition) -> list[str]:
 
 
 def recognized(req: AuditRequest, edition: Edition):
-    gpa = posted_gpa(req.attempts, req.as_of)
+    gpa = posted_gpa(req.attempts, req.as_of, approvals=req.approvals)
     ids = {line.attempt_id for line in gpa.ledger if line.earned_hours}
     rows = [a for a in req.attempts if a.id in ids]
     issues = list(gpa.ambiguities)

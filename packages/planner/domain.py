@@ -8,7 +8,7 @@ from .enrollment import Predicate, Registration, rulebook
 from .gpa import PENDING
 from .offerings import forecast_courses
 from .planning_data import earned_rows, history, new_grade, projected_attempt
-from .records import POINTS, Attempt
+from .records import POINTS, Attempt, duplicate_codes
 from .scenario import PlanRequest
 
 
@@ -50,6 +50,13 @@ class Domain:
     options: list[Option]
     limits: list[str]
     gaps: list[str]
+    duplicates: dict[str, str]
+
+    def identity(self, row: Attempt) -> str:
+        return self.duplicates.get(row.key, row.key)
+
+    def rank(self, row: Attempt):
+        return row.course not in self.duplicates, row.credit_rank
 
 
 def domain(request: PlanRequest) -> Domain:
@@ -85,7 +92,7 @@ def domain(request: PlanRequest) -> Domain:
                     pending.append(leaf.course)
     earlier = history(request)
     unresolved = {a.course: a.grade for a in earlier if a.resident and a.grade in PENDING}
-    earned = earned_rows(earlier)
+    earned = earned_rows(earlier, req.approvals)
     earned_by_code = {a.course: a for a in earned}
     occupied = {r.id for r in req.attempts}
     fixed = defaultdict(list)
@@ -191,4 +198,10 @@ def domain(request: PlanRequest) -> Domain:
                     id=key, course=code, credits=hours, term=prefs.start, grade=grade, topic=topic
                 )
                 options.append(Option(row, spec, False, residence_only))
-    return Domain(degree, earlier, earned, options, limits, gaps)
+    duplicates = duplicate_codes(req.approvals)
+    if duplicates:
+        limits.append(
+            "At most one new attempt per documented duplicate-credit pair is searched. "
+            "Both codes retain separate grades and enrollment requirements."
+        )
+    return Domain(degree, earlier, earned, options, limits, gaps, duplicates)

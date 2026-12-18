@@ -4,7 +4,7 @@ from collections import defaultdict
 from typing import Literal, get_args
 
 from .audit_types import Progress
-from .gpa import GRADING, PENDING, GpaTotals, posted_gpa
+from .gpa import GRADING, PENDING, GpaTotals, duplicate_questions, posted_gpa
 from .records import (
     NON_INSTRUCTION,
     POINTS,
@@ -150,7 +150,7 @@ def graduation_checks(
 ) -> list[Check]:
     """major_hours maps attempt IDs to hours allocated to the major and its electives."""
     as_of = normalize_term(as_of)
-    snapshot = posted_gpa(record.attempts, as_of)
+    snapshot = posted_gpa(record.attempts, as_of, approvals=record.approvals)
     completed = [
         row
         for row in record.attempts
@@ -211,12 +211,12 @@ def graduation_checks(
                 program_source,
             )
         )
-    if snapshot.ambiguities:
-        checks.append(
-            _check(
-                "gpa_review", "GPA assumptions", "review", " ".join(snapshot.ambiguities), GRADING
-            )
-        )
+    duplicates = duplicate_questions({row.course for row in earned})
+    if duplicates:
+        checks.append(_check("dual_credit", "Duplicate credit", "review", " ".join(duplicates)))
+    notes = [note for note in snapshot.ambiguities if note not in duplicates]
+    if notes:
+        checks.append(_check("gpa_review", "GPA assumptions", "review", " ".join(notes), GRADING))
 
     for course in ("ENGL 1101", "ENGL 1102"):
         matches = [row for row in completed if row.course == course]

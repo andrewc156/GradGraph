@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 from hashlib import sha256
 from time import perf_counter
 
-from .audit import ledger_view, recognized, science_review
+from .audit import ledger_view, recognized
 from .domain import domain
 from .enrollment import enrollment_check
 from .model import PlanningModel
@@ -177,7 +177,7 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
         "Registration and graduation use the 2026–27 policy snapshot. Confirm future changes.",
         "A scheduled section is a dated listing. Seats and registration are not guaranteed.",
     ]
-    assumptions.extend(science_review(data.earned, data.degree))
+    assumptions.extend(dict.fromkeys(audit.review))
     if not prefs.summer and any(row.term.startswith("Summer") for _, row, _ in rows):
         assumptions.append(
             "A summer course already in progress stays in the plan. No new summer enrollments are allowed."

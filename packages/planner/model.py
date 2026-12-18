@@ -46,7 +46,7 @@ class PlanningModel:
             self.selected[row.id] = present
             by_code[code].append(present)
             if not opt.fixed:
-                by_identity[row.key].append(present)
+                by_identity[data.identity(row)].append(present)
             placements = {}
             attempts = attempts_so_far(data.earlier, code)
             attempts += attempts_so_far(
@@ -152,13 +152,13 @@ class PlanningModel:
     def _credits(self, as_of):
         model, data, req = self.model, self.data, self.request
         prefs = req.settings
-        earlier = {a.key: a for a in data.earned}
+        earlier = {data.identity(a): a for a in data.earned}
         for opt in data.options:
             row = opt.row
             if opt.fixed and row.earned:
-                prior = earlier.get(row.key)
-                if not prior or row.credit_rank > prior.credit_rank:
-                    earlier[row.key] = row
+                prior = earlier.get(data.identity(row))
+                if not prior or data.rank(row) > data.rank(prior):
+                    earlier[data.identity(row)] = row
         keys = {a.course for a in earlier.values()}
         replacement = defaultdict(list)
         earning = {}
@@ -167,8 +167,8 @@ class PlanningModel:
             row = opt.row
             if opt.fixed or not row.earned:
                 continue
-            past = earlier.get(row.key)
-            if past and past.credit_rank > row.credit_rank:
+            past = earlier.get(data.identity(row))
+            if past and data.rank(past) > data.rank(row):
                 continue
             earning[row.id] = self.selected[row.id]
             future.append(row)
@@ -208,7 +208,7 @@ class PlanningModel:
             total = sum(r.credits * earning.get(r.id, 1) for r in eligible if include(r))
             model.add(total >= minimum)
             for row in future:
-                previous = earlier.get(row.key)
+                previous = earlier.get(data.identity(row))
                 prior_hours = previous.credits if previous and include(previous) else 0
                 gain = row.credits - prior_hours if include(row) else 0
                 if gain > 0:
