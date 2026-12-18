@@ -1625,6 +1625,58 @@
       "review_state": "conflict",
       "format": "HTML",
       "finding": "Owl Express also permits MATH 1112 at C. The 2026–27 catalog lists MATH 1113, 1190 or 1179. Confirm the additional route with Mathematics."
+    },
+    "registration.campus": {
+      "source_id": "registration.campus",
+      "url": "https://campus.kennesaw.edu/current-students/registrar/registration/registration-errors.php",
+      "edition": "2026-2027",
+      "locator": "KSU Registrar / Registration errors / Campus restriction",
+      "retrieved_at": "2026-12-18T09:43:55.343832+00:00",
+      "content_hash": "58724a8809a392f281b873744ab905df6ce1e828722b4662c1469afe639ce125",
+      "effective_from": "Not stated",
+      "effective_until": "Not stated",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The Registrar limits students with Online Learner status to fully online sections. Check any additional course or section restrictions."
+    },
+    "owl.202608.CS3626": {
+      "source_id": "owl.202608.CS3626",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=3626&subj_code_in=CS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · CS 3626 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T09:45:04.911287+00:00",
+      "content_hash": "71f77a616a5394e71b4b73d52ca25e95f0f4b58db1ff125363dff5d2d84e6498",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 2 graded course routes and 3 credit hours. Timing follows the catalog. The course excludes the Online Learner campus, including online sections."
+    },
+    "owl.202701.CS3626": {
+      "source_id": "owl.202701.CS3626",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=3626&subj_code_in=CS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · CS 3626 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T09:43:21.202267+00:00",
+      "content_hash": "ed8699d53bbc3b95038dce74ea627dc4f96d27ef958ac17880325a288fbf7c8f",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 2 graded course routes and 3 credit hours. Timing follows the catalog. The course excludes the Online Learner campus, including online sections."
+    },
+    "owl.202705.CS3626": {
+      "source_id": "owl.202705.CS3626",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=3626&subj_code_in=CS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · CS 3626 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T09:43:44.012525+00:00",
+      "content_hash": "3b7a425528e6b80185bfe7fc52664791a14b4c2941730e4e07328a769e39f227",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 2 graded course routes and 3 credit hours. Timing follows the catalog. The course excludes the Online Learner campus, including online sections."
     }
   },
   "courses": {
@@ -8138,7 +8190,8 @@
       },
       "coverage": "current",
       "source_id": "current.CS3626",
-      "locator": "CS 3626 / course detail"
+      "locator": "CS 3626 / course detail",
+      "campus_restriction": "main"
     },
     "CS 3642": {
       "code": "CS 3642",
@@ -24169,5 +24222,5 @@
       "locator": "WRIT 4130 / PDF p. 1577"
     }
   },
-  "version": "6d29469dda52590b"
+  "version": "87e62b8c1d7881ec"
 }

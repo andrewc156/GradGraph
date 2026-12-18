@@ -88,6 +88,7 @@ const fields = z.strictObject({
   requested_after: limitedRecord(course, term, 80).default({}),
   assume_offered: courseTerms.default([]),
   strict_terms: z.array(term).max(21).default([]),
+  online_learner: z.boolean().default(false),
   waitlist: z.boolean().default(false),
   allow_unknown: z.boolean().default(true),
   grade: letter.default("B"),

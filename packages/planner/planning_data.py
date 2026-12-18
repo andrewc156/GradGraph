@@ -84,6 +84,25 @@ def offering(
     request: PlanRequest, course: str, term: str, *, without_section=False
 ) -> Availability:
     found = availability(course, term, request.snapshot)
+    if request.settings.online_learner and found.state == "forecast":
+        formats = [f for f in found.formats if f in {"online", "synchronous", "asynchronous"}]
+        if formats:
+            found = found.model_copy(
+                update={
+                    "formats": formats,
+                    "detail": found.detail + " Only fully online sections can be used.",
+                }
+            )
+        else:
+            uncertain = "unknown" in found.formats or not found.formats or not found.complete
+            found = found.model_copy(
+                update={
+                    "formats": [],
+                    "state": "unknown" if uncertain else "not_expected",
+                    "detail": found.detail
+                    + " The forecast does not identify a fully online section.",
+                }
+            )
     if without_section and found.state == "scheduled" and not found.complete:
         found = found.model_copy(
             update={

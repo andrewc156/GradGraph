@@ -50,6 +50,16 @@ def semester_review(book):
         ),
         "",
         (
+            "Under the [Registrar's campus rule](https://campus.kennesaw.edu/current-students/registrar/registration/registration-errors.php), "
+            "students registered as Online Learners can take only fully online sections. "
+            "Select that official status in **Offerings and solver**. A preferred format alone cannot change it. "
+            "All three 2026–27 Owl Express entries exclude Online Learners from CS 3626 even when taught online. "
+            "The [campus tests](../tests/test_registration_campus.py) separate this rule from existing awards, "
+            "section reserves and forecast formats. Future terms assume the last restriction continues. "
+            "Confirm program availability with KSU."
+        ),
+        "",
+        (
             "These public pages do not reliably distinguish timing. The planner uses the catalog for that distinction. "
             "Some pages include an unexplained EXXX Y option. GradGraph grants no credit or permission from it. "
             "[Replay the saved pages](import.md#check-a-semester-in-owl-express) to verify the named grade groups."
@@ -260,6 +270,12 @@ def report() -> str:
             condition = "No modeled prerequisites. Confirm the current entry"
         if entry.gpa:
             condition += ". " + entry.gpa.describe()
+        if entry.campus_restriction:
+            condition += (
+                ". Excludes Online Learner status"
+                if entry.campus_restriction == "main"
+                else ". Requires Online Learner status"
+            )
         if entry.note:
             condition += ". " + entry.note
         extra = "".join(

@@ -23,6 +23,7 @@ CURRENT_CASES = (
     "CSE 1321",
     "CSE 1321L",
     "CS 3502",
+    "CS 3626",
     "CS 4308",
     "CS 4504",
     "CS 4850",
@@ -130,6 +131,13 @@ def verify(raw: bytes, entry: Registration, term: str) -> tuple[int, bool]:
     _, credit, text = course_detail(raw, entry.code, term)
     if credit != [entry.credits]:
         raise ValueError("Check course level or hours")
+    if entry.campus_restriction == "main":
+        restriction = (
+            "Restrictions: May not be enrolled in one of the following Campuses: Online Learner "
+        )
+        if not text.partition("Prerequisites:")[0].endswith(restriction):
+            raise ValueError("Check the Online Learner restriction")
+        text = text.replace(restriction, "", 1)
     if "Restrictions:" in text or "Corequisites:" in text or text.count("Prerequisites:") != 1:
         raise ValueError("Check eligibility restrictions")
     groups, bypass = conditions(text.split("Prerequisites:")[1].strip())
@@ -175,6 +183,8 @@ def inspect(folder: Path, code: str, entry: Registration) -> tuple[Source, int]:
             "CSE 1321 and CSE 1321L" if entry.code.startswith("CSE") else "CSE 1322 and CSE 1322L"
         )
         finding += f" The {pair} route requires {grade} in both."
+    if entry.campus_restriction == "main":
+        finding += " The course excludes the Online Learner campus, including online sections."
     if bypass:
         finding += " EXXX Y is not treated as course credit or permission."
     year = academic_year(term)

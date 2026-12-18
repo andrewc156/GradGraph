@@ -4340,6 +4340,11 @@
             "maxItems": 21,
             "title": "Strict Terms"
           },
+          "online_learner": {
+            "type": "boolean",
+            "title": "Online Learner",
+            "default": false
+          },
           "waitlist": {
             "type": "boolean",
             "title": "Waitlist",
@@ -4993,6 +4998,21 @@
             "type": "string",
             "title": "Note",
             "default": ""
+          },
+          "campus_restriction": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "main",
+                  "online_learner"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Campus Restriction"
           },
           "topic_specific": {
             "type": "boolean",
@@ -5674,6 +5694,21 @@
             "type": "boolean",
             "title": "Permission",
             "default": false
+          },
+          "campus_restriction": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "main",
+                  "online_learner"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Campus Restriction"
           }
         },
         "additionalProperties": false,

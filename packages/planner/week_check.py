@@ -151,6 +151,19 @@ def _check_sections(
             or (strict and section.status != "open")
         ):
             errors.append("Section status disallowed")
+        if (
+            (settings.online_learner and section.campus_restriction == "main")
+            or (not settings.online_learner and section.campus_restriction == "online_learner")
+            or (
+                settings.online_learner
+                and (
+                    section.delivery in {"hybrid", "in_person"}
+                    or (section.delivery == "unknown" and not settings.allow_unknown)
+                    or any(m.campus not in {"Online", "TBA"} for m in section.meetings)
+                )
+            )
+        ):
+            errors.append("Section conflicts with registration campus")
         if strict and not section.timing_known:
             errors.append("Unverified timing in a strict term")
         if (section.permission or section.status == "permission") and not permitted(

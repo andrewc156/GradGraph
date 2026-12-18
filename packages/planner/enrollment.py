@@ -33,7 +33,7 @@ from .records import (
     Term,
     term_number,
 )
-from .schedule import Section
+from .schedule import CampusRestriction, Section
 
 FIRST_TERM = f"Fall {CURRENT[:4]}"
 LAST_TERM = f"Summer {CURRENT[-4:]}"
@@ -138,6 +138,9 @@ class Registration(Course):
     supplemental: list[Identifier] = Field(default_factory=list)
     coverage: Literal["current", "prior_edition", "unconfirmed"]
     note: str = ""
+    campus_restriction: CampusRestriction | None = Field(
+        default=None, exclude_if=lambda v: v is None
+    )
     topic_specific: bool = False
     gpa: GpaMinimum | None = Field(default=None, exclude_if=lambda value: value is None)
 
@@ -286,9 +289,30 @@ def section_approval(approvals: list[Approval], section: Section | None, rule: s
     return None
 
 
+def campus_obstacle(restriction: CampusRestriction | None, online_learner: bool) -> str | None:
+    if restriction == "main" and online_learner:
+        return "excludes students with Online Learner status"
+    if restriction == "online_learner" and not online_learner:
+        return "requires official Online Learner status"
+    return None
+
+
 def section_obstacle(
-    section: Section, approvals: list[Approval], rule: str, *, strict: bool, waitlist: bool
+    section: Section,
+    approvals: list[Approval],
+    rule: str,
+    *,
+    strict: bool,
+    waitlist: bool,
+    online_learner: bool = False,
+    allow_unknown: bool = True,
 ) -> str | None:
+    if reason := campus_obstacle(section.campus_restriction, online_learner):
+        return reason
+    if online_learner and section.requires_presence:
+        return "requires an on-site visit that conflicts with Online Learner status"
+    if online_learner and not allow_unknown and section.delivery == "unknown":
+        return "needs confirmation of a fully online format"
     if section.status in {"full", "closed", "canceled"}:
         return f"is {section.status}"
     if section.status == "waitlisted" and not waitlist:
@@ -413,6 +437,7 @@ def enrollment_check(
     topic: str = "",
     *,
     standing: str | None = None,
+    online_learner: bool = False,
 ) -> Evidence:
     """Replay one course from posted or explicitly projected attempts, without CP-SAT."""
     entry = entry or rulebook().courses.get(course)
@@ -572,6 +597,18 @@ def enrollment_check(
         else:
             proof.unmet.append("Document department permission for " + course)
     condition = entry.rule.describe()
+    if entry.campus_restriction:
+        condition += (
+            ". Excludes Online Learner status"
+            if entry.campus_restriction == "main"
+            else ". Requires Online Learner status"
+        )
+        if issue := campus_obstacle(entry.campus_restriction, online_learner):
+            proof.unmet.append(f"{course} {issue}.")
+    if online_learner:
+        notes.append(
+            "Online Learner status requires a fully online section. Check campus restrictions before registration."
+        )
     if entry.gpa:
         requirement = entry.gpa
         condition += ". " + requirement.describe()
@@ -603,7 +640,12 @@ def enrollment_check(
             notes.append("Check repeat exclusions and the GPA used for this registration with KSU.")
     book = rulebook()
     supplemental = [book.sources[key] for key in entry.supplemental]
-    if semester := book.semester_source(course, term):
+    if online_learner or entry.campus_restriction:
+        supplemental.append(book.sources["registration.campus"])
+    semester_term = (
+        LAST_TERM if entry.campus_restriction and when > term_number(LAST_TERM) else term
+    )
+    if semester := book.semester_source(course, semester_term):
         supplemental.append(semester)
     if proof.unmet:
         question = {"SWE 3313": swe_question, "MATH 2345": discrete_question}.get(course)

@@ -52,6 +52,7 @@ unrecognized fields, unsafe labels and invalid dates or times.
   Set status to `open`, `waitlisted`, `full`, `closed`, `canceled`, `permission` or `unknown`.
   Use `in_person`, `hybrid`, `synchronous`, `asynchronous`, `online` or `unknown` for delivery.
   Use `online` when meeting requirements remain unclear. Reserve `asynchronous` for confirmed sections without meetings.
+- Include `campus_restriction` when a CRN is limited to `main` or `online_learner` students. Omit the field for an unrestricted CRN. `main` refers to registration status and can include an online section. Enter the physical meeting location separately.
 - Keep all `meetings` for one CRN in the same record. Use Monday 0 through Sunday 6 in `days`.
   Use minutes after midnight in America/New_York for `start` and `end`. Include `campus`,
   inclusive `first` and `last` dates, and any `exceptions`. Mark unscheduled required components with `arranged`.

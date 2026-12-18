@@ -541,3 +541,78 @@ test("a program preference changes the lab choice, keeps earned credit and resto
   await expect(advice).toBeVisible();
   await expect(toggle).not.toBeChecked();
 });
+
+test("official registration status changes a reserved section without changing the degree or grades", async ({
+  page,
+}) => {
+  const term = "Fall 2030";
+  const course = "CS 4850";
+  const base = { term, course, status: "open", delivery: "asynchronous" };
+  const sections = [
+    { ...base, crn: "SYN-M", campus_restriction: "main" },
+    { ...base, crn: "SYN-O", campus_restriction: "online_learner" },
+  ];
+  const record = {
+    ...current,
+    attempts: current.attempts.filter((a) => a.course !== course),
+  };
+  const data = {
+    format: "gradgraph.plan",
+    revision: 1,
+    timeline: {},
+    inputs: {
+      kind: "degree",
+      record,
+      settings: { start: term, terms: 1, strict_terms: [term] },
+      snapshot: {
+        source: "Synthetic test",
+        synthetic: true,
+        snapshot_date: "2030-01-01",
+        sections,
+      },
+    },
+  };
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open plan", exact: true }).click();
+  await page
+    .getByLabel("Import plan JSON")
+    .setInputFiles({
+      name: "campus.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify(data)),
+    });
+  page.once("dialog", (d) => d.accept());
+  await page.getByRole("button", { name: "Check and open plan" }).click();
+  await expect(page.getByText("117 / 120 applied")).toBeVisible();
+  await page.getByRole("button", { name: "Week", exact: true }).click();
+  const crns = page.getByLabel("CRN for CS 4850");
+  await expect(crns).toHaveValue("SYN-M");
+  await crns.selectOption("SYN-O");
+  await expect(
+    page.getByText("KSU Online Learner status is required for this section."),
+  ).toBeVisible();
+  await expect(page.getByRole("button", { name: /Lock SYN-O/ })).toHaveCount(0);
+  await page.getByRole("button", { name: "Plan", exact: true }).click();
+  await page.getByText("Offerings and solver", { exact: true }).click();
+  const flag = page.getByLabel("KSU lists me as an Online Learner");
+  await expect(flag).not.toBeChecked();
+  await flag.check();
+  await expect(page.locator(".plan-summary h2")).toHaveText(term);
+  await page.getByRole("button", { name: "Week", exact: true }).click();
+  await expect(crns).toHaveValue("SYN-O");
+  await crns.selectOption("SYN-M");
+  await expect(
+    page.getByText("This section excludes Online Learners."),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Export", exact: true }).click();
+  const saved = JSON.parse(
+    (await download(page, /Download private JSON/)).text,
+  );
+  expect(saved.inputs.settings.online_learner).toBe(true);
+  expect(saved.result.assignments[0].crn).toBe("SYN-O");
+  expect(saved.result.validated).toBe(true);
+  expect(saved.result.weeks[0].sections[0].campus_restriction).toBe(
+    "online_learner",
+  );
+  expect(saved.result.audit.applied).toBe(120);
+});

@@ -1047,6 +1047,23 @@ export function PlanControls({
       <CourseRules {...editor} courses={courses} />
       <Group title="Offerings and solver">
         <Check
+          label="KSU lists me as an Online Learner"
+          checked={s.online_learner}
+          change={(online_learner) => update({ online_learner })}
+        />
+        <small>
+          Use your official registration status.{" "}
+          <a
+            href="https://campus.kennesaw.edu/current-students/registrar/registration/registration-errors.php"
+            target="_blank"
+            rel="noreferrer"
+          >
+            KSU limits Online Learners
+          </a>{" "}
+          to fully online sections. Confirm program eligibility. For a format
+          preference, use Class preferences.
+        </small>
+        <Check
           label="Allow waitlisted sections"
           checked={s.waitlist}
           change={(waitlist) => update({ waitlist })}

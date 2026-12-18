@@ -114,7 +114,7 @@ def test_replay_requires_the_same_bytes_and_exact_source(tmp_path):
 
 def test_each_control_has_an_individual_dated_source():
     book = rulebook()
-    assert len(set(cases())) == 63
+    assert len(set(cases())) == 66
     for code, course in cases():
         key, url = locator(code, course)
         src = book.sources[key]
@@ -353,3 +353,22 @@ def test_a_confirmed_route_removes_only_the_resolved_question_in_its_terms():
     assert not any("MATH 1112" in note for note in lab.notes)
     req.approvals[0].status = "pending"
     assert any("MATH 2345" in q for q in audit(req).posted.review)
+
+
+def test_cryptography_control_refuses_a_missing_or_changed_campus_restriction():
+    entry = rulebook().courses["CS 3626"]
+    formula = f"({mark('CSE 2300')} or {mark('MATH 2345')}) and {mark('CS 3305')}"
+    missing = html(entry.code, formula)
+    restriction = (
+        b"Restrictions: May not be enrolled in one of the following Campuses: Online Learner "
+    )
+    source = missing.replace(b"<span>Prerequisites:", restriction + b"<span>Prerequisites:")
+    assert verify(source, entry, "Spring 2027") == (2, False)
+    for damaged in [
+        missing,
+        source.replace(b"May not", b"Must"),
+        source.replace(b"Online Learner", b"Marietta"),
+        source.replace(b"Restrictions:", restriction + b"Restrictions:"),
+    ]:
+        with pytest.raises(ValueError):
+            verify(damaged, entry, "Spring 2027")

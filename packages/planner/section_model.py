@@ -22,6 +22,8 @@ def can_select(req: PlanRequest, section: Section, option: Option) -> bool:
         option.entry.id,
         strict=section.term in prefs.strict_terms,
         waitlist=prefs.waitlist,
+        online_learner=prefs.online_learner,
+        allow_unknown=prefs.allow_unknown,
     ):
         return False
     if section.credits is not None and section.credits != row.credits:
@@ -102,6 +104,12 @@ class SectionModel:
                 available = []
                 for section in sections[term, code]:
                     if not can_select(request, section, option):
+                        if (
+                            prefs.online_learner
+                            and section.delivery == "unknown"
+                            and not prefs.allow_unknown
+                        ):
+                            self.unavailable.add((code, term))
                         if term in prefs.strict_terms and (
                             (section.status == "open" and not section.timing_known)
                             or section.status == "unknown"

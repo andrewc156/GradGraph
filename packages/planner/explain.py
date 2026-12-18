@@ -95,6 +95,7 @@ def _chain(request: PlanRequest, base: PlanResult, result: PlanResult, root: str
             registration(row.course, degree),
             row.topic,
             standing=request.settings.standing.get(before[row.id].term),
+            online_learner=request.settings.online_learner,
         ).qualified
 
     for item in result.assignments:
@@ -172,6 +173,8 @@ def _section_issues(request, base, report, entry, current):
             rule.id if rule else "",
             strict=strict,
             waitlist=prefs.waitlist,
+            online_learner=prefs.online_learner,
+            allow_unknown=prefs.allow_unknown,
         )
 
     def link_issue(s, other, allowed):
@@ -294,6 +297,7 @@ def _assessment(
         entry,
         topic,
         standing=prefs.standing.get(term),
+        online_learner=prefs.online_learner,
     )
     report.enrollment = proof
     report.term = term

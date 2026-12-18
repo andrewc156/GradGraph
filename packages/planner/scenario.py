@@ -41,6 +41,7 @@ class PlanSettings(Model):
     requested_after: dict[CourseCode, Term] = Field(default_factory=dict, max_length=80)
     assume_offered: list[CourseTerm] = Field(default_factory=list, max_length=200)
     strict_terms: list[Term] = Field(default_factory=list, max_length=21)
+    online_learner: bool = Field(default=False, strict=True)
     waitlist: bool = False
     allow_unknown: bool = True
     grade: Letter = "B"

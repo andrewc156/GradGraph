@@ -48,6 +48,7 @@ describe("plan settings", () => {
       requested_after: {},
       assume_offered: [],
       strict_terms: [],
+      online_learner: false,
       waitlist: false,
       allow_unknown: true,
       grade: "B",
@@ -122,6 +123,7 @@ describe("plan settings", () => {
     { requested: Array(81).fill("CS 3503") },
     { preferred_delivery: "remote" },
     { preferred_campus: "Online" },
+    { online_learner: "yes" },
   ])("rejects invalid input %j", (data) => {
     expect(settingsSchema.safeParse(data).success).toBe(false);
   });

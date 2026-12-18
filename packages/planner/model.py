@@ -9,7 +9,7 @@ from .catalog import credit_conflicts
 from .directory import credit_issue, directed_study
 from .domain import Domain
 from .elective_bound import Electives
-from .enrollment import permitted
+from .enrollment import campus_obstacle, permitted
 from .planning_data import attempts_so_far, prior_cutoff
 from .predicates import EnrollmentModel
 from .prior_gpa import add_prior_gpa
@@ -111,6 +111,10 @@ class PlanningModel:
                     )
             self.placements[row.id] = placements
             model.add(sum(placements.values()) == present)
+            if row.resident and (
+                reason := campus_obstacle(opt.entry.campus_restriction, prefs.online_learner)
+            ):
+                model.add(present == 0).only_enforce_if(self.assumption(f"{code} {reason}"))
             if code in prefs.excluded:
                 model.add(present == 0).only_enforce_if(self.assumption("Excluded " + code))
             if opt.fixed:

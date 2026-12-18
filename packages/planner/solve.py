@@ -136,6 +136,7 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
                 opt.entry,
                 row.topic,
                 standing=prefs.standing.get(row.term),
+                online_learner=prefs.online_learner,
             )
         else:
             available = transfer_offering()
@@ -230,6 +231,11 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
         "Registration and graduation use the 2026–27 policy snapshot. Confirm future changes.",
         "A scheduled section is a dated listing. Seats and registration are not guaranteed.",
     ]
+    if prefs.online_learner:
+        assumptions.append(
+            "Online Learner status limits KSU registration to fully online sections. "
+            "Confirm each unlisted format and your program eligibility with KSU."
+        )
     if finish_term and not loads[finish_term]:
         assumptions.append(
             f"Completion depends on a documented degree decision as of {finish_term}. "

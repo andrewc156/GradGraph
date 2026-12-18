@@ -242,6 +242,7 @@ def extra_reasons(req, projected, assignments, progress, loads):
                     entry,
                     target.topic,
                     standing=prefs.standing.get(target.term),
+                    online_learner=prefs.online_learner,
                 ).qualified:
                     dependents[row.id].append((target.id, "Required for " + target.course))
             if prefs.minimum and loads[row.term] - row.credits < prefs.minimum:
@@ -464,6 +465,7 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
             entry,
             row.topic,
             standing=prefs.standing.get(row.term),
+            online_learner=prefs.online_learner,
         )
         if not evidence.qualified or item.enrollment != evidence:
             errors.append("Missing or incorrect registration evidence")

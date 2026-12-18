@@ -10,6 +10,7 @@ from .records import CourseCode, Identifier, Model, Term, transfer_elective
 Weekday = Annotated[int, Field(ge=0, le=6, strict=True)]
 Minute = Annotated[int, Field(ge=0, le=1440, strict=True)]
 Campus = Literal["Marietta", "Kennesaw", "Online", "Other", "TBA"]
+CampusRestriction = Literal["main", "online_learner"]
 Delivery = Literal["in_person", "hybrid", "synchronous", "asynchronous", "online", "unknown"]
 Seat = Literal["open", "waitlisted", "full", "closed", "canceled", "permission", "unknown"]
 
@@ -69,11 +70,22 @@ class Section(Model):
     credits: int | None = Field(default=None, ge=1, le=18)
     topic: str = Field(default="", max_length=100)
     permission: bool = False
+    campus_restriction: CampusRestriction | None = Field(
+        default=None, exclude_if=lambda v: v is None
+    )
+
+    @property
+    def requires_presence(self) -> bool:
+        return self.delivery in {"in_person", "hybrid"} or any(
+            event.campus not in {"Online", "TBA"} for event in self.meetings
+        )
 
     @model_validator(mode="after")
     def coherent(self) -> Self:
         if transfer_elective(self.course) or any(transfer_elective(c) for c in self.links):
             raise ValueError("A transfer elective posting cannot identify a KSU section")
+        if self.campus_restriction == "online_learner" and self.requires_presence:
+            raise ValueError("Check the delivery format for an Online Learner section")
         if self.delivery == "asynchronous" and (self.meetings or self.arranged):
             raise ValueError("Use hybrid or synchronous for sections with required meetings")
         if self.course in self.links or any(not v or len(v) > 200 for v in self.links.values()):

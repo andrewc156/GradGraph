@@ -229,6 +229,13 @@ function SectionInfo({ section }: { section: Section }) {
         </span>{" "}
         {formats[section.delivery]} {section.part_of_term} {section.topic}
       </div>
+      {section.campus_restriction && (
+        <div>
+          {section.campus_restriction === "main"
+            ? "Excludes Online Learners"
+            : "Online Learners only"}
+        </div>
+      )}
       {section.permission && <strong>Permission required</strong>}
       {section.delivery === "asynchronous" && (
         <div>Set aside time for coursework. No scheduled meetings.</div>
@@ -252,6 +259,21 @@ function SectionInfo({ section }: { section: Section }) {
 }
 
 function lockIssue(section: Section, settings: Settings) {
+  if (
+    section.campus_restriction === "online_learner" &&
+    !settings.online_learner
+  )
+    return "KSU Online Learner status is required for this section.";
+  if (settings.online_learner) {
+    if (section.campus_restriction === "main")
+      return "This section excludes Online Learners.";
+    if (
+      ["hybrid", "in_person"].includes(section.delivery) ||
+      section.meetings?.some((m) => !["Online", "TBA"].includes(m.campus)) ||
+      (section.delivery === "unknown" && !settings.allow_unknown)
+    )
+      return "Online Learners need a fully online section.";
+  }
   if (["closed", "canceled", "full"].includes(section.status))
     return "This section is unavailable.";
   if (

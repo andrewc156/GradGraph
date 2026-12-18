@@ -1472,6 +1472,11 @@ export interface components {
             /** Strict Terms */
             strict_terms?: string[];
             /**
+             * Online Learner
+             * @default false
+             */
+            online_learner: boolean;
+            /**
              * Waitlist
              * @default false
              */
@@ -1708,6 +1713,8 @@ export interface components {
              * @default
              */
             note: string;
+            /** Campus Restriction */
+            campus_restriction?: ("main" | "online_learner") | null;
             /**
              * Topic Specific
              * @default false
@@ -1947,6 +1954,8 @@ export interface components {
              * @default false
              */
             permission: boolean;
+            /** Campus Restriction */
+            campus_restriction?: ("main" | "online_learner") | null;
         };
         /** SectionSnapshot */
         SectionSnapshot: {
