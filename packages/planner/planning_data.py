@@ -13,7 +13,7 @@ from .gpa import NON_INSTRUCTION, GpaRequest, compute_gpa
 from .graduation import graduation_checks
 from .offerings import availability, version
 from .outcome import SolveVersion
-from .records import POINTS, REPEAT_POLICIES, Attempt, term_number
+from .records import POINTS, REPEAT_POLICIES, Attempt, Letter, term_number
 from .scenario import PlanRequest
 from .schedule import Availability
 
@@ -62,12 +62,18 @@ def offering(
     return found
 
 
+def new_grade(req: PlanRequest, code: str) -> Letter:
+    if any(a.course == code and a.status != "completed" for a in req.record.attempts):
+        return req.settings.grade
+    return req.settings.grades.get(code, req.settings.grade)
+
+
 def projected_attempt(req: PlanRequest, row: Attempt) -> Attempt:
     if row.status == "completed":
         return row
-    grade = req.settings.grades.get(
-        row.course, row.grade if row.grade in POINTS else req.settings.grade
-    )
+    grade = row.grade if row.grade in POINTS else req.settings.grade
+    if any(a.id == row.id for a in req.record.attempts):
+        grade = req.settings.grades.get(row.course, grade)
     return row.model_copy(update={"grade": grade, "status": "completed"})
 
 

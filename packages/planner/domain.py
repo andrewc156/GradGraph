@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from .catalog import Edition, catalog, upper_cs
 from .enrollment import Predicate, Registration, rulebook
 from .offerings import forecast_courses
-from .planning_data import earned_rows, history, projected_attempt
+from .planning_data import earned_rows, history, new_grade, projected_attempt
 from .records import POINTS, Attempt
 from .scenario import PlanRequest
 
@@ -102,15 +102,22 @@ def domain(request: PlanRequest) -> Domain:
             if code in explicit:
                 gaps.append(f"{code} has no reviewed credit value or registration entry.")
             continue
+        grade = new_grade(request, code)
+        level = max(levels[code], 2 if upper_cs(code) else 1)
         if fixed[code]:
+            grades = []
             for commitment in fixed[code]:
                 if commitment.credits not in [spec.credits, *spec.variable]:
                     raise ValueError("Check the credit value on a planned or in-progress course")
-                options.append(Option(projected_attempt(request, commitment), spec, True))
-            continue
+                current = projected_attempt(request, commitment)
+                options.append(Option(current, spec, True))
+                grades.append(POINTS.get(current.grade, 0))
+            if max(grades) >= min(level, POINTS[grade]) or any(
+                c.repeat_credit for c in fixed[code]
+            ):
+                continue
         if code in earned_by_code and code not in explicit:
             past = earned_by_code[code]
-            level = max(levels[code], 2 if upper_cs(code) else 1)
             if POINTS.get(past.grade, 4 if past.approved else 0) >= level:
                 continue
         if code not in entries and code not in known | assumed | imported:
@@ -125,7 +132,6 @@ def domain(request: PlanRequest) -> Domain:
             and not any(code in r.candidates for r in rules)
         ):
             continue
-        grade = prefs.grades.get(code, prefs.grade)
         for hours in sorted({spec.credits, *spec.variable}):
             key = "gg." + code.replace(" ", "") + "." + str(hours)
             while key in occupied:

@@ -34,7 +34,7 @@ export function GraphPanel({
     rows[0]?.attempt.course ||
     inputs.record.attempts[0]?.course ||
     "CS 3305";
-  const placement = rows.find((a) => a.attempt.course === target);
+  const placement = rows.findLast((a) => a.attempt.course === target);
   const terms = planningTerms(inputs.settings);
   const [chosen, setTerm] = useState("");
   const term = terms.includes(chosen)

@@ -17,6 +17,7 @@ export function scenarioRequest(
   const seen = new Set<string>();
   const attempts: Attempt[] = [];
   const projected: Attempt[] = [];
+  const commitments = new Set<string>();
   for (const row of record.attempts) {
     seen.add(row.id);
     if (row.status === "completed") {
@@ -24,13 +25,16 @@ export function scenarioRequest(
       continue;
     }
     const entered = letters.safeParse(row.grade);
+    commitments.add(row.course);
     const grade = settings.grades[row.course] ?? entered.data ?? settings.grade;
     projected.push({ ...row, grade });
   }
   for (const row of placements) {
     if (seen.has(row.id)) continue;
     seen.add(row.id);
-    const grade = settings.grades[row.course] ?? settings.grade;
+    const grade = commitments.has(row.course)
+      ? settings.grade
+      : (settings.grades[row.course] ?? settings.grade);
     projected.push({ ...row, grade });
   }
   return {

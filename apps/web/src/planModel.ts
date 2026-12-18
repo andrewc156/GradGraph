@@ -30,8 +30,7 @@ export function move(
 }
 
 export function identity(row: Placement) {
-  const a = row.attempt;
-  return a.repeatable ? a.course + "/" + a.topic.toLocaleLowerCase() : a.course;
+  return row.attempt.id;
 }
 
 export function changes(base: Plan, next: Plan) {

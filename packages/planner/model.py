@@ -9,6 +9,7 @@ from .domain import Domain
 from .enrollment import permitted
 from .planning_data import attempts_so_far
 from .predicates import EnrollmentModel
+from .records import term_number
 from .scenario import PlanRequest, credit_limit
 from .section_model import SectionModel
 
@@ -34,16 +35,33 @@ class PlanningModel:
         by_identity = defaultdict(list)
         self.finish = model.new_int_var(start, end, "finish")
         self.active = []
+        fixed = defaultdict(list)
+        for item in data.options:
+            if item.fixed:
+                fixed[item.code].append(item.row)
         for opt in data.options:
             row, code = opt.row, opt.code
             present = model.new_bool_var("selected." + row.id)
             self.selected[row.id] = present
             by_code[code].append(present)
-            by_identity[row.key].append(present)
+            if not opt.fixed:
+                by_identity[row.key].append(present)
             placements = {}
             attempts = attempts_so_far(data.earlier, code)
+            attempts += attempts_so_far(
+                [
+                    r
+                    for r in fixed[code]
+                    if not opt.fixed or term_number(r.term) < term_number(row.term)
+                ],
+                code,
+            )
             for i, term in enumerate(terms):
                 if opt.fixed and term != row.term:
+                    continue
+                if not opt.fixed and any(
+                    term_number(a.term) >= term_number(term) for a in fixed[code]
+                ):
                     continue
                 if i >= end:
                     continue
@@ -128,13 +146,19 @@ class PlanningModel:
         model, data, req = self.model, self.data, self.request
         prefs = req.settings
         earlier = {a.key: a for a in data.earned}
-        keys = {a.course for a in data.earned}
+        for opt in data.options:
+            row = opt.row
+            if opt.fixed and row.earned:
+                prior = earlier.get(row.key)
+                if not prior or row.credit_rank > prior.credit_rank:
+                    earlier[row.key] = row
+        keys = {a.course for a in earlier.values()}
         replacement = defaultdict(list)
         earning = {}
         future = []
         for opt in data.options:
             row = opt.row
-            if not row.earned:
+            if opt.fixed or not row.earned:
                 continue
             past = earlier.get(row.key)
             if past and past.credit_rank > row.credit_rank:
@@ -143,7 +167,7 @@ class PlanningModel:
             future.append(row)
             if past:
                 replacement[past.id].append(self.selected[row.id])
-        for row in data.earned:
+        for row in earlier.values():
             if row.id in replacement:
                 stays = model.new_bool_var("prior_credit")
                 model.add(stays + sum(replacement[row.id]) == 1)
@@ -164,7 +188,7 @@ class PlanningModel:
                     model.add(branch == int(option.code in left)).only_enforce_if(
                         self.selected[option.row.id]
                     )
-        eligible = data.earned + future
+        eligible = list(earlier.values()) + future
         req_at_finish = req.record.model_copy(update={"as_of": as_of})
         allocation = AllocationModel(
             model, req_at_finish, data.degree, eligible, earning, require_all=True

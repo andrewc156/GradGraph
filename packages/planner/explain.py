@@ -187,9 +187,10 @@ def _assessment(
 def _change(req: ExplainRequest, term: str):
     prefs = req.scenario.settings
     code = req.course
-    if code in prefs.pins or any(
-        a.course == code and a.status != "completed" for a in req.scenario.record.attempts
-    ):
+    commitments = {
+        a.term for a in req.scenario.record.attempts if a.course == code and a.status != "completed"
+    }
+    if code in prefs.pins or term in commitments:
         raise ValueError(
             "This course is already pinned or recorded. Release its commitment before testing a different placement."
         )
@@ -201,7 +202,9 @@ def _change(req: ExplainRequest, term: str):
         excluded = [term]
         label = f"Forbid {code} in {term}"
         if req.action == "delay":
-            excluded = prefs.calendar[: prefs.calendar.index(term) + 1]
+            excluded = [
+                t for t in prefs.calendar[: prefs.calendar.index(term) + 1] if t not in commitments
+            ]
             patch["requested"] = list(dict.fromkeys([*prefs.requested, code]))
             label = f"Keep {code} and require a term after {term}"
         patch["forbidden"] = [
@@ -219,7 +222,7 @@ def _change(req: ExplainRequest, term: str):
 def explain(req: ExplainRequest) -> Explanation:
     scenario = req.scenario
     base = solve_plan(scenario, repairs=False)
-    item = next((x for x in base.assignments if x.attempt.course == req.course), None)
+    item = next((x for x in reversed(base.assignments) if x.attempt.course == req.course), None)
     original = item.attempt.term if item else None
     report = Explanation(
         course=req.course,

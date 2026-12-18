@@ -88,7 +88,7 @@ def _finish_proven(plan: PlanResult) -> bool:
 
 
 def _index(plan: PlanResult):
-    return {r.attempt.key: r for r in plan.assignments}
+    return {r.attempt.id: r for r in plan.assignments}
 
 
 def plan_delta(

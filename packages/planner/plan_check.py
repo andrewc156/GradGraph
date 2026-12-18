@@ -12,6 +12,7 @@ from .outcome import PlanResult
 from .planning_data import (
     attempts_so_far,
     history,
+    new_grade,
     offering,
     projected_attempt,
     projected_checks,
@@ -98,7 +99,7 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
             or row.evidence
             or row.original_course
             or row.accepted is not None
-            or row.grade != prefs.grades.get(row.course, prefs.grade)
+            or row.grade != new_grade(req, row.course)
         ):
             errors.append("New attempt has an unauthorized grade, origin or approval")
         if row.status not in {"planned", "in_progress"} or (
@@ -109,8 +110,17 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
         credits[row.term] += row.credits
     if set(existing) - seen:
         errors.append("Plan omitted a fixed commitment")
-    if any(count > 1 for count in Counter(a.key for a in future).values()):
+    generated = [a for a in future if a.id not in existing]
+    if any(count > 1 for count in Counter(a.key for a in generated).values()):
         errors.append("Unexpected repeated degree credit")
+    for a in generated:
+        if any(
+            b.course == a.course
+            and b.status != "completed"
+            and term_number(b.term) >= term_number(a.term)
+            for b in existing.values()
+        ):
+            errors.append("A retake must follow the committed attempt")
     if any((p.course, p.term) in slots for p in prefs.forbidden):
         errors.append("Excluded placement")
     if any(t not in course_terms[c] for c, t in prefs.pins.items()):

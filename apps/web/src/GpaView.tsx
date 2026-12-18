@@ -59,7 +59,8 @@ function GradeEditor({
       </label>
       <small>
         For upcoming work, an override takes priority over the letter grade in
-        Record. The default fills gaps. Choose No override to undo a change.
+        Record. The default fills gaps and applies to a later retake of a
+        recorded commitment. Choose No override to undo a change.
       </small>
       <fieldset className="gpa-overrides">
         <legend>Course overrides</legend>

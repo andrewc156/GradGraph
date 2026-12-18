@@ -12,6 +12,7 @@ from .optimize import Search, conflict_set, optimize
 from .outcome import Placement, PlanResult, Repair
 from .plan_check import check_plan
 from .planning_data import offering, projected_checks, projected_record, versions
+from .records import term_number
 from .scenario import PlanRequest, credit_limit
 
 LABELS = {
@@ -122,7 +123,10 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
             reasons.append("Pinned term")
         if row.course in prefs.requested:
             reasons.append("Requested course")
-        if any(a.course == row.course for a in data.earlier):
+        if any(
+            a.course == row.course and term_number(a.term) < term_number(row.term)
+            for a in projected.attempts
+        ):
             reasons.append("Repeat attempt")
         if applied[row.id]:
             reasons.append("Degree requirement")
@@ -139,7 +143,7 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
             )
         )
     for item in assignments:
-        if used[item.attempt.course]:
+        if used[item.attempt.course] and item.attempt.grade in {"A", "B", "C"}:
             reason = "Required for " + ", ".join(used[item.attempt.course])
             item.reason = " · ".join(filter(None, [item.reason, reason]))
         if not item.reason:
@@ -166,6 +170,18 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
         "Registration and graduation use the 2026–27 policy snapshot. Confirm future changes.",
         "A scheduled section is a dated listing. Seats and registration are not guaranteed.",
     ]
+    if not prefs.summer and any(row.term.startswith("Summer") for _, row, _ in rows):
+        assumptions.append(
+            "A summer course already in progress stays in the plan. No new summer enrollments are allowed."
+        )
+    if any(
+        not opt.fixed
+        and any(a.course == row.course and a.status != "completed" for a in existing.values())
+        for _, row, opt in rows
+    ):
+        assumptions.append(
+            f"Course overrides apply to recorded commitments. A later retake uses the default grade of {prefs.grade}."
+        )
     if any(a.offering.state == "unknown" for a in assignments):
         assumptions.append(
             "Unknown offerings are allowed. Confirm the highlighted courses before relying on this finish."

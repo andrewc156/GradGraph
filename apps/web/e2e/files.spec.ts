@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import { readFile } from "node:fs/promises";
+import current from "../../../fixtures/current.json" with { type: "json" };
 
 async function demo(page: Page) {
   await page.goto("/");
@@ -46,13 +47,11 @@ test("no automatic storage, reversible private load, confirm overwrite, exports 
   page.once("dialog", (d) => d.dismiss());
   await load.click();
   await expect(page.getByText("Current session unchanged.")).toBeVisible();
-  await page
-    .getByLabel("Import plan JSON")
-    .setInputFiles({
-      name: json.name,
-      mimeType: "application/json",
-      buffer: Buffer.from(json.text),
-    });
+  await page.getByLabel("Import plan JSON").setInputFiles({
+    name: json.name,
+    mimeType: "application/json",
+    buffer: Buffer.from(json.text),
+  });
   page.once("dialog", (d) => d.accept());
   await load.click();
   await expect(page.locator(".plan-summary h2")).toHaveText("Spring 2028", {
@@ -103,4 +102,48 @@ test("below-threshold grade previews and rechecks a course before projecting a d
   });
   await page.getByRole("button", { name: "Plan", exact: true }).click();
   await expect(page.locator(".plan-summary h2")).toHaveText("Fall 2027");
+});
+
+test("a failed current attempt and its retake stay separate in GPA and exports", async ({
+  page,
+}) => {
+  const attempts = current.attempts.map((row) =>
+    row.course === "CS 4850"
+      ? { ...row, term: "Fall 2030", status: "in_progress", grade: "F" }
+      : row,
+  );
+  const file = {
+    format: "gradgraph.plan",
+    revision: 1,
+    timeline: {},
+    inputs: {
+      kind: "degree",
+      record: { ...current, attempts },
+      settings: { start: "Fall 2030", terms: 3 },
+    },
+  };
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open plan", exact: true }).click();
+  await page.getByLabel("Import plan JSON").setInputFiles({
+    name: "synthetic.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(file)),
+  });
+  page.once("dialog", (d) => d.accept());
+  await page.getByRole("button", { name: "Check and open plan" }).click();
+  await expect(page.getByText("117 / 120 applied")).toBeVisible();
+  await page.getByRole("button", { name: "Plan", exact: true }).click();
+  await expect(page.locator(".plan-summary h2")).toHaveText("Spring 2031");
+  await expect(
+    page.getByRole("button", { name: /Details for CS 4850/ }),
+  ).toHaveCount(2);
+  await expect(page.getByLabel("Move CS 4850", { exact: true })).toHaveCount(1);
+  await page.getByRole("button", { name: "GPA", exact: true }).click();
+  await expect(page.locator(".gpa-overrides")).toContainText(
+    "Fall 2030 · F, Spring 2031 · B",
+  );
+  await page.getByRole("button", { name: "Export", exact: true }).click();
+  const csv = await download(page, /Download CSV/);
+  expect(csv.text.match(/CS 4850/g)?.length).toBeGreaterThanOrEqual(2);
+  await expect(page.locator(".advising-sheet")).toContainText("Spring 2031");
 });

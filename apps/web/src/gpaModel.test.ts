@@ -42,6 +42,13 @@ const record = {
 };
 
 describe("GPA requests", () => {
+  it("retains the default for a later retake after the committed course fails", () => {
+    const settings = withOverride(inputs.settings, "CS 3502", "F");
+    const later = { ...pending, id: "new", term: "Spring 2027" };
+    expect(
+      scenarioRequest({ ...inputs, record, settings }, [later], 3).projected,
+    ).toEqual([{ ...pending, grade: "F" }, repeat, { ...later, grade: "B" }]);
+  });
   it("keeps the posted cutoff, pending repeat evidence and original grades separate from projections", () => {
     const settings = withOverride(inputs.settings, "ENGL 1101", "F");
     const scenario = scenarioRequest(

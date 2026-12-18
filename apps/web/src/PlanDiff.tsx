@@ -18,7 +18,8 @@ export function PlanDiff({ base, next }: { base: Plan; next: Plan }) {
       </summary>
       {diff.map((x) => (
         <div key={x.key}>
-          <b>{x.key}</b> {line(x.before)} → {line(x.after)}
+          <b>{x.after?.attempt.course ?? x.before?.attempt.course}</b>{" "}
+          {line(x.before)} → {line(x.after)}
           {x.before &&
             x.after &&
             x.before.attempt.grade !== x.after.attempt.grade && (

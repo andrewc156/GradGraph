@@ -135,7 +135,7 @@ class PlanRequest(Model):
 def credit_limit(request: PlanRequest, term: str) -> int:
     prefs = request.settings
     summer = term.startswith("Summer")
-    if term in prefs.blocked or (summer and not prefs.summer):
+    if term in prefs.blocked:
         return 0
     usual = 13 if summer else 18
     approvals = [
@@ -144,4 +144,11 @@ def credit_limit(request: PlanRequest, term: str) -> int:
         if ex.kind == "overload" and ex.active(term) and ex.credits
     ]
     desired = prefs.caps.get(term, prefs.summer_cap if summer else prefs.cap)
+    if summer and not prefs.summer:
+        ongoing = sum(
+            r.credits
+            for r in request.record.attempts
+            if r.term == term and r.status == "in_progress"
+        )
+        desired = min(desired, ongoing)
     return min(desired, max([usual, *approvals]))
