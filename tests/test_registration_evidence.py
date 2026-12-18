@@ -24,6 +24,26 @@ from scripts.registration_evidence import compare, modeled, printed
         ("PHYS 1111L", "Corequisite: PHYS 1111"),
         ("ECON 2105", "Prerequisite: MATH 1001 or higher"),
         ("HIST 2111", ""),
+        ("SWE 3623", "Prerequisite: (SWE 3313 and (CSE 2300 or MATH 2345)) or CPE 3000"),
+        ("SWE 4723", "Prerequisite: SWE 3313 or instructor permission."),
+        ("IT 3703", "Prerequisite: IT 3123 Concurrent: CSE 3153 or CS 3410"),
+        (
+            "IT 3203",
+            (
+                "Prerequisite: (IT 1114 and IT 1114L with 'C' or better) OR (IT 1113 with 'C' or better) "
+                "OR (CSE 1321 and CSE 1321L with 'C' or better)"
+            ),
+        ),
+        (
+            "IT 3883",
+            (
+                "Prerequisite: ((IT 1114 and IT 1114L, minimum grade of 'C') or "
+                "(CSE 1321 and CSE 1321L, minimum grade of 'C')) "
+                "and (CSE 3153 or CS 3410, minimum grade of 'C')"
+            ),
+        ),
+        ("IT 4523", "Prerequisite: IT 3503 or concurrent"),
+        ("CGDD 2026", "Concurrent: CSE 1322 and CGDD 2012"),
         ("HIST 3304", "Prerequisite: Must have earned at least 30 credit hours."),
         ("HIST 4503", "Prerequisite: Must have earned 45 credit hours."),
         ("IT 4493", "Prerequisite: 60 Credit Hour Completion (junior standing)"),

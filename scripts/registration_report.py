@@ -105,7 +105,10 @@ def report() -> str:
             "To check the current book against the archived PDF, follow the "
             "[offline prerequisite review](import.md#replay-the-current-enrollment-conditions). "
             "The [source tests](../tests/test_registration_evidence.py) compare sufficient routes, "
-            "including grouped alternatives, minimum grades and concurrency."
+            "including grouped alternatives, minimum grades and concurrency. "
+            "The [course pool tests](../tests/test_course_pool.py) use strict section schedules to check that "
+            "software engineering, IT, game design and history choices can fill open slots "
+            "without bypassing the major elective list. Other electives outside this reviewed set may be available."
         ),
         "",
         (

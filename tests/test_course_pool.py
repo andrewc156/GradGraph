@@ -14,9 +14,9 @@ from packages.planner.solve import solve_plan
 TERM = "Fall 2030"
 
 
-def one_elective(code, *, with_section=True, **settings):
+def one_elective(code, *, missing="CS 4422", with_section=True, **settings):
     record = passing_record(CURRENT)
-    record.attempts = [a for a in record.attempts if a.course != "CS 4422"]
+    record.attempts = [a for a in record.attempts if a.course != missing]
     return PlanRequest(
         record=record,
         settings={"start": TERM, "terms": 1, **settings},
@@ -81,3 +81,30 @@ def test_eligible_courses_and_all_reviewed_prerequisite_alternatives_stay_in_sco
         if entry.coverage == "current" and any(r.accepts(c) for r in rules)
     }
     assert selectable <= options
+
+
+@pytest.mark.parametrize(
+    "code,missing",
+    [
+        ("SWE 3623", "PSYC 1101"),
+        ("IT 4423", "PSYC 1101"),
+        ("HIST 3378", "PSYC 1101"),
+        ("CGDD 2012", "ARCH 1000"),
+    ],
+)
+def test_a_single_scheduled_open_elective_can_finish_the_degree_without_a_request(code, missing):
+    request = one_elective(code, missing=missing, strict_terms=[TERM])
+    plan = solve_plan(request, repairs=False)
+    assert plan.validated and plan.finish == TERM, (plan.status, plan.conflicts)
+    (item,) = plan.assignments
+    assert item.attempt.course == code and item.requirements == ["free"]
+    assert item.enrollment.qualified and item.enrollment.coverage == "current"
+    assert not check_plan(request, plan.model_dump(mode="json"))
+
+
+@pytest.mark.parametrize("code", ["SWE 3623", "IT 4423", "HIST 3378", "CGDD 4242"])
+def test_upper_division_free_elective_cannot_supply_required_cs_credit(code):
+    request = one_elective(code, strict_terms=[TERM])
+    plan = solve_plan(request, repairs=False)
+    assert not plan.validated and not plan.assignments and plan.finish is None
+    assert plan.status in {"incomplete", "infeasible"}

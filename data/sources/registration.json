@@ -1185,6 +1185,19 @@
       "source_id": "catalog26",
       "locator": "BUSA 1000 / PDF p. 778"
     },
+    "CGDD 2012": {
+      "code": "CGDD 2012",
+      "id": "registration.2026-27.CGDD2012",
+      "title": "Fundamentals of Game Design",
+      "credits": 2,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CGDD 2012 / PDF p. 790"
+    },
     "CGDD 2014": {
       "code": "CGDD 2014",
       "id": "registration.2026-27.CGDD2014",
@@ -1197,6 +1210,28 @@
       "coverage": "current",
       "source_id": "catalog26",
       "locator": "CGDD 2014 / PDF p. 790"
+    },
+    "CGDD 2026": {
+      "code": "CGDD 2026",
+      "id": "registration.2026-27.CGDD2026",
+      "title": "Introduction to Digital Game Development",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior_or_same",
+            "course": "CSE 1322"
+          },
+          {
+            "operator": "prior_or_same",
+            "course": "CGDD 2012"
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CGDD 2026 / PDF p. 790"
     },
     "CGDD 3103": {
       "code": "CGDD 3103",
@@ -1224,6 +1259,19 @@
       "source_id": "catalog26",
       "locator": "CGDD 4003 / PDF p. 791"
     },
+    "CGDD 4113": {
+      "code": "CGDD 4113",
+      "id": "registration.2026-27.CGDD4113",
+      "title": "3D Modeling and Animation",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "CGDD 3103"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CGDD 4113 / PDF p. 791"
+    },
     "CGDD 4203": {
       "code": "CGDD 4203",
       "id": "registration.2026-27.CGDD4203",
@@ -1236,6 +1284,97 @@
       "coverage": "current",
       "source_id": "catalog26",
       "locator": "CGDD 4203 / PDF p. 792"
+    },
+    "CGDD 4242": {
+      "code": "CGDD 4242",
+      "id": "registration.2026-27.CGDD4242",
+      "title": "Agent-Based Artificial Intelligence",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "CS 3305"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CGDD 4242 / PDF p. 792"
+    },
+    "CGDD 4303": {
+      "code": "CGDD 4303",
+      "id": "registration.2026-27.CGDD4303",
+      "title": "Educational and Serious Game Design",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "CGDD 4003"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CGDD 4303 / PDF p. 792"
+    },
+    "CGDD 4313": {
+      "code": "CGDD 4313",
+      "id": "registration.2026-27.CGDD4313",
+      "title": "Designing Online Learning Content and Environments",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CGDD 4313 / PDF p. 792"
+    },
+    "CGDD 4603": {
+      "code": "CGDD 4603",
+      "id": "registration.2026-27.CGDD4603",
+      "title": "Production Pipeline and Asset Management",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "CS 4722"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CGDD 4603 / PDF p. 793"
+    },
+    "CGDD 4703": {
+      "code": "CGDD 4703",
+      "id": "registration.2026-27.CGDD4703",
+      "title": "Data Modeling and Simulation",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "STAT 2332"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CGDD 4703 / PDF p. 793"
+    },
+    "CGDD 4803": {
+      "code": "CGDD 4803",
+      "id": "registration.2026-27.CGDD4803",
+      "title": "Studio",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "CGDD 4003"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CGDD 4803 / PDF p. 794"
+    },
+    "CGDD 4814": {
+      "code": "CGDD 4814",
+      "id": "registration.2026-27.CGDD4814",
+      "title": "Studio 2",
+      "credits": 4,
+      "rule": {
+        "operator": "prior",
+        "course": "CGDD 4803"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CGDD 4814 / PDF p. 794"
     },
     "CHEM 1151": {
       "code": "CHEM 1151",
@@ -3637,6 +3776,19 @@
       "source_id": "catalog26",
       "locator": "HIST 2112 / PDF p. 1085"
     },
+    "HIST 3100": {
+      "code": "HIST 3100",
+      "id": "registration.2026-27.HIST3100",
+      "title": "Historical Methods",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3100 / PDF p. 1085"
+    },
     "HIST 3304": {
       "code": "HIST 3304",
       "id": "registration.2026-27.HIST3304",
@@ -3663,6 +3815,799 @@
       "source_id": "catalog26",
       "locator": "HIST 3305 / PDF p. 1086"
     },
+    "HIST 3310": {
+      "code": "HIST 3310",
+      "id": "registration.2026-27.HIST3310",
+      "title": "The Old South",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3310 / PDF p. 1087"
+    },
+    "HIST 3311": {
+      "code": "HIST 3311",
+      "id": "registration.2026-27.HIST3311",
+      "title": "The New South",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3311 / PDF p. 1087"
+    },
+    "HIST 3325": {
+      "code": "HIST 3325",
+      "id": "registration.2026-27.HIST3325",
+      "title": "Introduction to Public History",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3325 / PDF p. 1087"
+    },
+    "HIST 3326": {
+      "code": "HIST 3326",
+      "id": "registration.2026-27.HIST3326",
+      "title": "Historic Preservation",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3326 / PDF p. 1087"
+    },
+    "HIST 3327": {
+      "code": "HIST 3327",
+      "id": "registration.2026-27.HIST3327",
+      "title": "Architectural History",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3327 / PDF p. 1087"
+    },
+    "HIST 3328": {
+      "code": "HIST 3328",
+      "id": "registration.2026-27.HIST3328",
+      "title": "Introduction to Archives and Records Management",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3328 / PDF p. 1088"
+    },
+    "HIST 3331": {
+      "code": "HIST 3331",
+      "id": "registration.2026-27.HIST3331",
+      "title": "History of Religion in the U.S.",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3331 / PDF p. 1088"
+    },
+    "HIST 3333": {
+      "code": "HIST 3333",
+      "id": "registration.2026-27.HIST3333",
+      "title": "African American History to 1865",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3333 / PDF p. 1088"
+    },
+    "HIST 3334": {
+      "code": "HIST 3334",
+      "id": "registration.2026-27.HIST3334",
+      "title": "The Africans in the Diaspora",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3334 / PDF p. 1088"
+    },
+    "HIST 3335": {
+      "code": "HIST 3335",
+      "id": "registration.2026-27.HIST3335",
+      "title": "African American History, 1865 to Present",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3335 / PDF p. 1089"
+    },
+    "HIST 3340": {
+      "code": "HIST 3340",
+      "id": "registration.2026-27.HIST3340",
+      "title": "U.S. Military Experience",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3340 / PDF p. 1089"
+    },
+    "HIST 3341": {
+      "code": "HIST 3341",
+      "id": "registration.2026-27.HIST3341",
+      "title": "Women in U.S. History and Culture",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3341 / PDF p. 1089"
+    },
+    "HIST 3350": {
+      "code": "HIST 3350",
+      "id": "registration.2026-27.HIST3350",
+      "title": "England to 1688",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3350 / PDF p. 1089"
+    },
+    "HIST 3351": {
+      "code": "HIST 3351",
+      "id": "registration.2026-27.HIST3351",
+      "title": "Modern England",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3351 / PDF p. 1089"
+    },
+    "HIST 3357": {
+      "code": "HIST 3357",
+      "id": "registration.2026-27.HIST3357",
+      "title": "Africans in Asia",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3357 / PDF p. 1090"
+    },
+    "HIST 3358": {
+      "code": "HIST 3358",
+      "id": "registration.2026-27.HIST3358",
+      "title": "Africans in Latin America and the Caribbean",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3358 / PDF p. 1090"
+    },
+    "HIST 3361": {
+      "code": "HIST 3361",
+      "id": "registration.2026-27.HIST3361",
+      "title": "Themes in Slavic and Eastern European Studies",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3361 / PDF p. 1090"
+    },
+    "HIST 3366": {
+      "code": "HIST 3366",
+      "id": "registration.2026-27.HIST3366",
+      "title": "History of Mexico and Central America",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3366 / PDF p. 1090"
+    },
+    "HIST 3367": {
+      "code": "HIST 3367",
+      "id": "registration.2026-27.HIST3367",
+      "title": "History of Brazil",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3367 / PDF p. 1091"
+    },
+    "HIST 3371": {
+      "code": "HIST 3371",
+      "id": "registration.2026-27.HIST3371",
+      "title": "Modern Europe",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3371 / PDF p. 1091"
+    },
+    "HIST 3372": {
+      "code": "HIST 3372",
+      "id": "registration.2026-27.HIST3372",
+      "title": "Ancient to Pre-Modern China",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3372 / PDF p. 1091"
+    },
+    "HIST 3373": {
+      "code": "HIST 3373",
+      "id": "registration.2026-27.HIST3373",
+      "title": "Modern India and South Asia",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3373 / PDF p. 1091"
+    },
+    "HIST 3374": {
+      "code": "HIST 3374",
+      "id": "registration.2026-27.HIST3374",
+      "title": "Modern China",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3374 / PDF p. 1092"
+    },
+    "HIST 3375": {
+      "code": "HIST 3375",
+      "id": "registration.2026-27.HIST3375",
+      "title": "Silk Road",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3375 / PDF p. 1092"
+    },
+    "HIST 3376": {
+      "code": "HIST 3376",
+      "id": "registration.2026-27.HIST3376",
+      "title": "Historiographical Debates",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3376 / PDF p. 1092"
+    },
+    "HIST 3377": {
+      "code": "HIST 3377",
+      "id": "registration.2026-27.HIST3377",
+      "title": "History of Science",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3377 / PDF p. 1092"
+    },
+    "HIST 3378": {
+      "code": "HIST 3378",
+      "id": "registration.2026-27.HIST3378",
+      "title": "History of Technology",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3378 / PDF p. 1092"
+    },
+    "HIST 3379": {
+      "code": "HIST 3379",
+      "id": "registration.2026-27.HIST3379",
+      "title": "Central Asia in World History",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3379 / PDF p. 1093"
+    },
+    "HIST 3380": {
+      "code": "HIST 3380",
+      "id": "registration.2026-27.HIST3380",
+      "title": "Premodern Japan",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3380 / PDF p. 1093"
+    },
+    "HIST 3381": {
+      "code": "HIST 3381",
+      "id": "registration.2026-27.HIST3381",
+      "title": "Modern Japan",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3381 / PDF p. 1093"
+    },
+    "HIST 3382": {
+      "code": "HIST 3382",
+      "id": "registration.2026-27.HIST3382",
+      "title": "North Africa and Middle East in Modern Times",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3382 / PDF p. 1093"
+    },
+    "HIST 3391": {
+      "code": "HIST 3391",
+      "id": "registration.2026-27.HIST3391",
+      "title": "History of West Africa",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3391 / PDF p. 1094"
+    },
+    "HIST 3392": {
+      "code": "HIST 3392",
+      "id": "registration.2026-27.HIST3392",
+      "title": "History of Southern, Eastern and Central Africa",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 30
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 3392 / PDF p. 1094"
+    },
+    "HIST 4163": {
+      "code": "HIST 4163",
+      "id": "registration.2026-27.HIST4163",
+      "title": "The United States between the World Wars",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4163 / PDF p. 1095"
+    },
+    "HIST 4204": {
+      "code": "HIST 4204",
+      "id": "registration.2026-27.HIST4204",
+      "title": "The History of the American West",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4204 / PDF p. 1095"
+    },
+    "HIST 4245": {
+      "code": "HIST 4245",
+      "id": "registration.2026-27.HIST4245",
+      "title": "Business & Economic History of United States",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4245 / PDF p. 1095"
+    },
+    "HIST 4251": {
+      "code": "HIST 4251",
+      "id": "registration.2026-27.HIST4251",
+      "title": "U.S. Social and Cultural History",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4251 / PDF p. 1095"
+    },
+    "HIST 4255": {
+      "code": "HIST 4255",
+      "id": "registration.2026-27.HIST4255",
+      "title": "Diplomatic History of the United States",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4255 / PDF p. 1096"
+    },
+    "HIST 4391": {
+      "code": "HIST 4391",
+      "id": "registration.2026-27.HIST4391",
+      "title": "Emerging Themes in African History",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4391 / PDF p. 1096"
+    },
+    "HIST 4410": {
+      "code": "HIST 4410",
+      "id": "registration.2026-27.HIST4410",
+      "title": "Colonial America to 1763",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4410 / PDF p. 1097"
+    },
+    "HIST 4411": {
+      "code": "HIST 4411",
+      "id": "registration.2026-27.HIST4411",
+      "title": "The American Revolution",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4411 / PDF p. 1097"
+    },
+    "HIST 4412": {
+      "code": "HIST 4412",
+      "id": "registration.2026-27.HIST4412",
+      "title": "The Early Republic",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4412 / PDF p. 1097"
+    },
+    "HIST 4415": {
+      "code": "HIST 4415",
+      "id": "registration.2026-27.HIST4415",
+      "title": "Jacksonian America",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4415 / PDF p. 1098"
+    },
+    "HIST 4424": {
+      "code": "HIST 4424",
+      "id": "registration.2026-27.HIST4424",
+      "title": "Museum Education",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4424 / PDF p. 1098"
+    },
+    "HIST 4425": {
+      "code": "HIST 4425",
+      "id": "registration.2026-27.HIST4425",
+      "title": "Oral History",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4425 / PDF p. 1098"
+    },
+    "HIST 4426": {
+      "code": "HIST 4426",
+      "id": "registration.2026-27.HIST4426",
+      "title": "Documentation and Interpretation of Historic Sites",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4426 / PDF p. 1098"
+    },
+    "HIST 4428": {
+      "code": "HIST 4428",
+      "id": "registration.2026-27.HIST4428",
+      "title": "The Third Reich",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4428 / PDF p. 1099"
+    },
+    "HIST 4430": {
+      "code": "HIST 4430",
+      "id": "registration.2026-27.HIST4430",
+      "title": "Museum Studies",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4430 / PDF p. 1099"
+    },
+    "HIST 4435": {
+      "code": "HIST 4435",
+      "id": "registration.2026-27.HIST4435",
+      "title": "History and Memory",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4435 / PDF p. 1099"
+    },
+    "HIST 4440": {
+      "code": "HIST 4440",
+      "id": "registration.2026-27.HIST4440",
+      "title": "Medieval Europe",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4440 / PDF p. 1099"
+    },
+    "HIST 4441": {
+      "code": "HIST 4441",
+      "id": "registration.2026-27.HIST4441",
+      "title": "The Holy Roman Empire",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4441 / PDF p. 1100"
+    },
+    "HIST 4442": {
+      "code": "HIST 4442",
+      "id": "registration.2026-27.HIST4442",
+      "title": "History of Religious Tolerance",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4442 / PDF p. 1100"
+    },
+    "HIST 4445": {
+      "code": "HIST 4445",
+      "id": "registration.2026-27.HIST4445",
+      "title": "Age of Enlightenment",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4445 / PDF p. 1100"
+    },
+    "HIST 4451": {
+      "code": "HIST 4451",
+      "id": "registration.2026-27.HIST4451",
+      "title": "Civil War and Reconstruction",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4451 / PDF p. 1100"
+    },
+    "HIST 4453": {
+      "code": "HIST 4453",
+      "id": "registration.2026-27.HIST4453",
+      "title": "World War I",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4453 / PDF p. 1101"
+    },
+    "HIST 4454": {
+      "code": "HIST 4454",
+      "id": "registration.2026-27.HIST4454",
+      "title": "Twentieth Century Europe",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4454 / PDF p. 1101"
+    },
+    "HIST 4456": {
+      "code": "HIST 4456",
+      "id": "registration.2026-27.HIST4456",
+      "title": "World War II",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4456 / PDF p. 1101"
+    },
+    "HIST 4461": {
+      "code": "HIST 4461",
+      "id": "registration.2026-27.HIST4461",
+      "title": "Gilded Age & Progressive Era",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4461 / PDF p. 1101"
+    },
+    "HIST 4471": {
+      "code": "HIST 4471",
+      "id": "registration.2026-27.HIST4471",
+      "title": "Recent United States History",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4471 / PDF p. 1101"
+    },
+    "HIST 4501": {
+      "code": "HIST 4501",
+      "id": "registration.2026-27.HIST4501",
+      "title": "Ancient Greece",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4501 / PDF p. 1103"
+    },
+    "HIST 4502": {
+      "code": "HIST 4502",
+      "id": "registration.2026-27.HIST4502",
+      "title": "Ancient Rome",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4502 / PDF p. 1103"
+    },
     "HIST 4503": {
       "code": "HIST 4503",
       "id": "registration.2026-27.HIST4503",
@@ -3675,6 +4620,110 @@
       "coverage": "current",
       "source_id": "catalog26",
       "locator": "HIST 4503 / PDF p. 1104"
+    },
+    "HIST 4558": {
+      "code": "HIST 4558",
+      "id": "registration.2026-27.HIST4558",
+      "title": "The Holocaust",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4558 / PDF p. 1105"
+    },
+    "HIST 4633": {
+      "code": "HIST 4633",
+      "id": "registration.2026-27.HIST4633",
+      "title": "Modern German History",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4633 / PDF p. 1105"
+    },
+    "HIST 4640": {
+      "code": "HIST 4640",
+      "id": "registration.2026-27.HIST4640",
+      "title": "Modern Ireland",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4640 / PDF p. 1105"
+    },
+    "HIST 4654": {
+      "code": "HIST 4654",
+      "id": "registration.2026-27.HIST4654",
+      "title": "Russia to 1861",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4654 / PDF p. 1105"
+    },
+    "HIST 4655": {
+      "code": "HIST 4655",
+      "id": "registration.2026-27.HIST4655",
+      "title": "Russia Since 1861",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4655 / PDF p. 1106"
+    },
+    "HIST 4760": {
+      "code": "HIST 4760",
+      "id": "registration.2026-27.HIST4760",
+      "title": "The Age of Imperialism",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4760 / PDF p. 1106"
+    },
+    "HIST 4905": {
+      "code": "HIST 4905",
+      "id": "registration.2026-27.HIST4905",
+      "title": "History of the Atlantic World",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4905 / PDF p. 1106"
+    },
+    "HIST 4911": {
+      "code": "HIST 4911",
+      "id": "registration.2026-27.HIST4911",
+      "title": "Themes in American Environmental History",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 45
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 4911 / PDF p. 1107"
     },
     "HPAL 1010": {
       "code": "HPAL 1010",
@@ -3759,6 +4808,19 @@
       "source_id": "catalog26",
       "locator": "ISD 2700 / PDF p. 1195"
     },
+    "IT 1103": {
+      "code": "IT 1103",
+      "id": "registration.2026-27.IT1103",
+      "title": "Introduction to Information Technology",
+      "credits": 3,
+      "rule": {
+        "operator": "prior_or_same",
+        "course": "IT 1114"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "IT 1103 / PDF p. 1206"
+    },
     "IT 1113": {
       "code": "IT 1113",
       "id": "registration.2026-27.IT1113",
@@ -3842,6 +4904,209 @@
       "source_id": "catalog26",
       "locator": "IT 3123 / PDF p. 1207"
     },
+    "IT 3203": {
+      "code": "IT 3203",
+      "id": "registration.2026-27.IT3203",
+      "title": "Introduction to Web Development",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "all_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "IT 1114"
+              },
+              {
+                "operator": "prior",
+                "course": "IT 1114L"
+              }
+            ]
+          },
+          {
+            "operator": "prior",
+            "course": "IT 1113"
+          },
+          {
+            "operator": "all_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "CSE 1321"
+              },
+              {
+                "operator": "prior",
+                "course": "CSE 1321L"
+              }
+            ]
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "IT 3203 / PDF p. 1208"
+    },
+    "IT 3223": {
+      "code": "IT 3223",
+      "id": "registration.2026-27.IT3223",
+      "title": "IT Organization and Management",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "IT 3223 / PDF p. 1208"
+    },
+    "IT 3423": {
+      "code": "IT 3423",
+      "id": "registration.2026-27.IT3423",
+      "title": "Operating Systems Concepts & Administration",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "IT 3123"
+          },
+          {
+            "operator": "prior",
+            "course": "CS 3503"
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "IT 3423 / PDF p. 1209"
+    },
+    "IT 3503": {
+      "code": "IT 3503",
+      "id": "registration.2026-27.IT3503",
+      "title": "Foundations of Health Information Technology",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "ENGL 1102"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "IT 3503 / PDF p. 1209"
+    },
+    "IT 3703": {
+      "code": "IT 3703",
+      "id": "registration.2026-27.IT3703",
+      "title": "Introduction to Data Analytics and Technology",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "IT 3123"
+          },
+          {
+            "operator": "any_of",
+            "children": [
+              {
+                "operator": "prior_or_same",
+                "course": "CSE 3153"
+              },
+              {
+                "operator": "prior_or_same",
+                "course": "CS 3410"
+              }
+            ]
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "IT 3703 / PDF p. 1209"
+    },
+    "IT 3883": {
+      "code": "IT 3883",
+      "id": "registration.2026-27.IT3883",
+      "title": "Advanced Application Development",
+      "credits": 4,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "any_of",
+            "children": [
+              {
+                "operator": "all_of",
+                "children": [
+                  {
+                    "operator": "prior",
+                    "course": "IT 1114"
+                  },
+                  {
+                    "operator": "prior",
+                    "course": "IT 1114L"
+                  }
+                ]
+              },
+              {
+                "operator": "all_of",
+                "children": [
+                  {
+                    "operator": "prior",
+                    "course": "CSE 1321"
+                  },
+                  {
+                    "operator": "prior",
+                    "course": "CSE 1321L"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "operator": "any_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "CSE 3153"
+              },
+              {
+                "operator": "prior",
+                "course": "CS 3410"
+              }
+            ]
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "IT 3883 / PDF p. 1209"
+    },
+    "IT 4153": {
+      "code": "IT 4153",
+      "id": "registration.2026-27.IT4153",
+      "title": "Advanced Database",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "CSE 3153"
+          },
+          {
+            "operator": "prior",
+            "course": "CS 3410"
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "IT 4153 / PDF p. 1210"
+    },
     "IT 4323": {
       "code": "IT 4323",
       "id": "registration.2026-27.IT4323",
@@ -3864,6 +5129,67 @@
       "source_id": "catalog26",
       "locator": "IT 4323 / PDF p. 1210"
     },
+    "IT 4333": {
+      "code": "IT 4333",
+      "id": "registration.2026-27.IT4333",
+      "title": "Network Configuration & Administration",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "IT 4323"
+          },
+          {
+            "operator": "prior",
+            "course": "ECET 3400"
+          },
+          {
+            "operator": "prior",
+            "course": "CS 4622"
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "IT 4333 / PDF p. 1210"
+    },
+    "IT 4403": {
+      "code": "IT 4403",
+      "id": "registration.2026-27.IT4403",
+      "title": "Advanced Web and Mobile Applications",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "IT 3203"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "IT 4403 / PDF p. 1211"
+    },
+    "IT 4423": {
+      "code": "IT 4423",
+      "id": "registration.2026-27.IT4423",
+      "title": "Linux/Unix Administration",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "IT 3423"
+          },
+          {
+            "operator": "prior",
+            "course": "CS 3502"
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "IT 4423 / PDF p. 1211"
+    },
     "IT 4493": {
       "code": "IT 4493",
       "id": "registration.2026-27.IT4493",
@@ -3879,6 +5205,163 @@
       "supplemental": [
         "standing"
       ]
+    },
+    "IT 4513": {
+      "code": "IT 4513",
+      "id": "registration.2026-27.IT4513",
+      "title": "Electronic Health Record Systems & Applications",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "IT 3503"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "IT 4513 / PDF p. 1211"
+    },
+    "IT 4523": {
+      "code": "IT 4523",
+      "id": "registration.2026-27.IT4523",
+      "title": "Clinical Processes and Workflows: Analysis and Redesign",
+      "credits": 3,
+      "rule": {
+        "operator": "prior_or_same",
+        "course": "IT 3503"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "IT 4523 / PDF p. 1211"
+    },
+    "IT 4533": {
+      "code": "IT 4533",
+      "id": "registration.2026-27.IT4533",
+      "title": "Health information Security and Privacy",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "IT 3503"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "IT 4533 / PDF p. 1212"
+    },
+    "IT 4673": {
+      "code": "IT 4673",
+      "id": "registration.2026-27.IT4673",
+      "title": "Virtual IT Systems",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "any_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "IT 3423"
+              },
+              {
+                "operator": "prior",
+                "course": "CS 3502"
+              }
+            ]
+          },
+          {
+            "operator": "prior",
+            "course": "IT 4323"
+          },
+          {
+            "operator": "any_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "CSE 3153"
+              },
+              {
+                "operator": "prior",
+                "course": "CS 3410"
+              }
+            ]
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "IT 4673 / PDF p. 1212"
+    },
+    "IT 4713": {
+      "code": "IT 4713",
+      "id": "registration.2026-27.IT4713",
+      "title": "Business Intelligence Systems",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "IT 3703"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "IT 4713 / PDF p. 1212"
+    },
+    "IT 4723": {
+      "code": "IT 4723",
+      "id": "registration.2026-27.IT4723",
+      "title": "IT Policy and Laws",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "IT 3123"
+          },
+          {
+            "operator": "prior",
+            "course": "IT 3223"
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "IT 4723 / PDF p. 1212"
+    },
+    "IT 4733": {
+      "code": "IT 4733",
+      "id": "registration.2026-27.IT4733",
+      "title": "Big Data System Administration",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "IT 3703"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "IT 4733 / PDF p. 1213"
+    },
+    "IT 4773": {
+      "code": "IT 4773",
+      "id": "registration.2026-27.IT4773",
+      "title": "Machine Learning for Enterprise Applications",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "IT 3703"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "IT 4773 / PDF p. 1213"
+    },
+    "IT 4793": {
+      "code": "IT 4793",
+      "id": "registration.2026-27.IT4793",
+      "title": "Applied Data Driven Solutions",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "IT 3703"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "IT 4793 / PDF p. 1213"
     },
     "IT 4823": {
       "code": "IT 4823",
@@ -3998,6 +5481,19 @@
       "source_id": "current.IT4853",
       "locator": "IT 4853 / course detail"
     },
+    "IT 4863": {
+      "code": "IT 4863",
+      "id": "registration.2026-27.IT4863",
+      "title": "Web and Mobile Application Security",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "IT 3203"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "IT 4863 / PDF p. 1214"
+    },
     "IT 4883": {
       "code": "IT 4883",
       "id": "registration.2026-27.IT4883",
@@ -4023,6 +5519,28 @@
       "coverage": "current",
       "source_id": "current.IT4883",
       "locator": "IT 4883 / course detail"
+    },
+    "IT 4893": {
+      "code": "IT 4893",
+      "id": "registration.2026-27.IT4893",
+      "title": "Internet of Things: Applications and Security",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "IT 4823"
+          },
+          {
+            "operator": "prior",
+            "course": "IT 4323"
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "IT 4893 / PDF p. 1214"
     },
     "ITAL 1001": {
       "code": "ITAL 1001",
@@ -5073,6 +6591,46 @@
       "source_id": "current.SWE3313",
       "locator": "SWE 3313 / course detail"
     },
+    "SWE 3623": {
+      "code": "SWE 3623",
+      "id": "registration.2026-27.SWE3623",
+      "title": "Software Systems Requirements",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "all_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "SWE 3313"
+              },
+              {
+                "operator": "any_of",
+                "children": [
+                  {
+                    "operator": "prior",
+                    "course": "CSE 2300"
+                  },
+                  {
+                    "operator": "prior",
+                    "course": "MATH 2345"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "operator": "prior",
+            "course": "CPE 3000"
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "SWE 3623 / PDF p. 1529"
+    },
     "SWE 3633": {
       "code": "SWE 3633",
       "id": "registration.2026-27.SWE3633",
@@ -5130,6 +6688,19 @@
       "source_id": "current.SWE3683",
       "locator": "SWE 3683 / course detail"
     },
+    "SWE 4324": {
+      "code": "SWE 4324",
+      "id": "registration.2026-27.SWE4324",
+      "title": "User-Centered Design",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "SWE 3313"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "SWE 4324 / PDF p. 1530"
+    },
     "SWE 4633": {
       "code": "SWE 4633",
       "id": "registration.2026-27.SWE4633",
@@ -5142,6 +6713,111 @@
       "coverage": "current",
       "source_id": "current.SWE4633",
       "locator": "SWE 4633 / course detail"
+    },
+    "SWE 4663": {
+      "code": "SWE 4663",
+      "id": "registration.2026-27.SWE4663",
+      "title": "Software Project Management",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "SWE 3313"
+          },
+          {
+            "operator": "prior",
+            "course": "STAT 2332"
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "SWE 4663 / PDF p. 1530"
+    },
+    "SWE 4713": {
+      "code": "SWE 4713",
+      "id": "registration.2026-27.SWE4713",
+      "title": "SWE Application Domain",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "SWE 3623"
+          },
+          {
+            "operator": "prior_or_same",
+            "course": "SWE 3643"
+          },
+          {
+            "operator": "prior_or_same",
+            "course": "SWE 4663"
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "SWE 4713 / PDF p. 1530"
+    },
+    "SWE 4723": {
+      "code": "SWE 4723",
+      "id": "registration.2026-27.SWE4723",
+      "title": "Undergraduate Research Methods",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "SWE 3313"
+          },
+          {
+            "operator": "permission",
+            "note": "Document instructor permission to take SWE 4723 without SWE 3313."
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "SWE 4723 / PDF p. 1531"
+    },
+    "SWE 4743": {
+      "code": "SWE 4743",
+      "id": "registration.2026-27.SWE4743",
+      "title": "Object-Oriented Development",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "CS 3305"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "SWE 4743 / PDF p. 1531"
+    },
+    "SWE 4783": {
+      "code": "SWE 4783",
+      "id": "registration.2026-27.SWE4783",
+      "title": "User Interaction Engineering",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "SWE 3313"
+          },
+          {
+            "operator": "prior",
+            "course": "SWE 4324"
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "SWE 4783 / PDF p. 1532"
     },
     "TCOM 2010": {
       "code": "TCOM 2010",
@@ -5218,5 +6894,5 @@
       "locator": "WLC 2209 / PDF p. 1563"
     }
   },
-  "version": "6d2ec58fee9485ca"
+  "version": "ccab7c2e2de2aaef"
 }

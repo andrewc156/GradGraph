@@ -92,6 +92,7 @@ def expression(text: str, timing: str, floor: str) -> Routes:
             "its equivalent",
             "the equivalent",
             "Department Permission",
+            "instructor permission",
             "Engineering Standing",
         }:
             return one("permission")
@@ -136,6 +137,13 @@ def clause(code: str, timing: str, body: str) -> Routes:
             return one("standing.90", "permission")
         if code in {"ECON 2105", "ECON 2106"} and line == "MATH 1001 or higher":
             return frozenset(frozenset({f"prior/C/MATH {n}"}) for n in ECON_MATH)
+
+    if code == "IT 3203":
+        line = line.replace(" with 'C' or better", "").replace(" OR ", " or ")
+    if code == "IT 3883":
+        line = line.replace(", minimum grade of 'C'", "")
+    if code == "IT 4523" and timing == "prior" and line == "IT 3503 or concurrent":
+        return one("prior_or_same/C/IT 3503")
 
     floor = "C"
     if m := re.match(r'^A grade of "([BC])" or better in (?:both )?', line):
