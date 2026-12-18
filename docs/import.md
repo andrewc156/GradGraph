@@ -152,6 +152,16 @@ uv run python -m scripts.owl_evidence /path/to/captures --candidate /tmp/term-re
 
 The first command checks the reviewed digests and dates. A fresh download can change the page date and hash. The second command writes a separate candidate when the semester, level, course, hours, grouping and named grade thresholds still match. It refuses a changed rule. Review such a change against the effective catalog and add a separate test before adopting it. Both commands stay offline. There is no need for an account, a student record or a session cookie.
 
+### Compare fall credit options across years
+
+A separate [semester check](../scripts/semester_credits.py) compares each named course with its own fall entry. Use the same saved file and metadata format. For example, use `owl-201608-CS3304.html` and `owl-201608-CS3304.meta` for Fall 2016. Keep the capture folder local. Each public link identifies a course and semester. The credit field can express a range or separate choices.
+
+```sh
+uv run python -m scripts.semester_credits /path/to/captures --year 2016-2017 --candidate /tmp/fall-review.json
+```
+
+Review the differences and the count without a semester check before adopting a candidate. The command requires a new output path. A changed credit value is a conflict. A shorter semester title is retained for comparison. A missing capture establishes nothing about a course offering. The semester check has no power to change a degree rule or award credit. See the [year and course controls](../tests/test_semester_credits.py).
+
 ## Cite a grade threshold
 
 The program source supports special B requirements. Preserve a checked source for the year's C minimum under `historical.grades.YYYY-YYYY` and a separate grading scale under `historical.passing.YYYY-YYYY`. Each key ends with the full edition, such as `historical.grades.2024-2025`. Give PDF locators a page such as `Graduation requirements / PDF p. 73`. The compiler adds an opening page to the displayed link while the source file retains the original URL.

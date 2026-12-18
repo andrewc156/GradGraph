@@ -1,0 +1,147 @@
+"""Published degree and semester evidence are compared by edition, code and allowed hours."""
+
+import hashlib
+import json
+
+import pytest
+
+from packages.planner.catalog import CURRENT, YEARS, catalog
+from scripts.owl_evidence import locator
+from scripts.semester_credits import SemesterCredits, capture, checked, stage
+
+
+def page(folder, year, course, label, name="Synthetic course", term=None):
+    stamp = year[:4] + "08"
+    key, url = locator(stamp, course)
+    stem = folder / (key.replace(".", "-") + ".html")
+    raw = f"""
+    <div class="staticheaders">{term or "Fall Semester " + year[:4]}<br>Dec 18, 2026</div>
+    <table><tr><td class="nttitle">{course} - {name}</td></tr>
+    <tr><td>{label} Credit hours<br>3.000 Lecture hours<br>4.000 Lab hours<br>Levels: Undergraduate Semester</td></tr></table>"""
+    stem.write_text(raw)
+    stem.with_suffix(".meta").write_text(
+        json.dumps(
+            {
+                "url": url,
+                "retrieved_at": "2026-12-18T07:00:00+00:00",
+                "content_hash": hashlib.sha256(stem.read_bytes()).hexdigest(),
+            }
+        )
+    )
+    return stem
+
+
+@pytest.mark.parametrize("year", YEARS)
+def test_two_or_four_hour_changes_cannot_disappear_into_a_matching_block_total(tmp_path, year):
+    subject = "CS 3304" if year < "2018-2019" else "CS 3305"
+    expected = 4 if year < "2018-2019" else 3
+    page(tmp_path, year, subject, f"{expected}.000", "Data Structures")
+    page(tmp_path, year, "CS 4850", "2.000 OR 4.000", "Senior Project")
+    evidence = capture(tmp_path, catalog(year))
+    assert evidence.edition == year
+    assert set(evidence.entries) == {subject, "CS 4850"}
+    row = evidence.entries[subject]
+    assert row.review_state == "checked" and row.hours == [expected]
+    assert row.title == "Data Structures" and row.content_hash
+    assert row.effective_from == row.effective_until == "Fall " + year[:4]
+    assert row.url == locator(year[:4] + "08", subject)[1]
+    conflict = evidence.entries["CS 4850"]
+    assert conflict.review_state == "conflict" and conflict.hours == [2, 4]
+    assert "3" in conflict.finding
+    assert catalog(year).courses["CS 4850"].credits == 3
+    assert checked(catalog(year), evidence) == (1, 1, len(catalog(year).courses) - 2)
+
+
+def test_separate_upper_division_labs_are_visible_only_in_the_corresponding_editions(tmp_path):
+    for year in YEARS[2:5]:
+        page(tmp_path, year, "CS 3305L", "1.000")
+        page(tmp_path, year, "CS 3305", "3.000")
+        index = capture(tmp_path, catalog(year))
+        assert ("CS 3305L" in index.entries) == (year in YEARS[2:4])
+
+
+@pytest.mark.parametrize(
+    "label,match", [("1.000 TO 3.000", True), ("1.000 OR 3.000", False), ("3.000", False)]
+)
+def test_variable_hour_detail_requires_the_complete_set_of_allowed_values(tmp_path, label, match):
+    year = YEARS[0]
+    page(tmp_path, year, "CS 4400", label)
+    control = capture(tmp_path, catalog(year)).entries["CS 4400"]
+    assert (control.review_state == "checked") == match
+
+
+def test_replay_rejects_a_changed_semester_or_undated_capture(tmp_path):
+    path = page(tmp_path, CURRENT, "CSE 3801", "2.000", term="Spring Semester 2027")
+    with pytest.raises(ValueError, match="semester"):
+        capture(tmp_path, catalog(CURRENT))
+    path.with_suffix(".meta").unlink()
+    with pytest.raises((ValueError, FileNotFoundError)):
+        capture(tmp_path, catalog(CURRENT))
+
+
+def test_a_candidate_cannot_overwrite_a_review_and_reports_a_missing_capture(tmp_path):
+    degree = catalog(CURRENT)
+    page(tmp_path, CURRENT, "CSE 3801", "2.000")
+    candidate = tmp_path / "new.json"
+    stage(tmp_path, degree, candidate)
+    saved = SemesterCredits.model_validate_json(candidate.read_bytes())
+    assert checked(degree, saved) == (1, 0, 157)
+    page(tmp_path, CURRENT, "CSE 3801", "3.000")
+    with pytest.raises(FileExistsError):
+        stage(tmp_path, degree, candidate)
+    assert SemesterCredits.model_validate_json(candidate.read_bytes()) == saved
+    assert capture(tmp_path, degree) != saved
+
+
+@pytest.mark.parametrize(
+    ("kind", "value"),
+    [
+        ("edition", YEARS[0]),
+        ("url", "https://catalog.kennesaw.edu/"),
+        ("source_id", "wrong"),
+        ("locator", "Wrong course"),
+        ("hours", [3]),
+        ("review_state", "conflict"),
+        ("effective_from", "Fall 2019"),
+        ("effective_until", "Spring 2027"),
+        ("retrieved_at", "20251201"),
+        ("content_hash", None),
+        ("format", "PDF"),
+    ],
+)
+def test_reject_inconsistent_controls(tmp_path, kind, value):
+    degree = catalog(CURRENT)
+    page(tmp_path, CURRENT, "CSE 3801", "2.000")
+    payload = capture(tmp_path, degree).model_dump()
+    payload["entries"]["CSE 3801"][kind] = value
+    with pytest.raises(ValueError):
+        checked(degree, SemesterCredits.model_validate(payload))
+
+
+def test_crossed_catalogs_or_an_unlisted_code_fail_closed(tmp_path):
+    page(tmp_path, CURRENT, "CSE 3801", "2.000")
+    control = capture(tmp_path, catalog(CURRENT))
+    with pytest.raises(ValueError):
+        checked(catalog(YEARS[0]), control)
+    control.entries["FAKE 1234"] = control.entries["CSE 3801"]
+    with pytest.raises(ValueError):
+        checked(catalog(CURRENT), control)
+
+
+def test_staging_an_empty_or_oversized_capture_does_not_publish_evidence(tmp_path):
+    candidate = tmp_path / "never.json"
+    with pytest.raises(ValueError, match="No dated"):
+        stage(tmp_path, catalog(CURRENT), candidate)
+    path = page(tmp_path, CURRENT, "CSE 3801", "2.000")
+    with path.open("ab") as stream:
+        stream.truncate(5 * 1024**2 + 1)
+    with pytest.raises(ValueError, match="limit"):
+        stage(tmp_path, catalog(CURRENT), candidate)
+    assert not candidate.exists()
+
+
+def test_an_altered_page_cannot_keep_the_previous_digest(tmp_path):
+    path = page(tmp_path, CURRENT, "CSE 3801", "2.000")
+    path.write_text(path.read_text().replace("2.000 Credit hours", "3.000 Credit hours"))
+    with pytest.raises(ValueError, match="digest"):
+        capture(tmp_path, catalog(CURRENT))

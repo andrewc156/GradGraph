@@ -152,8 +152,11 @@ def verify(raw: bytes, entry: Registration, term: str) -> tuple[int, bool]:
 def read_detail(folder: Path, code: str, course: str) -> tuple[bytes, str, str]:
     key, url = locator(code, course)
     name = folder / (key.replace(".", "-") + ".html")
+    meta_file = name.with_suffix(".meta")
+    if name.stat().st_size > 5 * 1024**2 or meta_file.stat().st_size > 1024**2:
+        raise ValueError("Course page or metadata exceeds the offline import limit")
     raw = name.read_bytes()
-    meta = json.loads(name.with_suffix(".meta").read_bytes())
+    meta = json.loads(meta_file.read_bytes())
     stamp = datetime.fromisoformat(meta["retrieved_at"])
     digest = hashlib.sha256(raw).hexdigest()
     if meta["url"] != url or digest != meta["content_hash"] or stamp.tzinfo is None:
