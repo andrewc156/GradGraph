@@ -50,6 +50,10 @@ rebuild:
 	uv run python -m scripts.forecast
 	uv run python -m scripts.registration_report
 
+.PHONY: stress
+stress:
+	@uv run python -m scripts.stress_plans
+
 .PHONY: benchmark benchmark-browser
 benchmark:
 	@uv run python -m scripts.benchmark
