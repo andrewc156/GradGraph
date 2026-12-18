@@ -120,3 +120,36 @@ def test_summer_2019_retroactive_change_supersedes_the_original_requirement(year
     assert result.posted.validated and result.posted.complete and result.posted.applied == 120
     progress = next(r for r in result.posted.progress if r.rule.id == "free")
     assert any(a.course == code and a.hours == 3 for a in progress.evidence)
+
+
+@pytest.mark.parametrize(
+    "code, prerequisites",
+    [
+        ("CS 3642", ["CS 3305"]),
+        ("CS 4267", ["CS 3642"]),
+        ("CS 4277", ["CS 3642", "CS 4267"]),
+        ("CS 4732", ["CS 3642"]),
+        ("CS 4742", ["CS 3642"]),
+    ],
+)
+def test_last_cs_prefixed_ai_entries_keep_their_own_historical_requirements(code, prerequisites):
+    prior = [attempt(c) for c in prerequisites]
+    if code == "CS 4277":
+        prior[-1].term = "Spring 2027"
+    historical = enrollment_check(code, "Spring 2027", prior, [])
+    assert historical.qualified and historical.coverage == "prior_edition"
+    assert historical.source.edition == "2025-2026"
+    assert "catoid=79&coid=" in historical.source.url
+    assert historical.source.review_state == "checked"
+    assert historical.source.effective_until == "Summer 2026"
+    assert set(historical.used) == set(prerequisites)
+    assert not enrollment_check(code, "Spring 2027", prior[1:], []).qualified
+    active = enrollment_check(code.replace("CS ", "AI "), "Spring 2027", prior, [])
+    assert active.source.edition == CURRENT and active.coverage == "current"
+    assert active.qualified == (code == "CS 3642")
+
+
+def test_only_the_current_ai_prefix_offers_the_ai_programming_entry_route():
+    prior = [attempt("AI 2000")]
+    assert enrollment_check("AI 3642", "Spring 2027", prior, []).qualified
+    assert not enrollment_check("CS 3642", "Spring 2027", prior, []).qualified

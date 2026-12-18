@@ -1,18 +1,70 @@
 {
   "edition": "2026-2027",
   "sources": {
-    "archive": {
-      "source_id": "archive",
-      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2024-2025-undergrad-catalog.pdf",
-      "edition": "2024-2025",
-      "locator": "Undergraduate course descriptions / individual PDF pages",
-      "retrieved_at": "2026-12-17T22:30:20.263951+00:00",
-      "content_hash": "0cbada67be9b1e03bcb26380a4f0e62215c00d7509ae0330882fada7df59ac43",
-      "effective_from": "Fall 2024",
-      "effective_until": "Summer 2025",
-      "review_state": "partial",
-      "format": "PDF",
-      "finding": "Historical fallback for registration research only. Confirm any rule before reliance."
+    "course.CS3642.2025-2026": {
+      "source_id": "course.CS3642.2025-2026",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128041",
+      "edition": "2025-2026",
+      "locator": "CS 3642 / course description",
+      "retrieved_at": "2026-12-18T01:39:07.353792+00:00",
+      "content_hash": "ae6735a978ccdb39c993d18188dbbece7bce4bd5dac6e9617f60e4d04fbe8021",
+      "effective_from": "Fall 2025",
+      "effective_until": "Summer 2026",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "The prerequisite was CS 3305. The current AI 3642 entry also allows AI 2000. The historical course entry does not establish equivalence or a future offering."
+    },
+    "course.CS4267.2025-2026": {
+      "source_id": "course.CS4267.2025-2026",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128871",
+      "edition": "2025-2026",
+      "locator": "CS 4267 / course description",
+      "retrieved_at": "2026-12-18T01:41:09.356764+00:00",
+      "content_hash": "8e55e2ed49e4bbd7b95b9316b3ab62cdb22ac9adf7007de2d20d5d1a5599be4b",
+      "effective_from": "Fall 2025",
+      "effective_until": "Summer 2026",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "CS 3642 was the prerequisite. The historical course entry does not establish equivalence or a future offering."
+    },
+    "course.CS4277.2025-2026": {
+      "source_id": "course.CS4277.2025-2026",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128978",
+      "edition": "2025-2026",
+      "locator": "CS 4277 / course description",
+      "retrieved_at": "2026-12-18T01:47:15.163128+00:00",
+      "content_hash": "f227ae707796ffb181aec880812fbd4fbf87fc1d98a0272b6e0f77f20f0a8f15",
+      "effective_from": "Fall 2025",
+      "effective_until": "Summer 2026",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "CS 3642 was required before enrollment. CS 4267 could be concurrent. The historical course entry does not establish equivalence or a future offering."
+    },
+    "course.CS4732.2025-2026": {
+      "source_id": "course.CS4732.2025-2026",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128493",
+      "edition": "2025-2026",
+      "locator": "CS 4732 / course description",
+      "retrieved_at": "2026-12-18T01:43:11.423962+00:00",
+      "content_hash": "e75fd995f9907ec4a94a394dc06e604a627faa6b5bd9e09d5ef32a5317eb11bb",
+      "effective_from": "Fall 2025",
+      "effective_until": "Summer 2026",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "CS 3642 was the prerequisite. The historical course entry does not establish equivalence or a future offering."
+    },
+    "course.CS4742.2025-2026": {
+      "source_id": "course.CS4742.2025-2026",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128961",
+      "edition": "2025-2026",
+      "locator": "CS 4742 / course description",
+      "retrieved_at": "2026-12-18T01:45:13.344316+00:00",
+      "content_hash": "22932f56649c4d057c46a7d5d3fb150acef56ab01aeb9fc578f651c13a8d4aa2",
+      "effective_from": "Fall 2025",
+      "effective_until": "Summer 2026",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "CS 3642 was the prerequisite. The historical course entry does not establish equivalence or a future offering."
     },
     "ccse.internship": {
       "source_id": "ccse.internship",
@@ -1635,8 +1687,8 @@
         "course": "CS 3305"
       },
       "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CS 3642 / PDF p. 893",
+      "source_id": "course.CS3642.2025-2026",
+      "locator": "CS 3642 / course description",
       "note": "This CS code does not appear in the current catalog. Check the active AI code, its prerequisites and separate degree approval with CCSE."
     },
     "CS 4265": {
@@ -1680,8 +1732,8 @@
         "course": "CS 3642"
       },
       "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CS 4267 / PDF p. 894",
+      "source_id": "course.CS4267.2025-2026",
+      "locator": "CS 4267 / course description",
       "note": "This CS code does not appear in the current catalog. Check the active AI code, its prerequisites and separate degree approval with CCSE."
     },
     "CS 4270": {
@@ -1734,8 +1786,8 @@
         ]
       },
       "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CS 4277 / PDF p. 895",
+      "source_id": "course.CS4277.2025-2026",
+      "locator": "CS 4277 / course description",
       "note": "This CS code does not appear in the current catalog. Check the active AI code, its prerequisites and separate degree approval with CCSE."
     },
     "CS 4306": {
@@ -2285,8 +2337,8 @@
         "course": "CS 3642"
       },
       "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CS 4732 / PDF p. 901",
+      "source_id": "course.CS4732.2025-2026",
+      "locator": "CS 4732 / course description",
       "note": "This CS code does not appear in the current catalog. Check the active AI code, its prerequisites and separate degree approval with CCSE."
     },
     "CS 4742": {
@@ -2299,8 +2351,8 @@
         "course": "CS 3642"
       },
       "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CS 4742 / PDF p. 902",
+      "source_id": "course.CS4742.2025-2026",
+      "locator": "CS 4742 / course description",
       "note": "This CS code does not appear in the current catalog. Check the active AI code, its prerequisites and separate degree approval with CCSE."
     },
     "CS 4850": {
@@ -4848,5 +4900,5 @@
       "locator": "WLC 2209 / PDF p. 1563"
     }
   },
-  "version": "bc713443120d0069"
+  "version": "d9b979ccd2c0f8dc"
 }
