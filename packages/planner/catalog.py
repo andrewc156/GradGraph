@@ -165,6 +165,18 @@ def catalog(year: str) -> Edition:
     return data
 
 
+def credit_conflicts(edition: Edition):
+    """Group a separately excluded lab pair with the corresponding lecture pair."""
+    pairs = {tuple(pair) for pair in [*edition.exclusions, *catalog(CURRENT).exclusions]}
+    for a, b in sorted(pairs):
+        if a.endswith("L") and b.endswith("L") and (a[:-1], b[:-1]) in pairs:
+            continue
+        if (a + "L", b + "L") in pairs:
+            yield (a, a + "L"), (b, b + "L")
+        else:
+            yield (a,), (b,)
+
+
 @lru_cache(maxsize=1)
 def policy_sources() -> tuple[Source, ...]:
     import json

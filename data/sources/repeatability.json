@@ -158,5 +158,19 @@
       "locator": "AMST 4490 / Notes / PDF p. 735",
       "condition": "Entirely different content from the previous offering"
     }
+  },
+  "2026-2027": {
+    "AMST 3740": {
+      "credits": 3,
+      "source_id": "archive.2026-2027",
+      "locator": "AMST 3740 / Notes / PDF p. 666",
+      "condition": "Entirely different content from the previous offering"
+    },
+    "AMST 4490": {
+      "credits": 3,
+      "source_id": "archive.2026-2027",
+      "locator": "AMST 4490 / Notes / PDF p. 666",
+      "condition": "Entirely different content from the previous offering"
+    }
   }
 }

@@ -14,32 +14,6 @@
       "format": "PDF",
       "finding": "Historical fallback for registration research only. Confirm any rule before reliance."
     },
-    "program": {
-      "source_id": "program",
-      "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=84&poid=11680&returnto=9371",
-      "edition": "2026-2027",
-      "locator": "BSCS requirements and concentrations",
-      "retrieved_at": "2026-12-17T22:32:51.229428+00:00",
-      "content_hash": "113b5d4184247881f704fc5f76c4972ed11bf818d95843d51dd5f49f9ea3d114",
-      "effective_from": "Fall 2026",
-      "effective_until": "Summer 2027",
-      "review_state": "partial",
-      "format": "rendered text",
-      "finding": "Degree choices supply identity only. The registration details need confirmation."
-    },
-    "core": {
-      "source_id": "core",
-      "url": "https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9311",
-      "edition": "2026-2027",
-      "locator": "Core IMPACTS / course choices",
-      "retrieved_at": "2026-12-17T22:34:38.059870+00:00",
-      "content_hash": "f1009c9ce2796966a3429fcab1e7bf9aa7361bbd2023faee480046ae7bf4e046",
-      "effective_from": "Fall 2026",
-      "effective_until": "Summer 2027",
-      "review_state": "partial",
-      "format": "rendered text",
-      "finding": "Core choices supply identity only. The registration details need confirmation."
-    },
     "ccse.internship": {
       "source_id": "ccse.internship",
       "url": "https://campus.kennesaw.edu/offices-services/careers/students/internship-co-op-support/college-information.php",
@@ -676,9 +650,44 @@
       "review_state": "checked",
       "format": "rendered text",
       "finding": "Checked prerequisites and concurrent enrollment conditions."
+    },
+    "catalog26": {
+      "source_id": "catalog26",
+      "url": "https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download",
+      "edition": "2026-2027",
+      "locator": "Undergraduate catalog / course descriptions",
+      "retrieved_at": "2026-12-18T00:32:11.451936+00:00",
+      "content_hash": "8084ee9a45365513ee7b7eb0612e33118e0acd4a6f04d20a9c16c97bc82ad6ba",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "PDF",
+      "finding": "Confirmed course-level hours, prerequisites, grade limits and topic notes. Locators use PDF page numbers including the archival cover."
     }
   },
   "courses": {
+    "AI 2000": {
+      "code": "AI 2000",
+      "id": "registration.2026-27.AI2000",
+      "title": "Introduction to AI Programming",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "CSE 1321"
+          },
+          {
+            "operator": "prior",
+            "course": "CSE 1321L"
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "AI 2000 / PDF p. 657"
+    },
     "AI 3642": {
       "code": "AI 3642",
       "id": "registration.2026-27.AI3642",
@@ -771,9 +780,39 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "AMST 1102 / PDF p. 732"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "AMST 1102 / PDF p. 661"
+    },
+    "AMST 3740": {
+      "code": "AMST 3740",
+      "id": "registration.2026-27.AMST3740",
+      "title": "American Popular Culture",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "ENGL 1102"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "AMST 3740 / PDF p. 666",
+      "note": "Separate credit requires entirely different content and evidence.",
+      "repeatable": true
+    },
+    "AMST 4490": {
+      "code": "AMST 4490",
+      "id": "registration.2026-27.AMST4490",
+      "title": "Special Topics in American Studies",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "ENGL 1102"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "AMST 4490 / PDF p. 666",
+      "note": "Separate credit requires entirely different content and evidence.",
+      "repeatable": true
     },
     "ANTH 1102": {
       "code": "ANTH 1102",
@@ -784,9 +823,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "ANTH 1102 / PDF p. 736"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ANTH 1102 / PDF p. 679"
     },
     "ANTH 1105": {
       "code": "ANTH 1105",
@@ -797,9 +836,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "ANTH 1105 / PDF p. 736"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ANTH 1105 / PDF p. 679"
     },
     "ARAB 1001": {
       "code": "ARAB 1001",
@@ -810,10 +849,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "unconfirmed",
-      "source_id": "core",
-      "locator": "ARAB 1001",
-      "note": "Confirm the registration conditions and credits before relying on this selection."
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ARAB 1001 / PDF p. 690"
     },
     "ARAB 1002": {
       "code": "ARAB 1002",
@@ -821,13 +859,21 @@
       "title": "Elementary Arabic II",
       "credits": 3,
       "rule": {
-        "operator": "all_of",
-        "children": []
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "ARAB 1001"
+          },
+          {
+            "operator": "permission",
+            "note": "Document qualifying placement or an approved equivalent."
+          }
+        ]
       },
-      "coverage": "unconfirmed",
-      "source_id": "core",
-      "locator": "ARAB 1002",
-      "note": "Confirm the registration conditions and credits before relying on this selection."
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ARAB 1002 / PDF p. 690"
     },
     "ARCH 1000": {
       "code": "ARCH 1000",
@@ -838,9 +884,10 @@
         "operator": "permission",
         "note": "Architecture major or minor restriction."
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "ARCH 1000 / PDF p. 752"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ARCH 1000 / PDF p. 691",
+      "permission": true
     },
     "ART 1107": {
       "code": "ART 1107",
@@ -851,9 +898,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "ART 1107 / PDF p. 767"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ART 1107 / PDF p. 714"
     },
     "ASIA 1102": {
       "code": "ASIA 1102",
@@ -864,9 +911,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "ASIA 1102 / PDF p. 806"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ASIA 1102 / PDF p. 737"
     },
     "ASL 1001": {
       "code": "ASL 1001",
@@ -877,10 +924,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "unconfirmed",
-      "source_id": "core",
-      "locator": "ASL 1001",
-      "note": "Confirm the registration conditions and credits before relying on this selection."
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ASL 1001 / PDF p. 660"
     },
     "ASL 1002": {
       "code": "ASL 1002",
@@ -888,13 +934,21 @@
       "title": "Elementary American Sign Language II",
       "credits": 3,
       "rule": {
-        "operator": "all_of",
-        "children": []
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "ASL 1001"
+          },
+          {
+            "operator": "permission",
+            "note": "Document qualifying placement or an approved equivalent."
+          }
+        ]
       },
-      "coverage": "unconfirmed",
-      "source_id": "core",
-      "locator": "ASL 1002",
-      "note": "Confirm the registration conditions and credits before relying on this selection."
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ASL 1002 / PDF p. 660"
     },
     "BIOL 1107": {
       "code": "BIOL 1107",
@@ -905,9 +959,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "BIOL 1107 / PDF p. 812"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "BIOL 1107 / PDF p. 746"
     },
     "BIOL 1107L": {
       "code": "BIOL 1107L",
@@ -918,9 +972,9 @@
         "operator": "prior_or_same",
         "course": "BIOL 1107"
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "BIOL 1107L / PDF p. 812"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "BIOL 1107L / PDF p. 747"
     },
     "BIOL 1108": {
       "code": "BIOL 1108",
@@ -931,9 +985,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "BIOL 1108 / PDF p. 812"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "BIOL 1108 / PDF p. 748"
     },
     "BIOL 1108L": {
       "code": "BIOL 1108L",
@@ -944,9 +998,88 @@
         "operator": "prior_or_same",
         "course": "BIOL 1108"
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "BIOL 1108L / PDF p. 813"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "BIOL 1108L / PDF p. 748"
+    },
+    "BIOL 2251": {
+      "code": "BIOL 2251",
+      "id": "registration.2026-27.BIOL2251",
+      "title": "Anatomy & Physiology I",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "all_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "CHEM 1151"
+              },
+              {
+                "operator": "prior",
+                "course": "CHEM 1151L"
+              }
+            ]
+          },
+          {
+            "operator": "all_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "CHEM 1211"
+              },
+              {
+                "operator": "prior",
+                "course": "CHEM 1211L"
+              }
+            ]
+          },
+          {
+            "operator": "all_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "PHYS 1111"
+              },
+              {
+                "operator": "prior",
+                "course": "PHYS 1111L"
+              }
+            ]
+          },
+          {
+            "operator": "all_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "BIOL 1107"
+              },
+              {
+                "operator": "prior",
+                "course": "BIOL 1107L"
+              }
+            ]
+          },
+          {
+            "operator": "all_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "BIOL 1108"
+              },
+              {
+                "operator": "prior",
+                "course": "BIOL 1108L"
+              }
+            ]
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "BIOL 2251 / PDF p. 749"
     },
     "BLCK 1102": {
       "code": "BLCK 1102",
@@ -957,9 +1090,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "BLCK 1102 / PDF p. 726"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "BLCK 1102 / PDF p. 771"
     },
     "CHEM 1151": {
       "code": "CHEM 1151",
@@ -970,9 +1103,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CHEM 1151 / PDF p. 836"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CHEM 1151 / PDF p. 795"
     },
     "CHEM 1151L": {
       "code": "CHEM 1151L",
@@ -983,9 +1116,9 @@
         "operator": "prior_or_same",
         "course": "CHEM 1151"
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CHEM 1151L / PDF p. 836"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CHEM 1151L / PDF p. 796"
     },
     "CHEM 1152": {
       "code": "CHEM 1152",
@@ -996,9 +1129,9 @@
         "operator": "prior",
         "course": "CHEM 1151"
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CHEM 1152 / PDF p. 837"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CHEM 1152 / PDF p. 796"
     },
     "CHEM 1152L": {
       "code": "CHEM 1152L",
@@ -1018,9 +1151,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CHEM 1152L / PDF p. 837"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CHEM 1152L / PDF p. 797"
     },
     "CHEM 1211": {
       "code": "CHEM 1211",
@@ -1052,13 +1185,13 @@
           },
           {
             "operator": "permission",
-            "note": "Document qualifying placement or an approved equivalent."
+            "note": "Document placement into MATH 1113 or higher."
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CHEM 1211 / PDF p. 837"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CHEM 1211 / PDF p. 798"
     },
     "CHEM 1211L": {
       "code": "CHEM 1211L",
@@ -1097,15 +1230,15 @@
               },
               {
                 "operator": "permission",
-                "note": "Document qualifying placement or an approved equivalent."
+                "note": "Document placement into MATH 1113 or higher."
               }
             ]
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CHEM 1211L / PDF p. 837"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CHEM 1211L / PDF p. 800"
     },
     "CHEM 1212": {
       "code": "CHEM 1212",
@@ -1144,15 +1277,15 @@
               },
               {
                 "operator": "permission",
-                "note": "Document qualifying placement or an approved equivalent."
+                "note": "Document placement into MATH 1113 or higher."
               }
             ]
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CHEM 1212 / PDF p. 837"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CHEM 1212 / PDF p. 800"
     },
     "CHEM 1212L": {
       "code": "CHEM 1212L",
@@ -1176,9 +1309,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CHEM 1212L / PDF p. 838"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CHEM 1212L / PDF p. 802"
     },
     "CHIN 1001": {
       "code": "CHIN 1001",
@@ -1189,9 +1322,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CHIN 1001 / PDF p. 848"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CHIN 1001 / PDF p. 815"
     },
     "CHIN 1002": {
       "code": "CHIN 1002",
@@ -1211,9 +1344,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CHIN 1002 / PDF p. 848"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CHIN 1002 / PDF p. 816"
     },
     "CM 1000": {
       "code": "CM 1000",
@@ -1224,9 +1357,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CM 1000 / PDF p. 905"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CM 1000 / PDF p. 821"
     },
     "COMM 1100": {
       "code": "COMM 1100",
@@ -1237,9 +1370,31 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "COMM 1100 / PDF p. 861"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "COMM 1100 / PDF p. 832"
+    },
+    "CPE 2200": {
+      "code": "CPE 2200",
+      "id": "registration.2026-27.CPE2200",
+      "title": "Hardware Programming",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "ENGR 1000"
+          },
+          {
+            "operator": "prior",
+            "course": "EE 2501"
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CPE 2200 / PDF p. 838"
     },
     "CPE 3000": {
       "code": "CPE 3000",
@@ -1276,9 +1431,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CPE 3000 / PDF p. 882"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CPE 3000 / PDF p. 838"
     },
     "CRJU 1101": {
       "code": "CRJU 1101",
@@ -1289,9 +1444,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CRJU 1101 / PDF p. 919"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CRJU 1101 / PDF p. 844"
     },
     "CS 3305": {
       "code": "CS 3305",
@@ -1481,7 +1636,8 @@
       },
       "coverage": "prior_edition",
       "source_id": "archive",
-      "locator": "CS 3642 / PDF p. 893"
+      "locator": "CS 3642 / PDF p. 893",
+      "note": "This CS code does not appear in the current catalog. Check the active AI code, its prerequisites and separate degree approval with CCSE."
     },
     "CS 4265": {
       "code": "CS 4265",
@@ -1525,7 +1681,8 @@
       },
       "coverage": "prior_edition",
       "source_id": "archive",
-      "locator": "CS 4267 / PDF p. 894"
+      "locator": "CS 4267 / PDF p. 894",
+      "note": "This CS code does not appear in the current catalog. Check the active AI code, its prerequisites and separate degree approval with CCSE."
     },
     "CS 4270": {
       "code": "CS 4270",
@@ -1554,9 +1711,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CS 4270 / PDF p. 894"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CS 4270 / PDF p. 853"
     },
     "CS 4277": {
       "code": "CS 4277",
@@ -1578,7 +1735,8 @@
       },
       "coverage": "prior_edition",
       "source_id": "archive",
-      "locator": "CS 4277 / PDF p. 895"
+      "locator": "CS 4277 / PDF p. 895",
+      "note": "This CS code does not appear in the current catalog. Check the active AI code, its prerequisites and separate degree approval with CCSE."
     },
     "CS 4306": {
       "code": "CS 4306",
@@ -1651,9 +1809,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CS 4322 / PDF p. 896"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CS 4322 / PDF p. 854"
     },
     "CS 4400": {
       "code": "CS 4400",
@@ -1664,14 +1822,15 @@
         "operator": "permission",
         "note": "Document instructor, major committee and department chair approval."
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CS 4400 / PDF p. 896",
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CS 4400 / PDF p. 854",
       "variable": [
         1,
         2,
         3
       ],
+      "note": "At most three directed study hours may count toward the major.",
       "permission": true
     },
     "CS 4412": {
@@ -1846,6 +2005,21 @@
       "locator": "CS 4492 / course detail",
       "permission": true
     },
+    "CS 4493": {
+      "code": "CS 4493",
+      "id": "registration.2026-27.CS4493",
+      "title": "Research Seminar",
+      "credits": 1,
+      "rule": {
+        "operator": "permission",
+        "note": "Document department permission and confirmation of at least a 3.0 GPA."
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CS 4493 / PDF p. 855",
+      "note": "The course entry does not specify which GPA. Ask the department to confirm the 3.0 test.",
+      "permission": true
+    },
     "CS 4504": {
       "code": "CS 4504",
       "id": "registration.2026-27.CS4504",
@@ -1871,6 +2045,41 @@
       "coverage": "current",
       "source_id": "current.CS4504",
       "locator": "CS 4504 / course detail"
+    },
+    "CS 4512": {
+      "code": "CS 4512",
+      "id": "registration.2026-27.CS4512",
+      "title": "Systems Programming",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "CS 3305"
+          },
+          {
+            "operator": "prior",
+            "course": "CS 3502"
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CS 4512 / PDF p. 855"
+    },
+    "CS 4514": {
+      "code": "CS 4514",
+      "id": "registration.2026-27.CS4514",
+      "title": "Real-Time Systems",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "CS 3502"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CS 4514 / PDF p. 856"
     },
     "CS 4522": {
       "code": "CS 4522",
@@ -1903,9 +2112,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CS 4523 / PDF p. 899"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CS 4523 / PDF p. 856"
     },
     "CS 4524": {
       "code": "CS 4524",
@@ -1995,9 +2204,9 @@
         "operator": "prior",
         "course": "CS 3305"
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CS 4632 / PDF p. 900"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CS 4632 / PDF p. 857"
     },
     "CS 4712": {
       "code": "CS 4712",
@@ -2017,9 +2226,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CS 4712 / PDF p. 900"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CS 4712 / PDF p. 858"
     },
     "CS 4720": {
       "code": "CS 4720",
@@ -2048,9 +2257,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CS 4720 / PDF p. 901"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CS 4720 / PDF p. 858"
     },
     "CS 4722": {
       "code": "CS 4722",
@@ -2076,7 +2285,8 @@
       },
       "coverage": "prior_edition",
       "source_id": "archive",
-      "locator": "CS 4732 / PDF p. 901"
+      "locator": "CS 4732 / PDF p. 901",
+      "note": "This CS code does not appear in the current catalog. Check the active AI code, its prerequisites and separate degree approval with CCSE."
     },
     "CS 4742": {
       "code": "CS 4742",
@@ -2089,7 +2299,8 @@
       },
       "coverage": "prior_edition",
       "source_id": "archive",
-      "locator": "CS 4742 / PDF p. 902"
+      "locator": "CS 4742 / PDF p. 902",
+      "note": "This CS code does not appear in the current catalog. Check the active AI code, its prerequisites and separate degree approval with CCSE."
     },
     "CS 4850": {
       "code": "CS 4850",
@@ -2122,9 +2333,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CSE 1300 / PDF p. 903"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CSE 1300 / PDF p. 862"
     },
     "CSE 1321": {
       "code": "CSE 1321",
@@ -2272,9 +2483,10 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CSE 2300 / PDF p. 904"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CSE 2300 / PDF p. 864",
+      "note": "The entry groups CSE 1321 and its lab with the higher grade. Confirm any exception to the B threshold."
     },
     "CSE 3153": {
       "code": "CSE 3153",
@@ -2316,9 +2528,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "CSE 3153 / PDF p. 904"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CSE 3153 / PDF p. 864"
     },
     "CSE 3801": {
       "code": "CSE 3801",
@@ -2389,9 +2601,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "DANC 1107 / PDF p. 944"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "DANC 1107 / PDF p. 874"
     },
     "DANC 2100": {
       "code": "DANC 2100",
@@ -2402,9 +2614,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "DANC 2100 / PDF p. 945"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "DANC 2100 / PDF p. 875"
     },
     "DANC 2200": {
       "code": "DANC 2200",
@@ -2415,9 +2627,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "DANC 2200 / PDF p. 945"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "DANC 2200 / PDF p. 876"
     },
     "DATA 1501": {
       "code": "DATA 1501",
@@ -2428,9 +2640,167 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "DATA 1501 / PDF p. 954"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "DATA 1501 / PDF p. 888"
+    },
+    "ECET 1001L": {
+      "code": "ECET 1001L",
+      "id": "registration.2026-27.ECET1001L",
+      "title": "Introduction to Electrical Engineering Technology Lab",
+      "credits": 1,
+      "rule": {
+        "operator": "prior",
+        "course": "ENGR 1000"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ECET 1001L / PDF p. 910"
+    },
+    "ECET 1101": {
+      "code": "ECET 1101",
+      "id": "registration.2026-27.ECET1101",
+      "title": "Circuits I",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "ECET 1001L"
+          },
+          {
+            "operator": "prior_or_same",
+            "course": "MATH 1190"
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ECET 1101 / PDF p. 911"
+    },
+    "ECET 1101L": {
+      "code": "ECET 1101L",
+      "id": "registration.2026-27.ECET1101L",
+      "title": "Circuits I Lab",
+      "credits": 1,
+      "rule": {
+        "operator": "prior_or_same",
+        "course": "ECET 1101"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ECET 1101L / PDF p. 911"
+    },
+    "ECET 2111": {
+      "code": "ECET 2111",
+      "id": "registration.2026-27.ECET2111",
+      "title": "Circuits II",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "ECET 1101"
+          },
+          {
+            "operator": "prior",
+            "course": "ECET 1101L"
+          },
+          {
+            "operator": "prior_or_same",
+            "course": "MATH 2202"
+          },
+          {
+            "operator": "any_of",
+            "children": [
+              {
+                "operator": "all_of",
+                "children": [
+                  {
+                    "operator": "prior_or_same",
+                    "course": "PHYS 2212"
+                  },
+                  {
+                    "operator": "prior_or_same",
+                    "course": "PHYS 2212L"
+                  }
+                ]
+              },
+              {
+                "operator": "all_of",
+                "children": [
+                  {
+                    "operator": "prior_or_same",
+                    "course": "PHYS 1112"
+                  },
+                  {
+                    "operator": "prior_or_same",
+                    "course": "PHYS 1112L"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ECET 2111 / PDF p. 912"
+    },
+    "ECET 2300": {
+      "code": "ECET 2300",
+      "id": "registration.2026-27.ECET2300",
+      "title": "Electronics I",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior_or_same",
+            "course": "ECET 2111"
+          },
+          {
+            "operator": "prior_or_same",
+            "course": "MATH 2202"
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ECET 2300 / PDF p. 913"
+    },
+    "ECET 3400": {
+      "code": "ECET 3400",
+      "id": "registration.2026-27.ECET3400",
+      "title": "Data Communications",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "ECET 2300"
+          },
+          {
+            "operator": "any_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "PHYS 1112"
+              },
+              {
+                "operator": "prior",
+                "course": "PHYS 2212"
+              }
+            ]
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ECET 3400 / PDF p. 914"
     },
     "ECON 1000": {
       "code": "ECON 1000",
@@ -2441,9 +2811,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "ECON 1000 / PDF p. 976"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ECON 1000 / PDF p. 921"
     },
     "ECON 2105": {
       "code": "ECON 2105",
@@ -2455,6 +2825,10 @@
         "children": [
           {
             "operator": "prior",
+            "course": "MATH 1001"
+          },
+          {
+            "operator": "prior",
             "course": "MATH 1101"
           },
           {
@@ -2467,7 +2841,15 @@
           },
           {
             "operator": "prior",
+            "course": "MATH 1160"
+          },
+          {
+            "operator": "prior",
             "course": "MATH 1179"
+          },
+          {
+            "operator": "prior",
+            "course": "MATH 1189"
           },
           {
             "operator": "prior",
@@ -2476,12 +2858,29 @@
           {
             "operator": "prior",
             "course": "MATH 2202"
+          },
+          {
+            "operator": "prior",
+            "course": "MATH 2203"
+          },
+          {
+            "operator": "prior",
+            "course": "MATH 2306"
+          },
+          {
+            "operator": "prior",
+            "course": "MATH 2345"
+          },
+          {
+            "operator": "prior",
+            "course": "MATH 3260"
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "ECON 2105 / PDF p. 977"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ECON 2105 / PDF p. 923",
+      "note": "The catalog says MATH 1001 or higher. Confirm other mathematics equivalents with advising."
     },
     "ECON 2106": {
       "code": "ECON 2106",
@@ -2493,6 +2892,10 @@
         "children": [
           {
             "operator": "prior",
+            "course": "MATH 1001"
+          },
+          {
+            "operator": "prior",
             "course": "MATH 1101"
           },
           {
@@ -2505,7 +2908,15 @@
           },
           {
             "operator": "prior",
+            "course": "MATH 1160"
+          },
+          {
+            "operator": "prior",
             "course": "MATH 1179"
+          },
+          {
+            "operator": "prior",
+            "course": "MATH 1189"
           },
           {
             "operator": "prior",
@@ -2514,12 +2925,82 @@
           {
             "operator": "prior",
             "course": "MATH 2202"
+          },
+          {
+            "operator": "prior",
+            "course": "MATH 2203"
+          },
+          {
+            "operator": "prior",
+            "course": "MATH 2306"
+          },
+          {
+            "operator": "prior",
+            "course": "MATH 2345"
+          },
+          {
+            "operator": "prior",
+            "course": "MATH 3260"
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "ECON 2106 / PDF p. 977"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ECON 2106 / PDF p. 924",
+      "note": "The catalog says MATH 1001 or higher. Confirm other mathematics equivalents with advising."
+    },
+    "EE 2301": {
+      "code": "EE 2301",
+      "id": "registration.2026-27.EE2301",
+      "title": "Circuit Analysis I",
+      "credits": 4,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "PHYS 2212"
+          },
+          {
+            "operator": "all_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "ENGR 1000"
+              },
+              {
+                "operator": "prior",
+                "course": "MATH 1190"
+              }
+            ]
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "EE 2301 / PDF p. 952"
+    },
+    "EE 2501": {
+      "code": "EE 2501",
+      "id": "registration.2026-27.EE2501",
+      "title": "Digital Logic Design",
+      "credits": 4,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "EE 2301"
+          },
+          {
+            "operator": "prior",
+            "course": "ENGR 1000"
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "EE 2501 / PDF p. 954"
     },
     "ENGL 1101": {
       "code": "ENGL 1101",
@@ -2530,9 +3011,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "ENGL 1101 / PDF p. 1034"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ENGL 1101 / PDF p. 968"
     },
     "ENGL 1102": {
       "code": "ENGL 1102",
@@ -2543,9 +3024,9 @@
         "operator": "prior",
         "course": "ENGL 1101"
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "ENGL 1102 / PDF p. 1034"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ENGL 1102 / PDF p. 969"
     },
     "ENGL 2110": {
       "code": "ENGL 2110",
@@ -2556,9 +3037,9 @@
         "operator": "prior",
         "course": "ENGL 1101"
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "ENGL 2110 / PDF p. 1034"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ENGL 2110 / PDF p. 969"
     },
     "ENGL 2120": {
       "code": "ENGL 2120",
@@ -2569,9 +3050,9 @@
         "operator": "prior",
         "course": "ENGL 1101"
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "ENGL 2120 / PDF p. 1035"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ENGL 2120 / PDF p. 970"
     },
     "ENGL 2130": {
       "code": "ENGL 2130",
@@ -2582,9 +3063,9 @@
         "operator": "prior",
         "course": "ENGL 1101"
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "ENGL 2130 / PDF p. 1035"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ENGL 2130 / PDF p. 970"
     },
     "ENGL 2140": {
       "code": "ENGL 2140",
@@ -2595,9 +3076,22 @@
         "operator": "prior",
         "course": "ENGL 1101"
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "ENGL 2140 / PDF p. 1036"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ENGL 2140 / PDF p. 971"
+    },
+    "ENGR 1000": {
+      "code": "ENGR 1000",
+      "id": "registration.2026-27.ENGR1000",
+      "title": "Introduction to Engineering",
+      "credits": 1,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ENGR 1000 / PDF p. 985"
     },
     "ES 2300": {
       "code": "ES 2300",
@@ -2605,12 +3099,31 @@
       "title": "Medical Terminology",
       "credits": 2,
       "rule": {
-        "operator": "permission",
-        "note": "Verify eligibility for this major-restricted course."
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "permission",
+            "note": "Document an eligible major, minor or interest in exercise science, public health education, biomedical engineering or integrated health science."
+          },
+          {
+            "operator": "any_of",
+            "children": [
+              {
+                "operator": "prior_or_same",
+                "course": "BIOL 2251"
+              },
+              {
+                "operator": "prior_or_same",
+                "course": "HPAL 2250"
+              }
+            ]
+          }
+        ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "ES 2300 / PDF p. 1063"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ES 2300 / PDF p. 1009",
+      "permission": true
     },
     "FREN 1001": {
       "code": "FREN 1001",
@@ -2621,9 +3134,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "FREN 1001 / PDF p. 1088"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "FREN 1001 / PDF p. 1028"
     },
     "FREN 1002": {
       "code": "FREN 1002",
@@ -2643,9 +3156,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "FREN 1002 / PDF p. 1088"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "FREN 1002 / PDF p. 1028"
     },
     "GEOG 1101": {
       "code": "GEOG 1101",
@@ -2656,9 +3169,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "GEOG 1101 / PDF p. 1099"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "GEOG 1101 / PDF p. 1038"
     },
     "GEOG 1110": {
       "code": "GEOG 1110",
@@ -2669,9 +3182,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "GEOG 1110 / PDF p. 1099"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "GEOG 1110 / PDF p. 1039"
     },
     "GEOG 1112K": {
       "code": "GEOG 1112K",
@@ -2682,9 +3195,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "GEOG 1112K / PDF p. 1099"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "GEOG 1112K / PDF p. 1040"
     },
     "GEOG 1113K": {
       "code": "GEOG 1113K",
@@ -2695,9 +3208,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "GEOG 1113K / PDF p. 1100"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "GEOG 1113K / PDF p. 1040"
     },
     "GEOG 1125": {
       "code": "GEOG 1125",
@@ -2708,9 +3221,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "GEOG 1125 / PDF p. 1100"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "GEOG 1125 / PDF p. 1041"
     },
     "GRMN 1001": {
       "code": "GRMN 1001",
@@ -2721,9 +3234,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "GRMN 1001 / PDF p. 1128"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "GRMN 1001 / PDF p. 1066"
     },
     "GRMN 1002": {
       "code": "GRMN 1002",
@@ -2743,9 +3256,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "GRMN 1002 / PDF p. 1129"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "GRMN 1002 / PDF p. 1066"
     },
     "GWST 1102": {
       "code": "GWST 1102",
@@ -2756,9 +3269,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "GWST 1102 / PDF p. 1092"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "GWST 1102 / PDF p. 1073"
     },
     "HEBR 1001": {
       "code": "HEBR 1001",
@@ -2769,9 +3282,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "HEBR 1001 / PDF p. 1082"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HEBR 1001 / PDF p. 1078"
     },
     "HEBR 1002": {
       "code": "HEBR 1002",
@@ -2791,9 +3304,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "HEBR 1002 / PDF p. 1082"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HEBR 1002 / PDF p. 1079"
     },
     "HIST 1100": {
       "code": "HIST 1100",
@@ -2804,9 +3317,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "HIST 1100 / PDF p. 1166"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 1100 / PDF p. 1083"
     },
     "HIST 1111": {
       "code": "HIST 1111",
@@ -2817,9 +3330,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "HIST 1111 / PDF p. 1166"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 1111 / PDF p. 1084"
     },
     "HIST 1112": {
       "code": "HIST 1112",
@@ -2830,9 +3343,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "HIST 1112 / PDF p. 1166"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 1112 / PDF p. 1084"
     },
     "HIST 2111": {
       "code": "HIST 2111",
@@ -2843,9 +3356,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "HIST 2111 / PDF p. 1166"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 2111 / PDF p. 1085"
     },
     "HIST 2112": {
       "code": "HIST 2112",
@@ -2856,9 +3369,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "HIST 2112 / PDF p. 1167"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HIST 2112 / PDF p. 1085"
     },
     "HPAL 1010": {
       "code": "HPAL 1010",
@@ -2869,9 +3382,10 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "HPAL 1010 / PDF p. 1134"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HPAL 1010 / PDF p. 1123",
+      "note": "Physical activity credit cannot apply to the Core Field of Study."
     },
     "HPAL 1030": {
       "code": "HPAL 1030",
@@ -2882,9 +3396,10 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "HPAL 1030 / PDF p. 1135"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HPAL 1030 / PDF p. 1123",
+      "note": "Physical activity credit cannot apply to the Core Field of Study."
     },
     "HPAL 1075": {
       "code": "HPAL 1075",
@@ -2895,9 +3410,10 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "HPAL 1075 / PDF p. 1135"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HPAL 1075 / PDF p. 1124",
+      "note": "Physical activity credit cannot apply to the Core Field of Study."
     },
     "HPAL 2020": {
       "code": "HPAL 2020",
@@ -2908,9 +3424,24 @@
         "operator": "permission",
         "note": "Verify HPAL major eligibility."
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "HPAL 2020 / PDF p. 1148"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HPAL 2020 / PDF p. 1135",
+      "permission": true
+    },
+    "HPAL 2250": {
+      "code": "HPAL 2250",
+      "id": "registration.2026-27.HPAL2250",
+      "title": "Anatomy and Physiology for Health and Physical Activity Leadership",
+      "credits": 3,
+      "rule": {
+        "operator": "permission",
+        "note": "Confirm which course qualifies for the published General Education D2 requirement under Core IMPACTS."
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "HPAL 2250 / PDF p. 1136",
+      "permission": true
     },
     "ISD 2700": {
       "code": "ISD 2700",
@@ -2921,9 +3452,114 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "ISD 2700 / PDF p. 1412"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ISD 2700 / PDF p. 1195"
+    },
+    "IT 1113": {
+      "code": "IT 1113",
+      "id": "registration.2026-27.IT1113",
+      "title": "Introduction to Programming",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "IT 1113 / PDF p. 1206"
+    },
+    "IT 1114": {
+      "code": "IT 1114",
+      "id": "registration.2026-27.IT1114",
+      "title": "Programming Principles",
+      "credits": 3,
+      "rule": {
+        "operator": "prior_or_same",
+        "course": "IT 1114L"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "IT 1114 / PDF p. 1206"
+    },
+    "IT 1114L": {
+      "code": "IT 1114L",
+      "id": "registration.2026-27.IT1114L",
+      "title": "Programming Principles Lab",
+      "credits": 1,
+      "rule": {
+        "operator": "prior_or_same",
+        "course": "IT 1114"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "IT 1114L / PDF p. 1207"
+    },
+    "IT 3123": {
+      "code": "IT 3123",
+      "id": "registration.2026-27.IT3123",
+      "title": "Hardware and Software Concepts",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "all_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "IT 1114"
+              },
+              {
+                "operator": "prior",
+                "course": "IT 1114L"
+              }
+            ]
+          },
+          {
+            "operator": "prior",
+            "course": "IT 1113"
+          },
+          {
+            "operator": "all_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "CSE 1321"
+              },
+              {
+                "operator": "prior",
+                "course": "CSE 1321L"
+              }
+            ]
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "IT 3123 / PDF p. 1207"
+    },
+    "IT 4323": {
+      "code": "IT 4323",
+      "id": "registration.2026-27.IT4323",
+      "title": "Data Communications & Networking",
+      "credits": 3,
+      "rule": {
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "IT 3123"
+          },
+          {
+            "operator": "prior",
+            "course": "CS 3503"
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "IT 4323 / PDF p. 1210"
     },
     "IT 4823": {
       "code": "IT 4823",
@@ -3078,9 +3714,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "ITAL 1001 / PDF p. 1278"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ITAL 1001 / PDF p. 1215"
     },
     "ITAL 1002": {
       "code": "ITAL 1002",
@@ -3100,9 +3736,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "ITAL 1002 / PDF p. 1278"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ITAL 1002 / PDF p. 1216"
     },
     "JAPN 1001": {
       "code": "JAPN 1001",
@@ -3113,9 +3749,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "JAPN 1001 / PDF p. 1282"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "JAPN 1001 / PDF p. 1221"
     },
     "JAPN 1002": {
       "code": "JAPN 1002",
@@ -3135,9 +3771,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "JAPN 1002 / PDF p. 1282"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "JAPN 1002 / PDF p. 1222"
     },
     "KOR 1001": {
       "code": "KOR 1001",
@@ -3148,9 +3784,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "KOR 1001 / PDF p. 1283"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "KOR 1001 / PDF p. 1232"
     },
     "KOR 1002": {
       "code": "KOR 1002",
@@ -3170,9 +3806,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "KOR 1002 / PDF p. 1284"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "KOR 1002 / PDF p. 1232"
     },
     "LALS 1102": {
       "code": "LALS 1102",
@@ -3183,9 +3819,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "LALS 1102 / PDF p. 1287"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "LALS 1102 / PDF p. 1237"
     },
     "LATN 1001": {
       "code": "LATN 1001",
@@ -3196,9 +3832,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "LATN 1001 / PDF p. 1285"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "LATN 1001 / PDF p. 1239"
     },
     "LATN 1002": {
       "code": "LATN 1002",
@@ -3218,9 +3854,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "LATN 1002 / PDF p. 1285"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "LATN 1002 / PDF p. 1239"
     },
     "LDRS 2300": {
       "code": "LDRS 2300",
@@ -3231,9 +3867,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "LDRS 2300 / PDF p. 1289"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "LDRS 2300 / PDF p. 1242"
     },
     "MATH 1001": {
       "code": "MATH 1001",
@@ -3244,9 +3880,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "MATH 1001 / PDF p. 1312"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "MATH 1001 / PDF p. 1258"
     },
     "MATH 1101": {
       "code": "MATH 1101",
@@ -3257,9 +3893,10 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "MATH 1101 / PDF p. 1312"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "MATH 1101 / PDF p. 1259",
+      "note": "Offered under the eCore agreement."
     },
     "MATH 1111": {
       "code": "MATH 1111",
@@ -3270,9 +3907,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "MATH 1111 / PDF p. 1313"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "MATH 1111 / PDF p. 1259"
     },
     "MATH 1113": {
       "code": "MATH 1113",
@@ -3292,9 +3929,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "MATH 1113 / PDF p. 1313"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "MATH 1113 / PDF p. 1259"
     },
     "MATH 1160": {
       "code": "MATH 1160",
@@ -3318,9 +3955,10 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "MATH 1160 / PDF p. 1313"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "MATH 1160 / PDF p. 1260",
+      "note": "The course entry advises against this selection for College of Science and Mathematics and engineering majors."
     },
     "MATH 1179": {
       "code": "MATH 1179",
@@ -3340,9 +3978,10 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "MATH 1179 / PDF p. 1314"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "MATH 1179 / PDF p. 1261",
+      "note": "No duplicate credit with MATH 1190. This entry advises against MATH 1179 for CS. The BSCS page includes it in the Applied Math guidance. Ask about the bridge to Calculus II."
     },
     "MATH 1189": {
       "code": "MATH 1189",
@@ -3353,9 +3992,9 @@
         "operator": "prior",
         "course": "MATH 1179"
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "MATH 1189 / PDF p. 1314"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "MATH 1189 / PDF p. 1261"
     },
     "MATH 1190": {
       "code": "MATH 1190",
@@ -3375,9 +4014,10 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "MATH 1190 / PDF p. 1314"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "MATH 1190 / PDF p. 1261",
+      "note": "Do not count credit for both MATH 1179 and MATH 1190."
     },
     "MATH 2202": {
       "code": "MATH 2202",
@@ -3419,9 +4059,9 @@
         "operator": "prior",
         "course": "MATH 2202"
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "MATH 2203 / PDF p. 1315"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "MATH 2203 / PDF p. 1263"
     },
     "MATH 2306": {
       "code": "MATH 2306",
@@ -3432,9 +4072,9 @@
         "operator": "prior",
         "course": "MATH 2202"
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "MATH 2306 / PDF p. 1316"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "MATH 2306 / PDF p. 1263"
     },
     "MATH 2345": {
       "code": "MATH 2345",
@@ -3496,17 +4136,13 @@
     "MTRE 2710": {
       "code": "MTRE 2710",
       "id": "registration.2026-27.MTRE2710",
-      "title": "Intermediate Programming for Mechatronics",
+      "title": "Programming for Mechatronics",
       "credits": 2,
       "rule": {
         "operator": "all_of",
         "children": [
           {
-            "operator": "prior",
-            "course": "MATH 1190"
-          },
-          {
-            "operator": "any_of",
+            "operator": "all_of",
             "children": [
               {
                 "operator": "prior",
@@ -3514,19 +4150,40 @@
               },
               {
                 "operator": "prior",
-                "course": "ME 1311"
+                "course": "CSE 1321L"
               }
             ]
           },
           {
-            "operator": "prior",
-            "course": "CSE 1321L"
+            "operator": "any_of",
+            "children": [
+              {
+                "operator": "prior",
+                "course": "MATH 1111"
+              },
+              {
+                "operator": "prior",
+                "course": "MATH 1113"
+              },
+              {
+                "operator": "prior",
+                "course": "MATH 1190"
+              },
+              {
+                "operator": "prior",
+                "course": "MATH 2202"
+              },
+              {
+                "operator": "permission",
+                "note": "Document placement into MATH 1113 or higher."
+              }
+            ]
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "MTRE 2710 / PDF p. 1346"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "MTRE 2710 / PDF p. 1328"
     },
     "MUSI 1107": {
       "code": "MUSI 1107",
@@ -3537,9 +4194,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "MUSI 1107 / PDF p. 1362"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "MUSI 1107 / PDF p. 1359"
     },
     "MUSI 1110": {
       "code": "MUSI 1110",
@@ -3548,11 +4205,26 @@
       "credits": 2,
       "rule": {
         "operator": "prior",
-        "course": "MUSI 1121"
+        "course": "MUTC 2100"
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "MUSI 1110 / PDF p. 1362"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "MUSI 1110 / PDF p. 1360",
+      "note": "Requires a laboratory component. Confirm the schedule includes it."
+    },
+    "MUTC 2100": {
+      "code": "MUTC 2100",
+      "id": "registration.2026-27.MUTC2100",
+      "title": "Music Theory I",
+      "credits": 2,
+      "rule": {
+        "operator": "permission",
+        "note": "Confirm admission as a music major or minor and the required proficiency test."
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "MUTC 2100 / PDF p. 1369",
+      "permission": true
     },
     "PAX 1102": {
       "code": "PAX 1102",
@@ -3563,9 +4235,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "PAX 1102 / PDF p. 1410"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "PAX 1102 / PDF p. 1415"
     },
     "PHIL 2010": {
       "code": "PHIL 2010",
@@ -3576,9 +4248,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "PHIL 2010 / PDF p. 1412"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "PHIL 2010 / PDF p. 1423"
     },
     "PHYS 1111": {
       "code": "PHYS 1111",
@@ -3602,9 +4274,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "PHYS 1111 / PDF p. 1417"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "PHYS 1111 / PDF p. 1428"
     },
     "PHYS 1111L": {
       "code": "PHYS 1111L",
@@ -3615,9 +4287,9 @@
         "operator": "same_term",
         "course": "PHYS 1111"
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "PHYS 1111L / PDF p. 1418"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "PHYS 1111L / PDF p. 1429"
     },
     "PHYS 1112": {
       "code": "PHYS 1112",
@@ -3659,9 +4331,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "PHYS 1112 / PDF p. 1418"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "PHYS 1112 / PDF p. 1430"
     },
     "PHYS 1112L": {
       "code": "PHYS 1112L",
@@ -3672,9 +4344,9 @@
         "operator": "same_term",
         "course": "PHYS 1112"
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "PHYS 1112L / PDF p. 1418"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "PHYS 1112L / PDF p. 1430"
     },
     "PHYS 2211": {
       "code": "PHYS 2211",
@@ -3703,9 +4375,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "PHYS 2211 / PDF p. 1419"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "PHYS 2211 / PDF p. 1430"
     },
     "PHYS 2211L": {
       "code": "PHYS 2211L",
@@ -3716,9 +4388,9 @@
         "operator": "same_term",
         "course": "PHYS 2211"
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "PHYS 2211L / PDF p. 1419"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "PHYS 2211L / PDF p. 1431"
     },
     "PHYS 2212": {
       "code": "PHYS 2212",
@@ -3738,9 +4410,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "PHYS 2212 / PDF p. 1420"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "PHYS 2212 / PDF p. 1432"
     },
     "PHYS 2212L": {
       "code": "PHYS 2212L",
@@ -3751,9 +4423,9 @@
         "operator": "same_term",
         "course": "PHYS 2212"
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "PHYS 2212L / PDF p. 1420"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "PHYS 2212L / PDF p. 1433"
     },
     "POLS 1101": {
       "code": "POLS 1101",
@@ -3764,9 +4436,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "POLS 1101 / PDF p. 1428"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "POLS 1101 / PDF p. 1439"
     },
     "POLS 2401": {
       "code": "POLS 2401",
@@ -3777,9 +4449,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "POLS 2401 / PDF p. 1431"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "POLS 2401 / PDF p. 1441"
     },
     "PORT 1001": {
       "code": "PORT 1001",
@@ -3790,9 +4462,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "PORT 1001 / PDF p. 1449"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "PORT 1001 / PDF p. 1457"
     },
     "PORT 1002": {
       "code": "PORT 1002",
@@ -3812,9 +4484,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "PORT 1002 / PDF p. 1449"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "PORT 1002 / PDF p. 1458"
     },
     "PSYC 1101": {
       "code": "PSYC 1101",
@@ -3825,9 +4497,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "PSYC 1101 / PDF p. 1450"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "PSYC 1101 / PDF p. 1464"
     },
     "RELS 1102": {
       "code": "RELS 1102",
@@ -3838,9 +4510,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "RELS 1102 / PDF p. 1466"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "RELS 1102 / PDF p. 1482"
     },
     "RUSS 1001": {
       "code": "RUSS 1001",
@@ -3851,9 +4523,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "RUSS 1001 / PDF p. 1468"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "RUSS 1001 / PDF p. 1484"
     },
     "RUSS 1002": {
       "code": "RUSS 1002",
@@ -3873,9 +4545,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "RUSS 1002 / PDF p. 1468"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "RUSS 1002 / PDF p. 1485"
     },
     "SCI 1101K": {
       "code": "SCI 1101K",
@@ -3886,10 +4558,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "unconfirmed",
-      "source_id": "core",
-      "locator": "SCI 1101K",
-      "note": "Confirm the registration conditions and credits before relying on this selection."
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "SCI 1101K / PDF p. 1490"
     },
     "SCI 1102": {
       "code": "SCI 1102",
@@ -3901,17 +4572,17 @@
         "children": [
           {
             "operator": "prior",
-            "course": "SCI 1101"
+            "course": "SCI 1101K"
           },
           {
             "operator": "permission",
-            "note": "Confirm the equivalent for SCI 1101."
+            "note": "Document a confirmed equivalent of SCI 1101K."
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "SCI 1102 / PDF p. 1469"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "SCI 1102 / PDF p. 1490"
     },
     "SOCI 1101": {
       "code": "SOCI 1101",
@@ -3922,9 +4593,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "SOCI 1101 / PDF p. 1477"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "SOCI 1101 / PDF p. 1501"
     },
     "SPAN 1001": {
       "code": "SPAN 1001",
@@ -3935,9 +4606,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "SPAN 1001 / PDF p. 1491"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "SPAN 1001 / PDF p. 1509"
     },
     "SPAN 1002": {
       "code": "SPAN 1002",
@@ -3957,9 +4628,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "SPAN 1002 / PDF p. 1491"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "SPAN 1002 / PDF p. 1510"
     },
     "STAT 1401": {
       "code": "STAT 1401",
@@ -3970,9 +4641,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "STAT 1401 / PDF p. 1504"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "STAT 1401 / PDF p. 1521"
     },
     "STAT 2332": {
       "code": "STAT 2332",
@@ -4005,9 +4676,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "STS 1101 / PDF p. 1274"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "STS 1101 / PDF p. 1523"
     },
     "SWE 3313": {
       "code": "SWE 3313",
@@ -4123,9 +4794,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "TPS 1107 / PDF p. 1519"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "TPS 1107 / PDF p. 1539"
     },
     "WLC 1001": {
       "code": "WLC 1001",
@@ -4136,10 +4807,9 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "unconfirmed",
-      "source_id": "core",
-      "locator": "WLC 1001",
-      "note": "Confirm the registration conditions and credits before relying on this selection."
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "WLC 1001 / PDF p. 1561"
     },
     "WLC 1002": {
       "code": "WLC 1002",
@@ -4151,7 +4821,7 @@
         "children": [
           {
             "operator": "prior",
-            "course": "FL 1001"
+            "course": "WLC 1001"
           },
           {
             "operator": "permission",
@@ -4159,9 +4829,9 @@
           }
         ]
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "WLC 1002 / PDF p. 1083"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "WLC 1002 / PDF p. 1562"
     },
     "WLC 2209": {
       "code": "WLC 2209",
@@ -4172,10 +4842,10 @@
         "operator": "all_of",
         "children": []
       },
-      "coverage": "prior_edition",
-      "source_id": "archive",
-      "locator": "WLC 2209 / PDF p. 1083"
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "WLC 2209 / PDF p. 1563"
     }
   },
-  "version": "74279fe3af363ddb"
+  "version": "557062223cad0673"
 }

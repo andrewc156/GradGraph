@@ -44,7 +44,7 @@ def report() -> str:
         "|---|---:|---|---|---|",
     ]
     for code, entry in sorted(book.courses.items()):
-        src = book.sources[entry.source_id]
+        src = book.source_for(entry)
         if entry.coverage == "current" and (src.edition != CURRENT or code not in src.locator):
             raise ValueError(f"Check course source for {code}")
         hours = ", ".join(map(str, entry.variable)) if entry.variable else str(entry.credits)

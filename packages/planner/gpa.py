@@ -7,6 +7,7 @@ from typing import Self
 
 from pydantic import Field, model_validator
 
+from .catalog import CURRENT, catalog, credit_conflicts
 from .records import NON_INSTRUCTION, POINTS, Attempt, Grade, Model, Record, Term, term_number
 
 GRADING = "https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9271"
@@ -166,15 +167,10 @@ def _snapshot(rows: list[Attempt]) -> GpaSnapshot:
         if key in pending or (len(group) > 1 and any(row.grade in PENDING for row in group)):
             ambiguities.append(f"{group[0].course}: pending grades can change repeat exclusions.")
 
-    # BSCS degree credit uses one physics sequence. GPA still includes both.
-    for first, second in (("PHYS 1111", "PHYS 2211"), ("PHYS 1112", "PHYS 2212")):
+    # Credit exclusions leave each graded course in its applicable GPA.
+    for left, right in credit_conflicts(catalog(CURRENT)):
         options = [
-            [
-                earned_by_course[course]
-                for course in (base, base + "L")
-                if course in earned_by_course
-            ]
-            for base in (first, second)
+            [earned_by_course[c] for c in group if c in earned_by_course] for group in (left, right)
         ]
         if all(options):
             omitted = min(
@@ -187,9 +183,9 @@ def _snapshot(rows: list[Attempt]) -> GpaSnapshot:
             )
             for row in omitted:
                 del earned_by_course[row.course]
-                qualifying.discard(row.id)
+                qualifying.difference_update(a.id for a in groups[row.key])
             ambiguities.append(
-                f"Confirm which {first} or {second} credits apply. Omitted "
+                f"Confirm which {left[0]} or {right[0]} credits apply. Omitted "
                 + ", ".join(row.course for row in omitted)
                 + " from earned hours."
             )

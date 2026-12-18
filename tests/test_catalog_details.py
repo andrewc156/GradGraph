@@ -1,0 +1,104 @@
+"""Independent routing, credit, evidence and grade checks against KSU's course entries."""
+
+import pytest
+
+from fixtures.transcripts import passing_record
+from packages.planner.audit import audit
+from packages.planner.catalog import CURRENT, catalog
+from packages.planner.enrollment import enrollment_check, rulebook, strict_cycles
+from packages.planner.gpa import GpaRequest, compute_gpa
+from packages.planner.records import Attempt
+from packages.planner.scenario import PlanRequest
+from packages.planner.solve import solve_plan
+
+
+def attempt(code, credits=3, grade="B", term="Fall 2026"):
+    return Attempt(id=code.replace(" ", ""), course=code, credits=credits, term=term, grade=grade)
+
+
+def test_two_calculus_grades_earn_four_hours_and_cannot_fill_two_slots():
+    rows = [attempt("MATH 1179", 4), attempt("MATH 1190", 4)]
+    gpa = compute_gpa(GpaRequest(attempts=rows)).posted
+    assert gpa.earned_hours == gpa.qualifying_hours == 4
+    assert gpa.institutional.hours == gpa.cumulative.hours == 8
+    assert any("MATH 1179" in note and "MATH 1190" in note for note in gpa.ambiguities)
+    record = passing_record(CURRENT)
+    record.attempts = [r for r in record.attempts if r.course != "MATH 1113"] + [rows[0]]
+    view = audit(record).posted
+    assert view.validated and not view.complete
+    assert view.earned == 117
+    assert (
+        sum(
+            a.hours
+            for p in view.progress
+            for a in p.evidence
+            if a.course in {"MATH 1179", "MATH 1190"}
+        )
+        == 4
+    )
+
+
+def test_do_not_plan_a_duplicate_calculus_course_or_reject_a_bridge():
+    record = passing_record(CURRENT)
+    req = PlanRequest(
+        record=record, settings={"start": "Fall 2030", "terms": 2, "requested": ["MATH 1179"]}
+    )
+    assert solve_plan(req, repairs=False).status == "infeasible"
+    record.attempts = [a for a in record.attempts if a.course not in {"MATH 1190", "MATH 2202"}]
+    record.attempts.append(attempt("MATH 1179", 4))
+    req.settings.requested = []
+    plan = solve_plan(req, repairs=False)
+    assert plan.validated, (plan.status, plan.diagnostic)
+    assert [r.attempt.course for r in plan.assignments] == ["MATH 1189", "MATH 2202"]
+    assert plan.finish == "Spring 2031"
+
+
+def test_current_program_entries_are_supported_by_current_course_details():
+    degree = catalog(CURRENT)
+    book = rulebook()
+    for key, course in degree.courses.items():
+        entry = book.courses[key]
+        assert entry.coverage == "current", key
+        assert entry.credits == course.credits and entry.variable == course.variable
+    assert not strict_cycles(book.courses)
+    for code in ("ARAB 1001", "ARAB 1002", "ASL 1001", "ASL 1002"):
+        entry = book.courses[code]
+        assert entry.credits == 3 and "PDF p." in entry.locator
+        assert book.sources[entry.source_id].edition == CURRENT
+    for v in book.courses.values():
+        assert all(p.course in book.courses for p in v.rule.leaves() if p.course)
+
+
+@pytest.mark.parametrize(
+    "code,needed",
+    [
+        ("ARAB 1002", ["ARAB 1001"]),
+        ("ASL 1002", ["ASL 1001"]),
+        ("WLC 1002", ["WLC 1001"]),
+        ("SCI 1102", ["SCI 1101K"]),
+        ("MTRE 2710", ["CSE 1321", "CSE 1321L", "MATH 1111"]),
+        ("MUSI 1110", ["MUTC 2100"]),
+        ("AI 2000", ["CSE 1321", "CSE 1321L"]),
+        ("IT 4323", ["CS 3503"]),
+        ("ECET 3400", ["ECET 2300", "PHYS 2212"]),
+        ("CS 4512", ["CS 3305", "CS 3502"]),
+        ("CS 4514", ["CS 3502"]),
+        ("IT 3123", ["IT 1114", "IT 1114L"]),
+        ("ECON 2106", ["MATH 1001"]),
+    ],
+)
+def test_current_prerequisite_routes_have_positive_and_negative_evidence(code, needed):
+    rows = [attempt(c, rulebook().courses[c].credits) for c in needed]
+    for i in range(len(rows)):
+        assert not enrollment_check(code, "Spring 2027", rows[:i] + rows[i + 1 :], []).qualified
+    result = enrollment_check(code, "Spring 2027", rows, [])
+    assert result.qualified and result.coverage == "current"
+    assert set(result.used) == set(needed)
+    assert code in result.source.locator and "#page=" in result.source.url
+
+
+def test_earliest_archive_mentions_both_program_and_general_university_totals():
+    degree = catalog("2016-2017")
+    assert any("navoid=2337" in s.url for s in degree.sources)
+    assert any("123" in n and "WELL 1000" in n for n in degree.notes)
+    assert all(sum(r.hours for r in degree.requirements(path)) == 120 for path in degree.pathways)

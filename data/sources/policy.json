@@ -76,5 +76,31 @@
     "review_state": "checked",
     "format": "HTML",
     "finding": "Use the catalog and approved exceptions recorded in the official audit."
+  },
+  {
+    "source_id": "standing_limits.2026-2027",
+    "url": "https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download",
+    "edition": "2026-2027",
+    "locator": "Academic standing §§4.1.1–4.1.4 / PDF p. 88",
+    "retrieved_at": "2026-12-18T00:32:11.451936+00:00",
+    "content_hash": "8084ee9a45365513ee7b7eb0612e33118e0acd4a6f04d20a9c16c97bc82ad6ba",
+    "effective_from": "Fall 2026",
+    "effective_until": "Summer 2027",
+    "review_state": "checked",
+    "format": "PDF",
+    "finding": "During warning or probation the load limit is 13 credits in fall or spring and 9 in summer. Dismissal requires a separate readmission decision."
+  },
+  {
+    "source_id": "duplicate_calculus.2026-2027",
+    "url": "https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download",
+    "edition": "2026-2027",
+    "locator": "MATH 1179 / course notes / PDF p. 1261",
+    "retrieved_at": "2026-12-18T00:32:11.451936+00:00",
+    "content_hash": "8084ee9a45365513ee7b7eb0612e33118e0acd4a6f04d20a9c16c97bc82ad6ba",
+    "effective_from": "Fall 2026",
+    "effective_until": "Summer 2027",
+    "review_state": "checked",
+    "format": "PDF",
+    "finding": "The two Calculus I options cannot both earn credit. The restriction does not convert them into repeat attempts for GPA."
   }
 ]

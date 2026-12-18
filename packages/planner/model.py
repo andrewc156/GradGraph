@@ -5,6 +5,7 @@ from collections import defaultdict
 from ortools.sat.python import cp_model
 
 from .allocation import AllocationModel
+from .catalog import credit_conflicts
 from .domain import Domain
 from .enrollment import permitted
 from .planning_data import attempts_so_far
@@ -172,13 +173,9 @@ class PlanningModel:
                 stays = model.new_bool_var("prior_credit")
                 model.add(stays + sum(replacement[row.id]) == 1)
                 earning[row.id] = stays
-        for a, b in data.degree.exclusions:
-            a_base, b_base = a.removesuffix("L"), b.removesuffix("L")
-            if a != a_base:
-                continue
-            left = {a_base, a_base + "L"}
-            right = {b_base, b_base + "L"}
-            branch = model.new_bool_var("physics_track")
+        for first, second in credit_conflicts(data.degree):
+            left, right = set(first), set(second)
+            branch = model.new_bool_var("credit_group")
             if keys & left:
                 model.add(branch == 1)
             if keys & right:

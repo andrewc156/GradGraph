@@ -96,6 +96,14 @@ class Rulebook(Model):
     courses: dict[CourseCode, Registration]
     sources: dict[Identifier, Source]
 
+    def source_for(self, entry: Registration) -> Source | None:
+        source = self.sources.get(entry.source_id)
+        if source is None or source.format != "PDF":
+            return source
+        page = entry.locator.rsplit(" / PDF p. ", 1)[-1]
+        link = source.url + "#page=" + page if page.isdecimal() else source.url
+        return source.model_copy(update={"url": link, "locator": entry.locator})
+
     @model_validator(mode="after")
     def validate_references(self) -> Self:
         ids = set()
@@ -308,6 +316,6 @@ def enrollment_check(
         unmet=unmet,
         used=list(dict.fromkeys(used)),
         notes=notes,
-        source=rulebook().sources.get(entry.source_id),
+        source=rulebook().source_for(entry),
         supplemental=[rulebook().sources[key] for key in entry.supplemental],
     )

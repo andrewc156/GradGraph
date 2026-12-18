@@ -1,5 +1,5 @@
 {
-  "version": "767a151b7bff7de2",
+  "version": "923262e202867f05",
   "year": "2023-2024",
   "program": "Computer Science, B.S.",
   "institution": "Kennesaw State University",
@@ -2129,6 +2129,10 @@
   },
   "exclusions": [
     [
+      "MATH 1179",
+      "MATH 1190"
+    ],
+    [
       "PHYS 1111",
       "PHYS 2211"
     ],
@@ -2197,13 +2201,27 @@
       "review_state": "checked",
       "format": "PDF",
       "finding": "The archived policy confirms C in both compositions, the major and lower-division major or field courses. Current graduation checks are separate."
+    },
+    {
+      "source_id": "calculus.2023-2024",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2023-2024-undergrad-catalog.pdf",
+      "edition": "2023-2024",
+      "locator": "MATH 1179 / course notes / PDF p. 1082",
+      "retrieved_at": "2026-12-17T22:30:22.113179+00:00",
+      "content_hash": "6933cccd187f5cb1363ca1539802cb84293297f9677ebfffa2d53e4a651790e8",
+      "effective_from": "Fall 2023",
+      "effective_until": "Summer 2024",
+      "review_state": "checked",
+      "format": "PDF",
+      "finding": "Count at most one of MATH 1179 and MATH 1190. MATH 1189 can complete the MATH 1179 route to Calculus II."
     }
   ],
   "notes": [
     "Published progression requires B or higher in all four introductory programming components. Check any later cohort-specific exception with advising.",
     "Use two distinct approved laboratory sciences. Overlapping physics sets cannot both count. Each major carryover requires a real surplus.",
     "The BSCS entry permits MATH 1113 or higher for A2. The general science note names MATH 1113. Confirm a higher placement before relying on that option.",
-    "Check topics and permissions for research, special topics and internships. No automatic equivalence is inferred from a changed prefix."
+    "Check topics and permissions for research, special topics and internships. No automatic equivalence is inferred from a changed prefix.",
+    "MATH 1179 and MATH 1190 cannot both earn credit. Check the MATH 1179 plus MATH 1189 route before planning Calculus II."
   ],
   "coverage": {
     "core": "checked",
