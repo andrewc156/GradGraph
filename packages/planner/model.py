@@ -244,6 +244,7 @@ class PlanningModel:
                 gain = row.credits - prior_hours if include(row) else 0
                 if gain > 0:
                     needed = model.new_bool_var("graduation_hours")
+                    model.add(needed <= balance[row.id])
                     model.add(total - gain < minimum).only_enforce_if(needed)
                     support[row.id].append(needed)
 

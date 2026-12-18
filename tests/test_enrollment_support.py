@@ -153,3 +153,12 @@ def test_an_approval_cannot_reuse_a_course_to_reach_the_credit_threshold():
             status="documented",
             evidence="Recorded decision",
         )
+
+
+def test_a_legacy_code_without_current_credit_cannot_supply_its_own_reason():
+    req = scenario()
+    # The archived description has three hours. A current CS 3642 offering
+    # cannot claim those hours on the new degree without a scoped decision.
+    assert force(req, ["CS 3642"]) == cp_model.INFEASIBLE
+    req.settings.requested = ["CS 3642"]
+    assert force(req, ["CS 3642"]) == cp_model.OPTIMAL
