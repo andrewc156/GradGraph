@@ -1027,6 +1027,7 @@ export interface components {
             needed_cumulative_average?: number | null;
             institutional_target?: components["schemas"]["TargetPoints"] | null;
             cumulative_target?: components["schemas"]["TargetPoints"] | null;
+            repeat_range?: components["schemas"]["RepeatRange"] | null;
             /** Recheck Attempt Ids */
             recheck_attempt_ids?: string[];
             /** Notes */
@@ -1541,6 +1542,18 @@ export interface components {
              * @enum {string}
              */
             status: "optimal" | "feasible" | "infeasible" | "incomplete" | "invalid" | "timeout" | "error";
+        };
+        /**
+         * RepeatRange
+         * @description KSU points across all projected letter grades, including attempts later excluded.
+         */
+        RepeatRange: {
+            /** Graded Hours */
+            graded_hours: number;
+            /** Minimum Points */
+            minimum_points: number | null;
+            /** Highest */
+            highest: string | null;
         };
         /** Restored */
         Restored: {

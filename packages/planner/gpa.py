@@ -24,9 +24,19 @@ from .records import (
     term_number,
     validate_identities,
 )
+from .repeat_gpa import (
+    REPEAT_START,
+    Contribution,
+    RepeatRange,
+    least_at_least,
+    outcomes,
+    possible_points,
+    repeat_range,
+    threshold,
+    transfer_effect,
+)
 
 GRADING = "https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9271"
-REPEAT_START = term_number("Fall 2015")
 PENDING = {"I", "IP", "NR"}
 
 
@@ -139,6 +149,7 @@ class GpaResult(Model):
     needed_cumulative_average: float | None = None
     institutional_target: TargetPoints | None = None
     cumulative_target: TargetPoints | None = None
+    repeat_range: RepeatRange | None = Field(default=None, exclude_if=lambda r: r is None)
     recheck_attempt_ids: list[str] = Field(default_factory=list)
     notes: list[str] = Field(default_factory=list)
     source: str = GRADING
@@ -174,17 +185,17 @@ def _repeats(group: list[Attempt], enrollments: set[int], ambiguities: list[str]
                 if row.earned:
                     ambiguities.append(f"{row.course}: verify the external repeat grade.")
                 continue
-            if POINTS[row.grade] <= POINTS[best.grade]:
-                continue
-            when = term_number(row.term)
-            if not row.recognized or when < REPEAT_START or best.term == row.term:
+            effect = transfer_effect(
+                row, best.term, POINTS[best.grade], max(enrollments, default=-1)
+            )
+            if effect == "review":
                 ambiguities.append(f"{row.course}: confirm external repeat equivalence and timing.")
-            elif any(term > when for term in enrollments):
+            elif effect == "exclude":
                 excluded[best.id] = (
                     f"Higher external grade on {row.id}, followed by KSU enrollment."
                 )
                 best = None
-            else:
+            elif effect == "pending":
                 ambiguities.append(f"{row.course}: exclusion starts at the next KSU enrollment.")
             continue
         if not row.resident or row.grade not in POINTS or row.renewal:
@@ -351,64 +362,78 @@ def posted_gpa(
 
 
 def _needed(
-    target: float, totals: GpaTotals, choices: list[tuple[int, list[int]]]
+    target: float, totals: GpaTotals, choices: Sequence[tuple[int, Sequence[int]]]
 ) -> tuple[float | None, TargetPoints | None]:
     hours = sum(h for h, _ in choices)
     if not hours:
         return None, None
     retained = totals.quality_points - 4 * hours
-    threshold = Fraction(ceil(Fraction(str(target)) * 100), 100)
-    required = max(Fraction(0), threshold * totals.hours - retained)
-    # Bit n means some combination of whole letter grades earns exactly n points.
-    possible = 1
-    for credits, scores in choices:
-        previous, possible = possible, 0
-        for score in scores:
-            possible |= previous << (score * credits)
+    required = max(Fraction(0), Fraction(threshold(target) * totals.hours, 100) - retained)
     minimum = ceil(required)
-    attainable = next((p for p in range(minimum, 4 * hours + 1) if possible & (1 << p)), None)
+    attainable = least_at_least(possible_points(choices), minimum)
     return float(required / hours), TargetPoints(
         graded_hours=hours, minimum_points=minimum, attainable_points=attainable
     )
 
 
-def _target_choices(rows: list[Attempt], future: list[Attempt], all_a: GpaSnapshot):
-    """Use only grades that keep the same attempts as the all-A projection."""
-    ids = {row.id for row in future}
+def _target_choices(
+    rows: list[Attempt], future: list[Attempt], all_a: GpaSnapshot, target: float | None
+):
+    counted = {line.attempt_id: line for line in all_a.ledger}
+    variable = {row.id for row in future if counted[row.id].cumulative}
+    cumulative = [(row.credits, range(5)) for row in future if row.id in variable]
     groups = defaultdict(list)
-    enrolled = set()
+    latest = -1
     for row in sorted(rows + future, key=_order):
         if _enrolled(row):
-            enrolled.add(term_number(row.term))
+            latest = term_number(row.term)
         if row.status == "completed":
             groups[row.key].append(row)
+
     institutional = []
-    cumulative = []
-    counted = {line.attempt_id: line for line in all_a.ledger}
-    for row in future:
-        line = counted[row.id]
-        if line.cumulative:
-            cumulative.append((row.credits, list(range(5))))
-        if not line.institutional:
+    ordinary = []
+    repeats = []
+    fixed_points = fixed_hours = 0
+    for group in groups.values():
+        winner = next((a for a in group if counted[a.id].institutional), None)
+        variables = [a for a in group if a.id in variable]
+        if not variables:
+            if winner:
+                fixed_hours += winner.credits
+                fixed_points += counted[winner.id].quality_points
             continue
-        group = groups[row.key]
-        if len(group) == 1:
-            institutional.append((row.credits, list(range(5))))
+        if len(group) == 1 and winner:
+            ordinary.append(winner.credits)
+            institutional.append((winner.credits, range(5)))
             continue
-        # Exactly one institutional winner per repeat group. Equal hypothetical
-        # grades on its KSU repeats leave the latest eligible attempt in place.
-        scores = []
-        for letter in "FDCBA":
-            trial = [
-                a.model_copy(update={"grade": letter})
-                if a.id in ids and a.resident and a.grade in POINTS
-                else a
-                for a in group
+        choices = outcomes(group, variable, latest)
+        if winner and winner.id in variable:
+            scores = [w.score for w in choices if w and w.id == winner.id]
+            institutional.append((winner.credits, scores))
+            if len(variables) == 1 and len(scores) == len(choices) == 5:
+                ordinary.append(winner.credits)
+                continue
+        repeats.append(
+            [
+                Contribution(cost, w.credits * w.score, w.credits)
+                if w
+                else Contribution(cost, 0, 0)
+                for w, cost in choices.items()
             ]
-            if row.id not in _repeats(trial, enrolled, []):
-                scores.append(POINTS[letter])
-        institutional.append((row.credits, scores))
-    return institutional, cumulative
+        )
+
+    return (
+        institutional,
+        cumulative,
+        repeat_range(
+            fixed_points,
+            fixed_hours,
+            sum(h for h, _ in cumulative),
+            ordinary,
+            repeats,
+            target,
+        ),
+    )
 
 
 def _progression(request: GpaRequest) -> set[str]:
@@ -478,8 +503,16 @@ def compute_gpa(request: GpaRequest) -> GpaResult:
     result.all_a = snapshot(rows + all_a)
     if result.recheck_attempt_ids:
         result.notes.append("Recheck degree credit and prerequisites for the listed grades.")
+    institutional, cumulative, result.repeat_range = _target_choices(
+        rows, all_a, result.all_a, request.target
+    )
+    bounds = result.repeat_range
+    if bounds and bounds.highest and bounds.highest != result.all_a.institutional.display:
+        result.notes.append(
+            "A repeat worth fewer hours can replace an earlier grade. A different grade combination "
+            "can produce a higher institutional GPA than all A. Confirm repeat treatment with KSU."
+        )
     if request.target is not None:
-        institutional, cumulative = _target_choices(rows, all_a, result.all_a)
         result.needed_average, result.institutional_target = _needed(
             request.target, result.all_a.institutional, institutional
         )
@@ -492,7 +525,9 @@ def compute_gpa(request: GpaRequest) -> GpaResult:
         )
         if not institutional:
             result.notes.append("No projected hours count toward institutional GPA.")
-        elif result.needed_average is not None and result.needed_average > 4:
+        elif bounds and bounds.minimum_points is None:
+            result.notes.append("No modeled grade combination meets the institutional target.")
+        elif not bounds and result.needed_average is not None and result.needed_average > 4:
             result.notes.append("Even all A grades fall short of the institutional target.")
         if result.needed_cumulative_average is not None and result.needed_cumulative_average > 4:
             result.notes.append("Even all A grades fall short of the cumulative target.")

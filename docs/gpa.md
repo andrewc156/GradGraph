@@ -1,0 +1,28 @@
+# Reading a GPA projection
+
+Select **GPA** to see posted grades, the grades assumed in the plan, and an all-A scenario. A preview leaves the plan unchanged. Choose **Apply grades and recheck** to test eligibility again. A course can earn quality points and still miss its degree or prerequisite minimum.
+
+## Which hours count
+
+GradGraph uses [KSU grading §§3.3 and 3.7](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9271) for the 2026–27 projection. The ledger shows the attempt, quality points, exclusions and earned credit. A three-hour C repeated for an A plus a separate three-hour B yields 21 points over 6 institutional hours and 27 points over 9 cumulative hours. Only 6 credits are earned. Term and institutional GPAs use the later attempt on a tie. A higher accepted transfer repeat can remove an earlier KSU grade beginning with the next KSU enrollment. External grades never add KSU quality points.
+
+GPAs use integer points and hours. The display drops digits after the hundredths place, so 8 points over 3 hours gives 2.66. With zero graded hours there is no GPA. Check exclusions with the Registrar for older coursework, a lower repeat, unclear ordering, Academic Renewal or unresolved transfer credit. A lower repeat is modeled by retaining the higher grade. The published rule explicitly covers higher and equal repeats.
+
+Under [graduation §5.1](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9273), 30 earned, non-excluded hours of KSU coursework select the institutional GPA check. Below 30, the university checks cumulative GPA. The program can also require its own cumulative minimum. Residence and total credits are separate checks. Confirm the recorded credit values before relying on a borderline result.
+
+## What the target means
+
+The average is a threshold. The next attainable point total accounts for whole letter grades and course weights. For example, with a three-hour B posted, a target of 3.10 across six hours needs at least 10 more points. A single three-hour course can earn 9 or 12, so it takes an A.
+
+When a repeat is involved, read both calculations.
+
+- The institutional average uses the same counted attempts as the all-A projection. It describes the grades needed **if those attempts still count**. The cumulative calculation keeps all graded KSU attempts.
+- **Repeat outcomes** recalculates the institutional exclusions after every possible letter grade. The minimum counts points on all remaining graded KSU attempts, even a grade later excluded. It is the smallest total that works in at least one distribution. That total alone cannot guarantee the target. The highest GPA uses the same grade choices and the displayed hundredth.
+
+A variable-credit repeat can make the all-A scenario lower than the highest possible GPA. Consider a three-hour A and a three-hour F. An A on a one-hour repeat of the first course leaves 4 points over 4 institutional hours, or 1.00. If the earlier A remains in the calculation instead, it contributes 12 points over a total of 6 hours, or 2.00. Confirm how KSU treats that repeat. The comparison measures GPA only. It gives no advice to seek a lower grade.
+
+## Verify the calculation
+
+The [repeat calculation](../packages/planner/repeat_gpa.py) keeps the least number of projected points needed to make each attempt and grade count. Only that surviving grade can affect a later repeat. For a trial GPA in hundredths, each course contributes 100 times its quality points minus the trial value times its GPA hours. A total of zero or more passes when the denominator is positive. At a given point cost only the largest such total is needed. Ordinary courses use a set of reachable point totals. This avoids enumerating an entire degree.
+
+The [fixed-exclusion tests](../tests/test_gpa_targets.py) and [changing-exclusion tests](../tests/test_repeat_gpa_range.py) enumerate small examples, including transfer timing, unequal weights, two retakes, grade boundaries and an empty denominator. The [registration tests](../tests/test_transfer_gpa_dates.py) check when a future enrollment can affect a later prerequisite.

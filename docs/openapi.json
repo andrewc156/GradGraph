@@ -3025,6 +3025,16 @@
               }
             ]
           },
+          "repeat_range": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RepeatRange"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "recheck_attempt_ids": {
             "items": {
               "type": "string"
@@ -4490,6 +4500,45 @@
           "status"
         ],
         "title": "Repair"
+      },
+      "RepeatRange": {
+        "properties": {
+          "graded_hours": {
+            "type": "integer",
+            "title": "Graded Hours"
+          },
+          "minimum_points": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minimum Points"
+          },
+          "highest": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Highest"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "graded_hours",
+          "minimum_points",
+          "highest"
+        ],
+        "title": "RepeatRange",
+        "description": "KSU points across all projected letter grades, including attempts later excluded."
       },
       "Restored": {
         "properties": {

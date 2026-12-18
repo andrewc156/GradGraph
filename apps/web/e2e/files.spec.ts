@@ -350,3 +350,68 @@ test("an external transfer has no KSU section, incoming graph or private detail 
   expect(csv.text).toContain("Conditional transfer credit");
   expect(csv.text).not.toMatch(/Outside 4988|Private ruling|NO-BOOKING/);
 });
+
+test("a repeat with fewer hours can reach a target missed by all A", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open plan", exact: true }).click();
+  const file = {
+    format: "gradgraph.plan",
+    revision: 1,
+    timeline: {},
+    inputs: {
+      kind: "degree",
+      settings: { start: "Spring 2027", terms: 1 },
+      record: {
+        year: "2026-2027",
+        branch: "general",
+        as_of: "Spring 2027",
+        attempts: [
+          {
+            id: "old",
+            course: "CS 4400",
+            term: "Fall 2026",
+            grade: "A",
+            credits: 3,
+          },
+          {
+            id: "other",
+            course: "HIST 2111",
+            term: "Fall 2026",
+            grade: "F",
+            credits: 3,
+          },
+          {
+            id: "new",
+            course: "CS 4400",
+            term: "Spring 2027",
+            status: "in_progress",
+            grade: "B",
+            credits: 1,
+          },
+        ],
+      },
+    },
+  };
+  await page.getByLabel("Import plan JSON").setInputFiles({
+    name: "synthetic-repeat.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(file)),
+  });
+  page.once("dialog", (dialog) => dialog.accept());
+  await page.getByRole("button", { name: "Check and open plan" }).click();
+  await page.getByRole("button", { name: "GPA", exact: true }).click();
+  const target = page.getByLabel("Target GPA", { exact: true });
+  await target.fill("1.75");
+  const range = page.getByRole("region", { name: "Repeat outcomes" });
+  await expect(range).toContainText("Highest institutional GPA 2.00");
+  await expect(range).toContainText("The target can be met");
+  await expect(page.getByText(/fewer hours/)).toBeVisible();
+  await expect(page.locator(".gpa-view")).not.toContainText("unreachable");
+  await target.fill("2.01");
+  await expect(range).toContainText("No combination reaches this target");
+  await target.clear();
+  await expect(range).toContainText("Highest institutional GPA 2.00");
+  await expect(range).not.toContainText("this target");
+});

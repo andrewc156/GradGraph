@@ -198,7 +198,7 @@ function Overview({
 
 function needed(value: number | null | undefined) {
   if (value == null) return "No graded hours";
-  if (value > 4) return "Above 4.00 · unreachable";
+  if (value > 4) return "Above 4.00 for these counted attempts";
   return "≈ " + value.toFixed(3);
 }
 
@@ -214,6 +214,38 @@ function TargetPoints({ goal }: { goal?: Schema["TargetPoints"] | null }) {
   );
 }
 
+function RepeatOutcomes({ result }: { result: Result }) {
+  const range = result.repeat_range;
+  if (!range) return null;
+  const { graded_hours: hours, minimum_points: points } = range;
+  return (
+    <section className="notice" aria-label="Repeat outcomes">
+      <strong>
+        Highest institutional GPA {range.highest ?? "unavailable"}
+      </strong>
+      {result.target != null &&
+        (points == null ? (
+          <p>
+            No combination reaches this target when repeat exclusions are
+            recalculated.
+          </p>
+        ) : (
+          <p>
+            The target can be met with as few as {points} of {4 * hours} quality
+            points across {hours} planned, graded KSU{" "}
+            {hours === 1 ? "credit" : "credits"} (average ≈{" "}
+            {(points / hours).toFixed(3)}). A repeat can change which grade
+            counts, so the same total can lead to a different GPA.
+          </p>
+        ))}
+      <small>
+        This checks GPA only. A passing grade or department permission may still
+        be required. Confirm how KSU treats lower repeats.
+      </small>
+    </section>
+  );
+}
+
 function Target({ result }: { result: Result }) {
   return (
     <div>
@@ -222,7 +254,8 @@ function Target({ result }: { result: Result }) {
           <h3>Average needed for a {result.target.toFixed(2)} GPA</h3>
           <div className="facts">
             <div>
-              Institutional <b>{needed(result.needed_average)}</b>
+              Institutional{result.repeat_range && " with all-A exclusions"}{" "}
+              <b>{needed(result.needed_average)}</b>
               <TargetPoints goal={result.institutional_target} />
             </div>
             <div>
@@ -239,6 +272,7 @@ function Target({ result }: { result: Result }) {
           )}
         </>
       )}
+      <RepeatOutcomes result={result} />
       {result.notes?.map((note, i) => (
         <p key={i}>{note}</p>
       ))}
