@@ -391,6 +391,8 @@ export interface components {
             conditional?: components["schemas"]["AuditView"] | null;
             /** Checks */
             checks: components["schemas"]["Check"][];
+            /** K Credit */
+            k_credit: components["schemas"]["KCreditQuestion"][];
             /** Notes */
             notes: string[];
             /** Sources */
@@ -1082,6 +1084,16 @@ export interface components {
             /** Content */
             content: string;
         };
+        /** KCreditQuestion */
+        KCreditQuestion: {
+            /** Course */
+            course: string;
+            /** Targets */
+            targets: string[];
+            /** Detail */
+            detail: string;
+            source: components["schemas"]["PolicySource"];
+        };
         /**
          * LabRoute
          * @description One four-hour choice plus three distinct additional one-hour components.
@@ -1260,6 +1272,8 @@ export interface components {
             audit?: components["schemas"]["AuditView"] | null;
             /** Checks */
             checks?: components["schemas"]["Check"][];
+            /** K Credit */
+            k_credit?: components["schemas"]["KCreditQuestion"][];
             /** Assumptions */
             assumptions?: string[];
             /** Limits */
@@ -1406,6 +1420,44 @@ export interface components {
              * @default 0
              */
             seed: number;
+        };
+        /**
+         * PolicySource
+         * @description Current policy evidence remains usable independently of any degree file.
+         */
+        PolicySource: {
+            /** Source Id */
+            source_id: string;
+            /** Url */
+            url: string;
+            /** Edition */
+            edition: string;
+            /** Locator */
+            locator: string;
+            /** Retrieved At */
+            retrieved_at: string | null;
+            /** Content Hash */
+            content_hash: string | null;
+            /** Effective From */
+            effective_from: string;
+            /** Effective Until */
+            effective_until: string;
+            /**
+             * Review State
+             * @enum {string}
+             */
+            review_state: "checked" | "partial" | "unavailable" | "conflict";
+            /** Format */
+            format: string;
+            /** Finding */
+            finding: string;
+            /** Exclusions */
+            exclusions?: [
+                string,
+                string
+            ][];
+            /** Cautions */
+            cautions?: string[];
         };
         /** Predicate */
         Predicate: {

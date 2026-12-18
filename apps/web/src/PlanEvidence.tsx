@@ -7,7 +7,7 @@ import {
 import { plannedAttempts } from "./gpaModel";
 import { metrics, type Inputs, type Plan } from "./planModel";
 import type { Schema } from "./profile";
-import { Requirement } from "./Audit";
+import { KCreditReview, Requirement } from "./Audit";
 
 function Messages({ items }: { items?: string[] }) {
   return items?.length ? (
@@ -32,6 +32,7 @@ export function SolveFailure({
         {plan.label}
       </h2>
       <Messages items={plan.conflicts} />
+      <KCreditReview questions={plan.k_credit} />
       <Messages items={plan.limits} />
       {plan.diagnostic && <p>{plan.diagnostic}</p>}
       {plan.status === "timeout" && (
@@ -120,6 +121,7 @@ export function Summary({
               : "Confirm current registration rules."}
         </p>
       )}
+      <KCreditReview questions={plan.k_credit} />
       {outstanding.map((c) => (
         <p key={c.id} className="notice">
           <b>{c.title}</b> · {c.detail}

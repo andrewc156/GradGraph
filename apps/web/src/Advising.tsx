@@ -176,6 +176,20 @@ function Questions({ inputs, plan, degree }: Props) {
                 : `What documentation do I need${a.courses.length ? " for " + a.courses.join(", ") : ""}?`}
             </li>
           ))}
+        {plan.k_credit?.map((question) => {
+          const planned = question.targets.filter((code) =>
+            plan.assignments?.some((a) => a.attempt.course === code),
+          );
+          return planned.length ? (
+            <li key={question.course}>
+              Could {question.course} qualify me for{" "}
+              <a href={question.source.url} target="_blank" rel="noreferrer">
+                K credit for {planned.join(", ")}
+              </a>{" "}
+              before I register?
+            </li>
+          ) : null;
+        })}
         {review?.map((lead) => (
           <li key={lead.question}>{lead.question}</li>
         ))}

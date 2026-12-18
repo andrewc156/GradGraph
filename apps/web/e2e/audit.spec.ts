@@ -173,6 +173,46 @@ test("a confirmed CS transfer elective counts only as free credit", async ({
   ).toBeVisible();
 });
 
+test("possible K credit changes the audit only after KSU posts it", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New plan" }).click();
+  const importCredit = async (line: string) => {
+    await page.getByRole("button", { name: "Paste or import CSV" }).click();
+    await page
+      .locator("textarea")
+      .fill("course,term,credits,grade,origin,status,topic\n" + line);
+    await page.getByRole("button", { name: "Review courses" }).click();
+  };
+  await importCredit("ENGL1102,Fall 2026,3,C,transfer,completed,");
+  await page.getByLabel("KSU acceptance").selectOption("true");
+  await page.getByRole("button", { name: "Apply import" }).click();
+  await expect(page.getByText("3 / 120 applied")).toBeVisible();
+  const audit = page.getByRole("button", { name: "Audit", exact: true });
+  await audit.click();
+  const lead = page
+    .locator("summary")
+    .filter({ hasText: "Check possible K credit for ENGL 1101" });
+  await lead.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByText(/No hours added/)).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /2026-2027 · Academic policies §6.12/ }),
+  ).toHaveAttribute("href", /#page=106$/);
+  await page.getByRole("button", { name: "Record", exact: true }).click();
+  await importCredit("ENGL1101,Fall 2026,3,K,KSU,completed,");
+  await page.getByLabel("Highest grade minimum confirmed").selectOption("C");
+  await page
+    .getByPlaceholder("Policy or approval reference")
+    .fill("Synthetic Registrar decision");
+  await page.getByRole("button", { name: "Apply import" }).click();
+  await expect(page.getByText("6 / 120 applied")).toBeVisible();
+  await audit.click();
+  await expect(lead).toHaveCount(0);
+  await expect(page.locator(".facts")).toContainText("0Resident");
+});
+
 test("preview before apply, remove and undo", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "New plan" }).click();

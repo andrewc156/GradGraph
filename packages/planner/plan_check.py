@@ -20,6 +20,7 @@ from .enrollment import (
 )
 from .external import external_issues, transfer_entry, transfer_evidence, transfer_offering
 from .gpa import PENDING
+from .k_credit import k_credit_questions
 from .outcome import PlanResult
 from .planning_data import (
     attempts_so_far,
@@ -492,6 +493,8 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
         errors.append("Unverified weekly coverage")
     errors.extend(check_audit(projected, plan.audit.model_dump(mode="json")))
     checks = projected_checks(projected, plan.audit.progress)
+    if plan.k_credit != k_credit_questions(req.record):
+        errors.append("K credit review differs from the posted record")
     if checks != plan.checks:
         errors.append("Graduation check mismatch")
     if any(

@@ -233,5 +233,44 @@
     "review_state": "checked",
     "format": "HTML",
     "finding": "An elective code gives a level and an assigned number. Computer science and other departments may need to review the posting before it can stand in for a specific course."
+  },
+  {
+    "source_id": "placement.2026-2027",
+    "url": "https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download",
+    "edition": "2026-2027",
+    "locator": "Academic policies §§6.10–6.11 / PDF pp. 104–105",
+    "retrieved_at": "2026-12-18T00:32:11.451936+00:00",
+    "content_hash": "8084ee9a45365513ee7b7eb0612e33118e0acd4a6f04d20a9c16c97bc82ad6ba",
+    "effective_from": "Fall 2026",
+    "effective_until": "Summer 2027",
+    "review_state": "checked",
+    "format": "PDF",
+    "finding": "Math placement and a posted K award are separate decisions. Check the completed course, transfer evaluation or exam route and lower math record. An earlier attempt at the requested course, including withdrawal or audit, prevents an award under §6.11."
+  },
+  {
+    "source_id": "english.2026-2027",
+    "url": "https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download",
+    "edition": "2026-2027",
+    "locator": "Academic policies §6.12 / PDF p. 106",
+    "retrieved_at": "2026-12-18T00:32:11.451936+00:00",
+    "content_hash": "8084ee9a45365513ee7b7eb0612e33118e0acd4a6f04d20a9c16c97bc82ad6ba",
+    "effective_from": "Fall 2026",
+    "effective_until": "Summer 2027",
+    "review_state": "checked",
+    "format": "PDF",
+    "finding": "Check the initial transfer evaluation for ENGL 1101 K credit when ENGL 1102 transfers at C or higher and there was no prior ENGL 1101 equivalent attempt."
+  },
+  {
+    "source_id": "language.2026-2027",
+    "url": "https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download",
+    "edition": "2026-2027",
+    "locator": "Academic policies §6.13 / PDF pp. 106–107",
+    "retrieved_at": "2026-12-18T00:32:11.451936+00:00",
+    "content_hash": "8084ee9a45365513ee7b7eb0612e33118e0acd4a6f04d20a9c16c97bc82ad6ba",
+    "effective_from": "Fall 2026",
+    "effective_until": "Summer 2027",
+    "review_state": "checked",
+    "format": "PDF",
+    "finding": "Ask about unattempted world language prerequisites. Check the initial transfer evaluation or request departmental verification of placement and a C or higher. The Registrar can post up to nine hours."
   }
 ]

@@ -18,6 +18,16 @@ A Learning Support course counts toward your scheduled load. Its grade and hours
 
 Under [graduation §5.1](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9273), 30 earned, non-excluded hours of KSU coursework select the institutional GPA check. Below 30, the university checks cumulative GPA. The program can also require its own cumulative minimum. Residence and total credits are separate checks. Confirm the recorded credit values before relying on a borderline result.
 
+## Check possible K credit
+
+Audit and Plan show [possible K awards](../tests/test_k_credit.py) from posted coursework. Expand a question to see the course, the missing prerequisite and the policy. No question changes the credit totals, GPA, residence or registration checks. If KSU has posted an award, enter it as a separate attempt with grade K. Record which grade minimum it satisfies only when confirmed.
+
+- [Math §§6.10–6.11](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=104) distinguish transfer credit, placement followed by successful completion, and credit by exam. Ask about MATH 1113 and 1190 after transferring in MATH 2202 at C or higher with no lower math credit. For exams, even an unsuccessful lower math attempt can matter. The screen uses lower course numbers as a conservative check and cannot determine placement.
+- [English §6.12](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=106) covers ENGL 1102 transferred at C or higher with no prior ENGL 1101 equivalent attempt.
+- [World Languages §6.13](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=106) covers up to nine prerequisite hours. Confirm the transfer evaluation or ask the department to verify placement and a qualifying grade in the same language.
+
+These prompts use the 2026–27 snapshot and the course codes in Record. An existing attempt, including an audit or withdrawal, suppresses the question for that course. Check unrecorded equivalents, other institutions and the policy in effect when you attended.
+
 ## Enter a transfer elective
 
 Use the code and amount on the [KSU transfer evaluation](https://campus.kennesaw.edu/current-students/registrar/transfer/transfer-credit.php). For example, CS 3T00 records upper division elective credit. Choose transfer or exam, confirm acceptance, identify the original course or exam and document the posted hours. That entry supplies no KSU residence or GPA points. A departmental decision can apply it to a specific degree requirement. Prerequisite clearance is separate.

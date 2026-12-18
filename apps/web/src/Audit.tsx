@@ -60,6 +60,42 @@ function creditLabel(row: Schema["Attempt"] | undefined, code?: string) {
     .join(" · ");
 }
 
+export function KCreditReview({
+  questions,
+}: {
+  questions?: Schema["KCreditQuestion"][];
+}) {
+  if (!questions?.length) return null;
+  const targets = questions.flatMap((q) => q.targets);
+  return (
+    <details>
+      <summary>
+        Check possible K credit for {targets.slice(0, 3).join(", ")}
+        {targets.length > 3 ? " and " + (targets.length - 3) + " more" : ""}
+      </summary>
+      <p>
+        No hours added. Check your posted record before repeating or signing up
+        for these courses. Prior attempts, including withdrawals and audits, can
+        rule out credit.
+      </p>
+      {questions.map((q) => (
+        <p key={q.course}>
+          <b>{q.course}</b> may support K credit for {q.targets.join(", ")}.{" "}
+          {q.detail}{" "}
+          <a href={q.source.url} target="_blank" rel="noreferrer">
+            {q.source.edition} · {q.source.locator}
+            <ExternalLink size={14} />
+          </a>
+        </p>
+      ))}
+      <p>
+        Enter each posted award in Record with grade K. Confirm any grade
+        minimum separately with KSU.
+      </p>
+    </details>
+  );
+}
+
 export function Requirement({
   item,
   sources,
@@ -273,6 +309,7 @@ export function Audit({
             {x}
           </p>
         ))}
+        <KCreditReview questions={result.k_credit} />
         {view.unused.length > 0 && (
           <details>
             <summary>Unused credit</summary>

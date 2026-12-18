@@ -8,6 +8,7 @@ from .audit import ledger_view, recognized
 from .domain import domain
 from .enrollment import FIRST_TERM, PAST_REGISTRATION, enrollment_check, section_approval
 from .external import TRANSFER_NOTE, external_issues, transfer_evidence, transfer_offering
+from .k_credit import k_credit_questions
 from .model import PlanningModel
 from .optimize import Search, conflict_set, optimize
 from .outcome import Placement, PlanResult, Repair
@@ -283,6 +284,7 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
         status=search.status,
         label=label,
         version=versions(req),
+        k_credit=k_credit_questions(req.record),
         assignments=assignments,
         complete_weeks=complete,
         travel_review_terms=travel_review,
@@ -404,6 +406,7 @@ def _failure(req, data, instance, status, repairs, stop):
         status=status,
         label=LABELS[status],
         version=versions(req),
+        k_credit=k_credit_questions(req.record),
         conflicts=conflicts,
         repairs=suggestions,
         limits=limits,
@@ -432,6 +435,7 @@ def solve_plan(request: PlanRequest, *, repairs: bool = True) -> PlanResult:
             status="incomplete",
             label=LABELS["incomplete"],
             version=versions(request),
+            k_credit=k_credit_questions(request.record),
             conflicts=conflicts,
             solve_seconds=round(perf_counter() - start, 4),
         )
@@ -445,6 +449,7 @@ def solve_plan(request: PlanRequest, *, repairs: bool = True) -> PlanResult:
             status="incomplete",
             label=LABELS["incomplete"],
             version=versions(request),
+            k_credit=k_credit_questions(request.record),
             limits=data.limits + data.gaps + load_notes(request),
             conflicts=[
                 "A committed course has no registration entry. Confirm its credit and prerequisites with KSU."

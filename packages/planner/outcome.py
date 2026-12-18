@@ -7,6 +7,7 @@ from pydantic import Field
 from .audit_types import AuditView
 from .enrollment import Evidence
 from .graduation import Check
+from .k_credit import KCreditQuestion
 from .records import Attempt, Model, Term
 from .schedule import Availability, Week
 
@@ -64,6 +65,7 @@ class PlanResult(Model):
     loads: dict[Term, int] = Field(default_factory=dict)
     audit: AuditView | None = None
     checks: list[Check] = Field(default_factory=list)
+    k_credit: list[KCreditQuestion] = Field(default_factory=list)
     assumptions: list[str] = Field(default_factory=list)
     limits: list[str] = Field(default_factory=list)
     objectives: list[ObjectiveResult] = Field(default_factory=list)

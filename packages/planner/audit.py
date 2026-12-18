@@ -13,6 +13,7 @@ from .credits import reserved_inputs, unsupported_hours
 from .directory import CreditCitation, credit_citation, directed_study
 from .gpa import PENDING, posted_gpa
 from .graduation import Check, graduation_checks
+from .k_credit import KCreditQuestion, k_credit_questions
 from .records import POINTS, Model, term_number
 
 
@@ -24,6 +25,7 @@ class AuditResult(Model):
     posted: AuditView
     conditional: AuditView | None = None
     checks: list[Check]
+    k_credit: list[KCreditQuestion]
     notes: list[str]
     sources: list[Source]
     credit_sources: dict[str, CreditCitation]
@@ -310,6 +312,7 @@ def audit(req: AuditRequest) -> AuditResult:
             if degree.cumulative_minimum
             else None,
         ),
+        k_credit=k_credit_questions(req),
         notes=notes,
         credit_sources={
             row.id: source for row in req.attempts if (source := credit_citation(row, degree))
