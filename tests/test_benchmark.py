@@ -11,17 +11,33 @@ def test_sample_trial_requires_a_verified_six_course_solution():
         verify("sample", body | {"validated": False})
     with pytest.raises(ValueError, match="six-course"):
         verify("sample", body | {"assignments": []})
+    with pytest.raises(ValueError, match="six-course"):
+        verify(
+            "sample", body | {"assignments": [a | {"section": None} for a in body["assignments"]]}
+        )
 
 
 def test_first_year_trial_cannot_hide_an_unproven_bound_or_short_audit():
     body = run(*WORKLOADS["first_year"])
     proof = verify("first_year", body)
     assert proof["hours"] == 120
-    assert 4 * 18 + 3 * 13 < 120 and 5 * 16 + 3 * 13 == 119
+    assert proof["capacity_before_finish"] == 5 * 18 + 2 * 13 == 116
+    assert proof["capacity_with_peak_16"] == 5 * 16 + 3 * 13 == 119
+    assert proof["peak"] == 17
+    assert body["loads"]["Spring 2029"] > 0 and body["loads"]["Summer 2029"] > 0
     assert max(body["loads"].values()) == 17
     assert proof["finish"] == "Summer 2029"
     for update in (
         {"status": "feasible"},
+        {"finish_index": 6},
+        {"loads": body["loads"] | {"Summer 2029": 0, "Fall 2029": body["loads"]["Summer 2029"]}},
+        {
+            "loads": body["loads"]
+            | {
+                "Summer 2027": 17,
+                "Spring 2027": body["loads"]["Spring 2027"] + body["loads"]["Summer 2027"] - 17,
+            }
+        },
         {"objectives": [{"proven": False}]},
         {"audit": {"applied": 119}},
         {"loads": {}},

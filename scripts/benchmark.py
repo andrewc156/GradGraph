@@ -31,6 +31,18 @@ WORKLOADS = {
 }
 
 
+FIRST_YEAR_CAPS = {
+    "Spring 2027": 18,
+    "Summer 2027": 13,
+    "Fall 2027": 18,
+    "Spring 2028": 18,
+    "Summer 2028": 13,
+    "Fall 2028": 18,
+    "Spring 2029": 18,
+    "Summer 2029": 13,
+}
+
+
 def _applied(*, core: int, field: int, major: int, additional: int = 0) -> int:
     software_electives = 6
     free_electives = 5
@@ -97,11 +109,20 @@ def verify(name: str, body: dict) -> dict:
     if body["status"] != "optimal" or not body["validated"]:
         raise ValueError(f"Unverified {name} result")
     if name == "sample":
-        if body["finish"] != 2 or len(body["assignments"]) != 6:
+        sections = {a["course"]: a["section"] for a in body["assignments"] if a["section"]}
+        if (
+            body["finish"] != 2
+            or len(body["assignments"]) != 6
+            or sections != {"CS 3305": "MW 09:00"}
+        ):
             raise ValueError("Changed six-course result")
         return {"proof": body["status"], "finish": "Fall 2027", "version": body["fixture_version"]}
+    loads = {term: hours for term, hours in body["loads"].items() if hours}
     if (
         body["finish"] != "Summer 2029"
+        or body["finish_index"] != 7
+        or loads.keys() != FIRST_YEAR_CAPS.keys()
+        or any(not 0 < hours <= FIRST_YEAR_CAPS[term] for term, hours in loads.items())
         or body["audit"]["applied"] != 120
         or not body["audit"]["validated"]
         or not body["objectives"]
@@ -113,7 +134,10 @@ def verify(name: str, body: dict) -> dict:
     return {
         "proof": body["status"],
         "finish": body["finish"],
-        "hours": sum(body["loads"].values()),
+        "hours": sum(loads.values()),
+        "peak": max(loads.values()),
+        "capacity_before_finish": sum(list(FIRST_YEAR_CAPS.values())[:-1]),
+        "capacity_with_peak_16": sum(min(16, cap) for cap in FIRST_YEAR_CAPS.values()),
         "courses": len(body["assignments"]),
         "version": body["version"],
     }
