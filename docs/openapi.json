@@ -3701,6 +3701,58 @@
         ],
         "title": "Listing"
       },
+      "MathPlacement": {
+        "properties": {
+          "high_school_gpa": {
+            "type": "integer",
+            "maximum": 400.0,
+            "minimum": 0.0,
+            "title": "High School Gpa",
+            "description": "Hundredths of a GPA point"
+          },
+          "act": {
+            "type": "integer",
+            "maximum": 36.0,
+            "minimum": 1.0,
+            "title": "Act"
+          },
+          "sat": {
+            "type": "integer",
+            "maximum": 800.0,
+            "minimum": 200.0,
+            "title": "Sat"
+          },
+          "earlier_sat": {
+            "type": "integer",
+            "maximum": 800.0,
+            "minimum": 200.0,
+            "title": "Earlier Sat"
+          },
+          "aleks": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Aleks"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "high_school_gpa",
+          "act",
+          "sat",
+          "earlier_sat"
+        ],
+        "title": "MathPlacement",
+        "description": "Published thresholds for asking KSU about placement. No student scores are collected."
+      },
       "Meeting": {
         "properties": {
           "days": {
@@ -5049,6 +5101,16 @@
               }
             ],
             "title": "Listed Title"
+          },
+          "placement": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MathPlacement"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "semester_routes": {
             "anyOf": [

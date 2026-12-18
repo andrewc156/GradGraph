@@ -248,6 +248,16 @@ def report() -> str:
         ),
         "",
         (
+            "For [math placement](https://campus.kennesaw.edu/colleges-departments/csm/academics/mathematics/placement/index.php), "
+            "the [five courses in §6.10](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=104) "
+            "allow either the high school GPA plus a qualifying math test or an approved placement exam. "
+            "Check the exact thresholds in the dependency graph. The [ALEKS table](https://campus.kennesaw.edu/colleges-departments/csm/academics/mathematics/placement/interpret-results.php) "
+            "names four courses. For MATH 1501, the course entry lists MATH 1113 and §6.10 also allows placement. "
+            "Confirm this with eCore. Enter a documented Course permission limited to the course and approved term. "
+            "[Placement tests](../tests/test_placement.py) keep enrollment separate from a posted K award."
+        ),
+        "",
+        (
             "A [minimum-credit prerequisite decision](../tests/test_prerequisite_hours.py) "
             "needs every named source and the specified number of distinct credit hours. "
             "For a documented duplicate, only the retained code supplies hours. "

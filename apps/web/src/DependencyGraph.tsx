@@ -64,6 +64,64 @@ function edge(link: Dependency, index: number): Edge {
   };
 }
 
+function PlacementGuide({
+  course,
+  profile,
+  sources,
+}: {
+  course: string;
+  profile: Schema["MathPlacement"];
+  sources: Schema["Rulebook"]["sources"];
+}) {
+  return (
+    <details>
+      <summary>Math placement for {course}</summary>
+      <p>
+        Either route can clear the prerequisite after KSU confirms placement.
+      </p>
+      <ul>
+        <li>
+          High school GPA of at least{" "}
+          {(profile.high_school_gpa / 100).toFixed(2)} and either ACT Math{" "}
+          {profile.act}+ or SAT Math {profile.sat}+ ({profile.earlier_sat}+
+          before March 2016).
+        </li>
+        <li>
+          {profile.aleks ? (
+            <>
+              ALEKS {profile.aleks} or higher. Results are valid for six months.
+              Ask about retesting if you haven’t started college math.
+            </>
+          ) : (
+            <>
+              A qualifying placement exam. Confirm with eCore because the KSU
+              ALEKS table does not name {course}.
+            </>
+          )}
+        </li>
+      </ul>
+      <p>
+        In Record, use Course permission for the confirmed course and term.
+        Leave personal scores out of the evidence. Placement adds no credit.
+      </p>
+      <ul>
+        {["math.placement", "math.start", "math.results"].map((key) => {
+          const source = sources[key];
+          return (
+            source && (
+              <li key={key}>
+                <a href={source.url} target="_blank" rel="noreferrer">
+                  {source.locator}
+                </a>
+              </li>
+            )
+          );
+        })}
+      </ul>
+    </details>
+  );
+}
+
 export function DependencyGraph({
   inputs,
   plan,
@@ -181,6 +239,14 @@ export function DependencyGraph({
         ))}
         {!assigned.length && <small>No placement in this plan</small>}
         <div>{rules.get(selected) ?? "Registration rule unavailable."}</div>
+        {entry?.placement && (
+          <PlacementGuide
+            key={selected}
+            course={selected}
+            profile={entry.placement}
+            sources={book.sources}
+          />
+        )}
         {entry && entry.coverage !== "current" && (
           <small>
             Confirm this{" "}

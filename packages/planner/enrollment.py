@@ -129,6 +129,30 @@ class GpaMinimum(Model):
         return f"Minimum {kind} GPA of {self.hundredths / 100:.2f} before this term"
 
 
+class MathPlacement(Model):
+    """Published thresholds for asking KSU about placement. No student scores are collected."""
+
+    high_school_gpa: int = Field(ge=0, le=400, strict=True, description="Hundredths of a GPA point")
+    act: int = Field(ge=1, le=36, strict=True)
+    sat: int = Field(ge=200, le=800, strict=True)
+    earlier_sat: int = Field(ge=200, le=800, strict=True)
+    aleks: int | None = Field(default=None, ge=1, le=100, strict=True)
+
+    def describe(self) -> str:
+        exam = (
+            f"KSU lists ALEKS {self.aleks} or higher. Check the six-month validity period with KSU."
+            if self.aleks
+            else "Confirm exam placement directly with eCore. The KSU ALEKS table does not name MATH 1501."
+        )
+        return (
+            f"Under §6.10, placement can replace the prerequisite. One route requires a high school "
+            f"GPA of at least {self.high_school_gpa / 100:.2f} and either ACT Math {self.act}+ or SAT Math "
+            f"{self.sat}+ ({self.earlier_sat}+ before March 2016). The other uses a placement exam. "
+            f"{exam} Record only a confirmed decision as Course permission for the applicable term. "
+            "Placement adds no credit."
+        )
+
+
 class SemesterRoutes(Model):
     """C-or-better alternatives unique to one publication. Never an enrollment waiver."""
 
@@ -154,6 +178,7 @@ class SemesterRoutes(Model):
 
 
 class Registration(Course):
+    placement: MathPlacement | None = Field(default=None, exclude_if=lambda v: v is None)
     semester_routes: SemesterRoutes | None = Field(default=None, exclude_if=lambda v: v is None)
     id: Identifier
     rule: Predicate
@@ -639,6 +664,8 @@ def enrollment_check(
     proof = check(entry.rule)
     if proof.unmet:
         notes.extend(dict.fromkeys(shortfalls))
+    if entry.placement and not proof.matches:
+        notes.append(entry.placement.describe())
     if entry.permission and not any(p.operator == "permission" for p in entry.rule.leaves()):
         if number := clearance("permission"):
             proof.clearances.append(number)

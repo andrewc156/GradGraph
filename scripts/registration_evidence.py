@@ -11,6 +11,7 @@ from subprocess import SubprocessError
 from packages.planner.catalog import CURRENT, Source
 from packages.planner.enrollment import Predicate, Rulebook, rulebook
 from scripts.course_evidence import HEADER, descriptions, pages_of, read_pdf
+from scripts.placement_evidence import check_catalog
 
 # Each route is a conjunction. Any one complete route is sufficient.
 type Routes = frozenset[frozenset[str]]
@@ -204,7 +205,10 @@ def compare(text: str, source: Source, book: Rulebook) -> tuple[int, int]:
     directory = descriptions(text, set(entries), source)
     if missing := entries.keys() - directory.keys():
         raise ValueError(f"Missing course entries {sorted(missing)}")
-    raw = "\n".join(pages_of(text, source))
+    pages = pages_of(text, source)
+    if any(entry.placement for entry in entries.values()) or "MATH 1501" in entries:
+        check_catalog(pages, book)
+    raw = "\n".join(pages)
     route_count = 0
     for match in HEADER.finditer(raw):
         code = match[1] + " " + match[2]
@@ -233,6 +237,12 @@ def compare(text: str, source: Source, book: Rulebook) -> tuple[int, int]:
             rule.gpa is None or rule.gpa.hundredths != 300 or rule.gpa.basis != "department"
         ):
             raise ValueError("CS 4493 GPA differs from the course entry")
+        # §6.10 explicitly includes eCore Calculus I. Its course description
+        # names only Precalculus. Keep the two independent sources testable.
+        if code == "MATH 1501":
+            if routes != one("prior/C/MATH 1113"):
+                raise ValueError("Review the course-level requirement for MATH 1501")
+            routes |= one("permission")
         if routes != modeled(rule.rule):
             raise ValueError(f"{code} prerequisite routes differ")
         route_count += len(routes)

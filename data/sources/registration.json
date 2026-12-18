@@ -3640,6 +3640,45 @@
       "review_state": "checked",
       "format": "HTML",
       "finding": "Registering twice under one subject and number can trigger a duplicate course error. Contact the department for a repeat override for separate special topics."
+    },
+    "math.placement": {
+      "source_id": "math.placement",
+      "url": "https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download",
+      "edition": "2026-2027",
+      "locator": "Mathematics placement §6.10 / PDF p. 104",
+      "retrieved_at": "2026-12-18T00:32:11.451936+00:00",
+      "content_hash": "8084ee9a45365513ee7b7eb0612e33118e0acd4a6f04d20a9c16c97bc82ad6ba",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "PDF",
+      "finding": "KSU permits placement in five math courses through the high school GPA and test combination or a placement exam. For MATH 1501, also check the eCore restrictions."
+    },
+    "math.start": {
+      "source_id": "math.start",
+      "url": "https://campus.kennesaw.edu/colleges-departments/csm/academics/mathematics/placement/index.php",
+      "edition": "2026-2027",
+      "locator": "KSU Mathematics / Initial placement and ALEKS validity",
+      "retrieved_at": "2026-12-18T10:41:53.337223+00:00",
+      "content_hash": "9c520893af1236f9f6d6fa84d7de4f4638c9606567936bad7b5089de8107889f",
+      "effective_from": "Not stated",
+      "effective_until": "Not stated",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Check the high school GPA and test combination. ALEKS results are valid for six months. Confirm the need to retest if no college math course followed."
+    },
+    "math.results": {
+      "source_id": "math.results",
+      "url": "https://campus.kennesaw.edu/colleges-departments/csm/academics/mathematics/placement/interpret-results.php",
+      "edition": "2026-2027",
+      "locator": "KSU Mathematics / Interpret ALEKS results",
+      "retrieved_at": "2026-12-18T10:41:54.612094+00:00",
+      "content_hash": "1fd81b732723258c8af2f978f42a70d02edc6b47992fdd196dc8ed980279360f",
+      "effective_from": "Not stated",
+      "effective_until": "Not stated",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The college lists scores of 61 or higher for MATH 1113 and 1160, and 76 or higher for MATH 1179 and 1190. Confirm placement before registration."
     }
   },
   "courses": {
@@ -20599,7 +20638,19 @@
       },
       "coverage": "current",
       "source_id": "catalog26",
-      "locator": "MATH 1113 / PDF p. 1259"
+      "locator": "MATH 1113 / PDF p. 1259",
+      "placement": {
+        "high_school_gpa": 280,
+        "act": 23,
+        "sat": 570,
+        "earlier_sat": 540,
+        "aleks": 61
+      },
+      "supplemental": [
+        "math.placement",
+        "math.start",
+        "math.results"
+      ]
     },
     "MATH 1160": {
       "code": "MATH 1160",
@@ -20626,7 +20677,19 @@
       "coverage": "current",
       "source_id": "catalog26",
       "locator": "MATH 1160 / PDF p. 1260",
-      "note": "The course entry advises against this selection for College of Science and Mathematics and engineering majors."
+      "note": "The course entry advises against this selection for College of Science and Mathematics and engineering majors.",
+      "placement": {
+        "high_school_gpa": 320,
+        "act": 26,
+        "sat": 620,
+        "earlier_sat": 600,
+        "aleks": 61
+      },
+      "supplemental": [
+        "math.placement",
+        "math.start",
+        "math.results"
+      ]
     },
     "MATH 1179": {
       "code": "MATH 1179",
@@ -20649,7 +20712,19 @@
       "coverage": "current",
       "source_id": "catalog26",
       "locator": "MATH 1179 / PDF p. 1261",
-      "note": "No duplicate credit with MATH 1190. This entry advises against MATH 1179 for CS. The BSCS page includes it in the Applied Math guidance. Ask about the bridge to Calculus II."
+      "note": "No duplicate credit with MATH 1190. This entry advises against MATH 1179 for CS. The BSCS page includes it in the Applied Math guidance. Ask about the bridge to Calculus II.",
+      "placement": {
+        "high_school_gpa": 320,
+        "act": 26,
+        "sat": 620,
+        "earlier_sat": 600,
+        "aleks": 76
+      },
+      "supplemental": [
+        "math.placement",
+        "math.start",
+        "math.results"
+      ]
     },
     "MATH 1189": {
       "code": "MATH 1189",
@@ -20685,7 +20760,19 @@
       "coverage": "current",
       "source_id": "catalog26",
       "locator": "MATH 1190 / PDF p. 1261",
-      "note": "Do not count credit for both MATH 1179 and MATH 1190."
+      "note": "Do not count credit for both MATH 1179 and MATH 1190.",
+      "placement": {
+        "high_school_gpa": 320,
+        "act": 26,
+        "sat": 620,
+        "earlier_sat": 600,
+        "aleks": 76
+      },
+      "supplemental": [
+        "math.placement",
+        "math.start",
+        "math.results"
+      ]
     },
     "MATH 1401": {
       "code": "MATH 1401",
@@ -20710,16 +20797,35 @@
       "title": "Calculus I",
       "credits": 4,
       "rule": {
-        "operator": "prior",
-        "course": "MATH 1113"
+        "operator": "any_of",
+        "children": [
+          {
+            "operator": "prior",
+            "course": "MATH 1113"
+          },
+          {
+            "operator": "permission",
+            "note": "Document KSU confirmation of the placement route for eCore MATH 1501 under §6.10."
+          }
+        ]
       },
       "coverage": "current",
       "source_id": "catalog26",
       "locator": "MATH 1501 / PDF p. 1262",
-      "note": "New eCore students must complete the one-time introduction quiz before registration. Check the separate eCore calendar.",
+      "note": "The course entry lists MATH 1113. Policy §6.10 also names eCore MATH 1501 for placement. New eCore students must complete the one-time introduction quiz before registration. Check the separate eCore calendar.",
       "supplemental": [
-        "ecore.orientation"
-      ]
+        "ecore.orientation",
+        "math.placement",
+        "math.start",
+        "math.results"
+      ],
+      "placement": {
+        "high_school_gpa": 320,
+        "act": 26,
+        "sat": 620,
+        "earlier_sat": 600,
+        "aleks": null
+      }
     },
     "MATH 2202": {
       "code": "MATH 2202",
@@ -26331,5 +26437,5 @@
       "locator": "WRIT 4130 / PDF p. 1577"
     }
   },
-  "version": "5d676775b97e07fc"
+  "version": "f73aac1513234d54"
 }

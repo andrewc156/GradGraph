@@ -170,3 +170,44 @@ test("Fewer trips preserves coverage and separates unknown hours from campus day
   await page.getByRole("button", { name: "Week", exact: true }).click();
   await expect(page.getByLabel("CRN for CS 3305")).toHaveValue("SYN-01");
 });
+
+test("published placement combines GPA with one score and separates eCore", async ({
+  page,
+}) => {
+  await page.getByRole("button", { name: "Details for CS 3305" }).click();
+  await page.getByRole("button", { name: "View dependency graph" }).click();
+  const picker = page.getByLabel("Course to inspect");
+  for (const [code, route, exam] of [
+    [
+      "MATH 1113",
+      "2.80 and either ACT Math 23+ or SAT Math 570+",
+      "ALEKS 61 or higher",
+    ],
+    [
+      "MATH 1190",
+      "3.20 and either ACT Math 26+ or SAT Math 620+",
+      "ALEKS 76 or higher",
+    ],
+    [
+      "MATH 1501",
+      "3.20 and either ACT Math 26+ or SAT Math 620+",
+      "Confirm with eCore",
+    ],
+  ]) {
+    await picker.selectOption(code);
+    const summary = page.getByText("Math placement for " + code, {
+      exact: true,
+    });
+    await summary.focus();
+    await page.keyboard.press("Enter");
+    const details = page.locator("details[open]").filter({ has: summary });
+    await expect(details).toContainText(route);
+    await expect(details).toContainText(exam);
+    await expect(details).toContainText("Placement adds no credit");
+    await expect(details.getByRole("link", { name: /§6.10/ })).toHaveAttribute(
+      "href",
+      /#page=104$/,
+    );
+    await expect(details.locator("input")).toHaveCount(0);
+  }
+});

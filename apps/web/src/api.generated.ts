@@ -1238,6 +1238,25 @@ export interface components {
             /** Hours */
             hours: number[];
         };
+        /**
+         * MathPlacement
+         * @description Published thresholds for asking KSU about placement. No student scores are collected.
+         */
+        MathPlacement: {
+            /**
+             * High School Gpa
+             * @description Hundredths of a GPA point
+             */
+            high_school_gpa: number;
+            /** Act */
+            act: number;
+            /** Sat */
+            sat: number;
+            /** Earlier Sat */
+            earlier_sat: number;
+            /** Aleks */
+            aleks?: number | null;
+        };
         /** Meeting */
         Meeting: {
             /** Days */
@@ -1724,6 +1743,7 @@ export interface components {
             detail_url?: string | null;
             /** Listed Title */
             listed_title?: string | null;
+            placement?: components["schemas"]["MathPlacement"] | null;
             semester_routes?: components["schemas"]["SemesterRoutes"] | null;
             /** Id */
             id: string;

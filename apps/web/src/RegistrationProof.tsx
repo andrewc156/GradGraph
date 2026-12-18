@@ -38,7 +38,9 @@ export function RegistrationProof({
           Approval {number} ·{" "}
           {record.approvals[number - 1]?.kind === "pairing"
             ? "Paired registration exception"
-            : "Department permission"}
+            : record.approvals[number - 1]?.kind === "repeat"
+              ? "Additional topic override"
+              : "Department permission"}
         </li>
       ))}
     </ul>
