@@ -23,10 +23,12 @@ function available() {
   }
 }
 
+export type ClearSession = (storage: "cleared" | "blocked") => void;
+
 type Props = {
   data: Saved;
   onLoad: (data: Saved, notices: string[]) => void;
-  clear: () => void;
+  clear: ClearSession;
   openOnly?: boolean;
 };
 export function PlanFiles({ data, onLoad, clear, openOnly = false }: Props) {
@@ -70,6 +72,7 @@ export function PlanFiles({ data, onLoad, clear, openOnly = false }: Props) {
     }
   }
   function review(text: string | null) {
+    operation.current?.abort();
     setStatus("");
     setCandidate(undefined);
     try {
@@ -83,10 +86,16 @@ export function PlanFiles({ data, onLoad, clear, openOnly = false }: Props) {
   async function importFile(file: File) {
     if (!file.name.toLowerCase().endsWith(".json") || file.size > maxBytes)
       return review(null);
+    const controller = new AbortController();
+    operation.current?.abort();
+    operation.current = controller;
+    setCandidate(undefined);
+    setStatus("Reading the selected plan…");
     try {
-      review(await file.text());
+      const text = await file.text();
+      if (!controller.signal.aborted) review(text);
     } catch {
-      review(null);
+      if (!controller.signal.aborted) review(null);
     }
   }
   async function load() {
@@ -203,6 +212,7 @@ export function PlanFiles({ data, onLoad, clear, openOnly = false }: Props) {
         <div className="notice">
           <p>
             <b>
+              {candidate.info.record.synthetic && "Synthetic record · "}
               {candidate.info.record.year} ·{" "}
               {candidate.info.record.attempts.length} attempts
             </b>{" "}
@@ -240,12 +250,11 @@ export function PlanFiles({ data, onLoad, clear, openOnly = false }: Props) {
               return;
             try {
               localStorage.removeItem(storageKey);
-              clear();
             } catch {
-              setStatus(
-                "Browser storage is blocked. Clear site data through your browser, then retry.",
-              );
+              clear("blocked");
+              return;
             }
+            clear("cleared");
           }}
         >
           <Trash2 size={16} />

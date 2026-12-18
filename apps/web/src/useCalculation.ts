@@ -10,12 +10,10 @@ export function useCalculation<T>(path: string, scope: unknown) {
     value?: T;
     message?: string;
   }>();
-  useEffect(
-    () => () => {
-      current.current?.abort();
-    },
-    [identity],
-  );
+  useEffect(() => {
+    setLast(undefined);
+    return () => current.current?.abort();
+  }, [identity]);
   function cancel() {
     current.current?.abort();
     setLast(undefined);

@@ -15,6 +15,7 @@ export const legislative = z.enum([
 ]);
 export const profileSchema = z
   .strictObject({
+    synthetic: z.boolean().default(false),
     year: z.string().regex(/^20\d\d-20\d\d$/),
     branch: branchSchema,
     as_of: termSchema,

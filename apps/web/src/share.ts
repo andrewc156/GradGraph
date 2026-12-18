@@ -36,12 +36,15 @@ export function termAssignments({ assignments = [], weeks = [] }: Schedule) {
   });
 }
 
-export function assignmentsCsv(plan: Schedule, synthetic = false) {
+export function assignmentsCsv(
+  plan: Schedule,
+  syntheticSections = false,
+  syntheticRecord = false,
+) {
   const rows = termAssignments(plan);
-  if (synthetic) {
-    for (const row of rows) {
-      if (row.crn) row.offering += " (synthetic)";
-    }
+  for (const row of rows) {
+    if (row.crn && syntheticSections) row.offering += " (synthetic)";
+    if (syntheticRecord) row.offering += " · Synthetic record";
   }
   return (
     "\uFEFF" +

@@ -352,6 +352,11 @@ export interface components {
             /** Legislative */
             legislative?: ("US history" | "Georgia history" | "US Constitution" | "Georgia Constitution")[];
             /**
+             * Synthetic
+             * @default false
+             */
+            synthetic: boolean;
+            /**
              * Year
              * @default 2026-2027
              */
@@ -374,6 +379,8 @@ export interface components {
         };
         /** AuditResult */
         AuditResult: {
+            /** Synthetic */
+            synthetic: boolean;
             /** Year */
             year: string;
             /** Branch */

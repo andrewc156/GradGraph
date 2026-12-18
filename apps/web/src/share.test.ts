@@ -74,6 +74,13 @@ function calendar(schedule: Schema["Week"], includeWork = false) {
 it("identifies demonstration data in both downloads", () => {
   const csv = assignmentsCsv({ assignments: [placement], weeks: [week] }, true);
   expect(csv).toContain("scheduled (synthetic)");
+  const record = assignmentsCsv(
+    { assignments: [{ ...placement, crn: null }] },
+    false,
+    true,
+  );
+  expect(record).toContain("Synthetic record");
+  expect(record).not.toContain("(synthetic)");
   const { events } = calendarEvents([week], settings.travel);
   expect(calendarIcs(events, true)).toContain("SUMMARY:Demo · CS 3305");
 });

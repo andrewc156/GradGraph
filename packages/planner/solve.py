@@ -190,6 +190,8 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
         "Registration and graduation use the 2026–27 policy snapshot. Confirm future changes.",
         "A scheduled section is a dated listing. Seats and registration are not guaranteed.",
     ]
+    if req.record.synthetic:
+        assumptions.insert(0, "Synthetic record for demonstration. All academic rules still apply.")
     pending = sorted(
         {a.term for a in existing.values() if a.status == "in_progress" and a.term not in terms},
         key=term_number,

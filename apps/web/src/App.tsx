@@ -145,6 +145,7 @@ export function App() {
     "baseline" | "move" | "personal" | "open" | null
   >(null);
   const [info, setInfo] = useState(false);
+  const [storageBlocked, setStorageBlocked] = useState(false);
   const personal = sample === "personal" || sample === "open";
   function home() {
     if (
@@ -182,11 +183,21 @@ export function App() {
         </div>
       </header>
       <div className="wrap">
+        {!sample && storageBlocked && (
+          <p className="notice" role="alert">
+            This session was cleared. Browser storage was blocked, so a saved
+            browser copy may remain. Clear site data for this address in your
+            browser settings to remove it.
+          </p>
+        )}
         {personal ? (
           <Suspense fallback={<main role="status">Opening planner…</main>}>
             <Workspace
               opening={sample === "open"}
-              clear={() => setSample(null)}
+              clear={(status) => {
+                setStorageBlocked(status === "blocked");
+                setSample(null);
+              }}
             />
           </Suspense>
         ) : sample ? (

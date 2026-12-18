@@ -903,6 +903,11 @@
             "maxItems": 4,
             "title": "Legislative"
           },
+          "synthetic": {
+            "type": "boolean",
+            "title": "Synthetic",
+            "default": false
+          },
           "year": {
             "type": "string",
             "title": "Year",
@@ -941,6 +946,10 @@
       },
       "AuditResult": {
         "properties": {
+          "synthetic": {
+            "type": "boolean",
+            "title": "Synthetic"
+          },
           "year": {
             "type": "string",
             "title": "Year"
@@ -998,6 +1007,7 @@
         "additionalProperties": false,
         "type": "object",
         "required": [
+          "synthetic",
           "year",
           "branch",
           "version",

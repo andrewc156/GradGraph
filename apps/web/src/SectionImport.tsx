@@ -1,9 +1,9 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FileUp, ListChecks } from "lucide-react";
 import { api } from "./client";
 import type { Snapshot } from "./planModel";
 
-export async function parseSections(
+async function parseSections(
   format: "csv" | "json",
   content: string,
   signal?: AbortSignal,
@@ -59,6 +59,7 @@ export function SectionImport({
   const [review, setReview] = useState<Snapshot>();
   const [message, setMessage] = useState("");
   const active = useRef<AbortController | null>(null);
+  useEffect(() => () => active.current?.abort(), []);
   async function read(file: File) {
     active.current?.abort();
     const task = new AbortController();

@@ -30,7 +30,7 @@ import { timelineSchema } from "./timeline";
 import { Approvals } from "./ApprovalEditor";
 import { WeekView } from "./WeekView";
 import { PlanDesk } from "./PlanDesk";
-import { parseSections } from "./SectionImport";
+import { useCalculation } from "./useCalculation";
 import { settingsSchema } from "./settings";
 import { usePlan } from "./usePlan";
 import type { Inputs, Snapshot } from "./planModel";
@@ -38,7 +38,7 @@ import demo from "../../../fixtures/degree.json";
 import { GpaView } from "./GpaView";
 import { postedRequest } from "./gpaModel";
 import { Advising } from "./Advising";
-import { PlanFiles } from "./PlanFiles";
+import { PlanFiles, type ClearSession } from "./PlanFiles";
 import type { Saved } from "./archive";
 import "./workspace.css";
 
@@ -80,7 +80,7 @@ export function Workspace({
   clear,
 }: {
   opening: boolean;
-  clear: () => void;
+  clear: ClearSession;
 }) {
   const [profile, set] = useState<Profile>(emptyProfile);
   const [timeline, setTimeline] = useState(() => timelineSchema.parse({}));
@@ -94,14 +94,17 @@ export function Workspace({
   const [experiments, setExperiments] = useState<Schema["Experiment"][]>([]);
   const [settings, setSettings] = useState(() => settingsSchema.parse({}));
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
-  const [exampleError, setExampleError] = useState("");
-  const [exampleLoading, setExampleLoading] = useState(false);
   const inputs: Inputs = {
     kind: "degree",
     record: profile,
     settings,
     snapshot,
   };
+  const example = useCalculation<Snapshot>(
+    "/sections/import",
+    tab === "record" && !profile.attempts.length ? { inputs, timeline } : null,
+  );
+  const exampleLoading = example.last?.state === "loading";
   const planning = tab === "plan" || tab === "week" || tab === "graph";
   const analysisKey = JSON.stringify(inputs);
   const decisions =
@@ -126,7 +129,7 @@ export function Workspace({
     inputs,
     planning || tab === "gpa" || tab === "export",
   );
-  function loadFile(data: Saved, messages: string[]) {
+  function loadFile(data: Saved, messages: string[], openPlan = !!data.result) {
     planner.load(
       data.result ? { inputs: data.inputs, result: data.result } : undefined,
       data.baseline,
@@ -137,7 +140,7 @@ export function Workspace({
     setTimeline(data.timeline);
     setExperiments(data.experiments);
     setInputs(data.inputs);
-    setTab(data.result ? "plan" : "record");
+    setTab(openPlan ? "plan" : "record");
   }
   const saved: Saved = {
     inputs,
@@ -155,27 +158,47 @@ export function Workspace({
     setSettings(input.settings);
     setSnapshot(input.snapshot);
   }
-  async function showExample() {
-    setExampleLoading(true);
-    try {
-      const data = await parseSections("json", JSON.stringify(demo.snapshot));
-      planner.load();
-      setInputs({
-        kind: "degree",
-        record: profileSchema.parse(demo.record),
-        settings: settingsSchema.parse(demo.settings),
-        snapshot: data,
-      });
-      setTab("plan");
-    } catch (error) {
-      setExampleError(
-        error instanceof Error
-          ? error.message
-          : "Cannot load the demonstration.",
-      );
-    } finally {
-      setExampleLoading(false);
-    }
+  async function showExample(schedule: boolean) {
+    const emptyTimeline = timelineSchema.parse({});
+    const defaults = {
+      kind: "degree",
+      record: emptyProfile,
+      settings: settingsSchema.parse({}),
+      snapshot: null,
+    };
+    if (
+      (JSON.stringify(inputs) !== JSON.stringify(defaults) ||
+        JSON.stringify(timeline) !== JSON.stringify(emptyTimeline) ||
+        planner.baseline ||
+        experiments.length) &&
+      !window.confirm(
+        "Replace the entries in this session with a synthetic record? Your saved browser copy will stay unchanged.",
+      )
+    )
+      return;
+    const sections = schedule
+      ? await example.calculate({
+          format: "json",
+          content: JSON.stringify(demo.snapshot),
+        })
+      : null;
+    if (sections === undefined) return;
+    loadFile(
+      {
+        inputs: {
+          kind: "degree",
+          record: schedule ? profileSchema.parse(demo.record) : exampleProfile,
+          settings: settingsSchema.parse(
+            schedule ? demo.settings : { start: "Fall 2030" },
+          ),
+          snapshot: sections,
+        },
+        timeline: emptyTimeline,
+        experiments: [],
+      },
+      [],
+      schedule,
+    );
   }
   const options = useApi<Schema["CatalogSummary"][]>("/catalogs");
   const degree = useApi<Schema["Edition"]>("/catalogs/" + profile.year);
@@ -236,15 +259,7 @@ export function Workspace({
               <button
                 className="line-btn"
                 disabled={exampleLoading}
-                onClick={() => {
-                  planner.load();
-                  setInputs({
-                    kind: "degree",
-                    record: exampleProfile,
-                    settings: settingsSchema.parse({ start: "Fall 2030" }),
-                    snapshot: null,
-                  });
-                }}
+                onClick={() => void showExample(false)}
               >
                 <Files size={16} />
                 Load 120-credit example
@@ -252,7 +267,7 @@ export function Workspace({
               <button
                 className="dark-btn"
                 disabled={exampleLoading}
-                onClick={showExample}
+                onClick={() => void showExample(true)}
               >
                 <CalendarRange size={16} />
                 Try a 93-credit record
@@ -261,7 +276,14 @@ export function Workspace({
           )}
         </div>
       </div>
-      {exampleError && <p role="alert">{exampleError}</p>}
+      {example.last?.message && <p role="alert">{example.last.message}</p>}
+      {exampleLoading && <p role="status">Loading example sections…</p>}
+      {profile.synthetic && (
+        <p className="notice">
+          Synthetic record for demonstration. Start a new plan to enter your own
+          courses.
+        </p>
+      )}
       {notices.length > 0 && (
         <div className="notice" role="status">
           {notices.map((n) => (
@@ -520,6 +542,7 @@ export function Workspace({
                     " Search covers the named degree courses for this catalog. You can still enter other codes and document their hours."}
                 </div>
                 <RecordEditor
+                  key={profile.synthetic ? "example" : "personal"}
                   attempts={profile.attempts}
                   onChange={(attempts) =>
                     update({

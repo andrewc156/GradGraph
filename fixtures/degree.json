@@ -1,6 +1,7 @@
 {
   "kind": "degree",
   "record": {
+    "synthetic": true,
     "year": "2026-2027",
     "branch": "general",
     "as_of": "Fall 2026",

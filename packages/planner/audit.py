@@ -16,6 +16,7 @@ from .records import POINTS, Model, term_number
 
 
 class AuditResult(Model):
+    synthetic: bool
     year: str
     branch: str
     version: str
@@ -296,6 +297,7 @@ def audit(req: AuditRequest) -> AuditResult:
             for a in progress.evidence:
                 major[a.attempt_id] += a.hours
     return AuditResult(
+        synthetic=req.synthetic,
         year=req.year,
         branch=req.branch,
         version=degree.version,

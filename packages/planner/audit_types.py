@@ -7,6 +7,7 @@ from .records import CourseCode, Identifier, Model, Record, Term
 
 
 class AuditRequest(Record):
+    synthetic: bool = Field(default=False, strict=True)
     year: str = CURRENT
     branch: Branch = "general"
     as_of: Term = "Spring 2027"

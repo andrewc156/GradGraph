@@ -99,3 +99,15 @@ def test_model_revision_is_independent_of_ortools_and_invalidates_older_scores(f
     assert not result["document"]["result"]
     assert result["document"]["inputs"] == data["inputs"]
     assert "different data or solver settings" in result["notices"][0]
+
+
+def test_synthetic_record_stays_identified_after_sections_removed_and_restored(file):
+    inputs = file.inputs.model_copy(update={"snapshot": None})
+    plan = solve_plan(inputs, repairs=False)
+    assert plan.validated
+    assert any("synthetic record" in line.lower() for line in plan.assumptions)
+    document = file.model_copy(update={"inputs": inputs, "result": plan})
+    loaded = restore(PlanFile.model_validate_json(document.model_dump_json()))
+    assert loaded.document.inputs.record.synthetic is True
+    assert loaded.document.baseline.inputs.record.synthetic is True
+    assert not loaded.notices

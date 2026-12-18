@@ -31,7 +31,7 @@ function download(name: string, type: string, text: string) {
 function Downloads({ inputs, plan }: Pick<Props, "inputs" | "plan">) {
   const [workPlan, setWorkPlan] = useState<Plan>();
   const includeWork = workPlan === plan;
-  const synthetic = inputs.snapshot?.synthetic;
+  const synthetic = inputs.snapshot?.synthetic || inputs.record.synthetic;
   const hasWork = plan.weeks?.some((w) => w.fixed.length || w.shifts.length);
   const { events, skipped } = useMemo(
     () => calendarEvents(plan.weeks ?? [], inputs.settings.travel, includeWork),
@@ -55,7 +55,11 @@ function Downloads({ inputs, plan }: Pick<Props, "inputs" | "plan">) {
             download(
               "gradgraph-terms.csv",
               "text/csv",
-              assignmentsCsv(plan, synthetic),
+              assignmentsCsv(
+                plan,
+                inputs.snapshot?.synthetic,
+                inputs.record.synthetic,
+              ),
             )
           }
         >
@@ -258,6 +262,9 @@ export function Advising({ inputs, plan, degree, decisions }: Props) {
           {branch === "general" ? "General electives" : branch.toUpperCase()} ·{" "}
           {degree.year} catalog · {plan.label}
         </p>
+        {inputs.record.synthetic && (
+          <strong className="delta">Synthetic record. </strong>
+        )}
         {inputs.snapshot?.synthetic && (
           <strong className="delta">
             Synthetic sections for demonstration only.

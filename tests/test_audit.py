@@ -98,6 +98,17 @@ def test_corruption_caught():
     assert check_audit(req, payload)
 
 
+def test_synthetic_flag_identifies_the_demo_without_skipping_audit():
+    demo = AuditRequest.model_validate_json(Path("fixtures/current.json").read_bytes())
+    assert audit(demo).synthetic
+    demo.attempts = [a for a in demo.attempts if a.course != "CS 4850"]
+    result = audit(demo)
+    own = audit(demo.model_copy(update={"synthetic": False}))
+    assert not result.posted.complete
+    assert result.posted == own.posted
+    assert not own.synthetic
+
+
 def test_current_identity():
     degree = catalog(CURRENT)
     assert degree.year == "2026-2027" and set(degree.pathways) == {"ai", "data", "cyber", "general"}
