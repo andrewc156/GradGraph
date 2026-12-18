@@ -2683,6 +2683,25 @@
         ],
         "title": "FlexibleWork"
       },
+      "GpaCreditReview": {
+        "properties": {
+          "university": {
+            "type": "string",
+            "title": "University"
+          },
+          "program": {
+            "type": "string",
+            "title": "Program"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "university",
+          "program"
+        ],
+        "title": "GpaCreditReview"
+      },
       "GpaLine": {
         "properties": {
           "attempt_id": {
@@ -3006,6 +3025,16 @@
             },
             "type": "array",
             "title": "Ambiguities"
+          },
+          "credit_review": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GpaCreditReview"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,

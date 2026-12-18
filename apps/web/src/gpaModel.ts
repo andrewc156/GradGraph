@@ -94,7 +94,13 @@ export function graduationGpa(snapshot: Schema["GpaSnapshot"]) {
   const university = status(snapshot[basis]);
   return {
     basis,
-    status: university,
-    conflict: university !== status(snapshot.cumulative),
+    status: snapshot.credit_review?.university
+      ? "Needs credit review"
+      : university,
+    conflict:
+      !snapshot.credit_review &&
+      university !== "No GPA" &&
+      status(snapshot.cumulative) !== "No GPA" &&
+      university !== status(snapshot.cumulative),
   };
 }

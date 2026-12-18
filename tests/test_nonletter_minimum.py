@@ -64,10 +64,12 @@ def test_default_nonletter_evidence_confirms_c_but_does_not_erase_a_historical_b
 @pytest.mark.parametrize("grade", ["K", "S", "P", "T", "EX"])
 def test_transfer_minimum_must_be_high_enough_for_the_registration_route(grade):
     math = transfer("MATH 2345", id="math")
-    prior = transfer("CPE 3000", grade=grade)
+    prior = transfer("CPE 3000", grade=grade, term="Fall 2026", credits=4)
     assert not enrollment_check("CS 3305", START, [math, prior], []).qualified
-    prior = transfer("CPE 3000", approved="B", grade=grade)
+    prior.approved = "B"
     assert enrollment_check("CS 3305", START, [math, prior], []).qualified
+    prior.credits = 3
+    assert not enrollment_check("CS 3305", START, [math, prior], []).qualified
 
 
 def test_explicit_b_survives_an_ordinary_c_repeat_without_creating_quality_points():

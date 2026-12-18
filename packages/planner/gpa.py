@@ -10,6 +10,7 @@ from pydantic import Field, model_validator
 
 from .catalog import CURRENT, YEARS, catalog, credit_conflicts
 from .credits import progression_approval
+from .directory import published_hours
 from .records import (
     NON_INSTRUCTION,
     POINTS,
@@ -67,6 +68,11 @@ class GpaLine(Model):
     reason: str
 
 
+class GpaCreditReview(Model):
+    university: str
+    program: str
+
+
 class GpaSnapshot(Model):
     institutional: GpaTotals
     cumulative: GpaTotals
@@ -75,6 +81,47 @@ class GpaSnapshot(Model):
     qualifying_hours: int
     ledger: list[GpaLine]
     ambiguities: list[str]
+    credit_review: GpaCreditReview | None = Field(default=None, exclude_if=lambda v: v is None)
+
+
+def unconfirmed_grades(attempts: Sequence[Attempt]) -> set[str]:
+    """GPA uses posted KSU values, independent of the student's degree requirements."""
+    pending = set()
+    for row in attempts:
+        if row.resident:
+            hours = published_hours(row)
+            confirmed = (
+                row.credits in hours if hours is not None else row.credit_confirmed and row.evidence
+            )
+            if not confirmed:
+                pending.add(row.id)
+    return pending
+
+
+def credit_review(snapshot: GpaSnapshot, pending: set[str]) -> GpaCreditReview | None:
+    """Report exactly which computations rely on credit values that still need evidence."""
+    unknown = [line for line in snapshot.ledger if line.attempt_id in pending]
+    qualifying = snapshot.qualifying_hours
+    supported = qualifying - sum(line.qualifying_hours for line in unknown)
+    cumulative = sum(line.credits for line in unknown if line.cumulative)
+    institutional = sum(line.credits for line in unknown if line.institutional)
+
+    def warning(hours: int, kind: str) -> str:
+        if not hours:
+            return ""
+        unit = "hour" if hours == 1 else "hours"
+        return f"Confirm the credit values for {hours} reported {kind} GPA {unit} in Record."
+
+    program = warning(cumulative, "cumulative")
+    university = warning(institutional, "institutional") if qualifying >= 30 else program
+    if supported < 30 <= qualifying:
+        university = (
+            f"Only {supported} of {qualifying} qualifying KSU hours have confirmed values. "
+            "Check the 30-hour threshold before using the institutional GPA."
+        )
+    if not (university or program):
+        return None
+    return GpaCreditReview(university=university, program=program)
 
 
 class TargetPoints(Model):
@@ -381,7 +428,14 @@ def compute_gpa(request: GpaRequest) -> GpaResult:
         for row in request.attempts
         if request.as_of is None or term_number(row.term) <= term_number(request.as_of)
     ]
-    result = GpaResult(posted=posted_gpa(rows, approvals=request.approvals), target=request.target)
+    pending = unconfirmed_grades(rows + request.projected)
+
+    def snapshot(attempts: list[Attempt]) -> GpaSnapshot:
+        result = posted_gpa(attempts, approvals=request.approvals)
+        result.credit_review = credit_review(result, pending)
+        return result
+
+    result = GpaResult(posted=snapshot(rows), target=request.target)
     if not request.projected:
         if request.target is not None:
             result.notes.append("Select remaining graded courses to estimate the average needed.")
@@ -411,8 +465,8 @@ def compute_gpa(request: GpaRequest) -> GpaResult:
         if row.resident and (grade is None or grade in POINTS):
             assumed = row.model_copy(update={"status": "completed", "grade": "A"})
         all_a.append(assumed)
-    result.projected = posted_gpa(rows + scenario, approvals=request.approvals)
-    result.all_a = posted_gpa(rows + all_a, approvals=request.approvals)
+    result.projected = snapshot(rows + scenario)
+    result.all_a = snapshot(rows + all_a)
     if result.recheck_attempt_ids:
         result.notes.append("Recheck degree credit and prerequisites for the listed grades.")
     if request.target is not None:

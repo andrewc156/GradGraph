@@ -230,3 +230,60 @@ def test_record_and_audit_cite_the_credit_value_from_the_actual_instruction_year
     assert references["new"].edition == CURRENT and references["new"].url.endswith("#page=778")
     assert references["prefix"].url.endswith("catoid=79&coid=128041")
     assert "other" not in references
+
+
+def test_only_confirmed_hours_can_clear_the_institutional_gpa_switch():
+    record = passing_record(CURRENT)
+    local = [a for a in record.attempts if a.credits == 3][:9]
+    record.attempts = [*local, extra("XTRA 3000", 3)]
+    result = {item.id: item for item in audit(record).checks}
+    assert result["university_gpa"].state == "review"
+    assert "27" in result["university_gpa"].detail
+    assert "30" in result["university_gpa"].detail
+    assert "institutional" in result["university_gpa"].detail
+    assert result["program_gpa"].state == "review"
+    assert "gpa_conflict" not in result
+    record.attempts[-1].credit_confirmed = True
+    record.attempts[-1].evidence = "Synthetic transcript"
+    confirmed = {item.id: item for item in audit(record).checks}
+    assert confirmed["university_gpa"].state == confirmed["program_gpa"].state == "met"
+
+
+def test_bad_hours_cannot_clear_reported_english_or_legislative_work():
+    record = passing_record(CURRENT)
+    record.legislative = []
+    for row in record.attempts:
+        if row.course in {"ENGL 1101", "HIST 2111", "HIST 2112", "POLS 1101"}:
+            row.credits = 11
+    tentative = {item.id: item for item in audit(record).checks}
+    assert tentative["engl_1101"].state == "review"
+    assert tentative["engl_1102"].state == "met"
+    assert tentative["legislative_us_history"].state == "review"
+    assert tentative["legislative_georgia_constitution"].state == "review"
+    record.legislative = ["Georgia Constitution"]
+    answered = {item.id: item for item in audit(record).checks}
+    assert answered["legislative_georgia_constitution"].state == "met"
+
+
+def test_projected_gpa_rechecks_which_attempts_can_move_the_threshold():
+    from packages.planner.gpa import GpaRequest, compute_gpa
+
+    record = passing_record(CURRENT)
+    local = [a for a in record.attempts if a.credits == 3][:9]
+    row = extra("XTRA 3000", 3, "Fall 2030")
+    row.status = "planned"
+    row.grade = "S"
+    result = compute_gpa(GpaRequest(attempts=local, projected=[row]))
+    assert result.posted.credit_review is None
+    assert result.projected.institutional == result.posted.institutional
+    assert result.projected.qualifying_hours == 30
+    assert "27" in result.projected.credit_review.university
+    assert not result.projected.credit_review.program
+    assert result.all_a.credit_review == result.projected.credit_review
+    row.grade = "F"
+    gpa = compute_gpa(GpaRequest(attempts=local, projected=[row]))
+    assert gpa.projected.cumulative.hours == 30 and gpa.projected.qualifying_hours == 27
+    assert gpa.projected.credit_review.program
+    assert "27" in gpa.all_a.credit_review.university
+    row.origin, row.accepted = "transfer", True
+    assert compute_gpa(GpaRequest(attempts=local, projected=[row])).projected.credit_review is None

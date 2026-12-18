@@ -76,6 +76,10 @@ def test_unusable_edition_is_listed_without_an_audit_or_server_error(archive, ki
         "credits": 3,
         "grade": "C",
     }
+    posted = client.post("/gpa", json={**record, "attempts": [attempt]})
+    assert posted.status_code == 200
+    assert posted.json()["posted"]["institutional"]["quality_points"] == 6
+    assert not posted.json()["posted"].get("credit_review")
     for route, payload in [
         ("/audit", record),
         ("/plans", {"record": record}),

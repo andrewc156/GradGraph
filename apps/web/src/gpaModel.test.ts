@@ -197,6 +197,22 @@ describe("university graduation GPA", () => {
     earned_hours: 35,
     qualifying_hours: 29,
   };
+  it("holds the university result when credit could change which GPA applies", () => {
+    expect(
+      graduationGpa({
+        ...snapshot,
+        qualifying_hours: 30,
+        credit_review: {
+          university: "Confirm the reported hours.",
+          program: "",
+        },
+      }),
+    ).toEqual({
+      basis: "institutional",
+      status: "Needs credit review",
+      conflict: false,
+    });
+  });
   it("switches at 30 qualifying hours and flags different outcomes", () => {
     expect(graduationGpa(snapshot)).toEqual({
       basis: "cumulative",

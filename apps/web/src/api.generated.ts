@@ -930,6 +930,13 @@ export interface components {
              */
             grid: 15 | 20 | 30 | 60;
         };
+        /** GpaCreditReview */
+        GpaCreditReview: {
+            /** University */
+            university: string;
+            /** Program */
+            program: string;
+        };
         /** GpaLine */
         GpaLine: {
             /** Attempt Id */
@@ -1020,6 +1027,7 @@ export interface components {
             ledger: components["schemas"]["GpaLine"][];
             /** Ambiguities */
             ambiguities: string[];
+            credit_review?: components["schemas"]["GpaCreditReview"] | null;
         };
         /** GpaTotals */
         GpaTotals: {

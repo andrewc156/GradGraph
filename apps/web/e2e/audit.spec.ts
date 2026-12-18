@@ -454,3 +454,58 @@ test("an archived free elective links to its own term's hours on both the record
   await expect(citation).toHaveAttribute("href", /#page=833$/);
   await expect(page.getByLabel("Catalog on record")).toHaveValue("2026-2027");
 });
+
+test("an unsupported credit value keeps the GPA switch provisional", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New plan" }).click();
+  await page.getByRole("button", { name: "Paste or import CSV" }).click();
+  const courses = [
+    "ENGL 1101",
+    "ENGL 1102",
+    "MATH 1113",
+    "CS 3305",
+    "CS 3502",
+    "CS 3503",
+    "CS 4504",
+    "POLS 1101",
+    "HIST 2111",
+    "XTRA 3000",
+  ];
+  await page
+    .locator("textarea")
+    .fill(
+      [
+        "course,term,credits,grade,origin,status,topic",
+        ...courses.map((code) => code + ",Fall 2026,3,B,KSU,completed,"),
+      ].join("\n"),
+    );
+  await page.getByRole("button", { name: "Review courses" }).click();
+  await page.getByRole("button", { name: /10\. XTRA 3000/ }).click();
+  await page.getByLabel("Keep XTRA 3000 as an unmatched course").check();
+  await page.getByRole("button", { name: "Apply import" }).click();
+  await page.getByRole("button", { name: "GPA", exact: true }).click();
+  const card = page.locator('.gpa-card[data-scenario="Posted"]');
+  await expect(card).toContainText("Only 27 of 30 qualifying KSU hours");
+  await expect(card).toContainText("Needs credit review");
+  await expect(card).toContainText("3.00");
+  await expect(card).not.toContainText("Meets 2.00");
+  await page.getByRole("button", { name: "Record", exact: true }).click();
+  const entry = page
+    .locator(".record-list details")
+    .filter({ hasText: "XTRA 3000" })
+    .last();
+  await entry.locator("summary").first().click();
+  await entry.getByRole("button", { name: "Edit", exact: true }).click();
+  const editor = page.locator(".record-compose");
+  await editor.locator("summary").click();
+  await editor.getByLabel(/KSU confirmed the course code/).check();
+  await editor
+    .getByLabel("Evidence", { exact: true })
+    .fill("Synthetic verification");
+  await page.getByRole("button", { name: "Save changes" }).click();
+  await page.getByRole("button", { name: "GPA", exact: true }).click();
+  await expect(card).toContainText("Meets 2.00 · institutional");
+  await expect(card).not.toContainText("Needs credit review");
+});

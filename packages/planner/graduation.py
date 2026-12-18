@@ -6,7 +6,15 @@ from typing import Literal, get_args
 from .audit_types import AuditRequest, Progress
 from .catalog import catalog
 from .credits import unsupported_hours
-from .gpa import GRADING, PENDING, GpaTotals, duplicate_questions, posted_gpa
+from .gpa import (
+    GRADING,
+    PENDING,
+    GpaTotals,
+    credit_review,
+    duplicate_questions,
+    posted_gpa,
+    unconfirmed_grades,
+)
 from .records import (
     NON_INSTRUCTION,
     POINTS,
@@ -57,23 +65,38 @@ def _hours(id: str, title: str, actual: int, required: int, pending: int = 0) ->
     )
 
 
-def _minimum_gpa(id: str, title: str, totals: GpaTotals, detail: str, source: str) -> Check:
+def _minimum_gpa(
+    id: str, title: str, totals: GpaTotals, detail: str, source: str, warning: str
+) -> Check:
     if not totals.hours:
         return _check(id, title, "review", f"{detail} No GPA hours available.", source)
     state = "met" if totals.quality_points >= 2 * totals.hours else "unmet"
-    return _check(id, title, state, f"{detail} GPA {totals.display}. Minimum 2.00.", source)
+    detail += f" GPA {totals.display}. Minimum 2.00."
+    if warning:
+        state = "review"
+        detail += " " + warning
+    return _check(id, title, state, detail, source)
 
 
-def _legislative(item: Legislative, record: Record, completed: list[Attempt]) -> Check:
+def _legislative(
+    item: Legislative, record: Record, completed: list[Attempt], uncertain: set[str]
+) -> Check:
     courses = {"HIST 2111", "HIST 2112"} if item.endswith("history") else {"POLS 1101"}
     matches = [row for row in completed if row.course in courses]
     passed = next(
-        (row for row in matches if row.resident and row.grade in {"A", "B", "C", "D"}), None
+        (
+            row
+            for row in matches
+            if row.id not in uncertain and row.resident and row.grade in {"A", "B", "C", "D"}
+        ),
+        None,
     )
     if item in record.legislative:
         state, detail = "met", "Reported satisfied. An exemption exam adds no course hours."
     elif passed:
         state, detail = "met", f"{passed.course} at KSU with {passed.grade}."
+    elif any(row.id in uncertain and row.earned for row in matches):
+        state, detail = "review", f"Confirm the course hours and {item} credit in Degree Works."
     elif any(row.earned or (not row.resident and row.accepted is None) for row in matches):
         state, detail = (
             "review",
@@ -174,12 +197,12 @@ def graduation_checks(
         for line in major
         if line.attempt_id in upper
     )
-    pending = (
-        unsupported_hours(completed, catalog(record.year), progress)
+    unsupported = (
+        set(unsupported_hours(completed, catalog(record.year), progress))
         if isinstance(record, AuditRequest) and progress is not None
-        else {}
+        else set()
     )
-    uncertain = [line for line in earned if line.attempt_id in pending]
+    uncertain = [line for line in earned if line.attempt_id in unsupported]
     checks = [
         _hours(
             "earned_hours",
@@ -207,13 +230,15 @@ def graduation_checks(
 
     branch = "institutional" if snapshot.qualifying_hours >= 30 else "cumulative"
     university = snapshot.institutional if branch == "institutional" else snapshot.cumulative
+    warning = credit_review(snapshot, unconfirmed_grades(completed))
     general = _minimum_gpa(
         "university_gpa",
         "University graduation GPA",
         university,
         f"{snapshot.qualifying_hours} non-excluded earned KSU hours. "
-        f"Use {branch} GPA under the 30-hour rule.",
+        f"Reported hours select {branch} GPA under the 30-hour rule.",
         GRADUATION,
+        warning.university if warning else "",
     )
     program = _minimum_gpa(
         "program_gpa",
@@ -221,11 +246,12 @@ def graduation_checks(
         snapshot.cumulative,
         "University electives require D or better and the BSCS cumulative minimum.",
         program_source or GRADUATION,
+        warning.program if warning else "",
     )
     checks.append(general)
     if program_source:
         checks.append(program)
-    if program_source and general.state != program.state:
+    if program_source and {general.state, program.state} == {"met", "unmet"}:
         checks.append(
             _check(
                 "gpa_conflict",
@@ -244,9 +270,13 @@ def graduation_checks(
 
     for course in ("ENGL 1101", "ENGL 1102"):
         matches = [row for row in completed if row.course == course]
-        passed = any(row.earned and row.grade in {"A", "B", "C"} for row in matches)
+        passed = any(
+            row.id not in unsupported and row.earned and row.grade in {"A", "B", "C"}
+            for row in matches
+        )
         unclear = any(
-            (row.earned and row.grade not in POINTS) or (not row.resident and row.accepted is None)
+            (row.earned and (row.grade not in POINTS or row.id in unsupported))
+            or (not row.resident and row.accepted is None)
             for row in matches
         )
         checks.append(
@@ -254,7 +284,7 @@ def graduation_checks(
                 course.lower().replace(" ", "_"),
                 course,
                 "met" if passed else "review" if unclear else "unmet",
-                "Requires C or higher. Confirm any equivalent with KSU.",
+                "Requires C or higher. Confirm the posted hours and any equivalent with KSU.",
             )
         )
     low = [line.course for line in major if line.grade == "D"]
@@ -289,7 +319,9 @@ def graduation_checks(
         )
     )
 
-    checks.extend(_legislative(item, record, completed) for item in get_args(Legislative))
+    checks.extend(
+        _legislative(item, record, completed, unsupported) for item in get_args(Legislative)
+    )
     pending = []
     for row in record.attempts:
         if (

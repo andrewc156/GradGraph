@@ -17,7 +17,7 @@ def row(code, grade="B", term="Spring 2026", id=None, **kwargs):
     return Attempt(
         id=id or code.replace(" ", ""),
         course=code,
-        credits=1 if code.endswith("L") else 3,
+        credits=kwargs.pop("credits", 1 if code.endswith("L") else 3),
         grade=grade,
         term=term,
         **kwargs,
@@ -67,7 +67,7 @@ def test_a_substitute_retains_the_original_grade_timing_and_decision_number():
 
 
 def test_alternative_branch_records_only_the_qualifying_minimum():
-    rows = [row("CPE 3000"), row("CSE 1322"), row("MATH 2345")]
+    rows = [row("CPE 3000", term="Fall 2026", credits=4), row("CSE 1322"), row("MATH 2345")]
     res = enrollment_check("CS 3305", "Spring 2027", rows, [])
     assert res.qualified
     assert {(m.course, m.minimum_grade) for m in res.matches} == {

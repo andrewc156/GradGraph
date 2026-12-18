@@ -180,6 +180,15 @@ function Overview({
           both.
         </span>
       )}
+      {snapshot.credit_review?.university && (
+        <small className="notice">{snapshot.credit_review.university}</small>
+      )}
+      {program &&
+        snapshot.credit_review?.program &&
+        snapshot.credit_review.program !==
+          snapshot.credit_review.university && (
+          <small className="notice">{snapshot.credit_review.program}</small>
+        )}
       {snapshot.ambiguities.map((message, i) => (
         <small key={i}>{message}</small>
       ))}

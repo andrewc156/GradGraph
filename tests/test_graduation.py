@@ -64,18 +64,24 @@ def test_repeat_exam_and_future_cannot_inflate_residence():
 
 
 def test_nonexcluded_earned_hours_switch_gpa_branch_at_thirty():
-    rows = [attempt(f"CS {3000 + i}") for i in range(9)]
+    rows = [
+        attempt(code, term="Fall 2024") for code in ["CS 3305", "CS 3503", "CS 3410", "SWE 3313"]
+    ]
     rows += [
-        attempt("CS 3000", "F", term="Spring 2025", id="first"),
-        attempt("CS 3555", "C", renewal=True, evidence="Renewal on file"),
-        attempt("CS 3556", "S", 2),
+        attempt(code, term="Spring 2025") for code in ["CS 3502", "CS 4308", "CS 4504", "CS 4412"]
+    ]
+    rows += [
+        attempt("CS 4850", term="Summer 2025"),
+        attempt("CS 3305", "F", term="Spring 2024", id="first"),
+        attempt("HIST 2111", "C", term="Fall 2024", renewal=True, evidence="Renewal on file"),
+        attempt("ARCH 1000", "S", 2, "Spring 2025"),
     ]
     result = checks(rows)
     assert result["university_gpa"].state == "unmet"
     assert "29 non-excluded" in result["university_gpa"].detail
     assert "cumulative GPA" in result["university_gpa"].detail
     assert result["gpa_review"].state == "review"
-    result = checks(rows + [attempt("CS 3557", "S", 1)])
+    result = checks(rows + [attempt("MATH 1189", "S", 1, "Summer 2025")])
     assert "30 non-excluded" in result["university_gpa"].detail
     assert "institutional GPA" in result["university_gpa"].detail
     assert result["university_gpa"].state == "met"
