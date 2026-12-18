@@ -157,6 +157,82 @@ describe("course dependencies", () => {
     expect(graph.links.find((l) => l.source === "CSE 1322")?.used).toBe(false);
   });
 
+  it("keeps the decision, grade and timing of a substitute even if its code is another route", () => {
+    const { links } = buildGraph({
+      ...scenario,
+      enrollments: [
+        {
+          course: selected,
+          term: terms[0],
+          used: ["CSE 1322"],
+          matches: [
+            {
+              course: "CSE 1322",
+              required: "MTRE 2710",
+              attempt_id: "second",
+              grade: "A",
+              term: "Fall 2026",
+              timing: "prior",
+              minimum_grade: "B",
+              approval: 3,
+            },
+          ],
+        },
+      ],
+    });
+    expect(links.filter((l) => l.used)).toEqual([
+      {
+        source: "CSE 1322",
+        target: selected,
+        timing: "prior",
+        minimum: "B",
+        option: "2.2",
+        replaces: "MTRE 2710",
+        approval: 3,
+        used: true,
+      },
+    ]);
+    expect(
+      links.filter((l) => l.source === "CSE 1322" && !l.used),
+    ).toHaveLength(1);
+  });
+
+  it("preserves the actual timing when two gates name the same course", () => {
+    const { links } = buildGraph({
+      ...scenario,
+      courses: {
+        [selected]: entry(
+          any(
+            prior("CS 3000"),
+            rule("prior_or_same", { course: "CS 3000", minimum_grade: "B" }),
+          ),
+        ),
+      },
+      enrollments: [
+        {
+          course: selected,
+          term: terms[0],
+          used: ["CS 3000"],
+          matches: [
+            {
+              course: "CS 3000",
+              required: "CS 3000",
+              attempt_id: "concurrent",
+              grade: "A",
+              term: terms[0],
+              timing: "prior_or_same",
+              minimum_grade: "B",
+            },
+          ],
+        },
+      ],
+    });
+    expect(links.map((l) => [l.timing, l.used])).toEqual([
+      ["prior", false],
+      ["prior_or_same", true],
+    ]);
+  });
+
   it("keeps standing and permission as conditions without fabricating course links", () => {
     const { links, rules } = buildGraph({
       ...scenario,

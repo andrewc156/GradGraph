@@ -13,8 +13,18 @@ test("a timed delay traces actual rule IDs and is carried to advising", async ({
   page,
 }) => {
   await page.getByRole("button", { name: "Details for CS 3305" }).click();
+  const proof = page
+    .getByRole("dialog")
+    .getByRole("list", { name: "Registration evidence" });
+  await expect(proof).toContainText(
+    "MATH 2345 · Summer 2023 · A · Posted · Prior term · C minimum",
+  );
+  await expect(proof).toContainText("CSE 1322L · Spring 2023 · B · Posted");
   await page.getByRole("button", { name: "View dependency graph" }).click();
   await expect(page.locator(".react-flow__node").first()).toBeVisible();
+  await expect(
+    page.getByRole("list", { name: "Registration evidence" }),
+  ).toContainText("MATH 2345 · Summer 2023 · A · Posted");
   await expect(page.getByText(/Direct links/)).toBeVisible();
   await page.getByRole("button", { name: "Test a delay" }).click();
   const result = page.locator(".measured");

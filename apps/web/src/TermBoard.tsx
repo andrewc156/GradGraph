@@ -9,6 +9,7 @@ import {
   Pin,
   X,
 } from "lucide-react";
+import { RegistrationProof } from "./RegistrationProof";
 import { Requirement, requirementGroups } from "./Audit";
 import {
   activeTerms,
@@ -98,28 +99,7 @@ function Detail({
       )}
       <h3>Why this term?</h3>
       <p>{proof.condition}.</p>
-      {proof.used.length > 0 && (
-        <ul>
-          {proof.used.map((code) => {
-            const sources = [
-              ...inputs.record.attempts,
-              ...(plan.assignments ?? []).map((a) => a.attempt),
-            ].filter((a) => a.course === code);
-            return (
-              <li key={code}>
-                <b>{code}</b> ·{" "}
-                {[
-                  ...new Set(
-                    sources.map(
-                      (a) => a.term + " (" + (a.grade ?? "projected") + ")",
-                    ),
-                  ),
-                ].join(", ")}
-              </li>
-            );
-          })}
-        </ul>
-      )}
+      <RegistrationProof proof={proof} record={inputs.record} />
       <small>
         {proof.rule_id} · {proof.coverage.replaceAll("_", " ")}
       </small>

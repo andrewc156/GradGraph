@@ -732,6 +732,10 @@ export interface components {
             unmet: string[];
             /** Used */
             used: string[];
+            /** Matches */
+            matches?: components["schemas"]["PrerequisiteMatch"][];
+            /** Clearances */
+            clearances?: number[];
             /** Notes */
             notes: string[];
             /**
@@ -1311,6 +1315,37 @@ export interface components {
              * @default
              */
             note: string;
+        };
+        /**
+         * PrerequisiteMatch
+         * @description One contributing attempt. A substitution can require several attempts.
+         */
+        PrerequisiteMatch: {
+            /** Required */
+            required: string;
+            /**
+             * Timing
+             * @enum {string}
+             */
+            timing: "prior" | "prior_or_same" | "same_term";
+            /**
+             * Minimum Grade
+             * @enum {string}
+             */
+            minimum_grade: "A" | "B" | "C" | "D";
+            /** Attempt Id */
+            attempt_id: string;
+            /** Course */
+            course: string;
+            /** Term */
+            term: string;
+            /**
+             * Grade
+             * @enum {string}
+             */
+            grade: "A" | "B" | "C" | "D" | "F" | "WF" | "W" | "WM" | "W#" | "I" | "IP" | "NR" | "NA" | "S" | "U" | "V" | "K" | "T" | "EX" | "P";
+            /** Approval */
+            approval?: number | null;
         };
         /** Progress */
         Progress: {

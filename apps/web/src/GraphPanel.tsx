@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { GitBranch, ExternalLink } from "lucide-react";
+import { RegistrationProof } from "./RegistrationProof";
 import { DependencyGraph } from "./DependencyGraph";
 import { DeltaFacts } from "./Alternatives";
 import { useApi } from "./client";
@@ -185,6 +186,12 @@ export function GraphPanel({
           {result.action === "why_not" && (
             <>
               <p>{result.enrollment?.condition}</p>
+              {result.enrollment && (
+                <RegistrationProof
+                  proof={result.enrollment}
+                  record={inputs.record}
+                />
+              )}
               <p>{result.offering?.detail}</p>
             </>
           )}

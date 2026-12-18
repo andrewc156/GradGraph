@@ -13,6 +13,7 @@ import {
   timingLabel,
   type Dependency,
 } from "./graphModel";
+import { RegistrationProof } from "./RegistrationProof";
 import type { Inputs, Plan } from "./planModel";
 import type { Schema } from "./profile";
 import { planningTerms } from "./settings";
@@ -101,13 +102,15 @@ export function DependencyGraph({
   const nodes: Node[] = positions.map(({ code, x, y }) => {
     const current = code === selected;
     const related =
+      links.find((l) => l.used && l.source === code && l.target === selected) ??
       links.find((l) => l.source === code && l.target === selected) ??
       links.find((l) => l.source === selected && l.target === code);
     const step = chain.findIndex((l) => l.target === code);
     let badge = "Course";
     if (related) {
       badge = status(related);
-      if (related.option)
+      if (related.approval) badge += ` · Approval ${related.approval}`;
+      else if (related.option)
         badge +=
           related.target === selected
             ? ` · Option ${related.option}`
@@ -159,15 +162,16 @@ export function DependencyGraph({
           </small>
         ))}
         {assigned.map(({ attempt, enrollment }) => (
-          <small key={attempt.id}>
-            Plan · {attempt.term}
-            {attempt.topic && ` · ${attempt.topic}`} ·{" "}
-            {enrollment.qualified
-              ? "Registration conditions met"
-              : "Check registration conditions"}
-            {enrollment.used.length > 0 &&
-              ` · Used ${enrollment.used.join(", ")}`}
-          </small>
+          <div key={attempt.id}>
+            <small>
+              Plan · {attempt.term}
+              {attempt.topic && ` · ${attempt.topic}`} ·{" "}
+              {enrollment.qualified
+                ? "Registration conditions met"
+                : "Check registration conditions"}
+            </small>
+            <RegistrationProof proof={enrollment} record={inputs.record} />
+          </div>
         ))}
         {!assigned.length && <small>No placement in this plan</small>}
         <div>{rules.get(selected) ?? "Registration rule unavailable."}</div>
@@ -252,6 +256,8 @@ export function DependencyGraph({
                         {link.source} · {timingLabel(link.timing)}
                         {link.minimum && ` · ${link.minimum} or better`} ·{" "}
                         {status(link)} in baseline
+                        {link.approval &&
+                          ` · Approval ${link.approval} for ${link.replaces}`}
                         {link.delay && " · Measured delay"}
                       </li>
                     ))}

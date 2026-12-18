@@ -104,8 +104,9 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
         proof = enrollment_check(
             row.course, row.term, projected.attempts, req.record.approvals, opt.entry, row.topic
         )
-        for prior in proof.used:
-            used[prior].append(row.course)
+        for match in proof.matches:
+            if row.course not in used[match.attempt_id]:
+                used[match.attempt_id].append(row.course)
         warnings = list(proof.notes)
         if not section:
             warnings.append(available.detail)
@@ -151,8 +152,8 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
     extra = extra_reasons(req, projected, assignments, progress, loads)
     for item in assignments:
         reason = extra.get(item.attempt.id)
-        if not reason and used[item.attempt.course] and item.attempt.grade in {"A", "B", "C"}:
-            reason = "Used for " + ", ".join(used[item.attempt.course])
+        if not reason and used[item.attempt.id]:
+            reason = "Used for " + ", ".join(used[item.attempt.id])
         if reason:
             item.reason = " · ".join(filter(None, [item.reason, reason]))
     counts = Counter(r.term for _, r, _ in rows)

@@ -2,7 +2,10 @@ import type { Schema } from "./profile";
 
 type Predicate = Schema["Predicate"];
 type Registration = Pick<Schema["Registration"], "rule" | "permission">;
-type Enrollment = Pick<Schema["Evidence"], "course" | "term" | "used">;
+type Enrollment = Pick<
+  Schema["Evidence"],
+  "course" | "term" | "used" | "matches"
+>;
 type Link = Schema["Link"];
 
 export type Dependency = {
@@ -13,6 +16,8 @@ export type Dependency = {
   option: string;
   used: boolean;
   delay?: Link;
+  approval?: number;
+  replaces?: string;
 };
 
 export function timingLabel(timing: string) {
@@ -31,7 +36,8 @@ export function timingLabel(timing: string) {
 function registrationRule(
   target: string,
   entry: Registration,
-  used: Set<string>,
+  legacy: Set<string>,
+  matches: Schema["PrerequisiteMatch"][],
 ) {
   const links: Dependency[] = [];
   let group = 0;
@@ -65,14 +71,38 @@ function registrationRule(
       case "same_term": {
         const source = rule.course;
         if (!source) return "Course unconfirmed";
-        links.push({
-          source,
+        const route = matches.filter(
+          (m) =>
+            m.required === source &&
+            m.timing === rule.operator &&
+            m.minimum_grade === rule.minimum_grade,
+        );
+        const gate = {
           target,
           timing: rule.operator,
           minimum: rule.minimum_grade,
           option,
-          used: used.has(source),
+        };
+        links.push({
+          ...gate,
+          source,
+          used:
+            legacy.has(source) ||
+            route.some((m) => m.course === source && !m.approval),
         });
+        const included = new Set<string>();
+        for (const m of route) {
+          const key = m.course + ":" + m.approval;
+          if (!m.approval || included.has(key)) continue;
+          included.add(key);
+          links.push({
+            ...gate,
+            source: m.course,
+            used: true,
+            replaces: source,
+            approval: m.approval,
+          });
+        }
         return `${source} (${rule.minimum_grade} or better, ${timingLabel(rule.operator).toLowerCase()})`;
       }
     }
@@ -104,11 +134,14 @@ export function buildGraph({
   const codes = new Set([selected]);
   const outside = new Set<string>();
   for (const target of new Set([...Object.keys(courses), ...planned.keys()])) {
-    const used = new Set(
-      enrollments.filter((e) => e.course === target).flatMap((e) => e.used),
+    const attempts = enrollments.filter((e) => e.course === target);
+    const used = new Set(attempts.flatMap((e) => e.used));
+    const legacy = new Set(
+      attempts.flatMap((e) => (e.matches?.length ? [] : e.used)),
     );
+    const matches = attempts.flatMap((e) => e.matches ?? []);
     const entry = courses[target];
-    const rule = entry && registrationRule(target, entry, used);
+    const rule = entry && registrationRule(target, entry, legacy, matches);
     if (rule) rules.set(target, rule.text);
     const incoming = rule?.links ?? [];
     for (const source of used) {

@@ -2047,6 +2047,20 @@
             "type": "array",
             "title": "Used"
           },
+          "matches": {
+            "items": {
+              "$ref": "#/components/schemas/PrerequisiteMatch"
+            },
+            "type": "array",
+            "title": "Matches"
+          },
+          "clearances": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Clearances"
+          },
           "notes": {
             "items": {
               "type": "string"
@@ -3797,6 +3811,98 @@
           "operator"
         ],
         "title": "Predicate"
+      },
+      "PrerequisiteMatch": {
+        "properties": {
+          "required": {
+            "type": "string",
+            "title": "Required"
+          },
+          "timing": {
+            "type": "string",
+            "enum": [
+              "prior",
+              "prior_or_same",
+              "same_term"
+            ],
+            "title": "Timing"
+          },
+          "minimum_grade": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "title": "Minimum Grade"
+          },
+          "attempt_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.:-]{1,80}$",
+            "title": "Attempt Id"
+          },
+          "course": {
+            "type": "string",
+            "title": "Course"
+          },
+          "term": {
+            "type": "string",
+            "title": "Term"
+          },
+          "grade": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "F",
+              "WF",
+              "W",
+              "WM",
+              "W#",
+              "I",
+              "IP",
+              "NR",
+              "NA",
+              "S",
+              "U",
+              "V",
+              "K",
+              "T",
+              "EX",
+              "P"
+            ],
+            "title": "Grade"
+          },
+          "approval": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approval"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "required",
+          "timing",
+          "minimum_grade",
+          "attempt_id",
+          "course",
+          "term",
+          "grade"
+        ],
+        "title": "PrerequisiteMatch",
+        "description": "One contributing attempt. A substitution can require several attempts."
       },
       "Progress": {
         "properties": {

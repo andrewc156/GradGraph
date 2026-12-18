@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+from dataclasses import dataclass, field
 from functools import lru_cache
 from typing import Literal, Self
 
@@ -10,7 +11,17 @@ from pydantic import Field, model_validator
 
 from .catalog import CURRENT, DATA, Course, Source, catalog
 from .gpa import posted_gpa
-from .records import POINTS, Approval, Attempt, CourseCode, Identifier, Model, Term, term_number
+from .records import (
+    POINTS,
+    Approval,
+    Attempt,
+    CourseCode,
+    Grade,
+    Identifier,
+    Model,
+    Term,
+    term_number,
+)
 
 Timing = Literal["prior", "prior_or_same", "same_term"]
 GradeFloor = Literal["A", "B", "C", "D"]
@@ -60,7 +71,7 @@ class Predicate(Model):
 
     def describe(self) -> str:
         if self.operator == "permission":
-            return self.note
+            return self.note.rstrip(".")
         if self.operator == "standing":
             return f"At least {self.hours} earned institutional hours before this term"
         if self.course:
@@ -214,6 +225,26 @@ def advising_caution(code: str) -> bool:
     return code in catalog(CURRENT).cautions
 
 
+class PrerequisiteMatch(Model):
+    """One contributing attempt. A substitution can require several attempts."""
+
+    required: CourseCode
+    timing: Timing
+    minimum_grade: GradeFloor
+    attempt_id: Identifier
+    course: CourseCode
+    term: Term
+    grade: Grade
+    approval: int | None = Field(default=None, ge=1, le=100)
+
+
+@dataclass
+class _Proof:
+    unmet: list[str] = field(default_factory=list)
+    matches: list[PrerequisiteMatch] = field(default_factory=list)
+    clearances: list[int] = field(default_factory=list)
+
+
 class Evidence(Model):
     rule_id: str
     course: CourseCode
@@ -223,6 +254,8 @@ class Evidence(Model):
     condition: str
     unmet: list[str]
     used: list[CourseCode]
+    matches: list[PrerequisiteMatch] = Field(default_factory=list)
+    clearances: list[int] = Field(default_factory=list)
     notes: list[str]
     advising_caution: bool = False
     source: Source | None
@@ -261,18 +294,79 @@ def enrollment_check(
     if when > term_number("Summer 2027"):
         notes.append("Assumes the 2026–27 registration rules continue.")
 
-    def check(node: Predicate) -> tuple[list[str], list[str]]:
-        if node.operator == "permission":
-            ok = permitted(
-                approvals,
-                "permission",
+    def clearance(kind: str) -> int | None:
+        for index, decision in enumerate(approvals, 1):
+            if permitted(
+                [decision],
+                kind,
                 course,
                 term,
                 topic,
                 entry.id,
-                specific=entry.topic_specific,
-            )
-            return ([] if ok else [node.note]), []
+                specific=kind == "permission" and entry.topic_specific,
+            ):
+                return index
+        return None
+
+    def course_credit(node: Predicate) -> _Proof:
+        pool = (
+            before
+            if node.operator == "prior"
+            else same
+            if node.operator == "same_term"
+            else before + same
+        )
+        for route, ex in prerequisite_routes(node, entry, term, approvals):
+            matched = []
+            for code in route:
+                options = [
+                    r
+                    for r in pool
+                    if r.course == code
+                    and meets_grade(r, node.minimum_grade)
+                    and (not ex or not ex.topic or ex.topic.casefold() == r.topic.casefold())
+                ]
+                if not options:
+                    break
+                # Use the first qualifying attempt, unless the decision needs
+                # the larger credit value of another qualifying attempt.
+                matched.append(
+                    min(
+                        options,
+                        key=lambda r: (
+                            -r.credits if ex and ex.credits else 0,
+                            term_number(r.term),
+                            -r.grade_strength,
+                            r.id,
+                        ),
+                    )
+                )
+            else:
+                if ex and ex.credits and sum(r.credits for r in matched) < ex.credits:
+                    continue
+                return _Proof(
+                    matches=[
+                        PrerequisiteMatch(
+                            required=node.course,
+                            timing=node.operator,
+                            minimum_grade=node.minimum_grade,
+                            attempt_id=r.id,
+                            course=r.course,
+                            term=r.term,
+                            grade=r.grade,
+                            approval=approvals.index(ex) + 1 if ex else None,
+                        )
+                        for r in matched
+                    ]
+                )
+        if node.course == PAIRS.get(course) and (number := clearance("pairing")):
+            return _Proof(clearances=[number])
+        return _Proof(unmet=[node.describe()])
+
+    def check(node: Predicate) -> _Proof:
+        if node.operator == "permission":
+            number = clearance("permission")
+            return _Proof(clearances=[number]) if number else _Proof(unmet=[node.note])
         if node.operator == "standing":
             snapshot = posted_gpa(before, approvals=approvals)
             earned = sum(line.instruction_hours for line in snapshot.ledger)
@@ -281,66 +375,40 @@ def enrollment_check(
                     f"Using {earned} earned KSU instruction hours. Confirm your classification "
                     "after repeats, exclusions or Academic Renewal with the Registrar."
                 )
-            return ([] if earned >= node.hours else [f"{node.describe()} ({earned} counted)"]), []
-        if node.course:
-            if node.course == PAIRS.get(course) and permitted(
-                approvals, "pairing", course, term, topic, entry.id
-            ):
-                return [], []
-            pool = (
-                before
-                if node.operator == "prior"
-                else same
-                if node.operator == "same_term"
-                else before + same
+            return (
+                _Proof()
+                if earned >= node.hours
+                else _Proof(unmet=[f"{node.describe()} ({earned} counted)"])
             )
-            for route, ex in prerequisite_routes(node, entry, term, approvals):
-                matched = []
-                for code in route:
-                    options = [
-                        r
-                        for r in pool
-                        if r.course == code
-                        and meets_grade(r, node.minimum_grade)
-                        and (not ex or not ex.topic or ex.topic.casefold() == r.topic.casefold())
-                    ]
-                    if not options:
-                        break
-                    matched.append(max(options, key=lambda r: r.credits))
-                else:
-                    if ex and ex.credits and sum(r.credits for r in matched) < ex.credits:
-                        continue
-                    return [], route
-            return [node.describe()], []
+        if node.course:
+            return course_credit(node)
         outcomes = [check(child) for child in node.children]
         if node.operator == "any_of":
-            for absent, used in outcomes:
-                if not absent:
-                    return [], used
-            return [node.describe()], []
-        return [x for absent, _ in outcomes for x in absent], [
-            x for _, used in outcomes for x in used
-        ]
-
-    unmet, used = check(entry.rule)
-    if (
-        entry.permission
-        and not permitted(
-            approvals, "permission", course, term, topic, entry.id, specific=entry.topic_specific
+            return next((p for p in outcomes if not p.unmet), _Proof(unmet=[node.describe()]))
+        return _Proof(
+            unmet=[u for part in outcomes for u in part.unmet],
+            matches=[m for part in outcomes for m in part.matches],
+            clearances=[n for part in outcomes for n in part.clearances],
         )
-        and not any(p.operator == "permission" for p in entry.rule.leaves())
-    ):
-        unmet.append("Document department permission for " + course)
+
+    proof = check(entry.rule)
+    if entry.permission and not any(p.operator == "permission" for p in entry.rule.leaves()):
+        if number := clearance("permission"):
+            proof.clearances.append(number)
+        else:
+            proof.unmet.append("Document department permission for " + course)
     return Evidence(
         rule_id=entry.id,
         course=course,
         term=term,
-        qualified=not unmet,
+        qualified=not proof.unmet,
         coverage=entry.coverage,
         advising_caution=advising_caution(course),
         condition=entry.rule.describe(),
-        unmet=unmet,
-        used=list(dict.fromkeys(used)),
+        unmet=proof.unmet,
+        used=list(dict.fromkeys(m.course for m in proof.matches)),
+        matches=proof.matches,
+        clearances=list(dict.fromkeys(proof.clearances)),
         notes=notes,
         source=rulebook().source_for(entry),
         supplemental=[rulebook().sources[key] for key in entry.supplemental],
