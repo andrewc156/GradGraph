@@ -9,7 +9,7 @@ from typing import Self
 
 from pydantic import Field, model_validator
 
-from .catalog import CURRENT, DATA, YEARS, Edition, Source, UnavailableCatalog, catalog
+from .catalog import CURRENT, DATA, YEARS, Course, Edition, Source, UnavailableCatalog, catalog
 from .records import Attempt, CourseCode, Model, academic_year, normalize_course
 
 DIRECTORY = DATA / "sources/course_hours"
@@ -98,44 +98,48 @@ class CreditCitation(Model):
     url: str = Field(pattern=r"^https://(?:[\w-]+\.)?kennesaw\.edu/")
 
 
+def term_entry(row: Attempt) -> Course | CreditEntry | None:
+    year = instruction_year(row.term)
+    if year not in YEARS:
+        return None
+    index = course_directory(year)
+    if index and (entry := index.entries.get(row.course)):
+        return entry
+    try:
+        course = catalog(year).courses.get(row.course)
+    except UnavailableCatalog:
+        return None
+    return course if course and course.detail_url else None
+
+
+def _hours(entry: Course | CreditEntry) -> list[int]:
+    if isinstance(entry, CreditEntry):
+        return entry.hours
+    return sorted({entry.credits, *entry.variable})
+
+
 def credit_citation(row: Attempt, degree: Edition) -> CreditCitation | None:
     """Resolve one entry; never display another year's citation for open-list credit."""
-    year = degree.year
     spec = degree.courses.get(row.course)
-    if not spec:
-        year = instruction_year(row.term)
-        if year not in YEARS:
-            return None
-        index = course_directory(year)
-        if index and (entry := index.entries.get(row.course)):
-            return CreditCitation(
-                title=entry.title,
-                hours=entry.hours,
-                edition=year,
-                url=index.manifest.source.url.partition("#")[0] + f"#page={entry.page}",
-            )
-        if year != degree.year:
-            try:
-                spec = catalog(year).courses.get(row.course)
-            except UnavailableCatalog:
-                return None
-    if not spec or not spec.detail_url:
+    year = degree.year if spec else instruction_year(row.term)
+    entry = spec or term_entry(row)
+    if not entry:
         return None
-    return CreditCitation(
-        title=spec.title,
-        hours=sorted({spec.credits, *spec.variable}),
-        edition=year,
-        url=spec.detail_url,
-    )
+    if isinstance(entry, CreditEntry):
+        directory = course_directory(year)
+        url = directory.manifest.source.url.partition("#")[0] + f"#page={entry.page}"
+    else:
+        url = entry.detail_url
+    if not url:
+        return None
+    return CreditCitation(title=entry.title, hours=_hours(entry), edition=year, url=url)
 
 
-def published_hours(row: Attempt, degree: Edition) -> list[int] | None:
+def published_hours(row: Attempt, degree: Edition | None = None) -> list[int] | None:
     """Named degree credit has its own explicit value. Open lists use the term of study."""
-    spec = degree.courses.get(row.course)
-    if spec:
-        return sorted({spec.credits, *spec.variable})
-    entry = credit_citation(row, degree)
-    return entry.hours if entry else None
+    spec = degree.courses.get(row.course) if degree else None
+    entry = spec or term_entry(row)
+    return _hours(entry) if entry else None
 
 
 def credit_issue(row: Attempt, degree: Edition) -> str | None:

@@ -29,7 +29,14 @@ def request(*sections, record=None, **settings):
 
 
 def attempt(course=LECTURE, term=SPRING, grade="B"):
-    return Attempt(id="private", course=course, term=term, grade=grade, credits=3, status="planned")
+    return Attempt(
+        id="private",
+        course=course,
+        term=term,
+        grade=grade,
+        credits=1 if course == LAB else 3,
+        status="planned",
+    )
 
 
 def section(course=LECTURE, crn="1", **fields):
@@ -212,6 +219,9 @@ def test_only_recognized_prior_pass_or_earlier_projected_pass_waives_link():
     assert check_weeks(req, [attempt()], [week(lecture)])
     req.record.attempts[0].accepted = True
     assert not check_weeks(req, [attempt()], [week(lecture)])
+    req.record.attempts[0].credits = 3
+    assert check_weeks(req, [attempt()], [week(lecture)])
+    req.record.attempts[0].credits = 1
     req.record.attempts[0].grade = "D"
     assert check_weeks(req, [attempt()], [week(lecture)])
 

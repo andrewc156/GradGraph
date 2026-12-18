@@ -6,7 +6,14 @@ from dataclasses import dataclass, field
 from ortools.sat.python import cp_model
 
 from .domain import Domain, Option
-from .enrollment import PAIRS, Predicate, meets_grade, permitted, prerequisite_routes
+from .enrollment import (
+    PAIRS,
+    Predicate,
+    meets_grade,
+    permitted,
+    prerequisite_routes,
+    registration_credit,
+)
 from .records import term_number
 from .scenario import PlanRequest
 
@@ -134,7 +141,11 @@ class EnrollmentModel:
                 )
             ):
                 prior[data.identity(row)] = row
-        baseline = sum(r.credits for r in prior.values() if r.instruction)
+
+        def eligible_hours(row):
+            return row.credits if row and row.instruction and registration_credit(row) else 0
+
+        baseline = sum(eligible_hours(r) for r in prior.values())
         gains = {}
         low = high = baseline
         for other in self.data.options:
@@ -144,9 +155,7 @@ class EnrollmentModel:
             previous = prior.get(data.identity(row))
             if previous and data.rank(previous) > data.rank(row):
                 continue
-            gain = (row.credits if row.instruction else 0) - (
-                previous.credits if previous and previous.instruction else 0
-            )
+            gain = eligible_hours(row) - eligible_hours(previous)
             if gain:
                 available = self.available(other, t, "prior")
                 if isinstance(available, int) and not available:
@@ -203,7 +212,7 @@ class EnrollmentModel:
         for route, ex in prerequisite_routes(node, entry, term, approvals):
 
             def qualifies(row, ex=ex):
-                return meets_grade(row, node.minimum_grade) and (
+                return meets_grade(row, node.minimum_grade, substituted=ex is not None) and (
                     not ex or not ex.topic or ex.topic.casefold() == row.topic.casefold()
                 )
 

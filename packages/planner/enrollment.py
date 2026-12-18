@@ -10,6 +10,7 @@ import networkx as nx
 from pydantic import Field, model_validator
 
 from .catalog import CURRENT, DATA, Course, Source, policy_sources
+from .directory import published_hours
 from .gpa import posted_gpa
 from .records import (
     POINTS,
@@ -235,8 +236,31 @@ def prerequisite_routes(leaf: Predicate, entry: Registration, term: str, approva
             yield ex.courses, ex
 
 
-def meets_grade(row: Attempt, minimum: GradeFloor) -> bool:
-    return row.earned and row.grade_strength >= POINTS[minimum]
+def _credit_basis(row: Attempt, substituted: bool) -> tuple[bool, str | None]:
+    """Return eligibility and the edition used if the instruction term lacks an entry."""
+    amounts = published_hours(row)
+    if amounts is not None:
+        return row.credits in amounts, None
+    if row.credit_confirmed and row.evidence:
+        return True, None
+    entry = rulebook().courses.get(row.course)
+    if entry and entry.coverage in ("current", "prior_edition"):
+        return row.credits in (entry.credits, *entry.variable), rulebook().sources[
+            entry.source_id
+        ].edition
+    return substituted, None
+
+
+def registration_credit(row: Attempt, *, substituted: bool = False) -> bool:
+    return _credit_basis(row, substituted)[0]
+
+
+def meets_grade(row: Attempt, minimum: GradeFloor, *, substituted: bool = False) -> bool:
+    return (
+        row.earned
+        and row.grade_strength >= POINTS[minimum]
+        and registration_credit(row, substituted=substituted)
+    )
 
 
 def advising_caution(code: str) -> bool:
@@ -326,6 +350,19 @@ def enrollment_check(
                 return index
         return None
 
+    def checked(row: Attempt, substituted: bool = False) -> bool:
+        valid, fallback = _credit_basis(row, substituted)
+        if valid and not fallback:
+            return True
+        message = f"Confirm the {row.credits} credits for {row.course} in {row.term}. "
+        if valid:
+            message += f"Registration assumes the value listed for this code in {fallback}."
+        else:
+            message += "They do not have matching course evidence for this registration check."
+        if message not in notes:
+            notes.append(message)
+        return valid
+
     def course_credit(node: Predicate) -> _Proof:
         pool = (
             before
@@ -341,7 +378,8 @@ def enrollment_check(
                     r
                     for r in pool
                     if r.course == code
-                    and meets_grade(r, node.minimum_grade)
+                    and r.grade_strength >= POINTS[node.minimum_grade]
+                    and checked(r, ex is not None)
                     and (not ex or not ex.topic or ex.topic.casefold() == r.topic.casefold())
                 ]
                 if not options:
@@ -387,7 +425,8 @@ def enrollment_check(
             return _Proof(clearances=[number]) if number else _Proof(unmet=[node.note])
         if node.operator == "standing":
             snapshot = posted_gpa(before, approvals=approvals)
-            earned = sum(line.instruction_hours for line in snapshot.ledger)
+            counted = {line.attempt_id for line in snapshot.ledger if line.instruction_hours}
+            earned = sum(row.credits for row in before if row.id in counted and checked(row))
             if snapshot.ambiguities or any(row.renewal for row in before):
                 notes.append(
                     f"Using {earned} earned KSU instruction hours. Confirm your classification "

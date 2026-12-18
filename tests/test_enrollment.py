@@ -1,15 +1,18 @@
 import pytest
 
+from fixtures.transcripts import passing_record
 from packages.planner.enrollment import Predicate, enrollment_check, rulebook, strict_cycles
 from packages.planner.records import Approval, Attempt
 
 
 def record(*codes, term="Fall 2026", grade="C"):
+    # Independently transcribed from the 2026-27 archive pp. 838, 1261 and 1328.
+    values = {"CPE 3000": 4, "MTRE 2710": 2, "MATH 1179": 4, "MATH 1189": 1, "MATH 1190": 4}
     return [
         Attempt(
             id=code.replace(" ", ""),
             course=code,
-            credits=1 if code.endswith("L") else 3,
+            credits=values.get(code, 1 if code.endswith("L") else 3),
             term=term,
             grade=grade,
         )
@@ -113,7 +116,9 @@ def test_current_ai_entry_accepts_an_alternative_without_rewriting_the_degree():
 
 
 def test_internship_needs_standing_and_documented_eligibility():
-    rows = record(*(f"CS {i}" for i in range(3100, 3130)))
+    codes = [r.course for r in passing_record("2026-2027").attempts if r.credits == 3][:30]
+    rows = record(*codes)
+    assert sum(r.credits for r in rows) == 90
     ex = Approval(
         kind="permission",
         courses=["CSE 4983"],
