@@ -259,3 +259,39 @@ def test_required_major_choice_precedes_the_elective_pool_when_credit_totals_tie
     assert pinned["major.choice"].missing == 3
     assert pinned["electives.general"].state == "met"
     assert "CS 4265" not in {a.course for a in pinned["electives.general"].evidence}
+
+
+@pytest.mark.parametrize(
+    "year,pair,expected",
+    [
+        ("2016-2017", "111", True),
+        ("2017-2018", "111", False),
+        ("2017-2018", "221", True),
+        ("2018-2019", "111", False),
+        ("2018-2019", "221", True),
+    ],
+)
+def test_bscs_can_narrow_a_general_stem_physics_sequence_without_losing_the_field_option(
+    year, pair, expected
+):
+    record = passing_record(year)
+    for row in record.attempts:
+        row.course = row.course.replace("BIOL 1107", f"PHYS {pair}1").replace(
+            "BIOL 1108", f"PHYS {pair}2"
+        )
+    result = audit(record)
+    view = result.posted
+    slots = {p.rule.id: p for p in view.progress}
+    area = slots["core.science"]
+    assert view.validated and view.earned == 120
+    assert view.complete is expected
+    assert (area.state == "met") is expected
+    assert (slots["carry.science"].state == "met") is expected
+    assert not check_audit(record, view.model_dump(mode="json"))
+    if year == "2017-2018":
+        evidence = {s.source_id: s for s in result.sources}
+        assert "catoid=34&poid=3897" in evidence[area.rule.program_source_id].url
+        assert "PHYS 1111" in slots["field.science"].rule.candidates
+        if not expected:
+            assert area.state == "review"
+            assert any("PHYS 2211" in issue and "Area D" in issue for issue in area.issues)

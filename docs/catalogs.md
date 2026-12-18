@@ -206,7 +206,7 @@ The [additional course pages](../data/sources/course_hours/2016-2017.pages.json)
 
 ## 2017-2018
 
-Revision [017c7d475f451ee4](../data/sources/editions/2017-2018.json). Options include General electives.
+Revision [cced80a181be9c98](../data/sources/editions/2017-2018.json). Options include General electives.
 
 Course descriptions checked for 114 of 114 named courses. [Dated entries and page numbers](../data/sources/editions/2017-2018.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -220,7 +220,11 @@ The [wider credit index](../data/sources/course_hours/2017-2018.csv) covers 2,77
 - [2016–17 catalog / University-Wide Degree Requirements / Summer 2019 amendment applying to all prior editions](https://catalog.kennesaw.edu/preview_program.php?catoid=29&poid=3491) · 2026-12-18 · checked. KSU discontinued the wellness and first-year requirements retroactively. These courses may count as free electives within the program limit.
 - [Graduation Requirements / Degree Program Hours / PDF p. 51](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf#page=51) · 2026-12-17 · checked. The general 123-hour figure includes obligations outside the 120-hour degree. Apply the later retroactive amendment for current projections.
 - [Grading scale / PDF p. 43](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf#page=43) · 2026-12-17 · checked. D is a passing grade. Apply higher English composition, major, field and progression minimums separately. Check approved transfer equivalencies and prerequisites before enrollment.
+- [Online BSCS / General Education / Area D sequences](https://catalog.kennesaw.edu/preview_program.php?catoid=34&poid=3897&returnto=2697) · 2026-12-18 · conflict. The online BSCS entry requires a sequence in biology, chemistry or calculus-based physics. It prints PHYS221 beside PHYS 2211L. The core and CCSE sheet identify the lecture as PHYS 2211. The PDF degree entry only refers to general education.
+- [Online general education / Areas A–E / STEM instructions](https://catalog.kennesaw.edu/preview_program.php?catoid=34&poid=3977) · 2026-12-18 · checked. All twelve groups match the core. The STEM note includes both physics sequences. The separate BSCS entry narrows Area D and retains the additional Area F science elective.
+- [Academic policies / contents](https://catalog.kennesaw.edu/content.php?catoid=34&navoid=2688) · 2026-12-18 · checked. Verified the undergraduate policy index and graduation section for this edition. Grade thresholds have separate sources.
 
+- The online BSCS entry narrows Area D2 to BIOL 1107–1108, CHEM 1211–1212 or PHYS 2211–2212 with labs. The general STEM entry also includes PHYS 1111–1112. Confirm any exception for introductory physics. The four-hour Area F elective is separate.
 - The core allows STEM carryover to Area F. One surplus hour each from D1 and D2 is the advising-sheet route. Other science or math credit needs confirmation.
 - The core describes K credit for MATH 1113 after qualifying first math credit in MATH 1190. Add only credit officially posted by KSU.
 - The Area F science elective uses a separate four-hour lecture and lab from the science choices on the CCSE sheet. Confirm other selections.
@@ -228,7 +232,7 @@ The [wider credit index](../data/sources/course_hours/2017-2018.csv) covers 2,77
 - The four-hour Area F elective has no exhaustive BSCS list. The advising sheet points to a different Area D lecture and lab. Confirm the choice, especially PHYS 1111 or 1112, before enrollment.
 - Revised CCSE sheets apply B to both CSE pairs, list CS 4265, 4267, 4270, 4523 and 4720 as electives, and omit SWE 3843. The original program has no published B rule for CS 1301 or 1302.
 - The historical graduation page mentions 123 hours overall. The 120-hour degree excludes university-wide requirements. The Summer 2019 amendment removed those separate requirements retroactively. WELL 1000 may count as a free elective.
-- The advising sheet recommends COM 1100, MATH 1112 or 1113, and a science sequence. Check the course prerequisites before using a different A2 option.
+- The advising sheet recommends COM 1100 and MATH 1112 or 1113. Check prerequisites before choosing another A2 option.
 
 ## 2018-2019
 
@@ -430,7 +434,10 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 - Removed from the lists · CS 4472
 - Added to the lists · HEBR 1002
 - **CS 3501 · course**. Computer Organization, Architecture, and Communications · 4 credits → Computer Organization and Architecture · 4 credits
+- **Laboratory science surplus · candidates**. PHYS 1112L → —
 - **Area B2 · Institutional option · candidates**. — → HEBR 1002
+- **Area D2 · Lab sciences · candidates**. PHYS 1111, PHYS 1111L, PHYS 1112, PHYS 1112L → —
+- **Area D2 · Lab sciences · sequence**. 1 combinations → 0 combinations
 - **CS 3501 · Computer Organization and Architecture · rule**. CS 3501 · Computer Organization, Architecture, and Communications · major · required course · 4 hours · minimum grade C → CS 3501 · Computer Organization and Architecture · major · required course · 4 hours · minimum grade C
 - **Major electives · general · candidates**. CS 4472 → —
 
@@ -442,14 +449,11 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 - **CS 4732 · course**. Digital Image Processing · 3 credits → Machine Vision · 3 credits
 - **RELS 1102 · course**. Understanding Religious Studies · 3 credits → Introduction to Religion · 3 credits
 - **Mathematics surplus · candidates**. MATH 2202 → —
-- **Laboratory science surplus · candidates**. PHYS 1112L → —
 - **Area D1 · Applied mathematics · rule**. Area D1 · Applied mathematics · core · choose one · 3 hours · minimum grade D → Area D1 · Applied mathematics · core · required course · 3 hours · minimum grade D
 - **Area D1 · Applied mathematics · candidates**. MATH 2202 → —
 - **Area B2 · Institutional option · candidates**. — → LDRS 2300
 - **Area A2 · Mathematics and quantitative skills · rule**. Area A2 · Mathematics and quantitative skills · core · choose one · 3 hours · minimum grade D → Area A2 · Mathematics and quantitative skills · core · required course · 3 hours · minimum grade D
 - **Area A2 · Mathematics and quantitative skills · candidates**. MATH 1101, MATH 1111, MATH 1112, MATH 1190 → —
-- **Area D2 · Lab sciences · candidates**. PHYS 1111, PHYS 1111L, PHYS 1112, PHYS 1112L → —
-- **Area D2 · Lab sciences · sequence**. 1 combinations → 0 combinations
 - **CS 1301 · Programming Principles I · rule**. CS 1301 · Programming Principles I · field · required course · 4 hours · minimum grade C → —
 - **CS 1301 · Programming Principles I · candidates**. CS 1301 → —
 - **CS 1302 · Programming Principles II · rule**. CS 1302 · Programming Principles II · field · required course · 4 hours · minimum grade C → —

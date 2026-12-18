@@ -87,6 +87,33 @@ def hours(amount: int) -> str:
     return rf".*\({amount} Credit Hours?\)$"
 
 
+def sequence_list(lines: list[str], facts: Facts) -> int:
+    """Read 2017–18's three full lecture/lab sequences, including its printed abbreviation."""
+    marker = "must take a science course sequence (total 8 credit-hours) in Area D:"
+    start = next((i for i, line in enumerate(lines) if line.endswith(marker)), None)
+    if start is None:
+        raise ValueError("Review the Area D sequence requirement")
+    choices = re.split(r" or ", " ".join(lines[start + 1 :]), flags=re.IGNORECASE)
+    found = set()
+    for choice in choices:
+        parts = re.fullmatch(
+            r"(PHYS|BIOL|CHEM) *(\d{3,4}) and (?:\1 *)?(\d{4})L; "
+            r"\1 *(\d{4}) and (?:\1 *)?(\d{4})L",
+            choice,
+        )
+        if not parts:
+            raise ValueError("Review the Area D lecture and lab connectors")
+        subject, a, lab_a, b, lab_b = parts.groups()
+        if (subject, a, lab_a) == ("PHYS", "221", "2211"):
+            a = lab_a
+        if a != lab_a or b != lab_b:
+            raise ValueError("Check that each science lab accompanies its lecture")
+        found.add(tuple(f"{subject} {n}" for n in (a, a + "L", b, b + "L")))
+    if len(found) != len(choices) or found != set(map(tuple, facts.science_sequences)):
+        raise ValueError("Review the BSCS science sequences against the general STEM list")
+    return len(found)
+
+
 def program(lines: list[str], facts: Facts) -> dict[str, int]:
     """Check courses within their actual slots, including every concentration option."""
     if not TITLE.fullmatch(lines[0]):
@@ -116,6 +143,8 @@ def program(lines: list[str], facts: Facts) -> dict[str, int]:
         "major": compare("major", codes(blocks["major"]), facts.major + facts.major_choice),
         "electives": compare("electives", codes(blocks["electives"]), facts.elective_list),
     }
+    if facts.year == "2017-2018":
+        counts["science sequences"] = sequence_list(blocks["general education"], facts)
     if codes(blocks["free"]):
         raise ValueError("Review a named free elective")
     free = " ".join(blocks["free"])

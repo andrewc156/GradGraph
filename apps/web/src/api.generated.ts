@@ -1899,6 +1899,8 @@ export interface components {
             guidance?: components["schemas"]["CoreGuidance"] | null;
             /** Source Id */
             source_id: string;
+            /** Program Source Id */
+            program_source_id?: string | null;
             /** Grade Source Id */
             grade_source_id?: string | null;
             /** Locator */

@@ -70,6 +70,8 @@ uv run python -m scripts.publication_evidence 2025-2026 policies /path/to/polici
 
 The [page checks](../scripts/publication_evidence.py) match the active publication and article to the source index. The degree check compares named courses **inside** each block, including the separate required and elective lists for each concentration. The core check compares each subgroup. Where the BSCS narrows a wider university list, the check tests inclusion. Read the program restrictions separately. Review all footnotes, carryover, minimum grades and mandatory versus recommended wording. The policy index establishes publication identity only. Follow the dated policy sources for the rules themselves.
 
+When the BSCS requires a narrower choice, keep the allowed program choices in the degree rules. Use `core_restrictions` to link the affected core requirements to the specific BSCS source. For example, the [2017–18 BSCS](https://catalog.kennesaw.edu/preview_program.php?catoid=34&poid=3897&returnto=2697) specifies three science sequences. Its [general STEM list](https://catalog.kennesaw.edu/preview_program.php?catoid=34&poid=3977) includes a fourth. The source file preserves both lists and a review question for introductory physics. Use `core_guidance` when the program recommends a choice without requiring it.
+
 Use `--candidate` to compare a different capture before reviewing it. This skips the match to the approved source digest and timestamp. It cannot approve a revision or change a degree. A changed layout or list needs a new comparison and human review. [The tests](../tests/test_publication_evidence.py) include changes that keep the same overall set of courses.
 
 ## Check course titles and credits

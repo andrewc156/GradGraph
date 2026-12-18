@@ -25,7 +25,7 @@ from packages.planner.catalog import (
     edition_version,
     policy_sources,
 )
-from packages.planner.records import CourseCode, Model
+from packages.planner.records import CourseCode, Identifier, Model
 
 SOURCES = DATA / "sources" / "editions"
 
@@ -70,6 +70,9 @@ class Facts(Model):
     sources: list[Source]
     notes: list[str]
     recommendations: list[str]
+    core_restrictions: dict[str, Identifier] = Field(
+        default_factory=dict, exclude_if=lambda value: not value
+    )
     core_guidance: dict[str, CoreGuidance] = Field(
         default_factory=dict, exclude_if=lambda value: not value
     )
@@ -238,6 +241,11 @@ def compile_edition(f: Facts) -> Edition:
     modern = f.framework == "core_impacts"
     if f.core_guidance.keys() - {*f.core, "science"}:
         raise ValueError("Program guidance references an unknown core requirement")
+    if f.core_restrictions.keys() - {*f.core, "science"}:
+        raise ValueError("Program restriction references an unknown core requirement")
+    sources = {s.source_id for s in f.sources if s.review_state in {"checked", "conflict"}}
+    if not set(f.core_restrictions.values()) <= sources & {degree, f"live.{f.year}"}:
+        raise ValueError("Use a reviewed BSCS entry to restrict a core course")
     groups = IMPACTS if modern else OLD
     rules = []
     for key, allowed in f.core.items():
@@ -255,6 +263,7 @@ def compile_edition(f: Facts) -> Edition:
                 grade="C" if key.startswith("engl") else "D",
                 courses=allowed,
                 guidance=f.core_guidance.get(key),
+                program_source_id=f.core_restrictions.get(key),
                 source_id=core,
                 locator=f"{area} / {label}",
             )
@@ -269,6 +278,7 @@ def compile_edition(f: Facts) -> Edition:
             grade="D",
             bundles=science_options(f),
             guidance=f.core_guidance.get("science"),
+            program_source_id=f.core_restrictions.get("science"),
             lab_route=LabRoute(four_hour=f.science_pairs, one_hour=f.additional_labs)
             if f.additional_labs
             else None,

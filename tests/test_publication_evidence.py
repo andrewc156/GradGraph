@@ -6,7 +6,15 @@ import json
 import pytest
 
 from packages.planner.catalog import EDITIONS
-from scripts.publication_evidence import SOURCES, Facts, content, general_education, program, review
+from scripts.publication_evidence import (
+    SOURCES,
+    Facts,
+    content,
+    general_education,
+    program,
+    review,
+    sequence_list,
+)
 
 YEAR = "2026-2027"
 OLD = "2016-2017"
@@ -204,3 +212,28 @@ def test_reconcile_the_specific_core_block_and_lab_connectors(old, new):
     assert old in text
     with pytest.raises(ValueError):
         general_education(text.replace(old, new, 1).splitlines(), facts)
+
+
+def test_2017_program_science_sequences_are_narrower_than_the_general_stem_list():
+    facts = edition("2017-2018")
+    heading = "Majors must take a science course sequence (total 8 credit-hours) in Area D:"
+    intro = "PHYS1111 and PHYS1111L; PHYS1112 and PHYS1112L"
+    physics = "PHYS221 and PHYS2211L; PHYS2212 and PHYS2212L"
+    chemistry = "CHEM1211 and CHEM1211L; CHEM1212 and CHEM1212L"
+    biology = "BIOL1107 and 1107L; BIOL1108 and 1108L"
+    rows = [heading, physics, "Or", biology, "Or", chemistry]
+    assert sequence_list(rows, facts) == 3
+    assert ["PHYS 1111", "PHYS 1111L"] in facts.science_pairs
+    for changed in [
+        [heading, intro, *rows[2:]],
+        [*rows, "Or", intro],
+        [*rows, "Or", biology],
+        [heading.replace("must", "may"), *rows[1:]],
+        [heading, physics.replace("2211L", "1111L"), *rows[2:]],
+        [heading, physics.replace(" and ", " or "), *rows[2:]],
+    ]:
+        with pytest.raises(ValueError):
+            sequence_list(changed, facts)
+    facts.science_sequences.append(["PHYS 1111", "PHYS 1111L", "PHYS 1112", "PHYS 1112L"])
+    with pytest.raises(ValueError, match="BSCS science"):
+        sequence_list(rows, facts)

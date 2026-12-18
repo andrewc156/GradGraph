@@ -142,6 +142,9 @@ export function Requirement({
 }) {
   const rule = item.rule;
   const source = sources.find((s) => s.source_id === rule.source_id);
+  const programSource = sources.find(
+    (s) => s.source_id === rule.program_source_id,
+  );
   const gradeSource = sources.find((s) => s.source_id === rule.grade_source_id);
   const bundles = rule.bundles ?? [];
   const choices = rule.courses ?? [];
@@ -269,6 +272,15 @@ export function Requirement({
             {issue}
           </p>
         ))}
+        {programSource && (
+          <p>
+            <a href={programSource.url} target="_blank" rel="noreferrer">
+              {programSource.edition} BSCS requirements{" "}
+              <ExternalLink size={14} />
+            </a>{" "}
+            {programSource.finding}
+          </p>
+        )}
         {source && (
           <a href={source.url} target="_blank" rel="noreferrer">
             {source.edition} · {rule.locator}

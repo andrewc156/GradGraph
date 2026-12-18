@@ -138,12 +138,6 @@
       "CHEM 1212L"
     ],
     [
-      "PHYS 1111",
-      "PHYS 1111L",
-      "PHYS 1112",
-      "PHYS 1112L"
-    ],
-    [
       "PHYS 2211",
       "PHYS 2211L",
       "PHYS 2212",
@@ -501,10 +495,50 @@
       "review_state": "checked",
       "format": "PDF",
       "finding": "D is a passing grade. Apply higher English composition, major, field and progression minimums separately. Check approved transfer equivalencies and prerequisites before enrollment."
+    },
+    {
+      "source_id": "live.2017-2018",
+      "edition": "2017-2018",
+      "locator": "Online BSCS / General Education / Area D sequences",
+      "retrieved_at": "2026-12-18T11:57:16.299301+00:00",
+      "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=34&poid=3897&returnto=2697",
+      "content_hash": "244854f0ba796f2b11a01cd5142de0f5a80d2b3f74faecc68c1df1d13808b2a0",
+      "format": "rendered text",
+      "effective_from": "Fall 2017",
+      "effective_until": "Summer 2018",
+      "review_state": "conflict",
+      "finding": "The online BSCS entry requires a sequence in biology, chemistry or calculus-based physics. It prints PHYS221 beside PHYS 2211L. The core and CCSE sheet identify the lecture as PHYS 2211. The PDF degree entry only refers to general education."
+    },
+    {
+      "source_id": "live.core.2017-2018",
+      "edition": "2017-2018",
+      "locator": "Online general education / Areas A–E / STEM instructions",
+      "retrieved_at": "2026-12-18T11:59:18.904470+00:00",
+      "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=34&poid=3977",
+      "content_hash": "083d7ae1450be54ec28f785ccd1af017b5c56aa871130480d6699082b0bb4230",
+      "format": "rendered text",
+      "effective_from": "Fall 2017",
+      "effective_until": "Summer 2018",
+      "review_state": "checked",
+      "finding": "All twelve groups match the core. The STEM note includes both physics sequences. The separate BSCS entry narrows Area D and retains the additional Area F science elective."
+    },
+    {
+      "source_id": "policy.index.2017-2018",
+      "edition": "2017-2018",
+      "locator": "Academic policies / contents",
+      "retrieved_at": "2026-12-18T12:01:22.465307+00:00",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=34&navoid=2688",
+      "content_hash": "b138f8653886e457426a7a7539bef33eb48fe7397d6d0d8f627e1568759d8588",
+      "format": "rendered text",
+      "effective_from": "Fall 2017",
+      "effective_until": "Summer 2018",
+      "review_state": "checked",
+      "finding": "Verified the undergraduate policy index and graduation section for this edition. Grade thresholds have separate sources."
     }
   ],
   "notes": [
     "The program lists CS 1301, 1302, 3304, 3501 and 4305. The revised curriculum sheet uses newer codes. Ask CCSE to document any substitution and its scope before applying it.",
+    "The online BSCS entry narrows Area D2 to BIOL 1107–1108, CHEM 1211–1212 or PHYS 2211–2212 with labs. The general STEM entry also includes PHYS 1111–1112. Confirm any exception for introductory physics. The four-hour Area F elective is separate.",
     "The core allows STEM carryover to Area F. One surplus hour each from D1 and D2 is the advising-sheet route. Other science or math credit needs confirmation.",
     "The core describes K credit for MATH 1113 after qualifying first math credit in MATH 1190. Add only credit officially posted by KSU.",
     "The Area F science elective uses a separate four-hour lecture and lab from the science choices on the CCSE sheet. Confirm other selections.",
@@ -514,7 +548,7 @@
     "The historical graduation page mentions 123 hours overall. The 120-hour degree excludes university-wide requirements. The Summer 2019 amendment removed those separate requirements retroactively. WELL 1000 may count as a free elective."
   ],
   "recommendations": [
-    "The advising sheet recommends COM 1100, MATH 1112 or 1113, and a science sequence. Check the course prerequisites before using a different A2 option."
+    "The advising sheet recommends COM 1100 and MATH 1112 or 1113. Check prerequisites before choosing another A2 option."
   ],
   "coverage": {
     "core": "checked",
@@ -599,6 +633,17 @@
       "rule": "electives.general",
       "source_id": "advising.2017-2018",
       "question": "The updated CCSE list differs from the original. Which specific elective substitutions has advising approved?"
+    },
+    {
+      "rule": "core.science",
+      "courses": [
+        "PHYS 1111",
+        "PHYS 1111L",
+        "PHYS 1112",
+        "PHYS 1112L"
+      ],
+      "source_id": "live.2017-2018",
+      "question": "The STEM core includes introductory physics. The online BSCS entry and CCSE sheet use PHYS 2211 and 2212 with labs for Area D. Will KSU approve a different sequence for this record?"
     }
   ],
   "course_details": {
@@ -1533,5 +1578,8 @@
         "page": 861
       }
     }
+  },
+  "core_restrictions": {
+    "science": "live.2017-2018"
   }
 }

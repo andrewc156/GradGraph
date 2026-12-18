@@ -228,6 +228,9 @@ class Rule(Model):
     topic_for: list[CourseCode] = Field(default_factory=list)
     guidance: CoreGuidance | None = Field(default=None, exclude_if=lambda value: value is None)
     source_id: Identifier
+    program_source_id: Identifier | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
     grade_source_id: Identifier | None = Field(default=None, exclude_if=lambda value: value is None)
     locator: str
 
@@ -330,6 +333,7 @@ class Edition(Model):
                 if (
                     r.source_id not in source_ids
                     or (r.grade_source_id and r.grade_source_id not in source_ids)
+                    or (r.program_source_id and r.program_source_id not in source_ids)
                     or (r.guidance and r.guidance.source_id not in source_ids)
                     or r.candidates - self.courses.keys()
                     or (r.donor and r.donor not in ids)

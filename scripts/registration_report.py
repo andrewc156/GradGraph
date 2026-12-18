@@ -410,7 +410,9 @@ def report() -> str:
         if entry.coverage == "unconfirmed":
             condition = "Current prerequisites unknown. Confirm eligibility and course availability with KSU"
         elif entry.coverage == "prior_edition" and not list(entry.rule.leaves()):
-            condition = "No prerequisites listed in the older description. Confirm the current entry"
+            condition = (
+                "No prerequisites listed in the older description. Confirm the current entry"
+            )
         if entry.semester_corequisite:
             condition = (
                 condition.rstrip(".")

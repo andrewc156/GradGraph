@@ -5612,6 +5612,18 @@
             "pattern": "^[a-zA-Z0-9_.:-]{1,80}$",
             "title": "Source Id"
           },
+          "program_source_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_.:-]{1,80}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Program Source Id"
+          },
           "grade_source_id": {
             "anyOf": [
               {
