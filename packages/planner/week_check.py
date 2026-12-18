@@ -12,7 +12,7 @@ from .schedule import FlexibleWork, Meeting, Section, Travel, Week
 _PHYSICAL = {"Marietta", "Kennesaw"}
 
 
-def _dates(meeting: Meeting) -> set[date]:
+def meeting_dates(meeting: Meeting) -> set[date]:
     span = (meeting.last - meeting.first).days + 1
     days = (meeting.first + timedelta(days=i) for i in range(span))
     return {day for day in days if day.weekday() in meeting.days}.difference(meeting.exceptions)
@@ -56,7 +56,7 @@ def check_meetings(
     """Replay actual dates for a complete week or a proposed section."""
     calendar: dict[date, list[Meeting]] = defaultdict(list)
     for meeting in meetings:
-        dates = _dates(meeting)
+        dates = meeting_dates(meeting)
         if not dates:
             return ["Meeting has no active dates"]
         for day in dates:

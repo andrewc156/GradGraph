@@ -1,5 +1,7 @@
 """Re-solve named scenarios on the same posted record, policies and schedule."""
 
+from collections import defaultdict
+from datetime import timedelta
 from typing import Literal
 
 from pydantic import Field
@@ -61,24 +63,58 @@ class ComparedPlans(Model):
 
 def _meetings(plan: PlanResult):
     return sum(
-        len({d for section in week.sections for m in section.meetings for d in m.days})
+        len(
+            {
+                day.weekday()
+                for section in week.sections
+                for meeting in section.meetings
+                for day in meeting.dates()
+            }
+        )
         for week in plan.weeks
     )
 
 
-def _shifts(plan: PlanResult):
+def _shifts(plan: PlanResult) -> set[str]:
+    """Compare actual work dates even if one plan splits a recurring shift."""
+    active = defaultdict(set)
+    for week in plan.weeks:
+        shifts = [job.meeting for job in week.fixed] + week.shifts
+        for shift in shifts:
+            for date in shift.dates():
+                key = (week.term, date.weekday(), shift.start, shift.end, shift.campus)
+                active[key].add(date)
+
     days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
     def time(t):
         return f"{t // 60:02d}:{t % 60:02d}"
 
-    return {
-        f"{w.term} · {days[d]} {time(s.start)}–{time(s.end)} · {s.campus} · {s.first}–{s.last}"
-        + (" except " + ", ".join(map(str, sorted(s.exceptions))) if s.exceptions else "")
-        for w in plan.weeks
-        for s in w.shifts
-        for d in s.days
-    }
+    result = set()
+    for (term, weekday, start, end, campus), dates in active.items():
+        first, last = min(dates), max(dates)
+        label = f"{term} · {days[weekday]} {time(start)}–{time(end)} · {campus} · {first}"
+        if first != last:
+            label += f"–{last}"
+            skipped = [
+                first + timedelta(days=i)
+                for i in range(7, (last - first).days, 7)
+                if first + timedelta(days=i) not in dates
+            ]
+            if skipped:
+                label += " except " + ", ".join(map(str, skipped))
+        result.add(label)
+    return result
+
+
+def _finish_delta(before, after, start, next_start):
+    if before.finish and after.finish:
+        return term_number(after.finish) - term_number(before.finish)
+    if after.finish:
+        return term_number(after.finish) - term_number(next_start or start) + 1
+    if before.finish:
+        return -(term_number(before.finish) - term_number(start) + 1)
+    return 0
 
 
 def _finish_proven(plan: PlanResult) -> bool:
@@ -97,9 +133,8 @@ def plan_delta(
     if not before.validated or not after.validated:
         return None
 
-    def metrics(plan, origin):
+    def metrics(plan):
         return {
-            "terms": term_number(plan.finish) if plan.finish else term_number(origin) - 1,
             "credits": sum(plan.loads.values()),
             "summer_credits": sum(v for t, v in plan.loads.items() if t.startswith("Summer")),
             "peak": max(plan.loads.values(), default=0),
@@ -109,8 +144,9 @@ def plan_delta(
             "meeting_days": _meetings(plan),
         }
 
-    baseline = metrics(before, start)
-    diff = {k: v - baseline[k] for k, v in metrics(after, next_start or start).items()}
+    baseline = metrics(before)
+    diff = {k: v - baseline[k] for k, v in metrics(after).items()}
+    diff["terms"] = _finish_delta(before, after, start, next_start)
     changes = []
     first, second = _index(before), _index(after)
     for key in sorted(first.keys() | second.keys()):
@@ -178,14 +214,18 @@ def _signature(plan: PlanResult):
     return (
         tuple(
             sorted(
-                (r.attempt.key, r.attempt.term, r.attempt.credits, r.crn or "", r.attempt.grade)
+                (
+                    r.attempt.key,
+                    r.attempt.topic.casefold(),
+                    r.attempt.term,
+                    r.attempt.credits,
+                    r.crn or "",
+                    r.attempt.grade,
+                )
                 for r in plan.assignments
             )
         ),
         tuple(sorted(_shifts(plan))),
-        tuple(
-            sorted((w.term, job.meeting.model_dump_json()) for w in plan.weeks for job in w.fixed)
-        ),
     )
 
 

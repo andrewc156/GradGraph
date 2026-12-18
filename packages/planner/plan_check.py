@@ -24,7 +24,7 @@ from .planning_data import (
 )
 from .records import POINTS, duplicate_codes, term_number
 from .scenario import PlanRequest, credit_limit
-from .week_check import check_weeks
+from .week_check import check_weeks, meeting_dates
 
 
 def _metrics(req: PlanRequest, plan: PlanResult, unlisted: int):
@@ -45,7 +45,10 @@ def _metrics(req: PlanRequest, plan: PlanResult, unlisted: int):
                     and interval.campus != prefs.preferred_campus
                 ):
                     soft += 1
-                soft += len(set(interval.days) & set(prefs.avoid_days))
+                if prefs.avoid_days:
+                    soft += len(
+                        {d.weekday() for d in meeting_dates(interval)} & set(prefs.avoid_days)
+                    )
     conditional = {
         (s.course, s.term)
         for week in plan.weeks

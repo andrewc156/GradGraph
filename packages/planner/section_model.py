@@ -118,9 +118,11 @@ class SectionModel:
                             and meeting.campus != prefs.preferred_campus
                         ):
                             self.penalty.append(decision)
-                        self.penalty.append(
-                            len(set(meeting.days) & set(prefs.avoid_days)) * decision
-                        )
+                        if prefs.avoid_days:
+                            weekdays = {d.weekday() for d in meeting.dates()}
+                            self.penalty.append(
+                                len(weekdays.intersection(prefs.avoid_days)) * decision
+                            )
                 if (
                     not needs_section
                     and not availability.complete

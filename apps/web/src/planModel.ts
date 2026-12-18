@@ -41,6 +41,8 @@ export function changes(base: Plan, next: Plan) {
     const before = prev.get(key),
       after = items.get(key);
     if (
+      before?.attempt.course === after?.attempt.course &&
+      before?.attempt.topic === after?.attempt.topic &&
       before?.attempt.term === after?.attempt.term &&
       before?.crn === after?.crn &&
       before?.attempt.credits === after?.attempt.credits &&
