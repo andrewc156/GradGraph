@@ -54,15 +54,15 @@ Each linked record includes the original URLs, dates and SHA-256 hashes. Counts 
 
 | Edition | Same hours | Different hours | No listing | Unchecked | Later checks | Retrieved | Revision |
 |---|---:|---:|---:|---:|---:|---|---|
-| [2016-2017](../data/sources/semester_credits/2016-2017.json) | 113 | 0 | 1 | 0 | 54 | 2026-12-18 | `6179558d050a64bd` |
-| [2017-2018](../data/sources/semester_credits/2017-2018.json) | 114 | 0 | 0 | 0 | 20 | 2026-12-18 | `fe71198eb8f297d7` |
-| [2018-2019](../data/sources/semester_credits/2018-2019.json) | 119 | 0 | 2 | 0 | 36 | 2026-12-18 | `1d0366fddfb2a134` |
-| [2019-2020](../data/sources/semester_credits/2019-2020.json) | 118 | 0 | 0 | 0 | 26 | 2026-12-18 | `0030b2a272dab836` |
-| [2020-2021](../data/sources/semester_credits/2020-2021.json) | 119 | 0 | 0 | 0 | 26 | 2026-12-18 | `099802243157bf71` |
-| [2021-2022](../data/sources/semester_credits/2021-2022.json) | 95 | 0 | 0 | 17 | 26 | 2026-12-18 | `0640a3664d47bfcf` |
-| [2022-2023](../data/sources/semester_credits/2022-2023.json) | 47 | 0 | 0 | 65 | 22 | 2026-12-18 | `721cbc8fffbbd602` |
-| [2023-2024](../data/sources/semester_credits/2023-2024.json) | 47 | 0 | 0 | 66 | 22 | 2026-12-18 | `dcee57abe6e0079f` |
-| [2024-2025](../data/sources/semester_credits/2024-2025.json) | 47 | 0 | 0 | 79 | 22 | 2026-12-18 | `be5859adf1c63a33` |
+| [2016-2017](../data/sources/semester_credits/2016-2017.json) | 113 | 0 | 1 | 0 | 92 | 2026-12-18 | `15b7eec7a6227bf4` |
+| [2017-2018](../data/sources/semester_credits/2017-2018.json) | 114 | 0 | 0 | 0 | 90 | 2026-12-18 | `de5662408dc40b90` |
+| [2018-2019](../data/sources/semester_credits/2018-2019.json) | 119 | 0 | 2 | 0 | 110 | 2026-12-18 | `08a9279276c3c2f4` |
+| [2019-2020](../data/sources/semester_credits/2019-2020.json) | 118 | 0 | 0 | 0 | 102 | 2026-12-18 | `112237e5194af480` |
+| [2020-2021](../data/sources/semester_credits/2020-2021.json) | 119 | 0 | 0 | 0 | 37 | 2026-12-18 | `702abba598bb9b3a` |
+| [2021-2022](../data/sources/semester_credits/2021-2022.json) | 112 | 0 | 0 | 0 | 26 | 2026-12-18 | `d779b119896a905c` |
+| [2022-2023](../data/sources/semester_credits/2022-2023.json) | 112 | 0 | 0 | 0 | 26 | 2026-12-18 | `c30dbb92a4466c98` |
+| [2023-2024](../data/sources/semester_credits/2023-2024.json) | 113 | 0 | 0 | 0 | 28 | 2026-12-18 | `3596ba814f82652e` |
+| [2024-2025](../data/sources/semester_credits/2024-2025.json) | 126 | 0 | 0 | 0 | 28 | 2026-12-18 | `b2cb49c0d90bbfac` |
 | [2025-2026](../data/sources/semester_credits/2025-2026.json) | 144 | 0 | 0 | 0 | 32 | 2026-12-18 | `d94d6b238340fc6f` |
 | [2026-2027](../data/sources/semester_credits/2026-2027.json) | 158 | 0 | 0 | 0 | 316 | 2026-12-18 | `2b2c0152ba441d36` |
 

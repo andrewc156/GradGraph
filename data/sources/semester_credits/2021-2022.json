@@ -1497,6 +1497,261 @@
         3
       ]
     },
+    "PHYS 1111L": {
+      "source_id": "owl.202108.PHYS1111L.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=1111L&subj_code_in=PHYS",
+      "edition": "2021-2022",
+      "locator": "Owl Express · PHYS 1111L · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T20:47:29.467077+00:00",
+      "content_hash": "cb2cde9ca04c40a05b92e03a417f2422473582f791ce5979ca43467c4d9780ec",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Introductory Physics I Lab",
+      "hours": [
+        1
+      ]
+    },
+    "PHYS 1112": {
+      "source_id": "owl.202108.PHYS1112.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=1112&subj_code_in=PHYS",
+      "edition": "2021-2022",
+      "locator": "Owl Express · PHYS 1112 · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T20:47:31.565963+00:00",
+      "content_hash": "52153fcdcbf91ba6f44745e22119bf90059cc93382c00837c183807136160087",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Introductory Physics II",
+      "hours": [
+        3
+      ]
+    },
+    "PHYS 1112L": {
+      "source_id": "owl.202108.PHYS1112L.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=1112L&subj_code_in=PHYS",
+      "edition": "2021-2022",
+      "locator": "Owl Express · PHYS 1112L · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T20:47:33.693304+00:00",
+      "content_hash": "0e3614947fdadef412fd902d56009a0226baccae2681e70b877f8fce4cec490e",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Introductory Physics II Lab",
+      "hours": [
+        1
+      ]
+    },
+    "PHYS 2211": {
+      "source_id": "owl.202108.PHYS2211.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=2211&subj_code_in=PHYS",
+      "edition": "2021-2022",
+      "locator": "Owl Express · PHYS 2211 · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T20:47:35.783459+00:00",
+      "content_hash": "0078d3a6e970090ae7867cca45f15987a4291a65c7cc30392f8aa793c985d0b9",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Principles of Physics I",
+      "hours": [
+        3
+      ]
+    },
+    "PHYS 2211L": {
+      "source_id": "owl.202108.PHYS2211L.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=2211L&subj_code_in=PHYS",
+      "edition": "2021-2022",
+      "locator": "Owl Express · PHYS 2211L · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T20:47:37.883035+00:00",
+      "content_hash": "2f75fad0488856f04dca0c248e2d10bb0a9f137d21073a94be325fbc30a976ee",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Principles of Physics I Lab",
+      "hours": [
+        1
+      ]
+    },
+    "PHYS 2212": {
+      "source_id": "owl.202108.PHYS2212.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=2212&subj_code_in=PHYS",
+      "edition": "2021-2022",
+      "locator": "Owl Express · PHYS 2212 · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T20:47:39.981420+00:00",
+      "content_hash": "5e9d9635df137c75c362a918fa105d666f66c0f6024e6edd6f61519fc2b7c6d1",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Principles of Physics II",
+      "hours": [
+        3
+      ]
+    },
+    "PHYS 2212L": {
+      "source_id": "owl.202108.PHYS2212L.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=2212L&subj_code_in=PHYS",
+      "edition": "2021-2022",
+      "locator": "Owl Express · PHYS 2212L · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T20:47:42.069378+00:00",
+      "content_hash": "dcead9e4fc6d153106b5049a03514250e0c7e662c2f290d3289dccc02c86ef69",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Principles of Physics II Lab",
+      "hours": [
+        1
+      ]
+    },
+    "POLS 1101": {
+      "source_id": "owl.202108.POLS1101.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=1101&subj_code_in=POLS",
+      "edition": "2021-2022",
+      "locator": "Owl Express · POLS 1101 · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T20:47:44.163672+00:00",
+      "content_hash": "8c7aa789117a37e42f9ecd329fe5308cb1c3bcaba6a23a4db2654ba1dbf45be0",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "American Government",
+      "hours": [
+        3
+      ]
+    },
+    "POLS 2401": {
+      "source_id": "owl.202108.POLS2401.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=2401&subj_code_in=POLS",
+      "edition": "2021-2022",
+      "locator": "Owl Express · POLS 2401 · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T20:47:46.266768+00:00",
+      "content_hash": "61c022229223386161af47618dd35facd94e8bf17b21c768bbab5534116a8c67",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Global Issues",
+      "hours": [
+        3
+      ]
+    },
+    "PORT 1002": {
+      "source_id": "owl.202108.PORT1002.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=1002&subj_code_in=PORT",
+      "edition": "2021-2022",
+      "locator": "Owl Express · PORT 1002 · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T20:47:48.367166+00:00",
+      "content_hash": "5a4f679e9d9aa39cd2d27b8df45ddf4422e99e9a7cd91d06f6e53a3f5936a62b",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Intro Port Lang & Luso C II",
+      "hours": [
+        3
+      ]
+    },
+    "PSYC 1101": {
+      "source_id": "owl.202108.PSYC1101.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=1101&subj_code_in=PSYC",
+      "edition": "2021-2022",
+      "locator": "Owl Express · PSYC 1101 · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T20:47:50.464321+00:00",
+      "content_hash": "fe120c1ffea6d9681f9c3eaa37614ca045e5f5f2f12a40f8b59ead8a23a72a16",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Intro to General Psychology",
+      "hours": [
+        3
+      ]
+    },
+    "RELS 1102": {
+      "source_id": "owl.202108.RELS1102.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=1102&subj_code_in=RELS",
+      "edition": "2021-2022",
+      "locator": "Owl Express · RELS 1102 · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T20:47:52.570602+00:00",
+      "content_hash": "547d0786d2945df569caee5ccb5298033bd48bfc46e964fe503301b7a9717fc5",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Introduction to Religion",
+      "hours": [
+        3
+      ]
+    },
+    "RUSS 1002": {
+      "source_id": "owl.202108.RUSS1002.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=1002&subj_code_in=RUSS",
+      "edition": "2021-2022",
+      "locator": "Owl Express · RUSS 1002 · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T20:47:54.663973+00:00",
+      "content_hash": "4ee2f0dbd2b160449335994684a0504055d60a54e41d537cb9864c3123f693d0",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Introduction to Russian II",
+      "hours": [
+        3
+      ]
+    },
+    "SOCI 1101": {
+      "source_id": "owl.202108.SOCI1101.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=1101&subj_code_in=SOCI",
+      "edition": "2021-2022",
+      "locator": "Owl Express · SOCI 1101 · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T20:47:56.758604+00:00",
+      "content_hash": "335a1d0c100f7be9b75d9a16b59431be58f29f17e1ef60b74783c3382858a144",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Introduction to Sociology",
+      "hours": [
+        3
+      ]
+    },
+    "SPAN 1002": {
+      "source_id": "owl.202108.SPAN1002.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=1002&subj_code_in=SPAN",
+      "edition": "2021-2022",
+      "locator": "Owl Express · SPAN 1002 · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T20:47:58.851563+00:00",
+      "content_hash": "1408a44e32a743063b1541a9852ba9d08702ca905554eb19519537e8effb31fd",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Introduction to Spanish II",
+      "hours": [
+        3
+      ]
+    },
     "STAT 2332": {
       "source_id": "owl.202108.STAT2332.hours",
       "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=2332&subj_code_in=STAT",
@@ -1510,6 +1765,23 @@
       "format": "HTML",
       "finding": "The semester and catalog credit options agree.",
       "title": "Probability and Data Analysis",
+      "hours": [
+        3
+      ]
+    },
+    "STS 1101": {
+      "source_id": "owl.202108.STS1101.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=1101&subj_code_in=STS",
+      "edition": "2021-2022",
+      "locator": "Owl Express · STS 1101 · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T20:48:00.955869+00:00",
+      "content_hash": "50a8b330285b66c186167f21d6a0e0ad0a6fdbf896a80d94b31b9bef8e0e848c",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Science, Technology & Society",
       "hours": [
         3
       ]
@@ -1612,6 +1884,23 @@
       "format": "HTML",
       "finding": "The semester and catalog credit options agree.",
       "title": "Technical Writing",
+      "hours": [
+        3
+      ]
+    },
+    "TPS 1107": {
+      "source_id": "owl.202108.TPS1107.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202108&crse_numb_in=1107&subj_code_in=TPS",
+      "edition": "2021-2022",
+      "locator": "Owl Express · TPS 1107 · Fall 2021 credit hours",
+      "retrieved_at": "2026-12-18T20:48:03.063397+00:00",
+      "content_hash": "973b5111be960a3d9d0f4dd04b43eee66d7417ef749c2da60d80c735a7d11689",
+      "effective_from": "Fall 2021",
+      "effective_until": "Fall 2021",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Theatre in Society",
       "hours": [
         3
       ]

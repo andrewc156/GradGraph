@@ -2026,6 +2026,150 @@
     }
   },
   "later_terms": {
+    "BIOL 1107L": [
+      {
+        "source_id": "owl.202101.BIOL1107L.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=1107L&subj_code_in=BIOL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · BIOL 1107L · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T20:52:51.372072+00:00",
+        "content_hash": "a9e8c24727fcc0c743c2f6d74cda4295e19a562c16c87bb6d0baaa2aaa7a8aea",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Biological Principles I Lab",
+        "hours": [
+          1
+        ]
+      },
+      {
+        "source_id": "owl.202105.BIOL1107L.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=1107L&subj_code_in=BIOL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · BIOL 1107L · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T20:52:51.913131+00:00",
+        "content_hash": "64482e41434ca812574d2cda4c1ad64dd8de8e9ee93810adcabbc5a0cb8a096d",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Biological Principles I Lab",
+        "hours": [
+          1
+        ]
+      }
+    ],
+    "BIOL 1108L": [
+      {
+        "source_id": "owl.202101.BIOL1108L.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=1108L&subj_code_in=BIOL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · BIOL 1108L · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T20:52:52.464225+00:00",
+        "content_hash": "9efa0468b1e6e9347d7e81791423db738d6231f68f53677697e8bfc36868d471",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Biological Principles II Lab",
+        "hours": [
+          1
+        ]
+      },
+      {
+        "source_id": "owl.202105.BIOL1108L.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=1108L&subj_code_in=BIOL",
+        "edition": "2020-2021",
+        "locator": "Owl Express · BIOL 1108L · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T20:52:53.000495+00:00",
+        "content_hash": "e592eaeb3a04ca6a5ec0ab3ef220aa04725f00012e8734c9449ff1b9462d2854",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Biological Principles II Lab",
+        "hours": [
+          1
+        ]
+      }
+    ],
+    "CHEM 1211L": [
+      {
+        "source_id": "owl.202101.CHEM1211L.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=1211L&subj_code_in=CHEM",
+        "edition": "2020-2021",
+        "locator": "Owl Express · CHEM 1211L · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T20:52:53.555469+00:00",
+        "content_hash": "2ae1f1ce41fd526311c40670cd4eb05e15955ed393aa23a0fab4dfb14a7bf230",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Principles of Chemistry Lab I",
+        "hours": [
+          1
+        ]
+      },
+      {
+        "source_id": "owl.202105.CHEM1211L.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=1211L&subj_code_in=CHEM",
+        "edition": "2020-2021",
+        "locator": "Owl Express · CHEM 1211L · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T20:52:54.100253+00:00",
+        "content_hash": "c2c1f189ca0e541f4278bede081cf4df17baaccd7ea547719b264a3984c801d4",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Principles of Chemistry Lab I",
+        "hours": [
+          1
+        ]
+      }
+    ],
+    "CHEM 1212L": [
+      {
+        "source_id": "owl.202101.CHEM1212L.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=1212L&subj_code_in=CHEM",
+        "edition": "2020-2021",
+        "locator": "Owl Express · CHEM 1212L · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T20:52:54.729966+00:00",
+        "content_hash": "98abdf4ca381f42ab90ac05ccdc8159bd3fc071d920acdcc2d386183ba5bf437",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Principles of Chemistry Lab II",
+        "hours": [
+          1
+        ]
+      },
+      {
+        "source_id": "owl.202105.CHEM1212L.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=1212L&subj_code_in=CHEM",
+        "edition": "2020-2021",
+        "locator": "Owl Express · CHEM 1212L · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T20:52:55.289567+00:00",
+        "content_hash": "4ce074daa0f8957d9c53bf3d9cecfd338b4f30ee4a01b0b1b8e2f3a3da8e3103",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Principles of Chemistry Lab II",
+        "hours": [
+          1
+        ]
+      }
+    ],
     "CS 3305": [
       {
         "source_id": "owl.202101.CS3305.hours",
@@ -2057,6 +2201,61 @@
         "format": "HTML",
         "finding": "The semester and catalog credit options agree.",
         "title": "Data Structures",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "CS 3410": [
+      {
+        "source_id": "owl.202101.CS3410.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=3410&subj_code_in=CS",
+        "edition": "2020-2021",
+        "locator": "Owl Express · CS 3410 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T20:52:55.841387+00:00",
+        "content_hash": "f4df0a85dd55c1c658a75f86c9acc5d72dd90e35530b91c562830d23dfca5838",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Intro to Database Systems",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202105.CS3410.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202105&crse_numb_in=3410&subj_code_in=CS",
+        "edition": "2020-2021",
+        "locator": "Owl Express · CS 3410 · Summer 2021 credit hours",
+        "retrieved_at": "2026-12-18T20:52:56.395830+00:00",
+        "content_hash": "23410c0439e3fc00ed939875d5a365d1f31af675c347e311e8bf79964fb4bf73",
+        "effective_from": "Summer 2021",
+        "effective_until": "Summer 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Intro to Database Systems",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "CS 3502": [
+      {
+        "source_id": "owl.202101.CS3502.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202101&crse_numb_in=3502&subj_code_in=CS",
+        "edition": "2020-2021",
+        "locator": "Owl Express · CS 3502 · Spring 2021 credit hours",
+        "retrieved_at": "2026-12-18T20:52:56.935529+00:00",
+        "content_hash": "b0cee3b619afb0986ed16c990cddbbdd5f7a80c53700d9d1dc50c2c0fa579358",
+        "effective_from": "Spring 2021",
+        "effective_until": "Spring 2021",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Operating Systems",
         "hours": [
           3
         ]

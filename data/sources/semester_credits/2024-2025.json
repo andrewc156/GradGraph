@@ -1,6 +1,295 @@
 {
   "edition": "2024-2025",
   "entries": {
+    "AMST 1102": {
+      "source_id": "owl.202408.AMST1102.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1102&subj_code_in=AMST",
+      "edition": "2024-2025",
+      "locator": "Owl Express · AMST 1102 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:05.984557+00:00",
+      "content_hash": "6373a0f778bc047fda7d1a476dadeddf9ad55fedc314d45c24a124888bc4fa6f",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "American Identities",
+      "hours": [
+        3
+      ]
+    },
+    "ANTH 1102": {
+      "source_id": "owl.202408.ANTH1102.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1102&subj_code_in=ANTH",
+      "edition": "2024-2025",
+      "locator": "Owl Express · ANTH 1102 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:07.086184+00:00",
+      "content_hash": "7d86d3abfc90ccbaaa30dd9015df702c29fb6300d71631d172e2a6b4335ef46b",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Introduction to Anthropology",
+      "hours": [
+        3
+      ]
+    },
+    "ART 1107": {
+      "source_id": "owl.202408.ART1107.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1107&subj_code_in=ART",
+      "edition": "2024-2025",
+      "locator": "Owl Express · ART 1107 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:08.178567+00:00",
+      "content_hash": "5852a5728a62c32cb254a37223f91d60e95393e74d3619a37b7495ede071ea0c",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Art in Society",
+      "hours": [
+        3
+      ]
+    },
+    "ASIA 1102": {
+      "source_id": "owl.202408.ASIA1102.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1102&subj_code_in=ASIA",
+      "edition": "2024-2025",
+      "locator": "Owl Express · ASIA 1102 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:09.346354+00:00",
+      "content_hash": "a2584d5a9daf237578c8d779ce3afd618993dfe37022738fe40a297bf80f612d",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Intro to Asian Cultures",
+      "hours": [
+        3
+      ]
+    },
+    "BIOL 1107": {
+      "source_id": "owl.202408.BIOL1107.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1107&subj_code_in=BIOL",
+      "edition": "2024-2025",
+      "locator": "Owl Express · BIOL 1107 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:10.503998+00:00",
+      "content_hash": "1fd997b7ed5efd12ef54ed396fbd7182140db799c5108faec23cd9f6768d042d",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Principles of Biology I",
+      "hours": [
+        3
+      ]
+    },
+    "BIOL 1107L": {
+      "source_id": "owl.202408.BIOL1107L.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1107L&subj_code_in=BIOL",
+      "edition": "2024-2025",
+      "locator": "Owl Express · BIOL 1107L · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:11.592796+00:00",
+      "content_hash": "360b1cb5e4f1488207593ab4a4280094bf2c669a3128d23868aa4f84af99c661",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Principles of Biology I Lab",
+      "hours": [
+        1
+      ]
+    },
+    "BIOL 1108": {
+      "source_id": "owl.202408.BIOL1108.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1108&subj_code_in=BIOL",
+      "edition": "2024-2025",
+      "locator": "Owl Express · BIOL 1108 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:12.803877+00:00",
+      "content_hash": "188af52ba47547acd758394b65de940f36ce90368d9181900846eef46f4e54ac",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Principles of Biology II",
+      "hours": [
+        3
+      ]
+    },
+    "BIOL 1108L": {
+      "source_id": "owl.202408.BIOL1108L.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1108L&subj_code_in=BIOL",
+      "edition": "2024-2025",
+      "locator": "Owl Express · BIOL 1108L · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:13.900679+00:00",
+      "content_hash": "1323b166f665d5298d2eeb0675cfead00e6c1c5d3e5be533cc3743cce3e07cd9",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Principles of Biology II Lab",
+      "hours": [
+        1
+      ]
+    },
+    "BLCK 1102": {
+      "source_id": "owl.202408.BLCK1102.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1102&subj_code_in=BLCK",
+      "edition": "2024-2025",
+      "locator": "Owl Express · BLCK 1102 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:15.116029+00:00",
+      "content_hash": "0ca537c057f9c142b9d1f2310f35d0c35df484866f93f8844fc2f21a221f1d7b",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Issues in Black Studies",
+      "hours": [
+        3
+      ]
+    },
+    "CHEM 1211": {
+      "source_id": "owl.202408.CHEM1211.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1211&subj_code_in=CHEM",
+      "edition": "2024-2025",
+      "locator": "Owl Express · CHEM 1211 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:16.221073+00:00",
+      "content_hash": "a68c72e4a4b437420e7af81ae582d06afb44a23d0fee2fa5b7ae860d1d293afa",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Principles of Chemistry I",
+      "hours": [
+        3
+      ]
+    },
+    "CHEM 1211L": {
+      "source_id": "owl.202408.CHEM1211L.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1211L&subj_code_in=CHEM",
+      "edition": "2024-2025",
+      "locator": "Owl Express · CHEM 1211L · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:17.326598+00:00",
+      "content_hash": "d391a22e5ff5ba9f90cb4ccdd4e93692ea89191ce4c5739849ab449f7a496eaa",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Principles of Chemistry Lab I",
+      "hours": [
+        1
+      ]
+    },
+    "CHEM 1212": {
+      "source_id": "owl.202408.CHEM1212.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1212&subj_code_in=CHEM",
+      "edition": "2024-2025",
+      "locator": "Owl Express · CHEM 1212 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:18.428427+00:00",
+      "content_hash": "6ebeba04a3e4cf4fb293b25591bd8ed641f3997229ebd51984e3a9eca0d141f1",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Principles of Chemistry II",
+      "hours": [
+        3
+      ]
+    },
+    "CHEM 1212L": {
+      "source_id": "owl.202408.CHEM1212L.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1212L&subj_code_in=CHEM",
+      "edition": "2024-2025",
+      "locator": "Owl Express · CHEM 1212L · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:19.584861+00:00",
+      "content_hash": "989b574f17ce544056dae23e6d7ef618645ec355f3503b07fe198b058ae1885d",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Principles of Chemistry Lab II",
+      "hours": [
+        1
+      ]
+    },
+    "CHIN 1001": {
+      "source_id": "owl.202408.CHIN1001.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1001&subj_code_in=CHIN",
+      "edition": "2024-2025",
+      "locator": "Owl Express · CHIN 1001 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:20.682867+00:00",
+      "content_hash": "9ca3f4249833537b8ed66f6e56b07282ac5659f9db810424c48f137c3e448d73",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Elementary Chinese I",
+      "hours": [
+        3
+      ]
+    },
+    "CHIN 1002": {
+      "source_id": "owl.202408.CHIN1002.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1002&subj_code_in=CHIN",
+      "edition": "2024-2025",
+      "locator": "Owl Express · CHIN 1002 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:21.766596+00:00",
+      "content_hash": "382c0a6c7edb0a7dff9fb138431f547a8967ebb6199021b35b8649afbd65718b",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Elementary Chinese II",
+      "hours": [
+        3
+      ]
+    },
+    "COMM 1100": {
+      "source_id": "owl.202408.COMM1100.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1100&subj_code_in=COMM",
+      "edition": "2024-2025",
+      "locator": "Owl Express · COMM 1100 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:22.888231+00:00",
+      "content_hash": "c1c607299932a4c676d08d7a60f13b6f9e71ab3e438cf2add10477593b3d2622",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Human Communication",
+      "hours": [
+        3
+      ]
+    },
+    "CRJU 1101": {
+      "source_id": "owl.202408.CRJU1101.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1101&subj_code_in=CRJU",
+      "edition": "2024-2025",
+      "locator": "Owl Express · CRJU 1101 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:24.058725+00:00",
+      "content_hash": "89d0c9d68c26baabc26e219d181bcd786bda4d2634b5d7d0e379092224573d35",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Foundation of Criminal Justice",
+      "hours": [
+        3
+      ]
+    },
     "CS 3305": {
       "source_id": "owl.202408.CS3305.hours",
       "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=3305&subj_code_in=CS",
@@ -545,6 +834,397 @@
         3
       ]
     },
+    "DANC 1107": {
+      "source_id": "owl.202408.DANC1107.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1107&subj_code_in=DANC",
+      "edition": "2024-2025",
+      "locator": "Owl Express · DANC 1107 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:25.147689+00:00",
+      "content_hash": "f90278d44bd4718f96d7e2f96e26bcec6aefe1d0895a9f9fcc580babab4cf78b",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Dance in Society",
+      "hours": [
+        3
+      ]
+    },
+    "ECON 1000": {
+      "source_id": "owl.202408.ECON1000.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1000&subj_code_in=ECON",
+      "edition": "2024-2025",
+      "locator": "Owl Express · ECON 1000 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:26.246196+00:00",
+      "content_hash": "a726a245b94004aae83a31199b882247917de582d7d00ecd430f78acd39f3c50",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Contemporary Economic Issues",
+      "hours": [
+        2
+      ]
+    },
+    "ECON 2106": {
+      "source_id": "owl.202408.ECON2106.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=2106&subj_code_in=ECON",
+      "edition": "2024-2025",
+      "locator": "Owl Express · ECON 2106 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:27.333419+00:00",
+      "content_hash": "6a9f85ba599afec05e24dd5e292d87cddb5a463099d1851aa88818d2a72fa8a7",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Principles of Microeconomics",
+      "hours": [
+        3
+      ]
+    },
+    "ENGL 1101": {
+      "source_id": "owl.202408.ENGL1101.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1101&subj_code_in=ENGL",
+      "edition": "2024-2025",
+      "locator": "Owl Express · ENGL 1101 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:28.421432+00:00",
+      "content_hash": "d8f56a987508111bbd216ddbfd613005196028afcc2e103c5286c4d28943cb4c",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "English Composition I",
+      "hours": [
+        3
+      ]
+    },
+    "ENGL 1102": {
+      "source_id": "owl.202408.ENGL1102.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1102&subj_code_in=ENGL",
+      "edition": "2024-2025",
+      "locator": "Owl Express · ENGL 1102 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:29.523344+00:00",
+      "content_hash": "803c6a18870ea0f988384592315ef6fc5be58549a6e93ee97dfda62e47e63854",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "English Composition II",
+      "hours": [
+        3
+      ]
+    },
+    "ENGL 2110": {
+      "source_id": "owl.202408.ENGL2110.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=2110&subj_code_in=ENGL",
+      "edition": "2024-2025",
+      "locator": "Owl Express · ENGL 2110 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:30.626348+00:00",
+      "content_hash": "cec91bfd41be69324789206a5b92e029147cba0a170deb2c628462cd4eb7f5c1",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "World Literature",
+      "hours": [
+        3
+      ]
+    },
+    "ENGL 2120": {
+      "source_id": "owl.202408.ENGL2120.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=2120&subj_code_in=ENGL",
+      "edition": "2024-2025",
+      "locator": "Owl Express · ENGL 2120 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:31.727412+00:00",
+      "content_hash": "d88abb45aca80185bddb46f29056acf449f4f0778b0cc9dd4aa021f9e2052a9c",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "British Literature",
+      "hours": [
+        3
+      ]
+    },
+    "ENGL 2130": {
+      "source_id": "owl.202408.ENGL2130.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=2130&subj_code_in=ENGL",
+      "edition": "2024-2025",
+      "locator": "Owl Express · ENGL 2130 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:32.820721+00:00",
+      "content_hash": "6ffee50b4460c7210e21abb509615d2198529480c36bddd64e313f604e53fd1d",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "American Literature",
+      "hours": [
+        3
+      ]
+    },
+    "ENGL 2140": {
+      "source_id": "owl.202408.ENGL2140.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=2140&subj_code_in=ENGL",
+      "edition": "2024-2025",
+      "locator": "Owl Express · ENGL 2140 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:33.992415+00:00",
+      "content_hash": "664cf641c41472234480d19d3e1dc52820d2f9178368ead66ee717c04054eddb",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "African American Literature",
+      "hours": [
+        3
+      ]
+    },
+    "FREN 1001": {
+      "source_id": "owl.202408.FREN1001.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1001&subj_code_in=FREN",
+      "edition": "2024-2025",
+      "locator": "Owl Express · FREN 1001 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:35.104736+00:00",
+      "content_hash": "f14d89ba3cada40c5e96fe735a615f4ac9d77d883041b67dbf875c391f429900",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Elementary French I",
+      "hours": [
+        3
+      ]
+    },
+    "FREN 1002": {
+      "source_id": "owl.202408.FREN1002.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1002&subj_code_in=FREN",
+      "edition": "2024-2025",
+      "locator": "Owl Express · FREN 1002 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:36.212638+00:00",
+      "content_hash": "175b4cf64f0c0b80717935ec0581ae529fca92da070a69b7e359fa0b2fde41a2",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Elementary French II",
+      "hours": [
+        3
+      ]
+    },
+    "GEOG 1101": {
+      "source_id": "owl.202408.GEOG1101.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1101&subj_code_in=GEOG",
+      "edition": "2024-2025",
+      "locator": "Owl Express · GEOG 1101 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:37.328418+00:00",
+      "content_hash": "c46611b2ef09fee694bfd1c3fc0377453394fa67020e6ce2f873b5397ae54e2b",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Intro to Human Geography",
+      "hours": [
+        3
+      ]
+    },
+    "GRMN 1001": {
+      "source_id": "owl.202408.GRMN1001.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1001&subj_code_in=GRMN",
+      "edition": "2024-2025",
+      "locator": "Owl Express · GRMN 1001 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:38.418325+00:00",
+      "content_hash": "e1a0da9f90e449f028998bda87b54d917b43245c4441f0568f9726b229032c6f",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Elementary German I",
+      "hours": [
+        3
+      ]
+    },
+    "GRMN 1002": {
+      "source_id": "owl.202408.GRMN1002.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1002&subj_code_in=GRMN",
+      "edition": "2024-2025",
+      "locator": "Owl Express · GRMN 1002 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:39.554169+00:00",
+      "content_hash": "928d171b6fc5a4048c961bc4c0e9a517f7a3a04ab1367d2e7088514e1929c965",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Elementary German II",
+      "hours": [
+        3
+      ]
+    },
+    "GWST 1102": {
+      "source_id": "owl.202408.GWST1102.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1102&subj_code_in=GWST",
+      "edition": "2024-2025",
+      "locator": "Owl Express · GWST 1102 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:40.669488+00:00",
+      "content_hash": "e00b83b1349e0facbad2b112d2c305857b274be24254a7638513de7bb962d5b6",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Love and Sex",
+      "hours": [
+        3
+      ]
+    },
+    "HEBR 1001": {
+      "source_id": "owl.202408.HEBR1001.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1001&subj_code_in=HEBR",
+      "edition": "2024-2025",
+      "locator": "Owl Express · HEBR 1001 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:41.751604+00:00",
+      "content_hash": "54a45b799e8cbde1579690d8e20ee7aa30ecc45f3897cf8f878a43be04e605c1",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Intro Hebrew Lang & Culture I",
+      "hours": [
+        3
+      ]
+    },
+    "HEBR 1002": {
+      "source_id": "owl.202408.HEBR1002.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1002&subj_code_in=HEBR",
+      "edition": "2024-2025",
+      "locator": "Owl Express · HEBR 1002 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:42.930238+00:00",
+      "content_hash": "cd38b21773fa3bb47ac638b2367748b19f3dc3381229396950f71e3d24ff3506",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Elementary Hebrew II",
+      "hours": [
+        3
+      ]
+    },
+    "HIST 1100": {
+      "source_id": "owl.202408.HIST1100.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1100&subj_code_in=HIST",
+      "edition": "2024-2025",
+      "locator": "Owl Express · HIST 1100 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:44.029977+00:00",
+      "content_hash": "3e241c5fa7b339384cbda3d2f4d88e72fe4433891228217be4a94e9cdeca1352",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Survey of World History",
+      "hours": [
+        3
+      ]
+    },
+    "HIST 1111": {
+      "source_id": "owl.202408.HIST1111.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1111&subj_code_in=HIST",
+      "edition": "2024-2025",
+      "locator": "Owl Express · HIST 1111 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:45.134348+00:00",
+      "content_hash": "b25b17738a62d61046878f87018a4cf573a3dc88fd7a06dbffa83f11ef6e05c2",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Survey of World History I",
+      "hours": [
+        3
+      ]
+    },
+    "HIST 1112": {
+      "source_id": "owl.202408.HIST1112.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1112&subj_code_in=HIST",
+      "edition": "2024-2025",
+      "locator": "Owl Express · HIST 1112 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:46.258297+00:00",
+      "content_hash": "09c64d2adfcaef75c9f81af6c039632381ae4cbb84318c29d87582696d820a04",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Survey of World History II",
+      "hours": [
+        3
+      ]
+    },
+    "HIST 2111": {
+      "source_id": "owl.202408.HIST2111.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=2111&subj_code_in=HIST",
+      "edition": "2024-2025",
+      "locator": "Owl Express · HIST 2111 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:47.368474+00:00",
+      "content_hash": "29c5ffd4dc337e87b6900ea9113f234f80f466723bb54389b90e96ec0af41dfc",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Survey of U.S. History I",
+      "hours": [
+        3
+      ]
+    },
+    "HIST 2112": {
+      "source_id": "owl.202408.HIST2112.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=2112&subj_code_in=HIST",
+      "edition": "2024-2025",
+      "locator": "Owl Express · HIST 2112 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:48.470314+00:00",
+      "content_hash": "b852efa918556b4b72dce31d2e956e8b6323954fa60d4e41a03723cb4e6c85be",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Survey of U.S. History II",
+      "hours": [
+        3
+      ]
+    },
+    "ISD 2700": {
+      "source_id": "owl.202408.ISD2700.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=2700&subj_code_in=ISD",
+      "edition": "2024-2025",
+      "locator": "Owl Express · ISD 2700 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:49.565580+00:00",
+      "content_hash": "1ba0378c803d40d1ea78109ce38d9b102730a5cd86bb23c8dedcc436e72e928f",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Perspectives World of Work",
+      "hours": [
+        3
+      ]
+    },
     "IT 4823": {
       "source_id": "owl.202408.IT4823.hours",
       "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=4823&subj_code_in=IT",
@@ -630,6 +1310,227 @@
         3
       ]
     },
+    "ITAL 1001": {
+      "source_id": "owl.202408.ITAL1001.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1001&subj_code_in=ITAL",
+      "edition": "2024-2025",
+      "locator": "Owl Express · ITAL 1001 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:50.672857+00:00",
+      "content_hash": "c4da9c9a8cfe1f7c0d51bceeea87cb3664f0c743bd1631f8e7e4c2d6ff1bfc10",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Elementary Italian I",
+      "hours": [
+        3
+      ]
+    },
+    "ITAL 1002": {
+      "source_id": "owl.202408.ITAL1002.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1002&subj_code_in=ITAL",
+      "edition": "2024-2025",
+      "locator": "Owl Express · ITAL 1002 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:51.847123+00:00",
+      "content_hash": "e94f67c1f83965b3ae7a0fdf71c8f7b2bc41c03a57c4be8ea196916db257bf9b",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Elementary Italian II",
+      "hours": [
+        3
+      ]
+    },
+    "JAPN 1001": {
+      "source_id": "owl.202408.JAPN1001.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1001&subj_code_in=JAPN",
+      "edition": "2024-2025",
+      "locator": "Owl Express · JAPN 1001 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:52.932982+00:00",
+      "content_hash": "fa7c78afb44f5a72e58768198a001b953c8050283951975cf0c13cd5c22a5c87",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Elementary Japanese I",
+      "hours": [
+        3
+      ]
+    },
+    "JAPN 1002": {
+      "source_id": "owl.202408.JAPN1002.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1002&subj_code_in=JAPN",
+      "edition": "2024-2025",
+      "locator": "Owl Express · JAPN 1002 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:54.025671+00:00",
+      "content_hash": "9c1ffba2c1bfa98b9c80edbcdfd99b59ec8bcab62be34053c02b4764614334f7",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Elementary Japanese II",
+      "hours": [
+        3
+      ]
+    },
+    "KOR 1001": {
+      "source_id": "owl.202408.KOR1001.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1001&subj_code_in=KOR",
+      "edition": "2024-2025",
+      "locator": "Owl Express · KOR 1001 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:55.121497+00:00",
+      "content_hash": "5687e3a1016fb88731d189666429329f87705e8268da55ba6c5239a36169956d",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Intro to Korean Lang & Culture",
+      "hours": [
+        3
+      ]
+    },
+    "KOR 1002": {
+      "source_id": "owl.202408.KOR1002.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1002&subj_code_in=KOR",
+      "edition": "2024-2025",
+      "locator": "Owl Express · KOR 1002 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:56.206752+00:00",
+      "content_hash": "2f7851bfc711793eb98d14d450702f5a543eedbf75bead10c33adcd5df03d871",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Elementary Korean II",
+      "hours": [
+        3
+      ]
+    },
+    "LALS 1102": {
+      "source_id": "owl.202408.LALS1102.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1102&subj_code_in=LALS",
+      "edition": "2024-2025",
+      "locator": "Owl Express · LALS 1102 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:57.305662+00:00",
+      "content_hash": "fe69c7d86da457b812402b0ce8f25da3b86eb3f858c7e6d3093e3f1ca41380ba",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Understanding Latin America",
+      "hours": [
+        3
+      ]
+    },
+    "LATN 1001": {
+      "source_id": "owl.202408.LATN1001.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1001&subj_code_in=LATN",
+      "edition": "2024-2025",
+      "locator": "Owl Express · LATN 1001 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:58.404432+00:00",
+      "content_hash": "1069e9a01694abbe5b7a7ced93af62bf3c1ebf80759f73c49434c3912e2133b2",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Elementary Latin I",
+      "hours": [
+        3
+      ]
+    },
+    "LATN 1002": {
+      "source_id": "owl.202408.LATN1002.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1002&subj_code_in=LATN",
+      "edition": "2024-2025",
+      "locator": "Owl Express · LATN 1002 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:51:59.502120+00:00",
+      "content_hash": "74d38fd4f75d35c4ae95cacaf034aea440a7b6aa5ae7bc0785fda02f2ccfd47e",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Elementary Latin II",
+      "hours": [
+        3
+      ]
+    },
+    "LDRS 2300": {
+      "source_id": "owl.202408.LDRS2300.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=2300&subj_code_in=LDRS",
+      "edition": "2024-2025",
+      "locator": "Owl Express · LDRS 2300 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:52:00.611943+00:00",
+      "content_hash": "fd1a6142fb18e49f4bcde4a817221728c2e578a2f83e1f6907fd19ca7ec8ac6e",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Ldrshp & Int Competence",
+      "hours": [
+        3
+      ]
+    },
+    "MATH 1113": {
+      "source_id": "owl.202408.MATH1113.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1113&subj_code_in=MATH",
+      "edition": "2024-2025",
+      "locator": "Owl Express · MATH 1113 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:52:01.813232+00:00",
+      "content_hash": "1584181c322e5e73959dd2a5f3200e18101fb83dc52e92b65edeeaddd49d9a52",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Precalculus",
+      "hours": [
+        3
+      ]
+    },
+    "MATH 1179": {
+      "source_id": "owl.202408.MATH1179.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1179&subj_code_in=MATH",
+      "edition": "2024-2025",
+      "locator": "Owl Express · MATH 1179 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:52:02.912265+00:00",
+      "content_hash": "17b2321127cc755b74cfb732dbabf22d6e7793c52724be5ba16084c73d0cfcf6",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Calculus I for Life Sciences",
+      "hours": [
+        4
+      ]
+    },
+    "MATH 1190": {
+      "source_id": "owl.202408.MATH1190.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1190&subj_code_in=MATH",
+      "edition": "2024-2025",
+      "locator": "Owl Express · MATH 1190 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:52:04.012733+00:00",
+      "content_hash": "75de097eb18345dd883fea86982e1624047d10889dba5044450d95d805524f62",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Calculus I",
+      "hours": [
+        4
+      ]
+    },
     "MATH 2202": {
       "source_id": "owl.202408.MATH2202.hours",
       "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=2202&subj_code_in=MATH",
@@ -681,6 +1582,380 @@
         3
       ]
     },
+    "MUSI 1107": {
+      "source_id": "owl.202408.MUSI1107.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1107&subj_code_in=MUSI",
+      "edition": "2024-2025",
+      "locator": "Owl Express · MUSI 1107 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:52:05.137770+00:00",
+      "content_hash": "1942e5d24f2a6cd5c1c65fcfbe9d0f8176c1ebe6c1d51775596404139724f7ea",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Music in Society",
+      "hours": [
+        3
+      ]
+    },
+    "PAX 1102": {
+      "source_id": "owl.202408.PAX1102.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1102&subj_code_in=PAX",
+      "edition": "2024-2025",
+      "locator": "Owl Express · PAX 1102 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:52:06.256289+00:00",
+      "content_hash": "4b8065c5c709bbe5bff971a02469f2d503ff329356feca9cb83a3ce03de01c03",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Understanding Peace and Confli",
+      "hours": [
+        3
+      ]
+    },
+    "PHIL 2010": {
+      "source_id": "owl.202408.PHIL2010.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=2010&subj_code_in=PHIL",
+      "edition": "2024-2025",
+      "locator": "Owl Express · PHIL 2010 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:52:07.359784+00:00",
+      "content_hash": "4485a20b76326ae5337f2d976b08074de18d9adcc41122d5f5f472a9671955f5",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Intro to Philosophy",
+      "hours": [
+        3
+      ]
+    },
+    "PHYS 1111": {
+      "source_id": "owl.202408.PHYS1111.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1111&subj_code_in=PHYS",
+      "edition": "2024-2025",
+      "locator": "Owl Express · PHYS 1111 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:52:08.474179+00:00",
+      "content_hash": "ff8677fc61ce591069d3673da684604c249c5667627e8cc294291209b6e58f3c",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Introductory Physics I",
+      "hours": [
+        3
+      ]
+    },
+    "PHYS 1111L": {
+      "source_id": "owl.202408.PHYS1111L.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1111L&subj_code_in=PHYS",
+      "edition": "2024-2025",
+      "locator": "Owl Express · PHYS 1111L · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:52:09.645395+00:00",
+      "content_hash": "43ad9460839b61661579434917e15deaaa14bfbdc95b3b323f0b9ca2c4ad4c85",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Introductory Physics I Lab",
+      "hours": [
+        1
+      ]
+    },
+    "PHYS 1112": {
+      "source_id": "owl.202408.PHYS1112.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1112&subj_code_in=PHYS",
+      "edition": "2024-2025",
+      "locator": "Owl Express · PHYS 1112 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:52:10.762620+00:00",
+      "content_hash": "5c61ef918035d4d8cf1e425f49d77d2a182114c3d154689ad5f838ed504d201e",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Introductory Physics II",
+      "hours": [
+        3
+      ]
+    },
+    "PHYS 1112L": {
+      "source_id": "owl.202408.PHYS1112L.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1112L&subj_code_in=PHYS",
+      "edition": "2024-2025",
+      "locator": "Owl Express · PHYS 1112L · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:52:11.856992+00:00",
+      "content_hash": "c2c0f9a2dbecb0f2c4c61e6e3a55510eb625131bfe5b5fc3cb567db77a58f857",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Introductory Physics II Lab",
+      "hours": [
+        1
+      ]
+    },
+    "PHYS 2211": {
+      "source_id": "owl.202408.PHYS2211.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=2211&subj_code_in=PHYS",
+      "edition": "2024-2025",
+      "locator": "Owl Express · PHYS 2211 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:52:12.965443+00:00",
+      "content_hash": "523f93b271eaea659abb89c554f7bc955c39d063553ac8a4060f4ac1bb2a86ca",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Principles of Physics I",
+      "hours": [
+        3
+      ]
+    },
+    "PHYS 2211L": {
+      "source_id": "owl.202408.PHYS2211L.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=2211L&subj_code_in=PHYS",
+      "edition": "2024-2025",
+      "locator": "Owl Express · PHYS 2211L · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:52:14.064358+00:00",
+      "content_hash": "d42355f92b25d8f4e1965239030130ea2fa40db0b004cf21bc84b3f18144a8aa",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Principles of Physics I Lab",
+      "hours": [
+        1
+      ]
+    },
+    "PHYS 2212": {
+      "source_id": "owl.202408.PHYS2212.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=2212&subj_code_in=PHYS",
+      "edition": "2024-2025",
+      "locator": "Owl Express · PHYS 2212 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:52:15.164364+00:00",
+      "content_hash": "713dce4ee9e5a667f843607ad72872ca61ccec088854950f2d7caf8d369ecf62",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Principles of Physics II",
+      "hours": [
+        3
+      ]
+    },
+    "PHYS 2212L": {
+      "source_id": "owl.202408.PHYS2212L.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=2212L&subj_code_in=PHYS",
+      "edition": "2024-2025",
+      "locator": "Owl Express · PHYS 2212L · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:52:16.274021+00:00",
+      "content_hash": "9e771a2f633fca725f93dab375142931385c4b7b13c210e87ca2fdfa936454d0",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Principles of Physics II Lab",
+      "hours": [
+        1
+      ]
+    },
+    "POLS 1101": {
+      "source_id": "owl.202408.POLS1101.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1101&subj_code_in=POLS",
+      "edition": "2024-2025",
+      "locator": "Owl Express · POLS 1101 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:52:17.367766+00:00",
+      "content_hash": "6a9611ec65037b03f34950a06dc3b64cd35c43eb5d29a69d28d1823e1d8ded1b",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "American Government",
+      "hours": [
+        3
+      ]
+    },
+    "POLS 2401": {
+      "source_id": "owl.202408.POLS2401.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=2401&subj_code_in=POLS",
+      "edition": "2024-2025",
+      "locator": "Owl Express · POLS 2401 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:52:18.555215+00:00",
+      "content_hash": "b15217fcf23513452f450f7180c19063e475438acafc6ab32b8cb98f3a132ba4",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Global Issues",
+      "hours": [
+        3
+      ]
+    },
+    "PORT 1001": {
+      "source_id": "owl.202408.PORT1001.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1001&subj_code_in=PORT",
+      "edition": "2024-2025",
+      "locator": "Owl Express · PORT 1001 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:52:19.662454+00:00",
+      "content_hash": "e3af212754bf046079cf8e6fc24d646c9605567e9dd5a4a674080ffb0c1acb07",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Elementary Portuguese I",
+      "hours": [
+        3
+      ]
+    },
+    "PORT 1002": {
+      "source_id": "owl.202408.PORT1002.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1002&subj_code_in=PORT",
+      "edition": "2024-2025",
+      "locator": "Owl Express · PORT 1002 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:52:20.766339+00:00",
+      "content_hash": "6e3c3216de45f3e787ed6a698ea3416604586db9b9f191f13721010b4c6048ce",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Elementary Portuguese II",
+      "hours": [
+        3
+      ]
+    },
+    "PSYC 1101": {
+      "source_id": "owl.202408.PSYC1101.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1101&subj_code_in=PSYC",
+      "edition": "2024-2025",
+      "locator": "Owl Express · PSYC 1101 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:52:21.867036+00:00",
+      "content_hash": "6493169d316c4cd5c6d08fef3896b0709adf6edb70861cfa8feca2883e26a738",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Intro to General Psychology",
+      "hours": [
+        3
+      ]
+    },
+    "RELS 1102": {
+      "source_id": "owl.202408.RELS1102.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1102&subj_code_in=RELS",
+      "edition": "2024-2025",
+      "locator": "Owl Express · RELS 1102 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:52:22.967309+00:00",
+      "content_hash": "9ac0a09e1d334cdeda9eedca82947486680a7778b6a5a29c9a1361b24f2a236a",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Introduction to Religion",
+      "hours": [
+        3
+      ]
+    },
+    "RUSS 1001": {
+      "source_id": "owl.202408.RUSS1001.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1001&subj_code_in=RUSS",
+      "edition": "2024-2025",
+      "locator": "Owl Express · RUSS 1001 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:52:24.058407+00:00",
+      "content_hash": "c0223dfa62332093f74922b97848c820385a9a82acb033f596c2ef80ad204882",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Elementary Russian I",
+      "hours": [
+        3
+      ]
+    },
+    "RUSS 1002": {
+      "source_id": "owl.202408.RUSS1002.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1002&subj_code_in=RUSS",
+      "edition": "2024-2025",
+      "locator": "Owl Express · RUSS 1002 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:52:25.164076+00:00",
+      "content_hash": "975b23aa1bb85fdb4b8231dc522d0bd0bab3905a31251c07df54a9ab1c598e6f",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Elementary Russian II",
+      "hours": [
+        3
+      ]
+    },
+    "SOCI 1101": {
+      "source_id": "owl.202408.SOCI1101.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1101&subj_code_in=SOCI",
+      "edition": "2024-2025",
+      "locator": "Owl Express · SOCI 1101 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:52:26.274525+00:00",
+      "content_hash": "5f08e7577b5a474d1f3db1e4a2b78c7a0236c6c01dfa0d83d6fa501afea29b2f",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Introduction to Sociology",
+      "hours": [
+        3
+      ]
+    },
+    "SPAN 1001": {
+      "source_id": "owl.202408.SPAN1001.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1001&subj_code_in=SPAN",
+      "edition": "2024-2025",
+      "locator": "Owl Express · SPAN 1001 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:52:27.465575+00:00",
+      "content_hash": "a20ef5ea363a51187e422f30fdbc70b97335eddf3632d71afb27716f607d9506",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Elementary Spanish I",
+      "hours": [
+        3
+      ]
+    },
+    "SPAN 1002": {
+      "source_id": "owl.202408.SPAN1002.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1002&subj_code_in=SPAN",
+      "edition": "2024-2025",
+      "locator": "Owl Express · SPAN 1002 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:52:28.599684+00:00",
+      "content_hash": "8e4b6ca49ac92d53db35453e23a87b2068d0ce443b336499cc7fedd7ce225087",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Elementary Spanish II",
+      "hours": [
+        3
+      ]
+    },
     "STAT 2332": {
       "source_id": "owl.202408.STAT2332.hours",
       "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=2332&subj_code_in=STAT",
@@ -694,6 +1969,23 @@
       "format": "HTML",
       "finding": "The semester and catalog credit options agree.",
       "title": "Probability and Data Analysis",
+      "hours": [
+        3
+      ]
+    },
+    "STS 1101": {
+      "source_id": "owl.202408.STS1101.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1101&subj_code_in=STS",
+      "edition": "2024-2025",
+      "locator": "Owl Express · STS 1101 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:52:29.700757+00:00",
+      "content_hash": "59bd9127ed347f6e9731e1438bb48b1ddb7d15a8ecc30875f60c736c94725d41",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Science, Technology & Society",
       "hours": [
         3
       ]
@@ -796,6 +2088,57 @@
       "format": "HTML",
       "finding": "The semester and catalog credit options agree.",
       "title": "Technical Writing",
+      "hours": [
+        3
+      ]
+    },
+    "TPS 1107": {
+      "source_id": "owl.202408.TPS1107.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1107&subj_code_in=TPS",
+      "edition": "2024-2025",
+      "locator": "Owl Express · TPS 1107 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:52:30.800879+00:00",
+      "content_hash": "33f938390a4d3695c6d5f13394ba443ac983efe4305a605eee6d3f948c944a70",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Theatre in Society",
+      "hours": [
+        3
+      ]
+    },
+    "WLC 1002": {
+      "source_id": "owl.202408.WLC1002.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=1002&subj_code_in=WLC",
+      "edition": "2024-2025",
+      "locator": "Owl Express · WLC 1002 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:52:31.900605+00:00",
+      "content_hash": "d9eef882d47773d5598fb339b7210485e740e4912f84b147f587639a153a2c7c",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Elem World Lang & Culture II",
+      "hours": [
+        3
+      ]
+    },
+    "WLC 2209": {
+      "source_id": "owl.202408.WLC2209.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202408&crse_numb_in=2209&subj_code_in=WLC",
+      "edition": "2024-2025",
+      "locator": "Owl Express · WLC 2209 · Fall 2024 credit hours",
+      "retrieved_at": "2026-12-18T20:52:32.999066+00:00",
+      "content_hash": "e39f31444b96cfee39b01df1d2d5a6992b1c7f26b99e8db1b91c09988c8f0f9c",
+      "effective_from": "Fall 2024",
+      "effective_until": "Fall 2024",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "World Languages & Cultures",
       "hours": [
         3
       ]
@@ -1159,6 +2502,114 @@
         "title": "Professional Practices & Ethic",
         "hours": [
           2
+        ]
+      }
+    ],
+    "MATH 1113": [
+      {
+        "source_id": "owl.202501.MATH1113.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202501&crse_numb_in=1113&subj_code_in=MATH",
+        "edition": "2024-2025",
+        "locator": "Owl Express · MATH 1113 · Spring 2025 credit hours",
+        "retrieved_at": "2026-12-18T20:44:30.921655+00:00",
+        "content_hash": "a77ccad7da9142f32dfe515b8cafb309457703722c562dc57dce28647297a384",
+        "effective_from": "Spring 2025",
+        "effective_until": "Spring 2025",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Precalculus",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202505.MATH1113.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202505&crse_numb_in=1113&subj_code_in=MATH",
+        "edition": "2024-2025",
+        "locator": "Owl Express · MATH 1113 · Summer 2025 credit hours",
+        "retrieved_at": "2026-12-18T20:44:35.108739+00:00",
+        "content_hash": "c845d5d77d2b93a3b66a72bbed42246b243e3a07971c107119fd9c9ec1db4441",
+        "effective_from": "Summer 2025",
+        "effective_until": "Summer 2025",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Precalculus",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "MATH 1179": [
+      {
+        "source_id": "owl.202501.MATH1179.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202501&crse_numb_in=1179&subj_code_in=MATH",
+        "edition": "2024-2025",
+        "locator": "Owl Express · MATH 1179 · Spring 2025 credit hours",
+        "retrieved_at": "2026-12-18T20:44:39.302899+00:00",
+        "content_hash": "3e78330e5c13fb588d52ee628ce6bd21fa360b2db406569bb50e2391e88c191b",
+        "effective_from": "Spring 2025",
+        "effective_until": "Spring 2025",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Calculus I for Life Sciences",
+        "hours": [
+          4
+        ]
+      },
+      {
+        "source_id": "owl.202505.MATH1179.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202505&crse_numb_in=1179&subj_code_in=MATH",
+        "edition": "2024-2025",
+        "locator": "Owl Express · MATH 1179 · Summer 2025 credit hours",
+        "retrieved_at": "2026-12-18T20:44:43.496492+00:00",
+        "content_hash": "8959c009ee602250f2a2fd421309c6d4406fc3d24221579a5822de3d69beff0c",
+        "effective_from": "Summer 2025",
+        "effective_until": "Summer 2025",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Calculus I for Life Sciences",
+        "hours": [
+          4
+        ]
+      }
+    ],
+    "MATH 1190": [
+      {
+        "source_id": "owl.202501.MATH1190.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202501&crse_numb_in=1190&subj_code_in=MATH",
+        "edition": "2024-2025",
+        "locator": "Owl Express · MATH 1190 · Spring 2025 credit hours",
+        "retrieved_at": "2026-12-18T20:44:47.689726+00:00",
+        "content_hash": "596ba17b11956b6b74b5b1117bad13933a73ffb4cd9453ddf3c01ee7172ddd30",
+        "effective_from": "Spring 2025",
+        "effective_until": "Spring 2025",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Calculus I",
+        "hours": [
+          4
+        ]
+      },
+      {
+        "source_id": "owl.202505.MATH1190.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202505&crse_numb_in=1190&subj_code_in=MATH",
+        "edition": "2024-2025",
+        "locator": "Owl Express · MATH 1190 · Summer 2025 credit hours",
+        "retrieved_at": "2026-12-18T20:44:51.892488+00:00",
+        "content_hash": "8e5ed3c4dcd316669626638bc10a1704c077762372be4cc48ef0719af3f3a563",
+        "effective_from": "Summer 2025",
+        "effective_until": "Summer 2025",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Calculus I",
+        "hours": [
+          4
         ]
       }
     ],
