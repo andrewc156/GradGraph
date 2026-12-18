@@ -1,5 +1,5 @@
 {
-  "version": "e26f24ca82503131",
+  "version": "30075534f0d7c185",
   "year": "2016-2017",
   "program": "Computer Science, B.S.",
   "institution": "Kennesaw State University",
@@ -705,7 +705,10 @@
       "operator": "carryover",
       "hours": 1,
       "grade": "C",
-      "courses": [],
+      "courses": [
+        "MATH 1190",
+        "MATH 2202"
+      ],
       "bundles": [],
       "donor": "core.applied",
       "min_cs": 0,
@@ -722,7 +725,12 @@
       "operator": "carryover",
       "hours": 1,
       "grade": "C",
-      "courses": [],
+      "courses": [
+        "BIOL 1108L",
+        "CHEM 1212L",
+        "PHYS 1112L",
+        "PHYS 2212L"
+      ],
       "bundles": [],
       "donor": "core.science",
       "min_cs": 0,

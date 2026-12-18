@@ -44,30 +44,33 @@ class Credit:
             return False
         if rule.operator == "any_of" and self.hours < rule.hours:
             return False
+        minimum = rule.grade
+        if minimum == "B" and any(
+            ex.kind == "progression"
+            and self.code in ex.courses
+            and (not ex.rule or ex.rule == rule.id)
+            and ex.active(request.as_of)
+            for ex in request.approvals
+        ):
+            minimum = "C"
+        if self.code in rule.topic_for and not all(
+            row.topic.casefold() in {request.branch, PATHS[request.branch].casefold()}
+            for row in self.inputs
+        ):
+            return False
+        return self.meets_grade(minimum)
+
+    def meets_grade(self, minimum: str) -> bool:
         for row in self.inputs:
-            minimum = rule.grade
-            if minimum == "B" and any(
-                ex.kind == "progression"
-                and self.code in ex.courses
-                and (not ex.rule or ex.rule == rule.id)
-                and ex.active(request.as_of)
-                for ex in request.approvals
-            ):
-                minimum = "C"
-            approved_pass = row.grade in ("K", "S", "EX", "T", "P") and (
-                row.approved or self.authorization
-            )
-            if (
-                POINTS.get(row.grade, 1 if row.earned else 0) < POINTS[minimum]
-                and not approved_pass
-            ):
-                return False
-            if self.code in rule.topic_for and row.topic.casefold() not in {
-                request.branch,
-                PATHS[request.branch].casefold(),
-            }:
+            if row.grade in POINTS:
+                if POINTS[row.grade] < POINTS[minimum]:
+                    return False
+            elif not row.earned or not (minimum == "D" or row.approved or self.authorization):
                 return False
         return True
+
+    def carries(self, rule: Rule) -> bool:
+        return self.code in rule.courses and self.meets_grade(rule.grade)
 
 
 def credit_options(rows: list[Attempt], edition: Edition, request: AuditRequest):

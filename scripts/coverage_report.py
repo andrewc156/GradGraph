@@ -66,12 +66,20 @@ def report() -> str:
             "| Check | Example | Evidence |",
             "|---|---|---|",
             "| Prerequisites versus admission | The 2018–19 admission threshold covers the second pair. The 2025–26 progression condition covers all four. | [Edition boundaries](../tests/test_editions.py) |",
-            "| Math, science, field and carryovers | Reject missing labs, missing surplus and invented credit. | [Allocation](../tests/test_audit.py), [tampering](../tests/test_audit_extra.py) |",
+            "| Math, science, field and carryovers | Reject missing labs, missing surplus and invented credit. | [Carryovers](../tests/test_carryovers.py), [substitutions](../tests/test_credit_witnesses.py), [tampering](../tests/test_audit_extra.py) |",
             "| Major, additional and electives | No credit reuse. Check the CS quota, the upper math choice, retired labs and all three concentrations. | [Year-specific ledgers](../tests/test_editions.py) |",
             "| Equivalence | A shared number cannot authorize a prefix substitution. Scope and date limit each decision. | [Approval cases](../tests/test_audit.py) |",
             "| Course details | Check source digests and PDF pages or dated course links. Require exact allowed credits. | [Checks](../tests/test_course_evidence.py), [verification instructions](import.md) |",
             "| Catalog status | A qualifying summer counts. A missed academic year, major change or readmission limits the window. | [Eligibility](../tests/test_history.py), [comparison](../tests/test_compare.py) |",
             "| Graduation | Verify residence, level, institutional and cumulative GPAs, and the four legislative requirements. | [Checks](../tests/test_graduation.py), [GPA](../tests/test_gpa.py) |",
+            "",
+            (
+                "A carryover needs an actual fourth math hour or an eighth science hour. "
+                "For science the model assigns the surplus to a stand-alone lab or a combined laboratory course. "
+                "An ordered sequence uses the second lab. The receiving field or major requires C on that credit. "
+                "The catalog does not settle every mixed-grade combination. Confirm the allocation before repeating any course. "
+                "An accepted non-letter grade still needs evidence that the receiving minimum is met."
+            ),
             "",
             "## Dated university policies",
             "",

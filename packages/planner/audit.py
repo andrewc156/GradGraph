@@ -39,6 +39,21 @@ def conditional_record(req: AuditRequest) -> AuditRequest:
     return req.model_copy(update={"attempts": rows, "as_of": cutoff})
 
 
+def science_review(rows, edition: Edition) -> list[str]:
+    science = next((r for r in edition.rules if r.id == "core.science"), None)
+    if science and any(
+        a.course in science.candidates and a.grade in {"D", "K", "S", "T", "EX", "P"} for a in rows
+    ):
+        return [
+            (
+                "Confirm the science carryover with advising before repeating a course. "
+                "The projection tests the C minimum on the surplus lab hour and allows a D "
+                "on credits used only in general education."
+            )
+        ]
+    return []
+
+
 def recognized(req: AuditRequest, edition: Edition):
     gpa = posted_gpa(req.attempts, req.as_of)
     ids = {line.attempt_id for line in gpa.ledger if line.earned_hours}
@@ -57,6 +72,7 @@ def recognized(req: AuditRequest, edition: Edition):
                 issues.append(
                     f"{a.course} has {a.credits} hours. Confirm this value against the catalog."
                 )
+    issues.extend(science_review(rows, edition))
     for ex in req.approvals:
         if not ex.active(req.as_of):
             issues.append(

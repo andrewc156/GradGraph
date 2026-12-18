@@ -168,7 +168,7 @@ class Rule(Model):
             raise ValueError(f"Empty choice in {self.id}")
         if self.operator == "sequence" and (not self.bundles or not all(self.bundles)):
             raise ValueError(f"Missing sequence in {self.id}")
-        if self.operator == "carryover" and (not self.donor or self.hours != 1):
+        if self.operator == "carryover" and (not self.donor or self.hours != 1 or not self.courses):
             raise ValueError(f"Missing donor in {self.id}")
         return self
 
@@ -230,6 +230,9 @@ class Edition(Model):
             ids = {r.id for r in rules}
             if len(ids) != len(rules) or sum(r.hours for r in rules) != 120:
                 raise ValueError(f"Check {branch} total and unique rule IDs")
+            donors = [r.donor for r in rules if r.donor]
+            if len(set(donors)) != len(donors):
+                raise ValueError("A surplus hour can only have one recipient")
             for r in rules:
                 if (
                     r.source_id not in source_ids
@@ -237,6 +240,10 @@ class Edition(Model):
                     or (r.donor and r.donor not in ids)
                 ):
                     raise ValueError(f"Missing reference for {r.id}")
+                if r.donor:
+                    origin = next(other for other in rules if other.id == r.donor)
+                    if origin.donor or not r.candidates <= origin.candidates:
+                        raise ValueError(f"Incorrect carryover source for {r.id}")
         return self
 
 

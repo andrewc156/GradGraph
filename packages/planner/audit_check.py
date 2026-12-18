@@ -87,11 +87,16 @@ def check_audit(request: AuditRequest, payload: dict) -> list[str]:
             amounts[part] += a.hours
             if amounts[part] > limit:
                 errors.append(f"Applied more than the approved credit in {key}")
-            if (
-                a.rule_id != key
-                and POINTS.get(rows[a.attempt_id].grade, 2) < POINTS[carry[key].rule.grade]
-            ):
-                errors.append("Carryover grade below required grade")
+            if a.rule_id != key:
+                receiving = carry[key].rule
+                if a.applied_as not in receiving.courses:
+                    errors.append("Unapproved source of surplus credit")
+                for row in credit.inputs:
+                    if row.grade in POINTS:
+                        if POINTS[row.grade] < POINTS[receiving.grade]:
+                            errors.append("Carryover grade below required grade")
+                    elif not (row.approved or credit.authorization):
+                        errors.append("Missing approval for a non-letter carryover")
             for row in credit.inputs:
                 routes[row.id].add(route)
                 used_by[row.id].add(key)

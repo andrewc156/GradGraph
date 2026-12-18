@@ -181,7 +181,6 @@ def compile_edition(f: Facts) -> Edition:
     if set(f.titles) & set(f.credit_overrides) != set(f.credit_overrides):
         raise ValueError(f"Missing course title {set(f.credit_overrides) - set(f.titles)}")
     courses = reviewed_courses(f)
-    version = hashlib.sha256(json.dumps(f.model_dump(), sort_keys=True).encode()).hexdigest()[:16]
     degree = f"degree.{f.year}"
     core = f"core.{f.year}"
     if not all(
@@ -274,7 +273,14 @@ def compile_edition(f: Facts) -> Edition:
                 locator="Area F / Science elective",
             )
         )
-    for slot, label in (("applied", "Mathematics"), ("science", "Laboratory science")):
+    # The fourth hour comes from a four-credit math course or a lab component.
+    # In an ordered science sequence only the second lab has a surplus hour.
+    math = [c for c in f.core["applied"] if courses[c].credits == 4]
+    labs = [pair[-1] for pair in (f.science_sequences or f.science_pairs)]
+    for slot, label, donors in (
+        ("applied", "Mathematics", math),
+        ("science", "Laboratory science", labs),
+    ):
         rules.append(
             Rule(
                 id="carry." + slot,
@@ -284,6 +290,7 @@ def compile_edition(f: Facts) -> Edition:
                 grade="C",
                 operator="carryover",
                 donor="core." + slot,
+                courses=donors,
                 source_id=degree,
                 locator=f.transfer_to.title() + " / carryover",
             )
@@ -334,7 +341,7 @@ def compile_edition(f: Facts) -> Edition:
             )
         ]
     edition = Edition(
-        version=version,
+        version="",
         year=f.year,
         program=f.title,
         institution=f.university,
@@ -357,6 +364,8 @@ def compile_edition(f: Facts) -> Edition:
         review_leads=f.review_leads,
         cumulative_minimum=f.cumulative_minimum,
     )
+    revision = [f.model_dump(), edition.model_dump(exclude={"version"})]
+    edition.version = hashlib.sha256(json.dumps(revision, sort_keys=True).encode()).hexdigest()[:16]
     for key, hours in entry["expected_bucket_hours"].items():
         group = {
             "general_education": "core",

@@ -8,7 +8,7 @@ from ortools.sat.python import cp_model
 from .audit_types import Allocation, AuditRequest, Progress
 from .catalog import Edition, Rule, upper_cs
 from .credits import Credit, credit_options, requirements, waived
-from .records import POINTS, Attempt
+from .records import Attempt
 
 
 @dataclass
@@ -44,9 +44,7 @@ def _match(
         model.add(met == used)
         model.add(donor_hours >= donor.rule.hours + 1).only_enforce_if(met)
         model.add(met <= donor.satisfied)
-        for option in donor.choices:
-            if any(POINTS.get(row.grade, 2) < POINTS[rule.grade] for row, _ in option.credit.parts):
-                model.add(option.take + met <= 1)
+        model.add(met <= sum(c.take for c in donor.choices if c.credit.carries(rule)))
         return Match(rule, [], used, met, False)
 
     amount = sum(c.credit.hours * c.take for c in choices)
@@ -177,48 +175,49 @@ class AllocationModel:
         }
         for rid, match in self.matches.items():
             room = solver.value(match.hours)
-            choices = match.choices
+            choices = [c.credit for c in match.choices if solver.value(c.take)]
+            receiving = carry.get(rid)
+            source = None
+            if receiving:
+                source = max((c for c in choices if c.carries(receiving)), key=lambda c: c.code)
+            if match.rule.operator == "sequence":
+                # Leave every one-hour lab visible when the eighth hour goes unused.
+                choices.sort(key=lambda c: c.hours)
+            parts = [(c, row, hours) for c in choices for row, hours in c.parts]
             if match.rule.group in {"major", "electives"}:
-                choices = sorted(
-                    choices,
-                    key=lambda choice: all(
-                        row.instruction and row.level >= 3000 for row, _ in choice.credit.parts
-                    ),
-                    reverse=True,
+                parts.sort(
+                    key=lambda item: item[1].instruction and item[1].level >= 3000, reverse=True
                 )
-            for option in choices:
-                if not solver.value(option.take):
-                    continue
-                for row, amount in option.credit.parts:
-                    take = min(room, amount)
-                    base = {
-                        "attempt_id": row.id,
-                        "course": row.course,
-                        "applied_as": option.credit.code,
-                        "substitution": option.credit.substitution,
-                    }
-                    if take:
-                        ledger[rid].append(
-                            Allocation(
-                                **base,
-                                rule_id=rid,
-                                hours=take,
-                                reason=match.rule.title,
-                                authorization=option.credit.authorization,
-                            )
+            for credit, row, amount in parts:
+                base = {
+                    "attempt_id": row.id,
+                    "course": row.course,
+                    "applied_as": credit.code,
+                    "substitution": credit.substitution,
+                }
+                if credit is source and row is credit.parts[-1][0]:
+                    ledger[receiving.id].append(
+                        Allocation(
+                            **base,
+                            rule_id=receiving.id,
+                            hours=1,
+                            reason=f"One surplus credit from {rid}",
+                            authorization=receiving.source_id,
                         )
-                        room -= take
-                    if take < amount and rid in carry:
-                        receiving = carry.pop(rid)
-                        ledger[receiving.id].append(
-                            Allocation(
-                                **base,
-                                rule_id=receiving.id,
-                                hours=1,
-                                reason=f"One surplus credit from {rid}",
-                                authorization=receiving.source_id,
-                            )
+                    )
+                    amount -= 1
+                take = min(room, amount)
+                if take:
+                    ledger[rid].append(
+                        Allocation(
+                            **base,
+                            rule_id=rid,
+                            hours=take,
+                            reason=match.rule.title,
+                            authorization=credit.authorization,
                         )
+                    )
+                    room -= take
         progress = []
         for rule in self.rules:
             match = self.matches[rule.id]

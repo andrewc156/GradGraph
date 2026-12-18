@@ -25,12 +25,14 @@ The [32 passing ledgers](../fixtures/transcripts.py) are specified independently
 | Check | Example | Evidence |
 |---|---|---|
 | Prerequisites versus admission | The 2018–19 admission threshold covers the second pair. The 2025–26 progression condition covers all four. | [Edition boundaries](../tests/test_editions.py) |
-| Math, science, field and carryovers | Reject missing labs, missing surplus and invented credit. | [Allocation](../tests/test_audit.py), [tampering](../tests/test_audit_extra.py) |
+| Math, science, field and carryovers | Reject missing labs, missing surplus and invented credit. | [Carryovers](../tests/test_carryovers.py), [substitutions](../tests/test_credit_witnesses.py), [tampering](../tests/test_audit_extra.py) |
 | Major, additional and electives | No credit reuse. Check the CS quota, the upper math choice, retired labs and all three concentrations. | [Year-specific ledgers](../tests/test_editions.py) |
 | Equivalence | A shared number cannot authorize a prefix substitution. Scope and date limit each decision. | [Approval cases](../tests/test_audit.py) |
 | Course details | Check source digests and PDF pages or dated course links. Require exact allowed credits. | [Checks](../tests/test_course_evidence.py), [verification instructions](import.md) |
 | Catalog status | A qualifying summer counts. A missed academic year, major change or readmission limits the window. | [Eligibility](../tests/test_history.py), [comparison](../tests/test_compare.py) |
 | Graduation | Verify residence, level, institutional and cumulative GPAs, and the four legislative requirements. | [Checks](../tests/test_graduation.py), [GPA](../tests/test_gpa.py) |
+
+A carryover needs an actual fourth math hour or an eighth science hour. For science the model assigns the surplus to a stand-alone lab or a combined laboratory course. An ordered sequence uses the second lab. The receiving field or major requires C on that credit. The catalog does not settle every mixed-grade combination. Confirm the allocation before repeating any course. An accepted non-letter grade still needs evidence that the receiving minimum is met.
 
 ## Dated university policies
 
@@ -45,7 +47,7 @@ The [32 passing ledgers](../fixtures/transcripts.py) are specified independently
 
 ## 2016-2017
 
-Revision [e26f24ca82503131](../data/sources/editions/2016-2017.json). Options include General electives.
+Revision [30075534f0d7c185](../data/sources/editions/2016-2017.json). Options include General electives.
 
 Course descriptions checked for 0 of 114 named courses. [Dated entries and page numbers](../data/sources/editions/2016-2017.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -70,7 +72,7 @@ Unconfirmed course details include 114 codes. See the edition file for all cours
 
 ## 2017-2018
 
-Revision [22af946dedda55dd](../data/sources/editions/2017-2018.json). Options include General electives.
+Revision [f3a01afe9413ba4f](../data/sources/editions/2017-2018.json). Options include General electives.
 
 Course descriptions checked for 114 of 114 named courses. [Dated entries and page numbers](../data/sources/editions/2017-2018.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -94,7 +96,7 @@ Course descriptions checked for 114 of 114 named courses. [Dated entries and pag
 
 ## 2018-2019
 
-Revision [5904b42743888a0e](../data/sources/editions/2018-2019.json). Options include General electives.
+Revision [2d778d24c97751c5](../data/sources/editions/2018-2019.json). Options include General electives.
 
 Course descriptions checked for 119 of 119 named courses. [Dated entries and page numbers](../data/sources/editions/2018-2019.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -115,7 +117,7 @@ Course descriptions checked for 119 of 119 named courses. [Dated entries and pag
 
 ## 2019-2020
 
-Revision [dda5bac5fc389414](../data/sources/editions/2019-2020.json). Options include General electives.
+Revision [9a774f108356a715](../data/sources/editions/2019-2020.json). Options include General electives.
 
 Course descriptions checked for 118 of 118 named courses. [Dated entries and page numbers](../data/sources/editions/2019-2020.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -132,7 +134,7 @@ Course descriptions checked for 118 of 118 named courses. [Dated entries and pag
 
 ## 2020-2021
 
-Revision [7f98ef6ccb28a2c5](../data/sources/editions/2020-2021.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [9a12f620ee268418](../data/sources/editions/2020-2021.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 119 of 119 named courses. [Dated entries and page numbers](../data/sources/editions/2020-2021.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -147,7 +149,7 @@ Course descriptions checked for 119 of 119 named courses. [Dated entries and pag
 
 ## 2021-2022
 
-Revision [063615dd208f5081](../data/sources/editions/2021-2022.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [88348bfcebcca922](../data/sources/editions/2021-2022.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 112 of 112 named courses. [Dated entries and page numbers](../data/sources/editions/2021-2022.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -162,7 +164,7 @@ Course descriptions checked for 112 of 112 named courses. [Dated entries and pag
 
 ## 2022-2023
 
-Revision [10d30b0c791ca4eb](../data/sources/editions/2022-2023.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [f11e8f6dad5ff5ba](../data/sources/editions/2022-2023.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 112 of 112 named courses. [Dated entries and page numbers](../data/sources/editions/2022-2023.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -179,7 +181,7 @@ Course descriptions checked for 112 of 112 named courses. [Dated entries and pag
 
 ## 2023-2024
 
-Revision [bf413f638c380a50](../data/sources/editions/2023-2024.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [d240034155ba017e](../data/sources/editions/2023-2024.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 113 of 113 named courses. [Dated entries and page numbers](../data/sources/editions/2023-2024.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -198,7 +200,7 @@ Course descriptions checked for 113 of 113 named courses. [Dated entries and pag
 
 ## 2024-2025
 
-Revision [f5319be3f3139943](../data/sources/editions/2024-2025.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [177fbc83ea97e8dd](../data/sources/editions/2024-2025.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 126 of 126 named courses. [Dated entries and page numbers](../data/sources/editions/2024-2025.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -217,7 +219,7 @@ Course descriptions checked for 126 of 126 named courses. [Dated entries and pag
 
 ## 2025-2026
 
-Revision [f5eb821744e637d1](../data/sources/editions/2025-2026.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [eb92ec34aa8c2919](../data/sources/editions/2025-2026.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 0 of 144 named courses. [Dated entries and page numbers](../data/sources/editions/2025-2026.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -236,7 +238,7 @@ Unconfirmed course details include 144 codes. See the edition file for all cours
 
 ## 2026-2027
 
-Revision [956795c648a09b6f](../data/sources/editions/2026-2027.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [d07ae2c07a12a291](../data/sources/editions/2026-2027.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 158 of 158 named courses. [Dated entries and page numbers](../data/sources/editions/2026-2027.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -285,6 +287,8 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 - **B progression requirement · progression**. — → CSE 1322, CSE 1322L
 - **CS 4732 · course**. Digital Image Processing · 3 credits → Machine Vision · 3 credits
 - **RELS 1102 · course**. Understanding Religious Studies · 3 credits → Introduction to Religion · 3 credits
+- **Mathematics surplus · candidates**. MATH 2202 → —
+- **Laboratory science surplus · candidates**. PHYS 1112L → —
 - **Area D1 · Applied mathematics · rule**. Area D1 · Applied mathematics · core · choose one · 3 hours · minimum grade D → Area D1 · Applied mathematics · core · required course · 3 hours · minimum grade D
 - **Area D1 · Applied mathematics · candidates**. MATH 2202 → —
 - **Area B2 · Institutional option · candidates**. — → LDRS 2300
@@ -355,6 +359,7 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 - **Upper-division mathematics · candidates**. MATH 3260, MATH 3261, MATH 3272 → —
 - **Mathematics surplus · rule**. Mathematics surplus · field · carryover · 1 hour · minimum grade C · from core.applied → Mathematics surplus · major · carryover · 1 hour · minimum grade C · from core.applied
 - **Laboratory science surplus · rule**. Laboratory science surplus · field · carryover · 1 hour · minimum grade C · from core.science → Laboratory science surplus · major · carryover · 1 hour · minimum grade C · from core.science
+- **Laboratory science surplus · candidates**. — → BIOL 1107L, CHEM 1211L, PHYS 1111L, PHYS 1112L, PHYS 2211L
 - **Area B2 · Institutional option · candidates**. — → PERS 2700
 - **Area C1 · Humanities · candidates**. — → PHIL 2010
 - **Area D2 · Lab sciences · candidates**. — → PHYS 1111, PHYS 1111L, PHYS 1112, PHYS 1112L
@@ -427,6 +432,7 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 
 - Removed from the lists · ENGL 2111, ENGL 2112, ENGL 2121, ENGL 2122, ENGL 2131, ENGL 2132, MATH 2332, PHIL 2200
 - Added to the lists · STAT 2332
+- **Mathematics surplus · candidates**. — → MATH 2202
 - **Area D1 · Applied mathematics · rule**. Area D1 · Applied mathematics · core · required course · 3 hours · minimum grade D → Area D1 · Applied mathematics · core · choose one · 3 hours · minimum grade D
 - **Area D1 · Applied mathematics · candidates**. — → MATH 2202
 - **Area B2 · Institutional option · candidates**. PHIL 2200 → —
@@ -474,6 +480,7 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 - **BIOL 1108 · course**. Biological Principles II · 3 credits → Principles of Biology II · 3 credits
 - **BIOL 1108L · course**. Biological Principles II Laboratory · 1 credit → Principles of Biology II Laboratory · 1 credit
 - **FL 1002 · course**. Elementary Foreign Language and Culture II · 3 credits → Elementary Foreign Language II · 3 credits
+- **Mathematics surplus · candidates**. — → MATH 1179
 - **Area D1 · Applied mathematics · candidates**. — → MATH 1179
 - **Area B2 · Institutional option · candidates**. AADS 1102 → BLCK 1102
 - **Area C1 · Humanities · candidates**. ENGL 2300 → ENGL 2140
@@ -509,6 +516,7 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 - Added to the lists · ANTH 1105, CHEM 1151, CHEM 1151L, CHEM 1152, CHEM 1152L, DATA 1501, ECON 2105, GEOG 1110, GEOG 1112K, GEOG 1113K, GEOG 1125, MATH 1001, MATH 1111, MATH 1160, SCI 1101, SCI 1102, STAT 1401, WLC 1001
 - **Cannot count together · exclusions**. MATH 1179 + MATH 1190 → —
 - **KOR 1001 · course**. Introduction to Korean Language and Culture I · 3 credits → Elementary Korean I · 3 credits
+- **Laboratory science surplus · candidates**. — → CHEM 1151L, CHEM 1152L, GEOG 1112K, GEOG 1113K, SCI 1101
 - **T · Applied mathematics · candidates**. — → DATA 1501, MATH 1113, MATH 1160, STAT 1401
 - **A · Humanities · candidates**. — → WLC 1001
 - **M · Mathematics and quantitative skills · candidates**. — → MATH 1001, MATH 1111, STAT 1401
@@ -522,6 +530,7 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 - Added to the lists · AI 3642, AI 4267, AI 4277, AI 4732, AI 4742, ARAB 1001, ARAB 1002, ASL 1001, ASL 1002, CS 4270, CS 4322, CS 4400, CS 4493, CS 4512, CS 4514, CS 4523, CS 4632, CS 4712, CS 4720, SCI 1101K
 - **B progression requirement · progression**. CSE 1321, CSE 1321L, CSE 1322, CSE 1322L → —
 - **Cannot count together · exclusions**. — → MATH 1179 + MATH 1190
+- **Laboratory science surplus · candidates**. SCI 1101 → CSE 1321L, SCI 1101K
 - **A · Humanities · candidates**. — → ARAB 1001, ARAB 1002, ASL 1001, ASL 1002
 - **T · Technology and science · candidates**. SCI 1101 → CSE 1321, CSE 1321L, SCI 1101K
 - **T · Technology and science · sequence**. 26 combinations → 66 combinations
