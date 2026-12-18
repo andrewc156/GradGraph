@@ -24,14 +24,25 @@ HEADER = re.compile(
 )
 
 
-def descriptions(text: str, codes: set[str], source: Source) -> dict[str, CourseEntry]:
+def pages_of(text: str, source: Source) -> list[str]:
     text = normalize("NFKC", text).replace("‐", "-").replace("–", "-")
-    pages = [
-        "\n".join(line.strip() for line in page.splitlines() if not line.strip().isdigit())
-        for page in text.split("\f")
-    ]
+    pages = []
+    for page in text.split("\f"):
+        lines = [line.strip() for line in page.strip().splitlines()]
+        if source.format == "PDF" and lines:
+            # A wrapped course number can occupy an entire line inside an entry.
+            # SOAR puts the page number above the text, older archives use footers.
+            edge = 0 if source.url.startswith("https://soar.") else -1
+            if lines[edge].isdigit():
+                lines.pop(edge)
+        pages.append("\n".join(lines))
     check_institution(" ".join(pages[:6]))
     check_publication(" ".join(pages[0].split())[:160], source.edition)
+    return pages
+
+
+def descriptions(text: str, codes: set[str], source: Source) -> dict[str, CourseEntry]:
+    pages = pages_of(text, source)
     ends = list(accumulate(len(page) + 1 for page in pages))
     found = {}
     for m in HEADER.finditer("\n".join(pages)):
@@ -93,6 +104,29 @@ def evidence(path: Path, raw: bytes, year: str, code: str | None) -> Source:
     )
 
 
+def read_pdf(path: Path, year: str, expected: Source | None = None) -> tuple[Source, str]:
+    if path.suffix.lower() != ".pdf" or path.stat().st_size > 64 * 1024**2:
+        raise ValueError("Supply an archive PDF up to 64 MiB or a directory of rendered pages")
+    raw = path.read_bytes()
+    source = evidence(path, raw, year, None)
+    if expected and (
+        source.url != expected.url
+        or source.content_hash != expected.content_hash
+        or source.retrieved_at != expected.retrieved_at
+        or source.edition != expected.edition
+    ):
+        raise ValueError("Expected the reviewed PDF and its original metadata")
+    layout = "-raw" if source.url.startswith("https://soar.") else "-layout"
+    text = run(
+        ["pdftotext", layout, "-enc", "UTF-8", "-", "-"],
+        input=raw,
+        capture_output=True,
+        timeout=180,
+        check=True,
+    ).stdout.decode()
+    return source, text
+
+
 def recover(path: Path, facts: Facts, prefix: str = "") -> CourseDirectory:
     year = facts.year
     result = CourseDirectory(sources={}, entries={})
@@ -113,18 +147,7 @@ def recover(path: Path, facts: Facts, prefix: str = "") -> CourseDirectory:
             result.sources[source.source_id] = source
             result.entries.update(found)
     else:
-        if path.suffix.lower() != ".pdf" or path.stat().st_size > 64 * 1024**2:
-            raise ValueError("Supply an archive PDF up to 64 MiB or a directory of rendered pages")
-        raw = path.read_bytes()
-        source = evidence(path, raw, year, None)
-        layout = "-raw" if source.url.startswith("https://soar.") else "-layout"
-        text = run(
-            ["pdftotext", layout, "-enc", "UTF-8", "-", "-"],
-            input=raw,
-            capture_output=True,
-            timeout=180,
-            check=True,
-        ).stdout.decode()
+        source, text = read_pdf(path, year)
         result.sources[source.source_id] = source
         result.entries = descriptions(text, set(facts.titles), source)
     if not result.entries:

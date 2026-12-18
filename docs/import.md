@@ -77,6 +77,18 @@ Without `--candidate` the command checks an existing directory of approved facts
 
 After review, place the approved directory in `course_details` in the edition's Facts. Set each reviewed source to `checked`. Keep unresolved descriptions out of the directory. The edition retains the listing and reports partial coverage. The compiler rejects inconsistent credit sets, missing source IDs and PDF entries without page numbers. Run `make rebuild`, `make catalogs` and the [course evidence tests](../tests/test_course_evidence.py).
 
+## Replay the current enrollment conditions
+
+Use the full [2026–27 KSU repository publication](https://soar.kennesaw.edu/entities/publication/d2098b09-a804-4ffb-bbff-e2efb603dd0b) and the same metadata format described above. The archive adds a dated cover. For a fresh download use its actual timestamp and digest with `--candidate`. Omit that flag to verify the exact snapshot in `catalog26` in the [registration ledger](../data/sources/registration.json).
+
+```sh
+uv run python -m scripts.registration_evidence /tmp/catalog-2026.pdf --candidate
+```
+
+The check reads the published clauses before each course description. It compares the title, hours, PDF locator when applicable and every sufficient combination of courses, grades and enrollment timing with the reviewed expression tree. It stops on unrecognized wording. No rule files change. The original captured PDF matched 198 current entries and 337 routes, counting a course with no listed condition as one empty route. Five historical entries fall outside the check.
+
+A passing comparison still needs judgment. Placement, permissions and equivalent credit require student evidence. The check compares the presence of a clearance, leaving its content for individual review. It uses the reviewed math list for the economics requirement, the paired B reading for CSE 2300, and the classification and CCSE internship sources for CSE 4983. Check those interpretations and course notes separately. See [registration evidence](registration.md) for the exact decisions.
+
 ## Cite a grade threshold
 
 The program source supports special B requirements. Preserve a checked source for the year's C minimum under `historical.grades.YYYY-YYYY` and a separate grading scale under `historical.passing.YYYY-YYYY`. Each key ends with the full edition, such as `historical.grades.2024-2025`. Give PDF locators a page such as `Graduation requirements / PDF p. 73`. The compiler adds an opening page to the displayed link while the source file retains the original URL.
