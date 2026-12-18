@@ -86,7 +86,23 @@ def expected(entry: Registration, term: str) -> Routes:
     return groups | SWE_EXTRA if entry.code == "SWE 3313" else groups
 
 
-def verify(raw: bytes, entry: Registration, term: str) -> tuple[int, bool]:
+def credit_values(label: str) -> list[int]:
+    """Recognize the entire credit label, preserving discrete and continuous choices."""
+    units = r"(?:[0-9]|1[0-8])\.000"
+    if not re.fullmatch(rf"{units}(?:(?: TO | OR ){units})* Credit hours", label):
+        raise ValueError("Unrecognized credit hours")
+    values = []
+    for choice in label.removesuffix(" Credit hours").split(" OR "):
+        bounds = [int(v.removesuffix(".000")) for v in choice.split(" TO ")]
+        if len(bounds) > 2 or bounds[0] > bounds[-1]:
+            raise ValueError("Check the credit range")
+        values.extend(range(bounds[0], bounds[-1] + 1))
+    if len(values) != len(set(values)):
+        raise ValueError("Check overlapping credit choices")
+    return sorted(values)
+
+
+def course_detail(raw: bytes, course: str, term: str) -> tuple[str, list[int], str]:
     doc = BeautifulSoup(raw, "html.parser")
     headers = doc.select(".staticheaders")
     titles = doc.select("td.nttitle")
@@ -94,13 +110,36 @@ def verify(raw: bytes, entry: Registration, term: str) -> tuple[int, bool]:
         len(headers) != 1
         or len(titles) != 1
         or next(headers[0].stripped_strings, "") != term.replace(" ", " Semester ")
-        or not titles[0].get_text(strip=True).startswith(entry.code + " - ")
+        or not titles[0].get_text(strip=True).startswith(course + " - ")
     ):
-        raise ValueError(f"Wrong course or semester for {entry.code} in {term}")
+        raise ValueError(f"Wrong course or semester for {course} in {term}")
+    title = titles[0].get_text(strip=True).removeprefix(course + " - ").strip()
     table = titles[0].find_parent("table")
-    text = " ".join(table.get_text(" ", strip=True).split()) if table else ""
-    credit = re.findall(r"\b(\d+)\.000 Credit hours\b", text)
-    if credit != [str(entry.credits)] or "Levels: Undergraduate Semester" not in text:
+    if not title or not table:
+        raise ValueError("Check course title and detail table")
+    text = " ".join(table.get_text(" ", strip=True).split())
+    # Inline markup can split a choice across text nodes. A field ends at a
+    # line break or a cell boundary, never at an emphasis tag.
+    for br in table.select("br"):
+        br.replace_with("\x1f")
+    lines = [
+        " ".join(line.split())
+        for cell in table.select("td")
+        for line in cell.get_text(" ").split("\x1f")
+        if "Credit hours" in " ".join(line.split())
+    ]
+    if (
+        len(lines) != 1
+        or text.count("Levels:") != 1
+        or not re.search(r"\bLevels: Undergraduate Semester\b", text)
+    ):
+        raise ValueError("Check course level or hours")
+    return title, credit_values(lines[0]), text
+
+
+def verify(raw: bytes, entry: Registration, term: str) -> tuple[int, bool]:
+    _, credit, text = course_detail(raw, entry.code, term)
+    if credit != [entry.credits]:
         raise ValueError("Check course level or hours")
     if "Restrictions:" in text or "Corequisites:" in text or text.count("Prerequisites:") != 1:
         raise ValueError("Check eligibility restrictions")
@@ -110,9 +149,8 @@ def verify(raw: bytes, entry: Registration, term: str) -> tuple[int, bool]:
     return len(groups), bypass
 
 
-def inspect(folder: Path, code: str, entry: Registration) -> tuple[Source, int]:
-    key, url = locator(code, entry.code)
-    term = term_for(code)
+def read_detail(folder: Path, code: str, course: str) -> tuple[bytes, str, str]:
+    key, url = locator(code, course)
     name = folder / (key.replace(".", "-") + ".html")
     raw = name.read_bytes()
     meta = json.loads(name.with_suffix(".meta").read_bytes())
@@ -120,6 +158,13 @@ def inspect(folder: Path, code: str, entry: Registration) -> tuple[Source, int]:
     digest = hashlib.sha256(raw).hexdigest()
     if meta["url"] != url or digest != meta["content_hash"] or stamp.tzinfo is None:
         raise ValueError(f"Check URL, dated digest and course for {name.name}")
+    return raw, meta["retrieved_at"], digest
+
+
+def inspect(folder: Path, code: str, entry: Registration) -> tuple[Source, int]:
+    key, url = locator(code, entry.code)
+    term = term_for(code)
+    raw, retrieved, digest = read_detail(folder, code, entry.code)
     count, bypass = verify(raw, entry, term)
     state = "partial" if bypass else "checked"
     finding = f"Checked {count} graded course route{'s' if count != 1 else ''} and {entry.credits} credit hour{'s' if entry.credits != 1 else ''}. Timing follows the catalog."
@@ -140,7 +185,7 @@ def inspect(folder: Path, code: str, entry: Registration) -> tuple[Source, int]:
         url=url,
         edition=f"{year}-{year + 1}",
         locator=f"Owl Express · {entry.code} · {term} prerequisites",
-        retrieved_at=meta["retrieved_at"],
+        retrieved_at=retrieved,
         content_hash=digest,
         effective_from=term,
         effective_until=term,

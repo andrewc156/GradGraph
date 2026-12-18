@@ -44,6 +44,10 @@ def test_all_six_graded_routes_are_visible_apart_from_the_unclassified_flag():
         (b"Spring Semester", b"Fall Semester"),
         (b"Undergraduate Semester", b"Graduate Semester"),
         (b"3.000 Credit", b"4.000 Credit"),
+        (b"3.000 Credit", b"1.000 TO 3.000 Credit"),
+        (b"3.000 Credit", b"1.000 OR 3.000 Credit"),
+        (b"3.000 Credit", b"-3.000 Credit"),
+        (b"3.000 Credit", b"1.000 Credit hours<br>3.000 Credit"),
         (b"CS 3305 -", b"CS 3410 -"),
         (b"Prerequisites:", b"Restrictions: contact the department. Prerequisites:"),
         (b"EXXX Y", b"OTHER Y"),
@@ -226,3 +230,47 @@ def test_the_degree_audit_can_alert_a_student_even_when_there_is_no_plan():
     assert any("Owl Express" in note for note in posted.review)
     assert any("MATH 1112" in note for note in posted.review)
     assert all(p.state != "met" for p in posted.progress if p.rule.courses == ["SWE 3313"])
+
+
+@pytest.mark.parametrize(
+    ("label", "expected"),
+    [
+        ("4.000", [4]),
+        ("1.000 TO 3.000", [1, 2, 3]),
+        ("1.000 OR 3.000", [1, 3]),
+        ("0.000 OR 3.000 OR 6.000", [0, 3, 6]),
+        ("1.000 TO 3.000 OR 6.000", [1, 2, 3, 6]),
+    ],
+)
+def test_credit_choices_use_the_complete_field_even_across_inline_elements(label, expected):
+    from scripts.owl_evidence import course_detail
+
+    raw = html("CS 4400", "").replace(
+        b"3.000 Credit", label.replace(" ", "<b> </b>").encode() + b" Credit"
+    )
+    assert course_detail(raw, "CS 4400", "Spring 2027")[:2] == ("Example", expected)
+
+
+@pytest.mark.parametrize(
+    "label",
+    [
+        "1.500",
+        "-2.000",
+        "1.000 TO 2.000 TO 3.000",
+        "4.000 TO 1.000",
+        "1.000 OR 1.000",
+        "1.000 TO 3.000 OR 3.000",
+        "3",
+        "3.00",
+        "120.000",
+        "1.000 / 3.000",
+        "1.000 TO <em>3.000</em> extra",
+        "Lecture attendance 3.000",
+    ],
+)
+def test_ambiguous_credit_lines_do_not_corroborate_an_award(label):
+    from scripts.owl_evidence import course_detail
+
+    raw = html("CS 4400", "").replace(b"3.000 Credit", label.encode() + b" Credit")
+    with pytest.raises(ValueError):
+        course_detail(raw, "CS 4400", "Spring 2027")
