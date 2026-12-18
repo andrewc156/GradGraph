@@ -178,6 +178,54 @@ def higher_math(lines: list[str], facts: Facts) -> int:
     return 2
 
 
+def major_carryovers(lines: list[str], facts: Facts) -> int:
+    """Check both donor areas inside the forty-hour major, never across sections."""
+    if facts.framework == "areas_a_to_e":
+        expected = ["One credit hour from Area D1", "One credit hour from Area D2"]
+    else:
+        science = (
+            "Natural Sciences" if facts.year < "2026" else "Technology, Mathematics, and Sciences"
+        )
+        expected = [
+            "One (1) credit hour carried over from Applied Mathematics.",
+            f"One (1) credit hour carried over from {science}.",
+        ]
+    rows = [
+        s for s in lines if re.search(r"credit hours? (?:carried over )?from\b", s, re.IGNORECASE)
+    ]
+    if facts.transfer_to != "major" or sorted(rows) != sorted(expected):
+        raise ValueError("Review both major carryovers and their donor areas")
+    return len(rows)
+
+
+def impacts_program(lines: list[str], facts: Facts) -> int:
+    """Keep recommendations in the BSCS article distinct from Core IMPACTS requirements."""
+    paragraph = " ".join(lines)
+    if not re.search(
+        r"should take MATH 1113 or higher in Mathematics & Quantitative Skills "
+        r"and MATH 1179 or higher in Applied Math\.",
+        paragraph,
+        re.IGNORECASE,
+    ) or not re.search(
+        r"should take two four-hour laboratory sciences in (?:Natural Sciences|core IMPACTS)\. "
+        r"Students may choose",
+        paragraph,
+        re.IGNORECASE,
+    ):
+        raise ValueError("Check the BSCS recommendation for mathematics and lab science")
+    if facts.core_guidance:
+        for key, courses in (
+            ("math", ["MATH 1113", "MATH 1190"]),
+            ("applied", ["MATH 1179", "MATH 1190", "MATH 2202"]),
+        ):
+            guide = facts.core_guidance.get(key)
+            if not guide or guide.choose != 1 or sorted(guide.groups) != [[c] for c in courses]:
+                raise ValueError(f"Check the published {key} recommendation")
+    elif facts.year != "2024-2025":
+        raise ValueError("Program advice is missing")
+    return stem_pairs(lines, facts)
+
+
 def program(lines: list[str], facts: Facts) -> dict[str, int]:
     """Check courses within their actual slots, including every concentration option."""
     if not TITLE.fullmatch(lines[0]):
@@ -211,7 +259,7 @@ def program(lines: list[str], facts: Facts) -> dict[str, int]:
         counts["science sequences"] = sequence_list(blocks["general education"], facts)
     if facts.year in ("2018-2019", "2019-2020"):
         counts.update(early_major_requirements(blocks, facts))
-    if facts.year == "2020-2021":
+    if "2020" <= facts.year < "2024":
         general = blocks["general education"]
         counts["math requirements"] = higher_math(general, facts)
         if (
@@ -220,6 +268,10 @@ def program(lines: list[str], facts: Facts) -> dict[str, int]:
         ):
             raise ValueError("Review the BSCS lab science requirement")
         counts["science major pairs"] = stem_pairs(general, facts)
+    if not older:
+        counts["major carryovers"] = major_carryovers(blocks["major"], facts)
+    if facts.framework == "core_impacts":
+        counts["recommended science pairs"] = impacts_program(blocks["general education"], facts)
     if codes(blocks["free"]):
         raise ValueError("Review a named free elective")
     free = " ".join(blocks["free"])
@@ -303,7 +355,7 @@ def stem_pairs(lines: list[str], facts: Facts) -> int:
     normalized = re.sub(r"(\d{4})/\1L", r"\1/L", normalized)
     normalized = re.sub(r"\s+,", ",", normalized)
     match = re.search(
-        r"\btwo four-hour laboratory sciences(?: in Area D2| in Natural Sciences)?[.,] "
+        r"\btwo four-hour laboratory sciences(?: in Area D2| in Natural Sciences| in core IMPACTS)?[.,] "
         r"Students (?:must|may) choose from ([^.]+)\. \*\s*"
         r"Students cannot take both (PHYS \d{4})/L and (PHYS \d{4})/L nor "
         r"(PHYS \d{4})/L and (PHYS \d{4})/L\.",
@@ -316,6 +368,11 @@ def stem_pairs(lines: list[str], facts: Facts) -> int:
         raise ValueError("Each laboratory selection must include a lecture and matching lab")
     options = [s.partition("/")[0] for s in courses]
     expected = facts.extra_science if facts.year == "2019-2020" else facts.science_pairs
+    if facts.core_guidance:
+        guidance = facts.core_guidance.get("science")
+        if not guidance or guidance.choose != 2:
+            raise ValueError("Check how many lab pairs are recommended")
+        expected = guidance.groups
     if sorted([c, c + "L"] for c in options) != sorted(expected):
         raise ValueError("Review the list of approved lab pairs")
     conflict = {
@@ -349,7 +406,7 @@ def general_education(lines: list[str], facts: Facts) -> dict[str, int]:
         restricted = facts.year < "2025" and key in {"math", "applied"}
         counts[key] = compare(key, printed, choices, subset=restricted)
     labs = blocks["science"]
-    if facts.year in ("2019-2020", "2020-2021"):
+    if "2019" <= facts.year < "2024":
         counts["science major pairs"] = stem_pairs(labs, facts)
     if facts.year < "2025":
         counts["science"] = compare(

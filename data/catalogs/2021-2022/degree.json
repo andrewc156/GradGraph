@@ -1,5 +1,5 @@
 {
-  "version": "d9617dbddc06eeca",
+  "version": "300e018deb6d031e",
   "year": "2021-2022",
   "program": "Computer Science, B.S.",
   "institution": "Kennesaw State University",
@@ -24,6 +24,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2021-2022",
+      "program_source_id": "live.2021-2022",
       "grade_source_id": "historical.passing.2021-2022",
       "locator": "Area A2 / Mathematics and quantitative skills"
     },
@@ -153,6 +154,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2021-2022",
+      "program_source_id": "live.2021-2022",
       "grade_source_id": "historical.passing.2021-2022",
       "locator": "Area D1 / Applied mathematics"
     },
@@ -457,6 +459,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2021-2022",
+      "program_source_id": "live.2021-2022",
       "grade_source_id": "historical.passing.2021-2022",
       "locator": "Area D2"
     },
@@ -2377,6 +2380,45 @@
       "review_state": "checked",
       "format": "PDF",
       "finding": "D is a passing grade. Apply higher English composition, major, field and progression minimums separately. Check approved transfer equivalencies and prerequisites before enrollment."
+    },
+    {
+      "source_id": "live.2021-2022",
+      "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=54&poid=6193&returnto=3995",
+      "edition": "2021-2022",
+      "locator": "Online BSCS / Areas A2, D1 and D2 and the 40-hour major",
+      "retrieved_at": "2026-12-18T12:23:32.003886+00:00",
+      "content_hash": "d8a7d966625ebd887fa508746617fa50d9fc90fb314ae07cbfa974e9c63eddf3",
+      "effective_from": "Fall 2021",
+      "effective_until": "Summer 2022",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "MATH 1113 or higher in A2 and MATH 1190 or higher in D1. D2 needs two approved four-hour sciences. The major names STAT 2332 and includes one credit each from D1 and D2."
+    },
+    {
+      "source_id": "live.core.2021-2022",
+      "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=54&poid=6268",
+      "edition": "2021-2022",
+      "locator": "Online general education / Areas A–E and science-major conditions",
+      "retrieved_at": "2026-12-18T12:25:34.755087+00:00",
+      "content_hash": "3d8b08d447a78c59ab3581231890d2fe3a880502c1e8effc829a89586e8f3363",
+      "effective_from": "Fall 2021",
+      "effective_until": "Summer 2022",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "The science notes permit higher math in A2 and D1 and require two four-hour lab sciences. The physics exclusions apply to both levels."
+    },
+    {
+      "source_id": "policy.index.2021-2022",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=54&navoid=3985",
+      "edition": "2021-2022",
+      "locator": "Academic policies / contents",
+      "retrieved_at": "2026-12-18T12:27:36.971960+00:00",
+      "content_hash": "92b469ceeaba5fe7b00f48f078ee9170169de01dd5a0083e8e29676dba153f83",
+      "effective_from": "Fall 2021",
+      "effective_until": "Summer 2022",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Verified the undergraduate policy index and graduation section for this edition. Grade thresholds have separate sources."
     }
   ],
   "notes": [

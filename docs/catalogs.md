@@ -307,7 +307,7 @@ The [wider credit index](../data/sources/course_hours/2020-2021.csv) covers 2,89
 
 ## 2021-2022
 
-Revision [d9617dbddc06eeca](../data/sources/editions/2021-2022.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [300e018deb6d031e](../data/sources/editions/2021-2022.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 112 of 112 named courses. [Dated entries and page numbers](../data/sources/editions/2021-2022.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -318,6 +318,9 @@ The [wider credit index](../data/sources/course_hours/2021-2022.csv) covers 3,00
 - [CCSE curriculum sheet / general education and major](https://campus.kennesaw.edu/colleges-departments/ccse/advising/resources/docs/curriculum-sheets/bscs-2021.pdf) · 2026-12-17 · partial. The degree governs when a recommended sequence differs from the published requirements.
 - [Graduation requirements / PDF p. 63](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2021-2022-undergrad-catalog.pdf#page=63) · 2026-12-17 · checked. The archived policy confirms C in both compositions, the major and lower-division major or field courses. Current graduation checks are separate.
 - [Grading scale / PDF p. 53](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2021-2022-undergrad-catalog.pdf#page=53) · 2026-12-17 · checked. D is a passing grade. Apply higher English composition, major, field and progression minimums separately. Check approved transfer equivalencies and prerequisites before enrollment.
+- [Online BSCS / Areas A2, D1 and D2 and the 40-hour major](https://catalog.kennesaw.edu/preview_program.php?catoid=54&poid=6193&returnto=3995) · 2026-12-18 · checked. MATH 1113 or higher in A2 and MATH 1190 or higher in D1. D2 needs two approved four-hour sciences. The major names STAT 2332 and includes one credit each from D1 and D2.
+- [Online general education / Areas A–E and science-major conditions](https://catalog.kennesaw.edu/preview_program.php?catoid=54&poid=6268) · 2026-12-18 · checked. The science notes permit higher math in A2 and D1 and require two four-hour lab sciences. The physics exclusions apply to both levels.
+- [Academic policies / contents](https://catalog.kennesaw.edu/content.php?catoid=54&navoid=3985) · 2026-12-18 · checked. Verified the undergraduate policy index and graduation section for this edition. Grade thresholds have separate sources.
 
 - Use two distinct approved laboratory sciences. Overlapping physics sets cannot both count. Each major carryover requires a real surplus.
 - Check topics and permissions for research, special topics and internships. No automatic equivalence is inferred from a changed prefix.

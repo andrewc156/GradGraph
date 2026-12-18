@@ -13,6 +13,7 @@ from scripts.publication_evidence import (
     early_major_requirements,
     general_education,
     higher_math,
+    major_carryovers,
     program,
     review,
     sequence_list,
@@ -35,10 +36,22 @@ def program_lines(facts):
     lines = [
         "Computer Science, B.S.",
         "Core IMPACTS Curriculum (42 Credit Hours)",
+        (
+            "Majors should take MATH 1113 or higher in Mathematics & Quantitative Skills "
+            "and MATH 1179 or higher in Applied Math."
+        ),
+        (
+            "They should take two four-hour laboratory sciences in core IMPACTS. "
+            "Students may choose from BIOL 1107/L, BIOL 1108/L, PHYS 1111/L, PHYS 1112/L, "
+            "PHYS 2211/L, PHYS 2212/L, CHEM 1211/L, or CHEM 1212/L."
+        ),
+        "* Students cannot take both PHYS 1111/L and PHYS 2211/L nor PHYS 1112/L and PHYS 2212/L.",
         "Core Field of Study (18 Credit Hours)",
         *labels(facts.field),
         "Major Requirements (40 Credit Hours)",
         *labels(facts.major),
+        "One (1) credit hour carried over from Applied Mathematics.",
+        "One (1) credit hour carried over from Technology, Mathematics, and Sciences.",
         "Major Electives (15 Credit Hours)",
         "A minimum of 9 credit hours of CS 3000-4000 level and 0-6 credit hours from this list.",
         *labels(facts.elective_list),
@@ -109,6 +122,12 @@ def test_active_edition_after_the_menu_governs():
         ("CSE 3801:", "CS 3801:"),
         ("CS 4491: Example (in concentration)", "CS 4491: Example"),
         ("CS 4850:", "CS 4851:"),
+        ("should take MATH", "must take MATH"),
+        ("may choose from", "must choose from"),
+        ("1113 or higher", "1113"),
+        ("PHYS 1111/L", "PHYS 2211/L"),
+        ("One (1) credit hour", "Two (2) credit hours"),
+        ("Technology, Mathematics, and Sciences.", "Applied Mathematics."),
         ("Major Requirements", "Major Requirements\nCSE 9999: New Course"),
     ],
 )
@@ -329,3 +348,17 @@ def test_program_math_floor_in_each_area_needs_its_own_language(year, minimum):
     facts.core["math"].append("MATH 2202")
     with pytest.raises(ValueError, match="A2"):
         higher_math([line], facts)
+
+
+@pytest.mark.parametrize("year", ["2020-2021", "2021-2022", "2022-2023", "2023-2024"])
+def test_each_areas_degree_has_exactly_one_major_hour_from_each_donor(year):
+    facts = edition(year)
+    d1 = "One credit hour from Area D1"
+    d2 = "One credit hour from Area D2"
+    assert major_carryovers([d2, d1], facts) == 2
+    for rows in ([d1], [d2, d2], [d1, d2, d2], ["Two credit hours from Area D1", d2]):
+        with pytest.raises(ValueError, match="carryovers"):
+            major_carryovers(rows, facts)
+    facts.transfer_to = "field"
+    with pytest.raises(ValueError, match="carryovers"):
+        major_carryovers([d1, d2], facts)
