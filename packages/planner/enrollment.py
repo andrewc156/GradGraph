@@ -154,20 +154,22 @@ class MathPlacement(Model):
 
 
 class SemesterRoutes(Model):
-    """C-or-better alternatives unique to one publication. Never an enrollment waiver."""
+    """Grade groups unique to one publication. Never an enrollment waiver."""
 
     additional: list[list[CourseCode]] = Field(min_length=1)
+    additional_grade: Literal["C", "D"] = "C"
     omitted: list[list[CourseCode]] = Field(default_factory=list)
     question: str = Field(min_length=1, max_length=600)
 
     @model_validator(mode="after")
     def groups(self) -> Self:
         seen = set()
-        for group in [*self.additional, *self.omitted]:
-            key = frozenset(group)
-            if not group or len(key) != len(group) or key in seen:
-                raise ValueError("List each nonempty grade group once")
-            seen.add(key)
+        for floor, groups in ((self.additional_grade, self.additional), ("C", self.omitted)):
+            for group in groups:
+                key = floor, frozenset(group)
+                if not group or len(set(group)) != len(group) or key in seen:
+                    raise ValueError("List each nonempty grade group once")
+                seen.add(key)
         return self
 
     def semester_only(self, codes: set[str]) -> bool:
@@ -807,7 +809,8 @@ def enrollment_check(
             proof.unmet
             and (not (required - {entry.semester_corequisite}) or not entry.permission)
             and review.semester_only(
-                eligible_codes(before) | {r.course for r in same if r.course in concurrent}
+                eligible_codes(before, review.additional_grade)
+                | {r.course for r in same if r.course in concurrent}
             )
         )
         if not review.semester_only(actual) and (review.catalog_only(required) or unresolved):
@@ -871,9 +874,9 @@ def registration_questions(
     targets: set[str] | None = None,
 ) -> list[str]:
     """Only raise course-specific registration conflicts that can affect the chosen pathway."""
-    codes = eligible_codes(rows)
-    if not codes:
+    if not rows:
         return []
+    codes = eligible_codes(rows)
     chosen = targets if targets is not None else {"SWE 3313", "MATH 2345", "CSE 1322"}
     questions = []
     for course in sorted(chosen - codes):
@@ -883,7 +886,8 @@ def registration_questions(
         if course == "CSE 1322":
             question = trigonometry_question(codes)
         elif (review := entry.semester_routes) and (
-            review.semester_only(codes) or review.catalog_only(codes)
+            review.semester_only(eligible_codes(rows, review.additional_grade))
+            or review.catalog_only(codes)
         ):
             question = review.question
         else:

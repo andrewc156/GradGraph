@@ -127,6 +127,16 @@ def semester_review(book):
         ),
         "",
         (
+            "In all three 2026–27 semesters, Owl Express adds MATH 1112 at C for MATH 1160, MATH 1190, "
+            "PHYS 1111 and PHYS 1112. PHYS 1112 and PHYS 2212 also list PHYS 1211K and PHYS 2211K. "
+            "These alternatives still require a decision, and the separate math and physics conditions "
+            "both apply. For MATH 3261, both sources list MATH 3260 but disagree about which "
+            "programming course counts. Confirm the code and lab requirement. "
+            "For SCI 1102, ask whether a D in SCI 1101 or SCI 1101K is sufficient. "
+            "The planner keeps the catalog minimum of C in SCI 1101K or a confirmed equivalent."
+        ),
+        "",
+        (
             "For CHEM 1152L the semester record also pairs CHEM 1211L with CHEM 1152. "
             "For CHEM 1212 it also names CHEM 1211K. Neither discrepancy waives the other conditions. "
             "The chemistry entries for CHEM 1211, its lab and CHEM 1212 group the ALEKS score with "

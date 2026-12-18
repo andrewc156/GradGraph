@@ -2,8 +2,9 @@
 
 from collections import Counter
 from collections.abc import Sequence
+from typing import Literal
 
-from .records import Attempt, transfer_elective
+from .records import POINTS, Attempt, transfer_elective
 
 CCSE_BYPASS = "ccse.bypass"
 CCSE = {"CSE", "CS", "CGDD", "IT", "SWE", "DATA", "STAT"}
@@ -32,8 +33,8 @@ def transfer_questions(rows: Sequence[Attempt], reserved: set[str]) -> list[str]
     return list(dict.fromkeys(questions))
 
 
-def eligible_codes(rows: Sequence[Attempt]) -> set[str]:
-    return {a.course for a in rows if a.earned and a.grade_strength >= 2}
+def eligible_codes(rows: Sequence[Attempt], floor: Literal["C", "D"] = "C") -> set[str]:
+    return {a.course for a in rows if a.earned and a.grade_strength >= POINTS[floor]}
 
 
 def trigonometry_question(codes: set[str]) -> str | None:

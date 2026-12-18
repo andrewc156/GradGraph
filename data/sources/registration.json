@@ -8398,6 +8398,1254 @@
       "review_state": "unavailable",
       "format": "HTML",
       "finding": "Owl Express returned no entry for PHIL 2200 in Summer 2027. Confirm the active code with KSU. This does not establish an offering or an equivalence."
+    },
+    "owl.202608.ENGL2131": {
+      "source_id": "owl.202608.ENGL2131",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=2131&subj_code_in=ENGL",
+      "edition": "2026-2027",
+      "locator": "Owl Express · ENGL 2131 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T12:49:31.655747+00:00",
+      "content_hash": "5bb54a8ec1f3e5261d993adfe801e91a8e27710332364ba66948ca032c25f25d",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202608.ENGL2132": {
+      "source_id": "owl.202608.ENGL2132",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=2132&subj_code_in=ENGL",
+      "edition": "2026-2027",
+      "locator": "Owl Express · ENGL 2132 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T12:50:41.114875+00:00",
+      "content_hash": "6bba18c1ff04513e5b0837903e748353d94b7726a5e48db161b1c4602729c044",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202608.MATH1111": {
+      "source_id": "owl.202608.MATH1111",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=1111&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 1111 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T12:50:06.318686+00:00",
+      "content_hash": "e08d408f0e0b6288f9efa7d1e5f23b68472aad45f3fa0a8921a45085aedc66d2",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202608.MATH1113": {
+      "source_id": "owl.202608.MATH1113",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=1113&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 1113 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T12:50:29.516411+00:00",
+      "content_hash": "647f63bbb38f7c88270ff2919749c0dd48fa40d8d15e32ce7d2ba4d6b44dee01",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog. The high school GPA with ACT or SAT and the separate ALEKS route match the published thresholds. Placement needs confirmation and awards no credit. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202608.MATH1160": {
+      "source_id": "owl.202608.MATH1160",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=1160&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 1160 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T12:50:52.648629+00:00",
+      "content_hash": "db88eaeea2dec9e0d47755d18c09268f81426b45016f3646cf40336f2bfb6ee4",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Will MATH 1112 at C or better clear MATH 1160? Owl Express lists it but the course entry omits it. Ask KSU to confirm this route. The high school GPA with ACT or SAT and the separate ALEKS route match the published thresholds. Placement needs confirmation and awards no credit. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202608.MATH1179": {
+      "source_id": "owl.202608.MATH1179",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=1179&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 1179 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T12:51:15.779828+00:00",
+      "content_hash": "7cdeaeb74ff12acc5b9cc995b63fb62a171c7de1332fb8855785035b1a1fd0b0",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 4 credit hours. Timing follows the catalog. The high school GPA with ACT or SAT and the separate ALEKS route match the published thresholds. Placement needs confirmation and awards no credit."
+    },
+    "owl.202608.MATH1190": {
+      "source_id": "owl.202608.MATH1190",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=1190&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 1190 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T12:51:38.869792+00:00",
+      "content_hash": "a29828c7057580655ef6a440f267bfd309dca68e770b6666cfcc27d5d767890c",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Will MATH 1112 at C or better clear MATH 1190? Owl Express lists it but the course entry omits it. Ask KSU to confirm this route. The high school GPA with ACT or SAT and the separate ALEKS route match the published thresholds. Placement needs confirmation and awards no credit. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202608.MATH3261": {
+      "source_id": "owl.202608.MATH3261",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=3261&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 3261 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T12:51:50.443002+00:00",
+      "content_hash": "513b351182fd63f7b62523bcc2c6abe8822545e4fec523cde07a00df86d3d650",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Which programming course clears MATH 3261? The catalog requires CSE 1321 and its lab. Owl Express lists CS 1301, CSE 1301 or CSE 1311 instead. Confirm the route with KSU. MATH 3260 is required in both. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202608.MATH3272": {
+      "source_id": "owl.202608.MATH3272",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=3272&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 3272 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T12:52:59.815370+00:00",
+      "content_hash": "ba6ce9a393f4ace82c8972401724cf03b43b9d9e68e1c03bff125ee662c59293",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202608.MATH3332": {
+      "source_id": "owl.202608.MATH3332",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=3332&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 3332 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T12:54:09.296487+00:00",
+      "content_hash": "98e7dcc7a3a09eb130b5400e2b1d89ca273b55d916980283c6f65cb93da82e99",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202608.MUSI1107": {
+      "source_id": "owl.202608.MUSI1107",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=1107&subj_code_in=MUSI",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MUSI 1107 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T12:52:01.994995+00:00",
+      "content_hash": "cf123ff2ba422c3ea5d59e3112515f3e456d0cf8013293698dde36cbdbc5f73b",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202608.PAX1102": {
+      "source_id": "owl.202608.PAX1102",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=1102&subj_code_in=PAX",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PAX 1102 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T12:52:25.155003+00:00",
+      "content_hash": "15b75a53ca3d36399a8418ff3aa3dc2cd22688fc7f45f472620cb5e83817b6b8",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202608.PHIL2010": {
+      "source_id": "owl.202608.PHIL2010",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=2010&subj_code_in=PHIL",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PHIL 2010 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T12:52:48.254156+00:00",
+      "content_hash": "008e2473e9a700302787c030c88c3fb55a0722e8683e9481b4c4c51ee40870aa",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202608.PHYS1111": {
+      "source_id": "owl.202608.PHYS1111",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=1111&subj_code_in=PHYS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PHYS 1111 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T12:53:11.392524+00:00",
+      "content_hash": "fa6f60e3cc5d3f60278946a22f0522325e428b4e2ec58edd106a4fb4d229e9b2",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Will MATH 1112 at C or better clear PHYS 1111? Owl Express lists it but the course entry omits it. Ask KSU to confirm this route. Chemistry and biochemistry major exclusions in the listing do not include the BSCS."
+    },
+    "owl.202608.PHYS1111L": {
+      "source_id": "owl.202608.PHYS1111L",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=1111L&subj_code_in=PHYS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PHYS 1111L · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T12:53:34.590154+00:00",
+      "content_hash": "095e1e7992d443ce0efa3a5bb0271e32562e13b8b35bf9d28ba866ce6cb0e93b",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 1 credit hour. Timing follows the catalog."
+    },
+    "owl.202608.PHYS1112": {
+      "source_id": "owl.202608.PHYS1112",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=1112&subj_code_in=PHYS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PHYS 1112 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T12:53:57.739362+00:00",
+      "content_hash": "72c1a255d6508185521b70a30ce3cb8a2aa94fe170cdd68ee931313ad5ea20ee",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Can PHYS 1211K or PHYS 2211K meet the physics prerequisite, or MATH 1112 the math prerequisite, for PHYS 1112? Owl Express lists these additional courses at C or better. Confirm both subjects with KSU. Chemistry and biochemistry major exclusions in the listing do not include the BSCS."
+    },
+    "owl.202608.PHYS1112L": {
+      "source_id": "owl.202608.PHYS1112L",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=1112L&subj_code_in=PHYS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PHYS 1112L · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T12:54:20.856971+00:00",
+      "content_hash": "a361fc926d0ffa137547274df2425d4c5bc0ba746a5c463e0b4523d2e1225283",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 1 credit hour. Timing follows the catalog."
+    },
+    "owl.202608.PHYS2211": {
+      "source_id": "owl.202608.PHYS2211",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=2211&subj_code_in=PHYS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PHYS 2211 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T12:54:43.976518+00:00",
+      "content_hash": "872ad11261959033320998dca90dc9ca5e725d27769f36359dd5bf372e1943de",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 2 graded course routes and 3 credit hours. Timing follows the catalog."
+    },
+    "owl.202608.PHYS2211L": {
+      "source_id": "owl.202608.PHYS2211L",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=2211L&subj_code_in=PHYS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PHYS 2211L · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T12:55:07.116468+00:00",
+      "content_hash": "2fa678f88dccd6bd2f363c804fb639eb4d7cd78aef70bf223cedc0e85345a374",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 1 credit hour. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202608.PHYS2212": {
+      "source_id": "owl.202608.PHYS2212",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=2212&subj_code_in=PHYS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PHYS 2212 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T12:55:30.245761+00:00",
+      "content_hash": "834a47000f1b71387c3bbe71f46746f3812a1a6b71c38625a88ddae71919daa5",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Can PHYS 1211K or PHYS 2211K replace PHYS 2211 for PHYS 2212? Owl Express lists those two alternatives at C or better. The MATH 2202 requirement still applies. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202608.PHYS2212L": {
+      "source_id": "owl.202608.PHYS2212L",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=2212L&subj_code_in=PHYS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PHYS 2212L · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T12:55:53.355305+00:00",
+      "content_hash": "0b7c3f2684c50716bc7bf74f246cee2809f5681f8477b79adeca542273b88f4d",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 1 credit hour. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202701.ENGL2131": {
+      "source_id": "owl.202701.ENGL2131",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=2131&subj_code_in=ENGL",
+      "edition": "2026-2027",
+      "locator": "Owl Express · ENGL 2131 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T12:49:54.915647+00:00",
+      "content_hash": "9b50757417aed7725e9afd0074e6008f1fe5753386cdf388d1b5c7257a7c866b",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202701.ENGL2132": {
+      "source_id": "owl.202701.ENGL2132",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=2132&subj_code_in=ENGL",
+      "edition": "2026-2027",
+      "locator": "Owl Express · ENGL 2132 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T12:51:04.218424+00:00",
+      "content_hash": "c67cac4b975843c4136fd0ea39f79825f60bf4570852a414a6d49a15433c2787",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202701.MATH1111": {
+      "source_id": "owl.202701.MATH1111",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=1111&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 1111 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:32:18.088879+00:00",
+      "content_hash": "4ff6d21550c6b01234e20e5f849a7f3fad19040e4b1a17897925d740b57006a1",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202701.MATH1113": {
+      "source_id": "owl.202701.MATH1113",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=1113&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 1113 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:33:04.297081+00:00",
+      "content_hash": "fc138213e597be8d4bce5af89f5bd81687eb251dc35752dabde42d1115210990",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog. The high school GPA with ACT or SAT and the separate ALEKS route match the published thresholds. Placement needs confirmation and awards no credit. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202701.MATH1160": {
+      "source_id": "owl.202701.MATH1160",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=1160&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 1160 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:33:50.486774+00:00",
+      "content_hash": "6a9c7f7f92524685011f3b53a709afdc0dbc4cd1e2369968a11b1ad0236ec167",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Will MATH 1112 at C or better clear MATH 1160? Owl Express lists it but the course entry omits it. Ask KSU to confirm this route. The high school GPA with ACT or SAT and the separate ALEKS route match the published thresholds. Placement needs confirmation and awards no credit. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202701.MATH1179": {
+      "source_id": "owl.202701.MATH1179",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=1179&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 1179 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:34:36.691712+00:00",
+      "content_hash": "806ca0012478f3d662633a247a517121c3b00d010d8ef6d6aa2139a72656cbc9",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 4 credit hours. Timing follows the catalog. The high school GPA with ACT or SAT and the separate ALEKS route match the published thresholds. Placement needs confirmation and awards no credit."
+    },
+    "owl.202701.MATH1190": {
+      "source_id": "owl.202701.MATH1190",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=1190&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 1190 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:36:32.376163+00:00",
+      "content_hash": "47714cdf251d47cf506f27d45bc4ba2a6572f8d6bc3c176fe4f6d90c341cd252",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Will MATH 1112 at C or better clear MATH 1190? Owl Express lists it but the course entry omits it. Ask KSU to confirm this route. The high school GPA with ACT or SAT and the separate ALEKS route match the published thresholds. Placement needs confirmation and awards no credit. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202701.MATH3261": {
+      "source_id": "owl.202701.MATH3261",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=3261&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 3261 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T12:52:13.560286+00:00",
+      "content_hash": "00fe089e1884f7424550a586d5b705800e2659c916833ca12033437dc13a7052",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Which programming course clears MATH 3261? The catalog requires CSE 1321 and its lab. Owl Express lists CS 1301, CSE 1301 or CSE 1311 instead. Confirm the route with KSU. MATH 3260 is required in both. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202701.MATH3272": {
+      "source_id": "owl.202701.MATH3272",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=3272&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 3272 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T12:53:23.060812+00:00",
+      "content_hash": "292db41f9732846f4ff86dd6022ea3cb4928ae6e20ea8243b9e2b2de15b8f7c2",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202701.MATH3332": {
+      "source_id": "owl.202701.MATH3332",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=3332&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 3332 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T12:54:32.417992+00:00",
+      "content_hash": "4e7024a481ada9d0dd72e7f9e017975a10476b70b6988a6fb5eba42cef913137",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202701.MUSI1107": {
+      "source_id": "owl.202701.MUSI1107",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=1107&subj_code_in=MUSI",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MUSI 1107 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:38:59.475007+00:00",
+      "content_hash": "0351d3ca360c832b2c8d6671d70c836cbad99082db9066933b04f683fbc4ac7d",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202701.PAX1102": {
+      "source_id": "owl.202701.PAX1102",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=1102&subj_code_in=PAX",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PAX 1102 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:39:45.672751+00:00",
+      "content_hash": "09ffef83ba897cb3231d44eebf192d68daa778cbd950ece38166ffe6e61bc318",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202701.PHIL2010": {
+      "source_id": "owl.202701.PHIL2010",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=2010&subj_code_in=PHIL",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PHIL 2010 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:40:31.905281+00:00",
+      "content_hash": "1bec2145be671ca3fb7808adbfb0525435ed5460ecdefb4b61af0283ba4bcefb",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202701.PHYS1111": {
+      "source_id": "owl.202701.PHYS1111",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=1111&subj_code_in=PHYS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PHYS 1111 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:41:18.272217+00:00",
+      "content_hash": "6835d3e41320f9be7eeb88dbde2d252b5eb44975c5d4d4461b08b3f743d71545",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Will MATH 1112 at C or better clear PHYS 1111? Owl Express lists it but the course entry omits it. Ask KSU to confirm this route. Chemistry and biochemistry major exclusions in the listing do not include the BSCS."
+    },
+    "owl.202701.PHYS1111L": {
+      "source_id": "owl.202701.PHYS1111L",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=1111L&subj_code_in=PHYS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PHYS 1111L · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:42:04.445861+00:00",
+      "content_hash": "ff0aebc92e81ccf95b809954ed33f37c915450065a17257f835f95930b46f451",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 1 credit hour. Timing follows the catalog."
+    },
+    "owl.202701.PHYS1112": {
+      "source_id": "owl.202701.PHYS1112",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=1112&subj_code_in=PHYS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PHYS 1112 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:42:50.650903+00:00",
+      "content_hash": "16527a31da32e92d597fa4a8291bde3c016c680b4debfda12112cc6c53657be2",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Can PHYS 1211K or PHYS 2211K meet the physics prerequisite, or MATH 1112 the math prerequisite, for PHYS 1112? Owl Express lists these additional courses at C or better. Confirm both subjects with KSU. Chemistry and biochemistry major exclusions in the listing do not include the BSCS."
+    },
+    "owl.202701.PHYS1112L": {
+      "source_id": "owl.202701.PHYS1112L",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=1112L&subj_code_in=PHYS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PHYS 1112L · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:43:36.885211+00:00",
+      "content_hash": "2921f47edf88b439b3b64df88aa606e441bc65bd62d9624bb7d827d09864ea07",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 1 credit hour. Timing follows the catalog."
+    },
+    "owl.202701.PHYS2211": {
+      "source_id": "owl.202701.PHYS2211",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=2211&subj_code_in=PHYS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PHYS 2211 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:44:23.166622+00:00",
+      "content_hash": "641bca97ad30906c8a33dbe5f472d01117888e20826e1a20a9352252f23a4412",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 2 graded course routes and 3 credit hours. Timing follows the catalog."
+    },
+    "owl.202701.PHYS2211L": {
+      "source_id": "owl.202701.PHYS2211L",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=2211L&subj_code_in=PHYS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PHYS 2211L · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:45:09.508696+00:00",
+      "content_hash": "9a92d2701da6ab78095fac9fe7caa6b9b5796c40c4e19f1d77b134a9e8825f64",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 1 credit hour. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202701.PHYS2212": {
+      "source_id": "owl.202701.PHYS2212",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=2212&subj_code_in=PHYS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PHYS 2212 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:45:55.687376+00:00",
+      "content_hash": "432cefd681e217fe89dbaeb669ad3c211a7ac75a2ff0c50002567570d8bb0c20",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Can PHYS 1211K or PHYS 2211K replace PHYS 2211 for PHYS 2212? Owl Express lists those two alternatives at C or better. The MATH 2202 requirement still applies. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202701.PHYS2212L": {
+      "source_id": "owl.202701.PHYS2212L",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=2212L&subj_code_in=PHYS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PHYS 2212L · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:46:41.861974+00:00",
+      "content_hash": "81d95169ad8563b2a80c8232010ef2bad0b95466e903beeae4bc4df75fc6a291",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 1 credit hour. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202705.ENGL2131": {
+      "source_id": "owl.202705.ENGL2131",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=2131&subj_code_in=ENGL",
+      "edition": "2026-2027",
+      "locator": "Owl Express · ENGL 2131 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T12:50:17.890822+00:00",
+      "content_hash": "b55664bc3ba6db3d35d4da9f7f3afc4f6ccc5e2a5a91455da0042171420eb233",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202705.ENGL2132": {
+      "source_id": "owl.202705.ENGL2132",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=2132&subj_code_in=ENGL",
+      "edition": "2026-2027",
+      "locator": "Owl Express · ENGL 2132 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T12:51:27.369348+00:00",
+      "content_hash": "5884eaf8a0a51c1f0a22fa325a511e522e05cc8e030ee4772dc5288b9407f705",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202705.MATH1111": {
+      "source_id": "owl.202705.MATH1111",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=1111&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 1111 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:32:41.181313+00:00",
+      "content_hash": "2a7145eec2d1fd883a928e75504ea8fc3036ccb5902b067dcedc67fc270a2ec8",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202705.MATH1113": {
+      "source_id": "owl.202705.MATH1113",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=1113&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 1113 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:33:27.381485+00:00",
+      "content_hash": "039fb3d46bfefd5577e91aaefe57a55eb9eb876b9c0f2603be5ae548a729a07c",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog. The high school GPA with ACT or SAT and the separate ALEKS route match the published thresholds. Placement needs confirmation and awards no credit. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202705.MATH1160": {
+      "source_id": "owl.202705.MATH1160",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=1160&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 1160 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:34:13.597074+00:00",
+      "content_hash": "3e846723e9299e2d878ff4cebcd4344170f1f07c853c0d1f8ab4c11b712036be",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Will MATH 1112 at C or better clear MATH 1160? Owl Express lists it but the course entry omits it. Ask KSU to confirm this route. The high school GPA with ACT or SAT and the separate ALEKS route match the published thresholds. Placement needs confirmation and awards no credit. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202705.MATH1179": {
+      "source_id": "owl.202705.MATH1179",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=1179&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 1179 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:34:59.900983+00:00",
+      "content_hash": "615f9654d14b8ec5438ff14fe6a5995c9a73b7a9df966f694cd9e9cd6c87b1c2",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 4 credit hours. Timing follows the catalog. The high school GPA with ACT or SAT and the separate ALEKS route match the published thresholds. Placement needs confirmation and awards no credit."
+    },
+    "owl.202705.MATH1190": {
+      "source_id": "owl.202705.MATH1190",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=1190&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 1190 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:36:55.488876+00:00",
+      "content_hash": "fd93f5031c81227480a3ef7e0e3c3d34ec6985649910d3e97fcfdb0e3d822a32",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Will MATH 1112 at C or better clear MATH 1190? Owl Express lists it but the course entry omits it. Ask KSU to confirm this route. The high school GPA with ACT or SAT and the separate ALEKS route match the published thresholds. Placement needs confirmation and awards no credit. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202705.MATH3261": {
+      "source_id": "owl.202705.MATH3261",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=3261&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 3261 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T12:52:36.717742+00:00",
+      "content_hash": "4dd75aaef853b082a2534a5ca10d7745316e77ddb61d8a6b7450e90607005bbe",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Which programming course clears MATH 3261? The catalog requires CSE 1321 and its lab. Owl Express lists CS 1301, CSE 1301 or CSE 1311 instead. Confirm the route with KSU. MATH 3260 is required in both. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202705.MATH3272": {
+      "source_id": "owl.202705.MATH3272",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=3272&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 3272 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T12:53:46.174507+00:00",
+      "content_hash": "72dedb7aa27357045206cc719309e4d4c23231629c8df6ecf81123138ac11615",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202705.MATH3332": {
+      "source_id": "owl.202705.MATH3332",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=3332&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 3332 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T12:54:55.534333+00:00",
+      "content_hash": "71af2f99324d43be2e57508cd6836b71c9a5861faf7e6a060a00c79ca25a28e0",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202705.MUSI1107": {
+      "source_id": "owl.202705.MUSI1107",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=1107&subj_code_in=MUSI",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MUSI 1107 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:39:22.563891+00:00",
+      "content_hash": "bcb8e78b6363b8e1ec0bf077e020169b345cac9f915796b3c3461849440af9b6",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202705.PAX1102": {
+      "source_id": "owl.202705.PAX1102",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=1102&subj_code_in=PAX",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PAX 1102 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:40:08.804201+00:00",
+      "content_hash": "fa85b3a36f55e582c092e824c04f0f09068b28081fcf5e3c82c4f129fb072643",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202705.PHIL2010": {
+      "source_id": "owl.202705.PHIL2010",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=2010&subj_code_in=PHIL",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PHIL 2010 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:40:55.127172+00:00",
+      "content_hash": "3e680e34622528b11559df847e445191641b74b43b278e5966677fea7aecc266",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202705.PHYS1111": {
+      "source_id": "owl.202705.PHYS1111",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=1111&subj_code_in=PHYS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PHYS 1111 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:41:41.315518+00:00",
+      "content_hash": "df6bb375bbb011ad602c33c34e4d251f4284c07e44e6d4e308f39c5d957b255a",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Will MATH 1112 at C or better clear PHYS 1111? Owl Express lists it but the course entry omits it. Ask KSU to confirm this route. Chemistry and biochemistry major exclusions in the listing do not include the BSCS."
+    },
+    "owl.202705.PHYS1111L": {
+      "source_id": "owl.202705.PHYS1111L",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=1111L&subj_code_in=PHYS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PHYS 1111L · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:42:27.523649+00:00",
+      "content_hash": "42ae63482c97361267435d43f7f5436d3d5a2cf266d7816c3ad4988610b21742",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 1 credit hour. Timing follows the catalog."
+    },
+    "owl.202705.PHYS1112": {
+      "source_id": "owl.202705.PHYS1112",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=1112&subj_code_in=PHYS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PHYS 1112 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:43:13.781880+00:00",
+      "content_hash": "ed430b98a37f4977d8ceddbff87c71d091c1eace6b47232b749bde16cdf49b92",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Can PHYS 1211K or PHYS 2211K meet the physics prerequisite, or MATH 1112 the math prerequisite, for PHYS 1112? Owl Express lists these additional courses at C or better. Confirm both subjects with KSU. Chemistry and biochemistry major exclusions in the listing do not include the BSCS."
+    },
+    "owl.202705.PHYS1112L": {
+      "source_id": "owl.202705.PHYS1112L",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=1112L&subj_code_in=PHYS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PHYS 1112L · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:44:00.030654+00:00",
+      "content_hash": "585a22b16e8e5d3b0b52a05ea047497170cb2999f5a54ed5fddcf0ab6f4f5d64",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 1 credit hour. Timing follows the catalog."
+    },
+    "owl.202705.PHYS2211": {
+      "source_id": "owl.202705.PHYS2211",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=2211&subj_code_in=PHYS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PHYS 2211 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:44:46.392733+00:00",
+      "content_hash": "3c3911ee656b3ed1e8fcab8baab1cf0c9d136b42673c21cf6607f8a71835c26b",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 2 graded course routes and 3 credit hours. Timing follows the catalog."
+    },
+    "owl.202705.PHYS2211L": {
+      "source_id": "owl.202705.PHYS2211L",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=2211L&subj_code_in=PHYS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PHYS 2211L · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:45:32.570540+00:00",
+      "content_hash": "16d1407f833a868cf6d380eb69a244a911f372b8f4f5230aa6ce06e304161a63",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 1 credit hour. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202705.PHYS2212": {
+      "source_id": "owl.202705.PHYS2212",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=2212&subj_code_in=PHYS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PHYS 2212 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:46:18.768113+00:00",
+      "content_hash": "7794093073202815d506a96fc4680c747bc3243e4956c8b54200ab11e14fadd9",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Can PHYS 1211K or PHYS 2211K replace PHYS 2211 for PHYS 2212? Owl Express lists those two alternatives at C or better. The MATH 2202 requirement still applies. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202705.PHYS2212L": {
+      "source_id": "owl.202705.PHYS2212L",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=2212L&subj_code_in=PHYS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PHYS 2212L · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:47:04.944115+00:00",
+      "content_hash": "1594de7b8a62feddb2bc5fd1ddbdc61aa5a413e8a52d22e7f6772e23f42a6792",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 1 credit hour. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202608.CPE1001L": {
+      "source_id": "owl.202608.CPE1001L",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=1001L&subj_code_in=CPE",
+      "edition": "2026-2027",
+      "locator": "Owl Express · CPE 1001L · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T12:56:28.024454+00:00",
+      "content_hash": "e4184cc1545c327c99464359d17c6c8b8224cfb691156e91c8762a1dd65e2165",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 1 credit hour. Timing follows the catalog."
+    },
+    "owl.202608.POLS1101": {
+      "source_id": "owl.202608.POLS1101",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=1101&subj_code_in=POLS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · POLS 1101 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T12:56:16.483387+00:00",
+      "content_hash": "ee0ad8a29c485fe4bb4e77fb31ccb245b0b7430e7db8dc287922d3955254791a",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202608.POLS2401": {
+      "source_id": "owl.202608.POLS2401",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=2401&subj_code_in=POLS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · POLS 2401 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T12:56:39.667973+00:00",
+      "content_hash": "83915b7b326641eb83495de00fb66dd887a421bfda30d5168f8a524b4cd85393",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202608.PORT1001": {
+      "source_id": "owl.202608.PORT1001",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=1001&subj_code_in=PORT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PORT 1001 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T12:57:02.788422+00:00",
+      "content_hash": "fc52ee476a8aca99602a3ba90605039dae627822047bfd478942e22dd99c45fa",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202608.PORT1002": {
+      "source_id": "owl.202608.PORT1002",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=1002&subj_code_in=PORT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PORT 1002 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T12:57:25.899170+00:00",
+      "content_hash": "17f846a4d4095b0e18fd949ad3bb249f8fa2755fa0ff44d94ab16bf129dcfb32",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog. Owl Express lists the graded course route. The catalog also allows placement or an equivalent. Confirm that decision separately."
+    },
+    "owl.202608.PSYC1101": {
+      "source_id": "owl.202608.PSYC1101",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=1101&subj_code_in=PSYC",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PSYC 1101 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T12:57:49.020714+00:00",
+      "content_hash": "ab82d085f149f5753d035f339daf065f044d6ab8a39585181e32ecc06d7b8c33",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202608.RELS1102": {
+      "source_id": "owl.202608.RELS1102",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=1102&subj_code_in=RELS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · RELS 1102 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T12:58:12.135457+00:00",
+      "content_hash": "35f21c8f4dacfe168cd33c565072346998fbbdeb709a7d71e5d9305f86c748b0",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202608.RUSS1001": {
+      "source_id": "owl.202608.RUSS1001",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=1001&subj_code_in=RUSS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · RUSS 1001 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T12:58:35.275918+00:00",
+      "content_hash": "28c0874d157bd7b2ceeb32344fc3af97a46089ccb57e2631049b92ce4ab0863f",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202608.RUSS1002": {
+      "source_id": "owl.202608.RUSS1002",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=1002&subj_code_in=RUSS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · RUSS 1002 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T12:58:58.392920+00:00",
+      "content_hash": "2b9fa61ab1278e09f4d3d8eddfcc84abbbba5bc80ef6e4d0ddc7a4b83df88059",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog. Owl Express lists the graded course route. The catalog also allows placement or an equivalent. Confirm that decision separately."
+    },
+    "owl.202608.SCI1101K": {
+      "source_id": "owl.202608.SCI1101K",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=1101K&subj_code_in=SCI",
+      "edition": "2026-2027",
+      "locator": "Owl Express · SCI 1101K · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T12:59:21.514435+00:00",
+      "content_hash": "d50d33f5452b405204baee6cd68a70d294ade276bb9d472e0b1c22cddee95d68",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 4 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202608.SCI1102": {
+      "source_id": "owl.202608.SCI1102",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=1102&subj_code_in=SCI",
+      "edition": "2026-2027",
+      "locator": "Owl Express · SCI 1102 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T12:59:44.628938+00:00",
+      "content_hash": "cdfc1d540fee61999d5bb4ecef9715d346f36fa37c7be07fd582b6cabfa38b86",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Will a D in SCI 1101K or credit for SCI 1101 clear SCI 1102? Owl Express lists both at D or higher. The catalog names SCI 1101K or its equivalent and sets a default minimum of C. Confirm the code and grade with KSU."
+    },
+    "owl.202701.CPE1001L": {
+      "source_id": "owl.202701.CPE1001L",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=1001L&subj_code_in=CPE",
+      "edition": "2026-2027",
+      "locator": "Owl Express · CPE 1001L · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T12:56:51.269829+00:00",
+      "content_hash": "7621af2fb94b82f8b1557ba789fabc93878963d9794eb076615a090d0d600854",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 1 credit hour. Timing follows the catalog."
+    },
+    "owl.202701.POLS1101": {
+      "source_id": "owl.202701.POLS1101",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=1101&subj_code_in=POLS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · POLS 1101 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:47:28.058461+00:00",
+      "content_hash": "37d935103778a2c43d59d1605642e8f3340f2fe8f590b296f3f4b1ec0103c21f",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202701.POLS2401": {
+      "source_id": "owl.202701.POLS2401",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=2401&subj_code_in=POLS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · POLS 2401 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:48:14.204959+00:00",
+      "content_hash": "59718af60c4012f4748880a1a902a67388eaf48a9b8f412d802fffcb404f942e",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202701.PORT1001": {
+      "source_id": "owl.202701.PORT1001",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=1001&subj_code_in=PORT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PORT 1001 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:49:00.405796+00:00",
+      "content_hash": "0ff8c69c650a4869a07d32718811c25cb64e77974edef5d7325f963e65574fe7",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202701.PORT1002": {
+      "source_id": "owl.202701.PORT1002",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=1002&subj_code_in=PORT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PORT 1002 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:49:46.591808+00:00",
+      "content_hash": "8ae6d459a4ce26a4c119f2f8038768e9b227d3eedabf49839305aec4c4f55e74",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog. Owl Express lists the graded course route. The catalog also allows placement or an equivalent. Confirm that decision separately."
+    },
+    "owl.202701.PSYC1101": {
+      "source_id": "owl.202701.PSYC1101",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=1101&subj_code_in=PSYC",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PSYC 1101 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:50:32.801365+00:00",
+      "content_hash": "84865ddd72a59eac476d801a0576792102206439e93ba087476be7771e910407",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202701.RELS1102": {
+      "source_id": "owl.202701.RELS1102",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=1102&subj_code_in=RELS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · RELS 1102 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:51:19.082349+00:00",
+      "content_hash": "f4e5f44bc021f5b6333df926e026f5f513498a728566fad4a5f89f4af6627d0a",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202701.RUSS1001": {
+      "source_id": "owl.202701.RUSS1001",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=1001&subj_code_in=RUSS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · RUSS 1001 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:52:05.309784+00:00",
+      "content_hash": "4ef084a824b07c7be790741d390d8c02b65e5cc121295b549191bb15aeb7b720",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202701.RUSS1002": {
+      "source_id": "owl.202701.RUSS1002",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=1002&subj_code_in=RUSS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · RUSS 1002 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:52:51.504155+00:00",
+      "content_hash": "d48da0b64e8e102aea57b291c37b621c9538466619367e09e5d604bcf8f0fb34",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog. Owl Express lists the graded course route. The catalog also allows placement or an equivalent. Confirm that decision separately."
+    },
+    "owl.202701.SCI1101K": {
+      "source_id": "owl.202701.SCI1101K",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=1101K&subj_code_in=SCI",
+      "edition": "2026-2027",
+      "locator": "Owl Express · SCI 1101K · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:53:37.766133+00:00",
+      "content_hash": "2bf97b68283fe22a9593abfce633009bebf0dc17a43ae4b050b1e7c2ee17abb9",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 4 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202701.SCI1102": {
+      "source_id": "owl.202701.SCI1102",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=1102&subj_code_in=SCI",
+      "edition": "2026-2027",
+      "locator": "Owl Express · SCI 1102 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:54:23.999786+00:00",
+      "content_hash": "6ebb205063e1fdba2cade744c8899e2b14f63c6aa022f28e16c2c43a70c4f892",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Will a D in SCI 1101K or credit for SCI 1101 clear SCI 1102? Owl Express lists both at D or higher. The catalog names SCI 1101K or its equivalent and sets a default minimum of C. Confirm the code and grade with KSU."
+    },
+    "owl.202705.CPE1001L": {
+      "source_id": "owl.202705.CPE1001L",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=1001L&subj_code_in=CPE",
+      "edition": "2026-2027",
+      "locator": "Owl Express · CPE 1001L · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T12:57:14.370683+00:00",
+      "content_hash": "3da9704b5df35cffe623c88608f0f7521558da59817f4016e5c34d53db59fc47",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 1 credit hour. Timing follows the catalog."
+    },
+    "owl.202705.POLS1101": {
+      "source_id": "owl.202705.POLS1101",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=1101&subj_code_in=POLS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · POLS 1101 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:47:51.135285+00:00",
+      "content_hash": "763be3ed9030821760dc693c48d9514391f499bc301c37fdaeb81048e6266459",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202705.POLS2401": {
+      "source_id": "owl.202705.POLS2401",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=2401&subj_code_in=POLS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · POLS 2401 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:48:37.314251+00:00",
+      "content_hash": "20afdbfbb5965bdfade9f563e518bb7d33eb1b43655e7dbbff5ab57a3645f27b",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202705.PORT1001": {
+      "source_id": "owl.202705.PORT1001",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=1001&subj_code_in=PORT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PORT 1001 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:49:23.488065+00:00",
+      "content_hash": "87de27e46ead92a22f586238bbc09dc24e7a9b9608dd8c4af5c940ae0cc2b671",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202705.PORT1002": {
+      "source_id": "owl.202705.PORT1002",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=1002&subj_code_in=PORT",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PORT 1002 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:50:09.672269+00:00",
+      "content_hash": "a97a21494c1ee2b539ef49bed5d581456114eb073119eba6be2f77b0480908ec",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog. Owl Express lists the graded course route. The catalog also allows placement or an equivalent. Confirm that decision separately."
+    },
+    "owl.202705.PSYC1101": {
+      "source_id": "owl.202705.PSYC1101",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=1101&subj_code_in=PSYC",
+      "edition": "2026-2027",
+      "locator": "Owl Express · PSYC 1101 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:50:55.851072+00:00",
+      "content_hash": "944b2a91096f4f559b228c311fef88b771335ea39142d5c813a95c6a00616043",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202705.RELS1102": {
+      "source_id": "owl.202705.RELS1102",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=1102&subj_code_in=RELS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · RELS 1102 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:51:42.205822+00:00",
+      "content_hash": "b49e619d9bee7fb9f648666deb72d4173d4dbce52c6604bc0c4dc9a096c2b140",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202705.RUSS1001": {
+      "source_id": "owl.202705.RUSS1001",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=1001&subj_code_in=RUSS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · RUSS 1001 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:52:28.406444+00:00",
+      "content_hash": "a229878a7bc70d7fa851fc3b832a33c9d242c809dbdd840979bbdfb962e0a0fa",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202705.RUSS1002": {
+      "source_id": "owl.202705.RUSS1002",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=1002&subj_code_in=RUSS",
+      "edition": "2026-2027",
+      "locator": "Owl Express · RUSS 1002 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:53:14.622881+00:00",
+      "content_hash": "4dd33f23c43046424196c571cb7a80eff8e223eb748f88fb24d4c521e94d1302",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog. Owl Express lists the graded course route. The catalog also allows placement or an equivalent. Confirm that decision separately."
+    },
+    "owl.202705.SCI1101K": {
+      "source_id": "owl.202705.SCI1101K",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=1101K&subj_code_in=SCI",
+      "edition": "2026-2027",
+      "locator": "Owl Express · SCI 1101K · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:54:00.896692+00:00",
+      "content_hash": "c203e9428b6f8ea7c9ecc1bc4a670f3d05394a827312eb4254846581494d18f6",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 4 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202705.SCI1102": {
+      "source_id": "owl.202705.SCI1102",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=1102&subj_code_in=SCI",
+      "edition": "2026-2027",
+      "locator": "Owl Express · SCI 1102 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:54:47.236107+00:00",
+      "content_hash": "1edf59b52bf7ca3db9980ac398d5da3a8e264ae4952043ea1b529baf90862ebd",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "Will a D in SCI 1101K or credit for SCI 1101 clear SCI 1102? Owl Express lists both at D or higher. The catalog names SCI 1101K or its equivalent and sets a default minimum of C. Confirm the code and grade with KSU."
     }
   },
   "courses": {
@@ -25843,7 +27091,15 @@
         "math.placement",
         "math.start",
         "math.results"
-      ]
+      ],
+      "semester_routes": {
+        "additional": [
+          [
+            "MATH 1112"
+          ]
+        ],
+        "question": "Will MATH 1112 at C or better clear MATH 1160? Owl Express lists it but the course entry omits it. Ask KSU to confirm this route."
+      }
     },
     "MATH 1179": {
       "code": "MATH 1179",
@@ -25926,7 +27182,15 @@
         "math.placement",
         "math.start",
         "math.results"
-      ]
+      ],
+      "semester_routes": {
+        "additional": [
+          [
+            "MATH 1112"
+          ]
+        ],
+        "question": "Will MATH 1112 at C or better clear MATH 1190? Owl Express lists it but the course entry omits it. Ask KSU to confirm this route."
+      }
     },
     "MATH 1401": {
       "code": "MATH 1401",
@@ -26166,7 +27430,31 @@
       },
       "coverage": "current",
       "source_id": "catalog26",
-      "locator": "MATH 3261 / PDF p. 1265"
+      "locator": "MATH 3261 / PDF p. 1265",
+      "semester_routes": {
+        "additional": [
+          [
+            "CS 1301",
+            "MATH 3260"
+          ],
+          [
+            "CSE 1301",
+            "MATH 3260"
+          ],
+          [
+            "CSE 1311",
+            "MATH 3260"
+          ]
+        ],
+        "omitted": [
+          [
+            "CSE 1321",
+            "CSE 1321L",
+            "MATH 3260"
+          ]
+        ],
+        "question": "Which programming course clears MATH 3261? The catalog requires CSE 1321 and its lab. Owl Express lists CS 1301, CSE 1301 or CSE 1311 instead. Confirm the route with KSU. MATH 3260 is required in both."
+      }
     },
     "MATH 3262": {
       "code": "MATH 3262",
@@ -27933,7 +29221,15 @@
       },
       "coverage": "current",
       "source_id": "catalog26",
-      "locator": "PHYS 1111 / PDF p. 1428"
+      "locator": "PHYS 1111 / PDF p. 1428",
+      "semester_routes": {
+        "additional": [
+          [
+            "MATH 1112"
+          ]
+        ],
+        "question": "Will MATH 1112 at C or better clear PHYS 1111? Owl Express lists it but the course entry omits it. Ask KSU to confirm this route."
+      }
     },
     "PHYS 1111L": {
       "code": "PHYS 1111L",
@@ -27990,7 +29286,52 @@
       },
       "coverage": "current",
       "source_id": "catalog26",
-      "locator": "PHYS 1112 / PDF p. 1430"
+      "locator": "PHYS 1112 / PDF p. 1430",
+      "semester_routes": {
+        "additional": [
+          [
+            "PHYS 1111",
+            "MATH 1112"
+          ],
+          [
+            "PHYS 2211",
+            "MATH 1112"
+          ],
+          [
+            "PHYS 1211K",
+            "MATH 1112"
+          ],
+          [
+            "PHYS 1211K",
+            "MATH 1113"
+          ],
+          [
+            "PHYS 1211K",
+            "MATH 1179"
+          ],
+          [
+            "PHYS 1211K",
+            "MATH 1190"
+          ],
+          [
+            "PHYS 2211K",
+            "MATH 1112"
+          ],
+          [
+            "PHYS 2211K",
+            "MATH 1113"
+          ],
+          [
+            "PHYS 2211K",
+            "MATH 1179"
+          ],
+          [
+            "PHYS 2211K",
+            "MATH 1190"
+          ]
+        ],
+        "question": "Can PHYS 1211K or PHYS 2211K meet the physics prerequisite, or MATH 1112 the math prerequisite, for PHYS 1112? Owl Express lists these additional courses at C or better. Confirm both subjects with KSU."
+      }
     },
     "PHYS 1112L": {
       "code": "PHYS 1112L",
@@ -28069,7 +29410,20 @@
       },
       "coverage": "current",
       "source_id": "catalog26",
-      "locator": "PHYS 2212 / PDF p. 1432"
+      "locator": "PHYS 2212 / PDF p. 1432",
+      "semester_routes": {
+        "additional": [
+          [
+            "PHYS 1211K",
+            "MATH 2202"
+          ],
+          [
+            "PHYS 2211K",
+            "MATH 2202"
+          ]
+        ],
+        "question": "Can PHYS 1211K or PHYS 2211K replace PHYS 2211 for PHYS 2212? Owl Express lists those two alternatives at C or better. The MATH 2202 requirement still applies."
+      }
     },
     "PHYS 2212L": {
       "code": "PHYS 2212L",
@@ -29632,7 +30986,24 @@
       },
       "coverage": "current",
       "source_id": "catalog26",
-      "locator": "SCI 1102 / PDF p. 1490"
+      "locator": "SCI 1102 / PDF p. 1490",
+      "semester_routes": {
+        "additional": [
+          [
+            "SCI 1101K"
+          ],
+          [
+            "SCI 1101"
+          ]
+        ],
+        "question": "Will a D in SCI 1101K or credit for SCI 1101 clear SCI 1102? Owl Express lists both at D or higher. The catalog names SCI 1101K or its equivalent and sets a default minimum of C. Confirm the code and grade with KSU.",
+        "omitted": [
+          [
+            "SCI 1101K"
+          ]
+        ],
+        "additional_grade": "D"
+      }
     },
     "SCI 3365": {
       "code": "SCI 3365",
@@ -31656,5 +33027,5 @@
       "locator": "WRIT 4130 / PDF p. 1577"
     }
   },
-  "version": "6afaa171ad1cd00f"
+  "version": "cb2432b03dd24f63"
 }

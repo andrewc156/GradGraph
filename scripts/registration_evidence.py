@@ -105,10 +105,12 @@ def expression(text: str, timing: str, floor: str) -> Routes:
             "Engineering Standing",
         }:
             return one("permission")
-        match = re.fullmatch(r"([A-Z]{2,6} [1-4]\d{3}[A-Z]?)(?:\[(B|by)\])?", token)
+        match = re.fullmatch(r"([A-Z]{2,6} [1-4]\d{3}[A-Z]?)(?:\[(B|D|by)\])?", token)
         if not match:
             raise ValueError(f"Unrecognized condition {token!r}")
-        grade = "B" if match[2] == "B" else floor
+        if match[2] == "D" and timing != "course":
+            raise ValueError("A semester D cannot alter the catalog prerequisite minimum")
+        grade = match[2] if match[2] in {"B", "D"} else floor
         when = "prior_or_same" if match[2] == "by" else timing
         return one(f"{when}/{grade}/{match[1]}")
 

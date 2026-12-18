@@ -6088,6 +6088,15 @@
             "minItems": 1,
             "title": "Additional"
           },
+          "additional_grade": {
+            "type": "string",
+            "enum": [
+              "C",
+              "D"
+            ],
+            "title": "Additional Grade",
+            "default": "C"
+          },
           "omitted": {
             "items": {
               "items": {
@@ -6112,7 +6121,7 @@
           "question"
         ],
         "title": "SemesterRoutes",
-        "description": "C-or-better alternatives unique to one publication. Never an enrollment waiver."
+        "description": "Grade groups unique to one publication. Never an enrollment waiver."
       },
       "SolveVersion": {
         "properties": {

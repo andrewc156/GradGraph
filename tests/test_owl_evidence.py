@@ -114,7 +114,7 @@ def test_replay_requires_the_same_bytes_and_exact_source(tmp_path):
 
 def test_each_control_has_an_individual_dated_source():
     book = rulebook()
-    assert len(set(cases())) == 492
+    assert len(set(cases())) == 588
     for code, course in cases():
         key, url = locator(code, course)
         src = book.sources[key]
@@ -1167,3 +1167,161 @@ def test_earlier_japanese_prefix_requires_placement_or_confirmed_equivalence():
     )
     accepted = check([entry], [approval])
     assert accepted.qualified and question not in accepted.notes
+
+
+@pytest.mark.parametrize(
+    ("subject", "other"),
+    [
+        ("MATH 1160", []),
+        ("MATH 1190", []),
+        ("PHYS 1111", []),
+        ("PHYS 1112", ["PHYS 1111"]),
+    ],
+)
+def test_additional_trigonometry_route_preserves_each_other_gate(subject, other):
+    term = "Spring 2027"
+    question = rulebook().courses[subject].semester_routes.question
+    completed = [prior(code) for code in other]
+
+    def lookup(code, grade="C"):
+        return enrollment_check(subject, term, [prior(code, grade), *completed], [])
+
+    tentative = lookup("MATH 1112")
+    assert not tentative.qualified and question in tentative.notes
+    assert question not in lookup("MATH 1112", "D").notes
+    listed = lookup("MATH 1113")
+    assert listed.qualified and question not in listed.notes
+    ok = Approval(
+        kind="prerequisite",
+        courses=["MATH 1112"],
+        substitutes_for=["MATH 1113"],
+        rule=subject,
+        status="documented",
+        evidence="Synthetic case-specific substitution",
+    )
+    assert enrollment_check(subject, term, [prior("MATH 1112"), *completed], [ok]).qualified
+    if other:
+        assert not enrollment_check(subject, term, [prior("MATH 1112")], [ok]).qualified
+    for semester in ("Fall 2026", "Spring 2027", "Summer 2027"):
+        evidence = enrollment_check(subject, semester, [], [])
+        assert any(
+            s.review_state == "conflict" and "MATH 1112" in s.finding for s in evidence.supplemental
+        )
+
+
+@pytest.mark.parametrize(
+    ("target", "math"), [("PHYS 1112", "MATH 1113"), ("PHYS 2212", "MATH 2202")]
+)
+@pytest.mark.parametrize("course", ["PHYS 1211K", "PHYS 2211K"])
+def test_combined_lecture_alternative_for_physics_does_not_clear_math(target, math, course):
+    term = "Spring 2027"
+    question = rulebook().courses[target].semester_routes.question
+    rows = [prior(course).model_copy(update={"credits": 4}), prior(math)]
+    unconfirmed = enrollment_check(target, term, rows, [])
+    assert not unconfirmed.qualified and question in unconfirmed.notes
+    ruling = Approval(
+        kind="prerequisite",
+        rule=target,
+        courses=[course],
+        substitutes_for=["PHYS 2211"],
+        status="documented",
+        evidence="Synthetic physics credit",
+    )
+    assert not enrollment_check(target, term, rows[:1], [ruling]).qualified
+    approved = enrollment_check(target, term, rows, [ruling])
+    assert approved.qualified and set(approved.used) == {course, math}
+    assert question not in approved.notes
+
+
+def test_introductory_physics_department_restrictions_and_conjunction_are_checked():
+    course = "PHYS 1112"
+    entry = rulebook().courses[course]
+    physics = " or ".join(
+        mark(code) for code in ["PHYS 1111", "PHYS 2211", "PHYS 2211K", "PHYS 1211K"]
+    )
+    math = " or ".join(mark("MATH " + code) for code in ["1112", "1113", "1179", "1190"])
+    raw = html(course, f"({physics}) and ({math})").replace(
+        b"<span>Prerequisites:",
+        b"Restrictions: May not be enrolled in one of the following Majors: Biochemistry Biochemistry Interest "
+        b"Chemistry Chemistry-General Chemistry-Interest Chemistry-Undeclared <span>Prerequisites:",
+    )
+    assert verify(raw, entry, "Spring 2027") == (16, False)
+    for altered in (
+        raw.replace(b"and", b"or"),
+        raw.replace(b"PHYS 1211K", b"PHYS 1111K"),
+        raw.replace(b"Chemistry-General", b"Computer Science"),
+        raw.replace(b"May not", b"Must"),
+    ):
+        with pytest.raises(ValueError):
+            verify(altered, entry, "Spring 2027")
+
+
+def test_science_d_is_a_question_never_a_lowered_catalog_prerequisite():
+    from packages.planner.enrollment import registration_questions
+
+    course = "SCI 1102"
+    target = rulebook().courses[course]
+    question = target.semester_routes.question
+    term = "Spring 2027"
+    for code in ["SCI 1101", "SCI 1101K"]:
+        for grade in ["F", "D", "C"]:
+            attempt = prior(code, grade)
+            if code.endswith("K"):
+                attempt.credits = 4
+            proof = enrollment_check(course, term, [attempt], [])
+            recognized = grade == "C" and code == "SCI 1101K"
+            assert proof.qualified == recognized
+            ask = not recognized and grade != "F"
+            assert (question in proof.notes) == ask
+            assert registration_questions([attempt], [], [term], targets={course}) == (
+                [question] if ask else []
+            )
+    assert not enrollment_check(course, term, [prior("SCI 1101K", "D")], []).qualified
+    raw = html(course, f"{mark('SCI 1101', 'D')} or {mark('SCI 1101K', 'D')}")
+    assert verify(raw, target, term) == (2, False)
+    for revised in [
+        raw.replace(b"of D", b"of C", 1),
+        raw.replace(b"1101K", b"1101"),
+        raw.replace(b"or", b"and"),
+    ]:
+        with pytest.raises(ValueError):
+            verify(revised, target, term)
+
+
+def test_numerical_methods_has_a_shared_math_requirement_and_distinct_programming_routes():
+    course = "MATH 3261"
+    term = "Spring 2027"
+    math = prior("MATH 3260")
+    question = rulebook().courses[course].semester_routes.question
+    result = enrollment_check(course, term, [math, prior("CSE 1321"), prior("CSE 1321L")], [])
+    assert result.qualified and question in result.notes
+    for code in ["CS 1301", "CSE 1301", "CSE 1311"]:
+        attempt = prior(code)
+        pending = enrollment_check(course, term, [math, attempt], [])
+        assert not pending.qualified and question in pending.notes
+        approval = Approval(
+            kind="prerequisite",
+            courses=[code],
+            substitutes_for=["CSE 1321", "CSE 1321L"],
+            status="documented",
+            rule=course,
+            evidence="Synthetic programming sequence decision",
+        )
+        assert not enrollment_check(course, term, [attempt], [approval]).qualified
+        accepted = enrollment_check(course, term, [attempt, math], [approval])
+        assert accepted.qualified and question not in accepted.notes
+
+
+def test_registration_api_preserves_the_grade_of_every_semester_alternative():
+    from fastapi.testclient import TestClient
+
+    from apps.api.main import app
+
+    courses = TestClient(app).get("/registration").json()["courses"]
+    floors = {
+        code: row["semester_routes"]["additional_grade"]
+        for code, row in courses.items()
+        if row.get("semester_routes")
+    }
+    assert floors["MATH 1190"] == "C"
+    assert {code for code, grade in floors.items() if grade == "D"} == {"SCI 1102"}

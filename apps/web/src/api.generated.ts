@@ -2075,11 +2075,17 @@ export interface components {
         };
         /**
          * SemesterRoutes
-         * @description C-or-better alternatives unique to one publication. Never an enrollment waiver.
+         * @description Grade groups unique to one publication. Never an enrollment waiver.
          */
         SemesterRoutes: {
             /** Additional */
             additional: string[][];
+            /**
+             * Additional Grade
+             * @default C
+             * @enum {string}
+             */
+            additional_grade: "C" | "D";
             /** Omitted */
             omitted?: string[][];
             /** Question */

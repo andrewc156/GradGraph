@@ -57,6 +57,7 @@ CURRENT_CASES = (
     "CHIN 1001",
     "CHIN 1002",
     "COMM 1100",
+    "CPE 1001L",
     "CPE 2200",
     "CPE 3000",
     "CRJU 1101",
@@ -118,6 +119,8 @@ CURRENT_CASES = (
     "ENGL 2112",
     "ENGL 2120",
     "ENGL 2130",
+    "ENGL 2131",
+    "ENGL 2132",
     "ENGL 2140",
     "ENGR 1000",
     "FREN 1001",
@@ -160,14 +163,43 @@ CURRENT_CASES = (
     "LDRS 2300",
     "MATH 1001",
     "MATH 1101",
+    "MATH 1111",
+    "MATH 1113",
+    "MATH 1160",
+    "MATH 1179",
     "MATH 1189",
+    "MATH 1190",
     "MATH 2202",
     "MATH 2203",
     "MATH 2306",
     "MATH 2332",
     "MATH 2345",
     "MATH 3260",
+    "MATH 3261",
+    "MATH 3272",
+    "MATH 3332",
     "MTRE 2710",
+    "MUSI 1107",
+    "PAX 1102",
+    "PHIL 2010",
+    "PHYS 1111",
+    "PHYS 1111L",
+    "PHYS 1112",
+    "PHYS 1112L",
+    "PHYS 2211",
+    "PHYS 2211L",
+    "PHYS 2212",
+    "PHYS 2212L",
+    "POLS 1101",
+    "POLS 2401",
+    "PORT 1001",
+    "PORT 1002",
+    "PSYC 1101",
+    "RELS 1102",
+    "RUSS 1001",
+    "RUSS 1002",
+    "SCI 1101K",
+    "SCI 1102",
     "STAT 2332",
     "SWE 3633",
     "SWE 3643",
@@ -231,7 +263,7 @@ LANGUAGE_PLACEMENT = {
 }
 CODES = ("202508", "202601", "202605", "202608", "202701", "202705")
 NAME = re.compile(
-    r"Undergraduate Semester level ([A-Z]{2,6} [1-4]\d{3}[A-Z]?) Minimum Grade of ([BC])\b"
+    r"Undergraduate Semester level ([A-Z]{2,6} [1-4]\d{3}[A-Z]?) Minimum Grade of ([BCD])\b"
 )
 
 
@@ -273,6 +305,10 @@ NO_GRADED_COURSES = {
         "Owl Express requires senior classification. Confirm the internship eligibility criteria with CCSE."
     ),
 }
+CHEMISTRY_EXCLUSION = (
+    "Restrictions: May not be enrolled in one of the following Majors: "
+    "Biochemistry Biochemistry Interest Chemistry Chemistry-General Chemistry-Interest Chemistry-Undeclared"
+)
 SENIOR = "Restrictions: Must be enrolled in one of the following Classifications: Senior"
 
 
@@ -315,7 +351,7 @@ def conditions(
         remainder = remainder.replace(gate, " ")
     if re.sub(r"\band\b|\bor\b|[\s()]", "", remainder):
         raise ValueError("Unreviewed Owl Express condition")
-    formula = NAME.sub(lambda m: m[1] + ("[B]" if m[2] == "B" else ""), text)
+    formula = NAME.sub(lambda m: m[1] + (f"[{m[2]}]" if m[2] != "C" else ""), text)
     return expression(formula, "course", "C"), bypass
 
 
@@ -351,10 +387,12 @@ def expected(entry: Registration, term: str) -> Routes:
         groups -= {frozenset()}
     if review := entry.semester_routes:
 
-        def alternatives(routes: list[list[str]]) -> Routes:
-            return frozenset(frozenset(f"course/C/{code}" for code in path) for path in routes)
+        def alternatives(routes: list[list[str]], grade: str = "C") -> Routes:
+            return frozenset(
+                frozenset(f"course/{grade}/{code}" for code in path) for path in routes
+            )
 
-        extra = alternatives(review.additional)
+        extra = alternatives(review.additional, review.additional_grade)
         if entry.code == "CHEM 1212":
             # The combined course changes just the chemistry part of each route.
             chemistry = "course/C/CHEM 1211"
@@ -457,6 +495,10 @@ def verify(raw: bytes, entry: Registration, term: str) -> tuple[int, bool]:
         if not text.partition("Prerequisites:")[0].endswith(restriction):
             raise ValueError("Check the Online Learner restriction")
         text = text.replace(restriction, "", 1)
+    if entry.code in {"PHYS 1111", "PHYS 1112"}:
+        if not text.partition("Prerequisites:")[0].rstrip().endswith(CHEMISTRY_EXCLUSION):
+            raise ValueError("Check the chemistry major restrictions on introductory physics")
+        text = text.replace(CHEMISTRY_EXCLUSION, "", 1)
     if entry.code == "CSE 4983":
         if not text.partition("Prerequisites:")[0].rstrip().endswith(SENIOR) or not any(
             p.operator == "standing" and p.hours == 90 for p in entry.rule.leaves()
@@ -640,6 +682,10 @@ def inspect(folder: Path, code: str, entry: Registration) -> tuple[Source, int]:
             "CSE 1321 and CSE 1321L" if entry.code.startswith("CSE") else "CSE 1322 and CSE 1322L"
         )
         finding += f" The {pair} route requires {grade} in both."
+    if entry.code in {"PHYS 1111", "PHYS 1112"}:
+        finding += (
+            " Chemistry and biochemistry major exclusions in the listing do not include the BSCS."
+        )
     if entry.placement:
         finding += (
             " The high school GPA with ACT or SAT and the separate ALEKS route match the "
