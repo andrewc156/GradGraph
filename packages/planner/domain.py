@@ -142,6 +142,7 @@ def domain(request: PlanRequest) -> Domain:
         if approval.kind == "permission" and approval.status == "documented" and approval.topic:
             for code in approval.courses:
                 topics[code][approval.topic.casefold()] = approval.topic
+    separate_topics = {a.course for a in req.attempts if a.repeat_credit}
     for code in sorted(choices):
         spec = registration(code, degree)
         grades = []
@@ -163,11 +164,20 @@ def domain(request: PlanRequest) -> Domain:
             if code in explicit and (not grades or len(grades) < len(fixed[code])):
                 gaps.append(f"{code} has no reviewed credit value or registration entry.")
             continue
+        if code in separate_topics:
+            requested = code in prefs.requested and not any(
+                prefs.satisfies_request(code, r.term) for r in fixed[code]
+            )
+            pinned = code in prefs.pins and not any(r.term == prefs.pins[code] for r in fixed[code])
+            if requested or pinned:
+                gaps.append(
+                    f"{code} uses separate topic credit. Enter the planned attempt, "
+                    "topic and supporting evidence in Record before requesting another enrollment."
+                )
+            continue
         grade = new_grade(request, code)
         level = max(levels[code], 2 if upper_cs(code) else 1)
-        covered = bool(grades) and (
-            max(grades) >= min(level, POINTS[grade]) or any(c.repeat_credit for c in fixed[code])
-        )
+        covered = bool(grades) and (max(grades) >= min(level, POINTS[grade]))
         if code in explicit and spec.gpa and (not covered or any(r.resident for r in fixed[code])):
             limit = f"{code} · {spec.gpa.describe()}. Permission cannot waive this minimum. "
             if spec.gpa.basis == "department":

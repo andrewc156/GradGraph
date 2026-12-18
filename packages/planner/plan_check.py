@@ -314,6 +314,9 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
     if set(existing) - seen:
         return [*errors, "Plan omitted a fixed commitment"]
     generated = [a for a in future if a.id not in existing]
+    distinct = {r.course for r in existing.values() if r.repeat_credit}
+    if any(row.course in distinct for row in generated):
+        return [*errors, "Missing repeatable topic and evidence on a new attempt"]
     duplicates = duplicate_codes(req.record.approvals)
     identities = Counter(duplicates.get(a.key, a.key) for a in generated)
     if any(count > 1 for count in identities.values()):

@@ -26,6 +26,7 @@ from .records import (
     Letter,
     Term,
     term_number,
+    validate_identities,
 )
 from .scenario import PlanRequest
 from .schedule import Availability
@@ -148,6 +149,7 @@ def projected_record(
     req: PlanRequest, future: list[Attempt], *, finish: Term | None = None
 ) -> AuditRequest:
     rows = history(req) + [projected_attempt(req, row) for row in future]
+    validate_identities(rows, req.record.approvals)
     as_of = finish or max((a.term for a in future), key=term_number, default=prior_cutoff(req))
     return req.record.model_copy(update={"attempts": rows, "as_of": as_of})
 

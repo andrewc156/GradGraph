@@ -109,6 +109,8 @@ The 2016–17 and 2025–26 course details use individual pages. At the time of 
 
 The [topic ledger](registration.md#separate-credit-for-distinct-topics) applies to the academic year of the recorded attempt. For each attempt, check **Separate credit for documented, distinct topics**, enter the actual topic and reference the evidence for its content. A topic can grant credit only once. The identifier ignores case, whitespace differences and equivalent Unicode encodings. The recorded title stays intact. A different title alone cannot establish different course content.
 
+If you plan another attempt in a course already using this option, enter the proposed topic, term and evidence in **Record** as a planned attempt. A code alone cannot identify what you will study. A different topic can earn separate credit, while an ordinary retake of the same topic follows the repeat rules. Registration restrictions still apply.
+
 For a reviewed PDF with a credit index, run the following command against the original and its metadata. It verifies the edition and recorded digest before checking the repeat note in each course description.
 
 ```sh
