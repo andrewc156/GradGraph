@@ -143,6 +143,12 @@ def replay(path: Path, semester: Path, degree: Edition) -> dict[str, Programming
     return results
 
 
+def course_path(folder: Path, year: str) -> Path:
+    if year in {"2016-2017", "2025-2026"}:
+        return folder
+    return folder / ("soar-2026.pdf" if year == "2026-2027" else f"{year}.pdf")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -156,10 +162,7 @@ def main():
     rows = {}
     try:
         for year in [args.year] if args.year else YEARS:
-            path = args.captures
-            if year not in {"2016-2017", "2025-2026"}:
-                filename = "soar-2026.pdf" if year == "2026-2027" else f"{year}.pdf"
-                path = path / filename
+            path = course_path(args.captures, year)
             matched = replay(path, args.captures, catalog(year))
             if not args.candidate and matched != programming_reviews().get(year):
                 raise ValueError(f"Review the printed grades or the semester source for {year}")

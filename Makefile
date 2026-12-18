@@ -53,6 +53,16 @@ rebuild:
 	uv run python -m scripts.forecast
 	uv run python -m scripts.registration_report
 
+.PHONY: replay
+replay:
+	@test -n "$(CAPTURES)" || { echo "Supply CAPTURES=/path/to/reviewed-captures. See docs/import.md."; exit 2; }
+	uv run --frozen python -m scripts.replay_catalogs "$(CAPTURES)"
+	uv run --frozen python -m scripts.registration_evidence "$(CAPTURES)/soar-2026.pdf"
+	uv run --frozen python -m scripts.owl_evidence "$(CAPTURES)"
+	uv run --frozen python -m scripts.placement_evidence "$(CAPTURES)"
+	uv run --frozen python -m scripts.ecore_evidence --table "$(CAPTURES)/usg-ksu.txt" --pdf "$(CAPTURES)/soar-2026.pdf"
+	uv run --frozen python -m scripts.forecast --replay "$(CAPTURES)"
+
 .PHONY: stress stress-audits
 stress-audits:
 	GRADGRAPH_ALL_CREDITS=1 uv run pytest -q tests/test_audit_integrity.py

@@ -202,10 +202,9 @@ def test_invalid_file_type_or_size(fmt, content):
         ImportRequest(format=fmt, content=content)
 
 
-def test_local_html_candidate_requires_matching_digest_and_keeps_merged_columns(tmp_path):
-    html = tmp_path / "page.html"
-    meta = tmp_path / "capture.meta"
-    candidate = tmp_path / "review"
+@pytest.fixture
+def local_table(tmp_path):
+    html = tmp_path / "forecast.html"
     legend = "".join(
         f'<td data-label="Abbreviation">{code}</td>'
         for code in ["F", "H", "O(S)", "O(A)", "O", "*", "-", "FA", "SP", "SU"]
@@ -215,6 +214,15 @@ def test_local_html_candidate_requires_matching_digest_and_keeps_merged_columns(
         <table><tr><th>Course</th><th>FA26</th><th>SP27</th><th>SU27</th></tr>
         <tr><th>CS 4850</th><td colspan="2">F</td><td>-</td></tr>
         <tr><th>CS 8000</th><td colspan="3">O</td></tr></table>""")
+    return html
+
+
+def test_local_html_candidate_requires_matching_digest_and_keeps_merged_columns(
+    tmp_path, local_table
+):
+    html = local_table
+    meta = html.with_suffix(".meta")
+    candidate = tmp_path / "review"
     command = [
         sys.executable,
         "-m",
@@ -243,6 +251,34 @@ def test_local_html_candidate_requires_matching_digest_and_keeps_merged_columns(
         "Spring 2029",
         "Summer 2029",
     ]
+
+
+def test_original_forecast_replay_rejects_a_changed_table_or_source(
+    tmp_path, monkeypatch, local_table
+):
+    from scripts import forecast
+
+    meta = local_table.with_suffix(".meta")
+    capture = {
+        "url": "https://campus.kennesaw.edu/",
+        "retrieved_at": "2026-12-17T12:00:00+00:00",
+        "content_hash": hashlib.sha256(local_table.read_bytes()).hexdigest(),
+    }
+    meta.write_text(json.dumps(capture))
+    monkeypatch.setattr(forecast, "DATA", tmp_path)
+    forecast.extract(local_table, meta, tmp_path / "sources")
+    table = tmp_path / "offerings/2026-12-17.csv"
+    table.parent.mkdir()
+    (tmp_path / "sources" / table.name).rename(table)
+
+    forecast.replay(tmp_path)
+    table.write_text(table.read_text().replace("F,F,-", "F,F,F"))
+    with pytest.raises(ValueError, match="cells"):
+        forecast.replay(tmp_path)
+    assert "F,F,F" in table.read_text()
+    meta.write_text(json.dumps(capture | {"retrieved_at": "2026-12-17T14:00:00+00:00"}))
+    with pytest.raises(ValueError, match="metadata"):
+        forecast.replay(tmp_path)
 
 
 def test_import_rejects_duplicate_crns_and_excess_rows_even_under_byte_limit():

@@ -56,6 +56,13 @@ def stage(folder: Path, degree: Edition, candidate: Path) -> SemesterCredits:
     return review
 
 
+def verify(folder: Path, degree: Edition) -> SemesterCredits:
+    review = SemesterCredits.model_validate_json((DIRECTORY / (degree.year + ".json")).read_bytes())
+    if capture(folder, degree) != review:
+        raise ValueError("The semester evidence differs. Stage a new candidate for review.")
+    return review
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -71,11 +78,7 @@ def main():
         if args.candidate:
             review = stage(args.folder, degree, args.candidate)
         else:
-            review = SemesterCredits.model_validate_json(
-                (DIRECTORY / (args.year + ".json")).read_bytes()
-            )
-            if capture(args.folder, degree) != review:
-                raise ValueError("The semester evidence differs. Stage a new candidate for review.")
+            review = verify(args.folder, degree)
         matches, different, missing = checked(degree, review)
         print(
             f"{args.year} · {matches} match · {different} differ · {missing} without fall hours"

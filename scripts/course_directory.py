@@ -262,6 +262,14 @@ def generate(path: Path, degree: Edition, first: int, last: int) -> CreditDirect
     return book
 
 
+def verify_pdf(pdf: Path, degree: Edition, book: CreditDirectory) -> None:
+    # Topic listings have their own dated HTML replay in owl_evidence.
+    m = book.manifest
+    primary = book.model_copy(update={"manifest": m.model_copy(update={"topic_hours": {}})})
+    if generate(pdf, degree, m.first, m.last) != primary:
+        raise ValueError("Mismatch with the original PDF. Review a new candidate.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write-zero", action="store_true", help="Rebuild the zero-hour lookup")
@@ -307,14 +315,8 @@ def main():
             else:
                 book = load_directory(year, DIRECTORY)
                 verify(book, degree)
-                m = book.manifest
                 if args.pdf:
-                    # The semester listings have their own dated HTML replay in owl_evidence.
-                    primary = book.model_copy(
-                        update={"manifest": m.model_copy(update={"topic_hours": {}})}
-                    )
-                    if generate(args.pdf, degree, m.first, m.last) != primary:
-                        parser.error("Mismatch with the original PDF. Review a new candidate.")
+                    verify_pdf(args.pdf, degree, book)
             zero[year] = {
                 code: "only" if entry.hours == [0] else "optional"
                 for code, entry in book.entries.items()

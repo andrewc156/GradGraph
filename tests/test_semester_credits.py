@@ -79,6 +79,24 @@ def test_replay_rejects_a_changed_semester_or_undated_capture(tmp_path):
         capture(tmp_path, catalog(CURRENT))
 
 
+def test_reviewed_semesters_need_the_original_later_terms_as_well_as_fall(tmp_path, monkeypatch):
+    from scripts import semester_credits
+
+    monkeypatch.setattr(semester_credits, "DIRECTORY", tmp_path)
+    degree = catalog(CURRENT)
+    fall = page(tmp_path, CURRENT, "CSE 3801", "2.000")
+    spring = page(
+        tmp_path, CURRENT, "CSE 3801", "2.000", term="Spring Semester 2027", stamp="202701"
+    )
+    file = tmp_path / (CURRENT + ".json")
+    reviewed = stage(tmp_path, degree, file)
+    assert semester_credits.verify(tmp_path, degree) == reviewed
+    spring.unlink()
+    with pytest.raises(ValueError, match="differs"):
+        semester_credits.verify(tmp_path, degree)
+    assert fall.exists() and SemesterCredits.model_validate_json(file.read_bytes()) == reviewed
+
+
 def test_a_candidate_cannot_overwrite_a_review_and_reports_a_missing_capture(tmp_path):
     degree = catalog(CURRENT)
     page(tmp_path, CURRENT, "CSE 3801", "2.000")

@@ -8,6 +8,7 @@ import json
 import re
 from datetime import datetime
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from bs4 import BeautifulSoup
 
@@ -121,13 +122,36 @@ def build() -> str:
     return json.dumps(index.model_dump(mode="json"), indent=2) + "\n"
 
 
+def replay(folder: Path) -> None:
+    """Use a fresh output path and compare both reviewed artifacts byte for byte."""
+    with TemporaryDirectory() as temporary:
+        candidate = Path(temporary) / "forecast"
+        extract(folder / "forecast.html", folder / "forecast.meta", candidate)
+        metadata = candidate / "forecast.json"
+        if metadata.read_bytes() != (DATA / "sources/forecast.json").read_bytes():
+            raise ValueError("Forecast extraction differs from reviewed metadata")
+        csv_name = json.loads(metadata.read_bytes())["snapshot_date"] + ".csv"
+        if (candidate / csv_name).read_bytes() != (DATA / "offerings" / csv_name).read_bytes():
+            raise ValueError("Forecast cells differ from the reviewed table")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--replay", type=Path)
     parser.add_argument("--html", type=Path)
     parser.add_argument("--meta", type=Path)
     parser.add_argument("--candidate", type=Path)
     args = parser.parse_args()
+    if args.replay:
+        if args.html or args.meta or args.candidate or args.check:
+            parser.error("Use --replay by itself")
+        try:
+            replay(args.replay)
+        except (OSError, KeyError, TypeError, ValueError) as exc:
+            parser.error(str(exc))
+        print("Forecast metadata and course table match the original HTML.")
+        return
     if args.html or args.meta or args.candidate:
         if args.check or not (args.html and args.meta and args.candidate):
             parser.error("Use --html, --meta and --candidate together without --check")

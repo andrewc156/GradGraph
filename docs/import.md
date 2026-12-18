@@ -2,6 +2,29 @@
 
 Run these commands from the repository root after `uv sync --frozen`. The importer reads local files only. It prints the path to a candidate and leaves the planner's catalogs unchanged.
 
+## Replay the original evidence
+
+`make catalogs` and `make rebuild` use the reviewed data in this checkout. For a separate check against the **original captures**, install Poppler’s `pdftotext` and use a local collection with its original metadata. Keep these public copies outside Git. The tools only read the collection.
+
+```sh
+make replay CAPTURES=/path/to/reviewed-captures
+# For just one catalog and its three semesters
+uv run python -m scripts.replay_catalogs /path/to/reviewed-captures --year 2018-2019
+```
+
+Each file below has a sibling with the same stem and the extension `.meta`. The examples later in this guide explain each capture format. A year means the complete edition, such as `2018-2019`. Each folder or filename is relative to `CAPTURES`.
+
+| Evidence | Expected files |
+|---|---|
+| Five rendered articles for each year | `publications/YEAR/degree.txt`, `core.txt`, `policies.txt`, `grading.txt` and `graduation.txt` in the same directory |
+| Nine undergraduate PDFs | `YEAR.pdf` for 2017–18 through 2024–25 and `soar-2026.pdf` for 2026–27 |
+| Named course pages | `y16_CS1301.txt` and the other codes for 2016–17, `y25_CS3305.txt` and the other codes for 2025–26, plus `y18_CHIN1002.txt` and `y18_CS4265.txt` for gaps in the 2018–19 PDF |
+| Additional published hours | `wider/YEAR/CODE.txt` for each [individually reviewed course page](../data/sources/course_hours), with no space in the code |
+| Dated Owl Express lookups | `owl-202701-CS3305.html` and the other course and term pairs, including confirmed blank responses |
+| Current placement, eCore and forecast | `math-placement.html`, `math-results.html`, `usg-ksu.txt` and `forecast.html` |
+
+The [catalog replay](../scripts/replay_catalogs.py) checks the five articles against the reviewed rules, compares the named course entries, verifies the credit and repeat indexes and checks the three semester results for every named code. It also compares the programming grade statements. The full target then checks the current prerequisite rules, additional semester references, placement thresholds, USG equivalencies and the forecast. Stop at a mismatch and inspect the effective dates, source and affected tests. A later copy may differ even if the rule is unchanged. Use the candidate commands below to review it separately.
+
 ## Stage a source
 
 For an offline example, validate the current hand-authored snapshot.
