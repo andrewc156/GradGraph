@@ -47,6 +47,24 @@ def _floor(instance: PlanningModel) -> dict[str, int]:
     return {"finish": first, "enrolled_hours": minimum, "peak": peak}
 
 
+def _tighten_exact_hours(probe: cp_model.CpModel, instance: PlanningModel, enrolled_hours: int):
+    """Expose the consequences of using every available hour in the lower-bound trial."""
+    if enrolled_hours + sum(row.credits for row in instance.data.earned) != 120:
+        return
+    allocation = instance.allocation
+    carry = {m.rule.donor for m in allocation.matches.values() if not m.exempt and m.rule.donor}
+    for key, match in allocation.matches.items():
+        if match.exempt or match.rule.donor:
+            continue
+        hours = sum(choice.credit.hours * choice.take for choice in match.choices)
+        # Each carryover moves one hour out of a unique donor. A waiver has a
+        # replacement bucket, so an exact fit leaves no other surplus anywhere.
+        probe.add(hours == match.rule.hours + int(key in carry))
+    for key, selected in instance.selected.items():
+        # A scoped substitution can divide a single input among several outputs.
+        probe.add(selected <= sum(allocation.consumed[key]))
+
+
 def _values(instance: PlanningModel, solver: cp_model.CpSolver) -> list[ObjectiveResult]:
     return [
         ObjectiveResult(
@@ -73,6 +91,7 @@ def optimize(instance: PlanningModel, stop: float) -> Search:
         probe = model.clone()
         for name, expr in instance.objectives.items():
             probe.add(expr == floors.get(name, 0))
+        _tighten_exact_hours(probe, instance, floors["enrolled_hours"])
         trial = _solver(prefs.seed, min(1.4, left / 3))
         status = trial.solve(probe)
         if status in {cp_model.OPTIMAL, cp_model.FEASIBLE}:

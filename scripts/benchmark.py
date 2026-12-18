@@ -72,7 +72,8 @@ def verify(name: str, body: dict) -> dict:
         or not body["audit"]["validated"]
         or not body["objectives"]
         or not all(stage["proven"] for stage in body["objectives"])
-        or sum(body["loads"].values()) < 120
+        or sum(body["loads"].values()) != 120
+        or max(body["loads"].values()) != 17
     ):
         raise ValueError("Missing first-year degree proof")
     return {

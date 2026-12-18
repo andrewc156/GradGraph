@@ -9,6 +9,8 @@ from packages.planner.audit_check import check_audit
 from packages.planner.catalog import YEARS, catalog
 from packages.planner.history import difference
 from packages.planner.records import Approval
+from packages.planner.scenario import PlanRequest
+from packages.planner.solve import solve_plan
 
 PATHWAYS = [
     (year, path)
@@ -37,6 +39,16 @@ def test_independent_transcript_has_all_120_applied_hours(year, path):
         electives=12 if classic else 15,
         free=5,
     )
+
+
+@pytest.mark.parametrize(("year", "path"), PATHWAYS)
+def test_no_new_enrollment_needed_for_a_complete_exact_allocation(year, path):
+    req = PlanRequest(
+        record=passing_record(year, path), settings={"terms": 1, "start": "Fall 2030"}
+    )
+    plan = solve_plan(req, repairs=False)
+    assert plan.status == "optimal" and plan.validated and plan.audit.complete
+    assert not plan.assignments and plan.finish is None and plan.audit.applied == 120
 
 
 @pytest.mark.parametrize("year", CASES)

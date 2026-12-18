@@ -16,13 +16,18 @@ def test_sample_trial_requires_a_verified_six_course_solution():
 def test_first_year_trial_cannot_hide_an_unproven_bound_or_short_audit():
     body = run(*WORKLOADS["first_year"])
     proof = verify("first_year", body)
-    assert proof["hours"] >= 120
+    assert proof["hours"] == 120
+    # Four ordinary terms and three summers cannot reach 120. With five
+    # ordinary terms a peak of 16 gives only 119 even at all summer caps.
+    assert 4 * 18 + 3 * 13 < 120 and 5 * 16 + 3 * 13 == 119
+    assert max(body["loads"].values()) == 17
     assert proof["finish"] == "Summer 2029"
     for update in (
         {"status": "feasible"},
         {"objectives": [{"proven": False}]},
         {"audit": {"applied": 119}},
         {"loads": {}},
+        {"loads": {str(i): 15 for i in range(8)}},
     ):
         with pytest.raises(ValueError):
             verify("first_year", body | update)

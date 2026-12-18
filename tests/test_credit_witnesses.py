@@ -136,3 +136,26 @@ def test_replay_binds_an_approval_to_every_actual_attempt(reverse):
     assert evidence[0].substitution.attempt_ids == [c.replace(" ", "") for c in codes]
     evidence[0].substitution.attempt_ids.pop()
     assert check_audit(request, view.model_dump(mode="json"))
+
+
+@pytest.mark.parametrize("case", ["waiver", "split", "extra", "deficit"])
+def test_search_accounts_for_every_hour_and_falls_back_when_exact_fit_is_impossible(case):
+    record = passing_record("2026-2027")
+    if case in ("waiver", "deficit"):
+        next(a for a in record.attempts if a.course == "CS 4850").course = "TEST 4102"
+    if case == "waiver":
+        record.approvals = [
+            Approval(kind="waiver", rule="major.CS4850", status="documented", evidence="Synthetic")
+        ]
+    if case == "split":
+        targets = ["CS 4850", "CS 4504"]
+        record.attempts = [a for a in record.attempts if a.course not in targets]
+        record.attempts.append(course("MOCK 4001", 6))
+        record.approvals = [substitute(["MOCK 4001"], targets)]
+    if case == "extra":
+        record.attempts.append(course("MOCK 1000"))
+    req = PlanRequest(record=record, settings={"terms": 1, "start": "Fall 2030"})
+    plan = solve_plan(req, repairs=False)
+    assert plan.status == "optimal" and plan.validated and plan.audit.applied == 120
+    assert plan.audit.earned == (123 if case in ("deficit", "extra") else 120)
+    assert sum(plan.loads.values()) == (3 if case == "deficit" else 0)
