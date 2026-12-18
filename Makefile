@@ -40,6 +40,7 @@ verify:
 .PHONY: catalogs rebuild
 catalogs:
 	uv run python -m scripts.catalogs --check
+	uv run python -m scripts.course_directory
 	uv run python -m scripts.coverage_report --check
 	uv run python -m scripts.forecast --check
 	uv run python -m scripts.registration_report --check

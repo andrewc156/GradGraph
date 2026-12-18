@@ -1,0 +1,27 @@
+{
+  "source": {
+    "source_id": "hours.2022-2023",
+    "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2022-2023-undergrad-catalog.pdf",
+    "edition": "2022-2023",
+    "locator": "Undergraduate course descriptions / PDF pp. 568–1088",
+    "retrieved_at": "2026-12-17T22:30:24.073025+00:00",
+    "content_hash": "3c95ddf73b9eeb8ededab94200515054dce08c7eba4b75ca953ab790f06ecf72",
+    "effective_from": "Fall 2022",
+    "effective_until": "Summer 2023",
+    "review_state": "partial",
+    "format": "PDF",
+    "finding": "Printed course titles and hours only. Omitted entries need confirmation. This does not establish eligibility or equivalence."
+  },
+  "first": 568,
+  "last": 1088,
+  "content_hash": "29cbe991ed0442491127c3df3262fe705164add5bd269edeb3bf0b182bed35f9",
+  "count": 3029,
+  "unresolved": [
+    "ENED 4000",
+    "ENGR 3398",
+    "ENGR 4490",
+    "FILM 2290",
+    "HIST 4451",
+    "MAED 4490"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "source": {
+    "source_id": "hours.2024-2025",
+    "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2024-2025-undergrad-catalog.pdf",
+    "edition": "2024-2025",
+    "locator": "Undergraduate course descriptions / PDF pp. 721–1538",
+    "retrieved_at": "2026-12-17T22:30:20.263951+00:00",
+    "content_hash": "0cbada67be9b1e03bcb26380a4f0e62215c00d7509ae0330882fada7df59ac43",
+    "effective_from": "Fall 2024",
+    "effective_until": "Summer 2025",
+    "review_state": "partial",
+    "format": "PDF",
+    "finding": "Printed course titles and hours only. Omitted entries need confirmation. This does not establish eligibility or equivalence."
+  },
+  "first": 721,
+  "last": 1538,
+  "content_hash": "e350363512db508f6236283b845e24c398afa772a6641ae32049fe4a2892aa7b",
+  "count": 3099,
+  "unresolved": [
+    "ENGR 3398",
+    "FILM 2290"
+  ]
+}

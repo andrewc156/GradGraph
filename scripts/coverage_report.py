@@ -4,6 +4,7 @@ import argparse
 from itertools import pairwise
 
 from packages.planner.catalog import ROOT, YEARS, catalog, policy_sources
+from packages.planner.directory import course_directory
 from packages.planner.history import difference
 from packages.planner.library import library
 
@@ -97,6 +98,16 @@ def report() -> str:
                 "The [scope tests](../tests/test_grade_scope.py) check the audit, comparison and GPA projection. A progression exception can lower a published B to C within its scope. It cannot grant registration clearance."
             ),
             "",
+            "## Courses outside the degree lists",
+            "",
+            (
+                "The [per-edition credit indexes](../data/sources/course_hours) contain code, title, allowed hours and one-based PDF page only. "
+                "These are partial. The extractor limits itself to identifiable undergraduate headings with a credit line. "
+                "It preserves distinct options such as 3, 6 or 9 and excludes unclear statements. "
+                "Zero-credit entries cannot fill a requirement. A matching entry gives no registration permission, course equivalence or repeat authorization. "
+                "See [the extraction checks](../tests/test_course_directory.py) and [offline replay instructions](import.md)."
+            ),
+            "",
             "## Dated university policies",
             "",
         ]
@@ -123,6 +134,18 @@ def report() -> str:
             f"[Dated entries and page numbers](../data/sources/editions/{e.year}.json) appear under `course_details`. "
             "The description supplies the display title when a list uses different wording."
         )
+        supplement = course_directory(e.year)
+        lines.append("")
+        if supplement:
+            m = supplement.manifest
+            lines.append(
+                f"The [wider credit index](../data/sources/course_hours/{e.year}.csv) covers {m.count:,} "
+                f"undergraduate entries including the named courses. [Archive and checksums](../data/sources/course_hours/{e.year}.json), "
+                f"[PDF pp. {m.first}–{m.last}]({m.source.url}#page={m.first}). "
+                "Headings without a clear credit entry include " + ", ".join(m.unresolved) + "."
+            )
+        else:
+            lines.append("No wider credit index for this year. Confirm unlisted credit with KSU.")
         if unresolved:
             lines.append("")
             lines.append(

@@ -1,0 +1,2822 @@
+course,title,hours,page
+AADS 1101,Introduction to African Diaspora Studies,3,454
+AADS 1102,Issues in African and African Diaspora Studies,3,454
+AADS 2260,Research Methodologies,3,455
+AADS 3380,Study Abroad,3,455
+AADS 3398,Internship,3|4|5|6,455
+AADS 3500,The Black Woman,3,455
+AADS 3780,Trends in African and African Diaspora Studies,3,455
+AADS 4040,Major Issues and Figures,3,455
+AADS 4100,Directed Applied Research,1|2|3|4|5|6,456
+AADS 4400,Directed Study in African and African Diaspora Studies,1|2|3,456
+AADS 4490,Special Topics in African and African Diaspora Studies,3,456
+AADS 4499,Senior Seminar,3,456
+ACCT 2100,Introduction to Financial Accounting,3,451
+ACCT 2200,Introduction to Managerial Accounting,3,451
+ACCT 3100,Intermediate Financial Accounting I,3,451
+ACCT 3200,Concepts in Federal Taxation,3,451
+ACCT 3300,Accounting Information Systems,3,451
+ACCT 3396,Cooperative Study,1|2|3,451
+ACCT 3398,Internship,1|2|3|4|5|6|7|8|9,452
+ACCT 4050,Intermediate Financial Accounting II,3,452
+ACCT 4100,Advanced Financial Accounting,3,452
+ACCT 4150,Auditing and Assurance,3,452
+ACCT 4152,Internal Auditing,3,452
+ACCT 4200,Advanced Managerial Accounting,3,452
+ACCT 4250,Advanced Taxation,3,453
+ACCT 4300,International Accounting,3,453
+ACCT 4350,Accounting Systems Audit and Control,3,453
+ACCT 4400,Directed Study,1|2|3,453
+ACCT 4490,Special Topics in Accounting,3,453
+ACCT 4550,Accounting Data Analytics,3,453
+ACCT 4600,Governmental and Not-for Profit Accounting,3,454
+ACCT 4700,Valuation of Closely Held Businesses,3,454
+ACCT 4800,Fraud and Forensic Accounting,3,454
+ACST 2301,Problem-Solving and Digital Game Design,4,468
+ACST 2312,Programming with .NET Framework,4,468
+ACST 3330,Data Structures and Database Applications,3,468
+ACST 3340,"Modern Languages: Theory, Scripting, R, HPC, Fortran",3,468
+ACST 3510,Computer Architecture from Foundations to Cloud,3,469
+ACST 3530,Linux Operating Systems and Networking,3,469
+ACST 3540,Social Media & Global Computing,3,469
+ACST 3710,Digital Game Design and Team Project,3,469
+ACST 4320,Data Warehousing and Mining,3,469
+ACST 4490,Special Topics in Applied Computer Science,3,469
+ACST 4570,Cloud Computing and HPCC Systems Platform,3,470
+ACST 4620,Computing Security,3,470
+ACST 4850,Interdisciplinary Project and Portfolio Preparation,4,470
+ACST 4851,Applied Computer Science Research Thesis,4,470
+AMST 1102,American Identities,3,456
+AMST 3700,American Studies: Principles and Methods,3,457
+AMST 3710,U.S. in the World,3,457
+AMST 3720,America and Empire,3,457
+AMST 3740,American Popular Culture,3,457
+AMST 3750,Place in American Culture,3,457
+AMST 3760,Advanced Studies in American Identities,3,458
+AMST 3770,American Cultural Productions,3,458
+AMST 3780,American Cultural Movements,3,458
+AMST 4490,Special Topics in American Studies,3,458
+ANIM 3600,Foundation Animation,3,476
+ANIM 3620,Storyboarding & Composition,3,476
+ANIM 3630,Environments for Animation,3,477
+ANIM 3640,Character Development,3,477
+ANIM 3650,Digital Animation Production I,3,477
+ANIM 3660,Digital Animation Production II,3,477
+ANIM 4630,3D Animation Modeling,3,477
+ANIM 4650,Digital Animation Studio,3,477
+ANIM 4660,Senior Animation Reel,3,477
+ANTH 1102,Introduction to Anthropology,3,458
+ANTH 2210,"Archaeological Adventures, Discoveries, and Debates",3,458
+ANTH 2220,The Anthropology of Death,3,459
+ANTH 2777,Anthropology of Tourism,3,459
+ANTH 3300,Anthropological Theory,3,459
+ANTH 3301,Human Origins,3,459
+ANTH 3303,Introduction to Linguistic Anthropology,3,459
+ANTH 3305,Principles of Archeology,3,459
+ANTH 3307,Cultural Anthropology,3,460
+ANTH 3310,Cultural Diversity in the U.S.,3,460
+ANTH 3315,Indigenous Peoples of the Southeast United States,3,460
+ANTH 3320,Lab in Physical Anthropology,3,460
+ANTH 3321,Indigenous Peoples of North America,3,460
+ANTH 3335,Archeology Field Techniques,3|4|5|6,460
+ANTH 3340,"Religion, Magic, and Culture",3,460
+ANTH 3345,Food and Culture,3,461
+ANTH 3350,Cultures and Societies of the World,3,461
+ANTH 3355,Capitalisms and Cultures in Asia,3,461
+ANTH 3360,Anthropology and Africa,3,461
+ANTH 3365,Afro-Brazilian Culture and Politics,3,461
+ANTH 3375,Engaged Archaeology,3,461
+ANTH 3380,Maya Archeology,3,462
+ANTH 3390,Lab in Archeology,3,462
+ANTH 3397,Anthropology Practicum,3,462
+ANTH 3398,Internship in Anthropology,1|2|3|4|5|6|7|8|9|10|11|12,462
+ANTH 3521,Ethnography of Media: Global Perspectives,3,462
+ANTH 3777,Global Ethnographies of Labor,3,463
+ANTH 3999,Anthropology of Gender,3,463
+ANTH 4100,Directed Applied Research,1|2|3|4|5|6,463
+ANTH 4400,Directed Study in Anthropology,1|2|3,463
+ANTH 4405,Human Variation,3,463
+ANTH 4411,Bioarchaeology of Greece,3,463
+ANTH 4420,Lab in Forensic Anthropology,3,464
+ANTH 4421,North American Archeology,3,464
+ANTH 4422,Archaeology of Asia,3,464
+ANTH 4423,Bone Biomechanics,3,464
+ANTH 4425,Historical Archeology,3,464
+ANTH 4430,Environmental Anthropology Field Methods,3,464
+ANTH 4450,Research Methods in Anthropology,3,465
+ANTH 4490,Special Topics in Anthropology,3,465
+ARCH 1000,Introduction to Architecture,2,470
+ARCH 1001,Architecture Studio I,4,470
+ARCH 1002,Architecture Studio II,4,471
+ARCH 1241,Design Communication I,2,471
+ARCH 2003,Architecture Studio III,4,471
+ARCH 2004,Architecture Studio IV,4,471
+ARCH 2030,Global Sustainability Strategies,3,471
+ARCH 2111,Architecture Culture I: Early Civilizations & Medieval,3,472
+ARCH 2211,Architecture Structures I - Introduction to Structures,3,472
+ARCH 2242,Design Communication II,2,472
+ARCH 2311,Environmental Tech I -Systems Selection and Materials,3,472
+ARCH 3011,Architecture Studio V,4,472
+ARCH 3012,Architecture Studio VI,4,473
+ARCH 3112,Architecture Culture II - The Renaissance through 1850,3,473
+ARCH 3113,Architecture Culture III: 1850 through 1945,3,473
+ARCH 3211,Architecture Structures II: Concrete and Lateral Loads,4,473
+ARCH 3212,Architecture Structures III: Steel and Wood,3,473
+ARCH 3313,Environmental Technology II: Human Comfort and Building Systems,3,473
+ARCH 3314,"Environmental Technology III: Lighting, Electrical and Acoustics",3,474
+ARCH 3398,Internship,1|2|3|4|5|6|7|8|9|10|11|12,474
+ARCH 4013,Architecture Studio VII: Integrative Design,4,474
+ARCH 4014,Architecture Studio VIII: Urban Lab,4,474
+ARCH 4114,Architecture Cultures IV: The Development of Architecture into the Twenty-First Century,3,474
+ARCH 4116,Urban Planning and Design Theory,3,474
+ARCH 4117,Thesis Prep,2,475
+ARCH 4224,Professional Practice I: Codes and Technical Documents,3,475
+ARCH 4225,Professional Practice II - Cost Control,2,475
+ARCH 4226,Professional Practice III: Practice and Ethics,3,475
+ARCH 4400,Directed Study,1|2|3,475
+ARCH 4490,Special Topics,1|2|3|4,475
+ARED 3155,Art Education Life Drawing,2,488
+ARED 3302,"Teaching, Learning and Development in Visual Arts",3,488
+ARED 3304,"Teaching Art History, Criticism and Aesthetics",3,488
+ARED 3306,"Materials, Methods and Management for Teaching Art (P-12)",3,489
+ARED 3308,Special Populations in Art Education,3,489
+ARED 3309,Visual Art for Early & Middle Grades,2,489
+ARED 3310,Multiculturalism & Crossculturalism in Art Education,2,489
+ARED 3398,Internship,1|2|3|4|5|6|7|8|9|10|11|12,489
+ARED 4400,Directed Study,1|2|3,490
+ARED 4410,Intercultural Curriculum Model,3,490
+ARED 4425,Teaching of Art: Practicum,3,490
+ARED 4490,Special Topics in Art Education,3,490
+ARED 4650,Yearlong Placement I,3,490
+ARED 4660,Yearlong Clinical Experience II,9,490
+ARH 2750,Ancient through Medieval Art,3,491
+ARH 2850,Renaissance through Modern Art,3,491
+ARH 3000,Asian Art and Architecture,3,491
+ARH 3100,African Art and Architecture,3,491
+ARH 3150,Islamic Art and Architecture,3,491
+ARH 3200,Ancient American Art and Architecture,3,492
+ARH 3240,Native North American Art and Architecture,3,492
+ARH 3250,Latin American Art and Architecture,3,492
+ARH 3300,Ancient Egyptian and Nubian Art and Architecture,3,492
+ARH 3320,Ancient Near Eastern Art and Architecture,3,492
+ARH 3350,Greek Art and Architecture,3,492
+ARH 3370,Roman Art and Architecture,3,493
+ARH 3398,Internship,1|2|3|4|5|6|7|8|9|10|11|12,493
+ARH 3400,Medieval Art and Architecture,3,493
+ARH 3500,Italian Renaissance Art and Architecture,3,493
+ARH 3600,Baroque Art and Architecture,3,493
+ARH 3700,Nineteenth-Century Art and Architecture,3,493
+ARH 3750,History of American Art and Architecture,3,494
+ARH 3840,History of Illustration,3,494
+ARH 3850,Art Since 1900,3,494
+ARH 3990,Research Methods in Art History,3,494
+ARH 4000,Historical Studio Practices,3,494
+ARH 4150,African-American Art,3,494
+ARH 4400,Directed Study,1|2|3,495
+ARH 4490,Special Topics in Art History,1|2|3,495
+ARH 4500,Women in Art,3,495
+ARH 4700,Victorian Art and Culture,3,495
+ARH 4750,American Landscape Painting,3,495
+ARH 4820,History of Printmaking,3,495
+ARH 4840,History of Graphic Design,3,496
+ARH 4870,History of Photography,3,496
+ARH 4900,Contemporary Art,3,496
+ARH 4990,Senior Capstone Project,3,496
+ART 1100,Two-Dimensional Design and Color Theory,3,478
+ART 1107,Art in Society,3,478
+ART 1150,Drawing I,3,478
+ART 1200,Three-Dimensional Design,3,478
+ART 2150,Drawing II,3,478
+ART 2290,Special Topics in Art,3,478
+ART 2550,Computer Applications in Art,3,478
+ART 2990,"Concept, Creativity, and Studio Practice",3,478
+ART 3011,Typography I,3,479
+ART 3015,Electronic Illustration,3,479
+ART 3020,Typography II,3,479
+ART 3021,Publication Design,3,479
+ART 3022,Pre-Press,3,479
+ART 3120,Ceramics I,3,479
+ART 3150,Figure Drawing,3,480
+ART 3160,Painting I,3,480
+ART 3260,Painting II,3,480
+ART 3265,Aqueous Media,3,480
+ART 3300,Sculpture I,3,480
+ART 3310,Sculpture II: Welding,3,480
+ART 3320,Jewelry and Small Metals I,3,480
+ART 3325,Jewelry and Small Metals II,3,480
+ART 3330,Sculpture III: Foundry,3,481
+ART 3360,Wheel Throwing,3,481
+ART 3380,Mold Making and Slipcasting,3,481
+ART 3396,Cooperative Study,3,481
+ART 3398,Art Internship,3,481
+ART 3400,Digital Photography,3,481
+ART 3410,Film Photography,3,481
+ART 3420,Lighting for Photography and Video,3,482
+ART 3430,Introduction to Video,3,482
+ART 3500,Printmaking I,3,482
+ART 3510,Printmaking II,3,482
+ART 3520,Planographic Techniques I,3,482
+ART 3550,"Bookarts, Letterpress and Papermaking",3,482
+ART 3600,Illustration I,3,482
+ART 3610,Illustration II,3,483
+ART 3705,Sequential Art I,3,483
+ART 3715,Sequential Art II,3,483
+ART 3800,Sewing & Construction Techniques,3,483
+ART 3990,Art as a Public Profession,3,483
+ART 4021,Advertising and Packaging,3,483
+ART 4022,Web Design for Artists,3,483
+ART 4023,Interactive Media Design,3,484
+ART 4024,Motion Graphics,3,484
+ART 4030,Design Practicum,3,484
+ART 4035,Concept Art,3,484
+ART 4150,Advanced Drawing,3,484
+ART 4255,Advanced Study of the Figure,3,484
+ART 4265,Advanced Study in Painting,3,485
+ART 4310,Advanced Study in Sculpture,3,485
+ART 4360,Advanced Study in Ceramics,3,485
+ART 4400,Directed Study in Art,3,485
+ART 4410,Advanced Study in Photography,3,485
+ART 4420,Alternative Photographic Processes,3,485
+ART 4430,Digital Post-Production Processes,3,485
+ART 4440,Large Format Photography,3,486
+ART 4490,Special Topics and Art Seminar,3,486
+ART 4510,Advanced Study in Printmaking,3,486
+ART 4520,Planographic Techniques II,3,486
+ART 4530,"Advanced Bookarts, Letterpress and Papermaking",3,486
+ART 4600,Advanced Illustration,3,486
+ART 4610,The Visual Essay,3,487
+ART 4620,Storytelling and Myth-Making,3,487
+ART 4630,Sketchbook Narrative,3,487
+ART 4700,Advanced Sequential Art,3,487
+ART 4710,Narrative Arts,3,487
+ART 4720,Comic Storytelling,3,487
+ART 4735,Experimental Comics,3,487
+ART 4980,Senior Portfolio and Applied Project,3,488
+ART 4990,Senior Art Seminar and Exhibition,3,488
+ASIA 1102,Introduction to Asian Cultures,3,496
+ASIA 3001,Understanding Asia,3,497
+ASIA 3309,Survey of Chinese Literature and Culture,3,497
+ASIA 3340,Contemporary South Asian Literature,3,497
+ASIA 3355,Cultures and Capitalisms in Asia,3,497
+ASIA 3670,Survey of Asian Art,3,497
+ASIA 3760,Asian American Cultural Identities,3,498
+ASIA 3780,Trends in Asian Studies,3,498
+ASIA 3950,Technology Strategy in Asia,3,498
+ASIA 4001,Teaching English in Asia,3,498
+ASIA 4400,Directed Study,1|2|3,498
+ASIA 4422,Archaeology of Asia,3,498
+ASIA 4435,Sociology of South Asia,3,498
+ASIA 4457,South Asian Politics: A Comparative Perspective,3,499
+ASIA 4490,Special Topics for Asian Studies,3,499
+ASIA 4517,Tea Cultures in Asia,3,499
+ASTR 1000K,Introduction to the Universe,4,499
+ASTR 1010K,Introduction to the Universe II,4,499
+ATT 1000,Orientation,1,465
+ATT 1150,The History of Fashion,3,465
+ATT 1200,Apparel Design Graphics,2,465
+ATT 1300,International Sourcing,3,465
+ATT 1400,Principles of Merchandising,3,465
+ATT 2301,Apparel Computer-Aided Technical Design I,4,466
+ATT 3100,Fashion Merchandising,3,466
+ATT 3150,Visual Merchandising,3,466
+ATT 3250,Math Applications in Merchandising,3,466
+ATT 3398,ATT Internship,1|2|3|4|5|6|7|8|9|10|11|12,466
+ATT 3505,Fabric Formation and Design,3,466
+ATT 3600,Apparel Analysis and Product Development,3,466
+ATT 3602,Apparel Computer-Aided Technical Design II,4,467
+ATT 3800,"Fashion Forecasting, Data Analysis & Consumer Trends",3,467
+ATT 4444,Quality Assurance for Textiles and Apparel,3,467
+ATT 4490,Special Topics in ATT,1|2|3|4|5|6|7|8|9,467
+ATT 4670,Apparel/Textile Business Practices,3,467
+ATT 4750,Advanced Design and Product Development,3,467
+ATT 4840,Textile/Apparel Senior Project,3,468
+BED 4422,Project-based Instruction,3,514
+BED 4423,Pedagogical Content Knowledge for Biology,2,514
+BED 4490,Special Topics in Biology Education,1|2|3|4|5|6,515
+BIOL 1107,Biological Principles I,3,499
+BIOL 1107L,Biological Principles I Laboratory,1,500
+BIOL 1108,Biological Principles II,3,500
+BIOL 1108L,Biological Principles II Laboratory,1,500
+BIOL 2099L,Biology Teaching Assistant,1,500
+BIOL 2221,Human Anatomy & Physiology I,3,500
+BIOL 2221L,Human Anatomy & Physiology I Laboratory,1,501
+BIOL 2222,Human Anatomy & Physiology II,3,501
+BIOL 2222L,Human Anatomy & Physiology II Laboratory,1,501
+BIOL 2261,Fundamental Microbiology,3,501
+BIOL 2261L,Fundamental Microbiology Laboratory,1,501
+BIOL 3110L,Directed Methods,1|2|3,501
+BIOL 3250K,Ecosystem Ecology,4,501
+BIOL 3300,Genetics,3,502
+BIOL 3300L,Genetics Laboratory,1,502
+BIOL 3301K,Introduction to Biotechnology,4,502
+BIOL 3310K,Invertebrate Zoology,4,502
+BIOL 3315K,Vertebrate Zoology,4,502
+BIOL 3317,Pathophysiology,3,503
+BIOL 3320K,Plant Morphology,4,503
+BIOL 3327,Medical Genetics,3,503
+BIOL 3330K,Biology of the Algae,4,503
+BIOL 3335,Natural History of Georgia,4,503
+BIOL 3338K,Histology,4,504
+BIOL 3340,Microbiology,3,504
+BIOL 3340L,Microbiology Laboratory,1,504
+BIOL 3341K,Advanced Microbiology,4,504
+BIOL 3370,Ecology,3,504
+BIOL 3370L,Ecology Laboratory,1,504
+BIOL 3371K,Freshwater Ecology,4,505
+BIOL 3372K,Aquatic Biodiversity,4,505
+BIOL 3373K,Methods in Aquatic Ecology,4,505
+BIOL 3375K,Behavioral Biology,4,505
+BIOL 3380,Evolutionary Biology,3,505
+BIOL 3396,Cooperative Study,1|2|3,506
+BIOL 3398,Practical Internship,3,506
+BIOL 3400,Drugs and Biologics: From Conception to Regulatory Approval,3,506
+BIOL 3410,Cell Biology,3,506
+BIOL 3650,Marine Biology,3,506
+BIOL 3700K,Ichthyology,4,506
+BIOL 3720,Sustainability at KSU,3,507
+BIOL 4000,Service Learning in Biology,1|2|3,507
+BIOL 4100K,Molecular Genetics,4,507
+BIOL 4110K,Global Biotechnology-Study Abroad,4,507
+BIOL 4115,Parasitology,3,507
+BIOL 4200,Industrial Microbiology,4,507
+BIOL 4242K,Ecological Genetics,4,508
+BIOL 4300K,Chromosome Preparation and Analysis,4,508
+BIOL 4310L,Cytogenetics Practicum,6|7|8|9|10|11|12,508
+BIOL 4322,Plant Systematics,4,508
+BIOL 4333,WIKIed Biology,3,508
+BIOL 4350K,Comparative Vertebrate Anatomy,4,509
+BIOL 4390K,Developmental Biology,4,509
+BIOL 4399,Seminar,1,509
+BIOL 4400,Directed Study,1|2|3|4,509
+BIOL 4402,Research Internship,1|2|3|4,509
+BIOL 4411K,Stem Cell Technology,4,510
+BIOL 4412K,Cell and Tissue Culture,4,510
+BIOL 4420K,Plant Physiology,4,510
+BIOL 4422K,Plant Ecology,4,510
+BIOL 4431,Human Physiology,3,510
+BIOL 4431L,Human Physiology Laboratory,1,511
+BIOL 4432K,Human Anatomy,4,511
+BIOL 4440,Toxicology,3,511
+BIOL 4450,Team Research,1|2|3|4,511
+BIOL 4455,Case Studies in Forensic Science,3,511
+BIOL 4460K,Medical Microbiology,4,511
+BIOL 4465,Immunology,3,512
+BIOL 4470,Methods in Forensic DNA Analysis,3,512
+BIOL 4475,Virology,3,512
+BIOL 4480,Food Microbiology,4,512
+BIOL 4486,Bioethics,3,512
+BIOL 4490,Special Topics in Biology,1|2|3|4,513
+BIOL 4500K,Bioinformatics I,4,513
+BIOL 4510K,Bioinformatics II,4,513
+BIOL 4550,Cancer Biology,3,513
+BIOL 4610,Advanced Topics in Anatomy & Physiology,1|2|3|4,513
+BIOL 4620,Advanced Topics in Ecology & Evolution,1|2|3|4,514
+BIOL 4630,Advanced Topics in Cell & Molecular Biology,1|2|3|4,514
+BIOL 4635,Advanced Topics in Microbiology,1|2|3|4,514
+BIOL 4800K,Diagnostic Microbiology,4,514
+BLAW 2200,Legal and Ethical Environment of Business,3,516
+BLAW 3400,Negotiation,3,516
+BLAW 4100,Advanced Business Law,3,516
+BLAW 4200,Employment Law,3,516
+BLAW 4300,Real Estate Law,3,517
+BLAW 4400,Directed Study,1|2|3,517
+BLAW 4490,Special Topics In Business Law,1|2|3,517
+BLAW 4500,Franchise Law,3,517
+BLAW 4600,International Law: Business Applications,3,517
+BLAW 4960,Current Issues in Business Ethics and Law,3,517
+BUSA 1000,Introduction to Business,3,515
+BUSA 2150,Discovering My Major and Career,0,515
+BUSA 3150,Developing My Career Essentials,0,515
+BUSA 3500,Culture & International Business,3,515
+BUSA 4150,Driving My Success,0,516
+BUSA 4490,Special Topics in Business Administration,1|2|3,516
+CE 1000,Orientation to Engineering and Surveying Professions,1,531
+CE 2003,Engineering Problem Solving,3,531
+CE 3201,Structural Analysis,3,531
+CE 3202,Design of Concrete Structures,3,532
+CE 3398,Internship in Civil Engineering,3,532
+CE 3501,Materials for Civil & Construction Engineering,3,532
+CE 3502,Materials for Civil & Construction Engineering Lab,1,532
+CE 3701,Geotechnical Engineering,3,532
+CE 3702,Introduction to Environmental Engineering,3,532
+CE 3703,Environmental Engineering Design,3,532
+CE 3704,Introduction to Environmental Engineering Laboratory,1,533
+CE 3708,Geotechnical Engineering Lab,1,533
+CE 4103,Design of Steel Structures,3,533
+CE 4105,Foundation Design,3,533
+CE 4177,Transportation Engineering,3,533
+CE 4178,Highway Design and Construction,3,533
+CE 4179,Transportation Engineering Lab,1,534
+CE 4343,Solid Waste Engineering,3,534
+CE 4353,Air Pollution Control,3,534
+CE 4363,Environmental Engineering Chemistry,3,534
+CE 4371,Environmental Engineering Laboratory,1,534
+CE 4373,Environmental Engineering Microbiology,3,534
+CE 4383,Sustainability for Engineers,3,535
+CE 4490,Special Topics in CE/CnE,1|2|3|4|5|6|7|8|9,535
+CE 4703,Engineering Hydrology,3,535
+CE 4704,Engineering Hydraulic Analysis and Design,3,535
+CE 4705,Advanced Soil Mechanics,3,535
+CE 4706,Pavement Engineering,3,535
+CE 4707,Design of Wood Structures,3,536
+CE 4708,Hazardous Waste Engineering,3,536
+CE 4709,Advanced Structural Analysis,3,536
+CE 4800,Senior Project,3,536
+CET 1001,"Orientation to the Civil ET, Environmental ET, and Geospatial Professions",1,536
+CET 2110,Problem Solving Methods in CET,3,536
+CET 2200,Introduction to Structures,4,536
+CET 3110,Construction Materials and Sustainability,3,537
+CET 3110L,Construction Materials Lab,1,537
+CET 3120,Cost Estimating and Scheduling in CET,3,537
+CET 3120L,Plan Reading and Take Offs Lab,1,537
+CET 3130,Applied Fluid Mechanics and Hydraulics,2,537
+CET 3130L,Fluids and Hydraulics Lab,1,537
+CET 3210,Structural Mechanics,3,538
+CET 3220,Applied Structural Steel Design,3,538
+CET 3230,Concrete Infrastructure Design,3,538
+CET 3310,Water Treatment and Distribution,2,538
+CET 3310L,Water Treatment and Distribution Lab,1,538
+CET 3320,Wastewater Collection and Treatment,2,538
+CET 3320L,Wastewater Collection and Treatment Lab,1,539
+CET 3410,Soil Properties and Site Exploration,3,539
+CET 3410L,Soil Properties Lab,1,539
+CET 3420,Geosynthetics,3,539
+CET 3430L,Site Exploration and Field Testing Lab,1,539
+CET 3510,Traffic Analysis and Road Design,2,539
+CET 3510L,Traffic Analysis and Road Design Lab,1,540
+CET 4110,Ethics of Engineering,1,540
+CET 4120,Senior Design and Engineering Documentation,3,540
+CET 4130,Special Inspections,2,540
+CET 4210,Computer Methods in Structures,4,540
+CET 4220,LFRD Steel Design,4,540
+CET 4230,Advanced Concrete Design,4,541
+CET 4240L,Structural Detailing Lab,1,541
+CET 4310,Stormwater Management and Erosion Control,2,541
+CET 4310L,Erosion Control Lab,1,541
+CET 4320,Unit Operations in Environmental Engineering,4,541
+CET 4330,Solid Waste Management,3,541
+CET 4331,Highway Design,4,541
+CET 4340,Air Pollution Control,3,542
+CET 4410,Foundation and Retaining Wall Design,3,542
+CET 4411,FE Exam Preparation - Civil Discipline,4,542
+CET 4418,Engineering Geology,3,542
+CET 4420,Earth Dam and Levee Design,3,542
+CET 4430,Slope Stability,3,542
+CET 4450,Pavement Design and Maintenance,4,543
+CET 4484,Hydraulic Analysis and Design,4,543
+CET 4510,Transportation Network Design,4,543
+CGDD 2002,Fundamentals of Game Design,4,558
+CGDD 2290,Special Topics,3,559
+CGDD 3103,Application Extension and Scripting,3,559
+CGDD 4003,Digital Media and Interaction,3,559
+CGDD 4113,3D Modeling and Animation,3,559
+CGDD 4203,Mobile & Casual Game Development,3,559
+CGDD 4303,Educational and Serious Game Design,3,559
+CGDD 4313,Designing Online Learning Content and Environments,3,560
+CGDD 4490,Advanced Topics,3,560
+CGDD 4603,Production Pipeline and Asset Management,3,560
+CGDD 4703,Data Modeling and Simulation,3,560
+CGDD 4803,Studio,3,560
+CGDD 4814,Studio 2,4,560
+CHED 3421,Classroom Interactions,2,528
+CHED 4422,Project-based Instruction,3,528
+CHED 4423,Pedagogical Content Knowledge for Chemistry,2,528
+CHEM 1151,Survey of Chemistry I,3,518
+CHEM 1151L,Survey of Chemistry I Laboratory,1,518
+CHEM 1152,Survey of Chemistry II,3,518
+CHEM 1152L,Survey of Chemistry II Laboratory,1,518
+CHEM 1210,Introduction to Chemistry,3,518
+CHEM 1211,General Chemistry I,3,518
+CHEM 1211L,General Chemistry I Laboratory,1,519
+CHEM 1212,General Chemistry II,3,519
+CHEM 1212L,General Chemistry II Laboratory,1,519
+CHEM 2050,Introduction to Directed Research,1|2|3,519
+CHEM 2800,Quantitative Analytical Chemistry,3,519
+CHEM 2800L,Quantitative Analytical Chemistry Laboratory,1,519
+CHEM 3000,Chemical Literature,3,519
+CHEM 3010,Medicinal Chemistry,3,520
+CHEM 3030,Pharmaceutical Analytical Chemistry,3,520
+CHEM 3030L,Pharmaceutical Analytical Chemistry Laboratory,1,520
+CHEM 3050,Physical Chemistry,3,520
+CHEM 3105,Inorganic Chemistry,3,520
+CHEM 3105L,Inorganic Synthesis,1,520
+CHEM 3110,Bioinorganic Chemistry,3,521
+CHEM 3110L,Bioinorganic Chemistry Laboratory,1,521
+CHEM 3120,Descriptive Inorganic Chemistry,3,521
+CHEM 3200,Culture and Chemistry,3,521
+CHEM 3361,Modern Organic Chemistry I,3,521
+CHEM 3361L,Modern Organic Chemistry Lab I,1,521
+CHEM 3362,Modern Organic Chemistry II,3,522
+CHEM 3362L,Modern Organic Chemistry Lab II,1,522
+CHEM 3396,Cooperative Study,1|2|3,522
+CHEM 3398,Internship,1|2|3|4|5|6|7|8|9|10|11|12,522
+CHEM 3400,The Teaching and Learning of Chemistry,3,522
+CHEM 3450,Peer Leading in Chemistry,2,522
+CHEM 3500,Biochemistry,3,523
+CHEM 3500L,Biochemistry Laboratory,1,523
+CHEM 3501,Biochemistry I: Structure and Function of Biological Macromolecules,3,523
+CHEM 3501L,Biochemistry I Laboratory,1,523
+CHEM 3502,Biochemistry II: Metabolism,3,523
+CHEM 3512L,Biochemistry II laboratory,1,523
+CHEM 3540L,Advanced Biochemistry Laboratory,2,524
+CHEM 3601,Physical Chemistry I: Atomic and Molecular Structure and Spectroscopy,3,524
+CHEM 3601L,Physical Chemistry Lab I,1,524
+CHEM 3602,Physical Chemistry II: Reaction Kinetics and Thermodynamics,3,524
+CHEM 3602L,Physical Chemistry Lab II,1,524
+CHEM 3700,Environmental Chemistry,3,524
+CHEM 3710L,Environmental Chemistry Lab,1,525
+CHEM 3800,Forensic Analytical Chemistry,3,525
+CHEM 3800L,Forensic Analytical Chemistry Lab,1,525
+CHEM 4000,Service Learning in Chemistry,1|2|3,525
+CHEM 4100,Directed Applied Research,1|2|3,525
+CHEM 4110,Advanced Topics in Inorganic Chemistry,3,526
+CHEM 4120L,Research Methods Laboratory,2,526
+CHEM 4300,Instrumental Analytical Chemistry,3,526
+CHEM 4300L,Instrumental Analytical Chemistry Laboratory,1,526
+CHEM 4310,Advanced Topics in Analytical Chemistry,3,526
+CHEM 4310L,Advanced Analytical Chemistry Lab,1,526
+CHEM 4400,Directed Study,1|2|3,526
+CHEM 4420,Identification of Organic Compounds,3,527
+CHEM 4430,Advanced Topics in Organic Chemistry,3,527
+CHEM 4430L,Advanced Topics in Organic Chemistry Lab,1,527
+CHEM 4440,Polymer Chemistry,3,527
+CHEM 4500K,Methods in Nucleic Acid and Protein Biochemistry,4,527
+CHEM 4510,Advanced Topics in Biochemistry,3,527
+CHEM 4620,Advanced Topics in Physical Chemistry,3,527
+CHNS 1001,Introduction to Chinese Language and Culture I,3,528
+CHNS 1002,Introduction to Chinese Language and Culture II,3,528
+CHNS 2001,Intermediate Chinese Language and Culture I,3,529
+CHNS 2002,Intermediate Chinese Language and Culture II,3,529
+CHNS 2003,Accelerated Intermediate Chinese Language and Culture,6,529
+CHNS 3200,Critical Reading and Applied Writing,3,529
+CHNS 3302,Practical Conversation,3,529
+CHNS 3303,Grammar and Composition,3,529
+CHNS 3304,Readings in Culture I,3,529
+CHNS 3305,Readings in Culture II,3,530
+CHNS 3390,Upper-division Study Abroad in Chinese,3,530
+CHNS 3398,Internship,1|2|3|4|5|6,530
+CHNS 4400,Directed Study,1|2|3,530
+CHNS 4402,Contemporary Culture,3,530
+CHNS 4404,Commercial Chinese,3,530
+CHNS 4434,"Topics in Language, Literature, and Culture",3,531
+CHNS 4456,Advanced Grammar and Linguistics,3,531
+CHNS 4490,Special Topics,3,531
+CHNS 4499,Senior Seminar,3,531
+CLST 3398,Cultural Studies Internship,3,764
+CM 1000,Orientation to Construction and Development,2,569
+CM 2000,Construction Graphics,3,569
+CM 2210,Introduction to Structures,3,569
+CM 3000,Computer Applications in Construction,3,569
+CM 3040,Building Information Modeling I,3,569
+CM 3110,Residential and Light Construction Methods,3,570
+CM 3160,Construction Equipment,3,570
+CM 3170,Heavy Construction Practices,3,570
+CM 3180,Mechanical and Electrical Building Systems,3,570
+CM 3190,Sustainable Construction,3,570
+CM 3210,Applied Structures,4,570
+CM 3230,Heavy Materials & Temporary Structures,4,571
+CM 3260,Temporary Structures,3,571
+CM 3270,Facility Management Strategies,3,571
+CM 3280,Building Mechanical and Electrical Codes and Loads,3,571
+CM 3290,Facilities Management Practices,3,571
+CM 3310,Real Estate Development Practices,3,571
+CM 3400,Risk and Quality Management,3,572
+CM 3410,Construction Quantity Surveying,3,572
+CM 3411,Construction Estimating Software,2,572
+CM 3420,Construction Estimating and Bid Preparation,3,572
+CM 3430,Construction Estimating for Development,3,572
+CM 3440,Heavy Estimating,3,572
+CM 3480,Mechanical and Electrical Systems Estimating,3,573
+CM 3500,Building Codes,3,573
+CM 3620,Construction Finance and Feasibility,4,573
+CM 3710,Market and Site Analysis,3,573
+CM 3800,Construction Finance,3,573
+CM 3810,Advanced Construction Practice,3,573
+CM 3910,Sustainable Residential Practices,3,574
+CM 3912,Workplace Law,3,574
+CM 4190,Sustainable Operation & Maintenance,3,574
+CM 4230,Heavy Materials & Temporary Structures,3,574
+CM 4480,Design/Build MEP Systems,3,574
+CM 4510,Construction Scheduling,3,575
+CM 4511,Construction Scheduling Software,2,575
+CM 4512,Emerging Trends in Residential Construction,3,575
+CM 4560,Construction Project Management,3,575
+CM 4570,Development Process I,4,575
+CM 4620,Development Process and Finance,3,575
+CM 4639,Construction Safety & Law,4,576
+CM 4660,Advanced Scheduling & Project Management,3,576
+CM 4710,Construction Safety,3,576
+CM 4760,Construction and Real Estate Property Law,3,576
+CM 4800,Construction Management Technique,3,576
+CM 4900,Capstone Project,3,576
+COM 1100,Human Communication,3,544
+COM 2020,CSI: Communication Sources and Investigations,3,545
+COM 2033,Visual Communication,3,545
+COM 2129,Public Speaking,3,545
+COM 2135,Writing for Public Communication,3,545
+COM 2230,Introduction to Mass Communication,3,545
+COM 2240,"Communication Law, Ethics and Diversity",3,545
+COM 2290,Special Topics,3,545
+COM 3315,Interviewing,3,546
+COM 3320,Health Communication,3,546
+COM 3350,Editing for Today's Media,3,546
+COM 3398,Internship in Communication,1|2|3|4|5|6|7|8|9,546
+COM 3435,Communication Research Methods,3,546
+COM 4100,Directed Applied Research,1|2|3,546
+COM 4400,Directed Study,1|2|3,547
+COM 4480,Communication Theory,3,547
+COM 4490,Special Topics in Communication,3,547
+COM 4499,Senior Thesis,3,547
+CPE 1000,Computer Engineering Fundamentals,2,556
+CPE 3000,Computer Organization and Interfacing,4,556
+CPE 3020,VHDL Design with FPGAs,4,557
+CPE 3030,Advanced Embedded Design,4,557
+CPE 3040,Interfacing and Communications,4,557
+CPE 4010,"Sensors, Actuators, and Integration",4,557
+CPE 4020,Device Networks,4,557
+CPE 4040,Data Collection and Analysis,3,558
+CPE 4800,Senior Project Proposal,2,558
+CPE 4850,Senior Project Design,3,558
+CRJU 1101,Foundations of Criminal Justice,3,577
+CRJU 2201,Crimes and Defenses,3,577
+CRJU 3300,Criminal Courts,3,577
+CRJU 3301,Research Methods in Criminal Justice,3,577
+CRJU 3305,Technology and Criminal Justice,3,577
+CRJU 3310,Police in America,3,578
+CRJU 3311,Police Administration,3,578
+CRJU 3312,State and Federal Law Enforcement Initiatives,3,578
+CRJU 3315,Criminal Procedure,3,578
+CRJU 3320,Criminal Investigation,3,578
+CRJU 3332,Corrections,3,579
+CRJU 3340,Legal Analysis,3,579
+CRJU 3352,Juvenile Justice,3,579
+CRJU 3365,Profile of the Serial Offender,3,579
+CRJU 3396,Cooperative Study,1|2|3,579
+CRJU 3398,Internship,3|4|5|6|7|8|9,580
+CRJU 3400,Ideological/Group Violence and Law Enforcement,3,580
+CRJU 4100,Ethics in Criminal Justice,3,580
+CRJU 4300,Organized Crime,3,580
+CRJU 4305,Technology and Cyber Crime,3,580
+CRJU 4400,Directed Study in Criminal Justice,1|2|3,581
+CRJU 4410,Criminal Profiling and Analysis,3,581
+CRJU 4430,Victimology,3,581
+CRJU 4490,Special Topics in Criminal Justice,3,581
+CRJU 4499,Senior Seminar in Criminal Justice,3,581
+CS 1305H,Honors Programming Principles,6,561
+CS 2290,Special Topics,3,561
+CS 3305,Data Structures,3,561
+CS 3305L,Data Structures Lab,1,561
+CS 3410,Introduction to Database Systems,3,562
+CS 3502,Operating Systems,3,562
+CS 3503,Computer Organization and Architecture,3,562
+CS 3503L,Computer Organization and Architecture Lab,1,562
+CS 4242,Artificial Intelligence,3,562
+CS 4267,Machine Learning,3,562
+CS 4270,Intelligent Systems in Bioinformatics,3,563
+CS 4305,Software Engineering,3,563
+CS 4306,Algorithm Analysis,3,563
+CS 4308,Concepts of Programming Languages,3,563
+CS 4322,Mobile Software Development,3,563
+CS 4365,Big Data Analytics,3,564
+CS 4400,Directed Studies,1|2|3,564
+CS 4412,Data Mining,3,564
+CS 4491,Advanced Topics in Computer Science,3,564
+CS 4504,Distributed Computing,3,564
+CS 4512,Systems Programming,3,564
+CS 4514,Real-Time Systems,3,564
+CS 4522,HPC & Parallel Programming,3,565
+CS 4523,Programming Massively Parallel Processors,3,565
+CS 4524,Cloud Computing,3,565
+CS 4612,Secure Software Development,3,565
+CS 4622,Computer Networks,3,565
+CS 4632,Modeling and Simulation,3,565
+CS 4712,User Interface Engineering,3,566
+CS 4720,Internet Programming,3,566
+CS 4722,Computer Graphics and Multimedia,3,566
+CS 4732,Machine Vision,3,566
+CS 4850,Computer Science Senior Project,3,566
+CSCH 4010,Applied Leadership in Business,3,543
+CSCH 4020,Critical Thinking and Decision Making,3,543
+CSCH 4030,International Immersion,3,544
+CSCH 4040,Consulting & Change Management,3,544
+CSCH 4050,Business Intelligence,3,544
+CSE 1300,Introduction to Computing Principles,3,567
+CSE 1311,C++ Programming for Engineers,4,567
+CSE 1312,Object Oriented C++ Programming for Engineers,4,567
+CSE 1321,Programming and Problem Solving I,3,567
+CSE 1321L,Programming and Problem Solving I Laboratory,1,568
+CSE 1322,Programming and Problem Solving II,3,568
+CSE 1322L,Programming and Problem Solving II Laboratory,1,568
+CSE 2300,Discrete Structures for Computing,3,568
+CSE 3153,Database Systems,3,568
+CSE 3203,Overview of Mobile Systems,3,568
+CSE 3801,Professional Practices and Ethics,2,568
+CSE 4983,CSE Computing Internship,3,569
+CSH 2100,Introduction to Culinary Sustainability and Hospitality,3,581
+CSH 2200,World Cuisines and Culture,3,581
+CSH 2300,Basic Culinary Skills,3,582
+CSH 2400,Services Management and Food Production,3,582
+CSH 2500,Principles of Nutrition for the Professional,3,582
+CSH 3100,Food Science I,3,582
+CSH 3200,"Food and Beverage Purchasing, Logistics and Supply Chain",3,582
+CSH 3300,Professional Development,3,583
+CSH 3390,International Initiatives in Foods (Study Abroad),3,583
+CSH 3398,Internship (Culinary Services Management),3,583
+CSH 3400,Sustainable Facilities Design and Management,3,583
+CSH 3500,Organic Agriculture and Beginning Apiary Studies,3,583
+CSH 3610,Club Management,3,584
+CSH 4000,CSH Work Experience,0,584
+CSH 4010,CSH Volunteerism,0,584
+CSH 4100,Principles of Beverage Operations Management,3,584
+CSH 4200,Food and Beverage Cost,3,585
+CSH 4300,Hospitality Law and Liability,3,585
+CSH 4400,Directed Study,3,585
+CSH 4498,Strategic Management in Hospitality,3,585
+CSH 4499,Quantity Food Management,3,585
+CSH 4610,Plant-Based Cuisine,3,586
+CSH 4620,Exploring the World of Wines,3,586
+CSH 4630,"Spirits, Beers, and Brews",3,586
+CSH 4640,Beer Culture,3,586
+CSH 4650,Fundamentals of Brewing,3,586
+CSH 4660,Event Management,3,586
+CSH 4670,Catering,3,587
+CSH 4680,Wedding Planning,3,587
+CSH 4690,Baking and Pastry,3,587
+CYBR 3100,Principles of Information Security,3,587
+CYBR 3123,Hardware and Software Concepts,3,587
+CYBR 3153,Database Systems,3,587
+CYBR 3200,Network Security,3,588
+CYBR 3210,Client Systems Security,3,588
+CYBR 3220,Global IS Project Management,3,588
+CYBR 3223,Software Acquisition and Project Management,3,588
+CYBR 3300,Management of Information Security in a Global Environment,3,588
+CYBR 3305,Technology and Criminal Justice,3,589
+CYBR 3396,Cooperative Study,1|2|3,589
+CYBR 3398,Internship,1|2|3|4|5|6|7|8|9,589
+CYBR 3423,Operating Systems Concepts & Administration,3,589
+CYBR 4200,Perimeter Defense,3,589
+CYBR 4220,Server Systems Security,3,590
+CYBR 4305,Technology and Cyber Crime,3,590
+CYBR 4323,Data Communications & Networking,3,590
+CYBR 4330,Incident Response and Contingency Planning,3,590
+CYBR 4333,Network Configuration & Administration,3,590
+CYBR 4350,Management of Digital Forensics and eDiscovery,3,591
+CYBR 4400,Directed Study,1|2|3,591
+CYBR 4423,Linux/Unix Administration,3,591
+CYBR 4490,Special Topics in Cybersecurity,1|2|3,591
+CYBR 4700,Emerging Issues in Cybersecurity,3,591
+CYBR 4810,Cyber Defense,3,591
+CYBR 4833,Wireless Security,3,592
+CYBR 4843,Ethical Hacking for Effective Defense,3,592
+CYBR 4853,Computer Forensics,3,592
+CYBR 4883,Infrastructure Defense,3,592
+CYBR 4893,Internet of Things: Applications and Security,3,592
+DANC 1107,Dance in Society,3,593
+DANC 2000,Dance History I,3,593
+DANC 2100,African Dance Technique,2,593
+DANC 2200,Tap Dance Technique I,2,593
+DANC 2210,Tap Dance Technique II,2,593
+DANC 2500,Indian Dance Technique,2,593
+DANC 2713,Dance Production,2,593
+DANC 2714,Dance Performance,2,594
+DANC 2715,Dance for Camera,2,594
+DANC 3000,Musical Theatre Dance: Styles I,2,594
+DANC 3001,Musical Theater Dance: Styles II,2,594
+DANC 3100,Ballet I: Classical Dance Technique,2,594
+DANC 3110,Ballet II: Classical Dance Technique,2,594
+DANC 3120,Ballet III: Classical Dance Technique,2,595
+DANC 3130,Ballet IV: Classical Dance Technique,2,595
+DANC 3200,Jazz Dance: Styles I,2,595
+DANC 3210,Jazz Dance: Styles II,2,595
+DANC 3220,Jazz Dance: Styles III,2,595
+DANC 3230,Jazz Dance: Style IV,2,596
+DANC 3300,Modern Dance I: Contemporary Dance Technique,2,596
+DANC 3310,Modern Dance II: Contemporary Dance Techniques,2,596
+DANC 3320,Modern Dance III: Contemporary Dance Technique,2,596
+DANC 3330,Modern Dance IV: Contemporary Dance Technique,2,596
+DANC 3398,Internship,1|2|3,596
+DANC 3500,Pas de Deux/Pointe,2,597
+DANC 3600,Dance Improvisation,2,597
+DANC 3700,Body Conditioning and Somatics,2,597
+DANC 4010,Dance History II,3,597
+DANC 4100,Dance Kinesiology,3,597
+DANC 4200,Analysis and Criticism of Dance,3,598
+DANC 4300,Dance Pedagogy,3,598
+DANC 4400,Directed Study,1|2|3,598
+DANC 4490,Special Topics,1|2|3,598
+DANC 4500,Choreography II,3,598
+DANC 4800,Senior Seminar,3,598
+DANC 4900,Senior Project,3,598
+DWMA 2050,Digital Collaboration,3,598
+DWMA 3430,Visual Design I for Content Creators,3,599
+DWMA 4430,Visual Design II for Content Creators,3,599
+ECE 2205,Organization and Administration of Early Childhood Programs,3,599
+ECE 2220,Practicum,3,599
+ECE 2250,Child Development and Early Learning,3,599
+ECE 2540,"Health, Wellness and the Young Child",3,600
+ECE 2590,"Families, Communities and Schools: Partners in Education",3,600
+ECE 3305,Classroom Assessment for Elementary Teachers,3,600
+ECE 3313,Preschool Curriculum and Assessment,3,600
+ECE 3320,Teaching Reading and Writing in the Elementary Grades PK-2,3,600
+ECE 3330,Teaching Reading and Writing in the Elementary Grades 3-5,3,601
+ECE 3340,Diagnosis and Application of Literacy Instruction in the Early Childhood Classroom,3,601
+ECE 3360,"Reading, Process Writing, and Language Arts, K-5",3,601
+ECE 3364,Children's Literature,3,601
+ECE 3398,Internship,1|2|3|4|5|6|7|8|9|10|11|12,601
+ECE 3410,"Human Reproduction, Perinatal Development, Health, Safety, and Nutrition",3,602
+ECE 3415,Infants: Stages of Growth and Development & Developmentally Appropriate Care and Activities,3,602
+ECE 3420,Observation and Supervised Practice Teaching - Infants,5,602
+ECE 3435,Toddlers: Stages of Growth and Development & Developmentally Appropriate Care and Activities,3,602
+ECE 3445,Observation and Supervised Practice Teaching - Toddlers,5,603
+ECE 3510,Fostering Young Children's Learning Through Play,3,603
+ECE 3520,Infant and Toddler Curriculum and Assessment,3,603
+ECE 3530,"Movement, Music and Art in Birth through Kindergarten Programs",2,603
+ECE 3560,"Instructing Young Children through Art, Music, and the Aesthetic Domain",3,603
+ECE 3565,Infant/Toddler Practicum,1,604
+ECE 3570,Preschool Practicum,1,604
+ECE 3575,International Approaches to Early Care and Learning,2,604
+ECE 4305,Motor Development and Refined Control of Movement,3,604
+ECE 4310,A Conceptual Framework for the Montessori System of Education,3,604
+ECE 4315,Sensorial Development,3,605
+ECE 4320,Observation and Supervised Internship - Early Childhood I,6,605
+ECE 4335,Acquisition of Language and Literacy Skills in One or More Languages,3,605
+ECE 4336,The Competent Manufacture and Presentation of Language Materials,3,605
+ECE 4345,Preparing the Mathematical Mind of the Young Child,3,606
+ECE 4355,Observation and Supervised Internship - Early Childhood,6,606
+ECE 4400,Directed Study,1|2|3,606
+ECE 4401,Teaching Mathematics in Early Childhood Education,3,606
+ECE 4402,Teaching Science in Early Childhood Education,3,606
+ECE 4403,Teaching Social Studies in Early Childhood Education,3,607
+ECE 4404,Teaching Reading & Language Arts Across the Curriculum in Early Childhood Education,3,607
+ECE 4405,Teaching Language Arts and Social Studies in Early Childhood,3,607
+ECE 4406,Teaching of Elementary Education Internship,3,607
+ECE 4408,Teaching Mathematics in Grades P-2,3,607
+ECE 4409,Teaching Mathematics in Grades 3-5,3,608
+ECE 4410,Reading and Writing Across the Curriculum,3,608
+ECE 4473,Student Teaching: Early Childhood (P-5),12,608
+ECE 4475,Designing and Sustaining a Classroom Learning Community,2,608
+ECE 4490,Special Topics in Education,1|2|3,608
+ECE 4515,Methods in Teaching and the Development of Teaching Language & Literacy in Birth through Kindergarten,3,608
+ECE 4525,Methods of Nurturing Second Language Acquisition,3,609
+ECE 4535,Methods of Instruction and Identification of B-5 Children with Special Needs,3,609
+ECE 4545,Methods in Math & Science in Birth through Kindergarten,3,609
+ECE 4555,Methods for Teaching Social Studies Birth through Kindergarten,3,609
+ECE 4598,Birth through Five Internship I,1|2|3|4|5|6,610
+ECE 4599,Birth through Five Internship II,3|4|5|6|7|8|9,610
+ECE 4635,Practicum,1,610
+ECE 4650,Yearlong Clinical Experience I (P-5),3|4|5|6,610
+ECE 4660,Yearlong Clinical Experience II (P-5),6|7|8|9,610
+ECET 1001,Orientation,1,624
+ECET 1012,Design Fundamentals,1,624
+ECET 1012L,Design Fundamentals Lab,1,624
+ECET 1101,Circuits I,3,625
+ECET 1101L,Circuits I Lab,1,625
+ECET 1200,Digital I,3,625
+ECET 1200L,Digital I Lab,1,625
+ECET 2111,Circuits II,3,625
+ECET 2111L,Circuits II Lab,1,626
+ECET 2210,Digital II,3,626
+ECET 2210L,Digital II Lab,1,626
+ECET 2300,Electronics I,3,626
+ECET 2300L,Electronics I Lab,1,626
+ECET 2310,Electronics II,3,627
+ECET 2310L,Electronics II Lab,1,627
+ECET 3000,Electrical Principles,4,627
+ECET 3020,Biomedical Instrumentation,3,627
+ECET 3020L,Biomedical Instrumentation Lab,1,627
+ECET 3220,Digital III,4,628
+ECET 3398,Internship,4,628
+ECET 3400,Data Communications,3,628
+ECET 3400L,Data Communications Lab,1,628
+ECET 3410,High Frequency Systems,3,628
+ECET 3410L,High Frequency Systems Lab,1,629
+ECET 3500,Survey of Electric Machines,3,629
+ECET 3500L,Survey of Electric Machines Lab,1,629
+ECET 3600,Test Engineering,3,629
+ECET 3600L,Test Engineering Lab,1,629
+ECET 3620,Signals and Systems Analysis,3,630
+ECET 3620L,Signals and Systems Analysis Lab,1,630
+ECET 3640,Introduction to Systems Engineering and Robotics,4,630
+ECET 3701,Embedded Systems,3,630
+ECET 3701L,Embedded Systems Lab,1,630
+ECET 3710,Hardware Programming and Interfacing,3,631
+ECET 3710L,Hardware Programming and Interfacing Lab,1,631
+ECET 3810,"Applications of C++, JAVA and HTML",3,631
+ECET 3810L,"Applications of C++, Java, and HTML Lab",1,631
+ECET 4020,Biomedical Imaging,3,631
+ECET 4020L,Biomedical Imaging Lab,1,632
+ECET 4040,Biometrics,3,632
+ECET 4040L,Biometrics Lab,1,632
+ECET 4320,Active Filters,3,632
+ECET 4320L,Active Filters Lab,1,632
+ECET 4330,Audio Technology,3,633
+ECET 4330L,Audio Technology Lab,1,633
+ECET 4420,Communications Circuit Applications,3,633
+ECET 4420L,Communications Circuit Applications Lab,1,633
+ECET 4431,Wireless Communications Systems,3,633
+ECET 4431L,Wireless Communications Systems Lab,1,634
+ECET 4490,Special Topics,1|2|3|4,634
+ECET 4510,Power System Analysis,3,634
+ECET 4510L,Power System Analysis Lab,1,634
+ECET 4515,Power Distribution Systems,3,634
+ECET 4515L,Power Distribution Systems Lab,1,634
+ECET 4520,"Industrial Distribution Systems, Illumination, and the NEC",4,635
+ECET 4530,Industrial Motor Control,4,635
+ECET 4540,Introduction to Power Electronics,3,635
+ECET 4540L,Introduction to Power Electronics Lab,1,635
+ECET 4560,Electric Drives,4,635
+ECET 4610,Control Systems,3,636
+ECET 4610L,Control Systems Lab,1,636
+ECET 4630,Digital Signal Processing,4,636
+ECET 4720,Distributed Microcontrollers and PCs,4,636
+ECET 4730,VHDL and Field Programmable Gate Arrays,4,636
+ECET 4820,Communications Networks and the Internet,3,637
+ECET 4820L,Communications Networks and the Internet Lab,1,637
+ECET 4840,Advanced Telecommunications,4,637
+ECET 4860,Network Security,3,637
+ECET 4860L,Network Security Lab,1,637
+ECET 4900,Senior Capstone Design Project,4,638
+ECON 1000,Contemporary Economic Issues,2,611
+ECON 2100,Principles of Microeconomics,3,611
+ECON 2107,Introduction to Economic Analysis,3,611
+ECON 2200,Principles of Macroeconomics,3,612
+ECON 2300,Business Statistics,3,612
+ECON 3300,Applied Statistical and Optimization Models,3,612
+ECON 3396,Cooperative Study,1|2|3,612
+ECON 3398,Internship,1|2|3|4|5|6|7|8|9|10|11|12,612
+ECON 4210,Money and Financial Markets,3,613
+ECON 4310,Economic Development in Global Perspective,3,613
+ECON 4400,Directed Study,1|2|3,613
+ECON 4410,International Trade and Finance,3,613
+ECON 4490,Special Topics in Economics and Quantitative Analysis,1|2|3,613
+ECON 4510,Microeconomics,3,613
+ECON 4530,Public and Urban Economics,3,614
+ECON 4550,The Economics of Strategy,3,614
+ECON 4610,Macroeconomics,3,614
+ECON 4710,Econometrics,3,614
+ECON 4750,Multivariate Data Analysis,3,614
+ECON 4760,Business Forecasting,3,615
+ECON 4810,Quantitative Decision Models,3,615
+ECON 4850,Decision Analysis and Simulation,3,615
+EDG 1210,Survey of Engineering Graphics,2,647
+EDG 1211,Engineering Graphics I,3,647
+EDG 1212,Engineering Graphics II,4,647
+EDG 2160,Civil Graphics and Computer Aided Drafting,3,647
+EDG 3112,Advanced Engineering Graphics,3,647
+EDG 4111,Surface Modeling,3,647
+EDG 4222,CAD Customization and Standards,3,648
+EDG 4224,Engineering Design Graphics for Custom Manufacturing,3,648
+EDMG 2200,Practicum,1|2|3,618
+EDMG 3300,Success in the Middle: Adolescent Development and Middle Grades Advocacy,3,618
+EDMG 3350,"Planning, Instruction, and Assessment in the Middle Grades",3,618
+EDMG 3398,Internship,1|2|3|4|5|6|7|8|9|10|11|12,619
+EDMG 4400,Directed Study,1|2|3,619
+EDMG 4401,Teaching Mathematics in Middle Grades,3,619
+EDMG 4402,Teaching Science in Middle Grades,3,619
+EDMG 4403,Teaching Social Studies in Middle Grades,3,619
+EDMG 4404,Teaching Language Arts in Middle Grades,3,619
+EDMG 4405,Curriculum and Instruction in Middle Grades,5,620
+EDMG 4406,Methods and Management in the Middle Grades: Field Experience,3,620
+EDMG 4407,Classroom Management in the Middle Grades,3,620
+EDMG 4408,Teaching Reading in the Middle Grades,3,620
+EDMG 4411,Seminar in Middle Grades Education,2,621
+EDMG 4475,Student Teaching in Middle Grades,12,621
+EDMG 4490,Special Topics in Education,1|2|3|4|5|6|7|8|9,621
+EDMG 4498,Classroom Internship,1|2|3|4|5|6|7|8|9|10|11|12,621
+EDMG 4650,Yearlong Clinical Experience I,3,621
+EDMG 4660,Yearlong Clinical Experience II,9,621
+EDRD 3320,Understanding the Reader and the Reading Process,3,622
+EDRD 3330,Methods and Materials for Middle Grades Content Area Reading and Writing,3,623
+EDRD 3350,Integrated Reading/Writing Instruction in the Middle Grades,3,623
+EDRD 3360,Introduction to New Literacies,3,623
+EDRD 4409,Young Adult Literature: Cross-Curricular Approaches for Diverse Learners,3,623
+EDRD 4410,Reading to Learn in the Content Areas,3,623
+EDRD 4411,Reading Diagnostics for Teachers of Adolescents,3,624
+EDRD 4420,Teaching Adolescents with Disabilities in Literacy,3,624
+EDSM 1101,Step 1: Inquiry Approaches to Teaching,1,611
+EDSM 1102,Step 2: Inquiry-based Lesson Planning,1,611
+EDSM 2010,Knowing and Learning in Science,3,890
+EDSM 3000K,Survey of Life Science,3,892
+EDSM 3360,Classroom Management in the Middle Grades and Secondary Education,2,622
+EDSM 4414,Teaching Secondary Math and Science- Practicum I,1,622
+EDSM 4416,Teaching Secondary Math & Science Practicum II,1,892
+EDSM 4418,Methods of Teaching Secondary Math & Science II,3,622
+EDUC 2110,Investigating Critical and Contemporary Issues in Education,3,615
+EDUC 2120,Sociocultural Influences on Teaching and Learning,3,616
+EDUC 2130,Exploring Teaching and Learning,3,616
+EDUC 2201,Teaching and Schools in a Changing Society,3,616
+EDUC 2202,Life Span Development: Adolescent and Young Adulthood Emphasis,3,616
+EDUC 2204,"Human Growth, Development and Learning",3,617
+EDUC 3110,Introduction to Urban Education,3,617
+EDUC 3302,Curriculum and Assessment,3,617
+EDUC 3308,"Learning, Motivation, and Classroom Management",3,617
+EDUC 3310,Multicultural Perspectives in Teaching and Learning,2,617
+EDUC 4490,Special Topics in Education,1|2|3|4|5|6,618
+EDUC 4610,Introduction to the Yearlong Clinical Experience,0,618
+EE 1000,Foundations of Electrical Engineering,2,638
+EE 2290,Special Topics,1|2|3|4|5|6,638
+EE 2301,Circuit Analysis I,4,638
+EE 2302,Circuit Analysis II,3,638
+EE 2305,Electronic Circuits and Machines,4,638
+EE 2401,Semiconductor Devices,3,639
+EE 2501,Digital Logic Design,4,639
+EE 3401,Engineering Electronics,4,639
+EE 3405,Electronic Materials,3,639
+EE 3501,Embedded Systems,4,640
+EE 3601,Electric Machines,4,640
+EE 3602,Electric Power Systems,3,640
+EE 3603,Electronic Power Conversion,3,640
+EE 3605,Electromagnetics,3,640
+EE 3701,Signals and Systems,3,640
+EE 3702,Communication Systems,3,641
+EE 3706,Computer Networking,3,641
+EE 4201,Control Systems,4,641
+EE 4400,Directed Study in Electrical Engineering,1|2|3|4,641
+EE 4405,Fundamentals of Solar Power and Renewable Energy,3,641
+EE 4490,Special Topics,3,642
+EE 4603,Electric Drives,3,642
+EE 4605,Electromagnetic and Microwave Applications,3,642
+EE 4701,Professional Practice,3,642
+EE 4705,Digital Signal Processing,3,642
+EE 4706,Image Processing and Pattern Analysis,3,642
+EE 4800,Senior Project,4,643
+ENED 4414,Teaching of English Language Arts I,3,660
+ENED 4416,Teaching English Language Arts II,3,660
+ENED 4498,Internship in Teaching English,12,660
+ENED 4650,Yearlong Clinical Experience in ELA I,6,661
+ENED 4660,Yearlong Clinical Experience in ELA II,6,661
+ENGL 1101,Composition I,3,648
+ENGL 1102,Composition II,3,648
+ENGL 2110,World Literature,3,648
+ENGL 2111,Early World Literature,3,648
+ENGL 2112,World Literature mid 1600s to Present,3,649
+ENGL 2120,British Literature,3,649
+ENGL 2121,Early British Literature,3,649
+ENGL 2122,British Literature late 1700s to Present,3,649
+ENGL 2130,American Literature,3,649
+ENGL 2131,Early American Literature,3,649
+ENGL 2132,American Literature mid 1800s to Present,3,649
+ENGL 2145,Introduction to English Studies,3,649
+ENGL 2160,American Literature Survey,3,650
+ENGL 2172,"British Literature, Beginnings to 1660",3,650
+ENGL 2174,"British Literature, 1660 to Present",3,650
+ENGL 2271,Introduction to Teaching English Language Arts,3,650
+ENGL 2290,Special Topics,1|2|3|4|5|6|7|8|9|10|11|12,650
+ENGL 2300,African-American Literature,3,650
+ENGL 3230,Literary Genre,3,650
+ENGL 3232,Topics in Drama,3,651
+ENGL 3241,Technology and Digital Media in English/Language Arts,3,651
+ENGL 3250,Teaching Writing in Middle Grades Language Arts,3,651
+ENGL 3270,Teaching Grammar and Usage in Middle Grades Language Arts,3,651
+ENGL 3310,Principles of Writing Instruction,6,651
+ENGL 3320,Scriptural Literature,3,652
+ENGL 3322,Hebrew Scriptures as Literature,3,652
+ENGL 3324,New Testament as Literature,3,652
+ENGL 3330,Gender Studies,3,652
+ENGL 3340,Ethnic Literatures,3,653
+ENGL 3350,Regional Literature,3,653
+ENGL 3360,Major African American Writers,3,653
+ENGL 3390,Great Works for Middle Grades Teachers,3,653
+ENGL 3391,Teaching Literature to Adolescents,3,653
+ENGL 3396,Cooperative Study,1|2|3,654
+ENGL 3398,Internship,1|2|3|4|5|6|7|8|9|10|11|12,654
+ENGL 3400,Survey of African Literatures,3,654
+ENGL 3500,Topics in African American Literature,3,654
+ENGL 3600,Topics in African Diaspora Literatures,3,654
+ENGL 4220,Critical Theory,3,655
+ENGL 4230,Theory-Based Studies in Literature,3,655
+ENGL 4240,Rhetorical Theory,3,655
+ENGL 4340,Shakespeare,3,655
+ENGL 4360,American Literature Before 1800,3,655
+ENGL 4370,British Medieval and Chaucerian Literature,3,655
+ENGL 4372,British Renaissance Literature,3,656
+ENGL 4374,Studies in Restoration and Eighteenth-Century Literature,3,656
+ENGL 4380,World Literature Before 1800,3,656
+ENGL 4400,Directed Study,1|2|3,656
+ENGL 4401,Topics in African Literatures,3,656
+ENGL 4460,19th-Century American Literature,3,656
+ENGL 4470,19th-Century British Literature,3,657
+ENGL 4480,19th-Century World Literature,3,657
+ENGL 4490,Special Topics in English,1|2|3,657
+ENGL 4560,20th-Century American Literature,3,657
+ENGL 4570,20th-Century British Literature,3,657
+ENGL 4580,20th-Century World Literature,3,657
+ENGL 4620,Senior Seminar,3,658
+ENGR 1100,Survey of Engineering Applications from Mathematics,4,643
+ENGR 2214,Engineering Mechanics - Statics,3,643
+ENGR 2500,Solid Mechanics & Materials,4,643
+ENGR 2710,Engineering Calculations,4,644
+ENGR 3122,Engineering Mechanics - Dynamics,3,644
+ENGR 3125,Machine Dynamics & Vibrations,3,644
+ENGR 3131,Strength of Materials,3,644
+ENGR 3132,Strength of Materials Lab,1,644
+ENGR 3250,Project Management for Engineers,3,644
+ENGR 3305,Data Collection and Analysis in Engineering,3,645
+ENGR 3324,Project Cost Analysis,3,645
+ENGR 3325,Engineering Economic Analysis,3,645
+ENGR 3343,Fluid Mechanics,3,645
+ENGR 3345,Fluid Mechanics Laboratory,1,645
+ENGR 3501,Fundamentals of Nuclear Engineering,3,645
+ENGR 3502,Radiation Detection & Measurement,3,646
+ENGR 4402,Engineering Ethics,1,646
+ENGR 4501,Nuclear Power Generation,3,646
+ENGR 4502,Radiation Protection & Health Physics,3,646
+ENGR 4503,Nuclear Fuel Cycle,3,646
+ENTR 4001,Entrepreneurial Mind,3,661
+ENTR 4002,Venture Creation,3,661
+ENTR 4003,Venture Funding,3,662
+ENTR 4004,Venture Commercialization,3,662
+ENTR 4400,Directed Study,1|2|3,662
+ENTR 4490,Special Topics in Entrepreneurship,3,662
+ENVS 2202K,Introduction to Environmental Science,4,662
+ENVS 3100K,Soil & Water Science,4,663
+ENVS 3110L,Directed Methods,1|2|3,663
+ENVS 3150K,Environmental Toxicology,4,663
+ENVS 3350,Oceanography,3,663
+ENVS 3398,Internship,1|2|3|4,663
+ENVS 3450,Conservation Biology,3,664
+ENVS 3720,Sustainability at KSU,3,664
+ENVS 3730,Natural Resource Management,3,664
+ENVS 4000K,Wetlands and Mitigation,4,664
+ENVS 4200,Research Methods,3,664
+ENVS 4300,Environmental Ethics,3,665
+ENVS 4399,Environmental Science Seminar,1,665
+ENVS 4400,Directed Study,1|2|3|4,665
+ES 2100,Physical Activity in Health and Disease,3,665
+ES 2200,Safety Training for the Fitness Professional,2,666
+ES 2290,Special Topics,1|2|3,666
+ES 2300,Medical Terminology,2,666
+ES 2500,Principles of Nutrition,3,666
+ES 3100,Group Exercise Leadership,3,666
+ES 3200,Research Methodology,3,666
+ES 3398,Internship in Exercise Science,1|2|3,667
+ES 3600,Health Fitness Management,3,667
+ES 3700,Strength and Conditioning,3,667
+ES 3750,Strength and Conditioning Laboratory,1,667
+ES 3800,Biomechanics,3,667
+ES 3900,Physiology of Exercise,3,667
+ES 4000,Service Learning in Exercise Science,1|2|3,668
+ES 4200,Nutrition and Performance,3,668
+ES 4300,Physiology of Exercise and Aging,3,668
+ES 4400,Directed Study,1|2|3|4|5|6|7|8|9|10|11|12|13|14|15,668
+ES 4490,Special Topics in Exercise Science,1|2|3,668
+ES 4500,Physiology of Exercise II,3,668
+ES 4550,Exercise Science Laboratory Techniques,1,668
+ES 4600,Exercise Prescription,3,669
+ES 4650,Exercise Testing,3,669
+ES 4700,Clinical Exercise Physiology,3,669
+ES 4800,Clinical Biomechanics,3,669
+ES 4900,Exercise Science Senior Seminar,3,669
+ES 4950,Exercise Science Senior Internship,3|4|5|6|7|8|9|10|11|12,670
+ESL 1105,Grammar Seminar for International Students,3,659
+ESL 1106,Oral Communication for International Students,3,659
+EURO 3234,Introduction to the European Union,3,767
+EURO 4130,EU Law & Legal Systems,3,768
+EURO 4160,Federalism & Multilevel Governance,3,768
+EURO 4230,Doing Business in the EU,3,768
+EURO 4260,European Monetary Union,3,768
+EURO 4330,EU Science & Technology Policy,3,768
+EURO 4430,EU Environmental Policy,3,768
+EURO 4530,EU Social Policy,3,769
+EURO 4630,EU Communications Policy,3,769
+EURO 4730,EU Foreign Policy,3,769
+EURO 4760,EU-US Foreign Relations,3,769
+EURO 4830,EU in Comparative Perspective,3,769
+EUST 2050,Introduction to European Studies,3,665
+EUST 4040,Capstone in European Studies,3,665
+FILM 3105,Fundamentals of Writing for Film and Television,3,670
+FILM 3200,Film History I,3,670
+FILM 3210,Film History II,3,670
+FILM 3215,Film History III,3,670
+FILM 3220,Topics in American Cinema,3,671
+FILM 3230,Topics in World Cinema,3,671
+FILM 3240,Film Genres and Movements,3,671
+FILM 3250,Film Authors,3,671
+FILM 4105,Advanced Writing for Film and Television,3,671
+FILM 4200,Theory-Based Studies in Film,3,672
+FIN 2500,Consumer Finance,3,672
+FIN 3100,Principles of Finance,3,672
+FIN 3396,Cooperative Study,1|2|3,672
+FIN 3398,Internship,1|2|3|4|5|6|7|8|9|10|11|12,672
+FIN 4220,Corporate Finance,3,673
+FIN 4260,Short Term Financial Management,3,673
+FIN 4320,Fixed Income Securities,3,673
+FIN 4360,Investments,3,673
+FIN 4400,Directed Study,1|2|3,673
+FIN 4420,International Financial Management,3,674
+FIN 4460,Financial Statement Analysis,3,674
+FIN 4490,Special Topics in Finance,1|2|3,674
+FIN 4520,Financial Derivatives and Financial Engineering,3,674
+FIN 4560,Behavioral Finance,3,674
+FIN 4620,Financial Management of Financial Institutions,3,675
+FIN 4660,Advanced Corporate Finance,3,675
+FL 1001,Introduction to Foreign Language and Culture I,3,675
+FL 1002,Introduction to Foreign Language and Culture II,3,675
+FL 2001,Intermediate Foreign Language and Culture I,3,675
+FL 2002,Intermediate Foreign Language and Culture II,3,675
+FL 2209,World Languages and Cultures,3,676
+FL 3309,Survey of Chinese Literature and Culture,3,676
+FL 4400,Directed Study,1|2|3,676
+FL 4490,Special Topics in Foreign Language,1|2|3,676
+FLED 4408,Second Language Acquisition,3,677
+FLED 4410,"Methods, Materials, and Curriculum of Foreign Language Education, P-8",3,677
+FLED 4412,"Methods, Materials, and Curriculum of Foreign Language Education, 9-12",3,677
+FLED 4414,Technology for Foreign Language Teaching,3,677
+FLED 4650,Yearlong Clinical Experience I,6,678
+FLED 4651,FLED Seminar I,1,678
+FLED 4660,FLED Yearlong Clinical Experience II,6,678
+FLED 4661,FLED Seminar II,2,678
+FLED 4670,FLED Yearlong Clinical Internship I,5,678
+FLED 4671,FLED Internship Seminar I,1,679
+FLED 4680,FLED Yearlong Clinical Internship II,4,679
+FLED 4681,FLED Internship Seminar II,2,679
+FREN 1001,Introduction to French Language and Culture I,3,679
+FREN 1002,Introduction to French Language and Culture II,3,679
+FREN 2001,Intermediate French Language and Culture I,3,680
+FREN 2002,Intermediate French Language and Culture II,3,680
+FREN 2003,Accelerated Intermediate French Language and Culture,6,680
+FREN 2290,Special Topics,3,680
+FREN 3200,Critical Reading and Applied Writing,3,680
+FREN 3302,Practical Conversation,3,680
+FREN 3303,Grammar and Composition,3,680
+FREN 3304,Literature and Culture I,3,681
+FREN 3305,Literature and Culture II,3,681
+FREN 3390,Upper-division Study Abroad in French,3,681
+FREN 3398,Internship,1|2|3|4|5|6|7|8|9,681
+FREN 4400,Directed Study,1|2|3,681
+FREN 4402,Contemporary Culture,3,681
+FREN 4404,Commercial French,3,682
+FREN 4434,"Topics in Language, Literature, and Culture",3,682
+FREN 4456,Advanced Grammar and Linguistics,3,682
+FREN 4490,Special Topics in French,3,682
+FREN 4499,Senior Seminar,3,682
+GEOG 1101,Introduction to Human Geography,3,686
+GEOG 1102,Earth from Above,3,687
+GEOG 1112,Weather and Climate,4,687
+GEOG 1113,Introduction to Landforms,4,687
+GEOG 1125,"Resources, Society, and the Environment",3,687
+GEOG 1130,World Regional Geography,3,687
+GEOG 2200,Research Methods,3,687
+GEOG 2391,Professionalism and Ethics,2,688
+GEOG 3000,Geography of Beer,3,688
+GEOG 3300,Urban Geography,3,688
+GEOG 3305,Introduction to Cartographic Processes,3,688
+GEOG 3310,Historical Geography,3,688
+GEOG 3312,Geography of Europe,3,688
+GEOG 3315,Introduction to Geographic Information Systems,3,689
+GEOG 3320,Political Geography,3,689
+GEOG 3330,Economic Geography,3,689
+GEOG 3340,Cultural Geography,3,689
+GEOG 3345,Population Geography,3,689
+GEOG 3350,Geography of Sub-Saharan Africa,3,690
+GEOG 3360,Geography of Asia,3,690
+GEOG 3370,Geography of Latin America and the Caribbean,3,690
+GEOG 3380,Geography of North America,3,690
+GEOG 3390,Geography of the Middle East and North Africa,3,690
+GEOG 3398,Internship,1|2|3|4|5|6|7|8|9,690
+GEOG 3700,Introduction to Environmental Studies,3,691
+GEOG 3710,Local & Global Sustainability,3,691
+GEOG 3800,Climatology,3,691
+GEOG 3850,Global Climate Change,3,691
+GEOG 3900,Biogeography,3,691
+GEOG 4100,Directed Applied Research,1|2|3|4|5|6,692
+GEOG 4400,Directed Study,1|2|3,692
+GEOG 4405,Advanced Geographic Information Systems,3,692
+GEOG 4410,Introduction to Remote Sensing,3,692
+GEOG 4490,Special Topics in Geography,1|2|3,692
+GEOG 4499,Senior Seminar in Geography,3,692
+GEOG 4500,Advanced Topics in Geospatial Science,3,693
+GEOG 4700,Geomorphology,3,693
+GEOL 1121K,Introductory Geosciences I,4,693
+GFA 1000,Introduction to On-Set Film Production,6,934
+GFA 2000,On-Set Internship,6,934
+GIS 3398,Internship,1|2|3|4|5|6|7|8|9,686
+GIS 4100,Directed Applied Research,1|2|3|4|5|6,686
+GIS 4415,Practicum in Geographic Information Systems,3,686
+GRMN 1001,Introduction to German Language and Culture I,3,693
+GRMN 1002,Introduction to German Language and Culture II,3,693
+GRMN 2001,Intermediate German Language and Culture I,3,694
+GRMN 2002,Intermediate German Language and Culture II,3,694
+GRMN 2003,Accelerated Intermediate German Language and Culture,6,694
+GRMN 3200,Critical Reading and Applied Writing,3,694
+GRMN 3302,Practical Conversation,3,694
+GRMN 3303,Grammar and Composition,3,694
+GRMN 3304,Literature and Culture I,3,695
+GRMN 3305,Literature and Culture II,3,695
+GRMN 3390,Upper-division Study Abroad in German,3,695
+GRMN 3398,Internship,1|2|3|4|5|6|7|8|9,695
+GRMN 4400,Directed Study,1|2|3,695
+GRMN 4402,Contemporary Culture,3,695
+GRMN 4404,Commercial German,3,696
+GRMN 4434,"Topics in Language, Literature, and Culture",3,696
+GRMN 4456,Advanced Grammar and Linguistics,3,696
+GRMN 4490,Special Topics in German,3,696
+GRMN 4499,Senior Seminar,3,696
+GWST 1102,Love and Sex,3,682
+GWST 2000,Introduction to Gender and Women's Studies,3,683
+GWST 2050,Global Perspectives on Gender,3,683
+GWST 3001,Feminist Theories,3,683
+GWST 3010,Queer Theory & Sexuality,3,683
+GWST 3020,Black Feminisms,3,683
+GWST 3030,Gender in Popular Culture,3,684
+GWST 3060,Gender in the Workplace,3,684
+GWST 3070,Gender and Social Justice,3,684
+GWST 3080,Masculinity Studies,3,684
+GWST 3090,Transnational Feminisms,3,684
+GWST 3100,Gender and the US South,3,685
+GWST 3398,Internship,3,685
+GWST 4000,Research in Gender and Women's Studies,3,685
+GWST 4040,Major Topics & Figures,3,685
+GWST 4400,Directed Study,3,685
+GWST 4499,Senior Seminar in GWST,3,686
+GWST 4998,GWST Certificate Colloquium,1,686
+HEBR 1001,Introduction to Hebrew Language and Culture I,3,676
+HEBR 1002,Introduction to Hebrew Language and Culture II,3,676
+HEBR 1050,Introduction to Biblical Hebrew,3,676
+HEBR 2001,Intermediate Hebrew Language and Culture I,3,676
+HEBR 2002,Intermediate Hebrew Language and Culture II,3,677
+HIED 4490,Special Topics in History Education,1|2|3|4|5|6,726
+HIED 4498,Internship in Teaching Social Studies (6-12),12,727
+HIED 4550,Methods of History Education,3,727
+HIED 4650,Yearlong Clinical Experience I,6,727
+HIED 4660,Yearlong Clinical Experience II,6,727
+HIST 1100,Introduction to World History,3,712
+HIST 1111,Pre-Modern World History,3,712
+HIST 1112,Modern World History,3,712
+HIST 2111,United States History to 1877,3,712
+HIST 2112,United States History Since 1877,3,712
+HIST 2206,Origins of Great Traditions,3,712
+HIST 2270,Introduction to Themes In History,3,712
+HIST 3100,Historical Methods,3,713
+HIST 3271,Introduction to History Education,4,713
+HIST 3304,History of Georgia,3,713
+HIST 3305,The World Since 1945,3,713
+HIST 3310,The Old South,3,713
+HIST 3311,The New South,3,714
+HIST 3325,Introduction to Public History,3,714
+HIST 3326,Historic Preservation,3,714
+HIST 3327,Architectural History,3,714
+HIST 3328,Introduction to Archives and Records Management,3,714
+HIST 3331,History of Religion in the U.S.,3,714
+HIST 3333,African American History to 1865,3,715
+HIST 3334,The Africans in the Diaspora,3,715
+HIST 3335,"African American History, 1865 to Present",3,715
+HIST 3337,Greek and Roman History,3,715
+HIST 3340,U.S. Military Experience,3,715
+HIST 3341,Women in U.S. History and Culture,3,715
+HIST 3350,England to 1688,3,716
+HIST 3351,Modern England,3,716
+HIST 3357,Africans in Asia,3,716
+HIST 3358,Africans in Latin America and the Caribbean,3,716
+HIST 3361,Themes in Slavic and Eastern European Studies,3,716
+HIST 3366,History of Mexico and Central America,3,716
+HIST 3367,History of Brazil,3,717
+HIST 3371,Modern Europe,3,717
+HIST 3372,Ancient to Pre-Modern China,3,717
+HIST 3373,Modern India and South Asia,3,717
+HIST 3374,Modern China,3,717
+HIST 3375,Silk Road,3,717
+HIST 3376,Historiographical Debates,3,718
+HIST 3377,History of Science,3,718
+HIST 3378,History of Technology,3,718
+HIST 3379,Central Asia in World History,3,718
+HIST 3380,Premodern Japan,3,718
+HIST 3381,Modern Japan,3,718
+HIST 3382,North Africa and Middle East in Modern Times,3,719
+HIST 3391,History of West Africa,3,719
+HIST 3392,"History of Southern, Eastern and Central Africa",3,719
+HIST 3396,Cooperative Study,1|2|3,719
+HIST 3398,Internship,1|2|3|4|5|6|7|8|9,719
+HIST 4163,The United States between the World Wars,3,720
+HIST 4204,The History of the American West,3,720
+HIST 4245,Business & Economic History of United States,3,720
+HIST 4251,U.S. Social and Cultural History,3,720
+HIST 4255,Diplomatic History of the United States,3,720
+HIST 4391,Emerging Themes in African History,3,720
+HIST 4400,Directed Study,1|2|3,721
+HIST 4410,Colonial America to 1763,3,721
+HIST 4411,The American Revolution,3,721
+HIST 4412,The Early Republic,3,721
+HIST 4415,Jacksonian America,3,721
+HIST 4424,Museum Education,3,721
+HIST 4425,Oral History,3,722
+HIST 4426,Documentation and Interpretation of Historic Sites,3,722
+HIST 4428,The Third Reich,3,722
+HIST 4430,Museum Studies,3,722
+HIST 4435,History and Memory,3,722
+HIST 4440,Medieval Europe,3,722
+HIST 4442,History of Religious Tolerance,3,722
+HIST 4444,Renaissance and Reformation Europe,3,723
+HIST 4445,Age of Enlightenment,3,723
+HIST 4451,Civil War and Reconstruction,3,723
+HIST 4453,World War I,3,723
+HIST 4454,Twentieth Century Europe,3,723
+HIST 4456,World War II,3,723
+HIST 4461,Gilded Age & Progressive Era,3,724
+HIST 4471,Recent United States History,3,724
+HIST 4475,War and Revolution in Southeast Asia,3,724
+HIST 4488,Approaches to World History,4,724
+HIST 4490,Special Topics in History,3,724
+HIST 4495,Research Seminar in US History,3,724
+HIST 4496,Research Seminar in European History,3,725
+HIST 4497,Research Seminar in non-Western History,3,725
+HIST 4498,Research Seminar in World History,3,725
+HIST 4499,Senior Thesis in History,3,725
+HIST 4558,The Holocaust,3,725
+HIST 4640,Modern Ireland,3,726
+HIST 4654,Russia to 1861,3,726
+HIST 4655,Russia Since 1861,3,726
+HIST 4905,History of the Atlantic World,3,726
+HIST 4911,Themes in American Environmental History,3,726
+HON 1100,The First-Year Honors Colloquium: An Introduction to Honors Education,1,728
+HON 2001,Introduction to Honors Research,1,728
+HON 3000,Honors Colloquium,1,728
+HON 3002,Honors Research,0|1|2|3,728
+HON 3100,Honors Research Methods,3,728
+HON 3102,Honors Peer Mentoring,0|1|2|3,728
+HON 3203,Honors Teaching Assistance,0|1|2|3,729
+HON 3301,Honors Interdisciplinary Seminar,3,729
+HON 4400,Honors Directed Study,1|2|3,729
+HON 4490,Honors Special Topics,3,729
+HON 4497,Honors Senior Capstone Proposal,0|1,729
+HON 4499,Honors Senior Capstone Project Completion,0|1|2|3,729
+HPE 1030,Aerobic Conditioning/Weight Training,1,696
+HPE 1055,Archery,1,696
+HPE 1060,Beginning Badminton,1,696
+HPE 1075,Beginning Basketball,1,697
+HPE 1076,Intermediate Basketball,1,697
+HPE 1080,Beginning Softball,1,697
+HPE 1090,Dance: Ballet,1,697
+HPE 1130,Dance: Jazz,1,697
+HPE 1140,Educational Dance and Gymnastics,2,697
+HPE 1150,Dance: Modern,1,697
+HPE 1160,Rhythmic Activities for Children (P-5),1,697
+HPE 1170,Folk/Square/Social Dance,1,697
+HPE 1185,Beginning Soccer,1,698
+HPE 1195,Intermediate Soccer,1,698
+HPE 1210,Golf,1,698
+HPE 1220,Beginning Cycling,1,698
+HPE 1230,Martial Arts,1,698
+HPE 1235,Intermediate Martial Arts,1,698
+HPE 1240,Beginning Mountain Biking,1,698
+HPE 1250,Outdoor Recreational Pursuits,1,698
+HPE 1260,Beginning Team Handball,1,699
+HPE 1270,Ultimate Frisbee and Disc Golf,1,699
+HPE 1280,Beginning Rock Climbing,1,699
+HPE 1285,Intermediate Rock Climbing,1,699
+HPE 1290,Stunts & Tumbling/Gymnastics,1,699
+HPE 1310,Swimming: Beginning,1,699
+HPE 1330,Swimming: Intermediate,1,699
+HPE 1350,Swimming: Lifeguard Training,1,699
+HPE 1390,Beginning Tennis,1,699
+HPE 1395,Intermediate Tennis,1,700
+HPE 1430,Beginning Volleyball,1,700
+HPE 1435,Intermediate Volleyball,1,700
+HPE 1450,Scuba Diving,1,700
+HPE 1470,Self Defense,1,700
+HPE 1480,Beginning Yoga,1,700
+HPE 1485,Intermediate Yoga,1,700
+HPE 1490,Beginning Pilates,1,700
+HPE 1500,Beginning Sand Volleyball,1,701
+HPE 1505,Intermediate Sand Volleyball,1,701
+HPE 1510,Fitness Swimming,1,701
+HPE 1520,Beginning Ice Skating,1,701
+HPE 1525,Intermediate Figure Skating,1,701
+HPE 1530,Water Aerobics,1,701
+HPE 1540,Indoor Soccer/Futsal,1,701
+HPE 1560,Introduction to Invasion Target Game Forms,2,701
+HPE 1570,Walk/Jog for Fitness,1,702
+HPE 1580,Introduction to Striking/Fielding and Net/Wall Game Forms,2,702
+HPE 1590,Beginning Lacrosse,1,702
+HPE 1610,Beginning Racquetball,1,702
+HPE 1700,Beginning Table Tennis,1,702
+HPE 1710,Beginning Wakeboarding,1,702
+HPE 1810,Outdoor Recreation and Education,1,702
+HPE 1830,Swimming: Water Safety Instructor,2,702
+HPE 1850,Advanced Strength and Aerobic Training,1,703
+HPE 1870,Beginning Fencing,1,703
+HPE 1900,Adventure Education and Facilitation,2,703
+HPE 2000,Contemporary and Historical Perspectives of Health and Physical Education,3,703
+HPE 2050,Fundamentals of Teaching Health and Physical Education,3,703
+HPE 2140,Youth Fitness Development and Assessment,3,703
+HPE 2250,Functional Anatomy and Physiology for Health and Physical Education,3,703
+HPE 2290,Special Topics,1|2|3,704
+HPE 2300,First Aid/CPR Instructor Training,3,704
+HPE 3050,Coaching Principles,3,704
+HPE 3055,Advanced Coaching Methods for Basketball,3,704
+HPE 3065,Advanced Coaching Methods for Soccer,3,704
+HPE 3075,Advanced Coaching Methods for Softball,3,704
+HPE 3085,Advanced Coaching Methods for Tennis,3,705
+HPE 3090,Advanced Coaching Methods for Strength and Conditioning,3,705
+HPE 3095,Advanced Coaching Methods for Volleyball,3,705
+HPE 3100,Behavioral and Psychological Aspects of Physical Education and Coaching,3,705
+HPE 3200,Motor Learning and Development,3,705
+HPE 3250,Family Health and Sexuality,3,705
+HPE 3300,Contemporary Health Issues,3,706
+HPE 3395,Coaching Practicum,3,706
+HPE 3398,Advanced Internship,1|2|3|4|5|6|7|8|9|10|11|12,706
+HPE 3450,"Curriculum, Instruction & Management for Early Childhood Physical Education",3,706
+HPE 3550,"Curriculum, Instruction and Management for Middle Grade and Secondary Physical Education",3,706
+HPE 3600,Child and Adolescent Health Issues,3,706
+HPE 3650,"Curriculum, Methods and Materials in Health Education",3,707
+HPE 3670,Early Childhood Health and Physical Education for the Classroom Teacher,2,707
+HPE 3750,Adapted Physical Education,3,707
+HPE 4000,Service Learning in HPE,1|2|3,707
+HPE 4250,Measurement and Evaluation,3,707
+HPE 4252,Measurement and Evaluation in HPE,3,708
+HPE 4340,Applied Kinesiology,4,708
+HPE 4410,Practicum in Children's Health and Physical Education,1,708
+HPE 4430,Practicum in Middle and Secondary School Health and Physical Education,1,708
+HPE 4490,Special Topics in HPE,1|2|3,708
+HPE 4650,Yearlong Clinical Experience I,3,708
+HPE 4660,Yearlong Clinical Experience II,9,709
+HPE 4850,Student Teaching in Health and Physical Education (P- 12),12,709
+HS 2100,Overview of Human Services,3,730
+HS 2200,Fundamentals of Nonprofits,3,730
+HS 2300,Cultural Competence in the Human Services,3,730
+HS 2400,Interviewing Skills for the Helping Professions,3,730
+HS 2900,Working with Support Groups,3,730
+HS 3000,Foundation Internship,3,730
+HS 3100,Poverty and Culture,3,731
+HS 3200,Social Welfare Policy,3,731
+HS 3300,Human Socialization,3,731
+HS 3400,Community Intervention,3,731
+HS 3500,Research Methods for the Human Services,3,731
+HS 3600,Program Development and Evaluation,3,731
+HS 3650,"Governance, Advocacy, and Leadership in Nonprofits",3,732
+HS 3700,Aging and the Family,3,732
+HS 3750,"Death, Dying and Bereavement",3,732
+HS 3800,Social Entrepreneurship and Enterprise,3,732
+HS 3850,Introduction to Nongovernmental Organizations and Development,3,732
+HS 3900,Dynamics of Family Violence,3,732
+HS 3950,Perspectives on Child Maltreatment and Child Advocacy,3,733
+HS 3960,Professional and System Responses to Maltreatment,3,733
+HS 3970,Global Child Advocacy,3,733
+HS 4100,Grant Writing and Fundraising,3,733
+HS 4200,Human Resources for Nonprofit Organizations,3,733
+HS 4300,Education Abroad in Human Services,3,734
+HS 4400,Directed Study in Human Services,1|2|3,734
+HS 4430,Forensic Social Work,3,734
+HS 4490,Special Topics in Human Services,3,734
+HS 4500,Working with Families,3,734
+HS 4600,Working with Children and Youth,3,734
+HS 4700,Crisis Intervention,3,734
+HS 4800,Ethics in the Helping Profession,3,734
+HS 4900,Capstone Seminar in Human Services,3,735
+HS 4950,Advanced Internship for Human Services Professionals,6,735
+IAD 2100,History and Fundamentals,3,762
+IAD 3000,Interaction Design I,3,762
+IAD 3100,Professional Development,3,762
+IAD 3150,Visual Design I,3,762
+IAD 3230,User Interface Design I,3,762
+IAD 3250,Information Visualization: Theory,3,763
+IAD 3300,Ethnography for Designers,3,763
+IAD 3350,Information Visualization I,3,763
+IAD 3398,Internship,1|2|3|4|5|6|7|8|9,763
+IAD 4000,Interaction Design II,3,763
+IAD 4150,Visual Design II,3,763
+IAD 4230,User Interface Design II,3,764
+IAD 4400,Directed Study,3,764
+IAD 4490,Special Topics in Interactive Design,3,764
+IAD 4700,Senior Project and Portfolio,3,764
+ICT 2101,Information and Communications Technology,3,775
+IDS 2290,Special Topics,3,765
+IET 1000,Orientation,1,738
+IET 2227,Introduction to Statistics,3,738
+IET 2305,The Role of Industrial Engineering Technology in Industrial Systems,4,738
+IET 2432,Introduction to Managerial Costing,3,738
+IET 2449,Logistics and Supply Chain Management,3,739
+IET 3320,Advanced Logistics,3,739
+IET 3322,Work Measurement and Ergonomics,4,739
+IET 3339,Statistical Quality Control,3,739
+IET 3356,Quality Concepts and Systems Design,3,739
+IET 3398,IET Internship,1|2|3|4,739
+IET 3403,Advanced Statistics with Application,3,740
+IET 3407,Six Sigma and Lean Manufacturing,3,740
+IET 3410,Principles of Team Dynamics,3,740
+IET 3424,Engineering Economy,3,740
+IET 3433,Product and Process Costing,3,740
+IET 3511,Sustainability Engineering,3,740
+IET 3620,Warehousing Systems,3,740
+IET 4115,Human Resources Management for Engineers,3,740
+IET 4135,IET Project Management,3,741
+IET 4151,Operations Management for Engineers,3,741
+IET 4405,"Operations Research - Concepts, Models and Methods",3,741
+IET 4422,"Facilities Design, Plant Layout, and Materials Handling",4,741
+IET 4451,Systems Simulation,3,741
+IET 4475,Senior Project,3,741
+IET 4490,Special Topics in IET,1|2|3|4,742
+IET 4810,Ethics and Safety,1,742
+INDS 3000,Visual Design: Theory,3,764
+INDS 3100,Visual Design: History,3,764
+INED 3304,Education of Exceptional Students,3,735
+INED 3305,Education of Students with Exceptionalities in an Inclusive Setting I,2,735
+INED 3306,Education of Students with Exceptionalities in an Inclusive Setting II,1,736
+INED 4000,Service Learning in Special Education,1|2|3,736
+INED 4430,Applied Linguistics and English Language Literacy,3,736
+INED 4432,Foundations for Teaching English Learners in Elementary Classrooms,1,736
+INED 4433,Effective Instruction for English Learners in Elementary Classrooms,2,737
+INED 4435,Foundations of Teaching Adolescent English Learners,1,737
+INED 4436,Foundations of Teaching Adolescent English Learners II,2,737
+INED 4437,Education for Linguistically Diverse Students,2,737
+INED 4482,Applied Linguistics for Teachers of K-5 English Learners,3,737
+INED 4483,Methods and Materials for Teaching ESOL in the K-5 Classroom,3,738
+INED 4490,Special Topics in Inclusive Education,1|2|3|4|5|6,738
+INS 4500,Principles of Risk Management and Insurance,3,761
+INTS 1198,Introduction to Integrative Studies,3,765
+INTS 2298,Integrative Studies Research Methods,3,765
+INTS 3001,"Integrations: Diversity, Inclusion, and Equity in the United States of America",3,765
+INTS 3398,Integrative Studies Internship,0|1|2|3|4|5|6|7|8|9,765
+INTS 4400,Directed Study in Integrative Studies,1|2|3,765
+INTS 4490,Special Topics in Integrative Studies,3,766
+INTS 4498,Senior Seminar in Integrative Studies,3,766
+IS 2200,Information Systems and Communication,3,746
+IS 3020,Application Development I,3,746
+IS 3040,IT Infrastructure,3,747
+IS 3060,Systems Analysis and Design,3,747
+IS 3080,Information Resource Management,3,747
+IS 3100,Information Systems Management,3,747
+IS 3220,Global IS Project Management,3,748
+IS 3260,Web Development I,3,748
+IS 3280,Data Management,3,748
+IS 3396,Cooperative Study,1|2|3,748
+IS 3398,Internship,1|2|3|4|5|6|7|8|9,748
+IS 3560,Business Process Management,3,749
+IS 3720,Advanced IT Project Management,3,749
+IS 3740,Human Computer Interaction,3,749
+IS 3760,Web Development II,3,749
+IS 3920,Application Development II,3,750
+IS 3940,Data Warehousing,3,750
+IS 4400,Directed Study,1|2|3,750
+IS 4490,Special Topics,1|2|3,750
+IS 4540,Data Mining,3,751
+IS 4560,e-Business Systems,3,751
+IS 4860,Global Information Systems Strategy,3,751
+IS 4880,IS Capstone Course,3,751
+ISA 3010,Security Script Programming,3,742
+ISA 3100,Principles of Information Security,3,742
+ISA 3200,Network Security,3,742
+ISA 3210,Client Systems Security,3,743
+ISA 3300,Management of Information Security in a Global Environment,3,743
+ISA 3330,Information Security Approach to Crisis Management,3,743
+ISA 3396,Cooperative Study in Information Security and Assurance,3,743
+ISA 3398,Internships in Information Security and Assurance,1|2|3|4|5|6,744
+ISA 3710,International Issues in Information Security and Assurance,3,744
+ISA 4200,Perimeter Defense,3,744
+ISA 4220,Server Systems Security,3,744
+ISA 4330,Incident Response and Contingency Planning,3,745
+ISA 4350,Management of Digital Forensics and eDiscovery,3,745
+ISA 4400,Directed Study in Information Security and Assurance,1|2|3,745
+ISA 4490,Special Topics in Information Security and Assurance,1|2|3,745
+ISA 4700,Emerging Issues in Information Security,3,745
+ISA 4805,Penetration Testing,3,746
+ISA 4810,Cyber Defense,3,746
+ISA 4820,Information Security and Assurance Programs and Strategies,3,746
+ISCI 2001,Life and Earth Science,3,761
+ISCI 2002,Physical Science,3,762
+ISD 2001,Introduction to Diversity and Social Justice,3,766
+ISD 3333,Year of _________ in Interdisciplinary Context I,3,766
+ISD 3334,Year of _________ in Interdisciplinary Context II,3,766
+ISD 3398,Interdisciplinary Studies Internship,3,766
+ISD 3399,ISD Certificate Colloquium,1,767
+ISD 4490,Special Topics in Interdisciplinary Studies,3,767
+ISYE 1000,Introduction to Industrial & Systems Engineering,3,915
+ISYE 2600,Applications of Probability,3,915
+ISYE 3100,Systems Reliability & Maintainability,3,915
+ISYE 3120,"Contemporary Technological Systems: Design, Analysis, & Architecture",3,915
+ISYE 3125,Statistical Quality Control,3,915
+ISYE 3150,Design & Improvement of Quality Processes,3,915
+ISYE 3200,Human Machine Systems,3,916
+ISYE 3350,Logistics & Supply Chain Systems,3,916
+ISYE 3398,Internship,3,916
+ISYE 3400,Deterministic Operations Research,3,916
+ISYE 3407,Six Sigma and Lean Manufacturing,3,916
+ISYE 3450,Human Factors Engineering,3,916
+ISYE 3600,Statistics with Applications,3,917
+ISYE 3801,Aerodynamics,3,917
+ISYE 3802,Aircraft Design & Performance,3,917
+ISYE 3803,Fundamentals of Avionics,3,917
+ISYE 4200,Engineering Optimization: Stochastic Decision Models,3,917
+ISYE 4250,Manufacturing & Service Systems,3,917
+ISYE 4320,Advanced Logistics,3,917
+ISYE 4400,Directed Study,1|2|3|4,918
+ISYE 4425,Facilities Planning & Material Handling,3,918
+ISYE 4490,Special Topics,1|2|3|4,918
+ISYE 4500,System Modeling & Simulation,3,918
+ISYE 4801,Aircraft Propulsion,3,918
+ISYE 4802,Helicopter Theory,3,918
+ISYE 4803,Aeronautics Senior Design Project,3,919
+ISYE 4900,Senior Design Project,3,919
+IT 1113,Programming Principles,3,751
+IT 1323,Advanced Programming Principles,3,752
+IT 1323L,Advanced Programming Principles Laboratory,1,752
+IT 2290,Special Topics,1|2|3|4,752
+IT 3123,Hardware and Software Concepts,3,752
+IT 3203,Introduction to Web Development,3,752
+IT 3223,Software Acquisition and Project Management,3,752
+IT 3423,Operating Systems Concepts & Administration,3,753
+IT 3503,Foundations of Health Information Technology,3,753
+IT 3883,Advanced Application Development,3,753
+IT 4123,Electronic Commerce,3,753
+IT 4153,Advanced Database,3,753
+IT 4203,Advanced Web Development,3,753
+IT 4213,Mobile Web Development,3,753
+IT 4323,Data Communications & Networking,3,754
+IT 4333,Network Configuration & Administration,3,754
+IT 4400,Directed Studies,1|2|3,754
+IT 4423,Linux/Unix Administration,3,754
+IT 4490,Special Topics in Information Technology,1|2|3,754
+IT 4513,Electronic Health Record Systems & Applications,3,754
+IT 4523,Clinical Processes and Workflows: Analysis and Redesign,3,754
+IT 4533,Health information Security and Privacy,3,755
+IT 4673,Virtual IT Systems,3,755
+IT 4683,Management of Information Technology and Human Computer Interaction,3,755
+IT 4713,Business Intelligence Systems,3,755
+IT 4723,IT Policy & Law,3,755
+IT 4823,Information Security Administration & Privacy,3,755
+IT 4833,Wireless Security,3,756
+IT 4843,Ethical Hacking for Effective Defense,3,756
+IT 4853,Computer Forensics,3,756
+IT 4883,Infrastructure Defense,3,756
+IT 4893,Internet of Things: Applications and Security,3,756
+IT 4983,IT Capstone,3,756
+ITAL 1001,Introduction to Italian Language and Culture I,3,769
+ITAL 1002,Introduction to Italian Language and Culture II,3,770
+ITAL 2001,Intermediate Italian Language and Culture I,3,770
+ITAL 2002,Intermediate Italian Language and Culture II,3,770
+ITAL 3200,Critical Reading and Applied Writing,3,770
+ITAL 3302,Practical Conversation,3,770
+ITAL 3303,Grammar and Composition,3,770
+ITAL 3304,Literature and Culture I,3,771
+ITAL 3305,Literature and Culture II,3,771
+ITAL 3390,Upper-division Study Abroad in Italian,3,771
+ITAL 3398,Internship,1|2|3|4|5|6|7|8|9,771
+ITAL 4400,Directed Study,1|2|3,771
+ITAL 4402,Contemporary Culture,3,771
+ITAL 4404,Commercial Italian,3,772
+ITAL 4434,Topics in Language Literature and Culture,3,772
+ITAL 4456,Advanced Grammar and Linguistics,3,772
+ITAL 4490,Special Topics in Italian,3,772
+ITAL 4499,Senior Seminar,3,772
+ITEC 3100,Improving Learning with Technology in Elementary Classrooms,3,760
+ITEC 3200,Improving Learning with Technology in Middle Grade Classrooms,3,761
+ITEC 3300,Improving Learning with Technology in High School Classrooms,3,761
+JOUR 3310,Concepts in New Media,3,547
+JOUR 3330,News Reporting and Writing,3,547
+JOUR 3340,Digital Media Production,3,548
+JOUR 3360,Photojournalism,3,548
+JOUR 3395,Journalism Study Tour,3,548
+JOUR 4300,Topics in Journalism,3,548
+JOUR 4410,Investigative Reporting,3,548
+JOUR 4412,Sports Reporting,3,549
+JOUR 4420,Advanced Media Writing,3,549
+JOUR 4430,Advanced Investigative Reporting I,4,549
+JOUR 4435,Advanced Investigative Reporting II,4,549
+JOUR 4445,Advanced Digital Audio Production,3,549
+JOUR 4450,Video News Production,3,550
+JOUR 4470,Media Law,3,550
+JOUR 4488,Multi-Media Visions of Community (Capstone),3,550
+JPN 1001,Introduction to Japanese Language and Culture I,3,772
+JPN 1002,Introduction to Japanese Language and Culture II,3,772
+JPN 2001,Intermediate Japanese Language and Culture I,3,773
+JPN 2002,Intermediate Japanese Language and Culture II,3,773
+JPN 3200,Critical Reading and Applied Writing,3,773
+JPN 3302,Practical Conversation,3,773
+JPN 3303,Grammar and Composition,3,773
+JPN 3304,Readings in Culture I,3,773
+KOR 1001,Introduction to Korean Language and Culture I,3,774
+KOR 1002,Introduction to Korean Language and Culture II,3,774
+KOR 2001,Intermediate Korean Language and Culture I,3,774
+KOR 2002,Intermediate Korean Language and Culture II,3,774
+KOR 3200,Critical Reading and Applied Writing,3,774
+KOR 3302,Practical Conversation,3,774
+KOR 3303,Grammar and Composition,3,774
+KOR 3304,Readings in Culture I,3,775
+KSU 1101,First-Year Seminar,3,775
+KSU 1111,Tomorrow's World Today,3,775
+KSU 1121,Be the Change,3,775
+KSU 1200,First-Year Seminar: Leadership,3,776
+KSU 2000,Transfer Student Seminar,2,776
+KSU 2100,Sophomore Career Exploration Seminar,1,776
+KSU 2290,Special Topics,1|2|3,776
+KSU 4401,Senior Seminar,3,776
+LALS 1102,Understanding Latin America,3,777
+LALS 3770,Latin American Cinema,3,778
+LALS 3780,Trends in Latin American/Latino Studies,3,778
+LALS 4490,Special Topics in Latin American/Latino Studies,3,778
+LATN 1001,Introduction to Latin Language and Culture I,3,776
+LATN 1002,Introduction to Latin Language and Culture II,3,777
+LATN 2001,Intermediate Latin Language and Culture I,3,777
+LATN 2002,Intermediate Latin Language and Culture II,3,777
+LATN 3500,Topics in Latin Poetry,3,777
+LATN 4490,Special Topics in Latin,3,777
+LATN 4500,Topics in Latin Prose,3,777
+LDRS 2000,Finding the Leader Within,3,778
+LDRS 2100,Leadership & Historic Social Movements,3,778
+LDRS 2200,Contemporary Leadership Issues,3,778
+LDRS 2300,Leadership & Intercultural Competence,3,779
+LDRS 3000,Foundations of Leadership,3,779
+LDRS 3100,Change and Conflict Leadership,3,779
+LDRS 3200,Leadership in a Global Society,3,779
+LDRS 3300,Leadership and Decision Making,3,779
+LDRS 3400,Service As Leadership,3,780
+LDRS 3500,How Not to Lead,3,780
+LDRS 3600,Ethics in Leadership,3,780
+LDRS 3700,Women in Leadership,3,780
+LDRS 3800,Leading in Groups,3,780
+LDRS 3900,Leadership & Global Issues,3,780
+LDRS 4400,Directed Study,3,781
+LDRS 4490,Special Topics in Leadership Studies,1|2|3,781
+LING 3020,Linguistics and Literature,3,658
+LING 3025,Linguistics for Education,3,658
+LING 3030,Studies in Grammar and Linguistics,3,658
+LING 3035,Introduction to Language and Linguistics,3,658
+LING 3040,History of the English Language,3,659
+LING 3045,Grammar of Contemporary American English,3,659
+LING 3050,Sociolinguistics,3,659
+LING 3055,Politics and Language,3,659
+MAED 3295,Mathematics for Middle Grades and Secondary Teachers,3,801
+MAED 3316,Rational Numbers and Proportional Reasoning for Elementary Teachers,3,802
+MAED 3317,Geometry and Measurement for Elementary Teachers,3,802
+MAED 3395,Geometric Proofs and Applications,3,802
+MAED 3475,Historical and Modern Approaches to Mathematics,3,802
+MAED 3495,Advanced Perspectives on School Mathematics I,3,802
+MAED 4000,Service Learning in Mathematics Education,1|2|3,803
+MAED 4400,Directed Study in Mathematics Education,1|2|3|4|5,803
+MAED 4414,Methods of Teaching Secondary Mathematics I,2,803
+MAED 4415,Teaching of Mathematics I (6 - 12),4,803
+MAED 4416,Methods of Teaching Secondary Mathematics II,3,803
+MAED 4417,Teaching of Mathematics (6-12) Practicum,3,804
+MAED 4475,Student Teaching: Mathematics (6-12),12,804
+MAED 4490,Special Topics in Mathematics Education,1|2|3|4|5|6,804
+MAED 4495,Advanced Perspectives on School Mathematics Part II,3,804
+MAED 4498,Internship in Teaching Mathematics (6-12),12,804
+MAED 4650,Yearlong Clinical Experience I,3,804
+MAED 4660,Yearlong Clinical Experience II,9,805
+MATH 1101,Introduction to Mathematical Modeling,3,794
+MATH 1111,College Algebra,3,794
+MATH 1112,College Trigonometry,3,795
+MATH 1113,Precalculus,3,795
+MATH 1160,Elementary Applied Calculus,3,795
+MATH 1190,Calculus I,4,795
+MATH 2008,Foundations of Numbers and Operations,3,795
+MATH 2202,Calculus II,4,796
+MATH 2203,Calculus III,4,796
+MATH 2306,Ordinary Differential Equations,3,796
+MATH 2332,Probability and Data Analysis,3,796
+MATH 2335,Numerical Methods for Engineers,3,796
+MATH 2345,Discrete Mathematics,3,796
+MATH 2390,"Introduction to Logic, Set Theory, and Proofs",3,797
+MATH 3000,Software of Mathematics,3,797
+MATH 3204,Calculus IV,3,797
+MATH 3260,Linear Algebra I,3,797
+MATH 3261,Numerical Methods I,3,797
+MATH 3272,Introduction to Linear Programming,3,797
+MATH 3318,Algebra for Elementary Teachers,3,798
+MATH 3322,Graph Theory,3,798
+MATH 3323,Computer Applications of Discrete Modeling,1,798
+MATH 3324,Enumerative Combinatorics,3,798
+MATH 3332,Probability and Inference,3,798
+MATH 3390,Introduction to Mathematical Systems,3,798
+MATH 3396,Cooperative Study,1|2|3,799
+MATH 3398,Internship,1|2|3|4|5|6|7|8|9,799
+MATH 3405,Probabilistic Foundations of Actuarial Science,3,799
+MATH 3496,Elementary Number Theory,3,799
+MATH 3696,College Geometry,3,799
+MATH 4260,Linear Algebra II,3,799
+MATH 4310,Partial Differential Equations,3,800
+MATH 4345,Numerical Methods II,3,800
+MATH 4361,Modern Algebra I,3,800
+MATH 4362,Modern Algebra II,3,800
+MATH 4381,Real Analysis I,3,800
+MATH 4382,Real Analysis II,3,800
+MATH 4391,Complex Analysis,3,801
+MATH 4400,Directed Study,3,801
+MATH 4490,Special Topics in Mathematics,1|2|3|4|5|6,801
+MATH 4596,Topology,3,801
+MATH 4699,Undergraduate Research,3,801
+ME 1001,Introduction to Mechanical Engineering,2,805
+ME 1311,MATLAB for Engineers with Applications,3,805
+ME 2290,Special Topics in Mechanical Engineering,1|2|3|4,805
+ME 3101,Materials Science and Engineering,3,805
+ME 3133,Composite Mechanics,3,806
+ME 3201,Product Realization,2,806
+ME 3398,Internship,1|2|3|4,806
+ME 3410,Thermodynamics,3,806
+ME 3440,Heat Transfer,3,806
+ME 3501,Dynamic Systems & Control Theory,3,806
+ME 3701,Manufacturing Engineering,3,807
+ME 4141,Machine Design I,3,807
+ME 4201,Senior Design I,1,807
+ME 4202,Senior Design II,3,807
+ME 4250,Computer Aided Engineering,3,807
+ME 4400,Directed Study,1|2|3|4,807
+ME 4403,Heat Transfer and Thermodynamics Lab,1,808
+ME 4490,Special Topics in Mechanical Engineering,1|2|3|4,808
+ME 4501,Vibrations & Controls Lab,1,808
+MEBU 1101,Introduction to the Music and Entertainment Business,1,838
+MEBU 2270,Entertainment Media Production,3,838
+MEBU 3100,Fundamentals of the Music and Entertainment Business,3,838
+MEBU 3370,Fundamentals of Audio Production and Technology,3,838
+MEBU 3398,Internship in the Music and Entertainment Business,1|2|3,838
+MEBU 4100,Emerging Trends of the Music and Entertainment Business,3,839
+MEBU 4200,Current Topics in the Music and Entertainment Business,3,839
+MEBU 4470,Advanced Audio Production and Technology,3,839
+MEBU 4490,Special Topics in the Music and Entertainment Business,3,839
+MENT 3100,Fundamentals of Media and Entertainment Studies,3,550
+MENT 3326,Global Media Systems,3,550
+MENT 4424,Uses and Effects of Mass Media,3,551
+MENT 4425,"Gender, Race and Media",3,551
+MENT 4430,Media Management,3,551
+MENT 4434,Topics in Media Studies,3,551
+MENT 4436,Topics in Entertainment Studies,3,551
+MENT 4444,Film and Video Structure and Process,3,551
+MENT 4464,Documentary Filmmaking,3,552
+MENT 4485,Media & Entertainment Studies Capstone,3,552
+MENT 4495,Media and Entertainment Study Tour,3,552
+MET 1000,Mechanical Engineering Technology Orientation,1,808
+MET 1311,Manufacturing Processes,3,808
+MET 1321,Machining and Welding,2,808
+MET 1400,Welding,2,808
+MET 1800,CNC Machining,2,809
+MET 2124,Statics with Applications,3,809
+MET 2290,Special Topics for MET,1|2|3,809
+MET 2301,Metrology and Geometric Dimensioning & Tolerancing,3,809
+MET 2322,Metrology and CNC Machining,3,809
+MET 2501,Engineering Computation using Matlab,3,810
+MET 2800,CNC Programming,3,810
+MET 3101,Fluid Mechanics Principles & Applications,4,810
+MET 3123,Dynamics of Machines,3,810
+MET 3124,Strength of Materials with Applications,3,810
+MET 3124L,Strength of Materials Lab,1,811
+MET 3126,Engineering Dynamics with Applications,3,811
+MET 3132,Engineering Materials,3,811
+MET 3132L,Engineering Materials Lab,1,811
+MET 3331,Tool Design,3,811
+MET 3332,Rapid Design and Manufacture,3,811
+MET 3398,Internship in Mechanical Engineering Technology,3,812
+MET 3400,Thermodynamics and Heat Transfer,3,812
+MET 3401,Thermodynamics I,3,812
+MET 3402,Thermodynamics II,3,812
+MET 4112,Computer Aided Engineering & Analysis,3,812
+MET 4124,Vibrations and Advanced Dynamics,3,812
+MET 4133,Advanced Engineering Materials,3,812
+MET 4141,Machine Design I,4,813
+MET 4142,Mechanical Systems Design,3,813
+MET 4341,Automation Systems and Controls,3,813
+MET 4342,Numerical Control of Machines,3,813
+MET 4351,Manufacturing System Design Project,3,813
+MET 4400,Directed Study for MET,1|2|3|4|5,814
+MET 4401,Heat Transfer,3,814
+MET 4411,Refrigeration,3,814
+MET 4412,Air Conditioning,3,814
+MET 4421,Instruments and Controls,4,814
+MET 4431,Plant and Power Applications,3,814
+MET 4490,Special Topics for MET,1|2|3|4|5,815
+MET 4501,Machine Design,3,815
+MET 4502,Senior Design,2,815
+MGT 3100,Management and Behavioral Sciences,3,781
+MGT 3190,"Business, Ethics, and Society",3,781
+MGT 3200,Operations Management,3,781
+MGT 3396,Cooperative Study,1|2|3,782
+MGT 3398,Internship,1|2|3|4|5|6|7|8|9,782
+MGT 3600,Introduction to International Business,3,782
+MGT 4001,Managing Organizations,3,782
+MGT 4002,Managing People,3,782
+MGT 4003,Managing Projects,3,783
+MGT 4004,Managing Your Company,3,783
+MGT 4122,Venture Analysis,3,783
+MGT 4123,Family Business Management,3,783
+MGT 4124,Franchise Management,3,784
+MGT 4125,International Entrepreneurship,3,784
+MGT 4130,Commercial Real Estate Ventures,3,784
+MGT 4161,Organizational Communications,3,784
+MGT 4171,Employee and Labor Relations,3,784
+MGT 4172,Compensation and Reward Systems,3,785
+MGT 4173,Human Resource Selection,3,785
+MGT 4174,International Human Resource Management,3,785
+MGT 4185,Technology Management,3,785
+MGT 4190,International Management,3,785
+MGT 4199,Strategic Management,3,786
+MGT 4200,Family Business Consulting,6,786
+MGT 4400,Directed Study,1|2|3,786
+MGT 4476,Contemporary Global Business Practices,3,786
+MGT 4490,Special Topics in Management,1|2|3,787
+MGT 4700,Hospitality Management,3,787
+MGT 4800,International Supply Chain Management,3,787
+MGT 4850,Managing Process Improvement,3,787
+MGT 4860,Quality Management,3,787
+MGT 4880,Service Operations Management,3,788
+MILS 1021,Leadership & Personal Development,3,817
+MILS 1022,Introduction to Tactical Leadership,3,817
+MILS 2021,Innovative Team Leadership,3,817
+MILS 2022,Found Tactical Leadership,3,818
+MILS 2031,Army Physical Fitness Training,2,818
+MILS 3011,Adaptive Tactical Leadership,4,818
+MILS 3012,Leadership Change Environment,4,818
+MILS 4011,Developing Adaptive Leadership,4,818
+MILS 4012,Leaders Complex World,4,819
+MILS 4090,Special Topics in Military Science,1|2|3|4|5,819
+MILS 4400,Directed Study in Military Science,1|2|3|4|5|6|7|8|9|10,819
+MKTG 3100,Principles of Marketing,3,788
+MKTG 3150,Consumer Behavior,3,788
+MKTG 3396,Cooperative Study,1|2|3,789
+MKTG 3398,Internship,1|2|3|4|5|6|7|8|9,789
+MKTG 3410,Professional Selling,3,789
+MKTG 3800,Entertainment Marketing,3,789
+MKTG 4100,Marketing Research,3,789
+MKTG 4300,Basic Retailing,3,790
+MKTG 4350,Retail Management,3,790
+MKTG 4400,Directed Study,1|2|3,790
+MKTG 4430,Market Analysis,3,790
+MKTG 4450,Sales Management,3,790
+MKTG 4476,Contemporary Global Business Practices,3,791
+MKTG 4490,Special Topics in Marketing,3,791
+MKTG 4500,Internet Marketing and Global Business,3,791
+MKTG 4520,Social Media Marketing,3,791
+MKTG 4570,Advanced Social Media Marketing,3,791
+MKTG 4620,Services Marketing,3,792
+MKTG 4630,Direct Response Marketing,3,792
+MKTG 4650,Advertising,3,792
+MKTG 4666,Marketing for Entrepreneurs,3,792
+MKTG 4670,Promotional Strategy,3,792
+MKTG 4750,Advanced Selling,3,793
+MKTG 4820,International Marketing,3,793
+MKTG 4850,Business to Business Marketing,3,793
+MKTG 4870,Sports Marketing,3,793
+MKTG 4880,Hospitality and Tourism Marketing,3,793
+MKTG 4990,Marketing Strategy,3,794
+MTRE 1000,Introduction to Mechatronics Engineering,2,815
+MTRE 2290,Special Topics - Mechatronics,1|2|3|4|5|6,815
+MTRE 2610,Intermediate Programming for Mechatronics,3,815
+MTRE 3710,Mechatronics Engineering Fundamentals,4,816
+MTRE 4001,Modeling and Feedback Control of Dynamic Systems,3,816
+MTRE 4002L,Feedback Control Laboratory,1,816
+MTRE 4010,Advanced Controls,3,816
+MTRE 4100,Instruments and Controls,4,816
+MTRE 4200,Robotics Analysis and Synthesis,4,816
+MTRE 4400,Directed Research - Mechatronics,1|2|3|4|5|6,817
+MTRE 4490,Special Topics - Mechatronics,1|2|3|4|5|6,817
+MTRE 4800,Mechatronics System Design,4,817
+MUAP 1101,Music Symposium,0,836
+MUAP 1111,Applied Lessons,1,836
+MUAP 1112,Applied Lessons,1,836
+MUAP 1113,Applied Lessons,1,836
+MUAP 1121,Applied Lessons,2,836
+MUAP 1122,Applied Lessons,2,836
+MUAP 1123,Applied Lessons,2,836
+MUAP 2211,Applied Lessons,1,836
+MUAP 2212,Applied Lessons,1,836
+MUAP 2213,Applied Lessons,1,836
+MUAP 2221,Applied Lessons,2,836
+MUAP 2222,Applied Lessons,2,836
+MUAP 2223,Applied Lessons,2,836
+MUAP 3311,Applied Lessons,1,836
+MUAP 3312,Applied Lessons,1,836
+MUAP 3313,Applied Lessons,1,836
+MUAP 3320,Applied Lessons,1,837
+MUAP 3321,Applied Lessons,2,837
+MUAP 3322,Applied Lessons,2,837
+MUAP 3323,Applied Lessons,2,837
+MUAP 4411,Applied Lessons,1,837
+MUAP 4412,Applied Lessons,1,837
+MUAP 4413,Applied Lessons,1,837
+MUAP 4421,Applied Lessons,2,837
+MUAP 4422,Applied Lessons,2,837
+MUAP 4423,Applied Lessons,2,837
+MUAP 4521,Applied Lessons,2,837
+MUAP 4522,Applied Lessons,2,837
+MUAP 4523,Applied Lessons,2,837
+MUAP 4621,Applied Lessons,2,837
+MUAP 4622,Applied Lessons,2,837
+MUAP 4623,Applied Lessons,2,837
+MUED 2210,Music Education Colloquium,0|1,840
+MUED 3301,"General Methods, Materials and Curriculum",3,840
+MUED 3302,"Choral Methods, Materials, and Curriculum",3,840
+MUED 3303,"Instrumental Methods, Materials and Curriculum",3,840
+MUED 3305,Educational Literature and Technology,2,840
+MUED 3308,Music Education for Exceptional Students,3,840
+MUED 3314,Choral Literature,2,841
+MUED 3334,Foundations of Music Education,2,841
+MUED 3340,Music for Early and Middle Grades,2,841
+MUED 3351,String Techniques,1,841
+MUED 3352,String Techniques Class II,1,841
+MUED 3353,Guitar Techniques Class,1,841
+MUED 3355,Voice Techniques Class,1,842
+MUED 3357,Percussion Techniques Class,1,842
+MUED 3360,(Name of Instrument) Techniques,1,842
+MUED 3361,Brass Techniques,1,842
+MUED 3362,Brass Techniques Class II,1,842
+MUED 3363,Brass Techniques Class III,1,842
+MUED 3365,Woodwind Techniques Class I,1,842
+MUED 3366,Woodwind Techniques Class II,1,842
+MUED 3367,Woodwind Techniques Class III,1,843
+MUED 3370,Marching Band Techniques,1,843
+MUED 3371,Brass/Woodwind/Percussion Techniques,2,843
+MUED 3372,Strings/Guitar Techniques,1,843
+MUED 3396,Cooperative Study,1|2|3,843
+MUED 3398,Internship,1|2|3|4|5|6|7|8|9|10|11|12,843
+MUED 4000,Advanced Pedagogy and Arranging,2,844
+MUED 4400,Directed Study,1|2|3,844
+MUED 4470,Student Teaching/Seminar,12,844
+MUED 4490,Special Topics in Music Education,1|2|3,844
+MUED 4650,Yearlong Clinical Experience I,1,844
+MUED 4660,Yearlong Clinical Experience II,10,844
+MUSI 1020,Fundamentals of Music Theory,3,821
+MUSI 1107,Music in Society,3,821
+MUSI 1110,Introduction to World Music,2,822
+MUSI 1111,Aural Skills I,1,822
+MUSI 1112,Aural Skills II,1,822
+MUSI 1120,Music Theory I Intensive,3,822
+MUSI 1121,Music Theory I,3,822
+MUSI 1122,Music Theory II,3,822
+MUSI 1141,University Band,1,822
+MUSI 1142,Marching Band,1,823
+MUSI 1143,Jazz Ensemble,1,823
+MUSI 1144,University Philharmonic Orchestra,1,823
+MUSI 1145,Wind Symphony,1,823
+MUSI 1146,Chamber Singers,1,823
+MUSI 1147,Wind Ensemble,1,823
+MUSI 1148,Symphony Orchestra,1,824
+MUSI 1149,Chorale,1,824
+MUSI 1165,Class Piano I,1,824
+MUSI 1166,Class Piano II,1,824
+MUSI 2100,Technology in Music,1,824
+MUSI 2111,Aural Skills III,1,824
+MUSI 2112,Aural Skills IV,1,824
+MUSI 2221,Music Theory III,3,824
+MUSI 2222,Music Theory IV,3,825
+MUSI 3165,Class Piano III,1,825
+MUSI 3166,Class Piano IV,1,825
+MUSI 3167,Class Piano V,1,825
+MUSI 3200,Gospel Choir,0|1,825
+MUSI 3201,Men's Ensemble,0|1,825
+MUSI 3202,Women's Choir,0|1,825
+MUSI 3210,Classical Guitar Ensemble,0|1,825
+MUSI 3211,Jazz Guitar Ensemble,0|1,825
+MUSI 3212,Jazz Combo,0|1,826
+MUSI 3220,Percussion Ensemble,0|1,826
+MUSI 3221,String Ensemble,0|1,826
+MUSI 3222,Woodwind Ensemble,0|1,826
+MUSI 3223,Brass Ensemble,0|1,826
+MUSI 3224,Piano Ensemble,0|1,826
+MUSI 3225,Mixed Chamber,0|1,826
+MUSI 3302,Vocal Literature: Musical Theater,2,826
+MUSI 3311,History of Music I,3,826
+MUSI 3312,History of Music II,3,827
+MUSI 3314,History of Rock and Roll,3,827
+MUSI 3315,Vocal Literature,2,827
+MUSI 3316,Music and the Holocaust,3,827
+MUSI 3317,History of Opera,3,827
+MUSI 3318,Introduction to Symphonic Music,2,827
+MUSI 3319,History of Jazz,2,827
+MUSI 3320,Form and Analysis,2,827
+MUSI 3321,Advanced Ear Training,2,828
+MUSI 3322,Jazz Theory and Composition,2,828
+MUSI 3323,Jazz Arranging,2,828
+MUSI 3324,Instrumentation/Arranging,2,828
+MUSI 3326,Class Composition I,2,828
+MUSI 3327,Class Composition II,2,828
+MUSI 3331,Choral Conducting,2,828
+MUSI 3332,Instrumental Conducting,2,829
+MUSI 3333,Accompanying,1,829
+MUSI 3334,Italian and English Diction,1,829
+MUSI 3335,German and French Diction,1,829
+MUSI 3336,Diction for Singers,1,829
+MUSI 3341,University Band,0|1,829
+MUSI 3342,Marching Band,0|1,829
+MUSI 3343,Jazz Ensemble,0|1,829
+MUSI 3344,University Philharmonic Orchestra,0|1,830
+MUSI 3345,Wind Symphony,0|1,830
+MUSI 3346,Chamber Singers,0|1,830
+MUSI 3347,Wind Ensemble,0|1,830
+MUSI 3348,Symphony Orchestra,0|1,830
+MUSI 3349,Chorale,0|1,830
+MUSI 3350,Advanced Choral Conducting/Literature,2,830
+MUSI 3351,Advanced Instrumental Conducting/Literature,2,831
+MUSI 3352,Opera Theater,0|1,831
+MUSI 3353,Jazz Improvisation I,1,831
+MUSI 3354,Jazz Improvisation II,1,831
+MUSI 3355,Jazz Improvisation III,1,831
+MUSI 3360,Jazz Piano,1,831
+MUSI 3367,Vocal Skills I,1,831
+MUSI 3368,Vocal Skills II,1,832
+MUSI 3371,Composition I,2,832
+MUSI 3372,Composition II,2,832
+MUSI 3390,Music Entrepreneurship,3,832
+MUSI 3396,Cooperative Study,1|2|3,832
+MUSI 3398,Internship,1|2|3|4|5|6|7|8|9|10|11|12,832
+MUSI 3411,Survey of African-American Music,3,832
+MUSI 4007,Scoring for Media,3,833
+MUSI 4400,Directed Study,1|2|3,833
+MUSI 4410,Contemporary Music Literature,2,833
+MUSI 4412,Survey of American Music,3,833
+MUSI 4413,Piano Literature I,2,833
+MUSI 4414,Piano Literature II,2,833
+MUSI 4419,Introduction to Schenker,3,833
+MUSI 4420,Counterpoint,2,833
+MUSI 4421,Contemporary Analytical and Compositional Techniques,3,834
+MUSI 4422,Theory Seminar,3,834
+MUSI 4423,Current Directions in Musicology,3,834
+MUSI 4430,Piano Pedagogy I,2,834
+MUSI 4431,Piano Pedagogy II,2,834
+MUSI 4433,Voice Pedagogy,2,834
+MUSI 4434,Vocal Pedagogy for Ensemble Singing,1,834
+MUSI 4435,(Name of Instrument) Pedagogy and Literature,3,835
+MUSI 4436,Jazz Pedagogy,3,835
+MUSI 4471,Composition III,2,835
+MUSI 4472,Composition IV,2,835
+MUSI 4473,Composition V,2,835
+MUSI 4480,Research for Senior Recital,1,835
+MUSI 4490,Special Topics in Music,1|2|3,835
+MUSI 4495,Senior Seminar in Music,1,835
+NS 1321,Introduction to Naval Science,3,819
+NS 1323,Naval Maritime History,3,819
+NS 2321,Naval Leadership and Management,3,820
+NS 2323,Naviagtion,3,820
+NS 3323,Evolution of Warfare,3,820
+NS 3325,Naval Weapon Systems,3,820
+NS 3326,Naval Systems Engineering,3,820
+NS 4320,Naval Operations,3,821
+NS 4332,Naval Leadership and Ethics,3,821
+NS 4333,Amphibious Warfare,3,821
+NURS 3209,Theoretical Basis for Holistic Nursing & Health,6,845
+NURS 3302,Professionalism and Ethics in Nursing,3,845
+NURS 3303,Clinical Pharmacology for Nurses,3,845
+NURS 3309,Health Assessment,3,845
+NURS 3313,Adult Health Nursing,6,845
+NURS 3314,Mental Health Nursing,3,846
+NURS 3318,Parent-Child Nursing,6,846
+NURS 3330,Health Systems & Health Policy,3,846
+NURS 3396,Cooperative Study,1|2|3,846
+NURS 3398,Internship in Health Care,1|2|3,846
+NURS 4000,Service Learning in Nursing,1|2|3,846
+NURS 4400,Directed Study in Nursing,1|2|3,847
+NURS 4402,Nursing Research for Evidence-based Practice,3,847
+NURS 4412,Community Health Nursing,5,847
+NURS 4414,Complex Health Nursing,3,847
+NURS 4416,Leadership in Nursing,3,847
+NURS 4417,Advanced Clinical Practicum,4,847
+NURS 4421,Acute Patient Deterioration,3,848
+NURS 4422,Women and Health,3,848
+NURS 4423,International Health Policy,3,848
+NURS 4424,Advances in Cardiovascular Nursing,3,848
+NURS 4425,Nursing as Caring,3,848
+NURS 4426,Nursing Practicum in Oaxaca,3,848
+NURS 4427,Laying the Foundations for Technological Competence,3,849
+NURS 4428,Survivorship: The Cancer Model,3,849
+NURS 4429,Disaster/Emergency Preparedness,3,849
+NURS 4430,Gerontological Nursing,3,849
+NURS 4431,Psychoneuroimmunology: Mind Body Pathways,3,849
+NURS 4432,Nursing in Faith Communities,3,849
+NURS 4433,"Issues of Nursing Practice in a Multicultural Setting: Abu Dhabi, United Arab Emirates",3,850
+NURS 4440,Palliative and End of Life Care,3,850
+NURS 4490,Special Topics in Nursing,1|2|3,850
+ORGC 2030,Careers in Organizational Communication,3,552
+ORGC 2205,Introduction to Organizational Communication,3,552
+ORGC 3325,Intercultural Communication,3,553
+ORGC 3345,Team Communication,3,553
+ORGC 3376,Interpersonal Communication,3,553
+ORGC 3459,Communication and Conflict,3,553
+ORGC 4344,Organizational Training and Development,3,553
+ORGC 4440,Leadership Communication,3,553
+ORGC 4455,Organizational Communication Audit (Capstone),3,554
+PAX 1102,Understanding Peace and Conflict,3,850
+PAX 3100,Peace and Religion,3,850
+PAX 3220,Peace and Film,3,850
+PAX 3300,Peace and the Environment,3,851
+PAX 3600,Theories of Non-violence,3,851
+PAX 3780,Trends in Peace Studies,3,851
+PAX 4000,Peacebuilding Methods,3,851
+PAX 4400,Directed Study in Peace Studies,3,851
+PAX 4490,Special Topics in Peace Studies,3,851
+PAX 4499,Seminar in Peace Studies,3,851
+PHE 2100,Introduction to Public Health Education,3,709
+PHE 2400,Behavior Theory and Applications,3,709
+PHE 2900,Peer Health Education,3,709
+PHE 3330,Health Systems & Health Policy,3,709
+PHE 3400,Disease Prevention and Management,3,710
+PHE 3850,Fundamentals of Program Planning,3,710
+PHE 4200,Introduction to Community and Worksite Health,3,710
+PHE 4300,Environmental Health Issues,3,710
+PHE 4350,Methods of Public Health Education Research,3,710
+PHE 4490,Special Topics in Public Health Education,3,710
+PHE 4500,Epidemiology,3,710
+PHE 4600,Program Implementation and Evaluation,3,711
+PHE 4650,Health Coaching and Patient Education,3,711
+PHE 4700,Advanced Internship,1|2|3|4|5|6,711
+PHE 4750,Public Health Education Seminar and Internship,12,711
+PHED 3372,Physics Education Research Methods,3,861
+PHED 3421,Classroom Interactions,2,861
+PHED 4422,Project-based Instruction,3,861
+PHED 4423,Pedagogical Content Knowledge for Physics,2,861
+PHIL 2100,Values and Society,3,852
+PHIL 2110,Religions of the World,3,852
+PHIL 2200,Ways of Knowing,3,852
+PHIL 2500,Logic,3,852
+PHIL 2700,Methods and Themes in Comparative Philosophy,3,852
+PHIL 3000,Ancient and Medieval Philosophy,3,852
+PHIL 3010,Modern Western Philosophy,3,853
+PHIL 3020,American Philosophy,3,853
+PHIL 3030,Existentialism,3,853
+PHIL 3100,Ethics,3,853
+PHIL 3110,Social and Political Philosophy,3,853
+PHIL 3120,Philosophies of Peace,3,853
+PHIL 3130,Feminist Philosophy,3,853
+PHIL 3200,Asian Philosophy,3,854
+PHIL 3210,Latin American and Caribbean Philosophy,3,854
+PHIL 4000,Nineteenth Century Western Philosophy,3,854
+PHIL 4010,Contemporary Western Philosophy,3,854
+PHIL 4030,Phenomenology,3,854
+PHIL 4200,Indian Philosophy,3,854
+PHIL 4210,Chinese Philosophy,3,854
+PHIL 4220,Japanese Philosophy,3,855
+PHIL 4400,Directed Study,1|2|3,855
+PHIL 4450,Major Figures in Philosophy,3,855
+PHIL 4460,Major Themes in Philosophy,3,855
+PHIL 4490,Special Topics in Philosophy,1|2|3,855
+PHIL 4499,Senior Seminar,3,855
+PHYS 1111,Introductory Physics I,3,855
+PHYS 1111L,Introductory Physics Laboratory I,1,856
+PHYS 1112,Introductory Physics II,3,856
+PHYS 1112L,Introductory Physics Laboratory II,1,856
+PHYS 1211K,Principles of Physics I,4,856
+PHYS 2211,Principles of Physics I,3,856
+PHYS 2211L,Principles of Physics Laboratory I,1,857
+PHYS 2212,Principles of Physics II,3,857
+PHYS 2212L,Principles of Physics Laboratory II,1,857
+PHYS 2213,Principles of Physics III,2,857
+PHYS 3110,Directed Methods,1|2|3|4,857
+PHYS 3210,Intermediate Mechanics,4,858
+PHYS 3220,Electromagnetism 1,3,858
+PHYS 3230,Optics,3,858
+PHYS 3260,Mathematical Physics,3,858
+PHYS 3340,Electronics,3,858
+PHYS 3410K,Electronics Laboratory,2,858
+PHYS 3500K,Introduction to Computational Physics,3,859
+PHYS 3710,Modern Physics,4,859
+PHYS 3720L,Modern Physics Laboratory,1,859
+PHYS 3730,Relativity,3,859
+PHYS 4200,Mechanics II,2,859
+PHYS 4210,Quantum Physics,4,859
+PHYS 4220,Electromagnetism II,3,860
+PHYS 4230,Thermal Physics,4,860
+PHYS 4240,Solid State Physics,3,860
+PHYS 4250,Quantum Theory of Two-State Systems,2,860
+PHYS 4400,Directed Study,1|2|3|4,860
+PHYS 4410K,Advanced Physics Laboratory,2,860
+PHYS 4430,Capstone Physics Project,1,860
+PHYS 4490,Special Topics in Physics,1|2|3|4,861
+POLS 1101,American Government,3,862
+POLS 2212,State and Local Government,3,862
+POLS 2220,Careers in Political Science,3,862
+POLS 2230,Careers in International Affairs,3,862
+POLS 2238,Introduction to International Political Economy,3,862
+POLS 2240,Introduction to Comparative Politics,3,862
+POLS 2250,Introduction to International Relations,3,862
+POLS 2260,Current Political Issues,3,863
+POLS 2270,Political Ideologies,3,863
+POLS 2280,Research Methods,3,863
+POLS 2401,Global Issues,3,863
+POLS 3300,U.S. Constitution and Courts,3,863
+POLS 3310,Foundations of Public Policy,3,863
+POLS 3313,Public Policy Analysis,3,864
+POLS 3315,American Constitutional Law: Federalism,3,864
+POLS 3320,Legal Research,3,864
+POLS 3328,African American Politics,3,864
+POLS 3340,Legal Analysis,3,864
+POLS 3343,Principles of Public Administration,3,864
+POLS 3350,American Foreign Policy,3,865
+POLS 3356,U.S. Environmental Policy & Politics,3,865
+POLS 3360,The United States Congress,3,865
+POLS 3370,The United States Presidency,3,865
+POLS 3375,Political Psychology,3,865
+POLS 3380,Mass Media and Politics,3,865
+POLS 3385,Campaigns and Elections,3,866
+POLS 3388,Lobbying and Interest Groups,3,866
+POLS 3390,Political Research On-Line,3,866
+POLS 3394,Public Polling and Survey Techniques,3,866
+POLS 3396,Cooperative Study,1|2|3,866
+POLS 3398,Internship,1|2|3|4|5|6|7|8|9|10|11|12,866
+POLS 4000,Practicum in Political Science and International Affairs,1|2|3|4|5|6|7|8|9,867
+POLS 4100,Directed Applied Research,1|2|3,867
+POLS 4200,Homeland Security Administration,3,867
+POLS 4201,International Relations in the Americas,3,867
+POLS 4202,Politics of the U.S. Intelligence Community,3,867
+POLS 4280,Advanced Research Methods and Data Analysis,3,867
+POLS 4400,Directed Study,1|2|3,868
+POLS 4402,Political Parties,3,868
+POLS 4405,Comparative Legal Systems,3,868
+POLS 4410,American Legal System,3,868
+POLS 4411,Criminal Law,3,868
+POLS 4412,Urban Affairs and Problems,3,868
+POLS 4415,Civil Liberties,3,868
+POLS 4416,Law and Gender,3,869
+POLS 4420,Judicial Process,3,869
+POLS 4423,Great Political Thinkers,3,869
+POLS 4427,American Political Thought,3,869
+POLS 4428,"Race, Gender, and the Politics of Difference",3,869
+POLS 4429,Legal Theory & Philosophy,3,869
+POLS 4430,International Law and Organization,3,870
+POLS 4431,Politics of International Terrorism,3,870
+POLS 4433,European Union Politics,3,870
+POLS 4435,Comparative Foreign Policy,3,870
+POLS 4436,Politics of Developing Areas,3,870
+POLS 4437,Global Security,3,870
+POLS 4438,International Political Economy,3,871
+POLS 4439,Political Economy of Russia and Central Asia in Transition,3,871
+POLS 4440,Comparative Democratization,3,871
+POLS 4444,Administrative Practices and Organization,3,871
+POLS 4446,Governmental Budgeting,3,871
+POLS 4448,Russian Politics and Culture,3,871
+POLS 4449,Russian Foreign Policy,3,872
+POLS 4450,Canada & North America,3,872
+POLS 4451,Politics and Government in Post-Communist Europe,3,872
+POLS 4452,Politics of East Asia,3,872
+POLS 4453,Latin America: Democracy and Development,3,872
+POLS 4454,Politics of the Middle East,3,873
+POLS 4455,International Relations of Africa,3,873
+POLS 4456,International Environmental Policy,3,873
+POLS 4457,South Asian Politics: A Comparative Perspective,3,873
+POLS 4460,Politics of NATO,3,873
+POLS 4465,Mock Trial,1,874
+POLS 4466,Trial Procedure and Evidence,3,874
+POLS 4470,Alternative Dispute Resolution,3,874
+POLS 4480,Practicum in Alternative Dispute Resolution,3,874
+POLS 4490,Special Topics in Political Science,3,874
+POLS 4499,Senior Seminar,3,874
+PORT 1001,Introduction to Portuguese Language and Lusophone Cultures I,3,875
+PORT 1002,Introduction to Portuguese Language and Lusophone Cultures II,3,875
+PORT 2001,Intermediate Portuguese Language and Lusophone Cultures I,3,875
+PORT 2002,Intermediate Portuguese Language and Lusophone Cultures II,3,875
+PORT 3200,Advanced Reading and Writing in Portuguese,3,875
+PORT 3302,Conversation in Portuguese,3,875
+PORT 3304,Introduction to Lusophone Literatures and Cultures,3,876
+PR 3335,Public Relations Principles,3,554
+PR 3355,Public Relations Cases,3,554
+PR 3375,Public Relations Writing,3,554
+PR 3380,PR Strategies and Tactics,3,554
+PR 3385,International Public Relations,3,554
+PR 3429,Persuasion Methods and Strategies,3,555
+PR 4210,Social Media for Strategic Communication,3,555
+PR 4405,Digital Publication Design,3,555
+PR 4415,Topics in Public Relations,3,555
+PR 4460,Crisis Communication,3,555
+PR 4465,Public Relations Campaigns (Capstone),3,555
+PR 4495,Public Relations Study Tour,3,556
+PR 4605,Magazine Media,3,556
+PR 4670,Crisis Leadership Communication,3,556
+PSYC 1101,Introduction to General Psychology,3,876
+PSYC 2000,The Science of Psychology,3,876
+PSYC 2210,Careers in Psychology,3,876
+PSYC 2258,Psychology of Adjustment,3,876
+PSYC 2300,Research Methods and Statistics,4,876
+PSYC 3010,Educational Psychology,3,877
+PSYC 3040,Motivation and Emotion,3,877
+PSYC 3205,Psychology of Child Development,3,877
+PSYC 3270,Engineering Psychology,3,877
+PSYC 3273,Forensic Psychology,3,877
+PSYC 3301,Experimental Design and Analysis,4,877
+PSYC 3305,Life-Span Developmental Psychology,3,878
+PSYC 3310,Psychopharmacology,3,878
+PSYC 3315,Psychology of Infant Development,3,878
+PSYC 3320,Leadership and Group Dynamics,3,878
+PSYC 3325,Social Psychology,3,878
+PSYC 3335,Theories of Personality,3,879
+PSYC 3340,The Psychology of Family Interaction: A Developmental Perspective,3,879
+PSYC 3355,Cross-Cultural Psychology,3,879
+PSYC 3365,Human Sexuality,3,879
+PSYC 3370,Industrial-Organizational Psychology,3,879
+PSYC 3375,Psychology of Career Development,3,879
+PSYC 3380,Principles of Psychological Testing,3,880
+PSYC 3385,Ethnic Minority Psychology,3,880
+PSYC 3395,Psychology of Prejudice and Privilege,3,880
+PSYC 3398,Internship in Psychology,1|2|3|4|5|6,880
+PSYC 3401,Psychology of Diversity,3,880
+PSYC 3410,Health Psychology,3,881
+PSYC 3425,Psychology of Gender,3,881
+PSYC 3505,The Psychology of the Emerging Adult: Late Adolescence through Early Adulthood,3,881
+PSYC 3510,Psychoneuroimmunology: Mind Body Pathways,3,881
+PSYC 3775,The Psychology of Religion: An Empirical Approach,3,881
+PSYC 4000,International Psychology,3,882
+PSYC 4130,Psychology of Aging,3,882
+PSYC 4345,Learning and Behavior,4,882
+PSYC 4400,Directed Study in Psychology,1|2|3,882
+PSYC 4410,Physiological Psychology,4,882
+PSYC 4415,Perception,4,882
+PSYC 4420,Ethics and Professional Issues in Applied Psychology,3,883
+PSYC 4430,Abnormal Psychology,3,883
+PSYC 4440,Clinical and Counseling Psychology: Science and Practice,3,883
+PSYC 4445,History and Systems of Psychology,3,883
+PSYC 4455,Cognitive Psychology,4,883
+PSYC 4460,Child Psychopathology,3,883
+PSYC 4475,Psychology of Workplace Motivation and Leadership,3,884
+PSYC 4480,Field Practicum in Psychology,3,884
+PSYC 4485,Research Practicum in Psychology,3,884
+PSYC 4490,Special Topics in Psychology,1|2|3,884
+PSYC 4498,Capstone Internship in Psychology,3|4|5|6,884
+PSYC 4499,Senior Seminar in Psychology,3,885
+RE 3400,Principles of Real Estate,3,885
+RE 4500,Real Estate Finance,3,885
+REET 1000,Energy Fundamentals,3,886
+REET 2020,Energy Conversion,4,887
+REET 3030,Energy Storage Systems,3,887
+REET 3550,Introduction to Alternate Energy,4,887
+REET 4040,Senior Design Proposal,1,887
+REET 4050,Senior Design Project,2,887
+REET 4100,Solar Photovoltaics,3,887
+REET 4110,Solar Thermal Systems,3,888
+REET 4200,Wind Power Generation,3,888
+REET 4210,Oceanic and Hydropower Generation,3,888
+REET 4500,Environmental Aspects of Power Generation,3,888
+REET 4510,Sustainable Transportation Systems,3,889
+RELS 1102,Introduction to Religion,3,885
+RELS 3200,Religion and Gender,3,885
+RELS 3300,Ethical Issues in Religion,3,886
+RELS 3500,Religion and Popular Culture,3,886
+RELS 3780,Trends in Religious Studies,3,886
+RELS 4400,Directed Study,1|2|3,886
+RELS 4490,Special Topics in Religious Studies,3,886
+RUSS 1001,Introduction to Russian Language and Culture I,3,889
+RUSS 1002,Introduction to Russian Language and Culture II,3,889
+RUSS 2001,Intermediate Russian Language and Culture I,3,889
+RUSS 2002,Intermediate Russian Language and Culture II,3,889
+RUSS 2290,Special Topics in Russian,1|2|3,889
+SA 2290,Lower-division Study Abroad,0|1|2|3|4|5|6|7|8|9,911
+SA 4400,Study Abroad Directed Study,1|2|3,912
+SA 4490,Upper-division Study Abroad,0|1|2|3|4|5|6|7|8|9|10|11|12,912
+SCED 2421,Classroom Interactions,3,891
+SCED 3010,Perspectives in Teaching Science,3,891
+SCED 4000,Service Learning in Science Education,1|2|3,891
+SCED 4414,Methods of Teaching Secondary Science I,2,891
+SCED 4416,Methods of Teaching Secondary Science II,3,891
+SCED 4498,Internship in Teaching Science (6-12),12,892
+SCED 4650,Yearlong Clinical Experience I,3,892
+SCED 4660,Yearlong Clinical Experience II,9,892
+SCI 1101,"Science, Society, and the Environment I",4,889
+SCI 1102,"Science, Society and the Environment II",3,890
+SCI 3360,Earth Science,4,890
+SCI 3365,Earth Watch: Examining Global Environmental Issues,3,890
+SCI 4700L,Applied Environmental Studies,3,890
+SED 2220,Internship,3,893
+SED 3398,Internship,1|2|3|4|5|6|7|8|9|10|11|12,893
+SED 4400,Directed Study,1|2|3,893
+SED 4490,Special Topics in Education,1|2|3,893
+SM 2100,Introduction to Sport Management,3,905
+SM 2200,History and Contemporary Aspects of Sport,3,905
+SM 2300,Legal Aspects of Sports,3,905
+SM 2400,Sports Information and Media,3,905
+SM 3100,Sports Sociology and Psychology,3,906
+SM 3200,Leadership and Management of Sport Organizations,3,906
+SM 3300,Sport Event Management,3,906
+SM 3400,Sport Facility Design and Management,3,906
+SM 3500,Sponsorship and Fundraising in Sport,3,906
+SM 3600,Sports Broadcasting,3,906
+SM 3700,International Sport Governance,3,907
+SM 3900,Foundations of Recreation and Leisure,3,907
+SM 4200,Recreation Programming,3,907
+SM 4300,Commercial Recreation and Tourism,3,907
+SM 4600,Research Methods in Sport Management,3,908
+SM 4650,Sports Analytics,3,908
+SM 4700,Sports Economics,3,908
+SM 4800,Sports Finance,3,908
+SM 4900,Senior Seminar in Sport Management,3,908
+SM 4950,Senior Internship in Sport Management,12,908
+SOCI 1101,Introduction to Sociology,3,893
+SOCI 2000,Introduction to Gender Studies,3,893
+SOCI 2210,Professional Development for Sociology Students,3,893
+SOCI 2251,Social Problems,3,894
+SOCI 3300,Foundations of Social Theory,3,894
+SOCI 3303,Statistics for Sociology,3,894
+SOCI 3304,Social Organization,3,894
+SOCI 3305,Research Methods in Sociology,3,894
+SOCI 3310,Introduction to Gerontology,3,894
+SOCI 3314,Race and Ethnicity,3,894
+SOCI 3315,Comparative and Transnational Sociology,3,895
+SOCI 3320,Exploring the Aging Network,3,895
+SOCI 3324,Sociology of Gender,3,895
+SOCI 3333,Technology and Society,3,895
+SOCI 3334,Religion and Society,3,895
+SOCI 3344,Biotechnology and Social Change,3,895
+SOCI 3350,"Intersections of Race, Class, and Gender",3,896
+SOCI 3354,Social Class and Mobility,3,896
+SOCI 3360,Sociology of Violence,3,896
+SOCI 3364,Sociology of the Family,3,896
+SOCI 3374,Sociology of Occupations,3,896
+SOCI 3380,"Society, Community, & Health",3,896
+SOCI 3396,Cooperative Study,1|2|3,896
+SOCI 3398,Internship,1|2|3|4|5|6|7|8|9|10|11|12,897
+SOCI 4200,"Drugs, Alcohol and Society",3,897
+SOCI 4400,Directed Study in Sociology,1|2|3,897
+SOCI 4410,Advanced Qualitative Research Methods in Sociology,3,897
+SOCI 4420,Advanced Quantitative Research Methods in Sociology,3,897
+SOCI 4432,Criminology,3,897
+SOCI 4434,Emerging Social Issues in Africa,3,898
+SOCI 4435,Sociology of South Asia,3,898
+SOCI 4442,Deviance and Social Control,3,898
+SOCI 4443,Medical Sociology,3,898
+SOCI 4444,Social Change and Modernization,3,898
+SOCI 4445,Sociology of Mental Illness,3,898
+SOCI 4464,Population,3,899
+SOCI 4490,Special Topics in Sociology,1|2|3,899
+SOCI 4499,Senior Seminar in Sociology,3,899
+SPAN 1001,Introduction To Spanish Language and Culture I,3,902
+SPAN 1002,Introduction to Spanish Language and Culture II,3,902
+SPAN 2001,Intermediate Spanish Language and Culture I,3,902
+SPAN 2002,Intermediate Spanish Language and Culture II,3,902
+SPAN 2003,Accelerated Intermediate Spanish Language and Culture,6,903
+SPAN 2032,Spanish for Health Professionals,3,903
+SPAN 2034,Spanish for Criminal Justice,3,903
+SPAN 2290,Special Topics,3,903
+SPAN 3200,Critical Reading and Applied Writing,3,903
+SPAN 3302,Practical Conversation,3,903
+SPAN 3303,Grammar and Composition,3,903
+SPAN 3304,Literature and Culture I,3,903
+SPAN 3305,Literature and Culture II,3,904
+SPAN 3390,Upper-division Study Abroad in Spanish,3,904
+SPAN 3398,Internship,1|2|3|4|5|6|7|8|9,904
+SPAN 4400,Directed Study,1|2|3,904
+SPAN 4402,Contemporary Culture,3,904
+SPAN 4404,Commercial Spanish,3,904
+SPAN 4434,"Topics in Language, Literature, and Culture",3,904
+SPAN 4456,Advanced Grammar and Linguistics,3,905
+SPAN 4490,Special Topics in Spanish,3,905
+SPAN 4499,Senior Seminar,3,905
+STAT 1107,Introduction to Statistics,3,909
+STAT 3010,Computer Applications of Statistics,3,909
+STAT 3120,Statistical Methods I,3,909
+STAT 3125,Biostatistics,3,909
+STAT 3130,Statistical Methods II,3,909
+STAT 3396,Cooperative Study,1|2|3,910
+STAT 3398,Internship,1|2|3|4|5|6|7|8|9,910
+STAT 4025,Clinical Trial Design,3,910
+STAT 4030,Programming in R,3,910
+STAT 4120,Applied Experimental Design,3,910
+STAT 4125,Design and Analysis of Human Studies,3,910
+STAT 4210,Applied Regression Analysis,3,911
+STAT 4310,Statistical Data Mining,3,911
+STAT 4330,Applied Binary Classification,3,911
+STAT 4400,Directed Study,3,911
+STAT 4490,Special Topics in Statistics,3,911
+STS 1101,"Science, Technology, and Society",3,767
+STS 4000,International Issues in Science and Technology,3,767
+STS 4400,Topical Studies in Science and Technology,3,767
+SURV 2110,Introduction to Mapping,4,912
+SURV 2200,Construction Measurements,4,912
+SURV 2221,Surveying I,3,912
+SURV 2221L,Surveying I Lab,1,912
+SURV 3222,Surveying II,4,912
+SURV 3320,Photogrammetry and Remote Sensing,3,913
+SURV 3330,Construction Surveying,4,913
+SURV 3421,Geographic Information Systems I,3,913
+SURV 3441,Vector & Raster Analysis,3,913
+SURV 3451,Terrain Analysis,3,913
+SURV 3500,Applied Hydrology and Hydraulics,4,913
+SURV 4110,Geospatial Sciences Practice,3,913
+SURV 4410,Surveying Computations and Adjustments,4,914
+SURV 4415,Geodetic Surveying Methods,4,914
+SURV 4420,Remote Sensing,4,914
+SURV 4422,Geographic Information Systems II,4,914
+SURV 4423,Advanced Field Operations,4,914
+SURV 4465,Legal Aspects of Land Surveying,4,914
+SURV 4470,Land Development Design,3,914
+SURV 4475,Land Surveying Practice,2,914
+SURV 4490,Special Topics in Surveying,1|2|3|4,914
+SWE 3313,Introduction to Software Engineering,3,899
+SWE 3623,Software Systems Requirements,3,899
+SWE 3633,Software Architecture and Design,3,899
+SWE 3643,Software Testing & Quality Assurance,3,900
+SWE 3683,Embedded Systems Analysis and Design,3,900
+SWE 3843,Embedded Systems Construction and Testing,3,900
+SWE 4324,User-Centered Design,4,900
+SWE 4490,Special Topics,3,900
+SWE 4633,Component-Based Software Development,3,901
+SWE 4663,Software Project Management,3,901
+SWE 4713,SWE Application Domain,3,901
+SWE 4724,Software Engineering Project,4,901
+SWE 4743,Object-Oriented Development,3,901
+SWE 4783,User Interaction Engineering,3,902
+SWE 4803,Independent Study,3,902
+SYE 2100,Systems Analysis and Design,3,919
+SYE 2290,Special Topics in Systems Engineering,1|2|3|4,919
+SYE 3320,Engineering Economics and Decision Analysis,3,919
+SYE 3700,Manufacturing and Production Systems,3,919
+SYE 3710,Logistics and Supply Chain Systems,3,920
+TCID 2002,Productivity and Tools,3,920
+TCID 2170,Introduction to Digital Media and Culture,3,920
+TCID 3400,Front-End Development I,3,920
+TCID 3800,Front-End Development II,3,920
+TCID 4500,Front-End Development III,3,920
+TCOM 2010,Technical Writing,3,921
+TCOM 2030,Research in Technical Communication,3,921
+TCOM 2050,Issues in Digital Accessibility,3,921
+TCOM 3011,Advanced Technical Writing,3,921
+TCOM 3020,Designing Effective Proposals,3,921
+TCOM 3030,Instructional Design,3,922
+TCOM 3046,Information Architecture,3,922
+TCOM 3070,User Assistance,3,922
+TCOM 3130,"Technical Communication: Theory, Ethics, and Practice",3,922
+TCOM 3145,Designing Social Media Infrastructure,3,922
+TCOM 3245,SEO and Analytics for Technical Communiactors,3,922
+TCOM 3398,Internship,3,923
+TCOM 3431,Information Design I,3,923
+TCOM 4000,Technical Editing,3,923
+TCOM 4045,Multi-Media for Technical Communicators,3,923
+TCOM 4050,Instructional Video for Technical Communicators,3,923
+TCOM 4120,Usability Testing,3,924
+TCOM 4400,Directed Study,3,924
+TCOM 4431,Information Design II,3,924
+TCOM 4490,Special Topics in Technical Communication,3,924
+TCOM 4800,Project Portfolio,3,924
+TPS 1107,Theatre in Society,3,924
+TPS 1500,Introduction to Theatre Studies,3,925
+TPS 1600,Introduction to Performance Studies,3,925
+TPS 1713,Stagecraft,2,925
+TPS 2202,Introduction to Acting,3,925
+TPS 2203,Acting I: Principles of Acting,3,925
+TPS 2290,Special Topics,1|2|3|4|5|6|7|8|9|10|11|12,925
+TPS 2713,Theatre Production,2,925
+TPS 3000,Performing Literature,3,925
+TPS 3050,Applied Performance and Production,1,925
+TPS 3093,Performing Folktales and Fairy Tales,3,926
+TPS 3094,Performing Classical Myth,3,926
+TPS 3095,Performing Irish Myth,3,926
+TPS 3193,Performing World Myth,3,926
+TPS 3194,Performing Personal Narrative,3,926
+TPS 3200,The Actor's Voice,3,926
+TPS 3213,Acting for the Camera,3,926
+TPS 3223,Acting II: Intermediate Acting,3,926
+TPS 3243,Acting III: Acting Styles,3,927
+TPS 3398,Internship,1|2|3|4|5|6|7|8|9,927
+TPS 3400,Performance Composition,3,927
+TPS 3403,Play Analysis for Production,3,927
+TPS 3493,Performance Art,3,927
+TPS 3500,Dramaturgy,3,927
+TPS 3600,Performing Culture,3,928
+TPS 3700,Music Theory for Musical Theatre,2,928
+TPS 3703,Musical Theatre History and Literature,3,928
+TPS 3713,Acting in Musical Theatre,2,928
+TPS 3813,Visual Imagination,3,928
+TPS 3815,Makeup Design and Application for the Performer,3,928
+TPS 3820,Scene Painting,3,928
+TPS 3823,Design Skills,3,929
+TPS 3853,Period Styles,3,929
+TPS 4010,Storytelling Practicum,2,929
+TPS 4015,Musical Theatre Techniques,1,929
+TPS 4020,Musical Theatre Ensemble,1,929
+TPS 4030,Actor's Studio,3,929
+TPS 4040,Stage Combat,3,929
+TPS 4050,Advanced Applied Performance and Production,2,929
+TPS 4243,Audition Practicum,3,930
+TPS 4313,Principles of Directing,3,930
+TPS 4323,Directing Styles,3,930
+TPS 4333,Adapting and Staging Literary Texts,3,930
+TPS 4400,Directed Study,1|2|3,930
+TPS 4490,Special Topics,1|2|3,930
+TPS 4513,History and Theory I: Ancient through Renaissance Theatre and Performance,3,930
+TPS 4523,History and Theory II: Neoclassical through Romantic Theatre and Performance,3,931
+TPS 4533,History and Theory III: Victorian through Contemporary Theatre and Performance,3,931
+TPS 4543,American Performance Traditions,3,931
+TPS 4813,Scene Design,3,931
+TPS 4823,Lighting Design for the Stage,3,931
+TPS 4833,Costume Design,3,931
+TPS 4999,Senior Seminar: The Scholar Artist,3,931
+WBIT 1100,Introduction to Information Technology,3,757
+WBIT 1310,Programming and Problem Solving,3,757
+WBIT 2000,The Enterprise and IT,3,757
+WBIT 2300,Discrete Mathematics for IT,3,757
+WBIT 2311,Programming and Problem Solving II,3,757
+WBIT 3010,Technical Communication,3,758
+WBIT 3110,Systems Analysis and Design,3,758
+WBIT 3111,Information Technology Project Management,3,758
+WBIT 3200,"Database Design, Development and Deployment",3,758
+WBIT 3400,Introduction to Multimedia,3,758
+WBIT 3410,Web Applications Development,3,758
+WBIT 3500,Architecture and Operating Systems,3,759
+WBIT 3510,Data Communications and Networking,3,759
+WBIT 3600,Introduction to E-Commerce,3,759
+WBIT 4020,Professional Practices and Ethics,3,759
+WBIT 4030,Senior Project,3,759
+WBIT 4112,"Systems Acquisition, Integration and Implementation",3,759
+WBIT 4120,Human-Computer Interaction,3,759
+WBIT 4520,Information Security,3,760
+WBIT 4601,Customer Relationship Management,3,760
+WBIT 4602,IT Strategy Seminar,3,760
+WBIT 4610,IT Policy and Law,3,760
+WELL 1000,Foundations for Healthy Living,3,711
+WRIT 3000,Introduction to Creative Writing Genres,3,931
+WRIT 3100,Poetry Writing,3,932
+WRIT 3109,Careers in Writing,3,932
+WRIT 3110,Playwriting,3,932
+WRIT 3111,Professional Editing,3,932
+WRIT 3120,Fiction Writing,3,932
+WRIT 3130,Literary Nonfiction,3,932
+WRIT 3140,Writing in the Workplace,3,933
+WRIT 3150,Topics in Digital Rhetoric,3,933
+WRIT 3160,Argumentative Writing,3,933
+WRIT 3170,Environmental Writing and Literature,3,933
+WRIT 4100,Advanced Poetry Writing,3,933
+WRIT 4110,Advanced Playwriting,3,934
+WRIT 4120,Advanced Fiction Writing,3,934
+WRIT 4125,Advanced Techniques in Fiction Writing,3,934
+WRIT 4130,Advanced Creative Nonfiction,3,934

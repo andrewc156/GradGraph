@@ -1,0 +1,25 @@
+{
+  "source": {
+    "source_id": "hours.2021-2022",
+    "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2021-2022-undergrad-catalog.pdf",
+    "edition": "2021-2022",
+    "locator": "Undergraduate course descriptions / PDF pp. 503–1130",
+    "retrieved_at": "2026-12-17T22:30:25.828737+00:00",
+    "content_hash": "b27e794665e079c1bd175341509a0e950dd89c1b01cad5717dbae0c186b89068",
+    "effective_from": "Fall 2021",
+    "effective_until": "Summer 2022",
+    "review_state": "partial",
+    "format": "PDF",
+    "finding": "Printed course titles and hours only. Omitted entries need confirmation. This does not establish eligibility or equivalence."
+  },
+  "first": 503,
+  "last": 1130,
+  "content_hash": "7edcf096d507965a63d632ed9ce6cd5837f4dcb799be7eea43cc9f6c3d7c2851",
+  "count": 2998,
+  "unresolved": [
+    "CHEM 3701",
+    "ENED 4000",
+    "ENGR 3398",
+    "FILM 2290"
+  ]
+}

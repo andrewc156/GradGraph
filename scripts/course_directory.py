@@ -1,0 +1,195 @@
+"""Extract and recheck course credit values against a KSU archive, offline."""
+
+import argparse
+import csv
+import hashlib
+import io
+import re
+from bisect import bisect_right
+from collections import defaultdict
+from itertools import accumulate
+from pathlib import Path
+from subprocess import SubprocessError
+
+from pydantic import ValidationError
+
+from packages.planner.catalog import YEARS, Edition, Source, catalog
+from packages.planner.directory import (
+    DIRECTORY,
+    CreditDirectory,
+    CreditEntry,
+    CreditManifest,
+    load_directory,
+)
+from scripts.catalogs import SOURCES, Facts
+from scripts.course_evidence import pages_of, read_pdf
+
+# Start a new segment at every heading, including a title repeated in a prerequisite.
+# Never let the next course's credit line complete the previous one.
+HEADING = re.compile(r"^(Phys|[A-Z]{2,6}) *([1-4]\d{3}[A-Z]?) *: *", re.MULTILINE)
+CREDITS = re.compile(
+    r"^(?:[0-9 \-().,a-z]{1,110}\b(?:Class|Laboratory) Hours?\s+)?"
+    r"(?:variable\s+)?\(?(\d{1,2}(?:\s*(?:-|to|, | or | and |/)\s*\d{1,2})*)\)?[.,]?"
+    r"(?:\s+variable)?(?:\s+(?:credit )?hours)?\s+Credit Hours?\.?\s*$",
+    re.IGNORECASE | re.MULTILINE,
+)
+BAD_TITLE = re.compile(
+    r"(?:credit|laboratory|class) hours?|prerequisite:|description:|[A-Z]{2,6} *\d{4}[A-Z]? *:",
+    re.IGNORECASE,
+)
+
+
+def extract(
+    text: str, source: Source, first: int, last: int
+) -> tuple[dict[str, CreditEntry], list[str]]:
+    pages = pages_of(text, source)
+    if not 1 <= first <= last <= len(pages):
+        raise ValueError("Check the page range for the course descriptions")
+    section = pages[first - 1 : last]
+    ends = list(accumulate(len(page) + 1 for page in section))
+    body = "\n".join(section)
+    headers = list(HEADING.finditer(body))
+    options = defaultdict(list)
+    for i, m in enumerate(headers):
+        code = m[1].upper() + " " + m[2]
+        choices = options[code]
+        stop = headers[i + 1].start() if i + 1 < len(headers) else len(body)
+        fragment = body[m.end() : min(stop, m.end() + 365)]
+        match = CREDITS.search(fragment)
+        if not match:
+            continue
+        title = " ".join(fragment[: match.start()].split())
+        if BAD_TITLE.search(title):
+            continue
+        values = match[1].lower()
+        if re.fullmatch(r"\d+ *(?:-|to) *\d+", values):
+            lo, hi = map(int, re.split(r" *(?:-|to) *", values))
+            hours = list(range(lo, hi + 1))
+        else:
+            hours = [int(n) for n in re.findall(r"\d+", values)]
+        try:
+            row = CreditEntry(title=title, hours=hours, page=first + bisect_right(ends, m.start()))
+        except ValidationError:
+            continue
+        choices.append(row)
+    result = {
+        code: rows[0] for code, rows in options.items() if rows and all(r == rows[0] for r in rows)
+    }
+    if not result:
+        raise ValueError("No clear course entries in the reviewed range")
+    return result, sorted(options.keys() - result.keys())
+
+
+def encode(entries: dict[str, CreditEntry]) -> bytes:
+    target = io.StringIO()
+    writer = csv.writer(target, lineterminator="\n")
+    writer.writerow(["course", "title", "hours", "page"])
+    for code, e in sorted(entries.items()):
+        writer.writerow([code, e.title, "|".join(map(str, e.hours)), e.page])
+    return target.getvalue().encode()
+
+
+def archive(year: str) -> Source | None:
+    details = Facts.model_validate_json((SOURCES / f"{year}.json").read_bytes()).course_details
+    return details.sources.get("courses." + year) if details else None
+
+
+def publication(degree: Edition) -> Source:
+    match = archive(degree.year)
+    if not match or match.format != "PDF" or match.review_state != "checked":
+        raise ValueError(f"No reviewed PDF for {degree.year}")
+    return match
+
+
+def verify(book: CreditDirectory, degree: Edition):
+    source = publication(degree)
+    actual = book.manifest.source
+    if (actual.content_hash, actual.retrieved_at, actual.url) != (
+        source.content_hash,
+        source.retrieved_at,
+        source.url,
+    ):
+        raise ValueError("Check the original edition and digest")
+    for code, course in degree.courses.items():
+        entry = book.entries.get(code)
+        if (
+            not entry
+            or entry.title != course.title
+            or entry.hours != sorted({course.credits, *course.variable})
+            or course.detail_url != actual.url + f"#page={entry.page}"
+        ):
+            raise ValueError(f"Recheck the printed course entry for {code} in {degree.year}")
+
+
+def generate(path: Path, degree: Edition, first: int, last: int) -> CreditDirectory:
+    source, text = read_pdf(path, degree.year, publication(degree))
+    entries, unresolved = extract(text, source, first, last)
+    source = source.model_copy(
+        update={
+            "source_id": "hours." + degree.year,
+            "locator": f"Undergraduate course descriptions / PDF pp. {first}–{last}",
+            "finding": "Printed course titles and hours only. Omitted entries need confirmation. This does not establish eligibility or equivalence.",
+        }
+    )
+    manifest = CreditManifest(
+        source=source,
+        first=first,
+        last=last,
+        content_hash=hashlib.sha256(encode(entries)).hexdigest(),
+        count=len(entries),
+        unresolved=unresolved,
+    )
+    book = CreditDirectory(manifest=manifest, entries=entries)
+    verify(book, degree)
+    return book
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--year", choices=YEARS)
+    parser.add_argument("--pdf", type=Path)
+    parser.add_argument("--pages", type=int, nargs=2, metavar=("FIRST", "LAST"))
+    parser.add_argument("--candidate", type=Path)
+    args = parser.parse_args()
+    if (
+        args.pdf
+        and not args.year
+        or args.candidate
+        and not (args.pages and args.pdf)
+        or args.pages
+        and not args.candidate
+    ):
+        parser.error(
+            "For a new supplement use --year --pdf --pages --candidate. For a PDF check use --year --pdf."
+        )
+    try:
+        for year in [args.year] if args.year else YEARS:
+            degree = catalog(year)
+            if args.candidate:
+                book = generate(args.pdf, degree, *args.pages)
+                base = args.candidate
+                base.mkdir(exist_ok=True, parents=True)
+                meta, csv_path = base / f"{year}.json", base / f"{year}.csv"
+                if meta.exists() or csv_path.exists():
+                    parser.error("Use a new candidate location")
+                with csv_path.open("xb") as data:
+                    data.write(encode(book.entries))
+                with meta.open("x") as out:
+                    out.write(book.manifest.model_dump_json(indent=2) + "\n")
+            else:
+                if not args.year and not archive(year):
+                    continue
+                book = load_directory(year, DIRECTORY)
+                verify(book, degree)
+                m = book.manifest
+                if args.pdf and generate(args.pdf, degree, m.first, m.last) != book:
+                    parser.error("Mismatch with the original PDF. Review a new candidate.")
+            print(
+                f"{year} · {book.manifest.count} entries · {len(book.manifest.unresolved)} headings to review"
+            )
+    except (OSError, ValueError, csv.Error, SubprocessError) as exc:
+        parser.error(str(exc))
+
+
+if __name__ == "__main__":
+    main()

@@ -40,6 +40,10 @@ An accepted non-letter grade needs evidence that the receiving minimum is met. U
 
 The editor limits new degree decisions to the catalog on record by default. Only choose all catalogs with evidence for that scope. In JSON, set `catalog_year` on a substitution, waiver, topic classification or progression decision. An omitted year has no edition restriction. The [scope tests](../tests/test_grade_scope.py) check the audit, comparison and GPA projection. A progression exception can lower a published B to C within its scope. It cannot grant registration clearance.
 
+## Courses outside the degree lists
+
+The [per-edition credit indexes](../data/sources/course_hours) contain code, title, allowed hours and one-based PDF page only. These are partial. The extractor limits itself to identifiable undergraduate headings with a credit line. It preserves distinct options such as 3, 6 or 9 and excludes unclear statements. Zero-credit entries cannot fill a requirement. A matching entry gives no registration permission, course equivalence or repeat authorization. See [the extraction checks](../tests/test_course_directory.py) and [offline replay instructions](import.md).
+
 ## Dated university policies
 
 - [Grading §§3.1–3.3, 3.7](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9271) · 2026-12-17. Keep posted grades, institutional repeat treatment and cumulative attempts distinct. Re-enrollment cannot clear an incomplete.
@@ -57,6 +61,8 @@ The editor limits new degree decisions to the catalog on record by default. Only
 Revision [3fbb6afde8b4bec8](../data/sources/editions/2016-2017.json). Options include General electives.
 
 Course descriptions checked for 0 of 114 named courses. [Dated entries and page numbers](../data/sources/editions/2016-2017.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
+
+No wider credit index for this year. Confirm unlisted credit with KSU.
 
 Unconfirmed course details include 114 codes. See the edition file for all course labels.
 
@@ -84,6 +90,8 @@ Revision [017c7d475f451ee4](../data/sources/editions/2017-2018.json). Options in
 
 Course descriptions checked for 114 of 114 named courses. [Dated entries and page numbers](../data/sources/editions/2017-2018.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
+The [wider credit index](../data/sources/course_hours/2017-2018.csv) covers 2,765 undergraduate entries including the named courses. [Archive and checksums](../data/sources/course_hours/2017-2018.json), [PDF pp. 405–870](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf#page=405). Headings without a clear credit entry include CHEM 3701, CS 3223, ENED 4000, FILM 2290, SM 3398, SM 4400, SM 4490, TPS 3320.
+
 - [Computer Science B.S. / program requirements through program total / PDF pp. 158–159](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf#page=158) · 2026-12-17 · checked. The program lists CS 1301, 1302, 3304, 3501 and 4305. The revised curriculum sheet uses newer codes. Ask CCSE to document any substitution and its scope before applying it.
 - [General education / Areas A–E / PDF pp. 93–96](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf#page=93) · 2026-12-17 · checked. 42 applied core hours. Science and math choices are restricted by the program and science-major instructions.
 - [CCSE curriculum sheet / general education and major](https://campus.kennesaw.edu/colleges-departments/ccse/advising/resources/docs/curriculum-sheets/bscs-2017.pdf) · 2026-12-17 · conflict. Later sheets name CSE lecture/lab replacements and higher programming grades. The published degree controls. Verify any substitutions individually.
@@ -108,6 +116,8 @@ Revision [4897a3e032d81794](../data/sources/editions/2018-2019.json). Options in
 
 Course descriptions checked for 119 of 119 named courses. [Dated entries and page numbers](../data/sources/editions/2018-2019.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
+The [wider credit index](../data/sources/course_hours/2018-2019.csv) covers 2,821 undergraduate entries including the named courses. [Archive and checksums](../data/sources/course_hours/2018-2019.json), [PDF pp. 451–934](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=451). Headings without a clear credit entry include CHEM 3701, CS 3223, ENED 4000, FILM 2290, SM 3398, SM 4400, SM 4490, TPS 3320.
+
 - [Computer Science B.S. / program requirements through program total / PDF pp. 172–174](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=172) · 2026-12-17 · checked. BSCS admission requires B or higher in CSE 1322 and its lab. The degree specifies MATH 1113 in A2, MATH 1190 in D1, and a matched science sequence in D2.
 - [General education / Areas A–E / PDF pp. 100–103](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=100) · 2026-12-17 · checked. 42 applied core hours. Science and math choices are restricted by the program and science-major instructions.
 - [CCSE curriculum sheet / general education and major](https://campus.kennesaw.edu/colleges-departments/ccse/advising/resources/docs/curriculum-sheets/bscs-2018.pdf) · 2026-12-17 · conflict. The sheet permits MATH 1112 at A2 and shows B for both programming pairs. The BSCS entry names MATH 1113 and places the B admission rule on the second pair.
@@ -129,6 +139,8 @@ Revision [315f17208b0774a2](../data/sources/editions/2019-2020.json). Options in
 
 Course descriptions checked for 118 of 118 named courses. [Dated entries and page numbers](../data/sources/editions/2019-2020.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
+The [wider credit index](../data/sources/course_hours/2019-2020.csv) covers 2,837 undergraduate entries including the named courses. [Archive and checksums](../data/sources/course_hours/2019-2020.json), [PDF pp. 610–1333](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2019-2020-undergrad-catalog.pdf#page=610). Headings without a clear credit entry include CHEM 3701, CS 3223, ENED 4000, ENGR 3398, FILM 2290, SM 3398, SM 4400, SM 4490, TPS 3320.
+
 - [Computer Science B.S. / program requirements through program total / PDF pp. 247–250](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2019-2020-undergrad-catalog.pdf#page=247) · 2026-12-17 · checked. BSCS admission requires B or higher in CSE 1322 and its lab. The degree specifies MATH 1113 in A2, MATH 1190 in D1, and a matched science sequence in D2.
 - [General education / Areas A–E / PDF pp. 149–153](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2019-2020-undergrad-catalog.pdf#page=149) · 2026-12-17 · checked. 42 applied core hours. Science and math choices are restricted by the program and science-major instructions.
 - [CCSE curriculum sheet / general education and major](https://campus.kennesaw.edu/colleges-departments/ccse/advising/resources/docs/curriculum-sheets/bscs-2019-2020.pdf) · 2026-12-17 · conflict. The sheet permits MATH 1112 at A2 and shows B for both programming pairs. The BSCS entry names MATH 1113 and places the B admission rule on the second pair.
@@ -146,6 +158,8 @@ Revision [d19a23aee447345e](../data/sources/editions/2020-2021.json). Options in
 
 Course descriptions checked for 119 of 119 named courses. [Dated entries and page numbers](../data/sources/editions/2020-2021.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
+The [wider credit index](../data/sources/course_hours/2020-2021.csv) covers 2,889 undergraduate entries including the named courses. [Archive and checksums](../data/sources/course_hours/2020-2021.json), [PDF pp. 639–1381](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2020-2021-undergrad-catalog.pdf#page=639). Headings without a clear credit entry include CHEM 3701, ENED 4000, ENGR 3398, FILM 2290, SM 3398, SM 4400, SM 4490, TPS 3320.
+
 - [Computer Science B.S. / program requirements through program total / PDF pp. 251–256](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2020-2021-undergrad-catalog.pdf#page=251) · 2026-12-17 · checked. Published progression requires B or higher in all four introductory programming components. Check any later cohort-specific exception with advising.
 - [General education / Areas A–E / PDF pp. 128–132](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2020-2021-undergrad-catalog.pdf#page=128) · 2026-12-17 · checked. 42 applied core hours. Science and math choices are restricted by the program and science-major instructions.
 - [CCSE curriculum sheet / general education and major](https://campus.kennesaw.edu/colleges-departments/ccse/advising/resources/docs/curriculum-sheets/bscs-2020.pdf) · 2026-12-17 · partial. The degree governs when a recommended sequence differs from the published requirements.
@@ -161,6 +175,8 @@ Revision [d9617dbddc06eeca](../data/sources/editions/2021-2022.json). Options in
 
 Course descriptions checked for 112 of 112 named courses. [Dated entries and page numbers](../data/sources/editions/2021-2022.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
+The [wider credit index](../data/sources/course_hours/2021-2022.csv) covers 2,998 undergraduate entries including the named courses. [Archive and checksums](../data/sources/course_hours/2021-2022.json), [PDF pp. 503–1130](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2021-2022-undergrad-catalog.pdf#page=503). Headings without a clear credit entry include CHEM 3701, ENED 4000, ENGR 3398, FILM 2290.
+
 - [Computer Science B.S. / program requirements through program total / PDF pp. 122–125](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2021-2022-undergrad-catalog.pdf#page=122) · 2026-12-17 · checked. Published progression requires B or higher in all four introductory programming components. Check any later cohort-specific exception with advising.
 - [General education / Areas A–E / PDF pp. 71–74](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2021-2022-undergrad-catalog.pdf#page=71) · 2026-12-17 · checked. 42 applied core hours. Science and math choices are restricted by the program and science-major instructions.
 - [CCSE curriculum sheet / general education and major](https://campus.kennesaw.edu/colleges-departments/ccse/advising/resources/docs/curriculum-sheets/bscs-2021.pdf) · 2026-12-17 · partial. The degree governs when a recommended sequence differs from the published requirements.
@@ -175,6 +191,8 @@ Course descriptions checked for 112 of 112 named courses. [Dated entries and pag
 Revision [b2d86bd75d3dc36b](../data/sources/editions/2022-2023.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 112 of 112 named courses. [Dated entries and page numbers](../data/sources/editions/2022-2023.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
+
+The [wider credit index](../data/sources/course_hours/2022-2023.csv) covers 3,029 undergraduate entries including the named courses. [Archive and checksums](../data/sources/course_hours/2022-2023.json), [PDF pp. 568–1088](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2022-2023-undergrad-catalog.pdf#page=568). Headings without a clear credit entry include ENED 4000, ENGR 3398, ENGR 4490, FILM 2290, HIST 4451, MAED 4490.
 
 - [Computer Science B.S. / program requirements through program total / PDF pp. 151–155](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2022-2023-undergrad-catalog.pdf#page=151) · 2026-12-17 · checked. Published progression requires B or higher in all four introductory programming components. Check any later cohort-specific exception with advising.
 - [General education / Areas A–E / PDF pp. 92–99](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2022-2023-undergrad-catalog.pdf#page=92) · 2026-12-17 · checked. 42 applied core hours. Science and math choices are restricted by the program and science-major instructions.
@@ -192,6 +210,8 @@ Course descriptions checked for 112 of 112 named courses. [Dated entries and pag
 Revision [913fe8cba948c1f2](../data/sources/editions/2023-2024.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 113 of 113 named courses. [Dated entries and page numbers](../data/sources/editions/2023-2024.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
+
+The [wider credit index](../data/sources/course_hours/2023-2024.csv) covers 3,075 undergraduate entries including the named courses. [Archive and checksums](../data/sources/course_hours/2023-2024.json), [PDF pp. 594–1271](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2023-2024-undergrad-catalog.pdf#page=594). Headings without a clear credit entry include ENED 4000, ENGR 3398, FILM 2290.
 
 - [Computer Science B.S. / program requirements through program total / PDF pp. 139–142](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2023-2024-undergrad-catalog.pdf#page=139) · 2026-12-17 · checked. Published progression requires B or higher in all four introductory programming components. Check any later cohort-specific exception with advising.
 - [General education / Areas A–E / PDF pp. 76–83](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2023-2024-undergrad-catalog.pdf#page=76) · 2026-12-17 · checked. 42 applied core hours. Science and math choices are restricted by the program and science-major instructions.
@@ -212,6 +232,8 @@ Revision [7f7ec1534349921e](../data/sources/editions/2024-2025.json). Options in
 
 Course descriptions checked for 126 of 126 named courses. [Dated entries and page numbers](../data/sources/editions/2024-2025.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
+The [wider credit index](../data/sources/course_hours/2024-2025.csv) covers 3,099 undergraduate entries including the named courses. [Archive and checksums](../data/sources/course_hours/2024-2025.json), [PDF pp. 721–1538](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2024-2025-undergrad-catalog.pdf#page=721). Headings without a clear credit entry include ENGR 3398, FILM 2290.
+
 - [Computer Science B.S. / program requirements through program total / PDF pp. 162–166](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2024-2025-undergrad-catalog.pdf#page=162) · 2026-12-17 · checked. Published progression requires B or higher in all four introductory programming components. Check any later cohort-specific exception with advising.
 - [Core IMPACTS / I, M, P, A, C, T and S / PDF pp. 90–98](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2024-2025-undergrad-catalog.pdf#page=90) · 2026-12-17 · checked. 42 applied core hours. Science and math choices are restricted by the program and science-major instructions.
 - [CCSE curriculum sheet / general education and major](https://campus.kennesaw.edu/colleges-departments/ccse/advising/resources/docs/curriculum-sheets/bscs_2024.pdf) · 2026-12-17 · partial. The degree governs when a recommended sequence differs from the published requirements.
@@ -231,6 +253,8 @@ Course descriptions checked for 126 of 126 named courses. [Dated entries and pag
 Revision [373fbd7f4e58b0ff](../data/sources/editions/2025-2026.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 0 of 144 named courses. [Dated entries and page numbers](../data/sources/editions/2025-2026.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
+
+No wider credit index for this year. Confirm unlisted credit with KSU.
 
 Unconfirmed course details include 144 codes. See the edition file for all course labels.
 
@@ -255,6 +279,8 @@ Unconfirmed course details include 144 codes. See the edition file for all cours
 Revision [5e6864288228585f](../data/sources/editions/2026-2027.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 158 of 158 named courses. [Dated entries and page numbers](../data/sources/editions/2026-2027.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
+
+The [wider credit index](../data/sources/course_hours/2026-2027.csv) covers 3,154 undergraduate entries including the named courses. [Archive and checksums](../data/sources/course_hours/2026-2027.json), [PDF pp. 638–1577](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=638). Headings without a clear credit entry include ENGR 3398, FILM 2290.
 
 - [Computer Science, B.S. / Admission, progression and program course requirements](https://catalog.kennesaw.edu/preview_program.php?catoid=84&poid=11680&returnto=9371) · 2026-12-17 · checked. The program lists no special B progression condition. The current university C floor applies to field and major courses.
 - [General Education Core IMPACTS / I, M, P, A, C, T and S](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9311) · 2026-12-17 · checked. 42 hours across seven areas. A course can apply only once.

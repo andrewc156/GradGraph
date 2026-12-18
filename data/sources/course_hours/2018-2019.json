@@ -1,0 +1,29 @@
+{
+  "source": {
+    "source_id": "hours.2018-2019",
+    "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf",
+    "edition": "2018-2019",
+    "locator": "Undergraduate course descriptions / PDF pp. 451–934",
+    "retrieved_at": "2026-12-17T22:30:31.753931+00:00",
+    "content_hash": "5c10ca4a102a785429563506460db4e2b4b7bc4d10ee7f43f4e9afc21f3b61b4",
+    "effective_from": "Fall 2018",
+    "effective_until": "Summer 2019",
+    "review_state": "partial",
+    "format": "PDF",
+    "finding": "Printed course titles and hours only. Omitted entries need confirmation. This does not establish eligibility or equivalence."
+  },
+  "first": 451,
+  "last": 934,
+  "content_hash": "c3a4cd841ca73d409c116230163f2d70878ae4999ab8b32488401bbe03460e49",
+  "count": 2821,
+  "unresolved": [
+    "CHEM 3701",
+    "CS 3223",
+    "ENED 4000",
+    "FILM 2290",
+    "SM 3398",
+    "SM 4400",
+    "SM 4490",
+    "TPS 3320"
+  ]
+}

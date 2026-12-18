@@ -77,6 +77,20 @@ Without `--candidate` the command checks an existing directory of approved facts
 
 After review, place the approved directory in `course_details` in the edition's Facts. Set each reviewed source to `checked`. Keep unresolved descriptions out of the directory. The edition retains the listing and reports partial coverage. The compiler rejects inconsistent credit sets, missing source IDs and PDF entries without page numbers. Run `make rebuild`, `make catalogs` and the [course evidence tests](../tests/test_course_evidence.py).
 
+## Check courses outside the named degree lists
+
+The [credit indexes](../data/sources/course_hours) are partial supplements for posted coursework. Each CSV has a JSON manifest with the publication, file hashes, page range and unresolved headings. `make catalogs` checks the hashes and compares every named BSCS course with its own edition's title, hours and page. To compare all entries with the original PDF and its `.meta` file, run the first command. The second stages an extraction from a reviewed PDF in a new directory.
+
+```sh
+uv run python -m scripts.course_directory --year 2024-2025 --pdf /tmp/catalog.pdf
+uv run python -m scripts.course_directory --year 2024-2025 --pdf /tmp/catalog.pdf \
+    --pages 721 1538 --candidate /tmp/check-hours
+```
+
+Check the first and last undergraduate course description pages in that edition. Compare the staged CSV with the prior one. Check variable options, repeated headings and page splits in the original. A pipe separates specific choices. A continuous interval includes each integer in the range. A class or lab hour is insufficient evidence of credit. The manifest's unresolved list includes headings without a usable entry and may miss courses whose headings could not be identified. After review, replace both files together. Keep the raw publication local.
+
+A separate scan starting at the credit lines reproduced 26,666 of the first 26,667 published ranges and page locations across nine PDFs. The remaining title, ECE 3340, crosses a page boundary in 2017–18. A direct reading confirmed three hours starting on PDF page 551. Of 4,051 distinct codes, 81 have different allowed hours in different years. The indexes cover courses at levels 1000 through 4000 and do not infer enrollment rules. The two editions without an index keep their own BSCS entries.
+
 ## Replay the current enrollment conditions
 
 Use the full [2026–27 KSU repository publication](https://soar.kennesaw.edu/entities/publication/d2098b09-a804-4ffb-bbff-e2efb603dd0b) and the same metadata format described above. The archive adds a dated cover. For a fresh download use its actual timestamp and digest with `--candidate`. Omit that flag to verify the exact snapshot in `catalog26` in the [registration ledger](../data/sources/registration.json).
