@@ -41,6 +41,18 @@ CURRENT_CASES = (
     "BIOL 1107L",
     "BIOL 1108",
     "BIOL 1108L",
+    "BLCK 1102",
+    "CHEM 1151",
+    "CHEM 1151L",
+    "CHEM 1152",
+    "CHEM 1152L",
+    "CHEM 1211",
+    "CHEM 1211L",
+    "CHEM 1212",
+    "CHEM 1212L",
+    "CHIN 1001",
+    "CHIN 1002",
+    "COMM 1100",
     "CPE 2200",
     "CPE 3000",
     "CS 2290",
@@ -118,6 +130,8 @@ CURRENT_CASES = (
 )
 HISTORICAL_CODES = (
     "AADS 1102",
+    "CHNS 1002",
+    "COM 1100",
     "CS 1301",
     "CS 1302",
     "CS 3304",
@@ -132,6 +146,7 @@ HISTORICAL_CODES = (
     "CS 4472",
     "CS 4732",
     "CS 4742",
+    "ECON 2100",
     "MATH 1112",
     "SCI 1101",
     "SWE 3843",
@@ -183,7 +198,10 @@ def missing_cases():
 
 # Each string denotes a single externally verified condition. No score on a
 # transcript can satisfy one without separate clearance in the planner.
+CHEMISTRY = {"CHEM 1211", "CHEM 1211L", "CHEM 1212"}
+CHEMISTRY_PLACEMENT = "( High School GPA 2.8 and ( ACT Math 23 or MATH SECTION SCORE 570 or Math ALEKS Score for MathPrq 61) )"
 CLEARANCES = {
+    **{course: (CHEMISTRY_PLACEMENT, "by placement") for course in CHEMISTRY},
     "CPE 3000": ("Engineering Standing Y", "Engineering Standing"),
     "MTRE 2710": (
         "( High School GPA 2.8 and ( ACT Math 23 or MATH SECTION SCORE 570) or Math ALEKS Score for MathPrq 61)",
@@ -285,6 +303,16 @@ def expected(entry: Registration, term: str) -> Routes:
             return frozenset(frozenset(f"course/C/{code}" for code in path) for path in routes)
 
         extra = alternatives(review.additional)
+        if entry.code == "CHEM 1212":
+            # The combined course changes just the chemistry part of each route.
+            chemistry = "course/C/CHEM 1211"
+            if (
+                review.additional != [["CHEM 1211K"]]
+                or review.omitted
+                or any(chemistry not in g or len(g) != 2 for g in groups)
+            ):
+                raise ValueError("Review the chemistry and separate mathematics conditions")
+            extra = frozenset((g - {chemistry}) | {"course/C/CHEM 1211K"} for g in groups)
         removed = alternatives(review.omitted)
         if not removed <= groups or groups & extra:
             raise ValueError(f"Review the catalog and semester routes for {entry.code}")
@@ -432,8 +460,12 @@ def verify(raw: bytes, entry: Registration, term: str) -> tuple[int, bool]:
             raise ValueError("Review the grouping of the math requirement in CSE 2300")
         return 0, False
     groups, bypass = conditions(formula, entry.code, entry.placement)
+    if entry.code == "CHEM 1212" and not entry.semester_routes:
+        raise ValueError("Check the CHEM 1211K semester route")
     if groups != expected(entry, term):
         raise ValueError(f"Changed course groups or grade minimum for {entry.code} in {term}")
+    if entry.code in CHEMISTRY:
+        return sum("permission" not in group for group in groups), bypass
     if entry.placement:
         if frozenset({"permission"}) not in groups:
             raise ValueError("Check the alternative to course credit")
@@ -509,6 +541,14 @@ def inspect(folder: Path, code: str, entry: Registration) -> tuple[Source, int]:
             f"Owl Express lists MATH 2332 in {term} for three hours with C or better in MATH 1190. "
             "The current catalog lists STAT 2332. Confirm the active course, registration rules "
             "and any degree substitution separately."
+        )
+    elif entry.code in CHEMISTRY:
+        state = "conflict" if entry.semester_routes else "partial"
+        if entry.semester_routes:
+            finding = entry.semester_routes.question
+        finding += (
+            " The semester page groups ALEKS with the GPA condition. The catalog uses placement "
+            "into MATH 1113 or higher. Ask KSU to confirm placement for chemistry."
         )
     elif entry.code in CLEARANCES:
         state = "partial"

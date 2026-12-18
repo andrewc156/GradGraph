@@ -114,7 +114,7 @@ def test_replay_requires_the_same_bytes_and_exact_source(tmp_path):
 
 def test_each_control_has_an_individual_dated_source():
     book = rulebook()
-    assert len(set(cases())) == 315
+    assert len(set(cases())) == 351
     for code, course in cases():
         key, url = locator(code, course)
         src = book.sources[key]
@@ -1006,3 +1006,79 @@ def test_same_2332_title_has_two_different_prerequisite_lists_in_owl_express():
     assert verify(actual, entry, "Spring 2027") == (1, True)
     with pytest.raises(ValueError, match="MATH 2332"):
         verify(actual.replace(b"1190", b"1179"), entry, "Spring 2027")
+
+
+def test_alternate_survey_lab_prompt_handles_a_concurrent_lecture_without_waiving_the_prior_lab():
+    course, term = "CHEM 1152L", "Spring 2027"
+    review = rulebook().courses[course].semester_routes.question
+    prior_lab = prior("CHEM 1211L")
+    lecture = prior("CHEM 1152").model_copy(update={"term": term})
+    approval = Approval(
+        kind="prerequisite",
+        courses=[prior_lab.course],
+        substitutes_for=["CHEM 1151L"],
+        rule=course,
+        status="documented",
+        evidence="Synthetic lab decision",
+    )
+    for concurrent in (lecture, prior("CHEM 1152")):
+        rows = [prior_lab, concurrent]
+        unresolved = enrollment_check(course, term, rows, [])
+        assert not unresolved.qualified and review in unresolved.notes
+        resolved = enrollment_check(course, term, rows, [approval])
+        assert resolved.qualified and review not in resolved.notes
+        assert set(resolved.used) == {"CHEM 1211L", "CHEM 1152"}
+    for row in [prior("CHEM 1211L", "D"), prior_lab.model_copy(update={"term": term})]:
+        unresolved = enrollment_check(course, term, [row, lecture], [])
+        assert not unresolved.qualified and review not in unresolved.notes
+        assert not enrollment_check(course, term, [row, lecture], [approval]).qualified
+    assert not enrollment_check(course, term, [prior_lab], [approval]).qualified
+
+
+def test_confirming_a_combined_chemistry_course_leaves_the_math_gate_in_place():
+    course, term = "CHEM 1212", "Spring 2027"
+    old = prior("CHEM 1211K").model_copy(update={"credits": 4})
+    math = prior("MATH 1113")
+    check = rulebook().courses[course].semester_routes.question
+    current = enrollment_check(course, term, [old, math], [])
+    assert not current.qualified and check in current.notes
+    approval = Approval(
+        kind="prerequisite",
+        courses=[old.course],
+        substitutes_for=["CHEM 1211"],
+        rule=course,
+        status="documented",
+        evidence="Synthetic combined course decision",
+    )
+    assert not enrollment_check(course, term, [old], [approval]).qualified
+    assert not enrollment_check(
+        course, term, [old, math.model_copy(update={"term": term})], [approval]
+    ).qualified
+    ok = enrollment_check(course, term, [old, math], [approval])
+    assert ok.qualified and set(ok.used) == {"MATH 1113", "CHEM 1211K"} and check not in ok.notes
+    placement = Approval(
+        kind="permission",
+        courses=[course],
+        status="documented",
+        evidence="Synthetic chemistry placement",
+    )
+    assert not enrollment_check(course, term, [old], [placement]).qualified
+    assert enrollment_check(course, term, [old], [approval, placement]).qualified
+
+
+def test_combined_chemistry_cannot_bypass_math_or_alter_placement_grouping():
+    entry = rulebook().courses["CHEM 1212"]
+    gates = "( High School GPA 2.8 and ( ACT Math 23 or MATH SECTION SCORE 570 or Math ALEKS Score for MathPrq 61) )"
+    math = " or ".join(mark("MATH " + n) for n in ["1111", "1113", "1179", "1190", "2202"])
+    chemistry = f"{mark('CHEM 1211')} or {mark('CHEM 1211K')}"
+    raw = html(entry.code, f"({chemistry}) and ({math} or {gates})")
+    assert verify(raw, entry, "Spring 2027") == (10, False)
+    for bad in (
+        html(entry.code, f"{mark('CHEM 1211K')} or ({mark('CHEM 1211')} and ({math} or {gates}))"),
+        raw.replace(b"61)", b"60)"),
+        raw.replace(b"2.8 and", b"2.8 or"),
+        raw.replace(b"570 or", b"570) or").replace(b"61) )", b"61)"),
+        raw.replace(b"1211K", b"1211"),
+    ):
+        with pytest.raises(ValueError):
+            verify(bad, entry, "Spring 2027")

@@ -127,6 +127,13 @@ def semester_review(book):
         ),
         "",
         (
+            "For CHEM 1152L the semester record also pairs CHEM 1211L with CHEM 1152. "
+            "For CHEM 1212 it also names CHEM 1211K. Neither discrepancy waives the other conditions. "
+            "The chemistry entries for CHEM 1211, its lab and CHEM 1212 group the ALEKS score with "
+            "the high school GPA condition. Confirm math placement for the specific chemistry course."
+        ),
+        "",
+        (
             "For introductory language courses ending in 1002, a C in the corresponding 1001 "
             "course is the graded route. A documented placement or approved equivalent may also "
             "allow registration. It awards no extra credit. "

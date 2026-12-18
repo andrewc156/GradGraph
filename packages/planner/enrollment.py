@@ -788,10 +788,17 @@ def enrollment_check(
         actual = {m.course for m in proof.matches}
         # A scoped decision can satisfy the published requirement with the semester
         # route. An unrelated permission may still be pending, as for CS 4492.
+        concurrent = {
+            node.course
+            for node in entry.rule.leaves()
+            if node.operator in {"prior_or_same", "same_term"}
+        }
         unresolved = (
             proof.unmet
             and (not (required - {entry.semester_corequisite}) or not entry.permission)
-            and review.semester_only(eligible_codes(before))
+            and review.semester_only(
+                eligible_codes(before) | {r.course for r in same if r.course in concurrent}
+            )
         )
         if not review.semester_only(actual) and (review.catalog_only(required) or unresolved):
             notes.append(review.question)
