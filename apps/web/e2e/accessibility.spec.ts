@@ -184,6 +184,13 @@ test("narrow screens show one term and keep the comparison within reach", async 
   await page.getByLabel("Move CS 3305", { exact: true }).click();
   await button(page, "Summer 2027").click();
   await expect(finish).toHaveText("Spring 2028", { timeout: 15000 });
+  const changeList = page.locator(".delta-list");
+  const toggle = changeList.locator("summary");
+  await expect(toggle).toContainText("Fall 2027 → Spring 2028");
+  await toggle.focus();
+  await page.keyboard.press("Enter");
+  await expect(changeList).toContainText("CS 3305");
+  await page.keyboard.press("Enter");
   await expect(page.getByLabel("Term to display")).toHaveValue("Summer 2027");
   await page.getByLabel("Term to display").selectOption("Spring 2028");
   await expect(page.locator(".term:visible")).toContainText("CS 4850");
@@ -207,6 +214,10 @@ test("narrow screens show one term and keep the comparison within reach", async 
   await checkScreen(page, "Pinned course on phone");
   await original.click();
   await expect(finish).toHaveText("Fall 2027");
+  await toggle.click();
+  await expect(changeList).toContainText("CS 4850");
+  await expect(toggle).toContainText("Fall 2027 → Spring 2028");
+  await toggle.click();
   await button(page, "Graph").click();
   await expect(page.locator(".dependency-list")).toBeVisible();
 });

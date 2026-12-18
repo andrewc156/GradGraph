@@ -72,6 +72,9 @@ export function PlanDesk({
   }
   return (
     <>
+      {baseline && result?.validated && (
+        <PlanDiff base={baseline.result} next={result} />
+      )}
       {baseline && (
         <div className="compare-switch degree-switch">
           <button
@@ -197,9 +200,6 @@ export function PlanDesk({
                   remaining={remaining}
                   sources={degree.sources}
                 />
-                {!original && baseline && (
-                  <PlanDiff base={baseline.result} next={plan} />
-                )}
                 {!children && (
                   <TermBoard
                     plan={plan}

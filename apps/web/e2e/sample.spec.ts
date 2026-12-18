@@ -1,7 +1,9 @@
 import { test, expect } from "@playwright/test";
+import { tabThroughControls } from "./keyboard";
 
 test("sample move, compare, restore, recover from a hard deadline", async ({
   page,
+  browserName,
 }) => {
   if (process.env.GRADGRAPH_SCREENSHOT) {
     await page.setViewportSize({ width: 1440, height: 1142 });
@@ -36,8 +38,8 @@ test("sample move, compare, restore, recover from a hard deadline", async ({
   const move = page.getByLabel("Move CS 3305", { exact: true });
   await move.focus();
   await move.press("Enter");
-  await page.keyboard.press("Tab");
-  await page.keyboard.press("Tab");
+  await tabThroughControls(page, browserName);
+  await tabThroughControls(page, browserName);
   await expect(
     page.getByRole("button", { name: "Summer 2027", exact: true }),
   ).toBeFocused();

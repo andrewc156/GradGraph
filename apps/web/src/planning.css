@@ -209,6 +209,7 @@
 }
 .personal .delta-list {
   padding: 0;
+  margin-bottom: 10px;
   background: #fffbea;
 }
 .delta-list > summary {

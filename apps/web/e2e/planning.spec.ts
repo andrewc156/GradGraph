@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { tabThroughControls } from "./keyboard";
 import path from "node:path";
 import degree from "../../../fixtures/degree.json" with { type: "json" };
 
@@ -13,6 +14,7 @@ async function open(page: Page) {
 
 test("full degree plan, evidence, keyboard pin, original and checked deadline repair", async ({
   page,
+  browserName,
 }) => {
   const finish = await open(page);
   await expect(page.getByText("27 credits left")).toBeVisible();
@@ -33,7 +35,7 @@ test("full degree plan, evidence, keyboard pin, original and checked deadline re
   const move = page.getByLabel("Move CS 3305", { exact: true });
   await move.focus();
   await page.keyboard.press("Enter");
-  await page.keyboard.press("Tab");
+  await tabThroughControls(page, browserName);
   await expect(
     page.getByRole("button", { name: "Summer 2027", exact: true }),
   ).toBeFocused();
