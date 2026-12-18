@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import re
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal, Self
@@ -114,6 +115,15 @@ class Source(Model):
     review_state: Literal["checked", "partial", "unavailable", "conflict"]
     format: str
     finding: str
+
+    def located(self, locator: str | None = None) -> Self:
+        """Link to the first cited page, replacing any broader catalog reference."""
+        location = locator or self.locator
+        page = re.search(r"PDF pp?\. (\d+)", location)
+        if self.format != "PDF" or not page:
+            return self
+        url = self.url.partition("#")[0] + "#page=" + page[1]
+        return self.model_copy(update={"url": url, "locator": location})
 
     @model_validator(mode="after")
     def evidence(self) -> Self:
@@ -321,4 +331,4 @@ def credit_conflicts(edition: Edition):
 @lru_cache(maxsize=1)
 def policy_sources() -> tuple[Source, ...]:
     policies = json.loads((DATA / "sources" / "policy.json").read_text())
-    return tuple(Source.model_validate(item) for item in policies)
+    return tuple(Source.model_validate(item).located() for item in policies)

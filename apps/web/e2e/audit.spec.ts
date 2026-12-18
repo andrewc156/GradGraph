@@ -30,11 +30,9 @@ test("a whole transcript, distinct grade rules and missing concentration slots",
   ).toBeVisible();
   await page.getByLabel("Pathway").selectOption("ai");
   await expect(page.getByText(/15 credits remaining/)).toBeVisible();
-  const unused = page
-    .locator("details")
-    .filter({
-      has: page.locator("summary").filter({ hasText: "Unused credit" }),
-    });
+  const unused = page.locator("details").filter({
+    has: page.locator("summary").filter({ hasText: "Unused credit" }),
+  });
   await unused.locator("summary").click();
   await expect(unused).toContainText(
     /(SWE|CS) \d{4} · (Fall|Spring|Summer) 20\d{2} · [ABC] · Posted/,

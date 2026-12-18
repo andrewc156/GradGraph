@@ -2,7 +2,6 @@
 
 import argparse
 import json
-import re
 from itertools import combinations
 from typing import Literal
 
@@ -169,7 +168,7 @@ def reviewed_courses(f: Facts) -> dict[str, Course]:
             source = directory.sources.get(entry.source_id)
             if not source or (source.format == "PDF") != (entry.page is not None):
                 raise ValueError(f"Missing source or PDF page for {code}")
-            link = source.url + (f"#page={entry.page}" if entry.page else "")
+            link = source.located(f"{code} / PDF p. {entry.page}").url if entry.page else source.url
         courses[code] = Course(
             code=code,
             title=entry.title if entry else listed,
@@ -182,15 +181,8 @@ def reviewed_courses(f: Facts) -> dict[str, Course]:
     return courses
 
 
-def page_link(source: Source) -> Source:
-    page = re.search(r"PDF pp?\. (\d+)", source.locator)
-    if source.format == "PDF" and page and "#" not in source.url:
-        return source.model_copy(update={"url": f"{source.url}#page={page[1]}"})
-    return source
-
-
 def grade_evidence(f: Facts, rules: list[Rule]) -> tuple[list[Source], dict[str, str]]:
-    sources = [page_link(s) for s in f.sources]
+    sources = [s.located() for s in f.sources]
     keys = {
         "B": f"degree.{f.year}",
         "C": f"historical.grades.{f.year}",

@@ -111,11 +111,7 @@ class Rulebook(Model):
 
     def source_for(self, entry: Registration) -> Source | None:
         source = self.sources.get(entry.source_id)
-        if source is None or source.format != "PDF":
-            return source
-        page = entry.locator.rsplit(" / PDF p. ", 1)[-1]
-        link = source.url + "#page=" + page if page.isdecimal() else source.url
-        return source.model_copy(update={"url": link, "locator": entry.locator})
+        return source.located(entry.locator) if source else None
 
     @model_validator(mode="after")
     def validate_references(self) -> Self:
@@ -128,6 +124,7 @@ class Rulebook(Model):
             if set(entry.supplemental) - self.sources.keys():
                 raise ValueError("Missing supplemental registration source")
             source = self.sources[entry.source_id]
+            entry.detail_url = self.source_for(entry).url
             if entry.coverage == "current" and (
                 source.edition != self.edition or source.review_state != "checked"
             ):

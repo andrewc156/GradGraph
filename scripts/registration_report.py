@@ -100,7 +100,8 @@ def report() -> str:
             if s.edition == year
         }
         links = [
-            f"[{entry.locator}]({references[entry.source_id].url})" for entry in policies.values()
+            f"[{entry.locator}]({references[entry.source_id].located(entry.locator).url})"
+            for entry in policies.values()
         ]
         lines.append(f"| {year} | {' · '.join(links)} |")
     return "\n".join(lines) + "\n"

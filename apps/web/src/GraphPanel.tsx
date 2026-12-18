@@ -239,7 +239,11 @@ export function GraphPanel({
       />
       {entry && source && (
         <p>
-          <a target="_blank" rel="noreferrer" href={source.url}>
+          <a
+            target="_blank"
+            rel="noreferrer"
+            href={entry.detail_url ?? source.url}
+          >
             {entry.locator} · {source.edition}
             <ExternalLink size={14} />
           </a>{" "}

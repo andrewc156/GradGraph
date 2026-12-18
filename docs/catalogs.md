@@ -47,8 +47,8 @@ The editor limits new degree decisions to the catalog on record by default. Only
 - [Registrar / State legislative requirements](https://campus.kennesaw.edu/current-students/registrar/student-resources/academic-records/legislative-requirements.php) · 2026-12-17. U.S. and Georgia history and constitution are four distinct requirements. Exam clearance adds no course credit.
 - [CCSE / first-year registration](https://campus.kennesaw.edu/colleges-departments/ccse/first-year-experience/registration.php) · 2026-12-17. Initial lecture and lab registration and exceptions for a previously completed component.
 - [Registrar / Degree Works](https://campus.kennesaw.edu/current-students/registrar/student-resources/academic-records/degree-works.php) · 2026-12-17. Use the catalog and approved exceptions recorded in the official audit.
-- [Academic standing §§4.1.1–4.1.4 / PDF p. 88](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download) · 2026-12-18. During warning or probation the load limit is 13 credits in fall or spring and 9 in summer. Dismissal requires a separate readmission decision.
-- [MATH 1179 / course notes / PDF p. 1261](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download) · 2026-12-18. The two Calculus I options cannot both earn credit. The restriction does not convert them into repeat attempts for GPA.
+- [Academic standing §§4.1.1–4.1.4 / PDF p. 88](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=88) · 2026-12-18. During warning or probation the load limit is 13 credits in fall or spring and 9 in summer. Dismissal requires a separate readmission decision.
+- [MATH 1179 / course notes / PDF p. 1261](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=1261) · 2026-12-18. The two Calculus I options cannot both earn credit. The restriction does not convert them into repeat attempts for GPA.
 
 ## 2016-2017
 

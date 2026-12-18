@@ -35,6 +35,10 @@ test("a timed delay traces actual rule IDs and is carried to advising", async ({
   await page.getByRole("button", { name: "Full plan graph" }).click();
   await page.getByRole("button", { name: "Text view" }).click();
   await expect(page.locator(".dependency-list")).toContainText("CS 4850");
+  await page.getByLabel("Course to inspect").selectOption("ENGL 1101");
+  await expect(
+    page.getByRole("link", { name: /ENGL 1101 .*PDF/ }),
+  ).toHaveAttribute("href", /#page=968$/);
   await page.getByLabel("Course to inspect").selectOption("CS 4308");
   await expect(page.getByText("Measured delay chain")).not.toBeVisible();
   await page.getByRole("button", { name: "Forbid this placement" }).click();
