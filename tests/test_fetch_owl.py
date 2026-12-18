@@ -2,9 +2,11 @@
 
 import itertools
 import json
-from concurrent.futures import ThreadPoolExecutor
+import time
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from datetime import UTC, datetime
 from email.utils import format_datetime
+from multiprocessing import get_context
 from types import SimpleNamespace
 
 import httpx
@@ -60,10 +62,44 @@ def test_workers_share_retry_deadlines_and_exact_cache_hits(tmp_path, clock):
     ] == [429, 0, 503, 200, 200]
 
 
+def _capture_in_process(folder, course):
+    stamps = []
+
+    def transport(request):
+        stamps.append(time.time())
+        time.sleep(0.05)
+        response = httpx.Response(200, content=PAGE)
+        stamps.append(time.time())
+        return response
+
+    with httpx.Client(transport=httpx.MockTransport(transport)) as client:
+        assert owl.fetch(client, folder, TERM, course) == "unavailable"
+    return stamps
+
+
+def test_two_processes_wait_after_the_response_and_reuse_both_pages(tmp_path):
+    context = get_context("spawn")
+    ready = context.Barrier(2, timeout=30)
+    courses = ("CS 3305", "CS 3410")
+    with ProcessPoolExecutor(max_workers=2, mp_context=context, initializer=ready.wait) as pool:
+        first, second = sorted(pool.map(_capture_in_process, [tmp_path, tmp_path], courses))
+    assert second[0] - first[1] >= 0.5
+    with httpx.Client(
+        transport=httpx.MockTransport(lambda _: pytest.fail("Unexpected request"))
+    ) as client:
+        for course in courses:
+            assert owl.fetch(client, tmp_path, TERM, course) == "cached"
+    assert len((tmp_path / ".owl-requests.jsonl").read_text().splitlines()) == 2
+    owl.check_cache(tmp_path, [(TERM, course) for course in courses])
+
+
 @pytest.mark.parametrize(
     "headers,expected",
     [
         ({"Retry-After": "905"}, 905),
+        ({"Retry-After": "905.25"}, 905.25),
+        ({"RateLimit-Remaining": "1", "RateLimit-Reset": "8.25"}, 8.25),
+        ({"X-RateLimit-Remaining": "0", "X-RateLimit-Reset": "1800000008.25"}, 8.25),
         (
             {
                 "Retry-After": format_datetime(
@@ -233,6 +269,7 @@ def test_resume_after_three_second_worker_respects_old_reservation_and_response_
         (429, {}, 6),
         (503, {"Retry-After": "17"}, 17),
         (200, {"Retry-After": "12"}, 12),
+        (200, {"Retry-After": "12.5"}, 12.5),
         (200, {"RateLimit-Remaining": "0", "RateLimit-Reset": "1"}, 2),
         (200, {"X-RateLimit-Remaining": "0", "X-RateLimit-Reset": "70"}, 70),
     ],

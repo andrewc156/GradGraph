@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import re
 import time
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
@@ -31,9 +32,12 @@ MAX_RETRIES = 7
 TERMS = {term for year in YEARS for term in academic_terms(year)}
 
 
-def seconds(value: str, now: float) -> float:
-    if value.isascii() and value.isdecimal():
-        return float(value)
+def seconds(value: str, now: float, *, reset: bool = False) -> float:
+    if re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", value):
+        number = float(value)
+        if reset and number >= 1_000_000_000:
+            return max(0.0, number - now)
+        return number
     try:
         return max(0.0, parsedate_to_datetime(value).timestamp() - now)
     except (ValueError, TypeError, OverflowError):
@@ -54,9 +58,7 @@ def server_delay(headers: httpx.Headers, now: float) -> float:
         reset = headers.get(prefix + "reset", "").strip()
         if not remaining.isdecimal():
             continue
-        window = seconds(reset, now)
-        if reset.isdecimal() and window >= 1_000_000_000:
-            window = max(0, window - now)
+        window = seconds(reset, now, reset=True)
         if not window and int(remaining) == 0:
             window = 60.0
         wait = max(wait, window / max(1, int(remaining)))
