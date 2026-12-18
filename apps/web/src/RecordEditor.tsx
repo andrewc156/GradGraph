@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { duplicateProblem, type Approval } from "./approvals";
-import { BusinessLimit, CreditLink, type CreditSources } from "./CreditLink";
+import { CreditLimits, CreditLink, type CreditSources } from "./CreditLink";
 import {
   BookOpen,
   Download,
@@ -167,7 +167,7 @@ function CatalogEntry({ course }: { course: Courses[string] }) {
       {course.variable?.length || course.hours_year
         ? " · Allowed hours " + printedHours(course).join(", ")
         : ""}
-      <BusinessLimit url={course.business_url} />
+      <CreditLimits entry={course} />
       {course.listed_title && (
         <span> · Listed elsewhere as {course.listed_title}</span>
       )}

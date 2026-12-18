@@ -10,7 +10,7 @@
     "effective_until": "Summer 2022",
     "review_state": "partial",
     "format": "PDF",
-    "finding": "Printed course titles and hours only. Omitted entries need confirmation. This does not establish eligibility or equivalence."
+    "finding": "Printed titles, hours, BBA-only uses and express STEM exclusions. Other restrictions and course equivalence require review."
   },
   "first": 503,
   "last": 1130,
@@ -119,5 +119,6 @@
     "MGT 3398": 940,
     "MKTG 3396": 947,
     "MKTG 3398": 947
-  }
+  },
+  "non_stem": {}
 }

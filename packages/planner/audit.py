@@ -10,7 +10,13 @@ from .audit_check import check_audit
 from .audit_types import AuditRequest, AuditView, Progress, Unused
 from .catalog import Edition, Source, catalog, policy_sources
 from .credits import reserved_inputs, unsupported_hours
-from .directory import CreditCitation, business_only, credit_citation, directed_study
+from .directory import (
+    CreditCitation,
+    business_only,
+    credit_citation,
+    directed_study,
+    stem_exclusion,
+)
 from .gpa import PENDING, posted_gpa
 from .graduation import Check, graduation_checks
 from .k_credit import KCreditQuestion, k_credit_questions
@@ -204,6 +210,12 @@ def ledger_view(req, progress, state, rows, gpa, review) -> AuditView:
         for a in rows
         if a.id not in reserved and business_only(a)
     }
+    for a in rows:
+        if a.id not in reserved and stem_exclusion(a.course, a.term):
+            restricted[a.id] = (
+                f"{a.course} in {a.term} excludes STEM majors. Keep the earned hours on your "
+                "record and ask whether a specific exception lets you apply them to the BSCS."
+            )
     review.extend(dict.fromkeys(restricted.values()))
     posted = [
         a
@@ -241,7 +253,11 @@ def ledger_view(req, progress, state, rows, gpa, review) -> AuditView:
         if row.id in questions:
             return questions[row.id]
         if row.id in restricted:
-            return "Restricted to BBA business electives"
+            return (
+                "Restricted to BBA business electives"
+                if business_only(row)
+                else "Course excludes STEM majors. Confirm degree eligibility with KSU"
+            )
         if directed_study(row):
             return "Unused directed study credit. Check the slot and the limits in §2.13"
         if applied[row.id]:

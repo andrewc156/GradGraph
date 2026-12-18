@@ -40,6 +40,7 @@ class CreditManifest(Model):
     unresolved: dict[CourseCode, CourseHeading | None]
     directed_study: list[CourseCode]
     business_only: dict[CourseCode, int]
+    non_stem: dict[CourseCode, int]
 
 
 def directed_studies(
@@ -68,7 +69,8 @@ class CreditDirectory(Model):
             or m.directed_study != directed_studies(self.entries, m.unresolved)
             or any(
                 code not in self.entries or not self.entries[code].page <= page <= m.last
-                for code, page in m.business_only.items()
+                for scope in (m.business_only, m.non_stem)
+                for code, page in scope.items()
             )
         ):
             raise ValueError("Inconsistent course directory")
@@ -122,6 +124,18 @@ class CreditCitation(Model):
         pattern=r"^https://(?:[\w-]+\.)?kennesaw\.edu/",
         exclude_if=lambda v: v is None,
     )
+    non_stem_url: str | None = Field(
+        default=None,
+        pattern=r"^https://(?:[\w-]+\.)?kennesaw\.edu/",
+        exclude_if=lambda v: v is None,
+    )
+
+
+def stem_exclusion(course: str, term: str) -> str | None:
+    directory = course_directory(instruction_year(term))
+    if directory and (page := directory.manifest.non_stem.get(course)):
+        return directory.manifest.source.url.partition("#")[0] + f"#page={page}"
+    return None
 
 
 def business_only(row: Attempt) -> str | None:
@@ -180,6 +194,7 @@ def credit_citation(row: Attempt, degree: Edition) -> CreditCitation | None:
             edition=year,
             url=url,
             business_url=business_only(row),
+            non_stem_url=stem_exclusion(row.course, row.term),
         )
     url = entry.detail_url
     if not url:

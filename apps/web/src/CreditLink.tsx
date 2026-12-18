@@ -2,13 +2,20 @@ import type { Schema } from "./profile";
 
 export type CreditSources = ReadonlyMap<string, Schema["CreditCitation"]>;
 
-export function BusinessLimit({ url }: { url?: string | null }) {
+export function CreditLimits({
+  entry,
+}: {
+  entry: { business_url?: string | null; non_stem_url?: string | null };
+}) {
+  const url = entry.non_stem_url ?? entry.business_url;
   if (!url) return null;
   return (
     <>
       {" · "}
       <a href={url} target="_blank" rel="noreferrer">
-        Limited to BBA business electives
+        {entry.non_stem_url
+          ? "Excludes STEM majors"
+          : "Limited to BBA business electives"}
       </a>
     </>
   );
@@ -26,7 +33,7 @@ export function CreditLink({ entry }: { entry?: Schema["CreditCitation"] }) {
       {entry.hours.length
         ? "Published hours " + entry.hours.join(", ")
         : "Confirm the credit amount with KSU"}
-      <BusinessLimit url={entry.business_url} />
+      <CreditLimits entry={entry} />
     </small>
   );
 }

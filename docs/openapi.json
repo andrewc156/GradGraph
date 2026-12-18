@@ -1952,6 +1952,18 @@
               }
             ],
             "title": "Business Url"
+          },
+          "non_stem_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^https://(?:[\\w-]+\\.)?kennesaw\\.edu/"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Non Stem Url"
           }
         },
         "additionalProperties": false,
@@ -2069,6 +2081,13 @@
             },
             "type": "object",
             "title": "Business Only"
+          },
+          "non_stem": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Non Stem"
           }
         },
         "additionalProperties": false,
@@ -2081,7 +2100,8 @@
           "count",
           "unresolved",
           "directed_study",
-          "business_only"
+          "business_only",
+          "non_stem"
         ],
         "title": "CreditManifest"
       },

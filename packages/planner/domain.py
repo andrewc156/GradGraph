@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 from .advising import registration_questions
 from .catalog import Edition, catalog, upper_cs
-from .directory import credit_issue
+from .directory import credit_issue, stem_exclusion
 from .enrollment import Predicate, Registration, rulebook
 from .external import transfer_entry
 from .gpa import PENDING
@@ -172,7 +172,12 @@ def domain(request: PlanRequest) -> Domain:
             grades.append(POINTS.get(current.grade, 0))
         if not spec:
             if code in explicit and (not grades or len(grades) < len(fixed[code])):
-                gaps.append(f"{code} has no reviewed credit value or registration entry.")
+                if stem_exclusion(code, prefs.start):
+                    gaps.append(
+                        f"{code} excludes STEM majors. Ask advising to verify any exception before planning BSCS enrollment."
+                    )
+                else:
+                    gaps.append(f"{code} has no reviewed credit value or registration entry.")
             continue
         if code in separate_topics:
             requested = code in prefs.requested and not any(

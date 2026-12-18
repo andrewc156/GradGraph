@@ -10,7 +10,7 @@
     "effective_until": "Summer 2023",
     "review_state": "partial",
     "format": "PDF",
-    "finding": "Printed course titles and hours only. Omitted entries need confirmation. This does not establish eligibility or equivalence."
+    "finding": "Printed titles, hours, BBA-only uses and express STEM exclusions. Other restrictions and course equivalence require review."
   },
   "first": 568,
   "last": 1088,
@@ -117,5 +117,10 @@
     "MGT 3398": 929,
     "MKTG 3396": 936,
     "MKTG 3398": 936
+  },
+  "non_stem": {
+    "BIOL 1011K": 630,
+    "BIOL 1012K": 630,
+    "ENVS 2202": 645
   }
 }

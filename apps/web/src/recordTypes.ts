@@ -38,6 +38,7 @@ export type Courses = Record<
     variable?: number[];
     hours_year?: string;
     business_url?: string;
+    non_stem_url?: string;
   }
 >;
 
@@ -52,6 +53,7 @@ export function recordCourses(
     if (code in named) continue;
     const amounts = entry.hours;
     const businessPage = directory.manifest.business_only?.[code];
+    const exclusionPage = directory.manifest.non_stem?.[code];
     courses[code] = {
       code,
       title: entry.title,
@@ -59,6 +61,9 @@ export function recordCourses(
       variable: amounts.length > 1 ? amounts : [],
       detail_url: source.url.split("#")[0] + "#page=" + entry.page,
       hours_year: source.edition,
+      non_stem_url: exclusionPage
+        ? source.url.split("#")[0] + "#page=" + exclusionPage
+        : undefined,
       business_url: businessPage
         ? source.url.split("#")[0] + "#page=" + businessPage
         : undefined,

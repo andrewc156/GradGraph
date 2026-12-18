@@ -140,7 +140,12 @@ BUSINESS_ONLY = re.compile(
 )
 
 
-def business_restrictions(text: str, source: Source, first: int, last: int) -> dict[str, int]:
+NON_STEM = re.compile(r"\bnot\s+allowed\s+for\s+(?P<scope>STEM\s+majors)\b", re.IGNORECASE)
+
+
+def restrictions(
+    text: str, source: Source, first: int, last: int, phrase: re.Pattern[str]
+) -> dict[str, int]:
     """The restriction can be on the page following the credit line."""
     pages = pages_of(text, source)[first - 1 : last]
     ends = list(accumulate(len(page) + 1 for page in pages))
@@ -149,12 +154,16 @@ def business_restrictions(text: str, source: Source, first: int, last: int) -> d
     limits = {}
     for i, heading in enumerate(headers):
         stop = headers[i + 1].start() if i + 1 < len(headers) else len(body)
-        if hit := BUSINESS_ONLY.search(body, heading.end(), stop):
+        if hit := phrase.search(body, heading.end(), stop):
             code = heading[1].upper() + " " + heading[2]
             if code in limits:
-                raise ValueError(f"Check the duplicate business credit restriction for {code}")
+                raise ValueError(f"Check the duplicate credit restriction for {code}")
             limits[code] = first + bisect_right(ends, hit.start("scope"))
     return limits
+
+
+def business_restrictions(text: str, source: Source, first: int, last: int) -> dict[str, int]:
+    return restrictions(text, source, first, last, BUSINESS_ONLY)
 
 
 def encode(entries: dict[str, CreditEntry]) -> bytes:
@@ -205,7 +214,7 @@ def generate(path: Path, degree: Edition, first: int, last: int) -> CreditDirect
         update={
             "source_id": "hours." + degree.year,
             "locator": f"Undergraduate course descriptions / PDF pp. {first}–{last}",
-            "finding": "Printed course titles and hours only. Omitted entries need confirmation. This does not establish eligibility or equivalence.",
+            "finding": "Printed titles, hours, BBA-only uses and express STEM exclusions. Other restrictions and course equivalence require review.",
         }
     )
     manifest = CreditManifest(
@@ -217,6 +226,7 @@ def generate(path: Path, degree: Edition, first: int, last: int) -> CreditDirect
         unresolved=unresolved,
         directed_study=directed_studies(entries, unresolved),
         business_only=business_restrictions(text, source, first, last),
+        non_stem=restrictions(text, source, first, last, NON_STEM),
     )
     book = CreditDirectory(manifest=manifest, entries=entries)
     verify(book, degree)

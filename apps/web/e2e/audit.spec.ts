@@ -282,6 +282,31 @@ test("an internship can earn credit while its degree restriction blocks a free e
   await expect(link).toHaveAttribute("href", /#page=1311$/);
 });
 
+test("a STEM exclusion follows the course code and its year through import", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New plan" }).click();
+  await page.getByRole("button", { name: "Paste or import CSV" }).click();
+  await page
+    .locator("textarea")
+    .fill(
+      "course,term,credits,grade,origin,status,topic\nENVS2202,Fall 2026,3,A,KSU,completed,",
+    );
+  await page.getByRole("button", { name: "Review courses" }).click();
+  const restriction = page.getByRole("link", { name: "Excludes STEM majors" });
+  await expect(restriction).toHaveAttribute("href", /#page=1003$/);
+  await page.getByRole("button", { name: "Apply import" }).click();
+  await page.getByRole("button", { name: "Audit", exact: true }).click();
+  await expect(page.locator(".summary-total")).toContainText("0 / 120");
+  await expect(page.locator(".facts")).toContainText("3Earned");
+  await expect(
+    page.getByText(/ENVS 2202 in Fall 2026 excludes STEM/),
+  ).toBeVisible();
+  await page.locator("summary").filter({ hasText: "Unused credit" }).click();
+  await expect(restriction).toHaveAttribute("href", /#page=1003$/);
+});
+
 test("preview before apply, remove and undo", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "New plan" }).click();

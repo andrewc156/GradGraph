@@ -687,6 +687,8 @@ export interface components {
             url: string;
             /** Business Url */
             business_url?: string | null;
+            /** Non Stem Url */
+            non_stem_url?: string | null;
         };
         /** CreditDirectory */
         CreditDirectory: {
@@ -724,6 +726,10 @@ export interface components {
             directed_study: string[];
             /** Business Only */
             business_only: {
+                [key: string]: number;
+            };
+            /** Non Stem */
+            non_stem: {
                 [key: string]: number;
             };
         };
