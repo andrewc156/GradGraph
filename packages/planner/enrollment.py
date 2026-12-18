@@ -9,6 +9,7 @@ import networkx as nx
 from pydantic import Field, model_validator
 
 from .catalog import CURRENT, DATA, Course, Source
+from .gpa import posted_gpa
 from .records import POINTS, Approval, Attempt, CourseCode, Identifier, Model, Term, term_number
 
 Timing = Literal["prior", "prior_or_same", "same_term"]
@@ -254,11 +255,14 @@ def enrollment_check(
             ok = permitted(approvals, "permission", course, term, topic, entry.id)
             return ([] if ok else [node.note]), []
         if node.operator == "standing":
-            resident = {}
-            for r in before:
-                if r.resident and r.grade not in {"K", "T", "EX"}:
-                    resident[r.key] = max(resident.get(r.key, 0), r.credits)
-            return ([] if sum(resident.values()) >= node.hours else [node.describe()]), []
+            snapshot = posted_gpa(before)
+            earned = sum(line.instruction_hours for line in snapshot.ledger)
+            if snapshot.ambiguities or any(row.renewal for row in before):
+                notes.append(
+                    f"Using {earned} earned KSU instruction hours. Confirm your classification "
+                    "after repeats, exclusions or Academic Renewal with the Registrar."
+                )
+            return ([] if earned >= node.hours else [f"{node.describe()} ({earned} counted)"]), []
         if node.course:
             if node.course == PAIRS.get(course) and permitted(
                 approvals, "pairing", course, term, topic, entry.id

@@ -7,6 +7,7 @@ from ortools.sat.python import cp_model
 
 from .domain import Domain, Option
 from .enrollment import PAIRS, Predicate, meets_grade, permitted, prerequisite_routes
+from .records import term_number
 from .scenario import PlanRequest
 
 type Truth = int | cp_model.IntVar
@@ -85,7 +86,7 @@ class EnrollmentModel:
         return Condition(evaluate(), {i: evaluate(i) for i in sorted(ids)})
 
     def threshold(self, groups, minimum: int) -> Condition:
-        # A multi-course approval and standing each count a credit identity at most once.
+        # Count each credit identity at most once for a multi-course approval.
         def reaches(omit=None):
             total = 0
             for choices in groups:
@@ -117,15 +118,52 @@ class EnrollmentModel:
         )
 
     def standing(self, t: int, hours: int) -> Condition:
-        groups = defaultdict(list)
-        for row in self.data.earlier:
-            if row.earned and row.resident and row.grade not in {"K", "T", "EX"}:
-                groups[row.key].append(("", row.credits, 1))
+        # Count earned hours only once, before the target term. The degree model
+        # excludes conflicting credit groups and allows one new slot per identity.
+        prior = {r.key: r for r in self.data.earned}
         for other in self.data.options:
             row = other.row
-            if row.earned and row.resident:
-                groups[row.key].append((row.id, row.credits, self.available(other, t, "prior")))
-        return self.threshold(groups.values(), hours)
+            if (
+                other.fixed
+                and row.earned
+                and term_number(row.term) < term_number(self.terms[t])
+                and (row.key not in prior or row.credit_rank > prior[row.key].credit_rank)
+            ):
+                prior[row.key] = row
+        baseline = sum(r.credits for r in prior.values() if r.instruction)
+        gains = {}
+        low = high = baseline
+        for other in self.data.options:
+            row = other.row
+            if other.fixed or not row.earned:
+                continue
+            previous = prior.get(row.key)
+            if previous and previous.credit_rank > row.credit_rank:
+                continue
+            gain = (row.credits if row.instruction else 0) - (
+                previous.credits if previous and previous.instruction else 0
+            )
+            if gain:
+                available = self.available(other, t, "prior")
+                if isinstance(available, int) and not available:
+                    continue
+                gains[row.id] = gain * available
+                low += min(0, gain)
+                high += max(0, gain)
+        if low >= hours or high < hours:
+            return Condition(int(low >= hours))
+
+        # Reuse the total so removing one predecessor takes a single difference.
+        total = self.model.new_int_var(0, high, "institutional_hours")
+        self.model.add(total == baseline + sum(gains.values()))
+
+        def reaches(value):
+            eligible = self.model.new_bool_var("standing")
+            self.model.add(value >= hours).only_enforce_if(eligible)
+            self.model.add(value < hours).only_enforce_if(~eligible)
+            return eligible
+
+        return Condition(reaches(total), {i: reaches(total - delta) for i, delta in gains.items()})
 
     def compile(self, option: Option, t: int, node: Predicate) -> Condition:
         entry = option.entry
