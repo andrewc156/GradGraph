@@ -366,6 +366,51 @@
       "non_stem": false,
       "repeat_condition": null
     },
+    "HMGT 3397": {
+      "title": "Work Experience In Hospitality Management",
+      "hours": [
+        0
+      ],
+      "source": {
+        "source_id": "course.HMGT3397.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=79&coid=128952",
+        "edition": "2025-2026",
+        "locator": "HMGT 3397 / course description",
+        "retrieved_at": "2026-12-18T22:09:06.457803+00:00",
+        "content_hash": "f0417902cfe7560ba96ce0227c43263410ff7eb8764da0a6ff05cc005d1ee307",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": false,
+      "non_stem": false,
+      "repeat_condition": null
+    },
+    "IS 3397": {
+      "title": "Experiential Learning in Information Systems",
+      "hours": [
+        0,
+        3
+      ],
+      "source": {
+        "source_id": "course.IS3397.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=79&coid=129382",
+        "edition": "2025-2026",
+        "locator": "IS 3397 / course description",
+        "retrieved_at": "2026-12-18T22:11:10.274214+00:00",
+        "content_hash": "fd73d809f7ea07a793bc205b302d8d3b0baba0e87316213fcc223bea798b174a",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": false,
+      "non_stem": false,
+      "repeat_condition": null
+    },
     "ISA 3396": {
       "title": "Cooperative Study in Information Security and Assurance",
       "hours": [
@@ -385,6 +430,28 @@
         "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
       },
       "business_only": true,
+      "non_stem": false,
+      "repeat_condition": null
+    },
+    "ISA 3397": {
+      "title": "Experiential Learning in Information Security and Assurance",
+      "hours": [
+        3
+      ],
+      "source": {
+        "source_id": "course.ISA3397.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=79&coid=129246",
+        "edition": "2025-2026",
+        "locator": "ISA 3397 / course description",
+        "retrieved_at": "2026-12-18T22:14:18.019050+00:00",
+        "content_hash": "f34f12e78753192b9d755e0edab103019f2f4e2feddb02afc567a5e9b8ffefa2",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": false,
       "non_stem": false,
       "repeat_condition": null
     },
@@ -436,6 +503,68 @@
         "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
       },
       "business_only": false,
+      "non_stem": false,
+      "repeat_condition": null
+    },
+    "MGT 3397": {
+      "title": "Internship and Experiential Learning in Management",
+      "hours": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "source": {
+        "source_id": "course.MGT3397.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=79&coid=129394",
+        "edition": "2025-2026",
+        "locator": "MGT 3397 / course description",
+        "retrieved_at": "2026-12-18T22:04:58.575474+00:00",
+        "content_hash": "5bdf41465fbdd21dcb5fe65a7166ebd3a4b0814a83d87535ec397c23426dca43",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": true,
+      "non_stem": false,
+      "repeat_condition": null
+    },
+    "MKTG 3397": {
+      "title": "Internship and Experiential Learning in Marketing & Professional Sales",
+      "hours": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "source": {
+        "source_id": "course.MKTG3397.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=79&coid=129395",
+        "edition": "2025-2026",
+        "locator": "MKTG 3397 / course description",
+        "retrieved_at": "2026-12-18T22:07:02.633862+00:00",
+        "content_hash": "b1c20e136d8fe7da677c15711092512df609d9c2c523c16f62862e6cc5d9a3d8",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": true,
       "non_stem": false,
       "repeat_condition": null
     },
@@ -513,5 +642,5 @@
       "repeat_condition": null
     }
   },
-  "digest": "4ab78e7b120e95636eb7f4ad0b971310b3198a8adc6098541212d9801f3cf52b"
+  "digest": "83260eb673842d15136f48ee50a02466bd0f37a700af4058761eb4e28028327c"
 }

@@ -387,7 +387,11 @@
       "BUSA 3397": "optional",
       "ECON 3397": "optional",
       "ENGR 3398": "only",
-      "FIN 3397": "optional"
+      "FIN 3397": "optional",
+      "HMGT 3397": "only",
+      "IS 3397": "optional",
+      "MGT 3397": "optional",
+      "MKTG 3397": "optional"
     },
     "2026-2027": {
       "ACCT 3397": "optional",

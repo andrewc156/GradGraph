@@ -322,6 +322,8 @@ def test_directed_research_and_directed_study_use_different_published_titles(yea
         ("Fall 2025", "BUSA 3397", "BBA", 3),
         ("Spring 2026", "ECON 3397", "BBA", 9),
         ("Fall 2025", "FIN 3397", "BBA", 9),
+        ("Spring 2026", "MGT 3397", "BBA", 9),
+        ("Summer 2026", "MKTG 3397", "BBA", 9),
         ("Fall 2025", "ENVS 2202", "STEM", 3),
         ("Fall 2025", "BIOL 1011K", "STEM", 4),
         ("Summer 2026", "BIOL 1012K", "STEM", 4),
@@ -349,7 +351,15 @@ def test_non_degree_restrictions_link_back_to_the_individual_course(
 
 
 @pytest.mark.parametrize(
-    "code,maximum", [("ACCT 3397", 12), ("BUSA 3397", 3), ("ECON 3397", 9), ("FIN 3397", 9)]
+    "code,maximum",
+    [
+        ("ACCT 3397", 12),
+        ("BUSA 3397", 3),
+        ("ECON 3397", 9),
+        ("FIN 3397", 9),
+        ("MGT 3397", 9),
+        ("MKTG 3397", 9),
+    ],
 )
 def test_variable_business_internship_keeps_its_published_range_and_su_accounting(code, maximum):
     assert load_pages(YEAR).entries[code].hours == list(range(maximum + 1))
@@ -363,13 +373,26 @@ def test_variable_business_internship_keeps_its_published_range_and_su_accountin
         assert business_only(row) == load_pages(YEAR).entries[code].source.url
 
 
-def test_page_for_a_noncredit_internship_cannot_grant_billable_hours():
+@pytest.mark.parametrize("code", ["ENGR 3398", "HMGT 3397"])
+def test_page_for_a_noncredit_internship_cannot_grant_billable_hours(code):
     for hours in (0, 3, 12):
-        row = Attempt(id="audit", course="ENGR 3398", term="Spring 2026", credits=hours, grade="A")
+        row = Attempt(id="audit", course=code, term="Spring 2026", credits=hours, grade="A")
         assert row.shows_enrollment and not row.gpa_bearing and not row.earned
         assert credit_citation(row, catalog(CURRENT)).hours == [0]
         result = audit(AuditRequest(attempts=[row]))
         assert result.posted.earned == result.posted.applied == 0
+
+
+@pytest.mark.parametrize("code,amounts", [("IS 3397", [0, 3]), ("ISA 3397", [3])])
+def test_experiential_learning_has_its_own_credit_options_and_no_bba_limit(code, amounts):
+    entry = load_pages(YEAR).entries[code]
+    assert entry.hours == amounts
+    for amount in amounts:
+        row = Attempt(id="project", course=code, credits=amount, term="Spring 2026", grade="A")
+        assert not business_only(row)
+        result = audit(AuditRequest(attempts=[row]))
+        assert result.posted.validated and result.posted.earned == result.posted.applied == amount
+        assert result.credit_sources[row.id].url == entry.source.url
 
 
 def test_separate_engineering_entry_confirms_four_hours_for_a_programming_alternative():
