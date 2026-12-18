@@ -140,6 +140,26 @@ function ImportSource({
   );
 }
 
+function CatalogEntry({ course }: { course: Courses[string] }) {
+  return (
+    <small>
+      {course.detail_url ? (
+        <a href={course.detail_url} target="_blank" rel="noreferrer">
+          {course.title} · KSU course entry
+        </a>
+      ) : (
+        <>{course.title} · Confirm credits with KSU</>
+      )}
+      {course.variable?.length
+        ? " · Allowed hours " + course.variable.join(", ")
+        : ""}
+      {course.listed_title && (
+        <span> · Listed elsewhere as {course.listed_title}</span>
+      )}
+    </small>
+  );
+}
+
 type FieldsProps = {
   row: Draft;
   courses: Courses;
@@ -231,7 +251,7 @@ function Fields({ row, courses, errors, update }: FieldsProps) {
         {select("origin", origins.options)}
         {select("status", statuses.options)}
       </div>
-      {courses[code] && <small>{courses[code].title}</small>}
+      {courses[code] && <CatalogEntry course={courses[code]} />}
       {!!suggestions.length && (
         <div className="record-matches">
           {suggestions.map((course) => (
@@ -379,7 +399,9 @@ function Attempts({
             </summary>
             <div className="record-detail">
               <div className="stack">
-                {!course && (
+                {course ? (
+                  <CatalogEntry course={course} />
+                ) : (
                   <strong>Check this course against the catalog.</strong>
                 )}
                 {external && (

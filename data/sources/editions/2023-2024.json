@@ -446,6 +446,19 @@
       "review_state": "checked",
       "format": "PDF",
       "finding": "Count at most one of MATH 1179 and MATH 1190. MATH 1189 can complete the MATH 1179 route to Calculus II."
+    },
+    {
+      "source_id": "historical.passing.2023-2024",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2023-2024-undergrad-catalog.pdf",
+      "edition": "2023-2024",
+      "locator": "Grading scale / PDF p. 52",
+      "retrieved_at": "2026-12-17T22:30:22.113179+00:00",
+      "content_hash": "6933cccd187f5cb1363ca1539802cb84293297f9677ebfffa2d53e4a651790e8",
+      "effective_from": "Fall 2023",
+      "effective_until": "Summer 2024",
+      "review_state": "checked",
+      "format": "PDF",
+      "finding": "D is a passing grade. Apply higher English composition, major, field and progression minimums separately. Check approved transfer equivalencies and prerequisites before enrollment."
     }
   ],
   "notes": [
@@ -453,7 +466,8 @@
     "Use two distinct approved laboratory sciences. Overlapping physics sets cannot both count. Each major carryover requires a real surplus.",
     "The BSCS entry permits MATH 1113 or higher for A2. The general science note names MATH 1113. Confirm a higher placement before relying on that option.",
     "Check topics and permissions for research, special topics and internships. No automatic equivalence is inferred from a changed prefix.",
-    "MATH 1179 and MATH 1190 cannot both earn credit. Check the MATH 1179 plus MATH 1189 route before planning Calculus II."
+    "MATH 1179 and MATH 1190 cannot both earn credit. Check the MATH 1179 plus MATH 1189 route before planning Calculus II.",
+    "Some course titles differ between the program or core lists and the course descriptions. The course descriptions supply the display titles for BIOL 1108, BIOL 1108L, BLCK 1102, FL 1002, MATH 1179, PERS 2700, PHYS 1112L, PHYS 2211L. Match the code and suffix on the official record."
   ],
   "recommendations": [],
   "coverage": {
@@ -469,5 +483,928 @@
   },
   "cumulative_minimum": false,
   "variable_credits": {},
-  "review_leads": []
+  "review_leads": [],
+  "course_details": {
+    "sources": {
+      "courses.2023-2024": {
+        "source_id": "courses.2023-2024",
+        "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2023-2024-undergrad-catalog.pdf",
+        "edition": "2023-2024",
+        "locator": "Course descriptions / see individual PDF pages",
+        "retrieved_at": "2026-12-17T22:30:22.113179+00:00",
+        "content_hash": "6933cccd187f5cb1363ca1539802cb84293297f9677ebfffa2d53e4a651790e8",
+        "effective_from": "Fall 2023",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "PDF",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      }
+    },
+    "entries": {
+      "BLCK 1102": {
+        "title": "Issues in Black Studies",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 598
+      },
+      "AMST 1102": {
+        "title": "American Identities",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 604
+      },
+      "ANTH 1102": {
+        "title": "Introduction to Anthropology",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 607
+      },
+      "ART 1107": {
+        "title": "Art in Society",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 636
+      },
+      "ASIA 1102": {
+        "title": "Introduction to Asian Cultures",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 669
+      },
+      "BIOL 1107": {
+        "title": "Principles of Biology I",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 675
+      },
+      "BIOL 1107L": {
+        "title": "Principles of Biology I Laboratory",
+        "hours": [
+          1
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 675
+      },
+      "BIOL 1108": {
+        "title": "Principles of Biology II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 675
+      },
+      "BIOL 1108L": {
+        "title": "Principles of Biology II Laboratory",
+        "hours": [
+          1
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 676
+      },
+      "CHEM 1211": {
+        "title": "Principles of Chemistry I",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 699
+      },
+      "CHEM 1211L": {
+        "title": "Principles of Chemistry Laboratory I",
+        "hours": [
+          1
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 699
+      },
+      "CHEM 1212": {
+        "title": "Principles of Chemistry II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 699
+      },
+      "CHEM 1212L": {
+        "title": "Principles of Chemistry Laboratory II",
+        "hours": [
+          1
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 699
+      },
+      "CHIN 1002": {
+        "title": "Elementary Chinese II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 711
+      },
+      "COMM 1100": {
+        "title": "Human Communication",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 723
+      },
+      "CS 3305": {
+        "title": "Data Structures",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 749
+      },
+      "CS 3410": {
+        "title": "Introduction to Database Systems",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 749
+      },
+      "CS 3502": {
+        "title": "Operating Systems",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 749
+      },
+      "CS 3503": {
+        "title": "Computer Organization and Architecture",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 750
+      },
+      "CS 3622": {
+        "title": "Fundamentals of Data Communications",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 750
+      },
+      "CS 3626": {
+        "title": "Cryptography",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 750
+      },
+      "CS 3642": {
+        "title": "Artificial Intelligence",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 751
+      },
+      "CS 4265": {
+        "title": "Big Data Analytics",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 751
+      },
+      "CS 4267": {
+        "title": "Machine Learning",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 751
+      },
+      "CS 4277": {
+        "title": "Deep Learning",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 752
+      },
+      "CS 4306": {
+        "title": "Algorithm Analysis",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 752
+      },
+      "CS 4308": {
+        "title": "Concepts of Programming Languages",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 752
+      },
+      "CS 4412": {
+        "title": "Data Mining",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 753
+      },
+      "CS 4422": {
+        "title": "Information Retrieval",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 753
+      },
+      "CS 4491": {
+        "title": "Advanced Topics in Computer Science",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 753
+      },
+      "CS 4492": {
+        "title": "Undergraduate Research",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 754
+      },
+      "CS 4504": {
+        "title": "Parallel and Distributed Computing",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 754
+      },
+      "CS 4522": {
+        "title": "HPC & Parallel Programming",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 755
+      },
+      "CS 4524": {
+        "title": "Cloud Computing",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 755
+      },
+      "CS 4612": {
+        "title": "Software Security",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 755
+      },
+      "CS 4622": {
+        "title": "Computer Networks",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 756
+      },
+      "CS 4626": {
+        "title": "Computer and Network Security",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 756
+      },
+      "CS 4722": {
+        "title": "Computer Graphics and Multimedia",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 757
+      },
+      "CS 4732": {
+        "title": "Machine Vision",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 758
+      },
+      "CS 4742": {
+        "title": "Natural Language Processing",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 758
+      },
+      "CS 4850": {
+        "title": "Computer Science Senior Project",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 758
+      },
+      "CSE 1321": {
+        "title": "Programming and Problem Solving I",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 759
+      },
+      "CSE 1321L": {
+        "title": "Programming and Problem Solving I Laboratory",
+        "hours": [
+          1
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 759
+      },
+      "CSE 1322": {
+        "title": "Programming and Problem Solving II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 760
+      },
+      "CSE 1322L": {
+        "title": "Programming and Problem Solving II Laboratory",
+        "hours": [
+          1
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 760
+      },
+      "CSE 3801": {
+        "title": "Professional Practices and Ethics",
+        "hours": [
+          2
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 761
+      },
+      "CSE 4983": {
+        "title": "CSE Computing Internship",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 761
+      },
+      "CRJU 1101": {
+        "title": "Foundations of Criminal Justice",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 772
+      },
+      "DANC 1107": {
+        "title": "Dance in Society",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 793
+      },
+      "ECON 1000": {
+        "title": "Contemporary Economic Issues",
+        "hours": [
+          2
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 819
+      },
+      "ECON 2106": {
+        "title": "Principles of Microeconomics",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 819
+      },
+      "ENGL 1101": {
+        "title": "English Composition I",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 870
+      },
+      "ENGL 1102": {
+        "title": "English Composition II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 870
+      },
+      "ENGL 2110": {
+        "title": "World Literature",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 871
+      },
+      "ENGL 2120": {
+        "title": "British Literature",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 871
+      },
+      "ENGL 2130": {
+        "title": "American Literature",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 871
+      },
+      "ENGL 2140": {
+        "title": "African American Literature",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 872
+      },
+      "FL 1002": {
+        "title": "Elementary Foreign Language II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 909
+      },
+      "FREN 1002": {
+        "title": "Elementary French II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 914
+      },
+      "GWST 1102": {
+        "title": "Love and Sex",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 917
+      },
+      "GEOG 1101": {
+        "title": "Introduction to Human Geography",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 922
+      },
+      "GRMN 1002": {
+        "title": "Elementary German II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 935
+      },
+      "HIST 1100": {
+        "title": "Survey of World History",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 962
+      },
+      "HIST 1111": {
+        "title": "Survey of World History I",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 963
+      },
+      "HIST 1112": {
+        "title": "Survey of World History II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 963
+      },
+      "HIST 2111": {
+        "title": "Survey of U.S. History I",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 963
+      },
+      "HIST 2112": {
+        "title": "Survey of U.S. History II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 963
+      },
+      "IT 4823": {
+        "title": "Information Security Administration & Privacy",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1034
+      },
+      "IT 4833": {
+        "title": "Wireless Security",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1034
+      },
+      "IT 4843": {
+        "title": "Ethical Hacking for Effective Defense",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1035
+      },
+      "IT 4853": {
+        "title": "Computer Forensics",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1035
+      },
+      "IT 4883": {
+        "title": "Infrastructure Defense",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1035
+      },
+      "STS 1101": {
+        "title": "Science, Technology, and Society",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1048
+      },
+      "ITAL 1002": {
+        "title": "Elementary Italian II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1052
+      },
+      "JAPN 1002": {
+        "title": "Elementary Japanese II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1055
+      },
+      "KOR 1002": {
+        "title": "Elementary Korean II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1056
+      },
+      "LATN 1002": {
+        "title": "Elementary Latin II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1058
+      },
+      "LALS 1102": {
+        "title": "Understanding Latin America",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1059
+      },
+      "LDRS 2300": {
+        "title": "Leadership & Intercultural Competence",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1061
+      },
+      "MATH 1113": {
+        "title": "Precalculus",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1081
+      },
+      "MATH 1179": {
+        "title": "Calculus for Life Sciences",
+        "hours": [
+          4
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1082
+      },
+      "MATH 1190": {
+        "title": "Calculus I",
+        "hours": [
+          4
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1082
+      },
+      "MATH 2202": {
+        "title": "Calculus II",
+        "hours": [
+          4
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1083
+      },
+      "MATH 2345": {
+        "title": "Discrete Mathematics",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1084
+      },
+      "MATH 3260": {
+        "title": "Linear Algebra I",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1085
+      },
+      "MUSI 1107": {
+        "title": "Music in Society",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1121
+      },
+      "PAX 1102": {
+        "title": "Understanding Peace and Conflict",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1162
+      },
+      "PERS 2700": {
+        "title": "Perspectives on the World of Work",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1163
+      },
+      "PHIL 2010": {
+        "title": "Introduction to Philosophy",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1163
+      },
+      "PHYS 1111": {
+        "title": "Introductory Physics I",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1168
+      },
+      "PHYS 1111L": {
+        "title": "Introductory Physics Laboratory I",
+        "hours": [
+          1
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1168
+      },
+      "PHYS 1112": {
+        "title": "Introductory Physics II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1168
+      },
+      "PHYS 1112L": {
+        "title": "Introductory Physics Laboratory II",
+        "hours": [
+          1
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1169
+      },
+      "PHYS 2211": {
+        "title": "Principles of Physics I",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1169
+      },
+      "PHYS 2211L": {
+        "title": "Principles of Physics Laboratory I",
+        "hours": [
+          1
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1169
+      },
+      "PHYS 2212": {
+        "title": "Principles of Physics II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1170
+      },
+      "PHYS 2212L": {
+        "title": "Principles of Physics Laboratory II",
+        "hours": [
+          1
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1170
+      },
+      "POLS 1101": {
+        "title": "American Government",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1177
+      },
+      "POLS 2401": {
+        "title": "Global Issues",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1179
+      },
+      "PORT 1002": {
+        "title": "Elementary Portuguese II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1195
+      },
+      "PSYC 1101": {
+        "title": "Introduction to General Psychology",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1196
+      },
+      "RELS 1102": {
+        "title": "Introduction to Religion",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1208
+      },
+      "RUSS 1002": {
+        "title": "Elementary Russian II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1210
+      },
+      "SOCI 1101": {
+        "title": "Introduction to Sociology",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1216
+      },
+      "SWE 3313": {
+        "title": "Introduction to Software Engineering",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1224
+      },
+      "SWE 3633": {
+        "title": "Software Architecture and Design",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1224
+      },
+      "SWE 3643": {
+        "title": "Software Testing & Quality Assurance",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1224
+      },
+      "SWE 3683": {
+        "title": "Embedded Systems Analysis and Design",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1225
+      },
+      "SWE 4633": {
+        "title": "Cloud Software Development",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1225
+      },
+      "SPAN 1002": {
+        "title": "Elementary Spanish II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1228
+      },
+      "STAT 2332": {
+        "title": "Probability and Data Analysis",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1239
+      },
+      "TCOM 2010": {
+        "title": "Technical Writing",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1246
+      },
+      "TPS 1107": {
+        "title": "Theatre in Society",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2023-2024",
+        "page": 1251
+      }
+    }
+  }
 }

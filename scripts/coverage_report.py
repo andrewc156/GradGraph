@@ -18,6 +18,7 @@ def report() -> str:
         "major",
         "electives",
         "grades",
+        "course_details",
         "prerequisites",
         "equivalents",
         "graduation",
@@ -41,7 +42,7 @@ def report() -> str:
             "The [original index](../GradGraph_KSU_Catalogs.json) supplies discovery links and cross-checks."
         ),
         "",
-        "| Edition | Paths | " + " | ".join(k.title() for k in keys) + " |",
+        "| Edition | Paths | " + " | ".join(k.replace("_", " ").title() for k in keys) + " |",
         "|---|---:|" + "---|" * len(keys),
     ]
     for item in items:
@@ -68,6 +69,7 @@ def report() -> str:
             "| Math, science, field and carryovers | Reject missing labs, missing surplus and invented credit. | [Allocation](../tests/test_audit.py), [tampering](../tests/test_audit_extra.py) |",
             "| Major, additional and electives | No credit reuse. Check the CS quota, the upper math choice, retired labs and all three concentrations. | [Year-specific ledgers](../tests/test_editions.py) |",
             "| Equivalence | A shared number cannot authorize a prefix substitution. Scope and date limit each decision. | [Approval cases](../tests/test_audit.py) |",
+            "| Course details | Check source digests and PDF pages or dated course links. Require exact allowed credits. | [Checks](../tests/test_course_evidence.py), [verification instructions](import.md) |",
             "| Catalog status | A qualifying summer counts. A missed academic year, major change or readmission limits the window. | [Eligibility](../tests/test_history.py), [comparison](../tests/test_compare.py) |",
             "| Graduation | Verify residence, level, institutional and cumulative GPAs, and the four legislative requirements. | [Checks](../tests/test_graduation.py), [GPA](../tests/test_gpa.py) |",
             "",
@@ -90,6 +92,25 @@ def report() -> str:
             + f"Options include {', '.join(item.pathways.values())}."
         )
         lines.append("")
+        details = [course for course in e.courses.values() if course.detail_url]
+        unresolved = sorted(c.code for c in e.courses.values() if not c.detail_url)
+        lines.append(
+            f"Course descriptions checked for {len(details)} of {len(e.courses)} named courses. "
+            f"[Dated entries and page numbers](../data/sources/editions/{e.year}.json) appear under `course_details`. "
+            "The description supplies the display title when a list uses different wording."
+        )
+        if unresolved:
+            lines.append("")
+            lines.append(
+                "Unconfirmed course details include "
+                + (
+                    ", ".join(unresolved)
+                    if len(unresolved) <= 20
+                    else f"{len(unresolved)} codes. See the edition file for all course labels"
+                )
+                + "."
+            )
+        lines.append("")
         for s in e.sources:
             lines.append(
                 f"- [{s.locator}]({s.url}) · {s.retrieved_at[:10] if s.retrieved_at else 'no capture'} · {s.review_state}. {s.finding}"
@@ -111,6 +132,17 @@ def report() -> str:
     )
     for year, next_year in pairwise(YEARS):
         lines.extend([f"### {year} → {next_year}", ""])
+        before_codes = catalog(year).courses.keys()
+        after_codes = catalog(next_year).courses.keys()
+        if before_codes != after_codes:
+            if before_codes - after_codes:
+                lines.append(
+                    "- Removed from the lists · " + ", ".join(sorted(before_codes - after_codes))
+                )
+            if after_codes - before_codes:
+                lines.append(
+                    "- Added to the lists · " + ", ".join(sorted(after_codes - before_codes))
+                )
         for c in difference(catalog(year), catalog(next_year)).changes:
             if c.kind == "sequence":
                 before, after = (

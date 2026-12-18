@@ -314,10 +314,10 @@
     "FREN 1002": "Introduction to French Language and Culture II",
     "GRMN 1002": "Introduction to German Language and Culture II",
     "ITAL 1002": "Introduction to Italian Language and Culture II",
-    "JPN 1002": "FL 1002 option · JPN 1002 (confirm catalog title)",
+    "JPN 1002": "Introduction to Japanese Language and Culture II",
     "KOR 1002": "Introduction to Korean Language and Culture II",
     "LATN 1002": "Introduction to Latin Language and Culture II",
-    "PORT 1002": "Introduction to Portuguese Language and Lusophone Cultures",
+    "PORT 1002": "Introduction to Portuguese Language and Lusophone Cultures II",
     "RUSS 1002": "Introduction to Russian Language and Culture II",
     "SPAN 1002": "Introduction to Spanish Language and Culture II",
     "CSE 1321": "Programming and Problem Solving I",
@@ -446,6 +446,19 @@
       "review_state": "checked",
       "format": "PDF",
       "finding": "The archived policy confirms C in both compositions, the major and lower-division major or field courses. Current graduation checks are separate."
+    },
+    {
+      "source_id": "historical.passing.2019-2020",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2019-2020-undergrad-catalog.pdf",
+      "edition": "2019-2020",
+      "locator": "Grading scale / PDF p. 70",
+      "retrieved_at": "2026-12-17T22:30:29.795195+00:00",
+      "content_hash": "2b1ea48aef800c8b93eeee963919d1f8059ac0adc0323190ef49a133a50fd3ca",
+      "effective_from": "Fall 2019",
+      "effective_until": "Summer 2020",
+      "review_state": "checked",
+      "format": "PDF",
+      "finding": "D is a passing grade. Apply higher English composition, major, field and progression minimums separately. Check approved transfer equivalencies and prerequisites before enrollment."
     }
   ],
   "notes": [
@@ -502,5 +515,970 @@
       "source_id": "advising.2019-2020",
       "question": "Will advising accept earlier CS 4365 for CS 4265 on the 2019–20 audit?"
     }
-  ]
+  ],
+  "course_details": {
+    "sources": {
+      "courses.2019-2020": {
+        "source_id": "courses.2019-2020",
+        "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2019-2020-undergrad-catalog.pdf",
+        "edition": "2019-2020",
+        "locator": "Course descriptions / see individual PDF pages",
+        "retrieved_at": "2026-12-17T22:30:29.795195+00:00",
+        "content_hash": "2b1ea48aef800c8b93eeee963919d1f8059ac0adc0323190ef49a133a50fd3ca",
+        "effective_from": "Fall 2019",
+        "effective_until": "Summer 2020",
+        "review_state": "checked",
+        "format": "PDF",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      }
+    },
+    "entries": {
+      "AADS 1102": {
+        "title": "Issues in African and African Diaspora Studies",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 616
+      },
+      "AMST 1102": {
+        "title": "American Identities",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 619
+      },
+      "ANTH 1102": {
+        "title": "Introduction to Anthropology",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 621
+      },
+      "ART 1107": {
+        "title": "Art in Society",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 652
+      },
+      "ASIA 1102": {
+        "title": "Introduction to Asian Cultures",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 680
+      },
+      "BIOL 1107": {
+        "title": "Biological Principles I",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 685
+      },
+      "BIOL 1107L": {
+        "title": "Biological Principles I Laboratory",
+        "hours": [
+          1
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 685
+      },
+      "BIOL 1108": {
+        "title": "Biological Principles II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 685
+      },
+      "BIOL 1108L": {
+        "title": "Biological Principles II Laboratory",
+        "hours": [
+          1
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 685
+      },
+      "CHEM 1211": {
+        "title": "General Chemistry I",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 712
+      },
+      "CHEM 1211L": {
+        "title": "General Chemistry I Laboratory",
+        "hours": [
+          1
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 713
+      },
+      "CHEM 1212": {
+        "title": "General Chemistry II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 713
+      },
+      "CHEM 1212L": {
+        "title": "General Chemistry II Laboratory",
+        "hours": [
+          1
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 713
+      },
+      "CHIN 1002": {
+        "title": "Introduction to Chinese Language and Culture II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 728
+      },
+      "COM 1100": {
+        "title": "Human Communication",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 752
+      },
+      "CGDD 4203": {
+        "title": "Mobile & Casual Game Development",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 774
+      },
+      "CS 3305": {
+        "title": "Data Structures",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 777
+      },
+      "CS 3305L": {
+        "title": "Data Structures Lab",
+        "hours": [
+          1
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 777
+      },
+      "CS 3410": {
+        "title": "Introduction to Database Systems",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 777
+      },
+      "CS 3502": {
+        "title": "Operating Systems",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 778
+      },
+      "CS 3503": {
+        "title": "Computer Organization and Architecture",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 778
+      },
+      "CS 3503L": {
+        "title": "Computer Organization and Architecture Lab",
+        "hours": [
+          1
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 778
+      },
+      "CS 4242": {
+        "title": "Artificial Intelligence",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 778
+      },
+      "CS 4265": {
+        "title": "Big Data Analytics",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 779
+      },
+      "CS 4267": {
+        "title": "Machine Learning",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 779
+      },
+      "CS 4270": {
+        "title": "Intelligent Systems in Bioinformatics",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 779
+      },
+      "CS 4306": {
+        "title": "Algorithm Analysis",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 780
+      },
+      "CS 4308": {
+        "title": "Concepts of Programming Languages",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 780
+      },
+      "CS 4322": {
+        "title": "Mobile Software Development",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 780
+      },
+      "CS 4400": {
+        "title": "Directed Studies",
+        "hours": [
+          1,
+          2,
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 781
+      },
+      "CS 4412": {
+        "title": "Data Mining",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 781
+      },
+      "CS 4491": {
+        "title": "Advanced Topics in Computer Science",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 781
+      },
+      "CS 4504": {
+        "title": "Distributed Computing",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 781
+      },
+      "CS 4512": {
+        "title": "Systems Programming",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 782
+      },
+      "CS 4514": {
+        "title": "Real-Time Systems",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 782
+      },
+      "CS 4522": {
+        "title": "HPC & Parallel Programming",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 782
+      },
+      "CS 4523": {
+        "title": "Programming Massively Parallel Processors",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 782
+      },
+      "CS 4524": {
+        "title": "Cloud Computing",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 783
+      },
+      "CS 4612": {
+        "title": "Secure Software Development",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 783
+      },
+      "CS 4622": {
+        "title": "Computer Networks",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 783
+      },
+      "CS 4632": {
+        "title": "Modeling and Simulation",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 783
+      },
+      "CS 4712": {
+        "title": "User Interface Engineering",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 784
+      },
+      "CS 4720": {
+        "title": "Internet Programming",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 784
+      },
+      "CS 4722": {
+        "title": "Computer Graphics and Multimedia",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 784
+      },
+      "CS 4732": {
+        "title": "Machine Vision",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 785
+      },
+      "CS 4850": {
+        "title": "Computer Science Senior Project",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 785
+      },
+      "CSE 1321": {
+        "title": "Programming and Problem Solving I",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 786
+      },
+      "CSE 1321L": {
+        "title": "Programming and Problem Solving I Laboratory",
+        "hours": [
+          1
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 786
+      },
+      "CSE 1322": {
+        "title": "Programming and Problem Solving II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 787
+      },
+      "CSE 1322L": {
+        "title": "Programming and Problem Solving II Laboratory",
+        "hours": [
+          1
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 787
+      },
+      "CSE 3801": {
+        "title": "Professional Practices and Ethics",
+        "hours": [
+          2
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 788
+      },
+      "CRJU 1101": {
+        "title": "Foundations of Criminal Justice",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 801
+      },
+      "DANC 1107": {
+        "title": "Dance in Society",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 824
+      },
+      "ECON 1000": {
+        "title": "Contemporary Economic Issues",
+        "hours": [
+          2
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 851
+      },
+      "ECON 2100": {
+        "title": "Principles of Microeconomics",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 851
+      },
+      "ENGL 1101": {
+        "title": "Composition I",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 906
+      },
+      "ENGL 1102": {
+        "title": "Composition II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 907
+      },
+      "ENGL 2110": {
+        "title": "World Literature",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 907
+      },
+      "ENGL 2111": {
+        "title": "Early World Literature",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 907
+      },
+      "ENGL 2112": {
+        "title": "World Literature mid 1600s to Present",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 907
+      },
+      "ENGL 2120": {
+        "title": "British Literature",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 907
+      },
+      "ENGL 2121": {
+        "title": "Early British Literature",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 908
+      },
+      "ENGL 2122": {
+        "title": "British Literature late 1700s to Present",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 908
+      },
+      "ENGL 2130": {
+        "title": "American Literature",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 908
+      },
+      "ENGL 2131": {
+        "title": "Early American Literature",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 908
+      },
+      "ENGL 2132": {
+        "title": "American Literature mid 1800s to Present",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 908
+      },
+      "ENGL 2300": {
+        "title": "African-American Literature",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 910
+      },
+      "FL 1002": {
+        "title": "Introduction to Foreign Language and Culture II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 946
+      },
+      "FREN 1002": {
+        "title": "Introduction to French Language and Culture II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 952
+      },
+      "GWST 1102": {
+        "title": "Love and Sex",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 956
+      },
+      "GEOG 1101": {
+        "title": "Introduction to Human Geography",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 963
+      },
+      "GRMN 1002": {
+        "title": "Introduction to German Language and Culture II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 973
+      },
+      "HIST 1100": {
+        "title": "Introduction to World History",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 999
+      },
+      "HIST 1111": {
+        "title": "Pre-Modern World History",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 999
+      },
+      "HIST 1112": {
+        "title": "Modern World History",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1000
+      },
+      "HIST 2111": {
+        "title": "United States History to 1877",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1000
+      },
+      "HIST 2112": {
+        "title": "United States History Since 1877",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1000
+      },
+      "STS 1101": {
+        "title": "Science, Technology, and Society",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1082
+      },
+      "ITAL 1002": {
+        "title": "Introduction to Italian Language and Culture II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1086
+      },
+      "JPN 1002": {
+        "title": "Introduction to Japanese Language and Culture II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1090
+      },
+      "KOR 1002": {
+        "title": "Introduction to Korean Language and Culture II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1091
+      },
+      "LATN 1002": {
+        "title": "Introduction to Latin Language and Culture II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1095
+      },
+      "LALS 1102": {
+        "title": "Understanding Latin America",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1097
+      },
+      "LDRS 2300": {
+        "title": "Leadership & Intercultural Competence",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1099
+      },
+      "MATH 1113": {
+        "title": "Precalculus",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1122
+      },
+      "MATH 1190": {
+        "title": "Calculus I",
+        "hours": [
+          4
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1123
+      },
+      "MATH 2202": {
+        "title": "Calculus II",
+        "hours": [
+          4
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1124
+      },
+      "MATH 2345": {
+        "title": "Discrete Mathematics",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1125
+      },
+      "MATH 3260": {
+        "title": "Linear Algebra I",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1126
+      },
+      "MATH 3261": {
+        "title": "Numerical Methods I",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1126
+      },
+      "MATH 3272": {
+        "title": "Introduction to Linear Programming",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1126
+      },
+      "MATH 3332": {
+        "title": "Probability and Inference",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1128
+      },
+      "MUSI 1107": {
+        "title": "Music in Society",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1163
+      },
+      "PAX 1102": {
+        "title": "Understanding Peace and Conflict",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1207
+      },
+      "PHIL 2200": {
+        "title": "Ways of Knowing",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1210
+      },
+      "PHYS 1111": {
+        "title": "Introductory Physics I",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1215
+      },
+      "PHYS 1111L": {
+        "title": "Introductory Physics Laboratory I",
+        "hours": [
+          1
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1215
+      },
+      "PHYS 1112": {
+        "title": "Introductory Physics II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1215
+      },
+      "PHYS 1112L": {
+        "title": "Introductory Physics Laboratory II",
+        "hours": [
+          1
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1216
+      },
+      "PHYS 2211": {
+        "title": "Principles of Physics I",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1216
+      },
+      "PHYS 2211L": {
+        "title": "Principles of Physics Laboratory I",
+        "hours": [
+          1
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1216
+      },
+      "PHYS 2212": {
+        "title": "Principles of Physics II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1217
+      },
+      "PHYS 2212L": {
+        "title": "Principles of Physics Laboratory II",
+        "hours": [
+          1
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1217
+      },
+      "POLS 1101": {
+        "title": "American Government",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1223
+      },
+      "POLS 2401": {
+        "title": "Global Issues",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1225
+      },
+      "PORT 1002": {
+        "title": "Introduction to Portuguese Language and Lusophone Cultures II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1243
+      },
+      "PSYC 1101": {
+        "title": "Introduction to General Psychology",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1245
+      },
+      "RELS 1102": {
+        "title": "Introduction to Religion",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1259
+      },
+      "RUSS 1002": {
+        "title": "Introduction to Russian Language and Culture II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1264
+      },
+      "SOCI 1101": {
+        "title": "Introduction to Sociology",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1271
+      },
+      "SWE 3313": {
+        "title": "Introduction to Software Engineering",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1281
+      },
+      "SWE 3633": {
+        "title": "Software Architecture and Design",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1281
+      },
+      "SWE 3643": {
+        "title": "Software Testing & Quality Assurance",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1281
+      },
+      "SWE 3683": {
+        "title": "Embedded Systems Analysis and Design",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1282
+      },
+      "SWE 4633": {
+        "title": "Component-Based Software Development",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1283
+      },
+      "SPAN 1002": {
+        "title": "Introduction to Spanish Language and Culture II",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1285
+      },
+      "TCOM 2010": {
+        "title": "Technical Writing",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1313
+      },
+      "TPS 1107": {
+        "title": "Theatre in Society",
+        "hours": [
+          3
+        ],
+        "source_id": "courses.2019-2020",
+        "page": 1319
+      }
+    }
+  }
 }

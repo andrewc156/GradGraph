@@ -576,6 +576,10 @@ export interface components {
              * @default false
              */
             repeatable: boolean;
+            /** Detail Url */
+            detail_url?: string | null;
+            /** Listed Title */
+            listed_title?: string | null;
         };
         /** CourseChange */
         CourseChange: {
@@ -1313,6 +1317,10 @@ export interface components {
              * @default false
              */
             repeatable: boolean;
+            /** Detail Url */
+            detail_url?: string | null;
+            /** Listed Title */
+            listed_title?: string | null;
             /** Id */
             id: string;
             rule: components["schemas"]["Predicate"];

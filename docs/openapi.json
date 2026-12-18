@@ -1580,6 +1580,29 @@
             "type": "boolean",
             "title": "Repeatable",
             "default": false
+          },
+          "detail_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^https://(?:[\\w-]+\\.)?kennesaw\\.edu/"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail Url"
+          },
+          "listed_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Listed Title"
           }
         },
         "additionalProperties": false,
@@ -3737,6 +3760,29 @@
             "type": "boolean",
             "title": "Repeatable",
             "default": false
+          },
+          "detail_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^https://(?:[\\w-]+\\.)?kennesaw\\.edu/"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail Url"
+          },
+          "listed_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Listed Title"
           },
           "id": {
             "type": "string",

@@ -1,5 +1,5 @@
 {
-  "version": "e4a32b8ec19de9be",
+  "version": "5904b42743888a0e",
   "year": "2018-2019",
   "program": "Computer Science, B.S.",
   "institution": "Kennesaw State University",
@@ -872,7 +872,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=648"
     },
     "ENGL 1102": {
       "code": "ENGL 1102",
@@ -880,7 +881,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=648"
     },
     "MATH 1113": {
       "code": "MATH 1113",
@@ -888,7 +890,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=795"
     },
     "MATH 1190": {
       "code": "MATH 1190",
@@ -896,7 +899,8 @@
       "credits": 4,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=795"
     },
     "ECON 1000": {
       "code": "ECON 1000",
@@ -904,7 +908,8 @@
       "credits": 2,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=611"
     },
     "AADS 1102": {
       "code": "AADS 1102",
@@ -912,7 +917,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=454"
     },
     "AMST 1102": {
       "code": "AMST 1102",
@@ -920,7 +926,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=456"
     },
     "ASIA 1102": {
       "code": "ASIA 1102",
@@ -928,7 +935,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=496"
     },
     "COM 1100": {
       "code": "COM 1100",
@@ -936,7 +944,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=544"
     },
     "FL 1002": {
       "code": "FL 1002",
@@ -944,7 +953,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=675"
     },
     "GWST 1102": {
       "code": "GWST 1102",
@@ -952,7 +962,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=682"
     },
     "LALS 1102": {
       "code": "LALS 1102",
@@ -960,7 +971,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=777"
     },
     "LDRS 2300": {
       "code": "LDRS 2300",
@@ -968,7 +980,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=779"
     },
     "PAX 1102": {
       "code": "PAX 1102",
@@ -976,7 +989,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=850"
     },
     "PHIL 2200": {
       "code": "PHIL 2200",
@@ -984,7 +998,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=852"
     },
     "POLS 2401": {
       "code": "POLS 2401",
@@ -992,7 +1007,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=863"
     },
     "RELS 1102": {
       "code": "RELS 1102",
@@ -1000,7 +1016,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=885"
     },
     "ENGL 2110": {
       "code": "ENGL 2110",
@@ -1008,7 +1025,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=648"
     },
     "ENGL 2111": {
       "code": "ENGL 2111",
@@ -1016,7 +1034,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=648"
     },
     "ENGL 2112": {
       "code": "ENGL 2112",
@@ -1024,7 +1043,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=649"
     },
     "ENGL 2120": {
       "code": "ENGL 2120",
@@ -1032,7 +1052,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=649"
     },
     "ENGL 2121": {
       "code": "ENGL 2121",
@@ -1040,7 +1061,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=649"
     },
     "ENGL 2122": {
       "code": "ENGL 2122",
@@ -1048,7 +1070,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=649"
     },
     "ENGL 2130": {
       "code": "ENGL 2130",
@@ -1056,7 +1079,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=649"
     },
     "ENGL 2131": {
       "code": "ENGL 2131",
@@ -1064,7 +1088,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=649"
     },
     "ENGL 2132": {
       "code": "ENGL 2132",
@@ -1072,7 +1097,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=649"
     },
     "ENGL 2300": {
       "code": "ENGL 2300",
@@ -1080,7 +1106,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=650"
     },
     "ART 1107": {
       "code": "ART 1107",
@@ -1088,7 +1115,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=478"
     },
     "DANC 1107": {
       "code": "DANC 1107",
@@ -1096,7 +1124,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=593"
     },
     "MUSI 1107": {
       "code": "MUSI 1107",
@@ -1104,7 +1133,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=821"
     },
     "TPS 1107": {
       "code": "TPS 1107",
@@ -1112,7 +1142,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=924"
     },
     "MATH 2202": {
       "code": "MATH 2202",
@@ -1120,7 +1151,8 @@
       "credits": 4,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=796"
     },
     "CHEM 1211": {
       "code": "CHEM 1211",
@@ -1128,7 +1160,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=518"
     },
     "CHEM 1211L": {
       "code": "CHEM 1211L",
@@ -1136,7 +1169,8 @@
       "credits": 1,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=519"
     },
     "PHYS 2211": {
       "code": "PHYS 2211",
@@ -1144,7 +1178,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=856"
     },
     "PHYS 2211L": {
       "code": "PHYS 2211L",
@@ -1152,7 +1187,8 @@
       "credits": 1,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=857"
     },
     "BIOL 1107": {
       "code": "BIOL 1107",
@@ -1160,7 +1196,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=499"
     },
     "BIOL 1107L": {
       "code": "BIOL 1107L",
@@ -1168,7 +1205,8 @@
       "credits": 1,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=500"
     },
     "CHEM 1212": {
       "code": "CHEM 1212",
@@ -1176,7 +1214,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=519"
     },
     "CHEM 1212L": {
       "code": "CHEM 1212L",
@@ -1184,7 +1223,8 @@
       "credits": 1,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=519"
     },
     "PHYS 2212": {
       "code": "PHYS 2212",
@@ -1192,7 +1232,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=857"
     },
     "PHYS 2212L": {
       "code": "PHYS 2212L",
@@ -1200,7 +1241,8 @@
       "credits": 1,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=857"
     },
     "BIOL 1108": {
       "code": "BIOL 1108",
@@ -1208,7 +1250,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=500"
     },
     "BIOL 1108L": {
       "code": "BIOL 1108L",
@@ -1216,7 +1259,8 @@
       "credits": 1,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=500"
     },
     "POLS 1101": {
       "code": "POLS 1101",
@@ -1224,7 +1268,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=862"
     },
     "HIST 2111": {
       "code": "HIST 2111",
@@ -1232,7 +1277,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=712"
     },
     "HIST 2112": {
       "code": "HIST 2112",
@@ -1240,7 +1286,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=712"
     },
     "HIST 1100": {
       "code": "HIST 1100",
@@ -1248,7 +1295,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=712"
     },
     "HIST 1111": {
       "code": "HIST 1111",
@@ -1256,7 +1304,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=712"
     },
     "HIST 1112": {
       "code": "HIST 1112",
@@ -1264,7 +1313,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=712"
     },
     "CRJU 1101": {
       "code": "CRJU 1101",
@@ -1272,7 +1322,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=577"
     },
     "GEOG 1101": {
       "code": "GEOG 1101",
@@ -1280,7 +1331,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=686"
     },
     "PSYC 1101": {
       "code": "PSYC 1101",
@@ -1288,7 +1340,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=876"
     },
     "SOCI 1101": {
       "code": "SOCI 1101",
@@ -1296,7 +1349,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=893"
     },
     "STS 1101": {
       "code": "STS 1101",
@@ -1304,7 +1358,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=767"
     },
     "ANTH 1102": {
       "code": "ANTH 1102",
@@ -1312,7 +1367,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=458"
     },
     "ECON 2100": {
       "code": "ECON 2100",
@@ -1320,7 +1376,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=611"
     },
     "CHNS 1002": {
       "code": "CHNS 1002",
@@ -1328,7 +1385,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=528"
     },
     "FREN 1002": {
       "code": "FREN 1002",
@@ -1336,7 +1394,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=679"
     },
     "GRMN 1002": {
       "code": "GRMN 1002",
@@ -1344,7 +1403,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=693"
     },
     "HEBR 1002": {
       "code": "HEBR 1002",
@@ -1352,7 +1412,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=676"
     },
     "ITAL 1002": {
       "code": "ITAL 1002",
@@ -1360,7 +1421,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=770"
     },
     "JPN 1002": {
       "code": "JPN 1002",
@@ -1368,7 +1430,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=772"
     },
     "KOR 1002": {
       "code": "KOR 1002",
@@ -1376,23 +1439,26 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=774"
     },
     "LATN 1002": {
       "code": "LATN 1002",
-      "title": "FL 1002 option · LATN 1002 (confirm catalog title)",
+      "title": "Introduction to Latin Language and Culture II",
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=777"
     },
     "PORT 1002": {
       "code": "PORT 1002",
-      "title": "Introduction to Portuguese Language and Lusophone",
+      "title": "Introduction to Portuguese Language and Lusophone Cultures II",
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=875"
     },
     "RUSS 1002": {
       "code": "RUSS 1002",
@@ -1400,7 +1466,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=889"
     },
     "SPAN 1002": {
       "code": "SPAN 1002",
@@ -1408,7 +1475,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=902"
     },
     "CSE 1321": {
       "code": "CSE 1321",
@@ -1416,7 +1484,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=567"
     },
     "CSE 1321L": {
       "code": "CSE 1321L",
@@ -1424,7 +1493,8 @@
       "credits": 1,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=568"
     },
     "CSE 1322": {
       "code": "CSE 1322",
@@ -1432,7 +1502,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=568"
     },
     "CSE 1322L": {
       "code": "CSE 1322L",
@@ -1440,7 +1511,8 @@
       "credits": 1,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=568"
     },
     "CS 3305": {
       "code": "CS 3305",
@@ -1448,7 +1520,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=561"
     },
     "CS 3305L": {
       "code": "CS 3305L",
@@ -1456,7 +1529,8 @@
       "credits": 1,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=561"
     },
     "CS 3503": {
       "code": "CS 3503",
@@ -1464,7 +1538,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=562"
     },
     "CS 3503L": {
       "code": "CS 3503L",
@@ -1472,7 +1547,8 @@
       "credits": 1,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=562"
     },
     "CS 3502": {
       "code": "CS 3502",
@@ -1480,7 +1556,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=562"
     },
     "SWE 3313": {
       "code": "SWE 3313",
@@ -1488,7 +1565,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=899"
     },
     "CS 3410": {
       "code": "CS 3410",
@@ -1496,7 +1574,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=562"
     },
     "CS 4306": {
       "code": "CS 4306",
@@ -1504,7 +1583,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=563"
     },
     "CS 4504": {
       "code": "CS 4504",
@@ -1512,7 +1592,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=564"
     },
     "CS 4720": {
       "code": "CS 4720",
@@ -1520,7 +1601,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=566"
     },
     "CS 4308": {
       "code": "CS 4308",
@@ -1528,7 +1610,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=563"
     },
     "CSE 3801": {
       "code": "CSE 3801",
@@ -1536,7 +1619,8 @@
       "credits": 2,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=568"
     },
     "CS 4850": {
       "code": "CS 4850",
@@ -1544,7 +1628,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=566"
     },
     "TCOM 2010": {
       "code": "TCOM 2010",
@@ -1552,7 +1637,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=921"
     },
     "MATH 2345": {
       "code": "MATH 2345",
@@ -1560,7 +1646,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=796"
     },
     "MATH 3332": {
       "code": "MATH 3332",
@@ -1568,7 +1655,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=798"
     },
     "MATH 3260": {
       "code": "MATH 3260",
@@ -1576,7 +1664,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=797"
     },
     "MATH 3261": {
       "code": "MATH 3261",
@@ -1584,7 +1673,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=797"
     },
     "MATH 3272": {
       "code": "MATH 3272",
@@ -1592,7 +1682,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=797"
     },
     "CS 4242": {
       "code": "CS 4242",
@@ -1600,7 +1691,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=562"
     },
     "CS 4365": {
       "code": "CS 4365",
@@ -1608,7 +1700,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=564"
     },
     "CS 4267": {
       "code": "CS 4267",
@@ -1616,7 +1709,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=562"
     },
     "CS 4270": {
       "code": "CS 4270",
@@ -1624,7 +1718,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=563"
     },
     "CS 4322": {
       "code": "CS 4322",
@@ -1632,7 +1727,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=563"
     },
     "CS 4412": {
       "code": "CS 4412",
@@ -1640,7 +1736,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=564"
     },
     "CS 4512": {
       "code": "CS 4512",
@@ -1648,7 +1745,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=564"
     },
     "CS 4514": {
       "code": "CS 4514",
@@ -1656,7 +1754,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=564"
     },
     "CS 4522": {
       "code": "CS 4522",
@@ -1664,7 +1763,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=565"
     },
     "CS 4523": {
       "code": "CS 4523",
@@ -1672,7 +1772,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=565"
     },
     "CS 4524": {
       "code": "CS 4524",
@@ -1680,7 +1781,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=565"
     },
     "CS 4612": {
       "code": "CS 4612",
@@ -1688,7 +1790,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=565"
     },
     "CS 4622": {
       "code": "CS 4622",
@@ -1696,7 +1799,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=565"
     },
     "CS 4632": {
       "code": "CS 4632",
@@ -1704,7 +1808,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=565"
     },
     "CS 4712": {
       "code": "CS 4712",
@@ -1712,7 +1817,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=566"
     },
     "CS 4722": {
       "code": "CS 4722",
@@ -1720,7 +1826,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=566"
     },
     "CS 4732": {
       "code": "CS 4732",
@@ -1728,7 +1835,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=566"
     },
     "CGDD 4203": {
       "code": "CGDD 4203",
@@ -1736,7 +1844,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=559"
     },
     "SWE 3633": {
       "code": "SWE 3633",
@@ -1744,7 +1853,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=899"
     },
     "SWE 3643": {
       "code": "SWE 3643",
@@ -1752,7 +1862,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=900"
     },
     "SWE 3683": {
       "code": "SWE 3683",
@@ -1760,7 +1871,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=900"
     },
     "SWE 4633": {
       "code": "SWE 4633",
@@ -1768,7 +1880,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=901"
     },
     "CS 4491": {
       "code": "CS 4491",
@@ -1776,7 +1889,8 @@
       "credits": 3,
       "variable": [],
       "permission": true,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=564"
     },
     "CS 4400": {
       "code": "CS 4400",
@@ -1788,7 +1902,8 @@
         3
       ],
       "permission": true,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=564"
     },
     "PHYS 1111": {
       "code": "PHYS 1111",
@@ -1796,7 +1911,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=855"
     },
     "PHYS 1111L": {
       "code": "PHYS 1111L",
@@ -1804,7 +1920,8 @@
       "credits": 1,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=856"
     },
     "PHYS 1112": {
       "code": "PHYS 1112",
@@ -1812,7 +1929,8 @@
       "credits": 3,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=856"
     },
     "PHYS 1112L": {
       "code": "PHYS 1112L",
@@ -1820,7 +1938,8 @@
       "credits": 1,
       "variable": [],
       "permission": false,
-      "repeatable": false
+      "repeatable": false,
+      "detail_url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf#page=856"
     }
   },
   "exclusions": [
@@ -1919,6 +2038,19 @@
       "review_state": "checked",
       "format": "rendered text",
       "finding": "KSU discontinued the wellness and first-year requirements retroactively. These courses may count as free electives within the program limit."
+    },
+    {
+      "source_id": "historical.passing.2018-2019",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf",
+      "edition": "2018-2019",
+      "locator": "Grading scale / PDF p. 45",
+      "retrieved_at": "2026-12-17T22:30:31.753931+00:00",
+      "content_hash": "5c10ca4a102a785429563506460db4e2b4b7bc4d10ee7f43f4e9afc21f3b61b4",
+      "effective_from": "Fall 2018",
+      "effective_until": "Summer 2019",
+      "review_state": "checked",
+      "format": "PDF",
+      "finding": "D is a passing grade. Apply higher English composition, major, field and progression minimums separately. Check approved transfer equivalencies and prerequisites before enrollment."
     }
   ],
   "notes": [
@@ -1940,7 +2072,8 @@
     "prerequisites": "partial",
     "equivalents": "partial",
     "graduation": "current projection",
-    "offerings": "partial"
+    "offerings": "partial",
+    "course_details": "checked"
   },
   "progression": [
     "CSE 1322",

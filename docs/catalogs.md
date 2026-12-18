@@ -4,19 +4,19 @@ The degree and general education entries were checked separately in all eleven e
 
 Checked means the published block was transcribed and tested with the cases below. Partial means a decision can still require confirmation. Current projection means the university's 2026–27 graduation rules apply for planning. Review [the policy ledger](../data/sources/policy.json) for dates and scopes. The [original index](../GradGraph_KSU_Catalogs.json) supplies discovery links and cross-checks.
 
-| Edition | Paths | Core | Field | Major | Electives | Grades | Prerequisites | Equivalents | Graduation | Offerings |
-|---|---:|---|---|---|---|---|---|---|---|---|
-| [2016-2017](https://catalog.kennesaw.edu/preview_program.php?catoid=29&poid=3354&returnto=2354) | 1 | checked | partial | checked | checked | checked | partial | partial | current projection | partial |
-| [2017-2018](https://catalog.kennesaw.edu/preview_program.php?catoid=34&poid=3897&returnto=2697) | 1 | checked | partial | checked | checked | checked | partial | partial | current projection | partial |
-| [2018-2019](https://catalog.kennesaw.edu/preview_program.php?catoid=38&poid=4678&returnto=3040) | 1 | checked | partial | checked | checked | checked | partial | partial | current projection | partial |
-| [2019-2020](https://catalog.kennesaw.edu/preview_program.php?catoid=44&poid=5173&returnto=3189) | 1 | checked | partial | checked | checked | checked | partial | partial | current projection | partial |
-| [2020-2021](https://catalog.kennesaw.edu/preview_program.php?catoid=51&poid=5943&returnto=3722) | 4 | checked | checked | checked | checked | checked | partial | partial | current projection | partial |
-| [2021-2022](https://catalog.kennesaw.edu/preview_program.php?catoid=54&poid=6193&returnto=3995) | 4 | checked | checked | checked | checked | checked | partial | partial | current projection | partial |
-| [2022-2023](https://catalog.kennesaw.edu/preview_program.php?catoid=60&poid=6727&returnto=4533) | 4 | checked | checked | checked | checked | checked | partial | partial | current projection | partial |
-| [2023-2024](https://catalog.kennesaw.edu/preview_program.php?catoid=68&poid=8282&returnto=5468) | 4 | checked | checked | checked | checked | checked | partial | partial | current projection | partial |
-| [2024-2025](https://catalog.kennesaw.edu/preview_program.php?catoid=72&poid=9573&returnto=6894) | 4 | checked | checked | checked | checked | checked | partial | partial | current projection | partial |
-| [2025-2026](https://catalog.kennesaw.edu/preview_program.php?catoid=79&poid=10777&returnto=8280) | 4 | checked | checked | checked | checked | checked | partial | partial | current projection | partial |
-| [2026-2027](https://catalog.kennesaw.edu/preview_program.php?catoid=84&poid=11680&returnto=9371) | 4 | checked | checked | checked | checked | checked | partial | partial | current projection | partial |
+| Edition | Paths | Core | Field | Major | Electives | Grades | Course Details | Prerequisites | Equivalents | Graduation | Offerings |
+|---|---:|---|---|---|---|---|---|---|---|---|---|
+| [2016-2017](https://catalog.kennesaw.edu/preview_program.php?catoid=29&poid=3354&returnto=2354) | 1 | checked | partial | checked | checked | checked | partial | partial | partial | current projection | partial |
+| [2017-2018](https://catalog.kennesaw.edu/preview_program.php?catoid=34&poid=3897&returnto=2697) | 1 | checked | partial | checked | checked | checked | checked | partial | partial | current projection | partial |
+| [2018-2019](https://catalog.kennesaw.edu/preview_program.php?catoid=38&poid=4678&returnto=3040) | 1 | checked | partial | checked | checked | checked | checked | partial | partial | current projection | partial |
+| [2019-2020](https://catalog.kennesaw.edu/preview_program.php?catoid=44&poid=5173&returnto=3189) | 1 | checked | partial | checked | checked | checked | checked | partial | partial | current projection | partial |
+| [2020-2021](https://catalog.kennesaw.edu/preview_program.php?catoid=51&poid=5943&returnto=3722) | 4 | checked | checked | checked | checked | checked | checked | partial | partial | current projection | partial |
+| [2021-2022](https://catalog.kennesaw.edu/preview_program.php?catoid=54&poid=6193&returnto=3995) | 4 | checked | checked | checked | checked | checked | checked | partial | partial | current projection | partial |
+| [2022-2023](https://catalog.kennesaw.edu/preview_program.php?catoid=60&poid=6727&returnto=4533) | 4 | checked | checked | checked | checked | checked | checked | partial | partial | current projection | partial |
+| [2023-2024](https://catalog.kennesaw.edu/preview_program.php?catoid=68&poid=8282&returnto=5468) | 4 | checked | checked | checked | checked | checked | checked | partial | partial | current projection | partial |
+| [2024-2025](https://catalog.kennesaw.edu/preview_program.php?catoid=72&poid=9573&returnto=6894) | 4 | checked | checked | checked | checked | checked | checked | partial | partial | current projection | partial |
+| [2025-2026](https://catalog.kennesaw.edu/preview_program.php?catoid=79&poid=10777&returnto=8280) | 4 | checked | checked | checked | checked | checked | partial | partial | partial | current projection | partial |
+| [2026-2027](https://catalog.kennesaw.edu/preview_program.php?catoid=84&poid=11680&returnto=9371) | 4 | checked | checked | checked | checked | checked | checked | partial | partial | current projection | partial |
 
 ## Tests and interpretation
 
@@ -28,6 +28,7 @@ The [32 passing ledgers](../fixtures/transcripts.py) are specified independently
 | Math, science, field and carryovers | Reject missing labs, missing surplus and invented credit. | [Allocation](../tests/test_audit.py), [tampering](../tests/test_audit_extra.py) |
 | Major, additional and electives | No credit reuse. Check the CS quota, the upper math choice, retired labs and all three concentrations. | [Year-specific ledgers](../tests/test_editions.py) |
 | Equivalence | A shared number cannot authorize a prefix substitution. Scope and date limit each decision. | [Approval cases](../tests/test_audit.py) |
+| Course details | Check source digests and PDF pages or dated course links. Require exact allowed credits. | [Checks](../tests/test_course_evidence.py), [verification instructions](import.md) |
 | Catalog status | A qualifying summer counts. A missed academic year, major change or readmission limits the window. | [Eligibility](../tests/test_history.py), [comparison](../tests/test_compare.py) |
 | Graduation | Verify residence, level, institutional and cumulative GPAs, and the four legislative requirements. | [Checks](../tests/test_graduation.py), [GPA](../tests/test_gpa.py) |
 
@@ -45,6 +46,10 @@ The [32 passing ledgers](../fixtures/transcripts.py) are specified independently
 ## 2016-2017
 
 Revision [e26f24ca82503131](../data/sources/editions/2016-2017.json). Options include General electives.
+
+Course descriptions checked for 0 of 114 named courses. [Dated entries and page numbers](../data/sources/editions/2016-2017.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
+
+Unconfirmed course details include 114 codes. See the edition file for all course labels.
 
 - [Computer Science B.S. / program requirements through program total](https://catalog.kennesaw.edu/preview_program.php?catoid=29&poid=3354&returnto=2354) · 2026-12-17 · checked. The program lists CS 1301, 1302, 3304, 3501 and 4305. The revised curriculum sheet uses newer codes. Ask CCSE to document any substitution and its scope before applying it.
 - [General education / Areas A–E](https://catalog.kennesaw.edu/preview_program.php?catoid=29&poid=3434) · 2026-12-17 · checked. 42 applied core hours. Science and math choices are restricted by the program and science-major instructions.
@@ -65,7 +70,9 @@ Revision [e26f24ca82503131](../data/sources/editions/2016-2017.json). Options in
 
 ## 2017-2018
 
-Revision [6f6aecc7e9ce929b](../data/sources/editions/2017-2018.json). Options include General electives.
+Revision [22af946dedda55dd](../data/sources/editions/2017-2018.json). Options include General electives.
+
+Course descriptions checked for 114 of 114 named courses. [Dated entries and page numbers](../data/sources/editions/2017-2018.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
 - [Computer Science B.S. / program requirements through program total / PDF pp. 158–159](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf) · 2026-12-17 · checked. The program lists CS 1301, 1302, 3304, 3501 and 4305. The revised curriculum sheet uses newer codes. Ask CCSE to document any substitution and its scope before applying it.
 - [General education / Areas A–E / PDF pp. 93–96](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf) · 2026-12-17 · checked. 42 applied core hours. Science and math choices are restricted by the program and science-major instructions.
@@ -74,6 +81,7 @@ Revision [6f6aecc7e9ce929b](../data/sources/editions/2017-2018.json). Options in
 - [University-Wide Degree Requirements / PDF p. 97](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf) · 2026-12-17 · checked. Originally CCSE students were exempt from WELL 1000, which could not count as a free elective. A first-year seminar or learning community was required for full-time first-year entrants with fewer than 15 hours.
 - [2016–17 catalog / University-Wide Degree Requirements / Summer 2019 amendment applying to all prior editions](https://catalog.kennesaw.edu/preview_program.php?catoid=29&poid=3491) · 2026-12-18 · checked. KSU discontinued the wellness and first-year requirements retroactively. These courses may count as free electives within the program limit.
 - [Graduation Requirements / Degree Program Hours / PDF p. 51](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf) · 2026-12-17 · checked. The general 123-hour figure includes obligations outside the 120-hour degree. Apply the later retroactive amendment for current projections.
+- [Grading scale / PDF p. 43](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf) · 2026-12-17 · checked. D is a passing grade. Apply higher English composition, major, field and progression minimums separately. Check approved transfer equivalencies and prerequisites before enrollment.
 
 - The core allows STEM carryover to Area F. One surplus hour each from D1 and D2 is the advising-sheet route. Other science or math credit needs confirmation.
 - The core describes K credit for MATH 1113 after qualifying first math credit in MATH 1190. Add only credit officially posted by KSU.
@@ -86,7 +94,9 @@ Revision [6f6aecc7e9ce929b](../data/sources/editions/2017-2018.json). Options in
 
 ## 2018-2019
 
-Revision [e4a32b8ec19de9be](../data/sources/editions/2018-2019.json). Options include General electives.
+Revision [5904b42743888a0e](../data/sources/editions/2018-2019.json). Options include General electives.
+
+Course descriptions checked for 119 of 119 named courses. [Dated entries and page numbers](../data/sources/editions/2018-2019.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
 - [Computer Science B.S. / program requirements through program total / PDF pp. 172–174](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf) · 2026-12-17 · checked. BSCS admission requires B or higher in CSE 1322 and its lab. The degree specifies MATH 1113 in A2, MATH 1190 in D1, and a matched science sequence in D2.
 - [General education / Areas A–E / PDF pp. 100–103](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf) · 2026-12-17 · checked. 42 applied core hours. Science and math choices are restricted by the program and science-major instructions.
@@ -94,6 +104,7 @@ Revision [e4a32b8ec19de9be](../data/sources/editions/2018-2019.json). Options in
 - [Graduation requirements / PDF p. 54](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf) · 2026-12-17 · checked. The archived policy confirms C in both compositions, the major and lower-division major or field courses. Current graduation checks are separate.
 - [University-Wide Degree Requirements / PDF p. 98](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf) · 2026-12-17 · checked. Originally CCSE students were exempt from WELL 1000, which could not count as a free elective. A first-year seminar or learning community was required for full-time first-year entrants with fewer than 15 hours.
 - [2016–17 catalog / University-Wide Degree Requirements / Summer 2019 amendment applying to all prior editions](https://catalog.kennesaw.edu/preview_program.php?catoid=29&poid=3491) · 2026-12-18 · checked. KSU discontinued the wellness and first-year requirements retroactively. These courses may count as free electives within the program limit.
+- [Grading scale / PDF p. 45](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf) · 2026-12-17 · checked. D is a passing grade. Apply higher English composition, major, field and progression minimums separately. Check approved transfer equivalencies and prerequisites before enrollment.
 
 - The catalog assigns two Area D hours to Area F. The CCSE sheet specifies one surplus hour each from D1 and D2. The separate upper-level CS labs remain required.
 - The Area F science elective uses a separate four-hour lecture and lab from the science choices on the CCSE sheet. Confirm other selections.
@@ -104,12 +115,15 @@ Revision [e4a32b8ec19de9be](../data/sources/editions/2018-2019.json). Options in
 
 ## 2019-2020
 
-Revision [dd014dbb30fc4113](../data/sources/editions/2019-2020.json). Options include General electives.
+Revision [dda5bac5fc389414](../data/sources/editions/2019-2020.json). Options include General electives.
+
+Course descriptions checked for 118 of 118 named courses. [Dated entries and page numbers](../data/sources/editions/2019-2020.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
 - [Computer Science B.S. / program requirements through program total / PDF pp. 247–250](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2019-2020-undergrad-catalog.pdf) · 2026-12-17 · checked. BSCS admission requires B or higher in CSE 1322 and its lab. The degree specifies MATH 1113 in A2, MATH 1190 in D1, and a matched science sequence in D2.
 - [General education / Areas A–E / PDF pp. 149–153](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2019-2020-undergrad-catalog.pdf) · 2026-12-17 · checked. 42 applied core hours. Science and math choices are restricted by the program and science-major instructions.
 - [CCSE curriculum sheet / general education and major](https://campus.kennesaw.edu/colleges-departments/ccse/advising/resources/docs/curriculum-sheets/bscs-2019-2020.pdf) · 2026-12-17 · conflict. The sheet permits MATH 1112 at A2 and shows B for both programming pairs. The BSCS entry names MATH 1113 and places the B admission rule on the second pair.
 - [Graduation requirements / PDF p. 84](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2019-2020-undergrad-catalog.pdf) · 2026-12-17 · checked. The archived policy confirms C in both compositions, the major and lower-division major or field courses. Current graduation checks are separate.
+- [Grading scale / PDF p. 70](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2019-2020-undergrad-catalog.pdf) · 2026-12-17 · checked. D is a passing grade. Apply higher English composition, major, field and progression minimums separately. Check approved transfer equivalencies and prerequisites before enrollment.
 
 - The catalog assigns two Area D hours to Area F. The CCSE sheet specifies one surplus hour each from D1 and D2. The separate upper-level CS labs remain required.
 - The Area F science elective uses a separate four-hour lecture and lab from the science choices on the CCSE sheet. Confirm other selections.
@@ -118,59 +132,75 @@ Revision [dd014dbb30fc4113](../data/sources/editions/2019-2020.json). Options in
 
 ## 2020-2021
 
-Revision [0403e999411d200e](../data/sources/editions/2020-2021.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [7f98ef6ccb28a2c5](../data/sources/editions/2020-2021.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+
+Course descriptions checked for 119 of 119 named courses. [Dated entries and page numbers](../data/sources/editions/2020-2021.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
 - [Computer Science B.S. / program requirements through program total / PDF pp. 251–256](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2020-2021-undergrad-catalog.pdf) · 2026-12-17 · checked. Published progression requires B or higher in all four introductory programming components. Check any later cohort-specific exception with advising.
 - [General education / Areas A–E / PDF pp. 128–132](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2020-2021-undergrad-catalog.pdf) · 2026-12-17 · checked. 42 applied core hours. Science and math choices are restricted by the program and science-major instructions.
 - [CCSE curriculum sheet / general education and major](https://campus.kennesaw.edu/colleges-departments/ccse/advising/resources/docs/curriculum-sheets/bscs-2020.pdf) · 2026-12-17 · partial. The degree governs when a recommended sequence differs from the published requirements.
 - [Graduation requirements / PDF p. 71](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2020-2021-undergrad-catalog.pdf) · 2026-12-17 · checked. The archived policy confirms C in both compositions, the major and lower-division major or field courses. Current graduation checks are separate.
+- [Grading scale / PDF p. 59](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2020-2021-undergrad-catalog.pdf) · 2026-12-17 · checked. D is a passing grade. Apply higher English composition, major, field and progression minimums separately. Check approved transfer equivalencies and prerequisites before enrollment.
 
 - Use two distinct approved laboratory sciences. Overlapping physics sets cannot both count. Each major carryover requires a real surplus.
 - Check topics and permissions for research, special topics and internships. No automatic equivalence is inferred from a changed prefix.
 
 ## 2021-2022
 
-Revision [119621fa43075513](../data/sources/editions/2021-2022.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [063615dd208f5081](../data/sources/editions/2021-2022.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+
+Course descriptions checked for 112 of 112 named courses. [Dated entries and page numbers](../data/sources/editions/2021-2022.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
 - [Computer Science B.S. / program requirements through program total / PDF pp. 122–125](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2021-2022-undergrad-catalog.pdf) · 2026-12-17 · checked. Published progression requires B or higher in all four introductory programming components. Check any later cohort-specific exception with advising.
 - [General education / Areas A–E / PDF pp. 71–74](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2021-2022-undergrad-catalog.pdf) · 2026-12-17 · checked. 42 applied core hours. Science and math choices are restricted by the program and science-major instructions.
 - [CCSE curriculum sheet / general education and major](https://campus.kennesaw.edu/colleges-departments/ccse/advising/resources/docs/curriculum-sheets/bscs-2021.pdf) · 2026-12-17 · partial. The degree governs when a recommended sequence differs from the published requirements.
 - [Graduation requirements / PDF p. 63](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2021-2022-undergrad-catalog.pdf) · 2026-12-17 · checked. The archived policy confirms C in both compositions, the major and lower-division major or field courses. Current graduation checks are separate.
+- [Grading scale / PDF p. 53](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2021-2022-undergrad-catalog.pdf) · 2026-12-17 · checked. D is a passing grade. Apply higher English composition, major, field and progression minimums separately. Check approved transfer equivalencies and prerequisites before enrollment.
 
 - Use two distinct approved laboratory sciences. Overlapping physics sets cannot both count. Each major carryover requires a real surplus.
 - Check topics and permissions for research, special topics and internships. No automatic equivalence is inferred from a changed prefix.
 
 ## 2022-2023
 
-Revision [748fdd038eee70d8](../data/sources/editions/2022-2023.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [10d30b0c791ca4eb](../data/sources/editions/2022-2023.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+
+Course descriptions checked for 112 of 112 named courses. [Dated entries and page numbers](../data/sources/editions/2022-2023.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
 - [Computer Science B.S. / program requirements through program total / PDF pp. 151–155](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2022-2023-undergrad-catalog.pdf) · 2026-12-17 · checked. Published progression requires B or higher in all four introductory programming components. Check any later cohort-specific exception with advising.
 - [General education / Areas A–E / PDF pp. 92–99](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2022-2023-undergrad-catalog.pdf) · 2026-12-17 · checked. 42 applied core hours. Science and math choices are restricted by the program and science-major instructions.
 - [CCSE curriculum sheet / general education and major](https://campus.kennesaw.edu/colleges-departments/ccse/advising/resources/docs/curriculum-sheets/bscs-2022.pdf) · 2026-12-17 · partial. The degree governs when a recommended sequence differs from the published requirements.
 - [Graduation requirements / PDF p. 82](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2022-2023-undergrad-catalog.pdf) · 2026-12-17 · checked. The archived policy confirms C in both compositions, the major and lower-division major or field courses. Current graduation checks are separate.
+- [Grading scale / PDF p. 68](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2022-2023-undergrad-catalog.pdf) · 2026-12-17 · checked. D is a passing grade. Apply higher English composition, major, field and progression minimums separately. Check approved transfer equivalencies and prerequisites before enrollment.
 
 - Use two distinct approved laboratory sciences. Overlapping physics sets cannot both count. Each major carryover requires a real surplus.
 - The BSCS entry permits MATH 1113 or higher for A2. The general science note names MATH 1113. Confirm a higher placement before relying on that option.
 - Check topics and permissions for research, special topics and internships. No automatic equivalence is inferred from a changed prefix.
+- Some course titles differ between the program or core lists and the course descriptions. The course descriptions supply the display titles for AADS 1102, ENGL 2300, PERS 2700, PHYS 1112L, PHYS 2211L, PHYS 2212L. Match the code and suffix on the official record.
 
 ## 2023-2024
 
-Revision [923262e202867f05](../data/sources/editions/2023-2024.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [bf413f638c380a50](../data/sources/editions/2023-2024.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+
+Course descriptions checked for 113 of 113 named courses. [Dated entries and page numbers](../data/sources/editions/2023-2024.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
 - [Computer Science B.S. / program requirements through program total / PDF pp. 139–142](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2023-2024-undergrad-catalog.pdf) · 2026-12-17 · checked. Published progression requires B or higher in all four introductory programming components. Check any later cohort-specific exception with advising.
 - [General education / Areas A–E / PDF pp. 76–83](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2023-2024-undergrad-catalog.pdf) · 2026-12-17 · checked. 42 applied core hours. Science and math choices are restricted by the program and science-major instructions.
 - [CCSE curriculum sheet / general education and major](https://campus.kennesaw.edu/colleges-departments/ccse/advising/resources/docs/curriculum-sheets/bscs-2023.pdf) · 2026-12-17 · partial. The degree governs when a recommended sequence differs from the published requirements.
 - [Graduation requirements / PDF p. 61](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2023-2024-undergrad-catalog.pdf) · 2026-12-17 · checked. The archived policy confirms C in both compositions, the major and lower-division major or field courses. Current graduation checks are separate.
 - [MATH 1179 / course notes / PDF p. 1082](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2023-2024-undergrad-catalog.pdf) · 2026-12-17 · checked. Count at most one of MATH 1179 and MATH 1190. MATH 1189 can complete the MATH 1179 route to Calculus II.
+- [Grading scale / PDF p. 52](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2023-2024-undergrad-catalog.pdf) · 2026-12-17 · checked. D is a passing grade. Apply higher English composition, major, field and progression minimums separately. Check approved transfer equivalencies and prerequisites before enrollment.
 
 - Use two distinct approved laboratory sciences. Overlapping physics sets cannot both count. Each major carryover requires a real surplus.
 - The BSCS entry permits MATH 1113 or higher for A2. The general science note names MATH 1113. Confirm a higher placement before relying on that option.
 - Check topics and permissions for research, special topics and internships. No automatic equivalence is inferred from a changed prefix.
 - MATH 1179 and MATH 1190 cannot both earn credit. Check the MATH 1179 plus MATH 1189 route before planning Calculus II.
+- Some course titles differ between the program or core lists and the course descriptions. The course descriptions supply the display titles for BIOL 1108, BIOL 1108L, BLCK 1102, FL 1002, MATH 1179, PERS 2700, PHYS 1112L, PHYS 2211L. Match the code and suffix on the official record.
 
 ## 2024-2025
 
-Revision [b06d2c4f288b255c](../data/sources/editions/2024-2025.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [f5319be3f3139943](../data/sources/editions/2024-2025.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+
+Course descriptions checked for 126 of 126 named courses. [Dated entries and page numbers](../data/sources/editions/2024-2025.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
 - [Computer Science B.S. / program requirements through program total / PDF pp. 162–166](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2024-2025-undergrad-catalog.pdf) · 2026-12-17 · checked. Published progression requires B or higher in all four introductory programming components. Check any later cohort-specific exception with advising.
 - [Core IMPACTS / I, M, P, A, C, T and S / PDF pp. 90–98](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2024-2025-undergrad-catalog.pdf) · 2026-12-17 · checked. 42 applied core hours. Science and math choices are restricted by the program and science-major instructions.
@@ -178,6 +208,7 @@ Revision [b06d2c4f288b255c](../data/sources/editions/2024-2025.json). Options in
 - [Graduation requirements / PDF p. 73](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2024-2025-undergrad-catalog.pdf) · 2026-12-17 · checked. The archived policy confirms C in both compositions, the major and lower-division major or field courses. Current graduation checks are separate.
 - [MATH 1179 / course notes / PDF p. 1314](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2024-2025-undergrad-catalog.pdf) · 2026-12-17 · checked. Count at most one of MATH 1179 and MATH 1190. MATH 1189 can complete the MATH 1179 route to Calculus II.
 - [Archived online BSCS / progression, degree blocks and concentrations](https://catalog.kennesaw.edu/preview_program.php?catoid=72&poid=9573&returnto=6894) · 2026-12-18 · checked. All named program courses and the four B conditions agree with the archived PDF. Online and PDF program pages both name CSE 3801.
+- [Grading scale / PDF p. 63](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2024-2025-undergrad-catalog.pdf) · 2026-12-17 · checked. D is a passing grade. Apply higher English composition, major, field and progression minimums separately. Check approved transfer equivalencies and prerequisites before enrollment.
 
 - Use two distinct approved laboratory sciences. Overlapping physics sets cannot both count. Each major carryover requires a real surplus.
 - The online BSCS entry, archive PDF, course description and CCSE sheet all list CSE 3801. Verify a different prefix with advising. The C field minimum and B progression rule are separate checks.
@@ -187,6 +218,10 @@ Revision [b06d2c4f288b255c](../data/sources/editions/2024-2025.json). Options in
 ## 2025-2026
 
 Revision [f5eb821744e637d1](../data/sources/editions/2025-2026.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+
+Course descriptions checked for 0 of 144 named courses. [Dated entries and page numbers](../data/sources/editions/2025-2026.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
+
+Unconfirmed course details include 144 codes. See the edition file for all course labels.
 
 - [Computer Science, B.S. / Admission, progression and program course requirements](https://catalog.kennesaw.edu/preview_program.php?catoid=79&poid=10777&returnto=8280) · 2026-12-17 · checked. The published field and progression rules require B grades in both programming lectures and labs. Confirm any documented exception with advising.
 - [General Education Core IMPACTS / I, M, P, A, C, T and S](https://catalog.kennesaw.edu/content.php?catoid=79&navoid=8105) · 2026-12-17 · checked. 42 hours across seven areas. A course can apply only once.
@@ -201,7 +236,9 @@ Revision [f5eb821744e637d1](../data/sources/editions/2025-2026.json). Options in
 
 ## 2026-2027
 
-Revision [b5cbe6fc1451c1a6](../data/sources/editions/2026-2027.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [956795c648a09b6f](../data/sources/editions/2026-2027.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+
+Course descriptions checked for 158 of 158 named courses. [Dated entries and page numbers](../data/sources/editions/2026-2027.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
 - [Computer Science, B.S. / Admission, progression and program course requirements](https://catalog.kennesaw.edu/preview_program.php?catoid=84&poid=11680&returnto=9371) · 2026-12-17 · checked. The program lists no special B progression condition. The current university C floor applies to field and major courses.
 - [General Education Core IMPACTS / I, M, P, A, C, T and S](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9311) · 2026-12-17 · checked. 42 hours across seven areas. A course can apply only once.
@@ -224,6 +261,8 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 
 ### 2016-2017 → 2017-2018
 
+- Removed from the lists · CS 4472
+- Added to the lists · HEBR 1002
 - **CHNS 1002 · course**. FL 1002 option · CHNS 1002 (confirm catalog title) · 3 credits → Introduction to Chinese Language and Culture II · 3 credits
 - **CS 3501 · course**. Computer Organization, Architecture, and Communications · 4 credits → Computer Organization and Architecture · 4 credits
 - **FREN 1002 · course**. FL 1002 option · FREN 1002 (confirm catalog title) · 3 credits → Introduction to French Language and Culture II · 3 credits
@@ -232,7 +271,7 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 - **JPN 1002 · course**. FL 1002 option · JPN 1002 (confirm catalog title) · 3 credits → Introduction to Japanese Language and Culture II · 3 credits
 - **KOR 1002 · course**. FL 1002 option · KOR 1002 (confirm catalog title) · 3 credits → Introduction to Korean Language and Culture II · 3 credits
 - **LATN 1002 · course**. FL 1002 option · LATN 1002 (confirm catalog title) · 3 credits → Introduction to Latin Language and Culture II · 3 credits
-- **PORT 1002 · course**. FL 1002 option · PORT 1002 (confirm catalog title) · 3 credits → Introduction to Portuguese Language and Lusophone Cultures · 3 credits
+- **PORT 1002 · course**. FL 1002 option · PORT 1002 (confirm catalog title) · 3 credits → Introduction to Portuguese Language and Lusophone Cultures II · 3 credits
 - **RUSS 1002 · course**. FL 1002 option · RUSS 1002 (confirm catalog title) · 3 credits → Introduction to Russian Language and Culture II · 3 credits
 - **SPAN 1002 · course**. FL 1002 option · SPAN 1002 (confirm catalog title) · 3 credits → Introduction to Spanish Language and Culture II · 3 credits
 - **Area B2 · Institutional option · candidates**. — → HEBR 1002
@@ -241,10 +280,10 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 
 ### 2017-2018 → 2018-2019
 
+- Removed from the lists · CS 1301, CS 1302, CS 3304, CS 3501, CS 4305, MATH 1101, MATH 1111, MATH 1112, SWE 3843
+- Added to the lists · CS 3305, CS 3305L, CS 3503, CS 3503L, CS 4267, CS 4270, CS 4365, CS 4523, CSE 1321, CSE 1321L, CSE 1322, CSE 1322L, LDRS 2300, SWE 3313
 - **B progression requirement · progression**. — → CSE 1322, CSE 1322L
 - **CS 4732 · course**. Digital Image Processing · 3 credits → Machine Vision · 3 credits
-- **LATN 1002 · course**. Introduction to Latin Language and Culture II · 3 credits → FL 1002 option · LATN 1002 (confirm catalog title) · 3 credits
-- **PORT 1002 · course**. Introduction to Portuguese Language and Lusophone Cultures · 3 credits → Introduction to Portuguese Language and Lusophone · 3 credits
 - **RELS 1102 · course**. Understanding Religious Studies · 3 credits → Introduction to Religion · 3 credits
 - **Area D1 · Applied mathematics · rule**. Area D1 · Applied mathematics · core · choose one · 3 hours · minimum grade D → Area D1 · Applied mathematics · core · required course · 3 hours · minimum grade D
 - **Area D1 · Applied mathematics · candidates**. MATH 2202 → —
@@ -285,9 +324,8 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 
 ### 2018-2019 → 2019-2020
 
-- **JPN 1002 · course**. Introduction to Japanese Language and Culture II · 3 credits → FL 1002 option · JPN 1002 (confirm catalog title) · 3 credits
-- **LATN 1002 · course**. FL 1002 option · LATN 1002 (confirm catalog title) · 3 credits → Introduction to Latin Language and Culture II · 3 credits
-- **PORT 1002 · course**. Introduction to Portuguese Language and Lusophone · 3 credits → Introduction to Portuguese Language and Lusophone Cultures · 3 credits
+- Removed from the lists · CHNS 1002, CS 4365, HEBR 1002
+- Added to the lists · CHIN 1002, CS 4265
 - **Area B2 · Institutional option · candidates**. CHNS 1002, HEBR 1002 → CHIN 1002
 - **Major electives · general · candidates**. CS 4365 → CS 4265
 - **Shared number only. Equivalence unconfirmed. · prefix**. CHNS 1002 → CHIN 1002
@@ -295,6 +333,8 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 
 ### 2019-2020 → 2020-2021
 
+- Removed from the lists · CGDD 4203, CS 3305L, CS 3503L, CS 4242, CS 4270, CS 4322, CS 4400, CS 4512, CS 4514, CS 4523, CS 4632, CS 4712, CS 4720, ECON 2100, MATH 3261, MATH 3272, MATH 3332
+- Added to the lists · CS 3622, CS 3626, CS 3642, CS 4277, CS 4422, CS 4492, CS 4626, CS 4742, CSE 4983, ECON 2106, IT 4823, IT 4833, IT 4843, IT 4853, IT 4883, MATH 2332, PERS 2700, PHIL 2010
 - **B progression requirement · progression**. — → CSE 1321, CSE 1321L
 - **CHEM 1211 · course**. General Chemistry I · 3 credits → Principles of Chemistry I · 3 credits
 - **CHEM 1211L · course**. General Chemistry I Laboratory · 1 credit → Principles of Chemistry Laboratory I · 1 credit
@@ -385,8 +425,8 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 
 ### 2020-2021 → 2021-2022
 
-- **JPN 1002 · course**. FL 1002 option · JPN 1002 (confirm catalog title) · 3 credits → Introduction to Japanese Language and Culture II · 3 credits
-- **PORT 1002 · course**. Introduction to Portuguese Language and Lusophone Cultures · 3 credits → FL 1002 option · PORT 1002 (confirm catalog title) · 3 credits
+- Removed from the lists · ENGL 2111, ENGL 2112, ENGL 2121, ENGL 2122, ENGL 2131, ENGL 2132, MATH 2332, PHIL 2200
+- Added to the lists · STAT 2332
 - **Area D1 · Applied mathematics · rule**. Area D1 · Applied mathematics · core · required course · 3 hours · minimum grade D → Area D1 · Applied mathematics · core · choose one · 3 hours · minimum grade D
 - **Area D1 · Applied mathematics · candidates**. — → MATH 2202
 - **Area B2 · Institutional option · candidates**. PHIL 2200 → —
@@ -401,13 +441,13 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 
 ### 2021-2022 → 2022-2023
 
-- **AADS 1102 · course**. Issues in African and African Diaspora Studies · 3 credits → Issues in Africa and African Diaspora Studies · 3 credits
+- Removed from the lists · COM 1100, JPN 1002
+- Added to the lists · COMM 1100, JAPN 1002
 - **BIOL 1107 · course**. Biological Principles I · 3 credits → Principles of Biology I · 3 credits
 - **BIOL 1107L · course**. Biological Principles I Laboratory · 1 credit → Principles of Biology I Laboratory · 1 credit
 - **CHIN 1002 · course**. Introduction to Chinese Language and Culture II · 3 credits → Elementary Chinese II · 3 credits
 - **ENGL 1101 · course**. Composition I · 3 credits → English Composition I · 3 credits
 - **ENGL 1102 · course**. Composition II · 3 credits → English Composition II · 3 credits
-- **ENGL 2300 · course**. African-American Literature · 3 credits → African American Literature · 3 credits
 - **FL 1002 · course**. Introduction to Foreign Language and Culture II · 3 credits → Elementary Foreign Language and Culture II · 3 credits
 - **FREN 1002 · course**. Introduction to French Language and Culture II · 3 credits → Elementary French II · 3 credits
 - **GRMN 1002 · course**. Introduction to German Language and Culture II · 3 credits → Elementary German II · 3 credits
@@ -419,11 +459,7 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 - **ITAL 1002 · course**. Introduction to Italian Language and Culture II · 3 credits → Elementary Italian II · 3 credits
 - **KOR 1002 · course**. Introduction to Korean Language and Culture II · 3 credits → Elementary Korean II · 3 credits
 - **LATN 1002 · course**. Introduction to Latin Language and Culture II · 3 credits → Elementary Latin II · 3 credits
-- **PERS 2700 · course**. Perspectives on the World of Work · 3 credits → Perspectives of the World of Work · 3 credits
-- **PHYS 1112L · course**. Introductory Physics Laboratory II · 1 credit → Introductory Physic is Laboratory II · 1 credit
-- **PHYS 2211L · course**. Principles of Physics Laboratory I · 1 credit → Principles of Physics Laboratory II · 1 credit
-- **PHYS 2212L · course**. Principles of Physics Laboratory II · 1 credit → Principles of Physic is Laboratory II · 1 credit
-- **PORT 1002 · course**. FL 1002 option · PORT 1002 (confirm catalog title) · 3 credits → Elementary Portuguese II · 3 credits
+- **PORT 1002 · course**. Introduction to Portuguese Language and Lusophone Cultures II · 3 credits → Elementary Portuguese II · 3 credits
 - **RUSS 1002 · course**. Introduction to Russian Language and Culture II · 3 credits → Elementary Russian II · 3 credits
 - **SPAN 1002 · course**. Introduction to Spanish Language and Culture II · 3 credits → Elementary Spanish II · 3 credits
 - **Area B2 · Institutional option · candidates**. COM 1100, JPN 1002 → COMM 1100, JAPN 1002
@@ -432,8 +468,12 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 
 ### 2022-2023 → 2023-2024
 
+- Removed from the lists · AADS 1102, ENGL 2300
+- Added to the lists · BLCK 1102, ENGL 2140, MATH 1179
 - **Cannot count together · exclusions**. — → MATH 1179 + MATH 1190
-- **PHYS 2212L · course**. Principles of Physic is Laboratory II · 1 credit → Principles of Physics Laboratory II · 1 credit
+- **BIOL 1108 · course**. Biological Principles II · 3 credits → Principles of Biology II · 3 credits
+- **BIOL 1108L · course**. Biological Principles II Laboratory · 1 credit → Principles of Biology II Laboratory · 1 credit
+- **FL 1002 · course**. Elementary Foreign Language and Culture II · 3 credits → Elementary Foreign Language II · 3 credits
 - **Area D1 · Applied mathematics · candidates**. — → MATH 1179
 - **Area B2 · Institutional option · candidates**. AADS 1102 → BLCK 1102
 - **Area C1 · Humanities · candidates**. ENGL 2300 → ENGL 2140
@@ -441,13 +481,10 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 
 ### 2023-2024 → 2024-2025
 
+- Removed from the lists · FL 1002, PERS 2700
+- Added to the lists · CHIN 1001, FREN 1001, GRMN 1001, HEBR 1001, HEBR 1002, ISD 2700, ITAL 1001, JAPN 1001, KOR 1001, LATN 1001, PORT 1001, RUSS 1001, SPAN 1001, WLC 1002, WLC 2209
 - **General education · framework**. Areas A through E → Core IMPACTS
-- **BIOL 1108 · course**. Biological Principles II · 3 credits → Principles of Biology II · 3 credits
-- **BIOL 1108L · course**. Biological Principles II Laboratory · 1 credit → Principles of Biology II Laboratory · 1 credit
-- **BLCK 1102 · course**. Issues in Africa and African Diaspora Studies · 3 credits → Issues in Black Studies · 3 credits
-- **MATH 1179 · course**. Calculus for Life Science · 4 credits → Calculus I for Life Sciences · 4 credits
-- **PHYS 1112L · course**. Introductory Physic is Laboratory II · 1 credit → Introductory Physics Laboratory II · 1 credit
-- **PHYS 2211L · course**. Principles of Physics Laboratory II · 1 credit → Principles of Physics Laboratory I · 1 credit
+- **MATH 1179 · course**. Calculus for Life Sciences · 4 credits → Calculus I for Life Sciences · 4 credits
 - **T · Applied mathematics · rule**. Area D1 · Applied mathematics · core · choose one · 3 hours · minimum grade D → T · Applied mathematics · core · choose one · 3 hours · minimum grade D
 - **A · Fine arts · rule**. Area C2 · Fine arts · core · choose one · 3 hours · minimum grade D → A · Fine arts · core · choose one · 3 hours · minimum grade D
 - **I · Critical thinking 2 · rule**. Area B2 · Institutional option · core · choose one · 3 hours · minimum grade D → I · Critical thinking 2 · core · choose one · 3 hours · minimum grade D
@@ -469,6 +506,7 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 
 ### 2024-2025 → 2025-2026
 
+- Added to the lists · ANTH 1105, CHEM 1151, CHEM 1151L, CHEM 1152, CHEM 1152L, DATA 1501, ECON 2105, GEOG 1110, GEOG 1112K, GEOG 1113K, GEOG 1125, MATH 1001, MATH 1111, MATH 1160, SCI 1101, SCI 1102, STAT 1401, WLC 1001
 - **Cannot count together · exclusions**. MATH 1179 + MATH 1190 → —
 - **KOR 1001 · course**. Introduction to Korean Language and Culture I · 3 credits → Elementary Korean I · 3 credits
 - **T · Applied mathematics · candidates**. — → DATA 1501, MATH 1113, MATH 1160, STAT 1401
@@ -480,6 +518,8 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 
 ### 2025-2026 → 2026-2027
 
+- Removed from the lists · CS 3642, CS 4267, CS 4277, CS 4732, CS 4742, SCI 1101
+- Added to the lists · AI 3642, AI 4267, AI 4277, AI 4732, AI 4742, ARAB 1001, ARAB 1002, ASL 1001, ASL 1002, CS 4270, CS 4322, CS 4400, CS 4493, CS 4512, CS 4514, CS 4523, CS 4632, CS 4712, CS 4720, SCI 1101K
 - **B progression requirement · progression**. CSE 1321, CSE 1321L, CSE 1322, CSE 1322L → —
 - **Cannot count together · exclusions**. — → MATH 1179 + MATH 1190
 - **A · Humanities · candidates**. — → ARAB 1001, ARAB 1002, ASL 1001, ASL 1002

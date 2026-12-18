@@ -31,6 +31,18 @@ class Pathway(Model):
     topic_for: list[CourseCode]
 
 
+class CourseEntry(Model):
+    title: str = Field(min_length=1, max_length=240)
+    hours: list[int] = Field(min_length=1, max_length=18)
+    source_id: str
+    page: int | None = Field(default=None, ge=1)
+
+
+class CourseDirectory(Model):
+    sources: dict[str, Source]
+    entries: dict[CourseCode, CourseEntry]
+
+
 class Facts(Model):
     year: str
     title: Literal["Computer Science, B.S."]
@@ -55,6 +67,7 @@ class Facts(Model):
     concentrations: dict[Branch, Pathway]
     exclusions: list[list[CourseCode]]
     titles: dict[CourseCode, str]
+    course_details: CourseDirectory | None = Field(default=None, exclude_if=lambda x: x is None)
     credit_overrides: dict[CourseCode, int]
     variable_credits: dict[CourseCode, list[int]] = Field(default_factory=dict)
     review_leads: list[ReviewLead] = Field(default_factory=list)
@@ -124,22 +137,51 @@ def science_options(f: Facts) -> list[list[str]]:
     return options
 
 
+def reviewed_courses(f: Facts) -> dict[str, Course]:
+    directory = f.course_details
+    entries = directory.entries if directory else {}
+    if directory:
+        if entries.keys() - f.titles.keys():
+            raise ValueError("Unknown course in course directory")
+        for key, source in directory.sources.items():
+            if (
+                key != source.source_id
+                or source.edition != f.year
+                or source.review_state != "checked"
+            ):
+                raise ValueError("Course evidence must be reviewed for the same edition")
+    courses = {}
+    for code, listed in f.titles.items():
+        credits = f.credit_overrides.get(code, 3)
+        variable = f.variable_credits.get(code, [])
+        entry = entries.get(code)
+        link = None
+        if entry:
+            if entry.hours != sorted({credits, *variable}):
+                raise ValueError(f"Credit values disagree with the course entry for {code}")
+            source = directory.sources.get(entry.source_id)
+            if not source or (source.format == "PDF") != (entry.page is not None):
+                raise ValueError(f"Missing source or PDF page for {code}")
+            link = source.url + (f"#page={entry.page}" if entry.page else "")
+        courses[code] = Course(
+            code=code,
+            title=entry.title if entry else listed,
+            credits=credits,
+            variable=variable,
+            permission=code in f.permissions,
+            detail_url=link,
+            listed_title=listed if entry and entry.title.casefold() != listed.casefold() else None,
+        )
+    return courses
+
+
 def compile_edition(f: Facts) -> Edition:
     entry = next(c for c in INDEX["catalogs"] if c["academic_year"] == f.year)
     if set(f.core) != CORE.keys() or entry["expected_general_education_framework"] != f.framework:
         raise ValueError("Wrong core distribution")
     if set(f.titles) & set(f.credit_overrides) != set(f.credit_overrides):
         raise ValueError(f"Missing course title {set(f.credit_overrides) - set(f.titles)}")
-    courses = {
-        code: Course(
-            code=code,
-            title=title,
-            credits=f.credit_overrides.get(code, 3),
-            variable=f.variable_credits.get(code, []),
-            permission=code in f.permissions,
-        )
-        for code, title in f.titles.items()
-    }
+    courses = reviewed_courses(f)
     version = hashlib.sha256(json.dumps(f.model_dump(), sort_keys=True).encode()).hexdigest()[:16]
     degree = f"degree.{f.year}"
     core = f"core.{f.year}"
@@ -305,7 +347,12 @@ def compile_edition(f: Facts) -> Edition:
         exclusions=f.exclusions,
         sources=f.sources,
         notes=f.notes,
-        coverage=f.coverage,
+        coverage=f.coverage
+        | {
+            "course_details": "checked"
+            if all(c.detail_url for c in courses.values())
+            else "partial"
+        },
         progression=f.progression,
         recommendations=f.recommendations,
         review_leads=f.review_leads,

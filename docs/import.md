@@ -57,3 +57,22 @@ uv run python -m scripts.catalogs --year 2026-2027
 uv run python -m scripts.catalogs --year 2026-2027 --check
 uv run pytest
 ```
+
+## Check course titles and credits
+
+The normal rebuild uses the reviewed facts in each edition. For a second check against the original files, install Poppler's `pdftotext` locally for PDF input. The web app and the ordinary rebuild do not require it. Keep the source outside the repository. Place a UTF-8 JSON file with the same stem and a `.meta` extension beside each capture.
+
+- `url` is the final course page or PDF URL without the page fragment.
+- `retrieved_at` is the actual timestamp with time zone.
+- `content_hash` is the lowercase SHA-256 digest of the exact PDF bytes or UTF-8 rendered text.
+
+For an archive, provide the complete PDF. Page numbers count from the first physical page, including a repository cover when present. KSU's repository may generate a fresh cover at download. Treat different bytes as a new revision. For saved course pages, use one file per code such as `CSE1321L.txt`, with the original catalog heading, title, hours and institutional footer. The optional `--prefix` applies to every file in that directory.
+
+```sh
+uv run python -m scripts.course_evidence /tmp/catalog.pdf --year 2024-2025
+uv run python -m scripts.course_evidence /tmp/course-pages --year 2025-2026 --candidate /tmp/review.json
+```
+
+Without `--candidate` the command checks an existing directory of approved facts. With it, the command writes partial evidence to a new file. Compare the source, course codes, titles, page numbers, hour ranges and list of omissions by hand. The tool does not certify a capture or derive enrollment predicates. A course detail may clarify a title without adding the course to a BSCS list.
+
+After review, place the approved directory in `course_details` in the edition's Facts. Set each reviewed source to `checked`. Keep unresolved descriptions out of the directory. The edition retains the listing and reports partial coverage. The compiler rejects inconsistent credit sets, missing source IDs and PDF entries without page numbers. Run `make rebuild`, `make catalogs` and the [course evidence tests](../tests/test_course_evidence.py).

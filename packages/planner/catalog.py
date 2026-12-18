@@ -49,6 +49,12 @@ class Course(Model):
     variable: list[int] = Field(default_factory=list)
     permission: bool = False
     repeatable: bool = False
+    detail_url: str | None = Field(
+        default=None,
+        pattern=r"^https://(?:[\w-]+\.)?kennesaw\.edu/",
+        exclude_if=lambda x: x is None,
+    )
+    listed_title: str | None = Field(default=None, exclude_if=lambda x: x is None)
 
 
 class ReviewLead(Model):

@@ -3534,7 +3534,8 @@
     "prerequisites": "partial",
     "equivalents": "partial",
     "graduation": "current projection",
-    "offerings": "partial"
+    "offerings": "partial",
+    "course_details": "partial"
   },
   "progression": [
     "CSE 1321",

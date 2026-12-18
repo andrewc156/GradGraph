@@ -9,7 +9,14 @@ const repeats: Record<
 
 export type Courses = Record<
   string,
-  { code: string; title: string; credits: number }
+  {
+    code: string;
+    title: string;
+    credits: number;
+    detail_url?: string | null;
+    listed_title?: string | null;
+    variable?: number[];
+  }
 >;
 
 export const grades = z.enum([

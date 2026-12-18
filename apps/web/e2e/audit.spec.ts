@@ -39,6 +39,14 @@ test("preview before apply, remove and undo", async ({ page }) => {
   await page.getByRole("button", { name: "Apply import" }).click();
   await expect(page.getByText("1 / 120 applied")).toBeVisible();
   await page.locator(".record-editor summary").first().click();
+  const source = page.getByRole("link", { name: /KSU course entry/ });
+  await expect(source).toHaveAttribute(
+    "href",
+    /^https:\/\/soar\.kennesaw\.edu\/.+#page=\d+$/,
+  );
+  await expect(source).toContainText(
+    "Programming and Problem Solving I Laboratory",
+  );
   await page.getByRole("button", { name: "Remove", exact: true }).click();
   await expect(page.getByText("0 / 120 applied")).toBeVisible();
   await page.getByRole("button", { name: "Undo" }).click();

@@ -1,0 +1,163 @@
+"""Evidence is matched to individual course descriptions, independently of block totals."""
+
+import hashlib
+import json
+
+import pytest
+
+from packages.planner.catalog import CURRENT, YEARS, catalog
+from scripts.catalogs import SOURCES, Facts, compile_edition
+from scripts.course_evidence import descriptions, recover, verify
+
+PDF_YEARS = [*YEARS[1:-2], CURRENT]
+
+
+def facts(year):
+    return Facts.model_validate_json((SOURCES / f"{year}.json").read_bytes())
+
+
+@pytest.mark.parametrize("year", PDF_YEARS)
+def test_match_the_entire_published_directory_in_each_pdf_edition(year):
+    stored = facts(year)
+    edition = catalog(year)
+    directory = stored.course_details
+    assert edition.coverage["course_details"] == "checked"
+    assert directory.entries.keys() == edition.courses.keys()
+    assert set(directory.sources) == {f"courses.{year}"}
+    source = directory.sources[f"courses.{year}"]
+    if year != CURRENT:
+        program = next(s for s in edition.sources if s.source_id == f"degree.{year}")
+        assert source.content_hash == program.content_hash
+        assert any(s.source_id == f"historical.passing.{year}" for s in edition.sources)
+    for code, entry in directory.entries.items():
+        course = edition.courses[code]
+        assert entry.title == course.title
+        assert entry.hours == sorted({course.credits, *course.variable})
+        assert course.detail_url == source.url + f"#page={entry.page}"
+        assert "confirm catalog title" not in course.title
+
+
+@pytest.mark.parametrize(
+    "year,code,page,expected",
+    [
+        (
+            "2017-2018",
+            "PORT 1002",
+            814,
+            "Introduction to Portuguese Language and Lusophone Cultures II",
+        ),
+        ("2018-2019", "LATN 1002", 777, "Introduction to Latin Language and Culture II"),
+        ("2019-2020", "JPN 1002", 1090, "Introduction to Japanese Language and Culture II"),
+        ("2020-2021", "JPN 1002", 1141, "Introduction to Japanese Language and Culture II"),
+        (
+            "2021-2022",
+            "PORT 1002",
+            1056,
+            "Introduction to Portuguese Language and Lusophone Cultures II",
+        ),
+        ("2022-2023", "PHYS 2211L", 1007, "Principles of Physics Laboratory I"),
+        ("2023-2024", "PHYS 2211L", 1169, "Principles of Physics Laboratory I"),
+        ("2024-2025", "CSE 3801", 904, "Professional Practices and Ethics"),
+    ],
+)
+def test_original_course_description_titles(year, code, page, expected):
+    entry = catalog(year).courses[code]
+    assert entry.title == expected
+    assert entry.detail_url.endswith(f"#page={page}")
+    if code == "PHYS 2211L":
+        assert entry.listed_title == "Principles of Physics Laboratory II"
+
+
+@pytest.mark.parametrize("issue", ["hours", "source", "page", "unreviewed", "edition", "course"])
+def test_compiler_refuses_unsubstantiated_course_details(issue):
+    data = facts(CURRENT)
+    directory = data.course_details
+    source = next(iter(directory.sources.values()))
+    entry = directory.entries["CS 3305"]
+    if issue == "hours":
+        entry.hours = [7]
+    if issue == "source":
+        entry.source_id = "unknown"
+    if issue == "page":
+        entry.page = None
+    if issue == "unreviewed":
+        source.review_state = "partial"
+    if issue == "edition":
+        source.edition = "2025-2026"
+    if issue == "course":
+        directory.entries["ZZ 4001"] = entry
+    with pytest.raises(ValueError):
+        compile_edition(data)
+
+
+def test_page_break_before_contact_hours_preserves_heading_page_and_credit_range():
+    source = next(iter(facts("2019-2020").course_details.sources.values()))
+    page = (
+        "Kennesaw State University\n2019-2020 Undergraduate Catalog\n"
+        "• CS 4400: does not establish hours\n\f"
+        "CS 4400 : Directed\nStudies\n25\n\f"
+        "0 Class Hours 2 Laboratory Hours 1–3 Credit Hours\n"
+        "Prerequisite: CS 3305\n"
+    )
+    found = descriptions(page, {"CS 4400", "CS 3305"}, source)
+    assert list(found) == ["CS 4400"]
+    assert found["CS 4400"].title == "Directed Studies"
+    assert found["CS 4400"].page == 2 and found["CS 4400"].hours == [1, 2, 3]
+    with pytest.raises(ValueError):
+        descriptions(page + "CS 4400: Different\n4 Credit Hours", {"CS 4400"}, source)
+
+
+def test_changed_digest_or_page_fails_without_mutating_review_state():
+    published = facts(CURRENT)
+    candidate = published.course_details.model_copy(deep=True)
+    source = next(iter(candidate.sources.values()))
+    source.review_state = "partial"
+    assert not verify(candidate, published)
+    assert source.review_state == "partial"
+    candidate.entries["CS 3305"].page += 1
+    with pytest.raises(ValueError, match="CS 3305"):
+        verify(candidate, published)
+    source.content_hash = "0" * 64
+    with pytest.raises(ValueError, match="metadata changed"):
+        verify(candidate, published)
+
+
+@pytest.mark.parametrize(
+    "change", ["none", "page", "url", "digest", "year", "stamp", "level", "school"]
+)
+def test_rendered_course_page_requires_exact_identity_and_hash(tmp_path, change):
+    raw = (
+        "Skip to Content\nExample\n2025-2026 Undergraduate Catalog\n"
+        "CSE 1321: Introductory programming\n3 Credit Hours\nKennesaw State University"
+    )
+    if change == "page":
+        raw = raw.replace("1321", "1322")
+    if change == "year":
+        raw = raw.replace("2025-2026", "2024-2025")
+    if change == "level":
+        raw = raw.replace("Undergraduate", "Graduate")
+    if change == "school":
+        raw = raw.replace("Kennesaw State", "Example")
+    path = tmp_path / "CSE1321.txt"
+    path.write_text(raw)
+    url = "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128867"
+    path.with_suffix(".meta").write_text(
+        json.dumps(
+            {
+                "content_hash": hashlib.sha256(raw.encode()).hexdigest()
+                if change != "digest"
+                else "0" * 64,
+                "url": url if change != "url" else url.replace("79", "84"),
+                "retrieved_at": "2026-12-18T00:00:00+00:00" if change != "stamp" else "2026-12-18",
+            }
+        )
+    )
+    if change != "none":
+        with pytest.raises(ValueError):
+            recover(tmp_path, facts("2025-2026"))
+        return
+    directory = recover(tmp_path, facts("2025-2026"))
+    assert list(directory.entries) == ["CSE 1321"]
+    course = directory.entries["CSE 1321"]
+    assert course.hours == [3] and course.page is None
+    assert directory.sources[course.source_id].review_state == "partial"
