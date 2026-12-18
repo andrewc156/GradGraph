@@ -485,13 +485,19 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
             standing=prefs.standing.get(row.term),
             online_learner=prefs.online_learner,
         )
-        if not evidence.qualified or item.enrollment != evidence:
+        if evidence.qualified is False or item.enrollment != evidence:
             errors.append("Missing or incorrect registration evidence")
         available = offering(req, row.course, row.term, without_section=item.crn is None)
         if (
             available.state == "not_expected"
             or (available.state == "scheduled" and item.crn is None)
             or (available.state == "unknown" and not prefs.allow_unknown)
+            or (
+                row.id not in existing
+                and entry.coverage == "unconfirmed"
+                and available.state == "unknown"
+                and offering(req, row.course, row.term).state != "scheduled"
+            )
             or item.offering != available
         ):
             errors.append("Unsupported offering")

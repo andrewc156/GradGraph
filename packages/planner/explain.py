@@ -382,6 +382,15 @@ def _assessment(
         issues.append(
             f"The record fixes this attempt in {current.term}. Check that commitment before moving it."
         )
+    if entry and entry.coverage != "current":
+        context = f"Confirm current registration requirements for {course} with KSU."
+        if proof.source:
+            context += f" The available description is from {proof.source.edition}."
+        issues.append(context)
+        if entry.coverage == "unconfirmed" and not fixed and found.state == "unknown":
+            issues.append(
+                f"No offering evidence for {course} in {term}. Import a section or explicitly assume this term for comparison."
+            )
     if current and not fixed and any(term_number(t) >= term_number(term) for t in committed):
         issues.append("A retake must follow the existing commitment.")
     if course in prefs.requested_after and not any(

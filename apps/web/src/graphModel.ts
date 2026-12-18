@@ -4,7 +4,8 @@ type Predicate = Schema["Predicate"];
 type Registration = Pick<
   Schema["Registration"],
   "rule" | "permission" | "gpa" | "semester_corequisite"
->;
+> &
+  Partial<Pick<Schema["Registration"], "coverage">>;
 type Enrollment = Pick<
   Schema["Evidence"],
   "course" | "term" | "used" | "matches"
@@ -116,7 +117,12 @@ function registrationRule(
     }
   }
 
-  let text = describe(entry.rule);
+  let text =
+    entry.coverage === "unconfirmed"
+      ? "Current prerequisites are unconfirmed."
+      : describe(entry.rule);
+  if (entry.coverage === "prior_edition")
+    text = "Earlier description · " + text;
   if (entry.semester_corequisite) {
     const lab = describe({
       operator: "same_term",

@@ -75,7 +75,10 @@ class SectionModel:
                     self.unavailable.add((code, term))
                     model.add(chosen == 0)
                     continue
-                if availability.state == "unknown" and not prefs.allow_unknown:
+                if availability.state == "unknown" and (
+                    not prefs.allow_unknown
+                    or (not option.fixed and option.entry.coverage == "unconfirmed")
+                ):
                     self.unavailable.add((code, term))
                     model.add(chosen == 0)
                     continue

@@ -495,7 +495,7 @@ class Evidence(Model):
     rule_id: str
     course: CourseCode
     term: Term
-    qualified: bool
+    qualified: bool | None
     coverage: Literal["current", "prior_edition", "unconfirmed"]
     condition: str
     unmet: list[str]
@@ -566,7 +566,7 @@ def enrollment_check(
     notes = [entry.note] if entry.note else []
     if entry.coverage != "current":
         notes.append("Check current registration rules. This course has partial evidence.")
-    if when > term_number(LAST_TERM):
+    if entry.coverage == "current" and when > term_number(LAST_TERM):
         notes.append("Assumes the 2026–27 registration rules continue.")
 
     def clearance(kind: str) -> int | None:
@@ -707,7 +707,11 @@ def enrollment_check(
             proof.clearances.append(number)
         else:
             proof.unmet.append("Document department permission for " + course)
-    condition = rule.describe()
+    condition = (
+        f"Current registration requirements are unconfirmed for {course}."
+        if entry.coverage == "unconfirmed"
+        else rule.describe()
+    )
     if entry.campus_restriction:
         condition += (
             ". Excludes Online Learner status"
@@ -826,7 +830,7 @@ def enrollment_check(
         rule_id=entry.id,
         course=course,
         term=term,
-        qualified=not proof.unmet,
+        qualified=None if entry.coverage == "unconfirmed" and not proof.unmet else not proof.unmet,
         coverage=entry.coverage,
         advising_caution=advising_caution(course),
         condition=condition,

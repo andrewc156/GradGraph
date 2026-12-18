@@ -230,9 +230,13 @@ export function DependencyGraph({
               {attempt.topic && ` · ${attempt.topic}`} ·{" "}
               {attempt.origin === "transfer"
                 ? "Conditional transfer credit"
-                : enrollment.qualified
-                  ? "Registration conditions met"
-                  : "Check registration conditions"}
+                : enrollment.coverage === "unconfirmed"
+                  ? "Registration unconfirmed"
+                  : enrollment.coverage === "prior_edition"
+                    ? "Earlier requirements only"
+                    : enrollment.qualified
+                      ? "Registration conditions met"
+                      : "Check registration conditions"}
             </small>
             <RegistrationProof proof={enrollment} record={inputs.record} />
           </div>

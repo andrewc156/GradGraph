@@ -8,7 +8,14 @@ from .directory import confirmed_topic_hours, credit_issue, stem_exclusion
 from .enrollment import Predicate, Registration, registration_questions, rulebook
 from .external import transfer_entry
 from .offerings import FORECAST_NOTICE, forecast_courses
-from .planning_data import earned_rows, history, new_grade, pending_grades, projected_attempt
+from .planning_data import (
+    earned_rows,
+    history,
+    new_grade,
+    offering,
+    pending_grades,
+    projected_attempt,
+)
 from .records import LEARNING_SUPPORT, POINTS, Attempt, duplicate_codes, term_number
 from .scenario import PlanRequest
 
@@ -86,7 +93,7 @@ def domain(request: PlanRequest) -> Domain:
     choices.update(code for ex in req.approvals for code in ex.courses)
     # A forecast constrains individual terms. Its rows cannot delimit a degree's
     # open electives or the alternatives in a registration predicate.
-    choices.update(entries)
+    choices.update(code for code, entry in entries.items() if entry.coverage != "unconfirmed")
     for r in rules:
         for c in r.candidates:
             levels[c] = max(levels[c], POINTS[r.grade])
@@ -146,8 +153,6 @@ def domain(request: PlanRequest) -> Domain:
             "Ask KSU whether a later repeat could count toward residence in this case."
         )
     options = []
-    assumed = {x.course for x in prefs.assume_offered}
-    imported = {s.course for s in request.snapshot.sections} if request.snapshot else set()
     topics = defaultdict(dict)
     if request.snapshot:
         for section in request.snapshot.sections:
@@ -229,7 +234,10 @@ def domain(request: PlanRequest) -> Domain:
                     companion_only = True
                 else:
                     residence_only = True
-        if code not in entries and code not in known | assumed | imported:
+        if spec.coverage == "unconfirmed" and not any(
+            offering(request, code, term).state in {"assumed", "scheduled", "forecast"}
+            for term in prefs.calendar
+        ):
             if code in explicit or any(r.courses == [code] for r in rules):
                 gaps.append(
                     f"{code} has no current offering evidence. Ask which current course KSU accepts for {code}."

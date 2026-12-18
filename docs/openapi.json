@@ -2542,7 +2542,14 @@
             "title": "Term"
           },
           "qualified": {
-            "type": "boolean",
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Qualified"
           },
           "coverage": {

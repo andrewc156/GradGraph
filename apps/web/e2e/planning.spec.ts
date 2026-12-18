@@ -505,3 +505,28 @@ test("two approved topics retain separate sections and one explicit lock", async
     page.getByText(/needs a department repeat override/).first(),
   ).toBeVisible();
 });
+
+test("an archived course keeps its description without claiming current eligibility", async ({
+  page,
+}) => {
+  await open(page);
+  await page.getByRole("button", { name: "Graph", exact: true }).click();
+  await page.getByLabel("Course to inspect").selectOption("CS 1301");
+  const graph = page.locator(".graph-panel");
+  await expect(graph).toContainText("Current prerequisites are unconfirmed.");
+  await expect(
+    graph.getByRole("link", { name: /CS 1301 .*PDF/ }),
+  ).toHaveAttribute("href", /#page=511$/);
+  await page.getByRole("button", { name: "Check eligibility" }).click();
+  const result = graph.locator(".measured");
+  await expect(result).toContainText(
+    "Confirm current registration requirements for CS 1301",
+  );
+  await expect(result).not.toContainText("No listed course prerequisites");
+  await expect(
+    result.getByRole("link", { name: /2017-2018 catalog.*CS 1301/ }),
+  ).toHaveAttribute("href", /#page=511$/);
+  await page.getByLabel("Course to inspect").selectOption("CS 3642");
+  await expect(graph).toContainText("Earlier description");
+  await expect(result).toHaveCount(0);
+});

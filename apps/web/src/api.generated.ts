@@ -889,7 +889,7 @@ export interface components {
             /** Term */
             term: string;
             /** Qualified */
-            qualified: boolean;
+            qualified: boolean | null;
             /**
              * Coverage
              * @enum {string}

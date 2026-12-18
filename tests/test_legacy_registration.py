@@ -6,6 +6,7 @@ from fixtures.transcripts import passing_record
 from packages.planner.catalog import CURRENT, YEARS, catalog
 from packages.planner.directory import course_directory
 from packages.planner.enrollment import enrollment_check, rulebook
+from packages.planner.explain import ExplainRequest, explain
 from packages.planner.plan_check import check_plan
 from packages.planner.records import Approval, Attempt
 from packages.planner.scenario import PlanRequest
@@ -148,3 +149,100 @@ def test_upper_math_choice_cannot_bypass_a_low_linear_algebra_grade():
     current.grade = "C"
     sooner = solve_plan(request, repairs=False)
     assert sooner.validated and sooner.loads == {"Fall 2030": 8}
+
+
+def test_unmatched_degree_codes_retain_the_last_bscs_description_without_granting_eligibility():
+    named = {code: (year, spec) for year in YEARS for code, spec in catalog(year).courses.items()}
+    book = rulebook()
+    missing = named.keys() - course_directory(CURRENT).entries.keys()
+    assert len(missing) == 30
+    unknown = 0
+    for code in sorted(missing):
+        year, spec = named[code]
+        entry = book.courses[code]
+        assert entry.coverage in {"unconfirmed", "prior_edition"}
+        if entry.coverage == "prior_edition":
+            continue
+        unknown += 1
+        assert (entry.title, entry.credits, entry.variable) == (
+            spec.title,
+            spec.credits,
+            spec.variable,
+        )
+        proof = enrollment_check(code, "Spring 2027", [], [])
+        assert proof.qualified is None
+        assert "unconfirmed" in proof.condition
+        assert proof.source.edition == year and proof.source.url == spec.detail_url
+        assert not proof.used and not proof.matches
+    assert unknown == 25
+
+
+def archived_request(course, **changes):
+    record = passing_record("2016-2017")
+    record.attempts = [a for a in record.attempts if a.course != course]
+    return PlanRequest(
+        record=record,
+        settings={"start": "Fall 2030", "terms": 2, **changes},
+    )
+
+
+@pytest.mark.parametrize("course", ["CS 1301", "CS 3501", "CS 4305"])
+def test_one_assumed_offering_cannot_make_the_archived_course_available_earlier(course):
+    request = archived_request(course, assume_offered=[{"course": course, "term": "Spring 2031"}])
+    result = solve_plan(request, repairs=False)
+    assert result.validated and result.finish == "Spring 2031"
+    (placement,) = result.assignments
+    assert placement.offering.state == "assumed" and placement.enrollment.qualified is None
+    wire = result.model_dump(mode="json")
+    assert not check_plan(request, wire)
+    wire["assignments"][0]["enrollment"]["qualified"] = True
+    assert "Missing or incorrect registration evidence" in check_plan(request, wire)
+    original = archived_request(course)
+    assert solve_plan(original, repairs=False).status == "incomplete"
+    info = explain(
+        ExplainRequest(scenario=request, course=course, term="Fall 2030", action="why_not")
+    )
+    assert (
+        info.enrollment.qualified is None and info.enrollment.source == placement.enrollment.source
+    )
+    assert any("current registration" in issue for issue in info.issues)
+    assert any("offering" in issue and "Fall 2030" in issue for issue in info.issues)
+    assert "Unsupported offering" in check_plan(original, result.model_dump(mode="json"))
+
+
+@pytest.mark.parametrize("status", ["open", "full", "canceled"])
+def test_a_partial_section_list_can_establish_an_archived_offering_only_in_its_term(status):
+    code = "CS 1301"
+    req = archived_request(code)
+    req = PlanRequest.model_validate(
+        req.model_dump()
+        | {
+            "snapshot": {
+                "source": "Synthetic archived section",
+                "synthetic": True,
+                "snapshot_date": "2026-12-17",
+                "sections": [
+                    {
+                        "course": code,
+                        "crn": "A",
+                        "term": "Spring 2031",
+                        "status": status,
+                        "delivery": "asynchronous",
+                    }
+                ],
+            }
+        }
+    )
+    result = solve_plan(req, repairs=False)
+    if status == "canceled":
+        assert not result.validated and result.status == "incomplete"
+        return
+    assert result.validated and result.finish == "Spring 2031"
+    (assignment,) = result.assignments
+    assert assignment.enrollment.qualified is None
+    assert assignment.crn == ("A" if status == "open" else None)
+    assert not check_plan(req, result.model_dump(mode="json"))
+    if status == "full":
+        assert assignment.offering.state == "unknown"
+        earlier = archived_request(code)
+        assert "Unsupported offering" in check_plan(earlier, result.model_dump(mode="json"))

@@ -47,6 +47,22 @@ const scenario = {
 };
 
 describe("course dependencies", () => {
+  it("keeps historical course descriptions separate from confirmed prerequisites", () => {
+    const result = buildGraph({
+      ...scenario,
+      selected: "CS 1301",
+      full: true,
+      courses: {
+        "CS 1301": { ...entry(all()), coverage: "unconfirmed" },
+        "CS 3642": { ...entry(prior("CS 3305")), coverage: "prior_edition" },
+      },
+      enrollments: [],
+    });
+    expect(result.rules.get("CS 1301")).toBe(
+      "Current prerequisites are unconfirmed.",
+    );
+    expect(result.rules.get("CS 3642")).toMatch(/Earlier description.*CS 3305/);
+  });
   it("distinguishes a semester lab from catalog prerequisites", () => {
     const lecture = "ECET 2300";
     const lab = "ECET 2300L";

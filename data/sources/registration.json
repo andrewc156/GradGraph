@@ -4303,9 +4303,139 @@
       "review_state": "checked",
       "format": "HTML",
       "finding": "Checked 1 credit hour. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "courses.2022-2023": {
+      "source_id": "courses.2022-2023",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2022-2023-undergrad-catalog.pdf",
+      "edition": "2022-2023",
+      "locator": "Course descriptions / see individual PDF pages",
+      "retrieved_at": "2026-12-17T22:30:24.073025+00:00",
+      "content_hash": "3c95ddf73b9eeb8ededab94200515054dce08c7eba4b75ca953ab790f06ecf72",
+      "effective_from": "Fall 2022",
+      "effective_until": "Summer 2023",
+      "review_state": "checked",
+      "format": "PDF",
+      "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+    },
+    "courses.2018-2019": {
+      "source_id": "courses.2018-2019",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf",
+      "edition": "2018-2019",
+      "locator": "Course descriptions / see individual PDF pages",
+      "retrieved_at": "2026-12-17T22:30:31.753931+00:00",
+      "content_hash": "5c10ca4a102a785429563506460db4e2b4b7bc4d10ee7f43f4e9afc21f3b61b4",
+      "effective_from": "Fall 2018",
+      "effective_until": "Summer 2019",
+      "review_state": "checked",
+      "format": "PDF",
+      "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+    },
+    "courses.2021-2022": {
+      "source_id": "courses.2021-2022",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2021-2022-undergrad-catalog.pdf",
+      "edition": "2021-2022",
+      "locator": "Course descriptions / see individual PDF pages",
+      "retrieved_at": "2026-12-17T22:30:25.828737+00:00",
+      "content_hash": "b27e794665e079c1bd175341509a0e950dd89c1b01cad5717dbae0c186b89068",
+      "effective_from": "Fall 2021",
+      "effective_until": "Summer 2022",
+      "review_state": "checked",
+      "format": "PDF",
+      "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+    },
+    "courses.2017-2018": {
+      "source_id": "courses.2017-2018",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf",
+      "edition": "2017-2018",
+      "locator": "Course descriptions / see individual PDF pages",
+      "retrieved_at": "2026-12-17T22:30:33.981461+00:00",
+      "content_hash": "9d45e842deb4d38dc28808b2207d6928de5d277b39d1905d85d2618a6f212b0b",
+      "effective_from": "Fall 2017",
+      "effective_until": "Summer 2018",
+      "review_state": "checked",
+      "format": "PDF",
+      "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+    },
+    "courses.2019-2020": {
+      "source_id": "courses.2019-2020",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2019-2020-undergrad-catalog.pdf",
+      "edition": "2019-2020",
+      "locator": "Course descriptions / see individual PDF pages",
+      "retrieved_at": "2026-12-17T22:30:29.795195+00:00",
+      "content_hash": "2b1ea48aef800c8b93eeee963919d1f8059ac0adc0323190ef49a133a50fd3ca",
+      "effective_from": "Fall 2019",
+      "effective_until": "Summer 2020",
+      "review_state": "checked",
+      "format": "PDF",
+      "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+    },
+    "course.CS4472.2016-2017": {
+      "source_id": "course.CS4472.2016-2017",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=29&coid=50440",
+      "edition": "2016-2017",
+      "locator": "CS 4472 / course description",
+      "retrieved_at": "2026-12-18T07:45:23.323118+00:00",
+      "content_hash": "b40c2be2cc98945cca8e99083be8d4f19fe4ef53dcbc0f74be32a1999da2afa0",
+      "effective_from": "Fall 2016",
+      "effective_until": "Summer 2017",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+    },
+    "courses.2020-2021": {
+      "source_id": "courses.2020-2021",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2020-2021-undergrad-catalog.pdf",
+      "edition": "2020-2021",
+      "locator": "Course descriptions / see individual PDF pages",
+      "retrieved_at": "2026-12-17T22:30:27.788092+00:00",
+      "content_hash": "fd63f5b8ab70ba2221f41b0551e328002f211d48b73322059746384118bf2305",
+      "effective_from": "Fall 2020",
+      "effective_until": "Summer 2021",
+      "review_state": "checked",
+      "format": "PDF",
+      "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+    },
+    "courses.2023-2024": {
+      "source_id": "courses.2023-2024",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2023-2024-undergrad-catalog.pdf",
+      "edition": "2023-2024",
+      "locator": "Course descriptions / see individual PDF pages",
+      "retrieved_at": "2026-12-17T22:30:22.113179+00:00",
+      "content_hash": "6933cccd187f5cb1363ca1539802cb84293297f9677ebfffa2d53e4a651790e8",
+      "effective_from": "Fall 2023",
+      "effective_until": "Summer 2024",
+      "review_state": "checked",
+      "format": "PDF",
+      "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+    },
+    "course.SCI1101.2025-2026": {
+      "source_id": "course.SCI1101.2025-2026",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127158",
+      "edition": "2025-2026",
+      "locator": "SCI 1101 / course description",
+      "retrieved_at": "2026-12-18T05:42:27.494190+00:00",
+      "content_hash": "68a33afd09ccfe387b94444f135c024a5b3e31da91ceb266c3a96aed66c860e4",
+      "effective_from": "Fall 2025",
+      "effective_until": "Summer 2026",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
     }
   },
   "courses": {
+    "AADS 1102": {
+      "code": "AADS 1102",
+      "title": "Issues in African and African Diaspora Studies",
+      "credits": 3,
+      "id": "unconfirmed.AADS1102",
+      "source_id": "courses.2022-2023",
+      "locator": "AADS 1102 / PDF p. 572",
+      "coverage": "unconfirmed",
+      "rule": {
+        "operator": "all_of"
+      },
+      "note": "The last BSCS listing reviewed for AADS 1102 is from 2022-2023. Ask KSU which current course and registration conditions apply. An offering alone cannot establish eligibility."
+    },
     "AAE 1001L": {
       "code": "AAE 1001L",
       "id": "registration.2026-27.AAE1001L",
@@ -9381,6 +9511,19 @@
       "source_id": "catalog26",
       "locator": "CHIN 4404 / PDF p. 820"
     },
+    "CHNS 1002": {
+      "code": "CHNS 1002",
+      "title": "Introduction to Chinese Language and Culture II",
+      "credits": 3,
+      "id": "unconfirmed.CHNS1002",
+      "source_id": "courses.2018-2019",
+      "locator": "CHNS 1002 / PDF p. 528",
+      "coverage": "unconfirmed",
+      "rule": {
+        "operator": "all_of"
+      },
+      "note": "The last BSCS listing reviewed for CHNS 1002 is from 2018-2019. Ask KSU which current course and registration conditions apply. An offering alone cannot establish eligibility."
+    },
     "CM 1000": {
       "code": "CM 1000",
       "id": "registration.2026-27.CM1000",
@@ -9951,6 +10094,19 @@
       "coverage": "current",
       "source_id": "catalog26",
       "locator": "CMPD 4470 / PDF p. 1415"
+    },
+    "COM 1100": {
+      "code": "COM 1100",
+      "title": "Human Communication",
+      "credits": 3,
+      "id": "unconfirmed.COM1100",
+      "source_id": "courses.2021-2022",
+      "locator": "COM 1100 / PDF p. 629",
+      "coverage": "unconfirmed",
+      "rule": {
+        "operator": "all_of"
+      },
+      "note": "The last BSCS listing reviewed for COM 1100 is from 2021-2022. Ask KSU which current course and registration conditions apply. An offering alone cannot establish eligibility."
     },
     "COMM 1100": {
       "code": "COMM 1100",
@@ -10676,6 +10832,32 @@
       "source_id": "catalog26",
       "locator": "CRJU 4430 / PDF p. 850"
     },
+    "CS 1301": {
+      "code": "CS 1301",
+      "title": "Programming Principles I",
+      "credits": 4,
+      "id": "unconfirmed.CS1301",
+      "source_id": "courses.2017-2018",
+      "locator": "CS 1301 / PDF p. 511",
+      "coverage": "unconfirmed",
+      "rule": {
+        "operator": "all_of"
+      },
+      "note": "The last BSCS listing reviewed for CS 1301 is from 2017-2018. Ask KSU which current course and registration conditions apply. An offering alone cannot establish eligibility."
+    },
+    "CS 1302": {
+      "code": "CS 1302",
+      "title": "Programming Principles II",
+      "credits": 4,
+      "id": "unconfirmed.CS1302",
+      "source_id": "courses.2017-2018",
+      "locator": "CS 1302 / PDF p. 512",
+      "coverage": "unconfirmed",
+      "rule": {
+        "operator": "all_of"
+      },
+      "note": "The last BSCS listing reviewed for CS 1302 is from 2017-2018. Ask KSU which current course and registration conditions apply. An offering alone cannot establish eligibility."
+    },
     "CS 2290": {
       "code": "CS 2290",
       "id": "registration.2026-27.CS2290",
@@ -10691,6 +10873,19 @@
       "permission": true,
       "topic_specific": true,
       "note": "The catalog gives 3 hours for CS 2290. Owl Express lists 1–3. Confirm the topic, permission and credit value before relying on it."
+    },
+    "CS 3304": {
+      "code": "CS 3304",
+      "title": "Data Structures",
+      "credits": 4,
+      "id": "unconfirmed.CS3304",
+      "source_id": "courses.2017-2018",
+      "locator": "CS 3304 / PDF p. 512",
+      "coverage": "unconfirmed",
+      "rule": {
+        "operator": "all_of"
+      },
+      "note": "The last BSCS listing reviewed for CS 3304 is from 2017-2018. Ask KSU which current course and registration conditions apply. An offering alone cannot establish eligibility."
     },
     "CS 3305": {
       "code": "CS 3305",
@@ -10747,6 +10942,19 @@
       "source_id": "current.CS3305",
       "locator": "CS 3305 / course detail"
     },
+    "CS 3305L": {
+      "code": "CS 3305L",
+      "title": "Data Structures Lab",
+      "credits": 1,
+      "id": "unconfirmed.CS3305L",
+      "source_id": "courses.2019-2020",
+      "locator": "CS 3305L / PDF p. 777",
+      "coverage": "unconfirmed",
+      "rule": {
+        "operator": "all_of"
+      },
+      "note": "The last BSCS listing reviewed for CS 3305L is from 2019-2020. Ask KSU which current course and registration conditions apply. An offering alone cannot establish eligibility."
+    },
     "CS 3410": {
       "code": "CS 3410",
       "id": "registration.2026-27.CS3410",
@@ -10768,6 +10976,19 @@
       "coverage": "current",
       "source_id": "current.CS3410",
       "locator": "CS 3410 / course detail"
+    },
+    "CS 3501": {
+      "code": "CS 3501",
+      "title": "Computer Organization and Architecture",
+      "credits": 4,
+      "id": "unconfirmed.CS3501",
+      "source_id": "courses.2017-2018",
+      "locator": "CS 3501 / PDF p. 513",
+      "coverage": "unconfirmed",
+      "rule": {
+        "operator": "all_of"
+      },
+      "note": "The last BSCS listing reviewed for CS 3501 is from 2017-2018. Ask KSU which current course and registration conditions apply. An offering alone cannot establish eligibility."
     },
     "CS 3502": {
       "code": "CS 3502",
@@ -10812,6 +11033,19 @@
       "coverage": "current",
       "source_id": "current.CS3503",
       "locator": "CS 3503 / course detail"
+    },
+    "CS 3503L": {
+      "code": "CS 3503L",
+      "title": "Computer Organization and Architecture Lab",
+      "credits": 1,
+      "id": "unconfirmed.CS3503L",
+      "source_id": "courses.2019-2020",
+      "locator": "CS 3503L / PDF p. 778",
+      "coverage": "unconfirmed",
+      "rule": {
+        "operator": "all_of"
+      },
+      "note": "The last BSCS listing reviewed for CS 3503L is from 2019-2020. Ask KSU which current course and registration conditions apply. An offering alone cannot establish eligibility."
     },
     "CS 3622": {
       "code": "CS 3622",
@@ -10883,6 +11117,19 @@
       "source_id": "course.CS3642.2025-2026",
       "locator": "CS 3642 / course description",
       "note": "This CS code does not appear in the current catalog. Check the active AI code, its prerequisites and separate degree approval with CCSE."
+    },
+    "CS 4242": {
+      "code": "CS 4242",
+      "title": "Artificial Intelligence",
+      "credits": 3,
+      "id": "unconfirmed.CS4242",
+      "source_id": "courses.2019-2020",
+      "locator": "CS 4242 / PDF p. 778",
+      "coverage": "unconfirmed",
+      "rule": {
+        "operator": "all_of"
+      },
+      "note": "The last BSCS listing reviewed for CS 4242 is from 2019-2020. Ask KSU which current course and registration conditions apply. An offering alone cannot establish eligibility."
     },
     "CS 4265": {
       "code": "CS 4265",
@@ -10983,6 +11230,19 @@
       "locator": "CS 4277 / course description",
       "note": "This CS code does not appear in the current catalog. Check the active AI code, its prerequisites and separate degree approval with CCSE."
     },
+    "CS 4305": {
+      "code": "CS 4305",
+      "title": "Software Engineering",
+      "credits": 3,
+      "id": "unconfirmed.CS4305",
+      "source_id": "courses.2017-2018",
+      "locator": "CS 4305 / PDF p. 513",
+      "coverage": "unconfirmed",
+      "rule": {
+        "operator": "all_of"
+      },
+      "note": "The last BSCS listing reviewed for CS 4305 is from 2017-2018. Ask KSU which current course and registration conditions apply. An offering alone cannot establish eligibility."
+    },
     "CS 4306": {
       "code": "CS 4306",
       "id": "registration.2026-27.CS4306",
@@ -11057,6 +11317,19 @@
       "coverage": "current",
       "source_id": "catalog26",
       "locator": "CS 4322 / PDF p. 854"
+    },
+    "CS 4365": {
+      "code": "CS 4365",
+      "title": "Big Data Analytics",
+      "credits": 3,
+      "id": "unconfirmed.CS4365",
+      "source_id": "courses.2018-2019",
+      "locator": "CS 4365 / PDF p. 564",
+      "coverage": "unconfirmed",
+      "rule": {
+        "operator": "all_of"
+      },
+      "note": "The last BSCS listing reviewed for CS 4365 is from 2018-2019. Ask KSU which current course and registration conditions apply. An offering alone cannot establish eligibility."
     },
     "CS 4400": {
       "code": "CS 4400",
@@ -11147,6 +11420,19 @@
       "coverage": "current",
       "source_id": "current.CS4422",
       "locator": "CS 4422 / course detail"
+    },
+    "CS 4472": {
+      "code": "CS 4472",
+      "title": "Distributed Computing",
+      "credits": 3,
+      "id": "unconfirmed.CS4472",
+      "source_id": "course.CS4472.2016-2017",
+      "locator": "CS 4472 / historical course description",
+      "coverage": "unconfirmed",
+      "rule": {
+        "operator": "all_of"
+      },
+      "note": "The last BSCS listing reviewed for CS 4472 is from 2016-2017. Ask KSU which current course and registration conditions apply. An offering alone cannot establish eligibility."
     },
     "CS 4491": {
       "code": "CS 4491",
@@ -12884,6 +13170,19 @@
         "ecore.orientation"
       ]
     },
+    "ECON 2100": {
+      "code": "ECON 2100",
+      "title": "Principles of Microeconomics",
+      "credits": 3,
+      "id": "unconfirmed.ECON2100",
+      "source_id": "courses.2019-2020",
+      "locator": "ECON 2100 / PDF p. 851",
+      "coverage": "unconfirmed",
+      "rule": {
+        "operator": "all_of"
+      },
+      "note": "The last BSCS listing reviewed for ECON 2100 is from 2019-2020. Ask KSU which current course and registration conditions apply. An offering alone cannot establish eligibility."
+    },
     "ECON 2105": {
       "code": "ECON 2105",
       "id": "registration.2026-27.ECON2105",
@@ -13430,6 +13729,32 @@
       "source_id": "catalog26",
       "locator": "ENGL 2120 / PDF p. 970"
     },
+    "ENGL 2121": {
+      "code": "ENGL 2121",
+      "title": "Early British Literature",
+      "credits": 3,
+      "id": "unconfirmed.ENGL2121",
+      "source_id": "courses.2020-2021",
+      "locator": "ENGL 2121 / PDF p. 935",
+      "coverage": "unconfirmed",
+      "rule": {
+        "operator": "all_of"
+      },
+      "note": "The last BSCS listing reviewed for ENGL 2121 is from 2020-2021. Ask KSU which current course and registration conditions apply. An offering alone cannot establish eligibility."
+    },
+    "ENGL 2122": {
+      "code": "ENGL 2122",
+      "title": "British Literature late 1700s to Present",
+      "credits": 3,
+      "id": "unconfirmed.ENGL2122",
+      "source_id": "courses.2020-2021",
+      "locator": "ENGL 2122 / PDF p. 935",
+      "coverage": "unconfirmed",
+      "rule": {
+        "operator": "all_of"
+      },
+      "note": "The last BSCS listing reviewed for ENGL 2122 is from 2020-2021. Ask KSU which current course and registration conditions apply. An offering alone cannot establish eligibility."
+    },
     "ENGL 2130": {
       "code": "ENGL 2130",
       "id": "registration.2026-27.ENGL2130",
@@ -13554,6 +13879,19 @@
       "coverage": "current",
       "source_id": "catalog26",
       "locator": "ENGL 2271 / PDF p. 973"
+    },
+    "ENGL 2300": {
+      "code": "ENGL 2300",
+      "title": "African-American Literature",
+      "credits": 3,
+      "id": "unconfirmed.ENGL2300",
+      "source_id": "courses.2022-2023",
+      "locator": "ENGL 2300 / PDF p. 783",
+      "coverage": "unconfirmed",
+      "rule": {
+        "operator": "all_of"
+      },
+      "note": "The last BSCS listing reviewed for ENGL 2300 is from 2022-2023. Ask KSU which current course and registration conditions apply. An offering alone cannot establish eligibility."
     },
     "ENGL 3105": {
       "code": "ENGL 3105",
@@ -14895,6 +15233,19 @@
       "source_id": "catalog26",
       "locator": "FIN 2500 / PDF p. 1022",
       "note": "The course is for non-business majors."
+    },
+    "FL 1002": {
+      "code": "FL 1002",
+      "title": "Elementary Foreign Language II",
+      "credits": 3,
+      "id": "unconfirmed.FL1002",
+      "source_id": "courses.2023-2024",
+      "locator": "FL 1002 / PDF p. 909",
+      "coverage": "unconfirmed",
+      "rule": {
+        "operator": "all_of"
+      },
+      "note": "The last BSCS listing reviewed for FL 1002 is from 2023-2024. Ask KSU which current course and registration conditions apply. An offering alone cannot establish eligibility."
     },
     "FREN 1001": {
       "code": "FREN 1001",
@@ -20459,6 +20810,19 @@
       "source_id": "catalog26",
       "locator": "JOUR 3700 / PDF p. 1228"
     },
+    "JPN 1002": {
+      "code": "JPN 1002",
+      "title": "Introduction to Japanese Language and Culture II",
+      "credits": 3,
+      "id": "unconfirmed.JPN1002",
+      "source_id": "courses.2021-2022",
+      "locator": "JPN 1002 / PDF p. 929",
+      "coverage": "unconfirmed",
+      "rule": {
+        "operator": "all_of"
+      },
+      "note": "The last BSCS listing reviewed for JPN 1002 is from 2021-2022. Ask KSU which current course and registration conditions apply. An offering alone cannot establish eligibility."
+    },
     "KOR 1001": {
       "code": "KOR 1001",
       "id": "registration.2026-27.KOR1001",
@@ -21310,6 +21674,19 @@
       "source_id": "catalog26",
       "locator": "MATH 1111 / PDF p. 1259"
     },
+    "MATH 1112": {
+      "code": "MATH 1112",
+      "title": "College Trigonometry",
+      "credits": 3,
+      "id": "unconfirmed.MATH1112",
+      "source_id": "courses.2017-2018",
+      "locator": "MATH 1112 / PDF p. 740",
+      "coverage": "unconfirmed",
+      "rule": {
+        "operator": "all_of"
+      },
+      "note": "The last BSCS listing reviewed for MATH 1112 is from 2017-2018. Ask KSU which current course and registration conditions apply. An offering alone cannot establish eligibility."
+    },
     "MATH 1113": {
       "code": "MATH 1113",
       "id": "registration.2026-27.MATH1113",
@@ -21575,6 +21952,19 @@
       "coverage": "current",
       "source_id": "catalog26",
       "locator": "MATH 2306 / PDF p. 1263"
+    },
+    "MATH 2332": {
+      "code": "MATH 2332",
+      "title": "Probability and Data Analysis",
+      "credits": 3,
+      "id": "unconfirmed.MATH2332",
+      "source_id": "courses.2020-2021",
+      "locator": "MATH 2332 / PDF p. 1175",
+      "coverage": "unconfirmed",
+      "rule": {
+        "operator": "all_of"
+      },
+      "note": "The last BSCS listing reviewed for MATH 2332 is from 2020-2021. Ask KSU which current course and registration conditions apply. An offering alone cannot establish eligibility."
     },
     "MATH 2345": {
       "code": "MATH 2345",
@@ -22933,6 +23323,19 @@
       "repeatable": true,
       "note": "Separate credit requires documented different content for each topic."
     },
+    "PERS 2700": {
+      "code": "PERS 2700",
+      "title": "Perspectives on the World of Work",
+      "credits": 3,
+      "id": "unconfirmed.PERS2700",
+      "source_id": "courses.2023-2024",
+      "locator": "PERS 2700 / PDF p. 1163",
+      "coverage": "unconfirmed",
+      "rule": {
+        "operator": "all_of"
+      },
+      "note": "The last BSCS listing reviewed for PERS 2700 is from 2023-2024. Ask KSU which current course and registration conditions apply. An offering alone cannot establish eligibility."
+    },
     "PH 2000": {
       "code": "PH 2000",
       "id": "registration.2026-27.PH2000",
@@ -23158,6 +23561,19 @@
       "coverage": "current",
       "source_id": "catalog26",
       "locator": "PHIL 2110 / PDF p. 1424"
+    },
+    "PHIL 2200": {
+      "code": "PHIL 2200",
+      "title": "Ways of Knowing",
+      "credits": 3,
+      "id": "unconfirmed.PHIL2200",
+      "source_id": "courses.2020-2021",
+      "locator": "PHIL 2200 / PDF p. 1263",
+      "coverage": "unconfirmed",
+      "rule": {
+        "operator": "all_of"
+      },
+      "note": "The last BSCS listing reviewed for PHIL 2200 is from 2020-2021. Ask KSU which current course and registration conditions apply. An offering alone cannot establish eligibility."
     },
     "PHIL 2500": {
       "code": "PHIL 2500",
@@ -25085,6 +25501,19 @@
       "source_id": "catalog26",
       "locator": "RUSS 2002 / PDF p. 1486"
     },
+    "SCI 1101": {
+      "code": "SCI 1101",
+      "title": "Science, Society, and the Environment I",
+      "credits": 4,
+      "id": "unconfirmed.SCI1101",
+      "source_id": "course.SCI1101.2025-2026",
+      "locator": "SCI 1101 / historical course description",
+      "coverage": "unconfirmed",
+      "rule": {
+        "operator": "all_of"
+      },
+      "note": "The last BSCS listing reviewed for SCI 1101 is from 2025-2026. Ask KSU which current course and registration conditions apply. An offering alone cannot establish eligibility."
+    },
     "SCI 1101K": {
       "code": "SCI 1101K",
       "id": "registration.2026-27.SCI1101K",
@@ -26173,6 +26602,19 @@
         "question": "For SWE 3683, Owl Express lists CS 3304 at C while the catalog requires CS 3305. Ask Software Engineering which Data Structures credit will clear registration. A degree substitution is a separate decision."
       }
     },
+    "SWE 3843": {
+      "code": "SWE 3843",
+      "title": "Embedded Systems Construction and Testing",
+      "credits": 3,
+      "id": "unconfirmed.SWE3843",
+      "source_id": "courses.2017-2018",
+      "locator": "SWE 3843 / PDF p. 838",
+      "coverage": "unconfirmed",
+      "rule": {
+        "operator": "all_of"
+      },
+      "note": "The last BSCS listing reviewed for SWE 3843 is from 2017-2018. Ask KSU which current course and registration conditions apply. An offering alone cannot establish eligibility."
+    },
     "SWE 4324": {
       "code": "SWE 4324",
       "id": "registration.2026-27.SWE4324",
@@ -27129,5 +27571,5 @@
       "locator": "WRIT 4130 / PDF p. 1577"
     }
   },
-  "version": "d76f4e90432a3869"
+  "version": "96f0b5faa917034e"
 }

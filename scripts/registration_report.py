@@ -202,6 +202,8 @@ def degree_options(book) -> list[str]:
         if year > CURRENT:
             continue
         named = set(catalog(year).courses)
+        if missing := named - book.courses.keys():
+            raise ValueError(f"{year} lacks course references for {sorted(missing)}")
         active = named & directory.keys()
         if missing := active - reviewed:
             raise ValueError(f"{year} lacks current enrollment conditions for {sorted(missing)}")
@@ -405,8 +407,10 @@ def report() -> str:
             raise ValueError(f"Check course source for {code}")
         hours = ", ".join(map(str, entry.variable)) if entry.variable else str(entry.credits)
         condition = entry.rule.describe()
-        if entry.coverage != "current" and not list(entry.rule.leaves()):
-            condition = "No modeled prerequisites. Confirm the current entry"
+        if entry.coverage == "unconfirmed":
+            condition = "Current prerequisites unknown. Confirm eligibility and course availability with KSU"
+        elif entry.coverage == "prior_edition" and not list(entry.rule.leaves()):
+            condition = "No prerequisites listed in the older description. Confirm the current entry"
         if entry.semester_corequisite:
             condition = (
                 condition.rstrip(".")
