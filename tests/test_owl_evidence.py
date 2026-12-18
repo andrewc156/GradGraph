@@ -114,7 +114,7 @@ def test_replay_requires_the_same_bytes_and_exact_source(tmp_path):
 
 def test_each_control_has_an_individual_dated_source():
     book = rulebook()
-    assert len(set(cases())) == 351
+    assert len(set(cases())) == 492
     for code, course in cases():
         key, url = locator(code, course)
         src = book.sources[key]
@@ -156,7 +156,7 @@ def prior(code, grade="C", origin="KSU"):
         credits=1
         if code.endswith("L")
         else 4
-        if code in {"MATH 1179", "MATH 1190", "MATH 2202"}
+        if code in {"MATH 1179", "MATH 1190", "MATH 1501", "MATH 2202"}
         else 3,
         grade=grade,
         origin=origin,
@@ -1082,3 +1082,88 @@ def test_combined_chemistry_cannot_bypass_math_or_alter_placement_grouping():
     ):
         with pytest.raises(ValueError):
             verify(bad, entry, "Spring 2027")
+
+
+@pytest.mark.parametrize("course", ["ECON 2105", "ECON 2106"])
+def test_economics_routes_distinguish_shared_math_from_one_source(course):
+    entry = rulebook().courses[course]
+    question = entry.semester_routes.question
+    term = "Spring 2027"
+    shared = ["MATH 1001", "MATH 1111", "MATH 1113", "MATH 1190", "MATH 1501"]
+    for code in shared:
+        check = enrollment_check(course, term, [prior(code)], [])
+        assert check.qualified and question not in check.notes
+        assert not enrollment_check(course, term, [prior(code, "D")], []).qualified
+    for code in ["MATH 1101", "MATH 1179", "MATH 2202"]:
+        check = enrollment_check(course, term, [prior(code)], [])
+        assert check.qualified and question in check.notes
+        for pair in [[code, "MATH 1190"], ["MATH 1190", code]]:
+            check = enrollment_check(course, term, list(map(prior, pair)), [])
+            assert check.qualified and question not in check.notes
+            assert check.used == ["MATH 1190"]
+    check = enrollment_check(course, term, [prior("STAT 1401")], [])
+    assert not check.qualified and question in check.notes
+    approval = Approval(
+        kind="prerequisite",
+        courses=["STAT 1401"],
+        substitutes_for=["MATH 1001"],
+        rule=course,
+        status="documented",
+        evidence="Synthetic prerequisite decision",
+    )
+    accepted = enrollment_check(course, term, [prior("STAT 1401")], [approval])
+    assert accepted.qualified and question not in accepted.notes
+    formula = " or ".join(map(mark, shared + ["STAT 1401"]))
+    raw = html(course, formula)
+    assert verify(raw, entry, term) == (6, False)
+    for change in [b"MATH 1101", b"MATH 1401", b"STAT 1402"]:
+        with pytest.raises(ValueError):
+            verify(raw.replace(b"STAT 1401", change), entry, term)
+
+
+def test_composition_quarter_listing_is_checked_separately():
+    course = "ENGL 1102"
+    entry = rulebook().courses[course]
+    quarter = "Undergraduate Quarter level ENGL 101 Minimum Grade of C"
+    raw = html(course, f"EXXX Y or ( ({mark('ENGL 1101')} or {quarter}) )")
+    assert verify(raw, entry, "Spring 2027") == (1, True)
+    for original, changed in [
+        (b"101 Minimum", b"111 Minimum"),
+        (b"Quarter", b"Semester"),
+        (b"or Undergraduate", b"and Undergraduate"),
+        (b"C)", b"B)"),
+    ]:
+        assert original in raw
+        with pytest.raises(ValueError):
+            verify(raw.replace(original, changed), entry, "Spring 2027")
+    for term in ("Fall 2026", "Spring 2027", "Summer 2027"):
+        check = enrollment_check(course, term, [], [])
+        assert not check.qualified
+        assert any(
+            "quarter course ENGL 101" in src.finding and src.review_state == "partial"
+            for src in check.supplemental
+        )
+
+
+def test_earlier_japanese_prefix_requires_placement_or_confirmed_equivalence():
+    course = "JAPN 1002"
+
+    def check(rows, decisions):
+        return enrollment_check(course, "Spring 2027", rows, decisions)
+
+    question = rulebook().courses[course].semester_routes.question
+    entry = prior("JPN 1001")
+    unconfirmed = check([entry], [])
+    assert not unconfirmed.qualified and question in unconfirmed.notes
+    assert question not in check([entry, prior("JAPN 1001")], []).notes
+    assert not check([prior("JPN 1001", "D")], []).qualified
+    approval = Approval(
+        kind="prerequisite",
+        courses=["JPN 1001"],
+        substitutes_for=["JAPN 1001"],
+        rule=course,
+        status="documented",
+        evidence="Synthetic Japanese proficiency assessment",
+    )
+    accepted = check([entry], [approval])
+    assert accepted.qualified and question not in accepted.notes

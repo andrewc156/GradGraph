@@ -42,6 +42,10 @@ CURRENT_CASES = (
     "BIOL 1108",
     "BIOL 1108L",
     "BLCK 1102",
+    "CGDD 2014",
+    "CGDD 3103",
+    "CGDD 4003",
+    "CGDD 4203",
     "CHEM 1151",
     "CHEM 1151L",
     "CHEM 1152",
@@ -55,6 +59,7 @@ CURRENT_CASES = (
     "COMM 1100",
     "CPE 2200",
     "CPE 3000",
+    "CRJU 1101",
     "CS 2290",
     "CS 3502",
     "CS 3622",
@@ -91,6 +96,8 @@ CURRENT_CASES = (
     "CSE 3153",
     "CSE 3801",
     "CSE 4983",
+    "DANC 1107",
+    "DATA 1501",
     "ECET 1001L",
     "ECET 1101",
     "ECET 1101L",
@@ -99,9 +106,38 @@ CURRENT_CASES = (
     "ECET 2300",
     "ECET 2300L",
     "ECET 3400",
+    "ECON 1000",
+    "ECON 2105",
+    "ECON 2106",
     "EE 2301",
     "EE 2501",
+    "ENGL 1101",
+    "ENGL 1102",
+    "ENGL 2110",
+    "ENGL 2111",
+    "ENGL 2112",
+    "ENGL 2120",
+    "ENGL 2130",
+    "ENGL 2140",
     "ENGR 1000",
+    "FREN 1001",
+    "FREN 1002",
+    "GEOG 1101",
+    "GEOG 1110",
+    "GEOG 1112K",
+    "GEOG 1113K",
+    "GEOG 1125",
+    "GRMN 1001",
+    "GRMN 1002",
+    "GWST 1102",
+    "HEBR 1001",
+    "HEBR 1002",
+    "HIST 1100",
+    "HIST 1111",
+    "HIST 1112",
+    "HIST 2111",
+    "HIST 2112",
+    "ISD 2700",
     "IT 1113",
     "IT 1114",
     "IT 1114L",
@@ -112,6 +148,17 @@ CURRENT_CASES = (
     "IT 4843",
     "IT 4853",
     "IT 4883",
+    "ITAL 1001",
+    "ITAL 1002",
+    "JAPN 1001",
+    "JAPN 1002",
+    "KOR 1001",
+    "KOR 1002",
+    "LALS 1102",
+    "LATN 1001",
+    "LATN 1002",
+    "LDRS 2300",
+    "MATH 1001",
     "MATH 1101",
     "MATH 1189",
     "MATH 2202",
@@ -147,7 +194,12 @@ HISTORICAL_CODES = (
     "CS 4732",
     "CS 4742",
     "ECON 2100",
+    "ENGL 2121",
+    "ENGL 2122",
+    "ENGL 2300",
+    "FL 1002",
     "MATH 1112",
+    "PHIL 2200",
     "SCI 1101",
     "SWE 3843",
 )
@@ -443,6 +495,15 @@ def verify(raw: bytes, entry: Registration, term: str) -> tuple[int, bool]:
         ):
             return 0, False
         raise ValueError("Check eligibility restrictions")
+    if entry.code == "ENGL 1102":
+        # Keep the three-digit quarter course out of the semester credit identity.
+        published = (
+            "EXXX Y or ( (Undergraduate Semester level ENGL 1101 Minimum Grade of C "
+            "or Undergraduate Quarter level ENGL 101 Minimum Grade of C) )"
+        )
+        if formula != published or expected(entry, term) != {frozenset({"course/C/ENGL 1101"})}:
+            raise ValueError("Review the semester and quarter requirements for ENGL 1102")
+        return 1, True
     if entry.code == "CSE 2300":
         # The unparenthesized AND after two ORs makes the scope of math ambiguous.
         # Check the publication exactly, without interpreting it as an extra route.
@@ -527,6 +588,11 @@ def inspect(folder: Path, code: str, entry: Registration) -> tuple[Source, int]:
         finding += (
             " Owl Express lists the graded course route. The catalog also allows placement "
             "or an equivalent. Confirm that decision separately."
+        )
+    elif entry.code == "ENGL 1102":
+        finding += (
+            " Owl Express also lists the quarter course ENGL 101 with C or better. "
+            "Have KSU evaluate quarter credit before entering the confirmed semester equivalent."
         )
     elif entry.code == "CS 4242":
         state = "conflict"

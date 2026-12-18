@@ -689,7 +689,17 @@ def enrollment_check(
             return course_credit(node)
         outcomes = [check(child) for child in node.children]
         if node.operator == "any_of":
-            return next((p for p in outcomes if not p.unmet), _Proof(unmet=[node.describe()]))
+            valid = [p for p in outcomes if not p.unmet]
+            if not valid:
+                return _Proof(unmet=[node.describe()])
+            # Prefer a shared route to a disputed one when both are available.
+            if review := entry.semester_routes:
+                for option in valid:
+                    if not review.catalog_only(
+                        {m.required for m in option.matches}
+                    ) or review.semester_only({m.course for m in option.matches}):
+                        return option
+            return valid[0]
         return _Proof(
             unmet=[u for part in outcomes for u in part.unmet],
             matches=[m for part in outcomes for m in part.matches],

@@ -69,7 +69,7 @@ CLEARANCE = {
     "MUTC 2100": "Must be a fully admitted music major or minor; placement determined by proficiency test",
 }
 # A reviewed subset of higher math courses. No inference from a larger course number.
-ECON_MATH = (1001, 1101, 1111, 1113, 1160, 1179, 1189, 1190, 2202, 2203, 2306, 2345, 3260)
+ECON_MATH = (1001, 1101, 1111, 1113, 1160, 1179, 1189, 1190, 1501, 2202, 2203, 2306, 2345, 3260)
 
 
 def expression(text: str, timing: str, floor: str) -> Routes:

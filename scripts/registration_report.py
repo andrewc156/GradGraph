@@ -134,9 +134,18 @@ def semester_review(book):
         ),
         "",
         (
+            "ECON 2105 and ECON 2106 require MATH 1001 or higher in the catalog. "
+            "Owl Express lists MATH 1001, 1111, 1113, 1190, 1501 or STAT 1401 with a C. "
+            "Ask about STAT 1401 or another higher math course before relying on that route. "
+            "For ENGL 1102 the quarter course ENGL 101 needs an evaluation. "
+            "Only enter a semester equivalent after KSU confirms it."
+        ),
+        "",
+        (
             "For introductory language courses ending in 1002, a C in the corresponding 1001 "
             "course is the graded route. A documented placement or approved equivalent may also "
             "allow registration. It awards no extra credit. "
+            "Owl Express also names JPN 1001 for JAPN 1002. Confirm any change of prefix separately. "
             "MATH 2332 appears in all three semesters. Its listing calls for MATH 1190. "
             "STAT 2332 also permits MATH 1179. The shared number establishes no substitution. "
             "For MATH 2345 all three 2026–27 semesters also allow MATH 1112 at C. "
