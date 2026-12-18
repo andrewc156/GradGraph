@@ -1,0 +1,311 @@
+"""Compare a saved Acalog publication with the approved facts for the same edition."""
+
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+from unicodedata import normalize
+
+from packages.planner.catalog import EDITIONS, YEARS
+from scripts.catalogs import SOURCES, Facts
+from scripts.course_evidence import active_publication
+from scripts.import_catalog import (
+    TIMESTAMP,
+    TITLE,
+    check_institution,
+    check_publication,
+    matches_url,
+)
+
+PAGES = {
+    "degree": "bs_cs_url",
+    "core": "general_education_url",
+    "policies": "academic_policies_index_url",
+}
+
+LABEL = re.compile(r"\b([A-Z]{2,6}) *([1-4]\d{3}[A-Z]?) *:")
+REFERENCE = re.compile(r"\b([A-Z]{2,6}) *([1-4]\d{3}[A-Z]?)\b")
+BRANCHES = {
+    "ai": "Artificial Intelligence",
+    "data": "Data Science",
+    "cyber": "Cyber and Network Security",
+}
+
+
+def content(text: str, year: str) -> list[str]:
+    check_institution(text)
+    check_publication(active_publication(text), year)
+    normalized = normalize("NFKC", text).replace("\u200b", "")
+    lines = [" ".join(s.split()) for s in normalized.splitlines() if s.strip()]
+    try:
+        start = lines.index("Help (opens a new window)") + 1
+    except ValueError as error:
+        raise ValueError(
+            "Capture the full catalog page including the publication header"
+        ) from error
+    body = [s for s in lines[start:] if s != "[ARCHIVED CATALOG]"]
+    if not body:
+        raise ValueError("Empty catalog article")
+    return body
+
+
+def sections(lines: list[str], headings: dict[str, str]) -> dict[str, list[str]]:
+    """Read disjoint blocks in publication order, retaining each heading."""
+    output = {}
+    remaining = lines
+    for name, pattern in headings.items():
+        boundary = next(
+            (i for i, s in enumerate(remaining) if re.match(pattern, s, re.IGNORECASE)), None
+        )
+        if boundary is None:
+            raise ValueError(f"Missing or changed heading for {name}")
+        if output:
+            output[next(reversed(output))].extend(remaining[:boundary])
+        output[name] = [remaining[boundary]]
+        remaining = remaining[boundary + 1 :]
+    output[next(reversed(output))].extend(remaining)
+    return output
+
+
+def codes(lines: list[str], pattern=LABEL) -> set[str]:
+    return {f"{prefix} {number}" for line in lines for prefix, number in pattern.findall(line)}
+
+
+def compare(label: str, printed: set[str], approved, *, subset: bool = False) -> int:
+    selected = set(approved)
+    extra = printed - selected if not subset else set()
+    missing = selected - printed
+    if extra or missing:
+        raise ValueError(
+            f"Review {label}. Listed only on page {sorted(extra)}. Missing from page {sorted(missing)}."
+        )
+    return len(selected)
+
+
+def hours(amount: int) -> str:
+    return rf".*\({amount} Credit Hours?\)$"
+
+
+def program(lines: list[str], facts: Facts) -> dict[str, int]:
+    """Check courses within their actual slots, including every concentration option."""
+    if not TITLE.fullmatch(lines[0]):
+        raise ValueError("Expected the Computer Science BSCS program")
+    older = facts.year < "2020"
+    headings = {
+        "general education": "(?:General Education|Core IMPACTS)" + hours(42),
+        "field": "(?:Lower Division|Core Field|Area F)" + hours(18),
+        "major": "(?:Upper Division|Major (?:Core )?Requirements)" + hours(31 if older else 40),
+    }
+    if older:
+        headings["additional"] = "Additional" + hours(12)
+        headings["upper math"] = "Upper Division Math"
+    headings["electives"] = (
+        r"Major Electives *\(" + ("12" if older else "15") + r" Credit Hours?\)$"
+    )
+    if not older:
+        for key, title in BRANCHES.items():
+            headings[key] = title + " Concentration"
+            headings[key + ".required"] = "Required Courses" + hours(12)
+            headings[key + ".choice"] = "Elective(?: Courses)?" + hours(3)
+    headings["free"] = "(?:University|Free) Electives" + hours(5)
+    headings["total"] = "Program Total" + hours(120)
+    blocks = sections(lines, headings)
+    counts = {
+        "field": compare("field", codes(blocks["field"]), facts.field),
+        "major": compare("major", codes(blocks["major"]), facts.major + facts.major_choice),
+        "electives": compare("electives", codes(blocks["electives"]), facts.elective_list),
+    }
+    if codes(blocks["free"]):
+        raise ValueError("Review a named free elective")
+    free = " ".join(blocks["free"])
+    if facts.cumulative_minimum and not (
+        re.search(r"grade of [“'\"‘]?D[”'\"’]? or better", free)
+        and "2.00 cumulative GPA" in free
+        and re.search(r"5 credit hours of 1000[-–]4000 level", free)
+    ):
+        raise ValueError("Review free elective level, cumulative GPA and grade")
+    mentions = [line for line in lines if re.search(r"\bB\b", line) and "CSE 132" in line]
+    compare("progression", codes(mentions, REFERENCE), facts.progression)
+    if older:
+        counts["additional"] = compare("additional", codes(blocks["additional"]), facts.additional)
+        counts["upper math"] = compare("upper math", codes(blocks["upper math"]), facts.math_choice)
+        group = re.search(
+            r"CS 4504:[^\n]+\nor\nCS 4720:", "\n".join(blocks["major"]), re.IGNORECASE
+        )
+        if not group or set(facts.major_choice) != {"CS 4504", "CS 4720"}:
+            raise ValueError("Check the upper-division alternative")
+    else:
+        electives = " ".join(blocks["electives"])
+        if facts.year < "2024":
+            quota = (
+                "at least 9 credit hours within the discipline" in electives
+                and "CS 3000-level or 4000-level course" in electives
+            )
+        else:
+            quota = re.search(
+                r"minimum of 9 credit hours of CS 3000[-–]4000 .*0[-–]6 credit hours",
+                electives,
+                re.IGNORECASE,
+            )
+        if facts.min_cs != 9 or not quota:
+            raise ValueError("Review the CS elective quota")
+        if facts.concentrations.keys() != BRANCHES.keys():
+            raise ValueError("Check the published concentrations")
+        for key, path in facts.concentrations.items():
+            for part in ("required", "choice"):
+                name = key + "." + part
+                counts[name] = compare(name, codes(blocks[name]), getattr(path, part))
+            notes = [s for s in blocks[key + ".choice"] if "in concentration" in s.lower()]
+            compare(key + ".topics", codes(notes), path.topic_for)
+    return counts
+
+
+AREAS = {
+    "writing": "A1",
+    "math": "A2",
+    "intro": "B1",
+    "choice": "B2",
+    "humanities": "C1",
+    "arts": "C2",
+    "applied": "D1",
+    "science": "D2",
+    "civics": "E1",
+    "us": "E2",
+    "world": "E3",
+    "social": "E4",
+}
+
+IMPACTS = {
+    "intro": "Critical Thinking 1",
+    "choice": "Critical Thinking 2",
+    "math": "Mathematics & Quantitative Skills",
+    "civics": "Political Science",
+    "us": r"U\.S\. History",
+    "humanities": "Humanities",
+    "arts": "Fine Arts",
+    "writing": "Communicat(?:ion|ing) in Writing",
+    "applied": "Applied Math",
+    "science": "(?:Technology and Science|Natural Sciences)",
+    "world": "World History",
+    "social": "Social Sciences",
+}
+
+
+def general_education(lines: list[str], facts: Facts) -> dict[str, int]:
+    if "general education" not in lines[0].lower():
+        raise ValueError("Expected the general education article")
+    if facts.framework == "areas_a_to_e":
+        headings = {k: rf"(?:Area )?{v}\s*:" for k, v in AREAS.items()}
+    else:
+        headings = {k: rf"(?:[IMPACTS]: )?{v}\s*\(\d" for k, v in IMPACTS.items()}
+    blocks = sections(lines, headings)
+    expected = {k: v for k, v in facts.core.items() if k not in {"engl1", "engl2"}}
+    expected["writing"] = facts.core["engl1"] + facts.core["engl2"]
+    counts = {}
+    for key, choices in expected.items():
+        printed = codes(blocks[key])
+        if key == "choice":
+            printed.update(codes([s for s in blocks[key] if "FL 1002" in s], REFERENCE))
+        restricted = facts.year < "2025" and key in {"math", "applied"}
+        counts[key] = compare(key, printed, choices, subset=restricted)
+    labs = blocks["science"]
+    if facts.year < "2025":
+        counts["science"] = compare(
+            "approved science",
+            codes(labs),
+            {c for group in facts.science_pairs for c in group},
+            subset=True,
+        )
+    else:
+        divide = next(
+            (i for i, s in enumerate(labs) if s.startswith("And select additional")), None
+        )
+        if divide is None:
+            raise ValueError("Review the science lab and additional coursework split")
+        groups = set()
+        for line in labs[:divide]:
+            parts = codes([line])
+            if parts:
+                if len(parts) > 1 and " and " not in line:
+                    raise ValueError("Review the lab pairing connector")
+                groups.add(tuple(sorted(parts)))
+        if groups != {tuple(sorted(group)) for group in facts.science_pairs}:
+            raise ValueError("Check the lab combinations")
+        counts["labs"] = len(groups)
+        # The compiler already allows any two distinct lab courses. Combined
+        # four-hour courses therefore appear in both published lists.
+        combined = [p[0] for p in facts.science_pairs if len(p) == 1]
+        counts["additional"] = compare(
+            "additional science",
+            codes(labs[divide:]),
+            facts.science_extra + facts.additional_labs + combined,
+        )
+    return counts
+
+
+def policies(lines: list[str]) -> dict[str, int]:
+    if (
+        "academic policies" not in lines[0].lower()
+        or "graduation" not in " ".join(lines[1:]).lower()
+    ):
+        raise ValueError("Expected the academic policy index")
+    return {"index": 1}
+
+
+def review(page: Path, kind: str, facts: Facts, *, candidate: bool = False) -> dict[str, int]:
+    if page.suffix != ".txt" or page.stat().st_size > 1024**2:
+        raise ValueError("Provide a full rendered article up to 1 MiB")
+    meta_file = page.with_suffix(".meta")
+    if meta_file.stat().st_size > 16 * 1024:
+        raise ValueError("Unexpected metadata size")
+    raw = page.read_bytes()
+    meta = json.loads(meta_file.read_text())
+    url = EDITIONS[facts.year][PAGES[kind]]
+    if (
+        not matches_url(meta["url"], url)
+        or meta["format"] != "rendered text"
+        or hashlib.sha256(raw).hexdigest() != meta["content_hash"]
+    ):
+        raise ValueError(f"Check the URL, file format and digest for the {kind} page")
+    if not isinstance(meta["retrieved_at"], str):
+        raise TypeError("Missing retrieval timestamp")
+    TIMESTAMP.validate_python(meta["retrieved_at"])
+    lines = content(raw.decode(), facts.year)
+    counts = {"degree": program, "core": general_education}.get(kind)
+    checked = counts(lines, facts) if counts else policies(lines)
+    if not candidate and not any(
+        ref.review_state != "unavailable"
+        and ref.edition == facts.year
+        and ref.url == meta["url"]
+        and ref.content_hash == meta["content_hash"]
+        and ref.retrieved_at == meta["retrieved_at"]
+        and ref.format == meta["format"]
+        for ref in facts.sources
+    ):
+        raise ValueError("The page is not in this edition's reviewed ledger")
+    return checked
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("year", choices=YEARS)
+    parser.add_argument("kind", choices=PAGES)
+    parser.add_argument("page", type=Path)
+    parser.add_argument(
+        "--candidate",
+        action="store_true",
+        help="Check unpublished files without accepting the revision",
+    )
+    args = parser.parse_args()
+    try:
+        facts = Facts.model_validate_json((SOURCES / (args.year + ".json")).read_bytes())
+        checked = review(args.page, args.kind, facts, candidate=args.candidate)
+    except (OSError, KeyError, ValueError, TypeError) as exc:
+        parser.error(str(exc))
+    state = "candidate" if args.candidate else "reviewed"
+    print(f"{args.year} {args.kind} · {state} · {len(checked)} blocks checked")
+
+
+if __name__ == "__main__":
+    main()

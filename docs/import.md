@@ -58,6 +58,20 @@ uv run python -m scripts.catalogs --year 2026-2027 --check
 uv run pytest
 ```
 
+## Compare a rendered catalog page
+
+For an independent check, save the full displayed text of the original KSU page as UTF-8. Keep the publication selector, search form and selected edition. Save a neighboring JSON file with the same stem and the extension `.meta` containing `url`, `retrieved_at` with a time-zone offset, `content_hash` as the SHA-256 of the exact text file, and `format` set to `rendered text`. Keep the raw material outside the repository.
+
+```sh
+uv run python -m scripts.publication_evidence 2026-2027 degree /path/to/degree.txt
+uv run python -m scripts.publication_evidence 2026-2027 core /path/to/core.txt
+uv run python -m scripts.publication_evidence 2025-2026 policies /path/to/policies.txt
+```
+
+The [page checks](../scripts/publication_evidence.py) match the active publication and article to the source index. The degree check compares named courses **inside** each block, including the separate required and elective lists for each concentration. The core check compares each subgroup. Where the BSCS narrows a wider university list, the check tests inclusion. Read the program restrictions separately. Review all footnotes, carryover, minimum grades and mandatory versus recommended wording. The policy index establishes publication identity only. Follow the dated policy sources for the rules themselves.
+
+Use `--candidate` to compare a different capture before reviewing it. This skips the match to the approved source digest and timestamp. It cannot approve a revision or change a degree. A changed layout or list needs a new comparison and human review. [The tests](../tests/test_publication_evidence.py) include changes that keep the same overall set of courses.
+
 ## Check course titles and credits
 
 The normal rebuild uses the reviewed facts in each edition. For a second check against the original files, install Poppler's `pdftotext` locally for PDF input. The web app and the ordinary rebuild do not require it. Keep the source outside the repository. Place a UTF-8 JSON file with the same stem and a `.meta` extension beside each capture.

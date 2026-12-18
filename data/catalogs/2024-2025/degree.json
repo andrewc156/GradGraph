@@ -1,5 +1,5 @@
 {
-  "version": "7f7ec1534349921e",
+  "version": "84c760f145379c46",
   "year": "2024-2025",
   "program": "Computer Science, B.S.",
   "institution": "Kennesaw State University",
@@ -2527,14 +2527,14 @@
       "source_id": "live.2024-2025",
       "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=72&poid=9573&returnto=6894",
       "edition": "2024-2025",
-      "locator": "Archived online BSCS / progression, degree blocks and concentrations",
+      "locator": "Online BSCS / progression, degree blocks and concentrations",
       "retrieved_at": "2026-12-18T00:33:20.997652+00:00",
       "content_hash": "8be019c9e5a978b59a766cf5c7d6ebb1166b068f1909c4fbb4bc7acba8d434ac",
       "effective_from": "Fall 2024",
       "effective_until": "Summer 2025",
-      "review_state": "checked",
+      "review_state": "conflict",
       "format": "rendered text",
-      "finding": "All named program courses and the four B conditions agree with the archived PDF. Online and PDF program pages both name CSE 3801."
+      "finding": "The named courses, CSE 3801 and all four B conditions agree. The degree page recommends math and two four-hour sciences. The PDF requires them."
     },
     {
       "source_id": "historical.passing.2024-2025",
@@ -2555,7 +2555,8 @@
     "Use two distinct approved laboratory sciences. Overlapping physics sets cannot both count. Each major carryover requires a real surplus.",
     "The online BSCS entry, archive PDF, course description and CCSE sheet all list CSE 3801. Verify a different prefix with advising. The C field minimum and B progression rule are separate checks.",
     "Check topics and permissions for research, special topics and internships. No automatic equivalence is inferred from a changed prefix.",
-    "MATH 1179 and MATH 1190 cannot both earn credit. Check the MATH 1179 plus MATH 1189 route before planning Calculus II."
+    "MATH 1179 and MATH 1190 cannot both earn credit. Check the MATH 1179 plus MATH 1189 route before planning Calculus II.",
+    "The 2024–25 program page uses “should” for the science-major math and lab choices. The archived PDF program and core use “must”. This audit applies the PDF requirements. Ask CCSE to confirm any other route."
   ],
   "coverage": {
     "core": "checked",
@@ -2581,6 +2582,45 @@
   "cautions": {
     "MATH 1179": "The BSCS page includes MATH 1179, but its course entry cautions against it for CS. MATH 1190 leads directly to Calculus II. If you already earned MATH 1179, ask about the MATH 1189 bridge."
   },
-  "review_leads": [],
+  "review_leads": [
+    {
+      "courses": [
+        "MATH 1001",
+        "MATH 1111",
+        "STAT 1401"
+      ],
+      "rule": "core.math",
+      "source_id": "live.2024-2025",
+      "question": "The online BSCS page recommends MATH 1113 or higher. The 2024–25 PDF specifies this minimum for science majors. Will KSU accept your other quantitative skills credit for the BSCS?"
+    },
+    {
+      "courses": [
+        "MATH 1160",
+        "DATA 1501",
+        "STAT 1401"
+      ],
+      "rule": "core.applied",
+      "source_id": "live.2024-2025",
+      "question": "The 2024–25 PDF requires MATH 1179 or higher for science majors. The online BSCS page calls this a recommendation. Confirm whether your applied math can count and how to cover any missing carryover."
+    },
+    {
+      "courses": [
+        "GEOG 1112K",
+        "GEOG 1113K",
+        "SCI 1101",
+        "SCI 1102",
+        "CHEM 1151",
+        "CHEM 1151L",
+        "CHEM 1152",
+        "CHEM 1152L",
+        "ANTH 1105",
+        "GEOG 1110",
+        "GEOG 1125"
+      ],
+      "rule": "core.science",
+      "source_id": "live.2024-2025",
+      "question": "The online BSCS page recommends two four-hour sciences. The 2024–25 PDF requires two science-major pairs. Can this alternative count for BSCS, and is there enough science credit for the major carryover?"
+    }
+  ],
   "cumulative_minimum": true
 }

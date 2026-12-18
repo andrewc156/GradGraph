@@ -1,5 +1,5 @@
 {
-  "version": "3b99260e832eb142",
+  "version": "919c4d092dd492d2",
   "year": "2016-2017",
   "program": "Computer Science, B.S.",
   "institution": "Kennesaw State University",
@@ -2004,6 +2004,19 @@
       "review_state": "checked",
       "format": "rendered text",
       "finding": "D is a passing grade. The composition, field and major minimums are checked separately."
+    },
+    {
+      "source_id": "policy.index.2016-2017",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=29&navoid=2345",
+      "edition": "2016-2017",
+      "locator": "Academic policies / contents",
+      "retrieved_at": "2026-12-18T00:35:21.892865+00:00",
+      "content_hash": "893a7fc4e059421caa5167a90293ce49f549de2ee54f772001c1a8366c527511",
+      "effective_from": "Fall 2016",
+      "effective_until": "Summer 2017",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Verified the undergraduate policy index and graduation section for this edition. Grade thresholds have separate sources."
     }
   ],
   "notes": [

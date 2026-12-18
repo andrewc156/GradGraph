@@ -161,3 +161,16 @@ def test_the_change_report_distinguishes_recommendations_and_core_eligibility():
     assert "BSCS recommends 2" in science["rule"].after
     assert "PHYS 1111 + PHYS 1111L" in science["rule"].after
     assert "GEOG 1112K" in science["candidates"].after
+
+
+def test_2024_source_difference_is_visible_on_the_affected_requirement():
+    req = passing_record("2024-2025")
+    next(a for a in req.attempts if a.course == "MATH 1113").course = "MATH 1111"
+    result = audit(req)
+    item = next(p for p in result.posted.progress if p.rule.id == "core.math")
+    assert item.state == "review" and not result.posted.complete
+    assert any("quantitative skills" in issue for issue in item.issues)
+    assert any(
+        s.source_id == "live.2024-2025" and s.review_state == "conflict" for s in result.sources
+    )
+    assert any("should" in note and "must" in note for note in result.notes)

@@ -1,5 +1,5 @@
 {
-  "version": "4d8a30d07b049872",
+  "version": "52e6eed25484bea1",
   "year": "2025-2026",
   "program": "Computer Science, B.S.",
   "institution": "Kennesaw State University",
@@ -3906,6 +3906,19 @@
       "review_state": "checked",
       "format": "rendered text",
       "finding": "Count at most one of MATH 1179 and MATH 1190. MATH 1189 can complete the MATH 1179 route to Calculus II. The course notes advise CS students against MATH 1179 even though the degree page includes it in the applied math guidance."
+    },
+    {
+      "source_id": "policy.index.2025-2026",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=79&navoid=8259",
+      "edition": "2025-2026",
+      "locator": "Academic policies / contents",
+      "retrieved_at": "2026-12-18T00:43:47.920877+00:00",
+      "content_hash": "a0c0f3c450e9534039c98009d57820ac7201b009526f00c509efa6b7f5407efc",
+      "effective_from": "Fall 2025",
+      "effective_until": "Summer 2026",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Verified the undergraduate policy index and graduation section for this edition. Grade thresholds have separate sources."
     }
   ],
   "notes": [

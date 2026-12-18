@@ -172,6 +172,7 @@ def report() -> str:
             "",
             "| Check | Example | Evidence |",
             "|---|---|---|",
+            "| Rendered publications | Match the selected edition, named courses within each degree block and separate core groups. Confirm program restrictions against the original wording. | [Publication checks](../tests/test_publication_evidence.py), [replay](import.md#compare-a-rendered-catalog-page) |",
             "| Prerequisites versus admission | The 2018–19 admission threshold covers the second pair. The 2025–26 progression condition covers all four. | [Edition boundaries](../tests/test_editions.py) |",
             "| Math, science, field and carryovers | Reject missing labs, missing surplus and invented credit. | [Carryovers](../tests/test_carryovers.py), [lab choices](../tests/test_science_options.py), [substitutions](../tests/test_credit_witnesses.py), [tampering](../tests/test_audit_extra.py) |",
             "| Program recommendations | Allow the full core list and show when a choice departs from the 2025–26 or 2026–27 BSCS guidance. Check that a soft preference cannot override a pin or demand a repeat. | [Audit and schedule](../tests/test_program_guidance.py), [browser](../apps/web/e2e/files.spec.ts) |",

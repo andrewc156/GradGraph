@@ -35,6 +35,11 @@ def publication_header(page: str, source: Source) -> str:
     """Full course pages repeat the selected publication just above the search form."""
     if urlsplit(source.url).path != "/preview_course_nopop.php":
         return " ".join(page.split())[:160]
+    return active_publication(page)
+
+
+def active_publication(page: str) -> str:
+    """Use the selected edition after the menu, never a year in the other options."""
     lines = [" ".join(s.split()) for s in page.splitlines() if s.strip()]
     try:
         start = lines.index("Select a Publication")
