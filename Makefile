@@ -2,8 +2,8 @@ WEB = npm --prefix apps/web
 .PHONY: install types build demo test e2e
 install:
 	uv sync --frozen
-	$(WEB) ci
-	cd apps/web && npx playwright install chromium
+	$(WEB) ci --no-audit --no-fund
+	cd apps/web && npx playwright install $(PLAYWRIGHT_FLAGS) chromium
 
 types:
 	uv run python -m scripts.schema
@@ -22,6 +22,20 @@ test:
 
 e2e: build
 	$(WEB) run e2e
+
+.PHONY: lint verify
+lint:
+	uv run ruff check
+	uv run ruff format --check
+	cd apps/web && npx prettier --check 'src/**/*.{ts,tsx,css}' '!src/api.generated.ts' 'e2e/*.ts'
+
+verify:
+	uv lock --check
+	$(MAKE) lint
+	$(MAKE) catalogs
+	$(MAKE) rebuild
+	$(MAKE) types
+	$(MAKE) test
 
 .PHONY: catalogs rebuild
 catalogs:
