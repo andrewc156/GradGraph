@@ -46,6 +46,8 @@ The editor limits new degree decisions to the catalog on record by default. Only
 
 The [per-edition credit indexes](../data/sources/course_hours) include course codes, titles, allowed hours and one-based PDF pages. Coverage is partial. A manifest flags unresolved headings and explicit BBA and STEM restrictions for the year of instruction. It preserves distinct options such as 3, 6 or 9 and excludes unclear statements. Zero-credit entries cannot fill a requirement. A matching entry gives no registration permission, course equivalence or repeat authorization. See [the extraction checks](../tests/test_course_directory.py) and [offline replay instructions](import.md).
 
+KSU’s [eCore guidance](https://www.kennesaw.edu/ecore/courses.php) points to the [USG equivalency table](https://ecore.usg.edu/courses/course-equivalency/). For July 1, 2026 through June 30, 2027, [41 entries](../data/sources/ecore.json) include 40 courses in the KSU catalog and PERS 2004, which maps to ELEC 2T00. The [checks](../tests/test_ecore.py) preserve the four elective-only footnotes, the STEM exclusions and the distinction between a broad area and a BSCS subgroup. Check dates, the posted code, lab credit and registration separately.
+
 ## Dated university policies
 
 - [Grading §§3.1–3.3, 3.7](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9271) · 2026-12-17. Keep posted grades, institutional repeat treatment and cumulative attempts distinct. Re-enrollment cannot clear an incomplete.
@@ -75,6 +77,7 @@ The [per-edition credit indexes](../data/sources/course_hours) include course co
 - [IET and ISYE 3407 / PDF pp. 884, 888](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2022-2023-undergrad-catalog.pdf#page=884) · 2026-12-17. The two older entries have matching titles. Check for duplicate credit if both were posted.
 - [MGT 4004 / PDF p. 931](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2022-2023-undergrad-catalog.pdf#page=931) · 2026-12-17. The earlier description restricts use alongside MGT 4120. The 2026–27 description omits that note. Verify the applicable restriction with KSU.
 - [PHE 3330 and NURS 3330 / PDF pp. 1161, 1403](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2024-2025-undergrad-catalog.pdf#page=1161) · 2026-12-17. Check the earlier PHE cross-listing and the PH prefix in the current catalog before counting both courses.
+- [KSU eCore courses / Similar titles and different numbering](https://www.kennesaw.edu/ecore/courses.php) · 2026-12-18. KSU warns that course numbering can differ. The potential overlaps are questions for advising, with no automatic exclusions.
 
 ## 2016-2017
 
@@ -294,7 +297,7 @@ No wider credit index for this year. Confirm unlisted credit with KSU.
 
 ## 2026-2027
 
-Revision [5e6864288228585f](../data/sources/editions/2026-2027.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [17350cdb77734eb5](../data/sources/editions/2026-2027.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 158 of 158 named courses. [Dated entries and page numbers](../data/sources/editions/2026-2027.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -305,6 +308,8 @@ The [wider credit index](../data/sources/course_hours/2026-2027.csv) covers 3,15
 - [Recommended IMPACTS courses](https://campus.kennesaw.edu/current-students/academics/academic-advising/explore-majors/computer-science.php) · 2026-12-17 · partial. Cross-check only. The published degree controls.
 - [MATH 1179 / course notes / PDF p. 1261](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=1261) · 2026-12-18 · checked. Count at most one of MATH 1179 and MATH 1190. MATH 1189 can complete the MATH 1179 route to Calculus II. The course notes advise CS students against MATH 1179 even though the degree page includes it in the applied math guidance.
 - [Core IMPACTS, BSCS and course descriptions / PDF pp. 109–117, 172–176 and individual entries](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=109) · 2026-12-18 · checked. The university archive confirms all named BSCS course hours, including ARAB and ASL. The Applied Math recommendation in the degree differs from the caution for CS majors in MATH 1179.
+- [KSU eCore courses / Course equivalencies](https://www.kennesaw.edu/ecore/courses.php) · 2026-12-18 · checked. KSU links to the USG table. Check the agreement dates, exact posting and program use with your advisor. A shared title does not establish a substitution.
+- [eCore at KSU / PDF pp. 118–119](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=118) · 2026-12-18 · checked. CSCI 1301K, GEOL 1121K, SPAN 2001 and SPAN 2002 earn elective credit only through eCore. The calendar is separate from KSU’s.
 - [Grading §§3.1–3.3, 3.7](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9271) · 2026-12-17 · checked. Keep posted grades, institutional repeat treatment and cumulative attempts distinct. Re-enrollment cannot clear an incomplete.
 - [Program Requirements and Graduation §§5.1–5.6, 5.9, 5.11](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9273) · 2026-12-17 · checked. University GPA, residence, upper division credit, grade floors, writing, continuous enrollment, duplicate credit and legislation.
 

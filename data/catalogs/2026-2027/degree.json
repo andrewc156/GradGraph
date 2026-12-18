@@ -1,5 +1,5 @@
 {
-  "version": "5e6864288228585f",
+  "version": "17350cdb77734eb5",
   "year": "2026-2027",
   "program": "Computer Science, B.S.",
   "institution": "Kennesaw State University",
@@ -4174,6 +4174,32 @@
       "finding": "The university archive confirms all named BSCS course hours, including ARAB and ASL. The Applied Math recommendation in the degree differs from the caution for CS majors in MATH 1179."
     },
     {
+      "source_id": "ecore.courses.2026-2027",
+      "url": "https://www.kennesaw.edu/ecore/courses.php",
+      "edition": "2026-2027",
+      "locator": "KSU eCore courses / Course equivalencies",
+      "retrieved_at": "2026-12-18T08:27:38.095853+00:00",
+      "content_hash": "bf47f4dd6dc5453cf79d9dc348938f6cd85c9aead59c281cb500775b0f3e79d9",
+      "effective_from": "Not stated",
+      "effective_until": "Not stated",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "KSU links to the USG table. Check the agreement dates, exact posting and program use with your advisor. A shared title does not establish a substitution."
+    },
+    {
+      "source_id": "ecore.list.2026-2027",
+      "url": "https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=118",
+      "edition": "2026-2027",
+      "locator": "eCore at KSU / PDF pp. 118–119",
+      "retrieved_at": "2026-12-18T00:32:11.451936+00:00",
+      "content_hash": "8084ee9a45365513ee7b7eb0612e33118e0acd4a6f04d20a9c16c97bc82ad6ba",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "PDF",
+      "finding": "CSCI 1301K, GEOL 1121K, SPAN 2001 and SPAN 2002 earn elective credit only through eCore. The calendar is separate from KSU’s."
+    },
+    {
       "source_id": "grading.2026-2027",
       "url": "https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9271",
       "edition": "2026-2027",
@@ -4229,6 +4255,87 @@
   "cautions": {
     "MATH 1179": "The BSCS page includes MATH 1179, but its course entry cautions against it for CS. MATH 1190 leads directly to Calculus II. If you already earned MATH 1179, ask about the MATH 1189 bridge."
   },
-  "review_leads": [],
+  "review_leads": [
+    {
+      "courses": [
+        "CHEM 1211K"
+      ],
+      "rule": "core.science",
+      "source_id": "ecore.courses.2026-2027",
+      "question": "The 2026–27 eCore table places CHEM 1211K in area T. Does KSU accept it for both CHEM 1211 and CHEM 1211L here, including the extra science hour? Verify registration prerequisites separately."
+    },
+    {
+      "courses": [
+        "CHEM 1212K"
+      ],
+      "rule": "core.science",
+      "source_id": "ecore.courses.2026-2027",
+      "question": "The 2026–27 eCore table places CHEM 1212K in area T. Does KSU accept it for both CHEM 1212 and CHEM 1212L here, including the extra science hour? Verify registration prerequisites separately."
+    },
+    {
+      "courses": [
+        "PHYS 2211K"
+      ],
+      "rule": "core.science",
+      "source_id": "ecore.courses.2026-2027",
+      "question": "The 2026–27 eCore table places PHYS 2211K in area T. Does KSU accept it for both PHYS 2211 and PHYS 2211L here, including the extra science hour? Verify registration prerequisites separately."
+    },
+    {
+      "courses": [
+        "PHYS 2212K"
+      ],
+      "rule": "core.science",
+      "source_id": "ecore.courses.2026-2027",
+      "question": "The 2026–27 eCore table places PHYS 2212K in area T. Does KSU accept it for both PHYS 2212 and PHYS 2212L here, including the extra science hour? Verify registration prerequisites separately."
+    },
+    {
+      "courses": [
+        "MATH 1101",
+        "MATH 1401",
+        "MATH 1501"
+      ],
+      "rule": "core.math",
+      "source_id": "ecore.courses.2026-2027",
+      "question": "Which mathematics slot, if any, accepts your eCore course? The 2026–27 table lists area M. Confirm the exact BSCS application and any duplicate credit."
+    },
+    {
+      "courses": [
+        "MATH 1401",
+        "MATH 1501"
+      ],
+      "rule": "core.applied",
+      "source_id": "ecore.courses.2026-2027",
+      "question": "Ask if the eCore mathematics course fits the applied math subgroup in area T. Check the calculus prerequisite and surplus hour separately."
+    },
+    {
+      "courses": [
+        "ECON 1101"
+      ],
+      "rule": "core.social",
+      "source_id": "ecore.courses.2026-2027",
+      "question": "The 2026–27 eCore table lists ECON 1101 in area S. Can it satisfy the social science subgroup on your audit?"
+    },
+    {
+      "courses": [
+        "ENGL 2111",
+        "ENGL 2112",
+        "ENGL 2131",
+        "ENGL 2132"
+      ],
+      "rule": "core.humanities",
+      "source_id": "ecore.courses.2026-2027",
+      "question": "The 2026–27 eCore table lists these literature courses in area A. Ask whether your posting meets the humanities subgroup."
+    },
+    {
+      "courses": [
+        "ARTS 1100",
+        "MUSC 1100",
+        "THEA 1100"
+      ],
+      "rule": "core.arts",
+      "source_id": "ecore.courses.2026-2027",
+      "question": "The 2026–27 eCore table lists these arts courses in area A. Confirm the fine arts subgroup and any overlap with similar KSU courses."
+    }
+  ],
   "cumulative_minimum": true
 }

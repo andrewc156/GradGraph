@@ -107,6 +107,16 @@ An unmatched code can remain in a transcript. GradGraph shows reported earned ho
 
 The 2016–17 and 2025–26 course details use individual pages. At the time of review, the [KSU repository's undergraduate collection](https://soar.kennesaw.edu/collections/80cbb741-d359-485f-835c-c4175c489f91) listed neither full-year PDF. The former 2016–17 repository handle did not resolve to a publication. No later index fills either gap.
 
+### Verify the eCore agreement
+
+Select Kennesaw State University on the [USG equivalency page](https://ecore.usg.edu/courses/course-equivalency/) linked by [KSU](https://www.kennesaw.edu/ecore/courses.php). Save the rendered text with tab-separated cells, its effective dates and the retrieval record in a sibling `.meta` file. Use the reviewed KSU PDF and its own metadata.
+
+```sh
+uv run python -m scripts.ecore_evidence --table /tmp/usg-ksu.txt --pdf /tmp/soar-2026.pdf
+```
+
+This replays the agreement for July 1, 2026 through June 30, 2027 and PDF pages 118–119. Compare a new capture with the [reviewed entries](../data/sources/ecore.json) before changing any rule. The USG area is broader than a BSCS subgroup. Preserve the course code KSU actually posted. Record any degree substitution and prerequisite authorization separately. For an eCore section check the [introductory quiz and separate calendar](https://www.kennesaw.edu/ecore/getting-started/index.php).
+
 ## Verify distinct-topic credit
 
 The [topic ledger](registration.md#separate-credit-for-distinct-topics) applies to the academic year of the recorded attempt. For each attempt, check **Separate credit for documented, distinct topics**, enter the actual topic and reference the evidence for its content. A topic can grant credit only once. The identifier ignores case, whitespace differences and equivalent Unicode encodings. The recorded title stays intact. A different title alone cannot establish different course content.

@@ -476,5 +476,76 @@
         "PHE 3330"
       ]
     ]
+  },
+  {
+    "source_id": "ecore.duplicates.2026-2027",
+    "url": "https://www.kennesaw.edu/ecore/courses.php",
+    "edition": "2026-2027",
+    "locator": "KSU eCore courses / Similar titles and different numbering",
+    "retrieved_at": "2026-12-18T08:27:38.095853+00:00",
+    "content_hash": "bf47f4dd6dc5453cf79d9dc348938f6cd85c9aead59c281cb500775b0f3e79d9",
+    "effective_from": "Not stated",
+    "effective_until": "Not stated",
+    "review_state": "checked",
+    "format": "HTML",
+    "finding": "KSU warns that course numbering can differ. The potential overlaps are questions for advising, with no automatic exclusions.",
+    "review_pairs": [
+      [
+        "CSCI 1301K",
+        "CSCI 1301"
+      ],
+      [
+        "MATH 1401",
+        "STAT 1401"
+      ],
+      [
+        "MATH 1501",
+        "MATH 1190"
+      ],
+      [
+        "ARTS 1100",
+        "ART 1107"
+      ],
+      [
+        "MUSC 1100",
+        "MUSI 1107"
+      ],
+      [
+        "THEA 1100",
+        "TPS 1107"
+      ],
+      [
+        "CHEM 1211K",
+        "CHEM 1211"
+      ],
+      [
+        "CHEM 1211K",
+        "CHEM 1211L"
+      ],
+      [
+        "CHEM 1212K",
+        "CHEM 1212"
+      ],
+      [
+        "CHEM 1212K",
+        "CHEM 1212L"
+      ],
+      [
+        "PHYS 2211K",
+        "PHYS 2211"
+      ],
+      [
+        "PHYS 2211K",
+        "PHYS 2211L"
+      ],
+      [
+        "PHYS 2212K",
+        "PHYS 2212"
+      ],
+      [
+        "PHYS 2212K",
+        "PHYS 2212L"
+      ]
+    ]
   }
 ]

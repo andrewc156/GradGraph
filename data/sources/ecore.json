@@ -1,0 +1,222 @@
+{
+  "source": {
+    "source_id": "usg.ecore.2026-2027",
+    "url": "https://ecore.usg.edu/courses/course-equivalency/",
+    "edition": "2026-2027",
+    "locator": "Institutional course equivalency tables / Kennesaw State University",
+    "retrieved_at": "2026-12-18T08:29:02.411341+00:00",
+    "content_hash": "7a281f71ea1831f118582ccc2d2227b61da15c371a1366981fae48e518f18ee6",
+    "effective_from": "2026-07-01",
+    "effective_until": "2027-06-30",
+    "review_state": "checked",
+    "format": "rendered text",
+    "finding": "Possible institutional postings and broad Core IMPACTS areas. Verify the posting and BSCS subgroup before assigning credit."
+  },
+  "rows": {
+    "ANTH 1102": {
+      "posting": "ANTH 1102",
+      "credits": 3,
+      "area": "S"
+    },
+    "ARTS 1100": {
+      "posting": "ARTS 1100",
+      "credits": 3,
+      "area": "A"
+    },
+    "BIOL 1011K": {
+      "posting": "BIOL 1011K",
+      "credits": 4,
+      "area": "T"
+    },
+    "BIOL 1012K": {
+      "posting": "BIOL 1012K",
+      "credits": 4,
+      "area": "T"
+    },
+    "CHEM 1211K": {
+      "posting": "CHEM 1211K",
+      "credits": 4,
+      "area": "T"
+    },
+    "CHEM 1212K": {
+      "posting": "CHEM 1212K",
+      "credits": 4,
+      "area": "T"
+    },
+    "COMM 1100": {
+      "posting": "COMM 1100",
+      "credits": 3,
+      "area": "I"
+    },
+    "CSCI 1301K": {
+      "posting": "CSCI 1301",
+      "credits": 4,
+      "area": "elective"
+    },
+    "DATA 1501": {
+      "posting": "DATA 1501",
+      "credits": 3,
+      "area": "T"
+    },
+    "ECON 1101": {
+      "posting": "ECON 1101",
+      "credits": 3,
+      "area": "S"
+    },
+    "ECON 2105": {
+      "posting": "ECON 2105",
+      "credits": 3,
+      "area": "S"
+    },
+    "ECON 2106": {
+      "posting": "ECON 2106",
+      "credits": 3,
+      "area": "S"
+    },
+    "ENGL 1101": {
+      "posting": "ENGL 1101",
+      "credits": 3,
+      "area": "C"
+    },
+    "ENGL 1102": {
+      "posting": "ENGL 1102",
+      "credits": 3,
+      "area": "C"
+    },
+    "ENGL 2111": {
+      "posting": "ENGL 2111",
+      "credits": 3,
+      "area": "A"
+    },
+    "ENGL 2112": {
+      "posting": "ENGL 2112",
+      "credits": 3,
+      "area": "A"
+    },
+    "ENGL 2131": {
+      "posting": "ENGL 2131",
+      "credits": 3,
+      "area": "A"
+    },
+    "ENGL 2132": {
+      "posting": "ENGL 2132",
+      "credits": 3,
+      "area": "A"
+    },
+    "ENVS 2202": {
+      "posting": "ENVS 2202",
+      "credits": 3,
+      "area": "T"
+    },
+    "GEOL 1121K": {
+      "posting": "GEOL 1121K",
+      "credits": 4,
+      "area": "elective"
+    },
+    "HIST 1111": {
+      "posting": "HIST 1111",
+      "credits": 3,
+      "area": "S"
+    },
+    "HIST 1112": {
+      "posting": "HIST 1112",
+      "credits": 3,
+      "area": "S"
+    },
+    "HIST 2111": {
+      "posting": "HIST 2111",
+      "credits": 3,
+      "area": "P"
+    },
+    "HIST 2112": {
+      "posting": "HIST 2112",
+      "credits": 3,
+      "area": "P"
+    },
+    "MATH 1001": {
+      "posting": "MATH 1001",
+      "credits": 3,
+      "area": "M"
+    },
+    "MATH 1101": {
+      "posting": "MATH 1101",
+      "credits": 3,
+      "area": "M"
+    },
+    "MATH 1111": {
+      "posting": "MATH 1111",
+      "credits": 3,
+      "area": "M"
+    },
+    "MATH 1113": {
+      "posting": "MATH 1113",
+      "credits": 3,
+      "area": "M or T"
+    },
+    "MATH 1401": {
+      "posting": "MATH 1401",
+      "credits": 3,
+      "area": "M or T"
+    },
+    "MATH 1501": {
+      "posting": "MATH 1501",
+      "credits": 4,
+      "area": "M or T"
+    },
+    "MUSC 1100": {
+      "posting": "MUSC 1100",
+      "credits": 3,
+      "area": "A"
+    },
+    "PERS 2004": {
+      "posting": "ELEC 2T00",
+      "credits": 2,
+      "area": "elective"
+    },
+    "PHIL 2010": {
+      "posting": "PHIL 2010",
+      "credits": 3,
+      "area": "A"
+    },
+    "PHYS 2211K": {
+      "posting": "PHYS 2211K",
+      "credits": 4,
+      "area": "T"
+    },
+    "PHYS 2212K": {
+      "posting": "PHYS 2212K",
+      "credits": 4,
+      "area": "T"
+    },
+    "POLS 1101": {
+      "posting": "POLS 1101",
+      "credits": 3,
+      "area": "P"
+    },
+    "PSYC 1101": {
+      "posting": "PSYC 1101",
+      "credits": 3,
+      "area": "S"
+    },
+    "SOCI 1101": {
+      "posting": "SOCI 1101",
+      "credits": 3,
+      "area": "S"
+    },
+    "SPAN 2001": {
+      "posting": "SPAN 2001",
+      "credits": 3,
+      "area": "elective"
+    },
+    "SPAN 2002": {
+      "posting": "SPAN 2002",
+      "credits": 3,
+      "area": "elective"
+    },
+    "THEA 1100": {
+      "posting": "THEA 1100",
+      "credits": 3,
+      "area": "A"
+    }
+  }
+}

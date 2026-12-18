@@ -110,6 +110,16 @@ def report() -> str:
                 "See [the extraction checks](../tests/test_course_directory.py) and [offline replay instructions](import.md)."
             ),
             "",
+            (
+                "KSU’s [eCore guidance](https://www.kennesaw.edu/ecore/courses.php) points to the "
+                "[USG equivalency table](https://ecore.usg.edu/courses/course-equivalency/). "
+                "For July 1, 2026 through June 30, 2027, [41 entries](../data/sources/ecore.json) "
+                "include 40 courses in the KSU catalog and PERS 2004, which maps to ELEC 2T00. "
+                "The [checks](../tests/test_ecore.py) preserve the four elective-only footnotes, "
+                "the STEM exclusions and the distinction between a broad area and a BSCS subgroup. "
+                "Check dates, the posted code, lab credit and registration separately."
+            ),
+            "",
             "## Dated university policies",
             "",
         ]

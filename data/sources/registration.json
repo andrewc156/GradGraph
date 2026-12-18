@@ -1547,6 +1547,19 @@
       "review_state": "conflict",
       "format": "HTML",
       "finding": "Owl Express additionally lists CSE 1302, IT 1324 or both IT 1323 and IT 1323L at C. Confirm any alternative before changing the catalog route. EXXX Y is not treated as course credit or permission."
+    },
+    "ecore.orientation": {
+      "source_id": "ecore.orientation",
+      "url": "https://www.kennesaw.edu/ecore/getting-started/index.php",
+      "edition": "2026-2027",
+      "locator": "KSU eCore / Getting started and registration",
+      "retrieved_at": "2026-12-18T08:27:36.726577+00:00",
+      "content_hash": "f5e658c39f61f3e889cfc3f4b132064d1415ac01b47a2ed0ad90f66232e0b7af",
+      "effective_from": "Not stated",
+      "effective_until": "Not stated",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "New eCore students must complete the one-time introduction quiz before registration. Check the separate calendar."
     }
   },
   "courses": {
@@ -4299,7 +4312,10 @@
       "coverage": "current",
       "source_id": "catalog26",
       "locator": "ENGL 2111 / PDF p. 969",
-      "note": "Offered through eCore. Confirm separate registration steps and dates."
+      "note": "New eCore students must complete the one-time introduction quiz before registration. Check the separate eCore calendar.",
+      "supplemental": [
+        "ecore.orientation"
+      ]
     },
     "ENGL 2112": {
       "code": "ENGL 2112",
@@ -4313,7 +4329,10 @@
       "coverage": "current",
       "source_id": "catalog26",
       "locator": "ENGL 2112 / PDF p. 970",
-      "note": "Offered through eCore. Confirm separate registration steps and dates."
+      "note": "New eCore students must complete the one-time introduction quiz before registration. Check the separate eCore calendar.",
+      "supplemental": [
+        "ecore.orientation"
+      ]
     },
     "ENGL 2120": {
       "code": "ENGL 2120",
@@ -4353,7 +4372,10 @@
       "coverage": "current",
       "source_id": "catalog26",
       "locator": "ENGL 2131 / PDF p. 971",
-      "note": "Offered through eCore. Confirm separate registration steps and dates."
+      "note": "New eCore students must complete the one-time introduction quiz before registration. Check the separate eCore calendar.",
+      "supplemental": [
+        "ecore.orientation"
+      ]
     },
     "ENGL 2132": {
       "code": "ENGL 2132",
@@ -4367,7 +4389,10 @@
       "coverage": "current",
       "source_id": "catalog26",
       "locator": "ENGL 2132 / PDF p. 971",
-      "note": "Offered through eCore. Confirm separate registration steps and dates."
+      "note": "New eCore students must complete the one-time introduction quiz before registration. Check the separate eCore calendar.",
+      "supplemental": [
+        "ecore.orientation"
+      ]
     },
     "ENGL 2140": {
       "code": "ENGL 2140",
@@ -6733,7 +6758,10 @@
       "coverage": "current",
       "source_id": "catalog26",
       "locator": "MATH 1101 / PDF p. 1259",
-      "note": "Offered under the eCore agreement."
+      "note": "New eCore students must complete the one-time introduction quiz before registration. Check the separate eCore calendar.",
+      "supplemental": [
+        "ecore.orientation"
+      ]
     },
     "MATH 1111": {
       "code": "MATH 1111",
@@ -8111,5 +8139,5 @@
       "locator": "WLC 2209 / PDF p. 1563"
     }
   },
-  "version": "9031cf0c4c0f6379"
+  "version": "b203150b47185cf7"
 }
