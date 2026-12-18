@@ -275,3 +275,78 @@
     grid-template-columns: 1fr 40px 80px;
   }
 }
+.graph-panel .actions,
+.alternatives .actions {
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block: 14px;
+}
+.graph-panel .dependency-graph {
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+  margin-top: 18px;
+}
+.graph-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(130px, 1fr);
+  gap: 14px;
+  margin: 14px 0;
+  font-size: 0.9rem;
+}
+.graph-controls label {
+  min-width: 0;
+}
+.measured {
+  background: #f8f7ef;
+  border-radius: 12px;
+  padding: 15px;
+  overflow-wrap: anywhere;
+  font-size: 0.9rem;
+}
+.measured h3 {
+  margin-top: 4px;
+}
+.measured li {
+  margin-bottom: 6px;
+}
+.alternative {
+  margin-top: 14px;
+  border-top: 1px solid var(--rule);
+  padding-top: 14px;
+}
+.alternative button,
+.measured button {
+  margin-top: 10px;
+}
+.alternatives > small {
+  display: block;
+  margin-top: 12px;
+}
+.delta-facts dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(134px, 1fr));
+  gap: 7px;
+  margin: 10px 0;
+}
+.delta-facts dl div {
+  padding: 10px;
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+}
+.delta-facts dt {
+  font-size: 0.81rem;
+  color: var(--dim);
+}
+.delta-facts dd {
+  font-weight: 700;
+  margin: 2px 0 0;
+}
+.delta-facts small {
+  margin-bottom: 10px;
+}
+@media (max-width: 640px) {
+  .graph-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

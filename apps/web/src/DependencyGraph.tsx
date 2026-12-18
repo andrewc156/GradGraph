@@ -72,13 +72,19 @@ export function DependencyGraph({
   chain,
 }: Props) {
   const [full, setFull] = useState(false);
-  const [text, setText] = useState(false);
+  const [outside, setOutside] = useState(false);
+  const [text, setText] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(max-width: 640px)").matches,
+  );
   const placements = plan.assignments ?? [];
   const graph = buildGraph({
     courses: book.courses,
     enrollments: placements.map((p) => p.enrollment),
     selected,
     full,
+    includeOutside: outside,
     chain,
   });
   const { links, planned, rules } = graph;
@@ -197,6 +203,17 @@ export function DependencyGraph({
         >
           Full plan graph
         </button>
+        {graph.outside > 0 && (
+          <button
+            type="button"
+            className="line-btn"
+            aria-pressed={outside}
+            onClick={() => setOutside(!outside)}
+          >
+            {outside ? "Hide" : "Show"} {graph.outside}{" "}
+            {graph.outside === 1 ? "successor" : "successors"} outside plan
+          </button>
+        )}
         <button
           type="button"
           className="line-btn"
@@ -257,7 +274,7 @@ export function DependencyGraph({
           </div>
           <div className="dependency-map">
             <ReactFlow
-              key={JSON.stringify([selected, full, chain])}
+              key={JSON.stringify([selected, full, chain, outside])}
               aria-label="Course dependencies. Use Text view for keyboard navigation."
               nodes={nodes}
               edges={links.map(edge)}

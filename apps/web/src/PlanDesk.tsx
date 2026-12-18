@@ -1,16 +1,12 @@
+import { PlanDiff } from "./PlanDiff";
+import { Alternatives } from "./Alternatives";
 import { useState, type ReactNode } from "react";
 import { RefreshCw, RotateCcw, SlidersHorizontal } from "lucide-react";
 import { PlanControls } from "./PlanControls";
 import { SectionImport } from "./SectionImport";
 import { Evidence, SolveFailure, Summary } from "./PlanEvidence";
 import { TermBoard } from "./TermBoard";
-import {
-  changes,
-  type Inputs,
-  type Placement,
-  type Plan,
-  type Snapshot,
-} from "./planModel";
+import { type Inputs, type Plan, type Snapshot } from "./planModel";
 import { settingsSchema, type Settings } from "./settings";
 import type { PlanState } from "./usePlan";
 import type { Schema } from "./profile";
@@ -22,6 +18,7 @@ type Props = {
   planner: PlanState;
   degree: Schema["Edition"];
   remaining?: number;
+  onGraph: (code: string) => void;
   onInputs: (v: Inputs) => void;
   children?: (data: {
     plan: Plan;
@@ -31,51 +28,12 @@ type Props = {
   }) => ReactNode;
 };
 
-function line(a: Placement | undefined) {
-  return a
-    ? [a.attempt.term, a.crn, a.attempt.credits + " cr"]
-        .filter(Boolean)
-        .join(" · ")
-    : "—";
-}
-export function PlanDiff({ base, next }: { base: Plan; next: Plan }) {
-  const diff = changes(base, next);
-  return (
-    <details className="panel delta-list">
-      <summary>
-        {diff.length
-          ? diff.length + " changed course" + (diff.length === 1 ? "" : "s")
-          : "No course changes"}{" "}
-        · {base.finish ?? "Covered"} → {next.finish ?? "Covered"}
-      </summary>
-      {diff.map((x) => (
-        <div key={x.key}>
-          <b>{x.key}</b> {line(x.before)} → {line(x.after)}
-          {x.before &&
-            x.after &&
-            x.before.attempt.grade !== x.after.attempt.grade && (
-              <span>
-                {" "}
-                · Projected grade {x.before.attempt.grade} →{" "}
-                {x.after.attempt.grade}
-              </span>
-            )}
-          {x.before &&
-            x.after &&
-            x.before.requirements.join() !== x.after.requirements.join() && (
-              <span> · Credit use changed</span>
-            )}
-        </div>
-      ))}
-    </details>
-  );
-}
-
 export function PlanDesk({
   inputs,
   planner,
   degree,
   remaining,
+  onGraph,
   onInputs,
   children,
 }: Props) {
@@ -241,8 +199,12 @@ export function PlanDesk({
                     inputs={shown}
                     baseline={original ? undefined : baseline?.result}
                     degree={degree}
+                    select={onGraph}
                     change={original ? undefined : change}
                   />
+                )}
+                {!children && !original && (
+                  <Alternatives inputs={shown} onChange={change} />
                 )}
                 <Evidence plan={plan} degree={degree} />
               </>

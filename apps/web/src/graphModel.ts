@@ -89,17 +89,20 @@ export function buildGraph({
   selected,
   chain,
   full,
+  includeOutside = true,
 }: {
   courses: Record<string, Registration>;
   enrollments: Enrollment[];
   selected: string;
   chain: Link[];
   full: boolean;
+  includeOutside?: boolean;
 }) {
   const planned = new Map(enrollments.map((e) => [e.course, e.term]));
   const rules = new Map<string, string>();
   const links: Dependency[] = [];
   const codes = new Set([selected]);
+  const outside = new Set<string>();
   for (const target of new Set([...Object.keys(courses), ...planned.keys()])) {
     const used = new Set(
       enrollments.filter((e) => e.course === target).flatMap((e) => e.used),
@@ -129,7 +132,15 @@ export function buildGraph({
           step.target === target &&
           step.timing === link.timing,
       );
-      if (inPlan || target === selected || link.source === selected || delay)
+      const successor = link.source === selected;
+      const outsidePlan = successor && !planned.has(target) && !delay;
+      if (outsidePlan) outside.add(target);
+      if (
+        inPlan ||
+        target === selected ||
+        (successor && (includeOutside || !outsidePlan)) ||
+        delay
+      )
         links.push({ ...link, delay });
     }
   }
@@ -150,7 +161,16 @@ export function buildGraph({
     codes.add(link.source);
     codes.add(link.target);
   }
-  return { codes: [...codes], links, planned, rules, selected, full, chain };
+  return {
+    codes: [...codes],
+    links,
+    planned,
+    rules,
+    selected,
+    full,
+    chain,
+    outside: outside.size,
+  };
 }
 
 export function layoutGraph(

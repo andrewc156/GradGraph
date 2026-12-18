@@ -1,0 +1,90 @@
+import { test, expect } from "@playwright/test";
+
+test.beforeEach(async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New plan" }).click();
+  await page.getByRole("button", { name: "Try a 93-credit record" }).click();
+  await expect(page.locator(".plan-summary h2")).toHaveText("Fall 2027", {
+    timeout: 12000,
+  });
+});
+
+test("a timed delay traces actual rule IDs and is carried to advising", async ({
+  page,
+}) => {
+  await page.getByRole("button", { name: "Details for CS 3305" }).click();
+  await page.getByRole("button", { name: "View dependency graph" }).click();
+  await expect(page.locator(".react-flow__node").first()).toBeVisible();
+  await expect(page.getByText(/Direct links/)).toBeVisible();
+  await page.getByRole("button", { name: "Test a delay" }).click();
+  const result = page.locator(".measured");
+  await expect(result).toContainText("+1 calendar term", { timeout: 10000 });
+  await expect(result).toContainText("registration.2026-27.CS3502");
+  await expect(result).toContainText("registration.2026-27.CS4850");
+  await expect(page.getByText("Measured delay chain")).toBeVisible();
+  await page.getByRole("button", { name: "Full plan graph" }).click();
+  await page.getByRole("button", { name: "Text view" }).click();
+  await expect(page.locator(".dependency-list")).toContainText("CS 4850");
+  await page.getByLabel("Course to inspect").selectOption("CS 4308");
+  await expect(page.getByText("Measured delay chain")).not.toBeVisible();
+  await page.getByRole("button", { name: "Forbid this placement" }).click();
+  await expect(result).toContainText("0 calendar terms", { timeout: 10000 });
+  await page.getByLabel("Course to inspect").selectOption("CS 4850");
+  await page.getByLabel("Term to test").selectOption("Summer 2027");
+  await page.getByRole("button", { name: "Why not in Summer 2027?" }).click();
+  await expect(result).toContainText(
+    "CS 3502 (C or better) before this course",
+  );
+  await expect(result).toContainText("KSU marks a dash");
+  await page.getByRole("button", { name: "Export", exact: true }).click();
+  await expect(page.locator(".advising-sheet")).toContainText("CS 3305");
+  await expect(page.locator(".advising-sheet")).toContainText(
+    "+1 calendar term",
+  );
+  await expect(page.locator(".advising-sheet")).toContainText(
+    "0 calendar terms",
+  );
+});
+
+test("compare against all catalogs without electing a different edition", async ({
+  page,
+}) => {
+  await page.getByRole("button", { name: "Compare", exact: true }).click();
+  const table = page.getByRole("region", { name: "Catalog results" });
+  await page
+    .getByRole("button", { name: "Compare projected finishes" })
+    .click();
+  const year = (year: string) =>
+    table.getByRole("row", { name: "Compare " + year + " with record" });
+  await expect(year("2026-2027")).toContainText("Fall 2027", {
+    timeout: 25000,
+  });
+  await expect(year("2026-2027")).toContainText("2 conditional terms");
+  await expect(year("2021-2022")).toContainText("Spring 2028");
+  await expect(year("2016-2017")).toContainText("More evidence needed");
+  await expect(year("2016-2017")).toContainText("Needs confirmation");
+  await expect(page.getByLabel("Catalog on record")).toHaveValue("2026-2027");
+  await page.getByRole("button", { name: "Plan", exact: true }).click();
+  await expect(page.locator(".plan-summary h2")).toHaveText("Fall 2027");
+});
+
+test("compare fewer trips and a smaller peak only inside a chosen deadline", async ({
+  page,
+}) => {
+  const compare = page.getByRole("button", { name: "Compare objectives" });
+  await expect(compare).toBeDisabled();
+  await page.getByLabel("Finish by (deadline)").selectOption("Spring 2028");
+  await compare.click();
+  const result = page.locator(".alternative").filter({ hasText: "Balanced" });
+  await expect(result).toContainText("3 fewer credits at peak", {
+    timeout: 20000,
+  });
+  await expect(result).toContainText(
+    "Timing comparisons omit unknown sections",
+  );
+  await result.getByRole("button", { name: "Try Balanced" }).click();
+  await expect(page.locator(".plan-summary h2")).toHaveText("Spring 2028");
+  await expect(page.getByText("Lowest peak within the deadline")).toBeVisible();
+  await page.getByRole("button", { name: "Restore original" }).click();
+  await expect(page.locator(".plan-summary h2")).toHaveText("Fall 2027");
+});

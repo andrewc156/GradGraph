@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import {
   BookOpenCheck,
   Files,
@@ -9,6 +9,7 @@ import {
   CalendarDays,
   Calculator,
   FileDown,
+  GitBranch,
 } from "lucide-react";
 import { useApi } from "./client";
 import { RecordEditor } from "./RecordEditor";
@@ -39,6 +40,10 @@ import { PlanFiles } from "./PlanFiles";
 import type { Saved } from "./archive";
 import "./workspace.css";
 
+const GraphPanel = lazy(() =>
+  import("./GraphPanel").then((m) => ({ default: m.GraphPanel })),
+);
+
 export function Workspace({
   opening,
   clear,
@@ -50,6 +55,11 @@ export function Workspace({
   const [timeline, setTimeline] = useState(() => timelineSchema.parse({}));
   const [tab, setTab] = useState(opening ? "open" : "record");
   const [notices, setNotices] = useState<string[]>([]);
+  const [course, selectCourse] = useState("");
+  const [proofs, setProofs] = useState<{
+    key: string;
+    byCode: Record<string, string>;
+  }>({ key: "", byCode: {} });
   const [experiments, setExperiments] = useState<Schema["Experiment"][]>([]);
   const [settings, setSettings] = useState(() => settingsSchema.parse({}));
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
@@ -61,7 +71,26 @@ export function Workspace({
     settings,
     snapshot,
   };
-  const planning = tab === "plan" || tab === "week";
+  const planning = tab === "plan" || tab === "week" || tab === "graph";
+  const analysisKey = JSON.stringify(inputs);
+  const decisions =
+    proofs.key === analysisKey ? Object.values(proofs.byCode) : [];
+  function measure(test: Schema["Experiment"], message: string) {
+    setExperiments((prev) =>
+      [test, ...prev.filter((e) => e.course !== test.course)].slice(0, 50),
+    );
+    setProofs((prev) => ({
+      key: analysisKey,
+      byCode: {
+        ...(prev.key === analysisKey ? prev.byCode : {}),
+        [test.course]: message,
+      },
+    }));
+  }
+  function viewGraph(code: string) {
+    selectCourse(code);
+    setTab("graph");
+  }
   const planner = usePlan(
     inputs,
     planning || tab === "gpa" || tab === "export",
@@ -72,6 +101,8 @@ export function Workspace({
       data.baseline,
     );
     setNotices(messages);
+    selectCourse("");
+    setProofs({ key: "", byCode: {} });
     setTimeline(data.timeline);
     setExperiments(data.experiments);
     setInputs(data.inputs);
@@ -200,6 +231,7 @@ export function Workspace({
           { id: "audit", label: "Audit", icon: BookOpenCheck },
           { id: "plan", label: "Plan", icon: CalendarRange },
           { id: "week", label: "Week", icon: CalendarDays },
+          { id: "graph", label: "Graph", icon: GitBranch },
           { id: "gpa", label: "GPA", icon: Calculator },
           { id: "compare", label: "Compare", icon: Columns2 },
           { id: "export", label: "Export", icon: FileDown },
@@ -248,6 +280,7 @@ export function Workspace({
             <Advising
               inputs={inputs}
               plan={planner.result}
+              decisions={decisions}
               degree={degree.value}
             />
           ) : (
@@ -267,17 +300,32 @@ export function Workspace({
             degree={degree.value}
             remaining={view?.remaining}
             onInputs={setInputs}
+            onGraph={viewGraph}
           >
-            {tab === "week"
+            {tab === "graph"
               ? ({ plan, inputs, change, frozen }) => (
-                  <WeekView
-                    plan={plan}
-                    snapshot={inputs.snapshot}
-                    settings={inputs.settings}
-                    onChange={frozen ? undefined : change}
-                  />
+                  <Suspense fallback={<p role="status">Opening graph…</p>}>
+                    <GraphPanel
+                      plan={plan}
+                      inputs={inputs}
+                      selected={course}
+                      onSelect={selectCourse}
+                      onChange={frozen ? undefined : change}
+                      onMeasure={frozen ? undefined : measure}
+                      experiments={experiments}
+                    />
+                  </Suspense>
                 )
-              : undefined}
+              : tab === "week"
+                ? ({ plan, inputs, change, frozen }) => (
+                    <WeekView
+                      plan={plan}
+                      snapshot={inputs.snapshot}
+                      settings={inputs.settings}
+                      onChange={frozen ? undefined : change}
+                    />
+                  )
+                : undefined}
           </PlanDesk>
         ) : (
           <p role="status">
@@ -425,6 +473,7 @@ export function Workspace({
             )}
             {tab === "compare" && options.state === "ready" && (
               <Compare
+                inputs={inputs}
                 profile={profile}
                 timeline={timeline}
                 onTimeline={setTimeline}

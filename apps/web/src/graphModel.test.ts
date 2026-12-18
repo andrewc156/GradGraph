@@ -47,6 +47,22 @@ const scenario = {
 };
 
 describe("course dependencies", () => {
+  it("focuses on planned successors while retaining every entry route", () => {
+    const input = {
+      ...scenario,
+      courses: { ...courses, "CS 9999": entry(prior(selected)) },
+      includeOutside: false,
+    };
+    const focus = buildGraph(input);
+    expect(focus.outside).toBe(1);
+    expect(focus.codes).not.toContain("CS 9999");
+    expect(focus.codes).toEqual(
+      expect.arrayContaining(["CS 4265", "MTRE 2710"]),
+    );
+    expect(buildGraph({ ...input, includeOutside: true }).codes).toContain(
+      "CS 9999",
+    );
+  });
   it("keeps the lecture and lab together as one option in the second OR group", () => {
     const { rules, links, codes } = buildGraph(scenario);
     expect(rules.get(selected)).toBe(

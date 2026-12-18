@@ -3,9 +3,12 @@ import { ArrowRight, CalendarDays, Columns2, Info } from "lucide-react";
 import { useApi } from "./client";
 import type { Profile, Schema } from "./profile";
 import { academicYear, attendance, type Timeline } from "./timeline";
+import { useCalculation } from "./useCalculation";
+import type { Inputs } from "./planModel";
 import "./compare.css";
 
 interface Props {
+  inputs: Inputs;
   profile: Profile;
   timeline: Timeline;
   onTimeline: (value: Timeline) => void;
@@ -198,7 +201,14 @@ function Row({
       </td>
       <td>
         {row.finish ??
+          row.label ??
           (row.applied != null ? 120 - row.applied + " cr left" : row.evidence)}
+        {row.validated && (
+          <small>
+            {row.status} · {row.remaining_load} credits ·{" "}
+            {row.conditional_terms?.length ?? 0} conditional terms
+          </small>
+        )}
       </td>
       <td>
         <details>
@@ -212,6 +222,16 @@ function Row({
             <p>
               {row.evidence} · {row.version}
             </p>
+            {row.label && (
+              <p>
+                {row.label} · {row.seconds} seconds
+              </p>
+            )}
+            {!!row.conditional_terms?.length && (
+              <p>
+                Check section timing for {row.conditional_terms.join(", ")}.
+              </p>
+            )}
             {questions.length > 0 && (
               <ul>
                 {questions.map((q, i) => (
@@ -297,6 +317,9 @@ export function Compare(props: Props) {
     catalogs.findLast((c) => c.year < profile.year)?.year ?? catalogs[1].year,
     profile.year,
   ]);
+  const { last, calculate, cancel } = useCalculation<
+    Schema["ComparisonResult"]
+  >("/compare", { inputs: props.inputs, timeline, general });
   const results = useApi<Schema["ComparisonResult"]>("/compare", {
     kind: "catalogs",
     record: profile,
@@ -328,6 +351,47 @@ export function Compare(props: Props) {
             unavailable
           </label>
         )}
+        <div className="actions">
+          {last?.state === "loading" ? (
+            <>
+              <small role="status">
+                Solving each eligible and hypothetical scenario…
+              </small>
+              <button className="line-btn" onClick={cancel}>
+                Cancel comparison
+              </button>
+            </>
+          ) : (
+            <button
+              className="dark-btn"
+              onClick={() =>
+                void calculate({
+                  kind: "catalogs",
+                  record: profile,
+                  timeline,
+                  general_if_missing: general,
+                  settings: props.inputs.settings,
+                  snapshot: props.inputs.snapshot,
+                })
+              }
+            >
+              Compare projected finishes
+            </button>
+          )}
+          {last?.value && (
+            <button className="line-btn" onClick={cancel}>
+              Show posted credit only
+            </button>
+          )}
+        </div>
+        <p>
+          <small>
+            Uses the same record and Plan settings, starting{" "}
+            {props.inputs.settings.start}. Each solve has up to{" "}
+            {props.inputs.settings.time_limit} seconds.
+          </small>
+        </p>
+        {last?.message && <p role="alert">{last.message}</p>}
         {results.state === "error" && <p role="alert">{results.message}</p>}
         {results.state === "loading" && (
           <p role="status">Checking each edition…</p>
@@ -352,7 +416,7 @@ export function Compare(props: Props) {
                   </tr>
                 </thead>
                 <tbody>
-                  {value.rows.toReversed().map((row) => (
+                  {(last?.value ?? value).rows.toReversed().map((row) => (
                     <Row
                       key={row.eligibility.year}
                       row={row}
@@ -365,7 +429,7 @@ export function Compare(props: Props) {
                 </tbody>
               </table>
             </div>
-            {value.notes.map((note) => (
+            {(last?.value ?? value).notes.map((note) => (
               <p key={note}>
                 <small>{note}</small>
               </p>

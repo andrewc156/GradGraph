@@ -60,6 +60,12 @@
     radial-gradient(#dbdccf 1px, transparent 1px) 0 0 / 16px 16px,
     #f6f5ef;
 }
+.dependency-map .react-flow {
+  color-scheme: light;
+}
+.dependency-map .react-flow__attribution a {
+  color: var(--dim);
+}
 .dependency-map .dependency-card {
   width: 178px;
   height: 96px;
@@ -96,6 +102,11 @@
   border-radius: 0;
   width: 34px;
   height: 34px;
+  background-color: white;
+  color: var(--ink);
+}
+.dependency-map .react-flow__controls-button:hover {
+  background-color: var(--soft);
 }
 .dependency-list,
 .dependency-list ul {
