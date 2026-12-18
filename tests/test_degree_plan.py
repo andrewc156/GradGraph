@@ -274,3 +274,22 @@ def test_fail_closed_diagnostic_has_no_user_input(monkeypatch):
     assert result.status == "error" and result.diagnostic
     assert "PRIVATE_TEST_MARKER" not in result.model_dump_json()
     assert not result.assignments and not result.weeks and not result.audit
+
+
+def test_maximum_import_still_allows_new_attempts_and_independent_replay():
+    request = near("CS 4850", terms=1)
+    rows = request.record.attempts
+    rows.extend(
+        Attempt(
+            id=f"withdrawal{i}", course=f"ZZ {1000 + i}", credits=3, term="Fall 2029", grade="W"
+        )
+        for i in range(300 - len(rows))
+    )
+    request = PlanRequest.model_validate(request.model_dump())
+    with pytest.raises(ValidationError):
+        PlanRequest.model_validate(
+            {"record": {"attempts": [*rows, rows[-1].model_copy(update={"id": "tooMany"})]}}
+        )
+    plan = proof(request)
+    assert [item.attempt.course for item in plan.assignments] == ["CS 4850"]
+    assert plan.audit.earned == 120

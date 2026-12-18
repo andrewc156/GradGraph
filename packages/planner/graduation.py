@@ -4,7 +4,7 @@ from collections import defaultdict
 from typing import Literal, get_args
 
 from .audit_types import Progress
-from .gpa import GRADING, PENDING, GpaRequest, GpaTotals, compute_gpa
+from .gpa import GRADING, PENDING, GpaTotals, posted_gpa
 from .records import (
     NON_INSTRUCTION,
     POINTS,
@@ -150,7 +150,7 @@ def graduation_checks(
 ) -> list[Check]:
     """major_hours maps attempt IDs to hours allocated to the major and its electives."""
     as_of = normalize_term(as_of)
-    snapshot = compute_gpa(GpaRequest(attempts=record.attempts, as_of=as_of)).posted
+    snapshot = posted_gpa(record.attempts, as_of)
     completed = [
         row
         for row in record.attempts

@@ -8,7 +8,7 @@ from .allocation import AllocationModel
 from .audit_check import check_audit
 from .audit_types import AuditRequest, AuditView, Progress, Unused
 from .catalog import Edition, Source, catalog, policy_sources
-from .gpa import GpaRequest, compute_gpa
+from .gpa import posted_gpa
 from .graduation import Check, graduation_checks
 from .records import POINTS, Model, term_number
 
@@ -40,7 +40,7 @@ def conditional_record(req: AuditRequest) -> AuditRequest:
 
 
 def recognized(req: AuditRequest, edition: Edition):
-    gpa = compute_gpa(GpaRequest(attempts=req.attempts, as_of=req.as_of)).posted
+    gpa = posted_gpa(req.attempts, req.as_of)
     ids = {line.attempt_id for line in gpa.ledger if line.earned_hours}
     rows = [a for a in req.attempts if a.id in ids]
     issues = list(gpa.ambiguities)

@@ -133,7 +133,11 @@ def _repeats(group: list[Attempt], enrollments: set[int], ambiguities: list[str]
     return excluded
 
 
-def _snapshot(rows: list[Attempt]) -> GpaSnapshot:
+def posted_gpa(rows: list[Attempt], as_of: Term | None = None) -> GpaSnapshot:
+    """Evaluate validated attempts, including a solver's additional attempt slots."""
+    if as_of is not None:
+        cutoff = term_number(as_of)
+        rows = [row for row in rows if term_number(row.term) <= cutoff]
     groups = defaultdict(list)
     enrollments = set()
     ambiguities = []
@@ -256,7 +260,7 @@ def compute_gpa(request: GpaRequest) -> GpaResult:
         for row in request.attempts
         if request.as_of is None or term_number(row.term) <= term_number(request.as_of)
     ]
-    result = GpaResult(posted=_snapshot(rows), target=request.target)
+    result = GpaResult(posted=posted_gpa(rows), target=request.target)
     if not request.projected:
         if request.target is not None:
             result.notes.append("Select remaining graded courses to estimate the average needed.")
@@ -279,8 +283,8 @@ def compute_gpa(request: GpaRequest) -> GpaResult:
         if row.resident and (grade is None or grade in POINTS):
             assumed = row.model_copy(update={"status": "completed", "grade": "A"})
         all_a.append(assumed)
-    result.projected = _snapshot(rows + scenario)
-    result.all_a = _snapshot(rows + all_a)
+    result.projected = posted_gpa(rows + scenario)
+    result.all_a = posted_gpa(rows + all_a)
     if result.recheck_attempt_ids:
         result.notes.append("Recheck degree credit and prerequisites for the listed grades.")
     if request.target is not None:

@@ -7,7 +7,7 @@ from pydantic import ValidationError
 from .audit_types import AuditRequest, AuditView
 from .catalog import catalog, upper_cs
 from .credits import credit_options, requirements, waived
-from .gpa import GpaRequest, compute_gpa
+from .gpa import posted_gpa
 from .records import POINTS, term_number
 
 
@@ -22,7 +22,7 @@ def check_audit(request: AuditRequest, payload: dict) -> list[str]:
     if len(view.progress) != len(expected) or progress.keys() != expected.keys():
         return ["Missing or duplicate requirement"]
     errors = []
-    audit = compute_gpa(GpaRequest(attempts=request.attempts, as_of=request.as_of)).posted
+    audit = posted_gpa(request.attempts, request.as_of)
     earned = {line.attempt_id: line.earned_hours for line in audit.ledger if line.earned_hours}
     rows = {a.id: a for a in request.attempts if a.id in earned}
     credits = list(credit_options(list(rows.values()), edition, request))

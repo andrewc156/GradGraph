@@ -9,7 +9,7 @@ import ortools
 from .audit_types import AuditRequest
 from .catalog import catalog, policy_sources
 from .enrollment import rulebook
-from .gpa import NON_INSTRUCTION, GpaRequest, compute_gpa
+from .gpa import NON_INSTRUCTION, posted_gpa
 from .graduation import graduation_checks
 from .offerings import availability, version
 from .outcome import SolveVersion
@@ -92,9 +92,7 @@ def projected_record(req: PlanRequest, future: list[Attempt]) -> AuditRequest:
 
 
 def earned_rows(rows: list[Attempt]) -> list[Attempt]:
-    ids = {
-        r.attempt_id for r in compute_gpa(GpaRequest(attempts=rows)).posted.ledger if r.earned_hours
-    }
+    ids = {r.attempt_id for r in posted_gpa(rows).ledger if r.earned_hours}
     return [a for a in rows if a.id in ids]
 
 
