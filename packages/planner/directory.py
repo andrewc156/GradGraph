@@ -9,8 +9,8 @@ from typing import Self
 
 from pydantic import Field, model_validator
 
-from .catalog import DATA, YEARS, Source
-from .records import CourseCode, Model, normalize_course
+from .catalog import CURRENT, DATA, YEARS, Edition, Source, UnavailableCatalog, catalog
+from .records import Attempt, CourseCode, Model, academic_year, normalize_course
 
 DIRECTORY = DATA / "sources/course_hours"
 
@@ -83,3 +83,76 @@ def course_directory(year: str) -> CreditDirectory | None:
         return load_directory(year)
     except (OSError, ValueError, csv.Error):
         return None
+
+
+def instruction_year(term: str) -> str:
+    start = academic_year(term)
+    year = f"{start}-{start + 1}"
+    return CURRENT if year > CURRENT and year not in YEARS else year
+
+
+class CreditCitation(Model):
+    title: str
+    hours: list[int]
+    edition: str
+    url: str = Field(pattern=r"^https://(?:[\w-]+\.)?kennesaw\.edu/")
+
+
+def credit_citation(row: Attempt, degree: Edition) -> CreditCitation | None:
+    """Resolve one entry; never display another year's citation for open-list credit."""
+    year = degree.year
+    spec = degree.courses.get(row.course)
+    if not spec:
+        year = instruction_year(row.term)
+        if year not in YEARS:
+            return None
+        index = course_directory(year)
+        if index and (entry := index.entries.get(row.course)):
+            return CreditCitation(
+                title=entry.title,
+                hours=entry.hours,
+                edition=year,
+                url=index.manifest.source.url.partition("#")[0] + f"#page={entry.page}",
+            )
+        if year != degree.year:
+            try:
+                spec = catalog(year).courses.get(row.course)
+            except UnavailableCatalog:
+                return None
+    if not spec or not spec.detail_url:
+        return None
+    return CreditCitation(
+        title=spec.title,
+        hours=sorted({spec.credits, *spec.variable}),
+        edition=year,
+        url=spec.detail_url,
+    )
+
+
+def published_hours(row: Attempt, degree: Edition) -> list[int] | None:
+    """Named degree credit has its own explicit value. Open lists use the term of study."""
+    spec = degree.courses.get(row.course)
+    if spec:
+        return sorted({spec.credits, *spec.variable})
+    entry = credit_citation(row, degree)
+    return entry.hours if entry else None
+
+
+def credit_issue(row: Attempt, degree: Edition) -> str | None:
+    hours = published_hours(row, degree)
+    label = f"{row.course} in {row.term} ({row.credits} cr)"
+    if hours is not None:
+        if row.credits in hours:
+            return None
+        year = degree.year if row.course in degree.courses else instruction_year(row.term)
+        choices = ", ".join(map(str, hours))
+        return (
+            f"{label} differs from the {year} catalog. Published hours are {choices}. "
+            "Confirm the posted hours with KSU before applying this credit."
+        )
+    if row.credit_confirmed and row.evidence:
+        return None
+    return (
+        f"{label} has no matching credit entry for {instruction_year(row.term)}. "
+        "Confirm the course and hours with KSU and record evidence before applying it directly."
+    )

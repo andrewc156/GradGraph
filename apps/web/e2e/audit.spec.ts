@@ -345,3 +345,112 @@ test("an exception shows its published and effective minima only in its own cata
     page.getByText(/covers 2025-2026. Would KSU/).first(),
   ).toBeVisible();
 });
+
+test("search a course beyond the degree lists and correct a mismatched hour claim", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New plan" }).click();
+  await page.getByRole("button", { name: "Add course" }).click();
+  const search = page.getByLabel("Course code or title");
+  await search.fill("history of georgia");
+  await page
+    .getByRole("button", { name: /HIST 3304 History of Georgia/ })
+    .click();
+  const editor = page.locator(".record-compose");
+  await expect(
+    editor.getByRole("link", { name: /History of Georgia/ }),
+  ).toHaveAttribute("href", /#page=1086$/);
+  await editor.getByLabel("Term", { exact: true }).fill("Fall 2026");
+  await expect(editor.getByLabel("Credits", { exact: true })).toHaveValue("3");
+  await editor.getByLabel("Credits", { exact: true }).fill("5");
+  await editor
+    .getByRole("combobox", { name: "Grade", exact: true })
+    .selectOption("A");
+  await expect(editor).toContainText("Published hours");
+  await page.getByRole("button", { name: "Save course", exact: true }).click();
+  await page.locator(".record-list summary").first().click();
+  await expect(page.locator(".record-detail")).toContainText(
+    "Published hours are 3",
+  );
+  await expect(page.getByText("0 / 120 applied")).toBeVisible();
+  await page.getByRole("button", { name: "Edit", exact: true }).click();
+  await editor.getByLabel("Credits", { exact: true }).fill("3");
+  await page.getByRole("button", { name: "Save changes" }).click();
+  await expect(page.getByText("3 / 120 applied")).toBeVisible();
+});
+
+test("unmatched work needs a documented amount, which clears on a term change", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New plan" }).click();
+  await page.getByRole("button", { name: "Add course" }).click();
+  const editor = page.locator(".record-compose");
+  await editor.getByLabel("Course code or title").fill("XTRA 2000");
+  await editor.getByLabel(/Keep XTRA 2000/).check();
+  await editor.getByLabel("Term", { exact: true }).fill("Fall 2026");
+  await editor.getByLabel("Credits", { exact: true }).fill("3");
+  await editor
+    .getByRole("combobox", { name: "Grade", exact: true })
+    .selectOption("A");
+  await page.getByRole("button", { name: "Save course", exact: true }).click();
+  await page.locator(".record-list summary").first().click();
+  await expect(page.locator(".record-detail")).toContainText(
+    "no matching credit entry",
+  );
+  await page.getByRole("button", { name: "Edit", exact: true }).click();
+  await editor.locator("summary").click();
+  const credit = editor.getByLabel(/KSU confirmed the course code/);
+  await credit.check();
+  await editor
+    .getByLabel("Evidence", { exact: true })
+    .fill("Synthetic verification");
+  await page.getByRole("button", { name: "Save changes" }).click();
+  await expect(page.getByText("3 / 120 applied")).toBeVisible();
+  const details = page.locator(".record-list details").first();
+  if (!(await details.evaluate((el) => el.hasAttribute("open"))))
+    await details.locator("summary").click();
+  await details.getByRole("button", { name: "Edit", exact: true }).click();
+  await expect(credit).toBeChecked();
+  await editor.getByLabel("Term", { exact: true }).fill("Spring 2026");
+  await expect(credit).not.toBeChecked();
+  await page.getByRole("button", { name: "Save changes" }).click();
+  await expect(page.getByText("0 / 120 applied")).toBeVisible();
+});
+
+test("an archived free elective links to its own term's hours on both the record and audit", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New plan" }).click();
+  await page.getByRole("button", { name: "Paste or import CSV" }).click();
+  await page
+    .locator("textarea")
+    .fill(
+      "course,term,credits,grade,origin,status,topic\nBUSA1000,Fall 2024,3,A,KSU,completed,",
+    );
+  await page.getByRole("button", { name: "Review courses" }).click();
+  await expect(page.locator(".record-compose")).toContainText(
+    "another academic year",
+  );
+  await page.getByRole("button", { name: "Apply import" }).click();
+  await expect(page.getByText("3 / 120 applied")).toBeVisible();
+  await page.locator(".record-list summary").first().click();
+  const citation = page.getByRole("link", {
+    name: /Introduction to Business · KSU course entry/,
+  });
+  await expect(citation).toHaveAttribute("href", /#page=833$/);
+  await expect(page.locator(".record-detail")).toContainText(
+    "2024-2025 · Published hours 3",
+  );
+  await page.getByRole("button", { name: "Audit", exact: true }).click();
+  await page
+    .locator("details.requirement")
+    .filter({ hasText: "BUSA 1000" })
+    .locator("summary")
+    .first()
+    .click();
+  await expect(citation).toHaveAttribute("href", /#page=833$/);
+  await expect(page.getByLabel("Catalog on record")).toHaveValue("2026-2027");
+});

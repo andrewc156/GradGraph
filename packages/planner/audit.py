@@ -8,6 +8,8 @@ from .allocation import AllocationModel
 from .audit_check import check_audit
 from .audit_types import AuditRequest, AuditView, Progress, Unused
 from .catalog import Edition, Source, catalog, policy_sources
+from .credits import reserved_inputs, unsupported_hours
+from .directory import CreditCitation, credit_citation
 from .gpa import PENDING, posted_gpa
 from .graduation import Check, graduation_checks
 from .records import POINTS, Model, term_number
@@ -22,6 +24,7 @@ class AuditResult(Model):
     checks: list[Check]
     notes: list[str]
     sources: list[Source]
+    credit_sources: dict[str, CreditCitation]
 
 
 def conditional_record(req: AuditRequest) -> AuditRequest:
@@ -69,12 +72,6 @@ def recognized(req: AuditRequest, edition: Edition):
             issues.append(
                 f"Has KSU accepted {a.course} for {a.credits} hours? Confirm the articulation."
             )
-        elif a.id in ids and a.course in edition.courses:
-            spec = edition.courses[a.course]
-            if a.credits not in [spec.credits, *spec.variable]:
-                issues.append(
-                    f"{a.course} has {a.credits} hours. Confirm this value against the catalog."
-                )
     issues.extend(science_review(rows, edition))
     earned_codes = {a.course for a in rows}
     issues.extend(note for code, note in edition.cautions.items() if code in earned_codes)
@@ -196,20 +193,21 @@ def ledger_view(req, progress, state, rows, gpa, review) -> AuditView:
         for allocation_row in item.evidence:
             applied[allocation_row.attempt_id] += allocation_row.hours
     degree = catalog(req.year)
-    reserved = {
-        source
-        for item in progress
-        for allocation in item.evidence
-        if allocation.substitution
-        for source in allocation.input_ids
-    }
+    reserved = reserved_inputs(progress)
+    questions = unsupported_hours(rows, degree, progress)
+    review.extend(dict.fromkeys(questions.values()))
+    for item in progress:
+        if item.state in ("unmet", "review"):
+            for row in rows:
+                if row.id in questions and item.rule.accepts(row.course):
+                    item.state = "review"
+                    item.issues.append(questions[row.id])
 
     def unused_reason(row):
         if row.id in reserved:
             return "Excess from a documented substitution. Its inputs cannot be reused"
-        spec = degree.courses.get(row.course)
-        if spec and row.credits not in [spec.credits, *spec.variable]:
-            return "Confirm the posted hours against the course entry before applying this credit"
+        if row.id in questions:
+            return questions[row.id]
         if applied[row.id]:
             return "Excess hours above the selected requirement"
         return "No remaining eligible requirement or another course filled this slot"
@@ -293,5 +291,8 @@ def audit(req: AuditRequest) -> AuditResult:
             else None,
         ),
         notes=notes,
+        credit_sources={
+            row.id: source for row in req.attempts if (source := credit_citation(row, degree))
+        },
         sources=list({s.source_id: s for s in (*degree.sources, *policy_sources())}.values()),
     )

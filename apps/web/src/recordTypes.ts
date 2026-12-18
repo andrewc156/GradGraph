@@ -1,6 +1,7 @@
 import { z } from "zod";
 import repeatRules from "../../../data/sources/repeatability.json";
 import { academicYear } from "./timeline";
+import type { Schema } from "./profile";
 
 const repeats: Record<
   string,
@@ -16,8 +17,38 @@ export type Courses = Record<
     detail_url?: string | null;
     listed_title?: string | null;
     variable?: number[];
+    hours_year?: string;
   }
 >;
+
+export function recordCourses(
+  named: Courses,
+  directory?: Schema["CreditDirectory"] | null,
+): Courses {
+  if (!directory) return named;
+  const courses: Courses = { ...named };
+  const source = directory.manifest.source;
+  for (const [code, entry] of Object.entries(directory.entries)) {
+    if (code in named) continue;
+    const amounts = entry.hours.filter((h) => h > 0);
+    if (!amounts.length) continue;
+    courses[code] = {
+      code,
+      title: entry.title,
+      credits: amounts[0],
+      variable: amounts.length > 1 ? amounts : [],
+      detail_url: source.url.split("#")[0] + "#page=" + entry.page,
+      hours_year: source.edition,
+    };
+  }
+  return courses;
+}
+
+export function printedHours(course: Courses[string]) {
+  return [...new Set([course.credits, ...(course.variable ?? [])])].sort(
+    (a, b) => a - b,
+  );
+}
 
 export const grades = z.enum([
   "A",
@@ -90,6 +121,7 @@ export const attemptSchema = z
     accepted: z.boolean().nullable().default(null),
     original_course: z.string().trim().max(70).default(""),
     evidence: z.string().trim().max(240).default(""),
+    credit_confirmed: z.boolean().default(false),
     repeatable: z.boolean().default(false),
     renewal: z.boolean().default(false),
     approved: z.union([documentedMinimum, z.boolean()]).default(false),
@@ -102,6 +134,11 @@ export const attemptSchema = z
       issue("grade", "Choose a grade for a completed course.");
     if (row.origin === "KSU" && row.accepted === false)
       issue("accepted", "Use the posted KSU grade.");
+    if (row.credit_confirmed && !row.evidence)
+      issue(
+        "evidence",
+        "Document KSU’s confirmation of the course code and credit amount.",
+      );
     if ((row.repeatable || row.renewal || row.approved) && !row.evidence)
       issue("evidence", "Document the approval, renewal or repeat policy.");
     if (row.approved && !nonletterPass.has(row.grade ?? ""))

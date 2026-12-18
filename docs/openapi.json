@@ -66,6 +66,53 @@
         }
       }
     },
+    "/course-credits/{year}": {
+      "get": {
+        "summary": "Course Credits",
+        "operationId": "course_credits_course_credits__year__get",
+        "parameters": [
+          {
+            "name": "year",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Year"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/CreditDirectory"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Course Credits Course Credits  Year  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/restore": {
       "post": {
         "summary": "Reload File",
@@ -764,6 +811,12 @@
             "title": "Evidence",
             "default": ""
           },
+          "credit_confirmed": {
+            "type": "boolean",
+            "title": "Credit Confirmed",
+            "description": "Evidence confirms the posted code and credit amount when no matching catalog entry is available.",
+            "default": false
+          },
           "repeatable": {
             "type": "boolean",
             "title": "Repeatable",
@@ -918,6 +971,13 @@
             },
             "type": "array",
             "title": "Sources"
+          },
+          "credit_sources": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/CreditCitation"
+            },
+            "type": "object",
+            "title": "Credit Sources"
           }
         },
         "additionalProperties": false,
@@ -929,7 +989,8 @@
           "posted",
           "checks",
           "notes",
-          "sources"
+          "sources",
+          "credit_sources"
         ],
         "title": "AuditResult"
       },
@@ -1802,6 +1863,137 @@
           "subject"
         ],
         "title": "Coverage"
+      },
+      "CreditCitation": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "hours": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Hours"
+          },
+          "edition": {
+            "type": "string",
+            "title": "Edition"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://(?:[\\w-]+\\.)?kennesaw\\.edu/",
+            "title": "Url"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "hours",
+          "edition",
+          "url"
+        ],
+        "title": "CreditCitation"
+      },
+      "CreditDirectory": {
+        "properties": {
+          "manifest": {
+            "$ref": "#/components/schemas/CreditManifest"
+          },
+          "entries": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/CreditEntry"
+            },
+            "type": "object",
+            "title": "Entries"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "manifest",
+          "entries"
+        ],
+        "title": "CreditDirectory"
+      },
+      "CreditEntry": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 146,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "hours": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "maxItems": 19,
+            "minItems": 1,
+            "title": "Hours"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Page"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "hours",
+          "page"
+        ],
+        "title": "CreditEntry"
+      },
+      "CreditManifest": {
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/Source"
+          },
+          "first": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "First"
+          },
+          "last": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Last"
+          },
+          "content_hash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Content Hash"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Count"
+          },
+          "unresolved": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unresolved"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "first",
+          "last",
+          "content_hash",
+          "count",
+          "unresolved"
+        ],
+        "title": "CreditManifest"
       },
       "Difference": {
         "properties": {

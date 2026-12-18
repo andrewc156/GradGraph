@@ -6,6 +6,7 @@ import {
   CircleDashed,
   CircleHelp,
 } from "lucide-react";
+import { CreditLink, type CreditSources } from "./CreditLink";
 import { pendingGrade } from "./gpaModel";
 import type { Schema } from "./profile";
 
@@ -63,8 +64,10 @@ export function Requirement({
   item,
   sources,
   attempts,
+  credits,
 }: {
   attempts: Attempts;
+  credits?: CreditSources;
   item: Schema["Progress"];
   sources: Schema["Source"][];
 }) {
@@ -170,6 +173,12 @@ export function Requirement({
               </>
             )}
             {a.authorization && " · " + a.authorization}
+            {credits?.has(a.attempt_id) && (
+              <>
+                <br />
+                <CreditLink entry={credits.get(a.attempt_id)} />
+              </>
+            )}
           </p>
         ))}
         {item.issues.map((issue, i) => (
@@ -196,6 +205,7 @@ export function Audit({
   rows: Schema["Attempt"][];
 }) {
   const attempts: Attempts = new Map(rows.map((a) => [a.id, a]));
+  const credits = new Map(Object.entries(result.credit_sources));
   const [project, setProject] = useState(false);
   const view =
     project && result.conditional ? result.conditional : result.posted;
@@ -270,6 +280,12 @@ export function Audit({
               <p key={x.attempt_id}>
                 {creditLabel(attempts.get(x.attempt_id))} · {x.hours} cr ·{" "}
                 {x.reason}
+                {credits.has(x.attempt_id) && (
+                  <>
+                    <br />
+                    <CreditLink entry={credits.get(x.attempt_id)} />
+                  </>
+                )}
               </p>
             ))}
           </details>
@@ -292,6 +308,7 @@ export function Audit({
                 key={r.rule.id}
                 item={r}
                 sources={result.sources}
+                credits={credits}
                 attempts={attempts}
               />
             ))}

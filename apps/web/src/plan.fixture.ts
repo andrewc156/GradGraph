@@ -46,6 +46,7 @@ export const placement: Placement = {
     topic: "private topic",
     original_course: "",
     approved: false,
+    credit_confirmed: false,
     repeatable: false,
     renewal: false,
   },

@@ -31,7 +31,15 @@ def internship_record():
 
 def extra(**kwargs):
     return Attempt.model_validate(
-        {"id": "extra", "course": "TEST 3000", "term": "Spring 2030", "credits": 3, "grade": "C"}
+        {
+            "id": "extra",
+            "course": "TEST 3000",
+            "term": "Spring 2030",
+            "credits": 3,
+            "grade": "C",
+            "credit_confirmed": True,
+            "evidence": "Synthetic transcript confirms the stated credits",
+        }
         | kwargs
     )
 

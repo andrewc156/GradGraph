@@ -7,6 +7,7 @@ from pydantic import ValidationError
 
 from .audit_check import check_audit
 from .catalog import catalog
+from .credits import unsupported_hours
 from .domain import registration
 from .enrollment import enrollment_check, permitted, section_approval
 from .gpa import PENDING
@@ -141,6 +142,8 @@ def extra_reasons(req, projected, assignments, progress, loads):
             continue
         remaining = [a for a in projected.attempts if a.id != row.id]
         earned = earned_rows(remaining, req.record.approvals)
+        pending = unsupported_hours(earned, degree, progress)
+        earned = [r for r in earned if r.id not in pending]
         if sum(a.credits for a in earned if a.instruction) < 30:
             reasons[row.id] = "KSU residence minimum of 30 hours"
         elif sum(a.credits for a in earned if a.level >= 3000) < 39:

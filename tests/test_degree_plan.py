@@ -162,7 +162,15 @@ def test_withdrawal_counts_before_third_enrollment_and_permission_has_an_end():
 def test_dated_approval_applies_at_finish_and_never_invents_credit():
     req = near("CS 4850", terms=3, excluded=["CS 4850"])
     req.record.attempts.append(
-        Attempt(id="external", course="CS 3999", term="Fall 2029", credits=3, grade="B")
+        Attempt(
+            id="external",
+            course="CS 3999",
+            term="Fall 2029",
+            credits=3,
+            grade="B",
+            credit_confirmed=True,
+            evidence="Synthetic transcript confirmation",
+        )
     )
     ex = Approval(
         kind="degree",

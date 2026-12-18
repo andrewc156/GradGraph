@@ -171,6 +171,7 @@ def test_a_missing_historical_grading_scale_downgrades_only_the_affected_rules()
     for rule in edition.requirements("general"):
         assert bool(rule.grade_source_id) is (rule.grade != "D")
 
+
 def test_the_original_cs_artificial_intelligence_course_has_its_own_last_published_entry():
     year = "2025-2026"
     directory = facts(year).course_details

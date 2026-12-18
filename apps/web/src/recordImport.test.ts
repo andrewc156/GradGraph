@@ -212,3 +212,60 @@ test("checks file type, size and UTF-8 before parsing CSV", async () => {
   ])
     await expect(readCSV(file)).rejects.toThrow();
 });
+
+const outsideDegree = {
+  "CYBR 3397": {
+    code: "CYBR 3397",
+    title: "Experiential Learning in Cybersecurity",
+    credits: 3,
+    variable: [3, 6, 9],
+    hours_year: "2026-2027",
+  },
+  "BUSA 1000": {
+    code: "BUSA 1000",
+    title: "Introduction to Business",
+    credits: 2,
+    hours_year: "2026-2027",
+  },
+};
+
+test("paste requests the actual amount for variable hours and other instruction years", () => {
+  const amounts = (term: string) =>
+    importRows("CYBR3397\nBUSA1000", outsideDegree, "codes", term).map(
+      (r) => r.credits,
+    );
+  expect(amounts("Fall 2026")).toEqual(["", "2"]);
+  expect(amounts("Summer 2027")).toEqual(["", "2"]);
+  expect(amounts("spring2027")).toEqual(["", "2"]);
+  expect(amounts("Fall 2024")).toEqual(["", ""]);
+  expect(amounts("")).toEqual(["", ""]);
+  const [old] = importRows(
+    template + "BUSA 1000,Fall 2024,3,A,KSU,completed,",
+    outsideDegree,
+    "csv",
+  );
+  expect(review(old, outsideDegree).attempt?.credits).toBe(3);
+});
+
+test("a manual credit confirmation needs evidence and stays separate from acceptance", () => {
+  const row = {
+    ...draft(),
+    course: "XTRA 1000",
+    term: "Fall 2025",
+    grade: "T",
+    origin: "transfer",
+    credits: "3",
+    unmatched: true,
+    credit_confirmed: true,
+  };
+  expect(review(row, courses).errors.evidence).toContain("credit");
+  const checked = review(
+    { ...row, evidence: "Synthetic transcript" },
+    courses,
+  ).attempt;
+  expect(checked).toMatchObject({
+    credit_confirmed: true,
+    accepted: null,
+    approved: false,
+  });
+});

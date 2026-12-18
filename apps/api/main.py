@@ -10,8 +10,9 @@ from fastapi.staticfiles import StaticFiles
 from packages.planner.alternatives import ComparedPlans, ScenarioComparison, compare_plans
 from packages.planner.archive import PlanFile, Restored, restore
 from packages.planner.audit import AuditRequest, AuditResult, audit
-from packages.planner.catalog import Edition, catalog
+from packages.planner.catalog import YEARS, Edition, catalog
 from packages.planner.comparison import CatalogComparison, ComparisonResult, compare_catalogs
+from packages.planner.directory import CreditDirectory, course_directory
 from packages.planner.enrollment import Rulebook, rulebook
 from packages.planner.explain import ExplainRequest, Explanation, explain
 from packages.planner.gpa import GpaRequest, GpaResult, compute_gpa
@@ -85,6 +86,13 @@ def edition(year: str) -> Edition:
         return catalog(year)
     except (ValueError, FileNotFoundError) as exc:
         raise HTTPException(404, "Catalog unavailable") from exc
+
+
+@api.get("/course-credits/{year}")
+def course_credits(year: str) -> CreditDirectory | None:
+    if year not in YEARS:
+        raise HTTPException(404, "Unknown catalog edition")
+    return course_directory(year)
 
 
 @api.post("/restore", max_body_size=PLAN_FILE_BYTES)

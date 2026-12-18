@@ -38,6 +38,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/course-credits/{year}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Course Credits */
+        get: operations["course_credits_course_credits__year__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/restore": {
         parameters: {
             query?: never;
@@ -302,6 +319,12 @@ export interface components {
              */
             evidence: string;
             /**
+             * Credit Confirmed
+             * @description Evidence confirms the posted code and credit amount when no matching catalog entry is available.
+             * @default false
+             */
+            credit_confirmed: boolean;
+            /**
              * Repeatable
              * @default false
              */
@@ -363,6 +386,10 @@ export interface components {
             notes: string[];
             /** Sources */
             sources: components["schemas"]["Source"][];
+            /** Credit Sources */
+            credit_sources: {
+                [key: string]: components["schemas"]["CreditCitation"];
+            };
         };
         /** AuditView */
         AuditView: {
@@ -629,6 +656,48 @@ export interface components {
              * @default false
              */
             complete: boolean;
+        };
+        /** CreditCitation */
+        CreditCitation: {
+            /** Title */
+            title: string;
+            /** Hours */
+            hours: number[];
+            /** Edition */
+            edition: string;
+            /** Url */
+            url: string;
+        };
+        /** CreditDirectory */
+        CreditDirectory: {
+            manifest: components["schemas"]["CreditManifest"];
+            /** Entries */
+            entries: {
+                [key: string]: components["schemas"]["CreditEntry"];
+            };
+        };
+        /** CreditEntry */
+        CreditEntry: {
+            /** Title */
+            title: string;
+            /** Hours */
+            hours: number[];
+            /** Page */
+            page: number;
+        };
+        /** CreditManifest */
+        CreditManifest: {
+            source: components["schemas"]["Source"];
+            /** First */
+            first: number;
+            /** Last */
+            last: number;
+            /** Content Hash */
+            content_hash: string;
+            /** Count */
+            count: number;
+            /** Unresolved */
+            unresolved: string[];
         };
         /** Difference */
         Difference: {
@@ -1870,6 +1939,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Edition"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    course_credits_course_credits__year__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                year: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreditDirectory"] | null;
                 };
             };
             /** @description Validation Error */

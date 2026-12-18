@@ -3,7 +3,9 @@
 from collections import defaultdict
 from typing import Literal, get_args
 
-from .audit_types import Progress
+from .audit_types import AuditRequest, Progress
+from .catalog import catalog
+from .credits import unsupported_hours
 from .gpa import GRADING, PENDING, GpaTotals, duplicate_questions, posted_gpa
 from .records import (
     NON_INSTRUCTION,
@@ -38,7 +40,15 @@ def _check(id: str, title: str, state: State, detail: str, source: str = GRADUAT
     return Check(id=id, title=title, state=state, detail=detail, source=source)
 
 
-def _hours(id: str, title: str, actual: int, required: int) -> Check:
+def _hours(id: str, title: str, actual: int, required: int, pending: int = 0) -> Check:
+    if actual >= required > actual - pending:
+        return _check(
+            id,
+            title,
+            "review",
+            f"{actual} reported hours. Only {actual - pending} of {required} required hours have "
+            "confirmed credit values. Review the unallocated courses.",
+        )
     return _check(
         id,
         title,
@@ -164,20 +174,34 @@ def graduation_checks(
         for line in major
         if line.attempt_id in upper
     )
+    pending = (
+        unsupported_hours(completed, catalog(record.year), progress)
+        if isinstance(record, AuditRequest) and progress is not None
+        else {}
+    )
+    uncertain = [line for line in earned if line.attempt_id in pending]
     checks = [
         _hours(
             "earned_hours",
             "Unique earned hours before degree allocation",
             snapshot.earned_hours,
             120,
+            sum(line.earned_hours for line in uncertain),
         ),
         _hours(
             "upper_division",
             "Upper-division hours",
             sum(line.earned_hours for line in earned if line.attempt_id in upper),
             39,
+            sum(line.earned_hours for line in uncertain if line.attempt_id in upper),
         ),
-        _hours("residence", "KSU instruction", sum(line.instruction_hours for line in earned), 30),
+        _hours(
+            "residence",
+            "KSU instruction",
+            sum(line.instruction_hours for line in earned),
+            30,
+            sum(line.instruction_hours for line in uncertain),
+        ),
         _hours("major_residence", "Upper-division major hours at KSU", resident_major, 21),
     ]
 

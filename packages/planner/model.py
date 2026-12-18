@@ -6,6 +6,7 @@ from ortools.sat.python import cp_model
 
 from .allocation import AllocationModel
 from .catalog import credit_conflicts
+from .directory import credit_issue
 from .domain import Domain
 from .enrollment import permitted
 from .planning_data import attempts_so_far
@@ -209,17 +210,29 @@ class PlanningModel:
         self.allocation = allocation
         model.add(sum(allocation.major.values()) >= 21)
 
+        # The transcript keeps reported credit. An unverified claim cannot
+        # unlock a threshold unless a selected substitution documents it.
+        balance = dict(earning)
+        for row in eligible:
+            if credit_issue(row, data.degree):
+                uses = allocation.consumed[row.id]
+                balance[row.id] = self.enrollment.gate(uses, any_of=True) if uses else 0
+
         support = defaultdict(list)
         for minimum, include in [
             (39, lambda r: r.level >= 3000),
             (30, lambda r: r.instruction),
             (120, lambda r: True),
         ]:
-            total = sum(r.credits * earning.get(r.id, 1) for r in eligible if include(r))
+            total = sum(r.credits * balance.get(r.id, 1) for r in eligible if include(r))
             model.add(total >= minimum)
             for row in future:
                 previous = earlier.get(data.identity(row))
-                prior_hours = previous.credits if previous and include(previous) else 0
+                prior_hours = (
+                    previous.credits
+                    if previous and include(previous) and not credit_issue(previous, data.degree)
+                    else 0
+                )
                 gain = row.credits - prior_hours if include(row) else 0
                 if gain > 0:
                     needed = model.new_bool_var("graduation_hours")

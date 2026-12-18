@@ -10,7 +10,8 @@ from pathlib import Path
 import ortools
 
 from .audit_types import AuditRequest
-from .catalog import catalog, policy_sources
+from .catalog import YEARS, UnavailableCatalog, catalog, policy_sources
+from .directory import course_directory, instruction_year
 from .enrollment import rulebook
 from .gpa import NON_INSTRUCTION, posted_gpa
 from .graduation import graduation_checks
@@ -31,6 +32,20 @@ def planner_revision() -> str:
     return digest.hexdigest()[:16]
 
 
+def credit_versions(request: PlanRequest):
+    years = {instruction_year(a.term) for a in request.record.attempts}
+    years.update(instruction_year(term) for term in request.settings.calendar)
+    result = {}
+    for year in years.intersection(YEARS):
+        index = course_directory(year)
+        try:
+            version = catalog(year).version
+        except UnavailableCatalog:
+            version = None
+        result[year] = [version, index.manifest.model_dump(mode="json") if index else None]
+    return result
+
+
 def versions(request: PlanRequest) -> SolveVersion:
     def digest(obj):
         return hashlib.sha256(json.dumps(obj, sort_keys=True).encode()).hexdigest()[:16]
@@ -40,7 +55,13 @@ def versions(request: PlanRequest) -> SolveVersion:
         forecast=version(),
         registration=rulebook().version,
         sections=digest(request.snapshot.model_dump(mode="json")) if request.snapshot else None,
-        policies=digest([[s.model_dump(mode="json") for s in policy_sources()], REPEAT_POLICIES]),
+        policies=digest(
+            [
+                [s.model_dump(mode="json") for s in policy_sources()],
+                REPEAT_POLICIES,
+                credit_versions(request),
+            ]
+        ),
         solver=f"OR-Tools {ortools.__version__} · GradGraph {planner_revision()}",
         seed=request.settings.seed,
         time_limit=request.settings.time_limit,

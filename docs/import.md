@@ -91,6 +91,16 @@ Check the first and last undergraduate course description pages in that edition.
 
 A separate scan starting at the credit lines reproduced 26,666 of the first 26,667 published ranges and page locations across nine PDFs. The remaining title, ECE 3340, crosses a page boundary in 2017–18. A direct reading confirmed three hours starting on PDF page 551. Of 4,051 distinct codes, 81 have different allowed hours in different years. The indexes cover courses at levels 1000 through 4000 and do not infer enrollment rules. The two editions without an index keep their own BSCS entries.
 
+### What a course match establishes
+
+Record search combines the selected degree's named courses with positive-credit entries from that year's index. The public endpoint `GET /course-credits/{year}` returns the dated index or `null` for a missing supplement. It receives no transcript. The API returns the applicable entry for each supported attempt under `credit_sources` in the audit response.
+
+The selected degree sets the allowed values for its named courses. Open lists use the student's term of instruction, including summer in the preceding academic year. For example, BUSA 1000 is three hours in Fall 2024 and two in Fall 2026. Projections beyond published years use the active 2026–27 snapshot. The [credit tests](../tests/test_open_credit.py) cover changing values, course suffixes, discrete options, residency, mismatched or missing evidence and stale schedules.
+
+An unmatched code can remain in a transcript. GradGraph shows reported earned hours and GPA while withholding unconfirmed direct credit. If KSU has verified the code and amount for an unlisted attempt, enter a reference under **Topic, evidence and exceptions** and check the confirmation. In JSON, use `credit_confirmed: true` with `evidence`. A changed amount, code, term or origin clears that confirmation in the editor. Published credit limits, transfer acceptance, non-letter grade minimums and topic permissions still apply. A documented degree substitution can authorize its specific target without making the original code freely applicable.
+
+The 2016–17 and 2025–26 course details use individual pages. At the time of review, the [KSU repository's undergraduate collection](https://soar.kennesaw.edu/collections/80cbb741-d359-485f-835c-c4175c489f91) listed neither full-year PDF. The former 2016–17 repository handle did not resolve to a publication. No later index fills either gap.
+
 ## Replay the current enrollment conditions
 
 Use the full [2026–27 KSU repository publication](https://soar.kennesaw.edu/entities/publication/d2098b09-a804-4ffb-bbff-e2efb603dd0b) and the same metadata format described above. The archive adds a dated cover. For a fresh download use its actual timestamp and digest with `--candidate`. Omit that flag to verify the exact snapshot in `catalog26` in the [registration ledger](../data/sources/registration.json).

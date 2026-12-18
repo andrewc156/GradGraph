@@ -135,3 +135,22 @@ def test_a_stale_supplement_cannot_supply_credits(tmp_path, problem):
     info.write_text(json.dumps(meta))
     with pytest.raises(ValueError):
         load_directory(CURRENT, tmp_path)
+
+
+def test_public_credit_index_has_exact_pages_and_leaves_missing_years_empty():
+    from fastapi.testclient import TestClient
+
+    from apps.api.main import app
+
+    client = TestClient(app)
+    result = client.get("/course-credits/2026-2027").json()
+    assert result["manifest"]["source"]["edition"] == "2026-2027"
+    assert result["entries"]["HIST 3304"] == {
+        "title": "History of Georgia",
+        "hours": [3],
+        "page": 1086,
+    }
+    assert result["entries"]["CYBR 3397"]["hours"] == [3, 6, 9]
+    assert client.get("/course-credits/2016-2017").json() is None
+    assert client.get("/course-credits/2025-2026").json() is None
+    assert client.get("/course-credits/invalid").status_code == 404

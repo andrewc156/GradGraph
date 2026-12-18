@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 import {
   BookOpenCheck,
   Files,
@@ -12,6 +12,7 @@ import {
   GitBranch,
 } from "lucide-react";
 import { useApi } from "./client";
+import { recordCourses } from "./recordTypes";
 import { RecordEditor } from "./RecordEditor";
 import { Audit } from "./Audit";
 import {
@@ -178,6 +179,15 @@ export function Workspace({
   }
   const options = useApi<Schema["CatalogSummary"][]>("/catalogs");
   const degree = useApi<Schema["Edition"]>("/catalogs/" + profile.year);
+  const extra = useApi<Schema["CreditDirectory"] | null>(
+    "/course-credits/" + profile.year,
+  );
+  const directory = extra.state === "ready" ? extra.value : null;
+  const named = degree.state === "ready" ? degree.value.courses : undefined;
+  const courses = useMemo(
+    () => recordCourses(named ?? {}, directory),
+    [named, directory],
+  );
   const result = useApi<Schema["AuditResult"]>("/audit", profile);
   const grade = useApi<Schema["GpaResult"]>("/gpa", postedRequest(profile));
   const edition =
@@ -200,7 +210,7 @@ export function Workspace({
         row.reason,
         ...(evidence ?? []),
         unused
-          ? `${unused.hours} cr unused. ${unused.reason}.`
+          ? `${unused.hours} cr unused. ${unused.reason.replace(/\.$/, "")}.`
           : view && !evidence?.length
             ? "No applied credit."
             : "",
@@ -505,6 +515,9 @@ export function Workspace({
                 <div className="notice">
                   Use accepted KSU course codes. Enter grades only on this
                   device. A projected grade never counts as posted credit.
+                  {extra.state !== "loading" &&
+                    !directory &&
+                    " Search covers the named degree courses for this catalog. You can still enter other codes and document their hours."}
                 </div>
                 <RecordEditor
                   attempts={profile.attempts}
@@ -518,8 +531,13 @@ export function Workspace({
                       ),
                     })
                   }
-                  courses={degree.value.courses}
+                  courses={courses}
                   notes={notes}
+                  sources={
+                    result.state === "ready"
+                      ? new Map(Object.entries(result.value.credit_sources))
+                      : undefined
+                  }
                 />
                 <Approvals
                   attempts={profile.attempts}

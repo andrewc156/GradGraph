@@ -69,8 +69,8 @@ def test_approval_component_order_cannot_change_which_courses_must_be_present():
 
 def test_independent_replay_rejects_two_partial_replacements_for_one_target():
     request = AuditRequest(
-        attempts=[course("EXAM 3305"), course("TEST 3305")],
-        approvals=[substitute(["EXAM 3305"]), substitute(["TEST 3305"])],
+        attempts=[course("HIST 3304"), course("HIST 3305")],
+        approvals=[substitute(["HIST 3304"]), substitute(["HIST 3305"])],
     )
     view = allocate(request)
     major = slot(view)
@@ -93,7 +93,7 @@ def test_independent_replay_rejects_two_partial_replacements_for_one_target():
 
 
 def test_replay_rejects_a_free_elective_made_of_unnecessary_fractions():
-    request = AuditRequest(attempts=[course(f"XXXX {n}") for n in (1300, 1400, 1500)])
+    request = AuditRequest(attempts=[course(f"HIST {n}") for n in (3304, 3305, 3310)])
     view = allocate(request)
     assert view.validated and view.applied == 5
     free = slot(view, "free")
@@ -142,7 +142,7 @@ def test_replay_binds_an_approval_to_every_actual_attempt(reverse):
 def test_search_accounts_for_every_hour_and_falls_back_when_exact_fit_is_impossible(case):
     record = passing_record("2026-2027")
     if case in ("waiver", "deficit"):
-        next(a for a in record.attempts if a.course == "CS 4850").course = "TEST 4102"
+        next(a for a in record.attempts if a.course == "CS 4850").course = "HIST 3304"
     if case == "waiver":
         record.approvals = [
             Approval(kind="waiver", rule="major.CS4850", status="documented", evidence="Synthetic")

@@ -109,6 +109,10 @@ class Attempt(Model):
     accepted: bool | None = None
     original_course: str = Field(default="", max_length=70)
     evidence: str = Field(default="", max_length=240)
+    credit_confirmed: StrictBool = Field(
+        default=False,
+        description="Evidence confirms the posted code and credit amount when no matching catalog entry is available.",
+    )
     repeatable: bool = False
     renewal: bool = False
     approved: StrictBool | Literal["C", "B", "A"] = Field(
@@ -122,6 +126,8 @@ class Attempt(Model):
             raise ValueError("Completed attempts need a grade")
         if self.origin == "KSU" and self.accepted is False:
             raise ValueError("Use the posted KSU grade for a KSU attempt")
+        if self.credit_confirmed and not self.evidence:
+            raise ValueError("Document KSU's confirmation of the course and credit amount")
         if (self.repeatable or self.approved or self.renewal) and not self.evidence:
             raise ValueError("Document the approval, renewal or repeat policy")
         if self.approved and self.grade not in PASSING_NONLETTERS:

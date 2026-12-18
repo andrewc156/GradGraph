@@ -77,9 +77,11 @@ def passing_record(year: str, branch: str = "general") -> AuditRequest:
         term = ("Fall", "Spring", "Summer")[i % 3] + " " + str(start + (i + 2) // 3)
         for code in block:
             credits = 4 if code in fours else 2 if code in twos else 1 if code.endswith("L") else 3
-            rows.append(
-                Attempt(
-                    id=code.replace(" ", ""), course=code, credits=credits, term=term, grade="B"
-                )
+            row = Attempt(
+                id=code.replace(" ", ""), course=code, credits=credits, term=term, grade="B"
             )
+            if code == "ARCH 1000" and term == "Summer 2026":
+                row.credit_confirmed = True
+                row.evidence = "Synthetic confirmation of two posted ARCH 1000 hours"
+            rows.append(row)
     return AuditRequest(year=year, branch=branch, as_of=f"Spring {start + 4}", attempts=rows)

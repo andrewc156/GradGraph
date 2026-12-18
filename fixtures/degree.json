@@ -239,6 +239,8 @@
       {
         "id": "j4",
         "course": "CM 1000",
+        "credit_confirmed": true,
+        "evidence": "Synthetic record confirms the two posted hours",
         "term": "Spring 2026",
         "grade": "A",
         "credits": 2

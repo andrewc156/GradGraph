@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { CreditLink, type CreditSources } from "./CreditLink";
 import {
   BookOpen,
   Download,
@@ -14,6 +15,7 @@ import {
   nonletterPass,
   grades,
   normalizeCode,
+  printedHours,
   origins,
   statuses,
   type Attempt,
@@ -22,7 +24,9 @@ import {
 import {
   draft,
   importRows,
+  inCatalogYear,
   matches,
+  suggestedCredit,
   maxAttempts,
   readCSV,
   review,
@@ -38,6 +42,7 @@ type Props = {
   onChange: (next: Attempt[]) => void;
   courses: Courses;
   notes?: Record<string, string>;
+  sources?: CreditSources;
 };
 
 type Editor =
@@ -152,8 +157,9 @@ function CatalogEntry({ course }: { course: Courses[string] }) {
       ) : (
         <>{course.title} · Confirm credits with KSU</>
       )}
-      {course.variable?.length
-        ? " · Allowed hours " + course.variable.join(", ")
+      {course.hours_year && <> · {course.hours_year} title and hours only</>}
+      {course.variable?.length || course.hours_year
+        ? " · Allowed hours " + printedHours(course).join(", ")
         : ""}
       {course.listed_title && (
         <span> · Listed elsewhere as {course.listed_title}</span>
@@ -180,7 +186,7 @@ function Fields({ row, courses, errors, update }: FieldsProps) {
       course,
       unmatched: false,
       approved: false,
-      credits: match ? String(match.credits) : row.credits,
+      credits: match ? suggestedCredit(match, row.term) : row.credits,
     });
   }
   function select(field: "origin" | "grade" | "status", values: string[]) {
@@ -239,7 +245,13 @@ function Fields({ row, courses, errors, update }: FieldsProps) {
             placeholder="Fall 2026"
             value={row.term}
             aria-invalid={!!errors.term}
-            onChange={(e) => update({ term: e.target.value })}
+            onChange={(e) => {
+              const term = e.target.value;
+              update({
+                term,
+                credits: row.credits || suggestedCredit(courses[code], term),
+              });
+            }}
           />
         </label>
         <label className="stack">
@@ -256,11 +268,33 @@ function Fields({ row, courses, errors, update }: FieldsProps) {
         {select("status", statuses.options)}
       </div>
       {courses[code] && <CatalogEntry course={courses[code]} />}
+      {courses[code] && row.term && !inCatalogYear(courses[code], row.term) ? (
+        <small>
+          Enter the posted hours for this term. The course listing above is from
+          another academic year.
+        </small>
+      ) : (
+        courses[code] &&
+        row.credits &&
+        !printedHours(courses[code]).includes(Number(row.credits)) && (
+          <small className="record-error">
+            Published hours are {printedHours(courses[code]).join(", ")}. You
+            can keep the transcript value for review.
+          </small>
+        )
+      )}
       {!!suggestions.length && (
         <div className="record-matches">
-          {suggestions.map((course) => (
+          {suggestions.length > 10 && (
+            <small>
+              Showing 10 of {suggestions.length} matches. Type more to narrow
+              the list.
+            </small>
+          )}
+          {suggestions.slice(0, 10).map((course) => (
             <button key={course.code} onClick={() => choose(course.code)}>
-              <b>{course.code}</b> {course.title} · {course.credits} cr
+              <b>{course.code}</b> {course.title} ·{" "}
+              {printedHours(course).join(", ")} cr
             </button>
           ))}
         </div>
@@ -309,6 +343,7 @@ function Fields({ row, courses, errors, update }: FieldsProps) {
           !!(
             row.topic ||
             row.evidence ||
+            row.credit_confirmed ||
             row.repeatable ||
             row.renewal ||
             row.approved ||
@@ -347,6 +382,17 @@ function Fields({ row, courses, errors, update }: FieldsProps) {
             />
             Separate credit for documented, distinct topics
           </label>
+          {(outside || courses[code]?.hours_year || row.credit_confirmed) && (
+            <label>
+              <input
+                type="checkbox"
+                checked={row.credit_confirmed}
+                onChange={(e) => update({ credit_confirmed: e.target.checked })}
+              />
+              KSU confirmed the course code and hours for this term. This can
+              fill a gap in the index. Published limits still apply.
+            </label>
+          )}
           <label>
             <input
               type="checkbox"
@@ -401,18 +447,25 @@ function Attempts({
   onChange,
   courses,
   notes,
+  sources,
   edit,
 }: Props & { edit: (row: Attempt) => void }) {
   return (
     <div className="record-list">
       {attempts.map((row) => {
-        const course = courses[row.course];
+        const citation = sources?.get(row.id);
+        const candidate = courses[row.course];
+        const course =
+          candidate && inCatalogYear(candidate, row.term)
+            ? candidate
+            : undefined;
         const external = row.origin !== "KSU";
         return (
           <details key={row.id}>
             <summary>
               <span className="record-name">
-                <b>{row.course}</b> {course?.title ?? "Unmatched course"}
+                <b>{row.course}</b>{" "}
+                {citation?.title ?? course?.title ?? "Unmatched course"}
               </span>
               <span>{row.term}</span>
               <span>{row.credits} cr</span>
@@ -422,7 +475,9 @@ function Attempts({
             </summary>
             <div className="record-detail">
               <div className="stack">
-                {course ? (
+                {citation ? (
+                  <CreditLink entry={citation} />
+                ) : course ? (
                   <CatalogEntry course={course} />
                 ) : (
                   <strong>Check this course against the catalog.</strong>
@@ -439,6 +494,9 @@ function Attempts({
                 )}
                 {row.topic && <div>Topic · {row.topic}</div>}
                 {row.evidence && <div>Evidence · {row.evidence}</div>}
+                {row.credit_confirmed && (
+                  <div>Reported confirmation of course and hours</div>
+                )}
                 {row.repeatable && <div>Repeatable credit</div>}
                 {row.renewal && <div>Academic renewal</div>}
                 {row.approved && (
@@ -483,7 +541,13 @@ function Attempts({
   );
 }
 
-export function RecordEditor({ attempts, onChange, courses, notes }: Props) {
+export function RecordEditor({
+  attempts,
+  onChange,
+  courses,
+  notes,
+  sources,
+}: Props) {
   const [editor, setEditor] = useState<Editor | null>(null);
   const [undo, setUndo] = useState<{ before: Attempt[]; after: Attempt[] }>();
   const [active, setActive] = useState(0);
@@ -569,6 +633,7 @@ export function RecordEditor({ attempts, onChange, courses, notes }: Props) {
           attempts={attempts}
           courses={courses}
           notes={notes}
+          sources={sources}
           onChange={commit}
           edit={(row) => setEditor({ kind: "edit", rows: [draft(row)] })}
         />
@@ -640,7 +705,19 @@ export function RecordEditor({ attempts, onChange, courses, notes }: Props) {
               setEditor({
                 ...editor,
                 rows: rows.map((row, i) =>
-                  i === active ? { ...row, ...change } : row,
+                  i === active
+                    ? {
+                        ...row,
+                        ...change,
+                        ...("course" in change ||
+                        "credits" in change ||
+                        "term" in change ||
+                        "origin" in change ||
+                        "original_course" in change
+                          ? { credit_confirmed: false }
+                          : {}),
+                      }
+                    : row,
                 ),
               })
             }

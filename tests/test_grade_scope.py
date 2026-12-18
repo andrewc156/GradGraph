@@ -113,6 +113,8 @@ def test_waiver_and_substitution_respect_the_approved_catalog(kind):
     row = next(a for a in record.attempts if a.course == COURSE)
     row.grade = "B"
     row.course = "CSE 1999"
+    row.credit_confirmed = True
+    row.evidence = "Synthetic transcript confirms the three hours independent of the waiver"
     details = {"courses": [row.course], "substitutes_for": [COURSE]} if kind == "degree" else {}
     record.approvals = [
         Approval(

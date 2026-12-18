@@ -1,7 +1,9 @@
 import Papa from "papaparse";
+import { academicYear } from "./timeline";
 import {
   attemptSchema,
   normalizeCode,
+  printedHours,
   type Attempt,
   type Courses,
 } from "./recordTypes";
@@ -39,6 +41,7 @@ export function draft(row?: Attempt): Draft {
     accepted: null,
     original_course: "",
     evidence: "",
+    credit_confirmed: false,
     repeatable: false,
     renewal: false,
     approved: false,
@@ -49,14 +52,38 @@ export function draft(row?: Attempt): Draft {
   };
 }
 
+export function inCatalogYear(course: Courses[string], term: string) {
+  if (!course.hours_year) return true;
+  const parsed = attemptSchema.shape.term.safeParse(term);
+  return parsed.success && academicYear(parsed.data) === course.hours_year;
+}
+
+export function suggestedCredit(
+  course: Courses[string] | undefined,
+  term: string,
+) {
+  return course &&
+    inCatalogYear(course, term) &&
+    printedHours(course).length === 1
+    ? String(course.credits)
+    : "";
+}
+
 export function matches(value: string, courses: Courses) {
   const query = value.trim().toLowerCase().replace(/\s+/g, "");
   if (!query || courses[normalizeCode(value)]) return [];
-  return Object.values(courses).filter(
-    ({ code, title }) =>
-      code.toLowerCase().replace(" ", "").includes(query) ||
-      title.toLowerCase().replace(/\s+/g, "").includes(query),
-  );
+  const prefix = [],
+    other = [];
+  for (const course of Object.values(courses)) {
+    const code = course.code.toLowerCase().replace(" ", "");
+    if (code.startsWith(query)) prefix.push(course);
+    else if (
+      code.includes(query) ||
+      course.title.toLowerCase().replace(/\s+/g, "").includes(query)
+    )
+      other.push(course);
+  }
+  return [...prefix, ...other];
 }
 
 export function review({ unmatched, ...row }: Draft, courses: Courses) {
@@ -177,7 +204,7 @@ export function importRows(
       credits:
         format === "csv"
           ? cell("credits")
-          : String(courses[course]?.credits ?? ""),
+          : suggestedCredit(courses[course], term),
       grade: cell("grade").toUpperCase(),
       origin: !origin || origin === "ksu" ? "KSU" : origin,
       status:

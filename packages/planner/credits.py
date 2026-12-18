@@ -5,8 +5,9 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from itertools import product
 
-from .audit_types import AuditRequest, Substitution
+from .audit_types import AuditRequest, Progress, Substitution
 from .catalog import Edition, Rule
+from .directory import credit_issue, published_hours
 from .records import POINTS, Approval, Attempt
 
 
@@ -102,10 +103,14 @@ def credit_options(rows: list[Attempt], edition: Edition, request: AuditRequest)
     }
     sources = defaultdict(list)
     for row in rows:
-        spec = edition.courses.get(row.course)
-        if spec and row.credits not in [spec.credits, *spec.variable]:
+        hours = published_hours(row, edition)
+        if hours is not None and row.credits not in hours:
             continue
+        # A documented substitution can recognize an unlisted input for its
+        # exact target. It does not make the same input a general elective.
         sources[row.course].append(row)
+        if hours is None and not (row.credit_confirmed and row.evidence):
+            continue
         yield Credit(
             row.course, ((row, row.credits),), (row,), required_major=row.course in reserved
         )
@@ -155,6 +160,27 @@ def credit_options(rows: list[Attempt], edition: Edition, request: AuditRequest)
                     ex.rule,
                     code in reserved,
                 )
+
+
+def reserved_inputs(progress: list[Progress]) -> set[str]:
+    return {
+        source
+        for item in progress
+        for allocation in item.evidence
+        if allocation.substitution
+        for source in allocation.input_ids
+    }
+
+
+def unsupported_hours(
+    rows: list[Attempt], degree: Edition, progress: list[Progress]
+) -> dict[str, str]:
+    substitutions = reserved_inputs(progress)
+    return {
+        row.id: message
+        for row in rows
+        if row.id not in substitutions and (message := credit_issue(row, degree))
+    }
 
 
 def waiver_approval(request: AuditRequest, rule: Rule) -> int | None:
