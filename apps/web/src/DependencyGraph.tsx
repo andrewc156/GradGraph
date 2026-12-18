@@ -82,7 +82,10 @@ export function DependencyGraph({
   const placements = plan.assignments ?? [];
   const graph = buildGraph({
     courses: book.courses,
-    enrollments: placements.map((p) => p.enrollment),
+    enrollments: placements.map((p) => ({
+      ...p.enrollment,
+      transfer: p.attempt.origin === "transfer",
+    })),
     selected,
     full,
     includeOutside: outside,
@@ -167,9 +170,11 @@ export function DependencyGraph({
             <small>
               Plan · {attempt.term}
               {attempt.topic && ` · ${attempt.topic}`} ·{" "}
-              {enrollment.qualified
-                ? "Registration conditions met"
-                : "Check registration conditions"}
+              {attempt.origin === "transfer"
+                ? "Conditional transfer credit"
+                : enrollment.qualified
+                  ? "Registration conditions met"
+                  : "Check registration conditions"}
             </small>
             <RegistrationProof proof={enrollment} record={inputs.record} />
           </div>

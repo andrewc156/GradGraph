@@ -5,7 +5,7 @@ type Registration = Pick<Schema["Registration"], "rule" | "permission" | "gpa">;
 type Enrollment = Pick<
   Schema["Evidence"],
   "course" | "term" | "used" | "matches"
->;
+> & { transfer?: boolean };
 type Link = Schema["Link"];
 
 export type Dependency = {
@@ -153,7 +153,10 @@ export function buildGraph({
       attempts.flatMap((e) => (e.matches?.length ? [] : e.used)),
     );
     const matches = attempts.flatMap((e) => e.matches ?? []);
-    const entry = courses[target];
+    const external = attempts.length > 0 && attempts.every((e) => e.transfer);
+    const entry = external ? undefined : courses[target];
+    if (external)
+      rules.set(target, "Confirm prerequisites with the outside institution.");
     const rule = entry && registrationRule(target, entry, legacy, matches);
     if (rule) rules.set(target, rule.text);
     const incoming = rule?.links ?? [];

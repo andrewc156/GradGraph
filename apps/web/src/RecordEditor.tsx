@@ -336,6 +336,13 @@ function Fields({ row, courses, errors, update }: FieldsProps) {
               <option value="false">Not accepted</option>
             </select>
           </label>
+          {row.status !== "completed" && (
+            <small>
+              {row.origin === "transfer"
+                ? "Choose Accepted only with a confirmed KSU match. A projected transfer adds to your planning load. Check meeting times with the other school."
+                : "Credit stays pending until KSU posts it. Record legislative exemptions separately."}
+            </small>
+          )}
         </div>
       )}
       <details
@@ -506,7 +513,10 @@ function Attempts({
                   </div>
                 )}
                 {external && (
-                  <span>External credit does not affect your KSU GPA.</span>
+                  <span>
+                    External grades add no KSU quality points. A higher transfer
+                    grade can change which KSU attempts count.
+                  </span>
                 )}
                 {row.status !== "completed" && (
                   <span>No earned credit or posted GPA yet.</span>

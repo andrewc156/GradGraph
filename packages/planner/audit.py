@@ -30,7 +30,7 @@ class AuditResult(Model):
 def conditional_record(req: AuditRequest) -> AuditRequest:
     rows = [
         a
-        if a.status == "completed"
+        if a.status == "completed" or a.origin in {"exam", "other"}
         else a.model_copy(
             update={
                 "status": "completed",
@@ -288,6 +288,8 @@ def audit(req: AuditRequest) -> AuditResult:
             "The conditional view assumes B only for unposted courses with no grade, I, IP or NR. "
             "Other supplied grades and posted credit are unchanged."
         )
+        if any(a.status != "completed" and a.origin in {"exam", "other"} for a in req.attempts):
+            notes.append("Unposted exam and other outside credit stays pending in both views.")
     major = Counter()
     for progress in posted.progress:
         if progress.rule.group in {"major", "electives"}:

@@ -18,6 +18,7 @@ from .enrollment import (
     permitted,
     section_approval,
 )
+from .external import external_issues, transfer_entry, transfer_evidence, transfer_offering
 from .gpa import PENDING
 from .outcome import PlanResult
 from .planning_data import (
@@ -195,7 +196,11 @@ def extra_reasons(req, projected, assignments, progress, loads):
         else:
             for item in assignments:
                 target = item.attempt
-                if target.id == row.id or term_number(target.term) < term_number(row.term):
+                if (
+                    not target.resident
+                    or target.id == row.id
+                    or term_number(target.term) < term_number(row.term)
+                ):
                     continue
                 entry = registration(target.course, degree)
                 if not entry or (
@@ -245,6 +250,8 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
     terms = prefs.calendar
     if term_number(prefs.start) < term_number(FIRST_TERM):
         return [PAST_REGISTRATION]
+    if issues := external_issues(req.record.attempts, prefs):
+        return issues
     if plan.status not in {"optimal", "feasible"} or not plan.audit or not plan.audit.complete:
         return ["No complete recommendation to verify"]
     if versions(req) != plan.version:
@@ -338,7 +345,9 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
         if s.status != "canceled"
     }
     unlisted = {
-        (a.attempt.term, a.attempt.course) for a in plan.assignments if a.crn is None
+        (a.attempt.term, a.attempt.course)
+        for a in plan.assignments
+        if a.attempt.resident and a.crn is None
     } & listings
     errors.extend(check_weeks(req, future, plan.weeks, unlisted=unlisted))
     projected = projected_record(req, future)
@@ -351,6 +360,21 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
     sections = {(s.course, s.term): s for w in plan.weeks for s in w.sections}
     for item in plan.assignments:
         row = item.attempt
+        if set(item.requirements) != ledger[row.id]:
+            errors.append("Incorrect applied requirements")
+        if not row.resident:
+            if (
+                row.origin != "transfer"
+                or row.accepted is not True
+                or row.id not in existing
+                or item.crn is not None
+                or item.section_approval is not None
+                or item.title != transfer_entry(row).title
+                or item.offering != transfer_offering()
+                or item.enrollment != transfer_evidence(row)
+            ):
+                errors.append("Outside study cannot claim a KSU registration")
+            continue
         earlier = [a for a in projected.attempts if term_number(a.term) < term_number(row.term)]
         entry = registration(row.course, degree)
         if (
@@ -406,8 +430,6 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
             errors.append("Section identifier mismatch")
         if item.section_approval != section_approval(req.record.approvals, section, entry.id):
             errors.append("Incorrect section approval")
-        if set(item.requirements) != ledger[row.id]:
-            errors.append("Incorrect applied requirements")
     justified = extra_reasons(req, projected, plan.assignments, plan.audit.progress, credits)
     for row in future:
         if row.id not in justified:

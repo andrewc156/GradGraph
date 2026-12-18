@@ -247,3 +247,23 @@ it("shows applied overrides for correction even when no plan or future attempts 
   expect(html).toContain("No override");
   expect(html).toContain("Outside this preview");
 });
+
+it.each(["exam", "other"])(
+  "keeps an unposted %s out of letter grade scenarios",
+  (origin) => {
+    const row = attemptSchema.parse({
+      ...pending,
+      origin,
+      grade: null,
+      accepted: true,
+    });
+    const settings = withOverride(inputs.settings, row.course, "A");
+    const result = scenarioRequest(
+      { ...inputs, settings, record: { ...record, attempts: [row] } },
+      [],
+      3,
+    );
+    expect(result.projected).toEqual([]);
+    expect(result.attempts).toEqual([row]);
+  },
+);

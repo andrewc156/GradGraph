@@ -7,6 +7,7 @@ from pydantic import Field
 from .audit import allocate
 from .audit_types import AuditRequest
 from .catalog import YEARS, Branch, catalog
+from .external import TRANSFER_NOTE
 from .history import Difference, Eligibility, Timeline, difference, eligibility
 from .library import library
 from .outcome import SolveVersion, Status
@@ -118,7 +119,9 @@ def compare_catalogs(req: CatalogComparison) -> ComparisonResult:
             row.seconds = plan.solve_seconds
             row.finish = None
             if plan.validated:
-                row.finish = plan.finish or "Coursework complete"
+                row.finish = plan.finish or (
+                    "Coursework complete" if view.complete else "Projected with current courses"
+                )
                 row.remaining_load = sum(plan.loads.values())
                 row.conditional_terms = [
                     t for t, hours in plan.loads.items() if hours and t not in plan.complete_weeks
@@ -127,8 +130,12 @@ def compare_catalogs(req: CatalogComparison) -> ComparisonResult:
                 row.questions.extend(
                     f"Confirm registration for {r.attempt.course}."
                     for r in plan.assignments
-                    if r.enrollment.coverage != "current"
+                    if r.attempt.resident and r.enrollment.coverage != "current"
                 )
+                if any(
+                    a.origin == "transfer" and a.status != "completed" for a in scenario.attempts
+                ):
+                    row.questions.append(TRANSFER_NOTE)
             else:
                 row.questions.extend(plan.conflicts)
             row.questions.extend(plan.limits)

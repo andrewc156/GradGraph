@@ -81,7 +81,8 @@ class PlanningModel:
                 ):
                     continue
                 if (
-                    attempts >= 2
+                    row.resident
+                    and attempts >= 2
                     and not any(
                         a.id == row.id and a.status == "in_progress" for a in req.record.attempts
                     )

@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from .catalog import Edition, catalog, upper_cs
 from .directory import credit_issue
 from .enrollment import Predicate, Registration, rulebook
+from .external import transfer_entry
 from .gpa import PENDING
 from .offerings import FORECAST_NOTICE, forecast_courses
 from .planning_data import earned_rows, history, new_grade, projected_attempt
@@ -143,29 +144,37 @@ def domain(request: PlanRequest) -> Domain:
                 topics[code][approval.topic.casefold()] = approval.topic
     for code in sorted(choices):
         spec = registration(code, degree)
+        grades = []
+        for commitment in fixed[code]:
+            current = projected_attempt(request, commitment)
+            if current.resident:
+                if not spec:
+                    continue
+                if current.credits not in [spec.credits, *spec.variable]:
+                    raise ValueError("Check the credit value on a planned or in-progress course")
+                entry = spec
+            else:
+                entry = transfer_entry(current)
+                if issue := credit_issue(current, degree):
+                    gaps.append(issue)
+            options.append(Option(current, entry, True))
+            grades.append(POINTS.get(current.grade, 0))
         if not spec:
-            if code in explicit:
+            if code in explicit and (not grades or len(grades) < len(fixed[code])):
                 gaps.append(f"{code} has no reviewed credit value or registration entry.")
             continue
-        if code in explicit and spec.gpa:
+        grade = new_grade(request, code)
+        level = max(levels[code], 2 if upper_cs(code) else 1)
+        covered = bool(grades) and (
+            max(grades) >= min(level, POINTS[grade]) or any(c.repeat_credit for c in fixed[code])
+        )
+        if code in explicit and spec.gpa and (not covered or any(r.resident for r in fixed[code])):
             limit = f"{code} · {spec.gpa.describe()}. Permission cannot waive this minimum. "
             if spec.gpa.basis == "department":
                 limit += "Both KSU GPAs are checked unless the department confirms one in a course permission. "
             limits.append(limit + "Request any extra course intended solely to improve GPA.")
-        grade = new_grade(request, code)
-        level = max(levels[code], 2 if upper_cs(code) else 1)
-        if fixed[code]:
-            grades = []
-            for commitment in fixed[code]:
-                if commitment.credits not in [spec.credits, *spec.variable]:
-                    raise ValueError("Check the credit value on a planned or in-progress course")
-                current = projected_attempt(request, commitment)
-                options.append(Option(current, spec, True))
-                grades.append(POINTS.get(current.grade, 0))
-            if max(grades) >= min(level, POINTS[grade]) or any(
-                c.repeat_credit for c in fixed[code]
-            ):
-                continue
+        if covered:
+            continue
         if code in unresolved:
             gaps.append(
                 f"Resolve the {unresolved[code]} in {code} with KSU before planning a new attempt."

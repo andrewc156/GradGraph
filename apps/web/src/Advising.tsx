@@ -102,8 +102,14 @@ function Downloads({ inputs, plan }: Pick<Props, "inputs" | "plan">) {
 function Questions({ inputs, plan, degree }: Props) {
   const { record } = inputs;
   const rules = plan.assignments
-    ?.filter((a) => a.enrollment.coverage !== "current")
+    ?.filter(
+      (a) =>
+        a.attempt.origin !== "transfer" && a.enrollment.coverage !== "current",
+    )
     .map((a) => a.attempt.course);
+  const transfers = record.attempts.filter(
+    (a) => a.origin === "transfer" && a.status !== "completed",
+  );
   const checks = plan.checks?.filter(
     (c) =>
       c.state !== "met" &&
@@ -123,6 +129,12 @@ function Questions({ inputs, plan, degree }: Props) {
     <>
       <h3>Questions for advising</h3>
       <ul>
+        {transfers.map((a) => (
+          <li key={a.id}>
+            Will {a.course} transfer from {a.term} in time to count toward this
+            plan?
+          </li>
+        ))}
         {!!rules?.length && (
           <li>
             Which current registration rules apply to{" "}

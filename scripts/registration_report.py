@@ -95,6 +95,15 @@ def report() -> str:
         ),
         "",
         (
+            "For study elsewhere, record the KSU equivalent and choose Accepted only after confirmation. "
+            "A [planned transfer](../tests/test_external_commitments.py) counts toward the chosen workload. "
+            "It adds no KSU residence or grade points. Its projected grade can affect repeat exclusions after a return to KSU. "
+            "Only earlier completed credit can satisfy a KSU prerequisite. Outside study cannot supply same-term KSU registration. "
+            "Confirm authorization, credit posting and the actual timetable with both schools under [§§2.11 and 2.17](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9270). "
+            "An outside timetable remains unknown even when KSU offers a section with the same code."
+        ),
+        "",
+        (
             "The [prior GPA checks](../tests/test_prior_gpa.py) use quality points and GPA hours from earlier terms. "
             "CS 4400 requires a 3.00 institutional GPA. Ask KSU to confirm the separate cumulative major GPA, directed study limits and permission. "
             "CS 4493 and CSE 4983 do not name a GPA basis. Without a documented choice, the planner conservatively checks both KSU GPAs. "

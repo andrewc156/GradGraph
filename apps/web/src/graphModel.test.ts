@@ -271,3 +271,26 @@ describe("course dependencies", () => {
     expect(links).toEqual([]);
   });
 });
+
+it("a transfer can support a KSU successor without requiring KSU courses at the outside school", () => {
+  const transfer = {
+    course: selected,
+    term: terms[0],
+    used: [],
+    transfer: true,
+  };
+  const graph = buildGraph({
+    ...scenario,
+    enrollments: [transfer, scenario.enrollments[1]],
+  });
+  expect(graph.rules.get(selected)).toContain("outside institution");
+  expect(graph.links.filter((link) => link.target === selected)).toEqual([]);
+  expect(
+    graph.links.some((link) => link.source === selected && link.used),
+  ).toBe(true);
+  const retake = buildGraph({
+    ...scenario,
+    enrollments: [transfer, ...scenario.enrollments],
+  });
+  expect(retake.rules.get(selected)).toContain("CSE 2300");
+});

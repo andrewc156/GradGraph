@@ -381,8 +381,10 @@ export function WeekView({ plan, settings, snapshot, onChange }: Props) {
           <b>Partial schedule. Check these courses against work and travel.</b>
           {missing.map(({ attempt, offering }) => (
             <div key={attempt.id}>
-              {attempt.course} · {offering.state.replace("_", " ")} · No
-              verified section
+              {attempt.course} ·{" "}
+              {attempt.origin === "transfer"
+                ? "Transfer · Check outside schedule"
+                : offering.state.replace("_", " ") + " · No verified section"}
             </div>
           ))}
           {incomplete.map((s) => (

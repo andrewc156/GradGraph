@@ -105,7 +105,10 @@ function Detail({
         <p>Additional enrollment with no hours applied to this degree.</p>
       )}
       <h3>Why this term?</h3>
-      <p>{proof.condition}.</p>
+      <p>
+        {proof.condition}
+        {proof.condition.endsWith(".") ? "" : "."}
+      </p>
       <RegistrationProof proof={proof} record={inputs.record} />
       <small>
         {proof.rule_id} · {proof.coverage.replaceAll("_", " ")}
@@ -113,7 +116,8 @@ function Detail({
       {proof.source && (
         <p>
           <a href={proof.source.url} target="_blank" rel="noreferrer">
-            {proof.source.edition} catalog <ExternalLink size={14} />
+            {proof.source.edition} catalog · {proof.source.locator}{" "}
+            <ExternalLink size={14} />
           </a>
         </p>
       )}
@@ -348,7 +352,11 @@ export function TermBoard({
                       {item.crn ? " · " + item.crn : ""}
                     </small>
                     {item.enrollment.coverage !== "current" && (
-                      <small>Check prerequisites</small>
+                      <small>
+                        {row.origin === "transfer"
+                          ? "Verify transfer and times"
+                          : "Check prerequisites"}
+                      </small>
                     )}
                     {canMove && (
                       <details className="move">

@@ -44,7 +44,7 @@ class SectionModel:
         if request.snapshot:
             for s in request.snapshot.sections:
                 sections[s.term, s.course].append(s)
-        rules = {o.code: o.entry.id for o in data.options}
+        rules = {o.code: o.entry.id for o in data.options if o.row.resident}
         self.penalty = []
         self.unlisted = []
         self.uncertain = []
@@ -60,6 +60,9 @@ class SectionModel:
                 code, row = option.code, option.row
                 chosen = placements[row.id].get(i)
                 if chosen is None:
+                    continue
+                if not row.resident:
+                    self.uncertain.append(chosen)
                     continue
                 availability = offering(request, code, term)
                 if availability.state == "not_expected":

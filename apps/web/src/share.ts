@@ -25,7 +25,10 @@ export function termAssignments({ assignments = [], weeks = [] }: Schedule) {
       credits,
       requirements: requirements.join(", "),
       crn: crn ?? "",
-      offering: offering.state.replace("_", " "),
+      offering:
+        attempt.origin === "transfer"
+          ? "Conditional transfer credit"
+          : offering.state.replace("_", " "),
       snapshot: offering.snapshot_date ?? "",
       seats: section?.status ?? "",
       timing,

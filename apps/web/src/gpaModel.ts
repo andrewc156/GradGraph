@@ -41,7 +41,11 @@ export function scenarioRequest(
   const commitments = new Set<string>();
   for (const row of record.attempts) {
     seen.add(row.id);
-    if (row.status === "completed") {
+    if (
+      row.status === "completed" ||
+      row.origin === "exam" ||
+      row.origin === "other"
+    ) {
       attempts.push(row);
       continue;
     }

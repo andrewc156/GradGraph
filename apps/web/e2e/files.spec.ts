@@ -267,3 +267,86 @@ test("a projected lab failure preserves co-enrollment but leaves a one-credit re
     "CSE 1321 · Fall 2030 · B · Projected · Prior or same term · C minimum",
   );
 });
+
+test("an external transfer has no KSU section, incoming graph or private detail in the export", async ({
+  page,
+}) => {
+  const term = "Fall 2030";
+  const attempts = current.attempts.map((a) =>
+    a.course === "CS 4850"
+      ? {
+          ...a,
+          origin: "transfer",
+          status: "planned",
+          accepted: true,
+          term,
+          original_course: "Outside 4988",
+          evidence: "Private ruling",
+        }
+      : a,
+  );
+  const file = {
+    format: "gradgraph.plan",
+    revision: 1,
+    timeline: {},
+    inputs: {
+      kind: "degree",
+      record: { ...current, attempts },
+      settings: { start: term, terms: 2 },
+      snapshot: {
+        synthetic: true,
+        source: "Synthetic sections",
+        snapshot_date: "2026-12-17",
+        sections: [
+          {
+            course: "CS 4850",
+            term,
+            crn: "NO-BOOKING",
+            delivery: "asynchronous",
+            status: "open",
+          },
+        ],
+      },
+    },
+  };
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open plan", exact: true }).click();
+  await page.getByLabel("Import plan JSON").setInputFiles({
+    name: "synthetic-transfer.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(file)),
+  });
+  page.once("dialog", (d) => d.accept());
+  await page.getByRole("button", { name: "Check and open plan" }).click();
+  await expect(page.getByText("117 / 120 applied")).toBeVisible();
+  await page.getByRole("button", { name: "Plan", exact: true }).click();
+  await expect(page.locator(".plan-summary")).toContainText(
+    "Confirm transfer credit",
+  );
+  await expect(page.locator(".plan-summary")).toContainText(
+    "0 / 1 terms timed",
+  );
+  await page
+    .getByRole("button", {
+      name: "Details for CS 4850 Conditional transfer credit",
+    })
+    .click();
+  const details = page.getByRole("dialog");
+  await expect(details).toContainText("transient authorization");
+  await expect(details).not.toContainText("NO-BOOKING");
+  await page.getByRole("button", { name: "View dependency graph" }).click();
+  await expect(
+    page.getByText("Confirm prerequisites with the outside institution."),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Week", exact: true }).click();
+  await expect(page.locator(".week-view")).toContainText(
+    "Transfer · Check outside schedule",
+  );
+  await page.getByRole("button", { name: "Export", exact: true }).click();
+  await expect(page.locator(".advising-sheet")).toContainText(
+    "Will CS 4850 transfer",
+  );
+  const csv = await download(page, /Download CSV/);
+  expect(csv.text).toContain("Conditional transfer credit");
+  expect(csv.text).not.toMatch(/Outside 4988|Private ruling|NO-BOOKING/);
+});

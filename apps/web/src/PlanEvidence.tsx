@@ -95,9 +95,11 @@ export function Summary({
       {first && (
         <p>
           Check {first.attempt.course} for {first.attempt.term} first.{" "}
-          {first.enrollment.coverage === "current"
-            ? "Confirm sections, seats and times."
-            : "Confirm current registration rules."}
+          {first.attempt.origin === "transfer"
+            ? "Confirm transfer credit and the outside class schedule."
+            : first.enrollment.coverage === "current"
+              ? "Confirm sections, seats and times."
+              : "Confirm current registration rules."}
         </p>
       )}
       {outstanding.map((c) => (

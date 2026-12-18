@@ -449,6 +449,11 @@ def compute_gpa(request: GpaRequest) -> GpaResult:
     all_a = []
     progression = _progression(request)
     for row in request.projected:
+        if row.status != "completed" and row.origin in {"exam", "other"}:
+            scenario.append(row)
+            all_a.append(row)
+            result.notes.append(f"{row.course}: unposted {row.origin} credit stays pending.")
+            continue
         grade = row.grade
         if grade is None and row.resident:
             result.notes.append(

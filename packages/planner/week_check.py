@@ -116,7 +116,8 @@ def _check_sections(
     required = [
         row
         for row in rows
-        if strict or (row.course in scheduled and (term, row.course) not in unlisted)
+        if row.resident
+        and (strict or (row.course in scheduled and (term, row.course) not in unlisted))
     ]
     if Counter(row.course for row in required) != Counter(s.course for s in week.sections):
         return ["Section coverage does not match selected attempts"]

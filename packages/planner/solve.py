@@ -7,6 +7,7 @@ from time import perf_counter
 from .audit import ledger_view, recognized
 from .domain import domain
 from .enrollment import FIRST_TERM, PAST_REGISTRATION, enrollment_check, section_approval
+from .external import TRANSFER_NOTE, external_issues, transfer_evidence, transfer_offering
 from .model import PlanningModel
 from .optimize import Search, conflict_set, optimize
 from .outcome import Placement, PlanResult, Repair
@@ -100,16 +101,20 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
     used = defaultdict(list)
     for i, row, opt in rows:
         section = selected.get((row.term, row.course))
-        available = offering(req, row.course, row.term, without_section=section is None)
-        proof = enrollment_check(
-            row.course,
-            row.term,
-            projected.attempts,
-            req.record.approvals,
-            opt.entry,
-            row.topic,
-            standing=prefs.standing.get(row.term),
-        )
+        if row.resident:
+            available = offering(req, row.course, row.term, without_section=section is None)
+            proof = enrollment_check(
+                row.course,
+                row.term,
+                projected.attempts,
+                req.record.approvals,
+                opt.entry,
+                row.topic,
+                standing=prefs.standing.get(row.term),
+            )
+        else:
+            available = transfer_offering()
+            proof = transfer_evidence(row)
         for match in proof.matches:
             if row.course not in used[match.attempt_id]:
                 used[match.attempt_id].append(row.course)
@@ -128,7 +133,7 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
                 warnings.append("Synthetic schedule for demonstration only.")
         reasons = []
         if opt.fixed:
-            reasons.append("Existing commitment")
+            reasons.append("Existing commitment" if row.resident else "Transfer commitment")
         if prefs.pins.get(row.course) == row.term:
             reasons.append("Pinned term")
         if prefs.satisfies_request(row.course, row.term):
@@ -195,6 +200,8 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
         assumptions.append(
             f"Work in progress in {', '.join(pending)} counts only if completed with the projected grades."
         )
+    if any(not r.resident and r.status != "completed" for r in existing.values()):
+        assumptions.append(TRANSFER_NOTE)
     assumptions.extend(dict.fromkeys(audit.review))
     if not prefs.summer and any(row.term.startswith("Summer") for _, row, _ in rows):
         assumptions.append(
@@ -369,12 +376,15 @@ def _withheld(req, problems):
 def solve_plan(request: PlanRequest, *, repairs: bool = True) -> PlanResult:
     start = perf_counter()
     stop = start + request.settings.time_limit
+    conflicts = external_issues(request.record.attempts, request.settings)
     if term_number(request.settings.start) < term_number(FIRST_TERM):
+        conflicts.append(PAST_REGISTRATION)
+    if conflicts:
         return PlanResult(
             status="incomplete",
             label=LABELS["incomplete"],
             version=versions(request),
-            conflicts=[PAST_REGISTRATION],
+            conflicts=conflicts,
             solve_seconds=round(perf_counter() - start, 4),
         )
     data = domain(request)
