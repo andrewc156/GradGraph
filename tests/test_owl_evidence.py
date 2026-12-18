@@ -114,7 +114,7 @@ def test_replay_requires_the_same_bytes_and_exact_source(tmp_path):
 
 def test_each_control_has_an_individual_dated_source():
     book = rulebook()
-    assert len(set(cases())) == 588
+    assert len(set(cases())) == 636
     for code, course in cases():
         key, url = locator(code, course)
         src = book.sources[key]
@@ -1145,25 +1145,30 @@ def test_composition_quarter_listing_is_checked_separately():
         )
 
 
-def test_earlier_japanese_prefix_requires_placement_or_confirmed_equivalence():
-    course = "JAPN 1002"
+@pytest.mark.parametrize(
+    "course,earlier,current",
+    [("JAPN 1002", "JPN 1001", "JAPN 1001"), ("WLC 1002", "FL 1001", "WLC 1001")],
+)
+def test_prior_language_prefix_requires_placement_or_confirmed_equivalence(
+    course, earlier, current
+):
 
     def check(rows, decisions):
         return enrollment_check(course, "Spring 2027", rows, decisions)
 
     question = rulebook().courses[course].semester_routes.question
-    entry = prior("JPN 1001")
+    entry = prior(earlier)
     unconfirmed = check([entry], [])
     assert not unconfirmed.qualified and question in unconfirmed.notes
-    assert question not in check([entry, prior("JAPN 1001")], []).notes
-    assert not check([prior("JPN 1001", "D")], []).qualified
+    assert question not in check([entry, prior(current)], []).notes
+    assert not check([prior(earlier, "D")], []).qualified
     approval = Approval(
         kind="prerequisite",
-        courses=["JPN 1001"],
-        substitutes_for=["JAPN 1001"],
+        courses=[earlier],
+        substitutes_for=[current],
         rule=course,
         status="documented",
-        evidence="Synthetic Japanese proficiency assessment",
+        evidence="Synthetic language proficiency assessment",
     )
     accepted = check([entry], [approval])
     assert accepted.qualified and question not in accepted.notes
@@ -1325,3 +1330,73 @@ def test_registration_api_preserves_the_grade_of_every_semester_alternative():
     }
     assert floors["MATH 1190"] == "C"
     assert {code for code, grade in floors.items() if grade == "D"} == {"SCI 1102"}
+
+
+def test_every_named_course_has_a_registration_check_in_each_current_semester():
+    from packages.planner.catalog import YEARS, catalog
+
+    named = {c for year in YEARS for c in catalog(year).courses}
+    controls = set(cases())
+    empty = set(missing_cases())
+    assert controls.isdisjoint(empty)
+    for semester in ("202608", "202701", "202705"):
+        assert {(semester, course) for course in named} <= controls | empty
+
+
+@pytest.mark.parametrize("term", ["Fall 2026", "Spring 2027", "Summer 2027"])
+@pytest.mark.parametrize("course", ["JPN 1002", "PERS 2700"])
+def test_dated_language_and_work_listings_cannot_grant_current_registration(course, term):
+    record = prior("JPN 1001").model_copy(update={"term": "Summer 2026"})
+    check = enrollment_check(course, term, [record], [])
+    assert check.coverage == "unconfirmed" and check.qualified is None
+    (source,) = [s for s in check.supplemental if s.source_id.startswith("owl.")]
+    assert source.review_state == "conflict" and source.finding in check.notes
+    assert term in source.finding and course in source.finding
+    assert ("JPN 1001" in source.finding) == ("EXXX" in source.finding) == (course == "JPN 1002")
+
+
+def test_semester_only_titles_and_graded_routes_must_match_their_own_listing():
+    japanese = rulebook().courses["JPN 1002"]
+    work = rulebook().courses["PERS 2700"]
+    term = "Spring 2027"
+    raw = html(japanese.code, f"EXXX Y or ({mark('JPN 1001')})").replace(
+        b"Example", b"Introduction to Japanese II"
+    )
+    other = html(work.code, "").replace(b"Example", b"World of Work")
+    assert verify(raw, japanese, term) == (1, True)
+    assert verify(other, work, term) == (0, False)
+    for entry, change in [
+        (japanese, raw.replace(b"JPN 1001", b"JAPN 1001")),
+        (japanese, raw.replace(b"Grade of C", b"Grade of D")),
+        (japanese, raw.replace(b"Japanese II", b"Japanese I")),
+        (work, other.replace(b"World of Work", b"Another title")),
+        (work, html(work.code, mark("PERS 1001")).replace(b"Example", b"World of Work")),
+    ]:
+        with pytest.raises(ValueError):
+            verify(change, entry, term)
+
+
+def test_architecture_restriction_is_material_even_with_no_course_prerequisite():
+    entry = rulebook().courses["ARCH 1000"]
+    raw = (
+        html(entry.code, "")
+        .replace(b"3.000", b"2.000")
+        .replace(
+            b"<span>Prerequisites:",
+            b"Restrictions: Must be enrolled in one of the following Fields of Study "
+            b"(Major, Minor, or Concentration): Architecture <span>Prerequisites:",
+        )
+    )
+    assert verify(raw, entry, "Spring 2027") == (0, False)
+    check = enrollment_check(entry.code, "Spring 2027", [], [])
+    assert not check.qualified
+    assert any(
+        "Architecture" in s.finding and s.review_state == "partial" for s in check.supplemental
+    )
+    for change in [
+        raw.replace(b"Architecture", b"Mathematics"),
+        raw.replace(b"Major, Minor", b"Major"),
+        html(entry.code, "").replace(b"3.000", b"2.000"),
+    ]:
+        with pytest.raises(ValueError, match="Architecture"):
+            verify(change, entry, "Spring 2027")

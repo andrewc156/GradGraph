@@ -33,6 +33,7 @@ CURRENT_CASES = (
     "ANTH 1105",
     "ARAB 1001",
     "ARAB 1002",
+    "ARCH 1000",
     "ART 1107",
     "ASIA 1102",
     "ASL 1001",
@@ -91,6 +92,9 @@ CURRENT_CASES = (
     "CS 4720",
     "CS 4722",
     "CS 4850",
+    "CSE 1101",
+    "CSE 1101L",
+    "CSE 1300",
     "CSE 1321",
     "CSE 1321L",
     "CSE 2300",
@@ -110,6 +114,7 @@ CURRENT_CASES = (
     "ECON 1000",
     "ECON 2105",
     "ECON 2106",
+    "EE 1001L",
     "EE 2301",
     "EE 2501",
     "ENGL 1101",
@@ -155,6 +160,7 @@ CURRENT_CASES = (
     "ITAL 1002",
     "JAPN 1001",
     "JAPN 1002",
+    "JPN 1002",
     "KOR 1001",
     "KOR 1002",
     "LALS 1102",
@@ -181,6 +187,7 @@ CURRENT_CASES = (
     "MTRE 2710",
     "MUSI 1107",
     "PAX 1102",
+    "PERS 2700",
     "PHIL 2010",
     "PHYS 1111",
     "PHYS 1111L",
@@ -200,12 +207,21 @@ CURRENT_CASES = (
     "RUSS 1002",
     "SCI 1101K",
     "SCI 1102",
+    "SOCI 1101",
+    "SPAN 1001",
+    "SPAN 1002",
+    "STAT 1401",
     "STAT 2332",
+    "STS 1101",
     "SWE 3633",
     "SWE 3643",
     "SWE 3683",
     "SWE 4633",
     "TCOM 2010",
+    "TPS 1107",
+    "WLC 1001",
+    "WLC 1002",
+    "WLC 2209",
 )
 HISTORICAL_CODES = (
     "AADS 1102",
@@ -235,12 +251,19 @@ HISTORICAL_CODES = (
     "SCI 1101",
     "SWE 3843",
 )
+# The old course numbers still have dated listings. Retain exact titles and grade groups
+# separately from the historical catalog titles, without granting current eligibility.
 SEMESTER_ONLY = {
-    "CS 4242": {
-        frozenset({"course/C/CS 3305", "course/C/CS 3305L"}),
-        frozenset({"course/C/CS 3304"}),
-    },
-    "MATH 2332": {frozenset({"course/C/MATH 1190"})},
+    "CS 4242": (
+        "Artificial Intelligence",
+        {
+            frozenset({"course/C/CS 3305", "course/C/CS 3305L"}),
+            frozenset({"course/C/CS 3304"}),
+        },
+    ),
+    "JPN 1002": ("Introduction to Japanese II", {frozenset({"course/C/JPN 1001"})}),
+    "MATH 2332": ("Probability and Data Analysis", {frozenset({"course/C/MATH 1190"})}),
+    "PERS 2700": ("World of Work", None),
 }
 LANGUAGE_PLACEMENT = {
     f"{subject} 1002"
@@ -293,6 +316,10 @@ CLEARANCES = {
     ),
 }
 NO_GRADED_COURSES = {
+    "ARCH 1000": (
+        "Owl Express restricts ARCH 1000 to Architecture. The catalog names Architecture "
+        "majors and minors only. Confirm eligibility before planning this course."
+    ),
     "CS 2290": (
         "The catalog gives 3 hours for CS 2290. Owl Express lists 1–3. "
         "Confirm the topic, permission and credit value before relying on it."
@@ -308,6 +335,10 @@ NO_GRADED_COURSES = {
 CHEMISTRY_EXCLUSION = (
     "Restrictions: May not be enrolled in one of the following Majors: "
     "Biochemistry Biochemistry Interest Chemistry Chemistry-General Chemistry-Interest Chemistry-Undeclared"
+)
+ARCHITECTURE = (
+    "Restrictions: Must be enrolled in one of the following Fields of Study "
+    "(Major, Minor, or Concentration): Architecture"
 )
 SENIOR = "Restrictions: Must be enrolled in one of the following Classifications: Senior"
 
@@ -499,6 +530,13 @@ def verify(raw: bytes, entry: Registration, term: str) -> tuple[int, bool]:
         if not text.partition("Prerequisites:")[0].rstrip().endswith(CHEMISTRY_EXCLUSION):
             raise ValueError("Check the chemistry major restrictions on introductory physics")
         text = text.replace(CHEMISTRY_EXCLUSION, "", 1)
+    if entry.code == "ARCH 1000":
+        if (
+            not text.partition("Prerequisites:")[0].rstrip().endswith(ARCHITECTURE)
+            or entry.rule.operator != "permission"
+        ):
+            raise ValueError("Check the Architecture major or minor restriction")
+        text = text.replace(ARCHITECTURE, "", 1)
     if entry.code == "CSE 4983":
         if not text.partition("Prerequisites:")[0].rstrip().endswith(SENIOR) or not any(
             p.operator == "standing" and p.hours == 90 for p in entry.rule.leaves()
@@ -514,15 +552,16 @@ def verify(raw: bytes, entry: Registration, term: str) -> tuple[int, bool]:
         raise ValueError("Check eligibility restrictions")
     formula = text.partition("Prerequisites:")[2].strip()
     if entry.code in SEMESTER_ONLY:
-        routes, bypass = conditions(formula)
+        published_title, published_routes = SEMESTER_ONLY[entry.code]
+        routes, bypass = conditions(formula) if formula else (None, False)
         if (
             entry.coverage != "unconfirmed"
-            or title != entry.title
-            or not bypass
-            or routes != SEMESTER_ONLY[entry.code]
+            or title != published_title
+            or bypass != bool(published_routes)
+            or routes != published_routes
         ):
             raise ValueError(f"Review the semester-only evidence for {entry.code}")
-        return len(routes), bypass
+        return len(routes or ()), bypass
     if entry.code in NO_GRADED_COURSES:
         if formula or not entry.permission or expected(entry, term) != ALWAYS:
             raise ValueError(f"Check the ungraded registration conditions for {entry.code}")
@@ -618,6 +657,20 @@ def inspect(folder: Path, code: str, entry: Registration) -> tuple[Source, int]:
     if entry.code in NO_GRADED_COURSES:
         state = "conflict" if entry.code == "CS 2290" else "partial"
         finding = NO_GRADED_COURSES[entry.code]
+    elif entry.code == "JPN 1002":
+        state = "conflict"
+        finding = (
+            f"Owl Express lists JPN 1002 in {term} for three hours with C or better in JPN 1001. "
+            "The current catalog uses JAPN. Ask KSU about the active code, registration and any "
+            "degree equivalence separately."
+        )
+    elif entry.code == "PERS 2700":
+        state = "conflict"
+        finding = (
+            f"Owl Express lists PERS 2700 in {term} for three hours without a graded course "
+            "prerequisite. No matching course entry was found in the current catalog. "
+            "Confirm the active course and registration requirements."
+        )
     elif not count and not entry.semester_routes:
         finding = (
             f"Checked {entry.credits} credit hour{'s' if entry.credits != 1 else ''}. "

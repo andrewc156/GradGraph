@@ -155,7 +155,12 @@ def semester_review(book):
             "For introductory language courses ending in 1002, a C in the corresponding 1001 "
             "course is the graded route. A documented placement or approved equivalent may also "
             "allow registration. It awards no extra credit. "
-            "Owl Express also names JPN 1001 for JAPN 1002. Confirm any change of prefix separately. "
+            "Owl Express also names JPN 1001 for JAPN 1002 and FL 1001 for WLC 1002. Confirm any change of prefix separately. "
+            "Owl Express still lists JPN 1002 and PERS 2700. Their dated listings cannot establish current eligibility. "
+            "ARCH 1000 requires an Architecture major or minor. Confirm any exception with the department."
+        ),
+        "",
+        (
             "MATH 2332 appears in all three semesters. Its listing calls for MATH 1190. "
             "STAT 2332 also permits MATH 1179. The shared number establishes no substitution. "
             "For MATH 2345 all three 2026–27 semesters also allow MATH 1112 at C. "
