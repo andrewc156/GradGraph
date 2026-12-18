@@ -44,31 +44,36 @@ The [32 passing ledgers](../fixtures/transcripts.py) are specified independently
 
 ## 2016-2017
 
-Revision [2a529f29afa8476a](../data/sources/editions/2016-2017.json). Options include General electives.
+Revision [e26f24ca82503131](../data/sources/editions/2016-2017.json). Options include General electives.
 
 - [Computer Science B.S. / program requirements through program total](https://catalog.kennesaw.edu/preview_program.php?catoid=29&poid=3354&returnto=2354) · 2026-12-17 · checked. The program lists CS 1301, 1302, 3304, 3501 and 4305. The revised curriculum sheet uses newer codes. Ask CCSE to document any substitution and its scope before applying it.
 - [General education / Areas A–E](https://catalog.kennesaw.edu/preview_program.php?catoid=29&poid=3434) · 2026-12-17 · checked. 42 applied core hours. Science and math choices are restricted by the program and science-major instructions.
 - [CCSE curriculum sheet / general education and major](https://campus.kennesaw.edu/colleges-departments/ccse/advising/resources/docs/curriculum-sheets/bscs-2016.pdf) · 2026-12-17 · conflict. Later sheets name CSE lecture/lab replacements and higher programming grades. The published degree controls. Verify any substitutions individually.
 - [BSCS course descriptions / CS 1301, 1302, 3304, 3501 and 4400](https://soar.kennesaw.edu/bitstream/handle/11360/7084/ksu-24-01-001_2016-2017.pdf?isAllowed=y&sequence=1) · 2026-12-17 · checked. The four legacy courses have four credits each. CS 4400 permits one to three hours.
 - [Graduation Policies and Procedures / Grade Point Average for Graduation, Degree Program Hours and Campus Writing Requirement](https://catalog.kennesaw.edu/content.php?catoid=29&navoid=2337) · 2026-12-18 · checked. C in the major, lower-division major and both English compositions. The campus writing section specifies ENGL 1102 despite a shortened number in the GPA paragraph.
-- [Graduation Policies and Procedures / Degree Program Hours](https://catalog.kennesaw.edu/content.php?catoid=29&navoid=2337) · 2026-12-18 · conflict. The 123-hour statement and a separate 120-hour statement conflict. Preserve the BSCS 120-hour structure and WELL 1000 exemption. Confirm any separate first-year obligation.
+- [Graduation Policies and Procedures / Degree Program Hours](https://catalog.kennesaw.edu/content.php?catoid=29&navoid=2337) · 2026-12-18 · checked. The general 123-hour figure and the separate 120-hour degree minimum have different scopes. Apply the BSCS exemption and the later retroactive amendment.
+- [University-Wide Degree Requirements](https://catalog.kennesaw.edu/preview_program.php?catoid=29&poid=3491) · 2026-12-18 · checked. Originally CCSE students were exempt from WELL 1000, which could not count as a free elective. A first-year seminar or learning community was required for full-time first-year entrants with fewer than 15 hours.
+- [2016–17 catalog / University-Wide Degree Requirements / Summer 2019 amendment applying to all prior editions](https://catalog.kennesaw.edu/preview_program.php?catoid=29&poid=3491) · 2026-12-18 · checked. KSU discontinued the wellness and first-year requirements retroactively. These courses may count as free electives within the program limit.
 
 - The core allows STEM carryover to Area F. One surplus hour each from D1 and D2 is the advising-sheet route. Other science or math credit needs confirmation.
 - The Area F science elective uses a separate four-hour lecture and lab from the science choices on the CCSE sheet. Confirm other selections.
 - A different 3000- or 4000-level math course needs advising confirmation before replacing a listed math elective.
 - The four-hour Area F elective has no exhaustive BSCS list. The advising sheet points to a different Area D lecture and lab. Confirm the choice, especially PHYS 1111 or 1112, before enrollment.
 - Revised CCSE sheets apply B to both CSE pairs, list CS 4265, 4267, 4270, 4523 and 4720 as electives, and omit SWE 3843 and CS 4472. The original program has no published B rule for CS 1301 or 1302.
-- The historical graduation page mentions 123 hours and a separate 120-hour degree minimum. The BSCS program totals 120 and exempts WELL 1000. Ask advising whether a first-year requirement still applies to your record. This projection uses current graduation policy.
+- The historical graduation page mentions 123 hours overall. The 120-hour degree excludes university-wide requirements. The Summer 2019 amendment removed those separate requirements retroactively. WELL 1000 may count as a free elective.
 - The advising sheet recommends COM 1100, MATH 1112 or 1113, and a science sequence. Check the course prerequisites before using a different A2 option.
 
 ## 2017-2018
 
-Revision [d4a2b8f2e3ccae79](../data/sources/editions/2017-2018.json). Options include General electives.
+Revision [6f6aecc7e9ce929b](../data/sources/editions/2017-2018.json). Options include General electives.
 
 - [Computer Science B.S. / program requirements through program total / PDF pp. 158–159](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf) · 2026-12-17 · checked. The program lists CS 1301, 1302, 3304, 3501 and 4305. The revised curriculum sheet uses newer codes. Ask CCSE to document any substitution and its scope before applying it.
 - [General education / Areas A–E / PDF pp. 93–96](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf) · 2026-12-17 · checked. 42 applied core hours. Science and math choices are restricted by the program and science-major instructions.
 - [CCSE curriculum sheet / general education and major](https://campus.kennesaw.edu/colleges-departments/ccse/advising/resources/docs/curriculum-sheets/bscs-2017.pdf) · 2026-12-17 · conflict. Later sheets name CSE lecture/lab replacements and higher programming grades. The published degree controls. Verify any substitutions individually.
 - [Graduation requirements / PDF p. 51](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf) · 2026-12-17 · checked. The archived policy confirms C in both compositions, the major and lower-division major or field courses. Current graduation checks are separate.
+- [University-Wide Degree Requirements / PDF p. 97](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf) · 2026-12-17 · checked. Originally CCSE students were exempt from WELL 1000, which could not count as a free elective. A first-year seminar or learning community was required for full-time first-year entrants with fewer than 15 hours.
+- [2016–17 catalog / University-Wide Degree Requirements / Summer 2019 amendment applying to all prior editions](https://catalog.kennesaw.edu/preview_program.php?catoid=29&poid=3491) · 2026-12-18 · checked. KSU discontinued the wellness and first-year requirements retroactively. These courses may count as free electives within the program limit.
+- [Graduation Requirements / Degree Program Hours / PDF p. 51](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf) · 2026-12-17 · checked. The general 123-hour figure includes obligations outside the 120-hour degree. Apply the later retroactive amendment for current projections.
 
 - The core allows STEM carryover to Area F. One surplus hour each from D1 and D2 is the advising-sheet route. Other science or math credit needs confirmation.
 - The core describes K credit for MATH 1113 after qualifying first math credit in MATH 1190. Add only credit officially posted by KSU.
@@ -76,22 +81,26 @@ Revision [d4a2b8f2e3ccae79](../data/sources/editions/2017-2018.json). Options in
 - A different 3000- or 4000-level math course needs advising confirmation before replacing a listed math elective.
 - The four-hour Area F elective has no exhaustive BSCS list. The advising sheet points to a different Area D lecture and lab. Confirm the choice, especially PHYS 1111 or 1112, before enrollment.
 - Revised CCSE sheets apply B to both CSE pairs, list CS 4265, 4267, 4270, 4523 and 4720 as electives, and omit SWE 3843. The original program has no published B rule for CS 1301 or 1302.
+- The historical graduation page mentions 123 hours overall. The 120-hour degree excludes university-wide requirements. The Summer 2019 amendment removed those separate requirements retroactively. WELL 1000 may count as a free elective.
 - The advising sheet recommends COM 1100, MATH 1112 or 1113, and a science sequence. Check the course prerequisites before using a different A2 option.
 
 ## 2018-2019
 
-Revision [8a5a70f2c53bfeaf](../data/sources/editions/2018-2019.json). Options include General electives.
+Revision [e4a32b8ec19de9be](../data/sources/editions/2018-2019.json). Options include General electives.
 
 - [Computer Science B.S. / program requirements through program total / PDF pp. 172–174](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf) · 2026-12-17 · checked. BSCS admission requires B or higher in CSE 1322 and its lab. The degree specifies MATH 1113 in A2, MATH 1190 in D1, and a matched science sequence in D2.
 - [General education / Areas A–E / PDF pp. 100–103](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf) · 2026-12-17 · checked. 42 applied core hours. Science and math choices are restricted by the program and science-major instructions.
 - [CCSE curriculum sheet / general education and major](https://campus.kennesaw.edu/colleges-departments/ccse/advising/resources/docs/curriculum-sheets/bscs-2018.pdf) · 2026-12-17 · conflict. The sheet permits MATH 1112 at A2 and shows B for both programming pairs. The BSCS entry names MATH 1113 and places the B admission rule on the second pair.
 - [Graduation requirements / PDF p. 54](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf) · 2026-12-17 · checked. The archived policy confirms C in both compositions, the major and lower-division major or field courses. Current graduation checks are separate.
+- [University-Wide Degree Requirements / PDF p. 98](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2018-2019-undergrad-catalog.pdf) · 2026-12-17 · checked. Originally CCSE students were exempt from WELL 1000, which could not count as a free elective. A first-year seminar or learning community was required for full-time first-year entrants with fewer than 15 hours.
+- [2016–17 catalog / University-Wide Degree Requirements / Summer 2019 amendment applying to all prior editions](https://catalog.kennesaw.edu/preview_program.php?catoid=29&poid=3491) · 2026-12-18 · checked. KSU discontinued the wellness and first-year requirements retroactively. These courses may count as free electives within the program limit.
 
 - The catalog assigns two Area D hours to Area F. The CCSE sheet specifies one surplus hour each from D1 and D2. The separate upper-level CS labs remain required.
 - The Area F science elective uses a separate four-hour lecture and lab from the science choices on the CCSE sheet. Confirm other selections.
 - A different 3000- or 4000-level math course needs advising confirmation before replacing a listed math elective.
 - The four-hour Area F elective has no exhaustive BSCS list. The advising sheet points to a different Area D lecture and lab. Confirm the choice, especially PHYS 1111 or 1112, before enrollment.
 - The degree and course entry use CS 4365 for Big Data Analytics. The advising sheet uses CS 4265. Confirm the number with CCSE.
+- KSU removed the separate wellness and first-year requirements in Summer 2019 for all prior editions. WELL 1000 may count as a free elective.
 
 ## 2019-2020
 

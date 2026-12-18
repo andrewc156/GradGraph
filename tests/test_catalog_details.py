@@ -102,3 +102,21 @@ def test_earliest_archive_mentions_both_program_and_general_university_totals():
     assert any("navoid=2337" in s.url for s in degree.sources)
     assert any("123" in n and "WELL 1000" in n for n in degree.notes)
     assert all(sum(r.hours for r in degree.requirements(path)) == 120 for path in degree.pathways)
+
+
+@pytest.mark.parametrize("year", ["2016-2017", "2017-2018", "2018-2019"])
+@pytest.mark.parametrize("code", ["WELL 1000", "KSU 1101"])
+def test_summer_2019_retroactive_change_supersedes_the_original_requirement(year, code):
+    request = passing_record(year)
+    student = next(r for r in request.attempts if r.course == "PSYC 1101")
+    student.course = code
+    student.grade = "D"
+    request.allocation_pins = {student.id: "free"}
+    result = audit(request)
+    original = next(s for s in result.sources if s.source_id == f"historical.entry.{year}")
+    change = next(s for s in result.sources if s.source_id == f"amendment.entry.{year}")
+    assert "WELL 1000" in original.finding and "Spring 2019" in original.effective_until
+    assert "Summer 2019" in change.effective_from and "retroactive" in change.finding
+    assert result.posted.validated and result.posted.complete and result.posted.applied == 120
+    progress = next(r for r in result.posted.progress if r.rule.id == "free")
+    assert any(a.course == code and a.hours == 3 for a in progress.evidence)

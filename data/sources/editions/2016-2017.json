@@ -472,9 +472,35 @@
       "content_hash": "3a2eb61883dc8a17160cd3d75a78782a2fe9d771e5e641e38fa2877f3716b96b",
       "effective_from": "Fall 2016",
       "effective_until": "Summer 2017",
-      "review_state": "conflict",
+      "review_state": "checked",
       "format": "rendered text",
-      "finding": "The 123-hour statement and a separate 120-hour statement conflict. Preserve the BSCS 120-hour structure and WELL 1000 exemption. Confirm any separate first-year obligation."
+      "finding": "The general 123-hour figure and the separate 120-hour degree minimum have different scopes. Apply the BSCS exemption and the later retroactive amendment."
+    },
+    {
+      "source_id": "historical.entry.2016-2017",
+      "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=29&poid=3491",
+      "edition": "2016-2017",
+      "locator": "University-Wide Degree Requirements",
+      "retrieved_at": "2026-12-18T00:39:33.925816+00:00",
+      "content_hash": "91059ab4759c2d91980b50a5785a7213c6348bc85db230d3cb16675e41f3cd99",
+      "effective_from": "Fall 2016",
+      "effective_until": "Spring 2019 (superseded retroactively)",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Originally CCSE students were exempt from WELL 1000, which could not count as a free elective. A first-year seminar or learning community was required for full-time first-year entrants with fewer than 15 hours."
+    },
+    {
+      "source_id": "amendment.entry.2016-2017",
+      "url": "https://catalog.kennesaw.edu/preview_program.php?catoid=29&poid=3491",
+      "edition": "2016-2017",
+      "locator": "2016–17 catalog / University-Wide Degree Requirements / Summer 2019 amendment applying to all prior editions",
+      "retrieved_at": "2026-12-18T00:39:33.925816+00:00",
+      "content_hash": "91059ab4759c2d91980b50a5785a7213c6348bc85db230d3cb16675e41f3cd99",
+      "effective_from": "Summer 2019 (retroactive to all affected catalogs)",
+      "effective_until": "Until amended",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "KSU discontinued the wellness and first-year requirements retroactively. These courses may count as free electives within the program limit."
     }
   ],
   "notes": [
@@ -484,7 +510,7 @@
     "A different 3000- or 4000-level math course needs advising confirmation before replacing a listed math elective.",
     "The four-hour Area F elective has no exhaustive BSCS list. The advising sheet points to a different Area D lecture and lab. Confirm the choice, especially PHYS 1111 or 1112, before enrollment.",
     "Revised CCSE sheets apply B to both CSE pairs, list CS 4265, 4267, 4270, 4523 and 4720 as electives, and omit SWE 3843 and CS 4472. The original program has no published B rule for CS 1301 or 1302.",
-    "The historical graduation page mentions 123 hours and a separate 120-hour degree minimum. The BSCS program totals 120 and exempts WELL 1000. Ask advising whether a first-year requirement still applies to your record. This projection uses current graduation policy."
+    "The historical graduation page mentions 123 hours overall. The 120-hour degree excludes university-wide requirements. The Summer 2019 amendment removed those separate requirements retroactively. WELL 1000 may count as a free elective."
   ],
   "recommendations": [
     "The advising sheet recommends COM 1100, MATH 1112 or 1113, and a science sequence. Check the course prerequisites before using a different A2 option."
