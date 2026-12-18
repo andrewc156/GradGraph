@@ -3,6 +3,7 @@
 from collections import defaultdict
 from collections.abc import Sequence
 from fractions import Fraction
+from itertools import groupby
 from math import ceil
 from typing import Self
 
@@ -170,12 +171,37 @@ def _enrolled(row: Attempt) -> bool:
     return row.shows_enrollment and row.status != "planned"
 
 
-def _order(row: Attempt) -> tuple[int, str]:
-    return term_number(row.term), row.id
+def _order(row: Attempt) -> tuple[int, bool, int, str]:
+    # A transfer can only supersede a KSU grade from an earlier term. In a
+    # same-term KSU tie the last row wins, so count the smaller load provisionally.
+    return term_number(row.term), row.origin != "transfer", -row.credits, row.id
+
+
+def _simultaneous_repeats(group: list[Attempt], ambiguities: list[str]) -> None:
+    for term, items in groupby(group, key=lambda row: row.term):
+        rows = [row for row in items if row.recognized or row.accepted is None]
+        if len(rows) < 2:
+            continue
+        label = f"{rows[0].course} in {term}"
+        if any(row.origin == "transfer" for row in rows) and any(row.resident for row in rows):
+            ambiguities.append(
+                f"{label}: KSU and transfer attempts have the same term. An external grade "
+                "can exclude only an earlier term here. Confirm the order with KSU."
+            )
+        weights = defaultdict(set)
+        for row in rows:
+            weights[row.grade_strength, row.instruction].add(row.credits)
+        if any(len(values) > 1 for values in weights.values()):
+            ambiguities.append(
+                f"{label}: attempts in the same term have different credit amounts. "
+                "The estimate uses the smaller amount on a tie. Confirm which attempt counts."
+            )
 
 
 def _repeats(group: list[Attempt], enrollments: set[int], ambiguities: list[str]) -> dict[str, str]:
     """Return exclusions from institutional and term GPA for one course or topic."""
+    if len(group) > 1:
+        _simultaneous_repeats(group, ambiguities)
     excluded = {}
     best = None
     for row in group:
@@ -210,7 +236,11 @@ def _repeats(group: list[Attempt], enrollments: set[int], ambiguities: list[str]
             )
             excluded[row.id] = f"Higher grade on {best.id}."
         else:
-            excluded[best.id] = f"Higher or equal grade on later attempt {row.id}."
+            excluded[best.id] = (
+                f"Same-term repeat. Provisionally counted {row.id}."
+                if row.term == best.term
+                else f"Higher or equal grade on later attempt {row.id}."
+            )
             best = row
     return excluded
 

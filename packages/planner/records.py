@@ -175,8 +175,8 @@ class Attempt(Model):
         return 0
 
     @property
-    def credit_rank(self) -> tuple[int, bool, int, str]:
-        return self.grade_strength, self.instruction, term_number(self.term), self.id
+    def credit_rank(self) -> tuple[int, bool, int, int, str]:
+        return self.grade_strength, self.instruction, term_number(self.term), -self.credits, self.id
 
     @property
     def recognized(self) -> bool:
