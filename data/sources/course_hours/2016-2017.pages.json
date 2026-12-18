@@ -23,6 +23,28 @@
       "non_stem": false,
       "repeat_condition": "Document entirely different content from the previous offering"
     },
+    "ARCH 1000": {
+      "title": "Introduction to Architecture",
+      "hours": [
+        2
+      ],
+      "source": {
+        "source_id": "course.ARCH1000.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=50453",
+        "edition": "2016-2017",
+        "locator": "ARCH 1000 / course description",
+        "retrieved_at": "2026-12-18T11:07:00.513443+00:00",
+        "content_hash": "37897d6a99665a38ec4f08b12ca481393da567e6746189b24e741f32a69e25a6",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": false,
+      "non_stem": false,
+      "repeat_condition": null
+    },
     "BUSA 1000": {
       "title": "Introduction to Business",
       "hours": [
@@ -44,7 +66,31 @@
       "business_only": false,
       "non_stem": false,
       "repeat_condition": null
+    },
+    "IT 4400": {
+      "title": "Directed Studies",
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source": {
+        "source_id": "course.IT4400.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=54576",
+        "edition": "2016-2017",
+        "locator": "IT 4400 / course description",
+        "retrieved_at": "2026-12-18T11:11:05.657212+00:00",
+        "content_hash": "20878b28c4d8d14e01855d48e5bf1007636adb8da361c6b80fec1d93c0ef76d0",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": false,
+      "non_stem": false,
+      "repeat_condition": null
     }
   },
-  "digest": "e5ea0c68fb69c28c5a5e4b06a248a9f972f96c87918927f202e521e606fa3884"
+  "digest": "a85663c0275766105dac6bddd3175893b736fde95d55ab5ec4f6af4d57376211"
 }

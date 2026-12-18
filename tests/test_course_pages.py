@@ -209,6 +209,20 @@ def test_documented_topics_follow_the_term_even_for_a_different_degree(first):
         Attempt.model_validate({**a.model_dump(), "credits": 2})
 
 
+@pytest.mark.parametrize("year", [2016, 2025])
+def test_open_hours_and_directed_study_come_from_individual_edition_pages(year):
+    row = Attempt(id="arch", course="ARCH 1000", credits=2, term=f"Summer {year + 1}", grade="B")
+    study = Attempt(id="it", course="IT 4400", credits=3, term=f"Spring {year + 1}", grade="B")
+    assert not directed_study(row) and directed_study(study)
+    sources = [credit_citation(a, catalog(CURRENT)) for a in (row, study)]
+    assert [s.hours for s in sources] == [[2], [1, 2, 3]]
+    assert all(s.edition == f"{year}-{year + 1}" for s in sources)
+    assert all("preview_course_nopop.php" in s.url for s in sources)
+    result = audit(AuditRequest(as_of="Fall 2026", attempts=[row, study]))
+    assert result.posted.validated and result.posted.applied == 5
+    assert any("§2.13" in note for note in result.posted.review)
+
+
 def test_every_form_link_resolves_to_its_own_repeat_rule():
     urls = json.loads((DATA / "repeat_links.json").read_text())
     sources = repeat_sources()

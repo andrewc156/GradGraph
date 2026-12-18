@@ -80,8 +80,5 @@ def passing_record(year: str, branch: str = "general") -> AuditRequest:
             row = Attempt(
                 id=code.replace(" ", ""), course=code, credits=credits, term=term, grade="B"
             )
-            if code == "ARCH 1000" and term == "Summer 2026":
-                row.credit_confirmed = True
-                row.evidence = "Synthetic confirmation of two posted ARCH 1000 hours"
             rows.append(row)
     return AuditRequest(year=year, branch=branch, as_of=f"Spring {start + 4}", attempts=rows)
