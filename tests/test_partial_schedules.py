@@ -140,3 +140,44 @@ def test_missing_fixed_course_is_explicitly_incomplete():
     plan = solve_plan(req, repairs=False)
     assert plan.status == "incomplete" and not plan.assignments
     assert "KSU 1101" in " ".join(plan.limits)
+
+
+@pytest.mark.parametrize("status", ["unknown", "waitlisted", "permission"])
+@pytest.mark.parametrize("swap", [False, True])
+def test_final_tie_prefers_an_open_section_and_replays_the_evidence_cost(status, swap):
+    listing = [section(number="A", status=status), section(number="B")]
+    if swap:
+        listing.reverse()
+    req = request(*listing, waitlist=True, complete=True)
+    req.record.approvals = [
+        Approval(
+            kind="permission", courses=[SENIOR], status="documented", evidence="Synthetic approval"
+        )
+    ]
+    result = solution(req)
+    assert result.assignments[0].crn == "B"
+    stage = result.objectives[-1]
+    assert stage.metric == "uncertain_courses" and stage.value == 0 and stage.proven
+    req.settings.pins = {SENIOR: FALL}
+    req.settings.section_locks = {SENIOR: "A"}
+    locked = solution(req)
+    assert locked.assignments[0].crn == "A"
+    assert locked.objectives[-1].value == 1
+    locked.objectives[-1].value = 0
+    assert "Objective totals mismatch" in check_plan(req, locked.model_dump(mode="json"))
+
+
+def test_partial_fallback_is_counted_once_as_an_uncertain_course():
+    plan = solution(request(section(status="full")))
+    assert plan.objectives[-1].metric == "uncertain_courses" and plan.objectives[-1].value == 1
+    assert plan.assignments[0].offering.state == "unknown"
+
+
+def test_last_tie_distinguishes_arranged_meetings_from_a_truly_asynchronous_section():
+    unknown = section().model_copy(update={"delivery": "online", "arranged": True})
+    req = request(unknown, section(number="B"), complete=True)
+    assert solution(req).assignments[0].crn == "B"
+    req.settings.pins = {SENIOR: FALL}
+    req.settings.section_locks = {SENIOR: "A"}
+    plan = solution(req)
+    assert not plan.complete_weeks and plan.objectives[-1].value == 1

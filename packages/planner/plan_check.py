@@ -46,6 +46,12 @@ def _metrics(req: PlanRequest, plan: PlanResult, unlisted: int):
                 ):
                     soft += 1
                 soft += len(set(interval.days) & set(prefs.avoid_days))
+    conditional = {
+        (s.course, s.term)
+        for week in plan.weeks
+        for s in week.sections
+        if s.status != "open" or not s.timing_known
+    }
     return {
         "finish": (plan.finish_index if plan.finish_index is not None else -1) + 1,
         "enrolled_hours": sum(plan.loads.values()),
@@ -55,6 +61,12 @@ def _metrics(req: PlanRequest, plan: PlanResult, unlisted: int):
         "idle_minutes": sum(w.gaps for w in plan.weeks),
         "campus_days": sum(w.campus_days for w in plan.weeks),
         "campus_changes": sum(w.changes for w in plan.weeks),
+        "uncertain_courses": sum(
+            item.offering.state in {"unknown", "assumed"}
+            or item.enrollment.coverage != "current"
+            or (item.attempt.course, item.attempt.term) in conditional
+            for item in plan.assignments
+        ),
     }
 
 

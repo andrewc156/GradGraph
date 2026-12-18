@@ -311,3 +311,42 @@ def test_summer_standing_crosses_a_finish_boundary_and_is_replayed():
     assert failure.status == "infeasible"
     assert any("warning" in note for note in failure.limits)
     assert "at most 24" in failure.conflicts[0]
+
+
+@pytest.mark.parametrize("branch", ["general", "ai", "cyber", "data"])
+def test_prefer_an_equally_early_full_plan_with_positive_forecasts_and_current_rules(branch):
+    result = proof(PlanRequest(record={"branch": branch}, settings={"time_limit": 8}))
+    assert result.status == "optimal" and result.finish == "Summer 2029"
+    assert sum(result.loads.values()) == 120 and max(result.loads.values()) == 17
+    assert all(row.offering.state == "forecast" for row in result.assignments)
+    assert all(row.enrollment.coverage == "current" for row in result.assignments)
+    assert result.objectives[-1].metric == "uncertain_courses"
+    assert result.objectives[-1].value == 0 and result.complete_weeks == []
+
+
+def test_an_earlier_conditional_finish_can_win_over_an_available_later_term():
+    req = near("CS 4850", terms=2)
+    req.snapshot = PlanRequest.model_validate(
+        req.model_dump()
+        | {
+            "snapshot": {
+                "source": "Synthetic listing",
+                "snapshot_date": "2026-12-18",
+                "synthetic": True,
+                "sections": [
+                    {
+                        "term": "Spring 2031",
+                        "course": "CS 4850",
+                        "crn": "A",
+                        "delivery": "asynchronous",
+                        "status": "open",
+                    }
+                ],
+            }
+        }
+    ).snapshot
+    early = proof(req)
+    assert early.finish == "Fall 2030" and early.objectives[-1].value == 1
+    req.settings.allow_unknown = False
+    later = proof(req)
+    assert later.finish == "Spring 2031" and later.objectives[-1].value == 0

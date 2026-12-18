@@ -279,6 +279,7 @@ class PlanningModel:
             "idle_minutes": section.gaps,
             "campus_days": section.campus_days,
             "campus_changes": section.changes,
+            "uncertain_courses": sum(section.uncertain),
         }
         first = {
             "earliest": ["finish"],

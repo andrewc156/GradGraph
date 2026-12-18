@@ -145,6 +145,12 @@ export function Evidence({
           preference adds one point per affected meeting, section or summer.
           Each missing travel minute adds one point.
         </p>
+        <p>
+          The last tiebreaker counts each course once if its registration rules
+          need confirmation, its offering is unknown or assumed, or its selected
+          section lacks open status or known timing. A positive forecast still
+          leaves seats and times unconfirmed.
+        </p>
         <Messages items={plan.limits} />
         <small>
           Degree {v.degree} · registration {v.registration} · forecast{" "}

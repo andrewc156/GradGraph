@@ -43,6 +43,7 @@ class SectionModel:
         rules = {o.code: o.entry.id for o in data.options}
         self.penalty = []
         self.unlisted = []
+        self.uncertain = []
         self.weeks = []
         self.unavailable = set()
         blocked_start = assumption("Hard start-time limit") if prefs.hard_start else None
@@ -81,6 +82,9 @@ class SectionModel:
                         specific=True,
                     )
                 )
+                current = option.entry.coverage == "current"
+                if not current or availability.state in {"assumed", "unknown"}:
+                    self.uncertain.append(chosen)
                 if availability.state != "scheduled":
                     if needs_section:
                         model.add(chosen == 0)
@@ -96,6 +100,8 @@ class SectionModel:
                         continue
                     decision = model.new_bool_var(f"section_{term}_{section.crn}")
                     available.append(decision)
+                    if current and (section.status != "open" or not section.timing_known):
+                        self.uncertain.append(decision)
                     components[code].append((section, decision))
                     slots.append((section, decision))
                     if prefs.preferred_delivery and section.delivery != prefs.preferred_delivery:
@@ -127,6 +133,8 @@ class SectionModel:
                         unlisted = model.new_bool_var("unconfirmed_section")
                         available.append(unlisted)
                         self.unlisted.append(unlisted)
+                        if current:
+                            self.uncertain.append(unlisted)
                     else:
                         self.unavailable.add((code, term))
                 model.add(sum(available) == chosen)
