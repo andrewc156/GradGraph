@@ -4,33 +4,41 @@ import csv
 import io
 import json
 import re
-from datetime import date
 from functools import cache
 from typing import Literal
 
 from pydantic import ConfigDict, Field, field_validator
 
 from .catalog import DATA
+from .forecast import ForecastIndex, Rows, compile_forecast
 from .records import Model, normalize_course, normalize_term
 from .schedule import Availability, Coverage, Section, SectionSnapshot
 
-OFFERINGS = DATA / "offerings"
+FORECAST_NOTICE = (
+    "The local forecast is missing or does not match the reviewed snapshot. "
+    "Check the published schedule or restore the forecast files."
+)
 
 
 @cache
-def _forecast():
-    index = json.loads((OFFERINGS / "forecast.json").read_text())
-    with (OFFERINGS / f"{index['snapshot_date']}.csv").open() as file:
-        rows = {row.pop("course"): row for row in csv.DictReader(file)}
-    return index, rows
+def _forecast() -> tuple[ForecastIndex | None, Rows]:
+    try:
+        expected, rows = compile_forecast(DATA)
+        stored = ForecastIndex.model_validate_json((DATA / "offerings/forecast.json").read_bytes())
+    except (OSError, ValueError, csv.Error):
+        return None, {}
+    if stored != expected:
+        return None, {}
+    return expected, rows
 
 
 def version() -> str:
-    return _forecast()[0]["version"]
+    index, _ = _forecast()
+    return index.version if index else "unavailable"
 
 
 def forecast_courses() -> set[str]:
-    """Limit picker options to courses the planner can schedule."""
+    """Retain only the forecast courses in the planner's undergraduate code range."""
     return {course for course in _forecast()[1] if 1000 <= int(course.split()[1][:4]) < 5000}
 
 
@@ -67,11 +75,20 @@ def availability(course: str, term: str, snapshot: SectionSnapshot | None = None
             )
 
     index, rows = _forecast()
-    complete = term in index["complete"].get(subject, [])
+    if index is None:
+        return Availability(
+            state="unknown",
+            formats=[],
+            complete=False,
+            source="KSU course forecast",
+            snapshot_date=None,
+            detail=FORECAST_NOTICE,
+        )
+    complete = term in index.complete.get(subject, [])
     code = rows.get(course, {}).get(term, "")
     formats = []
-    if code and all(part in index["formats"] for part in code.split("/")):
-        formats = [index["formats"][part] for part in code.split("/")]
+    if code and all(part in index.formats for part in code.split("/")):
+        formats = [index.formats[part] for part in code.split("/")]
         state = "forecast"
         detail = f"KSU forecasts {code}. Sections and times can change."
     elif complete:
@@ -84,14 +101,14 @@ def availability(course: str, term: str, snapshot: SectionSnapshot | None = None
     else:
         state = "unknown"
         detail = "The forecast lacks complete coverage for this subject and term."
-    if term in index["construction"]:
+    if term in index.construction:
         detail += " KSU is still updating this term."
     return Availability(
         state=state,
         formats=formats,
         complete=complete,
         source="KSU course forecast",
-        snapshot_date=date.fromisoformat(index["snapshot_date"]),
+        snapshot_date=index.snapshot_date,
         detail=detail,
     )
 

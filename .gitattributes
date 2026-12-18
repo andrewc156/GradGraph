@@ -1,0 +1,3 @@
+# Both byte streams contribute to the reviewed forecast version.
+data/sources/forecast.json text eol=lf
+data/offerings/*.csv text eol=lf

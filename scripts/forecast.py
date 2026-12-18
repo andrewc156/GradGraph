@@ -6,30 +6,16 @@ import hashlib
 import io
 import json
 import re
-from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
 from bs4 import BeautifulSoup
 
 from packages.planner.catalog import DATA
+from packages.planner.forecast import LEGEND, ForecastSource, compile_forecast
 from packages.planner.records import term_number
 
-SOURCE = DATA / "sources/forecast.json"
-OFFERINGS = DATA / "offerings"
-INDEX = OFFERINGS / "forecast.json"
-LEGEND = {
-    "F": "in_person",
-    "H": "hybrid",
-    "O(S)": "synchronous",
-    "O(A)": "asynchronous",
-    "O": "online",
-    "*": "unknown",
-    "-": "not_expected",
-    "FA": "Fall",
-    "SP": "Spring",
-    "SU": "Summer",
-}
+INDEX = DATA / "offerings" / "forecast.json"
 HEADER_CORRECTIONS = {"SP92": "SP29", "SP2O(A)": "SP28", "SP-29": "SP29"}
 
 
@@ -124,41 +110,15 @@ def extract(html: Path, meta: Path, candidate: Path) -> None:
         "construction": [term_name(code) for code in partial],
         "header_corrections": corrections,
     }
+    ForecastSource.model_validate(source)
     candidate.mkdir(parents=True, exist_ok=False)
     (candidate / f"{date}.csv").write_bytes(facts)
     (candidate / "forecast.json").write_text(json.dumps(source, indent=2) + "\n")
 
 
 def build() -> str:
-    source = json.loads(SOURCE.read_text())
-    raw = (OFFERINGS / f"{source['snapshot_date']}.csv").read_bytes()
-    if hashlib.sha256(raw).hexdigest() != source["facts_hash"]:
-        raise ValueError("Forecast CSV differs from reviewed facts")
-    formats = {key: source["legend"][key] for key in ("F", "H", "O(S)", "O(A)", "O", "*")}
-    complete = {}
-    flags = Counter()
-    reader = csv.DictReader(io.StringIO(raw.decode()))
-    for row in reader:
-        course = row.pop("course")
-        subject = course.split()[0]
-        terms = complete.setdefault(subject, set(row) - set(source["construction"]))
-        terms.difference_update(source["header_corrections"].get(subject, {}).values())
-        for term, value in row.items():
-            if value != "-" and not all(code in formats for code in value.split("/")):
-                terms.discard(term)
-                if value:
-                    flags[value] += 1
-    index = {
-        "version": hashlib.sha256(SOURCE.read_bytes() + raw).hexdigest(),
-        "snapshot_date": source["snapshot_date"],
-        "formats": formats,
-        "construction": source["construction"],
-        "complete": {
-            subject: sorted(terms, key=term_number) for subject, terms in complete.items()
-        },
-        "flags": flags,
-    }
-    return json.dumps(index, indent=2) + "\n"
+    index, _ = compile_forecast(DATA)
+    return json.dumps(index.model_dump(mode="json"), indent=2) + "\n"
 
 
 def main() -> None:

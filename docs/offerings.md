@@ -74,9 +74,13 @@ omits that term. The markers `blank`, `note` and `group` identify empty source c
 and courses offered as a group with no individual commitment. Those markers and malformed codes leave
 the subject and term incomplete. Header corrections follow adjacent terms and also mark coverage partial.
 
+An independent check of the December HTML reconciled 19,105 term cells across 2,123 rows, including merged columns. Of those codes, 2,116 fall within the planner’s 1000–4999 range. The CPE rows use the column headings because individual cells lack labels. Three blank CRJU 3312 cells have inconsistent mobile labels in construction terms. They remain unknown.
+
 KSU marked Fall 2028, Spring 2029 and Summer 2029 under construction. Positive entries remain forecasts.
 In partial terms, a dash or missing course leaves availability unknown. In complete terms, a missing
 course in a covered subject means KSU currently expects no offering. Never infer a weekly schedule from a forecast.
+
+On first use, the planner verifies the dated CSV, the capture metadata and the complete subject/term index together. Missing or inconsistent files produce an unavailable forecast revision and unknown availability. The planner explains the gap and still evaluates imported schedules. Disable unknown offerings to require evidence. [Forecast integrity tests](../tests/test_forecast_integrity.py) cover missing and changed inputs, section precedence and strict mode.
 
 ## Rebuild offline
 

@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from .catalog import Edition, catalog, upper_cs
 from .enrollment import Predicate, Registration, rulebook
 from .gpa import PENDING
-from .offerings import forecast_courses
+from .offerings import FORECAST_NOTICE, forecast_courses
 from .planning_data import earned_rows, history, new_grade, projected_attempt
 from .records import POINTS, Attempt, duplicate_codes
 from .scenario import PlanRequest
@@ -97,6 +97,8 @@ def domain(request: PlanRequest) -> Domain:
     limits = [
         "The search covers degree choices, modeled prerequisites, and electives with course details in the local registry. Other free or open-list electives could change the result."
     ]
+    if not known:
+        limits.append(FORECAST_NOTICE)
     gaps = []
     resident = [row for row in earned if row.instruction]
     majors = [r for r in rules if r.group in {"major", "electives"}]
