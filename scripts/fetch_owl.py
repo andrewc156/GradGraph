@@ -17,7 +17,7 @@ from packages.planner.records import normalize_course
 from packages.planner.semester import academic_terms, locator, term_for
 from scripts.owl_evidence import cases, course_detail, empty_result, missing_cases, read_detail
 
-INTERVAL = 1.0
+INTERVAL = 0.5
 THROTTLED_INTERVAL = 2.0
 INITIAL_BACKOFF = 6.0
 MAX_RETRIES = 7

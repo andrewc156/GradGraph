@@ -212,13 +212,13 @@ def test_resume_after_three_second_worker_respects_old_reservation_and_response_
     for term, code in requests:
         with httpx.Client(transport=httpx.MockTransport(transport)) as client:
             assert owl.fetch(client, tmp_path, term, code) == "unavailable"
-    assert [t - legacy["start"] for t in starts] == [3, 4.75]
+    assert [t - legacy["start"] for t in starts] == [3, 4.25]
     events = [json.loads(line) for line in log.read_text().splitlines()]
     assert events[0] == legacy
-    assert all(e["interval"] == 1 and e["next"] == e["finished"] + 1 for e in events[1:])
+    assert all(e["interval"] == 0.5 and e["next"] == e["finished"] + 0.5 for e in events[1:])
     owl.check_cache(tmp_path, requests)
-    # Reject a log that reserves one second from send but less than one from completion.
-    events[-1]["next"] = events[-1]["start"] + 1
+    # Reject a log that reserves a half-second from send instead of completion.
+    events[-1]["next"] = events[-1]["start"] + 0.5
     log.write_text("".join(json.dumps(e) + "\n" for e in events))
     with pytest.raises(ValueError, match="deadline"):
         owl.check_cache(tmp_path, requests)
@@ -245,16 +245,16 @@ def test_live_throttle_changes_the_floor_for_retries_other_workers_and_restarts(
             return httpx.Response(status, content=PAGE, headers=headers)
         return httpx.Response(200, content=PAGE)
 
-    assert owl.minimum_interval(tmp_path) == 1
+    assert owl.minimum_interval(tmp_path) == 0.5
     for course in ("CS 3305", "CS 3410", "CS 3502", "CS 3503"):
         with httpx.Client(transport=httpx.MockTransport(transport)) as client:
             assert owl.fetch(client, tmp_path, TERM, course) == "unavailable"
     assert owl.minimum_interval(tmp_path) == 2
-    assert [b - a for a, b in itertools.pairwise(starts)] == [1, wait] + [2] * (len(starts) - 3)
+    assert [b - a for a, b in itertools.pairwise(starts)] == [0.5, wait] + [2] * (len(starts) - 3)
     owl.check_cache(tmp_path, [(TERM, "CS 3305")])
     log = tmp_path / ".owl-requests.jsonl"
     events = [json.loads(line) for line in log.read_text().splitlines()]
-    events[-1].update(interval=1, throttled=False, next=events[-1]["finished"] + 1)
+    events[-1].update(interval=0.5, throttled=False, next=events[-1]["finished"] + 0.5)
     log.write_text("".join(json.dumps(e) + "\n" for e in events))
     with pytest.raises(ValueError, match="deadline"):
         owl.check_cache(tmp_path, [])
