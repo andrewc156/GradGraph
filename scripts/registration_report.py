@@ -1,9 +1,11 @@
 """Validate enrollment evidence and render its review scope offline."""
 
 import argparse
+import json
 from collections import Counter
 
-from packages.planner.catalog import CURRENT, ROOT, YEARS, catalog, policy_sources
+from packages.planner.catalog import CURRENT, DATA, ROOT, YEARS, Source, catalog, policy_sources
+from packages.planner.course_pages import load_pages
 from packages.planner.directory import load_directory
 from packages.planner.enrollment import rulebook, strict_cycles
 from packages.planner.records import DEPARTMENT_GPA, REPEATS
@@ -12,6 +14,7 @@ from scripts.course_directory import archive
 from scripts.owl_evidence import cases
 
 OUTPUT = ROOT / "docs" / "registration.md"
+REPEAT_LINKS = DATA / "repeat_links.json"
 
 
 def semester_review(book):
@@ -191,6 +194,23 @@ def degree_options(book) -> list[str]:
         unavailable = ", ".join(sorted(named - active)) or "None"
         lines.append(f"| {year} | {len(active)} of {len(named)} | {unavailable} |")
     return [*lines, "", "## Course rules", ""]
+
+
+def repeat_sources() -> dict[str, Source]:
+    result = {}
+    for year, policies in REPEATS.items():
+        references = {s.source_id: s for s in catalog(year).sources}
+        if pdf := archive(year):
+            references[pdf.source_id] = pdf
+        else:
+            pages = load_pages(year)
+            references.update({row.source.source_id: row.source for row in pages.entries.values()})
+        for code, entry in policies.items():
+            source = references.get(entry.source_id)
+            if not source or source.review_state != "checked" or source.edition != year:
+                raise ValueError(f"Review the repeat credit source for {code} in {year}")
+            result[source.source_id] = source
+    return result
 
 
 def report() -> str:
@@ -413,15 +433,10 @@ def report() -> str:
             "|---|---|---|---|",
         ]
     )
+    references = repeat_sources()
     for year, policies in sorted(REPEATS.items()):
-        references = {s.source_id: s for s in catalog(year).sources}
-        if pdf := archive(year):
-            references[pdf.source_id] = pdf
         for code, entry in sorted(policies.items()):
-            source = references[entry.source_id]
-            if source.review_state != "checked" or source.edition != year:
-                raise ValueError(f"Review the repeat credit source for {code} in {year}")
-            url = source.located(entry.locator).url
+            url = references[entry.source_id].located(entry.locator).url
             amounts = ", ".join(map(str, entry.hours))
             lines.append(f"| {year} | [{entry.locator}]({url}) | {amounts} | {entry.condition} |")
     return "\n".join(lines) + "\n"
@@ -431,12 +446,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    text = report()
-    if args.check:
-        if not OUTPUT.is_file() or OUTPUT.read_text() != text:
-            parser.error("Registration report is stale. Run make rebuild.")
-    else:
-        OUTPUT.write_text(text)
+    links = {key: item.url.partition("#")[0] for key, item in repeat_sources().items()}
+    outputs = {OUTPUT: report(), REPEAT_LINKS: json.dumps(links, sort_keys=True, indent=2) + "\n"}
+    for path, content in outputs.items():
+        if args.check:
+            if not path.is_file() or path.read_text() != content:
+                parser.error(f"{path.name} is stale. Run make rebuild.")
+        else:
+            path.write_text(content)
 
 
 if __name__ == "__main__":

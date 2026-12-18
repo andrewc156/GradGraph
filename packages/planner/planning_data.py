@@ -11,7 +11,8 @@ import ortools
 
 from .audit_types import AuditRequest
 from .catalog import YEARS, UnavailableCatalog, catalog, policy_sources
-from .directory import course_directory, instruction_year
+from .course_pages import PageDirectory
+from .directory import credit_directory, instruction_year
 from .enrollment import rulebook, topic_override
 from .gpa import posted_gpa
 from .graduation import graduation_checks
@@ -49,12 +50,15 @@ def credit_versions(request: PlanRequest):
     years.update(instruction_year(term) for term in request.settings.calendar)
     result = {}
     for year in years.intersection(YEARS):
-        index = course_directory(year)
+        index = credit_directory(year)
         try:
             version = catalog(year).version
         except UnavailableCatalog:
             version = None
-        result[year] = [version, index.manifest.model_dump(mode="json") if index else None]
+        if isinstance(index, PageDirectory):
+            result[year] = [version, index.digest]
+        else:
+            result[year] = [version, index.manifest.model_dump(mode="json") if index else None]
     return result
 
 

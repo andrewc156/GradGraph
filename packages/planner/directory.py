@@ -11,10 +11,12 @@ from typing import Self
 from pydantic import Field, StrictInt, model_validator
 
 from .catalog import CURRENT, DATA, YEARS, Course, Edition, Source, UnavailableCatalog, catalog
+from .course_pages import PageDirectory, PageEntry, course_pages
 from .records import Attempt, CourseCode, Identifier, Model, Term, academic_year, normalize_course
 from .semester import locator, term_code
 
 DIRECTORY = DATA / "sources/course_hours"
+DIRECTED = re.compile(r"\bdirected stud(?:y|ies)\b", re.IGNORECASE)
 
 
 class CourseHeading(Model):
@@ -58,9 +60,10 @@ class CreditManifest(Model):
 def directed_studies(
     entries: dict[str, CreditEntry], unresolved: dict[str, CourseHeading | None]
 ) -> list[str]:
-    heading = re.compile(r"\bdirected stud(?:y|ies)\b", re.IGNORECASE)
     return sorted(
-        code for code, item in (entries | unresolved).items() if item and heading.search(item.title)
+        code
+        for code, item in (entries | unresolved).items()
+        if item and DIRECTED.search(item.title)
     )
 
 
@@ -134,6 +137,10 @@ def course_directory(year: str) -> CreditDirectory | None:
         return None
 
 
+def credit_directory(year: str) -> CreditDirectory | PageDirectory | None:
+    return course_directory(year) or course_pages(year)
+
+
 def instruction_year(term: str) -> str:
     start = academic_year(term)
     year = f"{start}-{start + 1}"
@@ -171,14 +178,20 @@ class CreditCitation(Model):
 
 
 def stem_exclusion(course: str, term: str) -> str | None:
-    directory = course_directory(instruction_year(term))
+    directory = credit_directory(instruction_year(term))
+    if isinstance(directory, PageDirectory):
+        entry = directory.entries.get(course)
+        return entry.source.url if entry and entry.non_stem else None
     if directory and (page := directory.manifest.non_stem.get(course)):
         return directory.manifest.source.url.partition("#")[0] + f"#page={page}"
     return None
 
 
 def business_only(row: Attempt) -> str | None:
-    directory = course_directory(instruction_year(row.term))
+    directory = credit_directory(instruction_year(row.term))
+    if isinstance(directory, PageDirectory):
+        entry = directory.entries.get(row.course)
+        return entry.source.url if entry and entry.business_only else None
     if directory and (page := directory.manifest.business_only.get(row.course)):
         return directory.manifest.source.url.partition("#")[0] + f"#page={page}"
     return None
@@ -190,15 +203,15 @@ def directed_study(row: Attempt) -> bool:
     index = course_directory(year)
     if index:
         return row.course in index.manifest.directed_study
-    # The separately captured 2016–17 program names CS 4400 as Directed Studies.
-    return year == "2016-2017" and row.course == "CS 4400"
+    entry = term_entry(row)
+    return bool(entry and DIRECTED.search(entry.title))
 
 
-def term_entry(row: Attempt) -> Course | CreditEntry | None:
+def term_entry(row: Attempt) -> Course | CreditEntry | PageEntry | None:
     year = instruction_year(row.term)
     if year not in YEARS:
         return None
-    index = course_directory(year)
+    index = credit_directory(year)
     if index and (entry := index.entries.get(row.course)):
         return entry
     try:
@@ -208,8 +221,8 @@ def term_entry(row: Attempt) -> Course | CreditEntry | None:
     return course if course and course.detail_url else None
 
 
-def _hours(entry: Course | CreditEntry) -> list[int]:
-    if isinstance(entry, CreditEntry):
+def _hours(entry: Course | CreditEntry | PageEntry) -> list[int]:
+    if isinstance(entry, CreditEntry | PageEntry):
         return entry.hours
     return sorted({entry.credits, *entry.variable})
 
@@ -219,6 +232,15 @@ def credit_citation(row: Attempt, degree: Edition) -> CreditCitation | None:
     spec = degree.courses.get(row.course)
     year = degree.year if spec else instruction_year(row.term)
     entry = spec or term_entry(row)
+    if isinstance(entry, PageEntry):
+        return CreditCitation(
+            title=entry.title,
+            hours=entry.hours,
+            edition=year,
+            url=entry.source.url,
+            business_url=business_only(row),
+            non_stem_url=stem_exclusion(row.course, row.term),
+        )
     if not entry or isinstance(entry, CreditEntry):
         directory = course_directory(year)
         if not directory:

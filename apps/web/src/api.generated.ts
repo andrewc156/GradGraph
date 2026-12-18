@@ -1294,6 +1294,37 @@ export interface components {
             /** Proven */
             proven: boolean;
         };
+        /** PageDirectory */
+        PageDirectory: {
+            /** Edition */
+            edition: string;
+            /** Entries */
+            entries: {
+                [key: string]: components["schemas"]["PageEntry"];
+            };
+            /** Digest */
+            digest: string;
+        };
+        /** PageEntry */
+        PageEntry: {
+            /** Title */
+            title: string;
+            /** Hours */
+            hours: number[];
+            source: components["schemas"]["Source"];
+            /**
+             * Business Only
+             * @default false
+             */
+            business_only: boolean;
+            /**
+             * Non Stem
+             * @default false
+             */
+            non_stem: boolean;
+            /** Repeat Condition */
+            repeat_condition?: string | null;
+        };
         /** Placement */
         Placement: {
             attempt: components["schemas"]["Attempt"];
@@ -2318,7 +2349,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["CreditDirectory"] | null;
+                    "application/json": components["schemas"]["CreditDirectory"] | components["schemas"]["PageDirectory"] | null;
                 };
             };
             /** @description Validation Error */

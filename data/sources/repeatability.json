@@ -1,4 +1,14 @@
 {
+  "2016-2017": {
+    "AMST 3740": {
+      "hours": [
+        3
+      ],
+      "source_id": "course.AMST3740.2016-2017",
+      "locator": "AMST 3740 / Repeat credit",
+      "condition": "Document entirely different content from the previous offering"
+    }
+  },
   "2017-2018": {
     "AADS 3780": {
       "hours": [
@@ -1524,6 +1534,16 @@
       ],
       "source_id": "courses.2024-2025",
       "locator": "TPS 4490 / Repeat credit / PDF p. 1531",
+      "condition": "Document entirely different content from the previous offering"
+    }
+  },
+  "2025-2026": {
+    "AMST 3740": {
+      "hours": [
+        3
+      ],
+      "source_id": "course.AMST3740.2025-2026",
+      "locator": "AMST 3740 / Repeat credit",
       "condition": "Document entirely different content from the previous offering"
     }
   },

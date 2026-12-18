@@ -190,7 +190,6 @@ type FieldsProps = {
 function Fields({ row, courses, errors, update }: FieldsProps) {
   const code = normalizeCode(row.course);
   const repeat = repeatPolicy(code, row.term);
-  const page = repeat?.locator.match(/PDF p\. (\d+)$/)?.[1];
   const listing = courses[code];
   const term = attemptSchema.shape.term.safeParse(row.term);
   const hours =
@@ -201,13 +200,6 @@ function Fields({ row, courses, errors, update }: FieldsProps) {
     !!hours &&
     hours.hours.includes(Number(row.credits)) &&
     !printedHours(listing).includes(Number(row.credits));
-  const repeatUrl =
-    page &&
-    listing?.hours_year &&
-    listing.detail_url &&
-    inCatalogYear(listing, row.term)
-      ? listing.detail_url.split("#")[0] + "#page=" + page
-      : undefined;
   const suggestions = matches(row.course, courses);
   const elective = transferElective(code);
   const zero = zeroOption(code, row.term);
@@ -444,8 +436,8 @@ function Fields({ row, courses, errors, update }: FieldsProps) {
               ? "credit"
               : "credits"}{" "}
             per attempt.{" "}
-            {repeatUrl ? (
-              <a href={repeatUrl} target="_blank" rel="noreferrer">
+            {repeat.url ? (
+              <a href={repeat.url} target="_blank" rel="noreferrer">
                 {repeat.locator}
               </a>
             ) : (

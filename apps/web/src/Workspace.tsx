@@ -12,7 +12,7 @@ import {
   GitBranch,
 } from "lucide-react";
 import { useApi } from "./client";
-import { recordCourses } from "./recordTypes";
+import { type CourseIndex, recordCourses } from "./recordTypes";
 import { RecordEditor } from "./RecordEditor";
 import { Audit } from "./Audit";
 import {
@@ -202,9 +202,7 @@ export function Workspace({
   }
   const options = useApi<Schema["CatalogSummary"][]>("/catalogs");
   const degree = useApi<Schema["Edition"]>("/catalogs/" + profile.year);
-  const extra = useApi<Schema["CreditDirectory"] | null>(
-    "/course-credits/" + profile.year,
-  );
+  const extra = useApi<CourseIndex | null>("/course-credits/" + profile.year);
   const directory = extra.state === "ready" ? extra.value : null;
   const named = degree.state === "ready" ? degree.value.courses : undefined;
   const courses = useMemo(
@@ -537,6 +535,9 @@ export function Workspace({
                 <div className="notice">
                   Use accepted KSU course codes. Enter grades only on this
                   device. A projected grade never counts as posted credit.
+                  {directory &&
+                    "edition" in directory &&
+                    " Search covers the degree lists and selected other courses. You can still enter unlisted codes and document their hours."}
                   {extra.state !== "loading" &&
                     !directory &&
                     " Search covers the named degree courses for this catalog. You can still enter other codes and document their hours."}

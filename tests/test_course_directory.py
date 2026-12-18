@@ -152,7 +152,7 @@ def test_a_stale_supplement_cannot_supply_credits(tmp_path, problem):
         load_directory(CURRENT, tmp_path)
 
 
-def test_public_credit_index_has_exact_pages_and_leaves_missing_years_empty():
+def test_public_credit_index_has_exact_pages_or_individual_course_links():
     from fastapi.testclient import TestClient
 
     from apps.api.main import app
@@ -166,8 +166,15 @@ def test_public_credit_index_has_exact_pages_and_leaves_missing_years_empty():
         "page": 1086,
     }
     assert result["entries"]["CYBR 3397"]["hours"] == [3, 6, 9]
-    assert client.get("/course-credits/2016-2017").json() is None
-    assert client.get("/course-credits/2025-2026").json() is None
+    for year, query in [
+        ("2016-2017", "catoid=29&coid=48186"),
+        ("2025-2026", "catoid=79&coid=125808"),
+    ]:
+        pages = client.get("/course-credits/" + year).json()
+        assert pages["edition"] == year
+        course = pages["entries"]["AMST 3740"]
+        assert course["hours"] == [3] and "entirely different" in course["repeat_condition"]
+        assert course["source"]["url"].endswith(query)
     assert client.get("/course-credits/invalid").status_code == 404
 
 

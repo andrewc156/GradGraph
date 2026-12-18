@@ -1,19 +1,27 @@
 import { z } from "zod";
 import zeroHours from "../../../data/zero_hours.json";
 import repeatRules from "../../../data/sources/repeatability.json";
+import repeatLinks from "../../../data/repeat_links.json";
 import { academicYear, termSchema } from "./timeline";
 import type { Schema } from "./profile";
 
+const sources: Record<string, string> = repeatLinks;
 const repeats: Record<
   string,
-  Record<string, { hours: number[]; condition: string; locator: string }>
+  Record<
+    string,
+    { hours: number[]; condition: string; locator: string; source_id: string }
+  >
 > = repeatRules;
 
 export function repeatPolicy(course: string, term: string) {
   const value = termSchema.safeParse(term);
-  return value.success
-    ? repeats[academicYear(value.data)]?.[course]
-    : undefined;
+  if (!value.success) return;
+  const rule = repeats[academicYear(value.data)]?.[course];
+  if (!rule) return;
+  const base = sources[rule.source_id];
+  const page = rule.locator.match(/PDF p\. (\d+)$/)?.[1];
+  return { ...rule, url: base && page ? base + "#page=" + page : base };
 }
 
 const zeroOptions: Record<string, Record<string, string>> = zeroHours.editions;
@@ -43,12 +51,31 @@ export type Courses = Record<
   }
 >;
 
+export type CourseIndex = Schema["CreditDirectory"] | Schema["PageDirectory"];
+
 export function recordCourses(
   named: Courses,
-  directory?: Schema["CreditDirectory"] | null,
+  directory?: CourseIndex | null,
 ): Courses {
   if (!directory) return named;
   const courses: Courses = { ...named };
+  if ("edition" in directory) {
+    for (const [code, entry] of Object.entries(directory.entries)) {
+      if (code in named) continue;
+      const url = entry.source.url;
+      courses[code] = {
+        code,
+        title: entry.title,
+        credits: entry.hours[0],
+        variable: entry.hours.length > 1 ? entry.hours : [],
+        hours_year: directory.edition,
+        detail_url: url,
+        business_url: entry.business_only ? url : undefined,
+        non_stem_url: entry.non_stem ? url : undefined,
+      };
+    }
+    return courses;
+  }
   const source = directory.manifest.source;
   for (const [code, entry] of Object.entries(directory.entries)) {
     if (code in named) continue;

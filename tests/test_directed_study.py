@@ -51,6 +51,7 @@ def test_checked_codes_depend_on_the_actual_course_heading_and_term():
         for code in ["MTRE 4400", "STS 4400"]:
             assert not directed_study(posted(code, term=f"Fall {year}"))
     assert directed_study(posted("CS 4400", term="Fall 2016"))
+    assert directed_study(posted("CS 4400", term="Fall 2025"))
     for num in range(4401, 4405):
         assert directed_study(posted(f"PSYC {num}"))
         assert not directed_study(posted(f"PSYC {num}", term="Fall 2024"))

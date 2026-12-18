@@ -4,7 +4,6 @@ import argparse
 import json
 from itertools import combinations
 from typing import Literal
-from urllib.parse import parse_qs, urlsplit
 
 from pydantic import Field
 
@@ -22,6 +21,7 @@ from packages.planner.catalog import (
     ReviewLead,
     Rule,
     Source,
+    course_id,
     edition_version,
     policy_sources,
 )
@@ -135,25 +135,6 @@ def science_options(f: Facts) -> list[list[str]]:
             if single not in pair and not any(set(x) <= set(pair + [single]) for x in f.exclusions):
                 options.append(pair + [single])
     return options
-
-
-def course_id(url: str, year: str, code: str) -> int:
-    """Read the Acalog course identity for either public course display."""
-    parts = urlsplit(url)
-    query = parse_qs(parts.query, keep_blank_values=True)
-    value = query.get("coid", [])
-    if not (
-        parts.scheme == "https"
-        and parts.netloc == "catalog.kennesaw.edu"
-        and parts.path in {"/preview_course.php", "/preview_course_nopop.php"}
-        and query.get("catoid") == [str(EDITIONS[year]["catoid"])]
-        and len(value) == 1
-        and value[0].isascii()
-        and value[0].isdecimal()
-        and int(value[0]) > 0
-    ):
-        raise ValueError(f"Wrong course URL or catalog for {code}")
-    return int(value[0])
 
 
 def reviewed_courses(f: Facts) -> dict[str, Course]:

@@ -1,0 +1,50 @@
+{
+  "edition": "2016-2017",
+  "entries": {
+    "AMST 3740": {
+      "title": "American Popular Culture",
+      "hours": [
+        3
+      ],
+      "source": {
+        "source_id": "course.AMST3740.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=48186",
+        "edition": "2016-2017",
+        "locator": "AMST 3740 / course description",
+        "retrieved_at": "2026-12-18T10:54:43.722036+00:00",
+        "content_hash": "f9704c12bdb9d1b095ff6f43c2685e01ca14204485fad27ef18c10cb2fcd600f",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": false,
+      "non_stem": false,
+      "repeat_condition": "Document entirely different content from the previous offering"
+    },
+    "BUSA 1000": {
+      "title": "Introduction to Business",
+      "hours": [
+        3
+      ],
+      "source": {
+        "source_id": "course.BUSA1000.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=48382",
+        "edition": "2016-2017",
+        "locator": "BUSA 1000 / course description",
+        "retrieved_at": "2026-12-18T11:00:52.480743+00:00",
+        "content_hash": "a4fb348d97f4a12ca8cef16512bbdcc15adeaac1be46bf57fb5bf4f4d272b675",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": false,
+      "non_stem": false,
+      "repeat_condition": null
+    }
+  },
+  "digest": "e5ea0c68fb69c28c5a5e4b06a248a9f972f96c87918927f202e521e606fa3884"
+}

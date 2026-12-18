@@ -87,6 +87,9 @@ def test_only_published_options_fill_a_free_elective(code, amount, applicable):
         ("Fall 2030", 2, 2),
         ("Spring 2012", 2, 0),
         ("Spring 2026", 2, 0),
+        ("Spring 2026", 3, 3),
+        ("Fall 2016", 3, 3),
+        ("Summer 2017", 2, 0),
     ],
 )
 def test_open_list_credits_follow_instruction_year_and_expose_a_gap(term, amount, applied):
@@ -204,12 +207,27 @@ def test_unavailable_credit_source_breaks_a_saved_version_without_removing_its_d
     req = PlanRequest(record=record, settings={"start": "Fall 2030", "terms": 1})
     plan = solve_plan(req, repairs=False)
     assert plan.validated and not plan.assignments
-    for module in (planning_data, directory):
-        monkeypatch.setattr(module, "course_directory", lambda _: None)
+    monkeypatch.setattr(directory, "course_directory", lambda _: None)
     assert planning_data.versions(req).policies != plan.version.policies
     assert check_plan(req, plan.model_dump(mode="json"))
     replay = solve_plan(req, repairs=False)
     assert replay.validated and replay.loads == {"Fall 2030": 3}
+
+
+def test_losing_an_individual_page_invalidates_that_term_even_when_the_degree_is_unchanged(
+    monkeypatch,
+):
+    from packages.planner import directory, planning_data
+
+    record = replace({"PSYC 1101"}, extra("BUSA 1000", 3, "Fall 2025"))
+    req = PlanRequest(record=record, settings={"start": "Fall 2030", "terms": 1})
+    plan = solve_plan(req, repairs=False)
+    assert plan.validated and not plan.assignments
+    monkeypatch.setattr(directory, "course_pages", lambda _: None)
+    changed = planning_data.versions(req)
+    assert changed.degree == plan.version.degree and changed.policies != plan.version.policies
+    assert check_plan(req, plan.model_dump(mode="json"))
+    assert allocate(record).remaining == 3
 
 
 def test_record_and_audit_cite_the_credit_value_from_the_actual_instruction_year():

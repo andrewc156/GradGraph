@@ -111,6 +111,21 @@ The PDF importer leaves `topic_hours` empty. Keep each reviewed semester value i
 
 The 2016–17 and 2025–26 course details use individual pages. At the time of review, the [KSU repository's undergraduate collection](https://soar.kennesaw.edu/collections/80cbb741-d359-485f-835c-c4175c489f91) listed neither full-year PDF. The former 2016–17 repository handle did not resolve to a publication. No later index fills either gap.
 
+### Verify individual pages outside the degree lists
+
+Store a separate folder for each edition. Use the same rendered course and metadata format as above, for example `AMST3740.txt` and `AMST3740.meta`. Keep the original publication menu. The first command below checks the installed entries. The next two stage a change without overwriting an existing review.
+
+```sh
+uv run python -m scripts.course_pages 2025-2026 /tmp/extra
+uv run python -m scripts.course_pages 2025-2026 /tmp/extra --candidate /tmp/partial.json
+# Review the staged facts and save the checked entries as /tmp/reviewed.json.
+uv run python -m scripts.course_pages 2025-2026 /tmp/extra --package /tmp/reviewed.json /tmp/2025-2026.pages.json
+```
+
+Review each title, credit choice, directed study designation, business or STEM exclusion and repeat condition against the entire description. Set `source.review_state` to `checked` only for reviewed entries. Omit ambiguous entries. Packaging compares every fact and digest with its capture. Compare the changes with the old index, then place the reviewed file in [course_hours](../data/sources/course_hours). Keep the degree's named courses in its own directory.
+
+For each affirmative topic rule, use the same hours, source ID and condition in [repeatability.json](../data/sources/repeatability.json), with the locator `AMST 3740 / Repeat credit` for that example. Run `make rebuild` and `make catalogs` to check the correspondence and rebuild the form links and zero-hour options. The [page tests](../tests/test_course_pages.py) cover ambiguous notes, tampered facts and term-specific credit. Search covers only the captured courses. Unlisted entries still need confirmation.
+
 ### Verify the eCore agreement
 
 Select Kennesaw State University on the [USG equivalency page](https://ecore.usg.edu/courses/course-equivalency/) linked by [KSU](https://www.kennesaw.edu/ecore/courses.php). Save the rendered text with tab-separated cells, its effective dates and the retrieval record in a sibling `.meta` file. Use the reviewed KSU PDF and its own metadata.

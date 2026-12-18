@@ -575,6 +575,46 @@ test("a distinct topic links to the repeat note and accepts its variable credits
   await expect(page.getByText("2 / 120 applied")).toBeVisible();
 });
 
+test("repeat evidence follows the attempt across individual course pages and PDF editions", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New plan" }).click();
+  await page.getByLabel("Catalog on record").selectOption("2025-2026");
+  await page.getByRole("button", { name: "Add course" }).click();
+  const editor = page.locator(".record-compose");
+  const term = editor.getByLabel("Term", { exact: true });
+  await term.fill("Fall 2025");
+  await editor
+    .getByLabel("Course code or title")
+    .fill("American Popular Culture");
+  await page
+    .getByRole("button", { name: /AMST 3740 American Popular Culture/ })
+    .click();
+  await editor.getByText("Topic, evidence and exceptions").click();
+  const rule = editor.getByRole("link", { name: /AMST 3740 .* Repeat credit/ });
+  await expect(rule).toHaveAttribute("href", /catoid=79&coid=125808$/);
+  await expect(editor).toContainText("entirely different content");
+  await term.fill("Spring 2017");
+  await expect(rule).toHaveAttribute("href", /catoid=29&coid=48186$/);
+  await term.fill("Fall 2024");
+  await expect(rule).toHaveAttribute(
+    "href",
+    /2024-2025-undergrad-catalog\.pdf#page=\d+$/,
+  );
+  await term.fill("Fall 2025");
+  await editor
+    .getByRole("combobox", { name: "Grade", exact: true })
+    .selectOption("A");
+  await editor.getByLabel("Topic", { exact: true }).fill("Advertising");
+  await editor
+    .getByLabel("Evidence", { exact: true })
+    .fill("Distinct syllabus verified");
+  await editor.getByLabel(/Separate credit for documented/).check();
+  await page.getByRole("button", { name: "Save course", exact: true }).click();
+  await expect(page.getByText("3 / 120 applied")).toBeVisible();
+});
+
 test("search a course beyond the degree lists and correct a mismatched hour claim", async ({
   page,
 }) => {

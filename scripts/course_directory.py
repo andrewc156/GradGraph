@@ -14,7 +14,8 @@ from subprocess import SubprocessError
 
 from pydantic import ValidationError
 
-from packages.planner.catalog import CURRENT, DATA, YEARS, Edition, Source, catalog
+from packages.planner.catalog import CURRENT, DATA, YEARS, Edition, Source, catalog, course_id
+from packages.planner.course_pages import PageDirectory, load_pages
 from packages.planner.directory import (
     DIRECTORY,
     CourseHeading,
@@ -24,7 +25,7 @@ from packages.planner.directory import (
     directed_studies,
     load_directory,
 )
-from packages.planner.records import LEARNING_SUPPORT
+from packages.planner.records import LEARNING_SUPPORT, REPEATS
 from scripts.catalogs import SOURCES, Facts
 from scripts.course_evidence import pages_of, read_pdf
 
@@ -187,6 +188,23 @@ def publication(degree: Edition) -> Source:
     return match
 
 
+def verify_grants(book: PageDirectory) -> None:
+    """Keep the small form lookup synchronized with the reviewed original."""
+    degree = catalog(book.edition)
+    if overlap := book.entries.keys() & degree.courses.keys():
+        raise ValueError(f"Use named degree entries for {sorted(overlap)}")
+    used = {
+        course_id(entry.detail_url, degree.year, code)
+        for code, entry in degree.courses.items()
+        if entry.detail_url
+    }
+    if any(course_id(e.source.url, book.edition, c) in used for c, e in book.entries.items()):
+        raise ValueError(f"Duplicate named course link in {degree.year}")
+    rules = {code: grant for code, row in book.entries.items() if (grant := row.repeat(code))}
+    if rules != REPEATS.get(book.edition, {}):
+        raise ValueError(f"Review topic credit rules for {book.edition}")
+
+
 def verify(book: CreditDirectory, degree: Edition):
     source = publication(degree)
     actual = book.manifest.source
@@ -271,9 +289,13 @@ def main():
                     data.write(encode(book.entries))
                 with meta.open("x") as out:
                     out.write(book.manifest.model_dump_json(indent=2) + "\n")
-            else:
-                if not args.year and not archive(year):
+            elif not args.pdf and not archive(year):
+                if year not in REPEATS and not (DIRECTORY / f"{year}.pages.json").is_file():
+                    print(f"{year} · no additional course pages")
                     continue
+                book = load_pages(year, DIRECTORY)
+                verify_grants(book)
+            else:
                 book = load_directory(year, DIRECTORY)
                 verify(book, degree)
                 m = book.manifest
@@ -289,9 +311,12 @@ def main():
                 for code, entry in book.entries.items()
                 if 0 in entry.hours
             }
-            print(
-                f"{year} · {book.manifest.count} entries · {len(book.manifest.unresolved)} headings to review"
-            )
+            if isinstance(book, PageDirectory):
+                print(f"{year} · {len(book.entries)} additional course pages")
+            else:
+                print(
+                    f"{year} · {book.manifest.count} entries · {len(book.manifest.unresolved)} headings to review"
+                )
         if not args.year:
             index = DATA / "zero_hours.json"
             expected = (

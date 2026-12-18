@@ -5,7 +5,8 @@ import hashlib
 from itertools import pairwise
 
 from packages.planner.catalog import ROOT, YEARS, catalog, policy_sources
-from packages.planner.directory import course_directory
+from packages.planner.course_pages import course_pages
+from packages.planner.directory import DIRECTED, course_directory
 from packages.planner.history import difference
 from packages.planner.library import library
 from packages.planner.semester import DIRECTORY as SEMESTERS
@@ -218,7 +219,7 @@ def report() -> str:
             "## Courses outside the degree lists",
             "",
             (
-                "The [per-edition credit indexes](../data/sources/course_hours) include course codes, titles, allowed hours and one-based PDF pages. "
+                "The [per-edition credit indexes](../data/sources/course_hours) include course codes, titles, allowed hours and individual course links or one-based PDF pages. "
                 "Coverage is partial. A manifest flags unresolved headings and explicit BBA and STEM restrictions for the year of instruction. "
                 "It preserves distinct options such as 3, 6 or 9 and excludes unclear statements. "
                 "Zero-credit entries cannot fill a requirement. A matching entry gives no registration permission, course equivalence or repeat authorization. "
@@ -282,6 +283,18 @@ def report() -> str:
                 f"[Archive and checksums](../data/sources/course_hours/{e.year}.json), "
                 f"[PDF pp. {m.first}–{m.last}]({m.source.url}#page={m.first}). "
                 "Headings without a clear credit entry include " + ", ".join(m.unresolved) + "."
+            )
+        elif extra := course_pages(e.year):
+            rows = extra.entries.values()
+            lines.append(
+                f"The [additional course pages](../data/sources/course_hours/{e.year}.pages.json) "
+                f"cover {len(rows)} entries outside the degree lists. "
+                f"These include {sum(bool(DIRECTED.search(row.title)) for row in rows)} directed studies, "
+                f"{sum(row.business_only for row in rows)} BBA restrictions, "
+                f"{sum(row.non_stem for row in rows)} STEM exclusions, "
+                f"{sum(0 in row.hours for row in rows)} zero-hour options and "
+                f"{sum(bool(row.repeat_condition) for row in rows)} conditional repeat rules. "
+                "Confirm unlisted credit with KSU."
             )
         else:
             lines.append("No wider credit index for this year. Confirm unlisted credit with KSU.")

@@ -131,6 +131,9 @@
                       "$ref": "#/components/schemas/CreditDirectory"
                     },
                     {
+                      "$ref": "#/components/schemas/PageDirectory"
+                    },
+                    {
                       "type": "null"
                     }
                   ],
@@ -3851,6 +3854,88 @@
           "proven"
         ],
         "title": "ObjectiveResult"
+      },
+      "PageDirectory": {
+        "properties": {
+          "edition": {
+            "type": "string",
+            "title": "Edition"
+          },
+          "entries": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/PageEntry"
+            },
+            "type": "object",
+            "minProperties": 1,
+            "title": "Entries"
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Digest"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "edition",
+          "entries",
+          "digest"
+        ],
+        "title": "PageDirectory"
+      },
+      "PageEntry": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 240,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "hours": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "maxItems": 19,
+            "minItems": 1,
+            "title": "Hours"
+          },
+          "source": {
+            "$ref": "#/components/schemas/Source"
+          },
+          "business_only": {
+            "type": "boolean",
+            "title": "Business Only",
+            "default": false
+          },
+          "non_stem": {
+            "type": "boolean",
+            "title": "Non Stem",
+            "default": false
+          },
+          "repeat_condition": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Repeat Condition"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "hours",
+          "source"
+        ],
+        "title": "PageEntry"
       },
       "Placement": {
         "properties": {

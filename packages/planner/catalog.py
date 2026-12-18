@@ -132,6 +132,25 @@ class Source(Model):
         return self
 
 
+def course_id(url: str, year: str, code: str) -> int:
+    """Read the Acalog course identity for either public course display."""
+    parts = urlsplit(url)
+    query = parse_qs(parts.query, keep_blank_values=True)
+    value = query.get("coid", [])
+    if not (
+        parts.scheme == "https"
+        and parts.netloc == "catalog.kennesaw.edu"
+        and parts.path in {"/preview_course.php", "/preview_course_nopop.php"}
+        and query.get("catoid") == [str(EDITIONS[year]["catoid"])]
+        and len(value) == 1
+        and value[0].isascii()
+        and value[0].isdecimal()
+        and int(value[0]) > 0
+    ):
+        raise ValueError(f"Wrong course URL or catalog for {code}")
+    return int(value[0])
+
+
 class CourseEntry(Model):
     title: str = Field(min_length=1, max_length=240)
     hours: list[int] = Field(min_length=1, max_length=18)

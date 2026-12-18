@@ -85,6 +85,7 @@ def test_later_degree_is_discovered_without_enabling_new_policy_or_replacing_an_
     invoke("-m", "scripts.import_catalog", str(file), "--year", NEXT)
     invoke("-m", "scripts.catalogs", "--year", NEXT)
     invoke("-m", "scripts.catalogs", "--year", NEXT, "--check")
+    assert "no additional course pages" in invoke("-m", "scripts.course_directory", "--year", NEXT)
     inventory = json.loads(invoke("-m", "packages.planner", "catalogs"))
     assert inventory[-1]["available"] and inventory[-1]["version"] != catalog(CURRENT).version
     assert inventory[:-1] == missing[:-1]

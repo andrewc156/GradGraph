@@ -1,0 +1,74 @@
+{
+  "edition": "2025-2026",
+  "entries": {
+    "AMST 3740": {
+      "title": "American Popular Culture",
+      "hours": [
+        3
+      ],
+      "source": {
+        "source_id": "course.AMST3740.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=79&coid=125808",
+        "edition": "2025-2026",
+        "locator": "AMST 3740 / course description",
+        "retrieved_at": "2026-12-18T10:51:21.192905+00:00",
+        "content_hash": "91aa1899945babdd7b2d93258ad81c2a37681719aa76e5fcc1216251dd078d59",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": false,
+      "non_stem": false,
+      "repeat_condition": "Document entirely different content from the previous offering"
+    },
+    "BUSA 1000": {
+      "title": "Introduction to Business",
+      "hours": [
+        3
+      ],
+      "source": {
+        "source_id": "course.BUSA1000.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=79&coid=126002",
+        "edition": "2025-2026",
+        "locator": "BUSA 1000 / course description",
+        "retrieved_at": "2026-12-18T10:58:48.906426+00:00",
+        "content_hash": "a42436f21cef7f96e9849716a408f533164e2719fe7d65427dc316158291de4c",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": false,
+      "non_stem": false,
+      "repeat_condition": null
+    },
+    "CS 4400": {
+      "title": "Directed Studies",
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source": {
+        "source_id": "course.CS4400.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=79&coid=126155",
+        "edition": "2025-2026",
+        "locator": "CS 4400 / course description",
+        "retrieved_at": "2026-12-18T10:56:46.337159+00:00",
+        "content_hash": "65f48fdba45bc5d3afe2c33c1ad44a3ed5b053ecf6fe1aeb2de90a22ec5543b8",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": false,
+      "non_stem": false,
+      "repeat_condition": null
+    }
+  },
+  "digest": "c72edb7d1e2834eeddc90711b89de0a34b1815ded9b71decc67b5efb13457fe3"
+}
