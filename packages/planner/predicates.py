@@ -15,7 +15,7 @@ from .enrollment import (
     prerequisite_routes,
     registration_credit,
 )
-from .records import term_number
+from .prior_credit import PriorCredit
 from .scenario import PlanRequest
 
 type Truth = int | cp_model.IntVar
@@ -40,6 +40,7 @@ class EnrollmentModel:
         self.by_code = defaultdict(list)
         self.support = defaultdict(list)
         self.gates = {}
+        self.credit = PriorCredit(model, data, placements, self.terms)
         self.hour_checks: dict[tuple[int, int, bool], Condition] = {}
         self.prior = defaultdict(list)
         for row in data.earlier:
@@ -55,6 +56,9 @@ class EnrollmentModel:
         for option in data.options:
             target = option.row.id
             for t, active in placements[target].items():
+                if option.entry.rule.operator in {"standing", "earned"}:
+                    self.credit.require(t, option.entry.rule, active)
+                    continue
                 condition = self.compile(option, t, option.entry.rule)
                 model.add(active <= condition.valid)
                 for source, without in condition.without.items():
@@ -65,6 +69,8 @@ class EnrollmentModel:
                     model.add(required + without <= 1)
                     model.add(self.rank[source] > self.rank[target]).only_enforce_if(required)
                     self.support[source].append(required)
+        for source, required in self.credit.support():
+            self.support[source].append(required)
 
     def gate(self, values, *, any_of: bool) -> Truth:
         decisive = int(any_of)
@@ -127,52 +133,11 @@ class EnrollmentModel:
         )
 
     def earned_before(self, t: int, hours: int, institutional: bool) -> Condition:
-        # Count earned hours only once, before the target term. The degree model
-        # excludes conflicting credit groups and allows one new slot per identity.
-        data = self.data
-        prior = {data.identity(r): r for r in data.earned}
-        for other in self.data.options:
-            row = other.row
-            if (
-                other.fixed
-                and row.earned
-                and term_number(row.term) < term_number(self.terms[t])
-                and (
-                    data.identity(row) not in prior
-                    or data.rank(row) > data.rank(prior[data.identity(row)])
-                )
-            ):
-                prior[data.identity(row)] = row
-
-        def eligible_hours(row):
-            if not row or (institutional and not row.instruction):
-                return 0
-            return row.credits if registration_credit(row) else 0
-
-        baseline = sum(eligible_hours(r) for r in prior.values())
-        gains = {}
-        low = high = baseline
-        for other in self.data.options:
-            row = other.row
-            if other.fixed or not row.earned:
-                continue
-            previous = prior.get(data.identity(row))
-            if previous and data.rank(previous) > data.rank(row):
-                continue
-            gain = eligible_hours(row) - eligible_hours(previous)
-            if gain:
-                available = self.available(other, t, "prior")
-                if isinstance(available, int) and not available:
-                    continue
-                gains[row.id] = gain * available
-                low += min(0, gain)
-                high += max(0, gain)
-        if low >= hours or high < hours:
-            return Condition(int(low >= hours))
-
-        # Reuse the total so removing one predecessor takes a single difference.
-        total = self.model.new_int_var(0, high, "earned_before")
-        self.model.add(total == baseline + sum(gains.values()))
+        # A threshold nested in an alternative needs a full truth value, including
+        # what happens to that alternative if any contributing course is removed.
+        balance = self.credit.count(t, institutional)
+        if balance.low >= hours or balance.high < hours:
+            return Condition(int(balance.low >= hours))
 
         def reaches(value):
             eligible = self.model.new_bool_var("standing")
@@ -180,7 +145,14 @@ class EnrollmentModel:
             self.model.add(value < hours).only_enforce_if(~eligible)
             return eligible
 
-        return Condition(reaches(total), {i: reaches(total - delta) for i, delta in gains.items()})
+        return Condition(
+            reaches(balance.total),
+            {
+                key: reaches(balance.total - gain * self.credit.prior(key, t))
+                for key, gain in balance.gains.items()
+                if gain > 0
+            },
+        )
 
     def compile(self, option: Option, t: int, node: Predicate) -> Condition:
         entry = option.entry

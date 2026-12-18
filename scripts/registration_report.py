@@ -104,6 +104,8 @@ def report() -> str:
             "[Hour prerequisites](../tests/test_earned_hours.py) count earned credit before the term. "
             "An explicit class standing condition uses only KSU instruction under §2.16. "
             "A total earned hours condition, such as HIST 3304, includes accepted external credit. "
+            "The [exhaustive credit checks](../tests/test_hour_routes.py) compare all 13,824 placements in 24 cases, "
+            "including repeats that change residence without increasing earned credit. "
             "[Random curricula](../tests/test_random_curricula.py) compare the real solver with exhaustive assignments under two sets of credit caps. "
             "[Objective tests](../tests/test_objective_search.py) enumerate schedules with three required and two optional courses under all three profiles. "
             "The [integrated plan suite](../tests/test_degree_plan.py) replays eligibility and actual credit use."
