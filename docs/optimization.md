@@ -2,6 +2,18 @@
 
 The planner generates one course pool from the selected degree, the registration book, student inputs and prerequisites. A missing forecast row never removes a course from that pool. Availability and preferences can still rule out individual placements. Courses outside the registration book may change the result, so the app identifies its search scope.
 
+## How early could a student finish?
+
+First calculate how many hours the student would have if their fixed enrollments ended at the entered grades. Count repetitions and duplicate awards once. Every committed course uses space in its term, even if it earns nothing. Its workload plus the hours still missing from 120 give a lower bound on future enrollment. The first term where the caps can accommodate that many credits bounds the finish date.
+
+The [credit calculation](../packages/planner/credit_bound.py) also checks each requirement on its own. It adds the hours still needed after optimistically offering every eligible posted credit to each rule. A separate combined bound uses each eligible input once. Both allow more freedom than a real allocation. The calculation takes the largest of these bounds and the deficits for total hours, upper division, residence and upper-division major residence. Adding the different deficits together could count a single class more than once. Repeating that calculation with smaller caps gives a lower bound on peak load.
+
+For example, start in Spring 2027 with no credit, a 15-hour regular cap and a 13-hour summer cap. The first eight terms include three summers, so they hold at most 114 hours. Nine terms at a peak of 13 would hold 117. A nine-term plan with 120 hours and a peak of 14 reaches all three bounds. The course search still has to demonstrate that the student can actually take every class.
+
+Without sections or work, first try to reach those bounds using named courses. For an exact fit at the minimum raw hours, every earned hour must count once. A donor must cover its own requirement plus its carryover. A documented substitution can split its actual hours across several requirements. A waiver leaves replacement hours. Uncertain courses are allowed in this trial and carry their normal cost. The trial prefers one fewer uncertain course over every possible change in repeated hours, using the 30-hour maximum times the horizon plus one. The full search must separately prove any positive tie-break cost.
+
+For the [waiver cases](../tests/test_credit_bound.py), a seven-hour science requirement still needs two four-hour sciences. A waiver of the carryover creates a replacement hour. The minimum is now 121 raw credits. A student with 97 usable credits already on the record needs at least 24 more. A schedule with three eight-hour terms under a nine-hour cap demonstrates the best finish and peak.
+
 ## A bound for a large pool
 
 Each course in a plan must be a real option. To avoid searching hundreds of interchangeable choices on every request, the solver can first ask how well a plan could do with fewer restrictions on unrequested free electives.

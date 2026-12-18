@@ -5,6 +5,7 @@ from time import perf_counter
 
 from ortools.sat.python import cp_model
 
+from .credit_bound import minimum_workload, tighten_exact_hours
 from .model import PlanningModel
 from .outcome import ObjectiveResult, Status
 from .scenario import credit_limit
@@ -40,9 +41,7 @@ def _floor(instance: PlanningModel) -> dict[str, int]:
         for o in instance.data.options
         if o.fixed
     ]
-    minimum = max(
-        0, 120 - sum(row.credits for row in instance.data.earned), sum(h for _, h in fixed)
-    )
+    minimum = minimum_workload(instance)
     first = next((i for i in range(due + 1) if sum(capacity[:i]) >= minimum), due + 1)
     first = max(
         [first, *[i for i, _ in fixed], *[prefs.calendar.index(t) + 1 for t in prefs.pins.values()]]
@@ -55,31 +54,40 @@ def _floor(instance: PlanningModel) -> dict[str, int]:
     return bounds
 
 
-def _tighten_exact_hours(probe: cp_model.CpModel, instance: PlanningModel, enrolled_hours: int):
-    """Expose the consequences of using every available hour in the lower-bound trial."""
-    if enrolled_hours + sum(row.credits for row in instance.data.earned) != 120:
-        return
-    allocation = instance.allocation
-    carry = {m.rule.donor for m in allocation.matches.values() if not m.exempt and m.rule.donor}
-    for key, match in allocation.matches.items():
-        if match.exempt or match.rule.donor:
-            continue
-        hours = sum(choice.credit.hours * choice.take for choice in match.choices)
-        # Each carryover moves one hour out of a unique donor. A waiver has a
-        # replacement bucket, so an exact fit leaves no other surplus anywhere.
-        probe.add(hours == match.rule.hours + int(key in carry))
-    for key, selected in instance.selected.items():
-        # A scoped substitution can divide a single input among several outputs.
-        probe.add(selected <= sum(allocation.consumed[key]))
-
-
-def _values(instance: PlanningModel, solver: cp_model.CpSolver) -> list[ObjectiveResult]:
-    return [
-        ObjectiveResult(
-            metric=name, value=solver.value(expr), bound=solver.value(expr), proven=True
+def _seed(instance: PlanningModel, floors: dict[str, int], seconds: float) -> Search:
+    """Try the arithmetic bounds for the leading goals, allowing uncertain courses."""
+    prefs = instance.request.settings
+    if prefs.fixed or prefs.flexible or instance.request.snapshot or seconds < 0.1:
+        return Search("timeout")
+    probe = instance.model.clone()
+    if instance.bound:
+        probe.add(instance.bound.used == 0)
+    objectives = instance.objectives
+    prefix = []
+    for name, expr in objectives.items():
+        if name == "uncertain_courses":
+            break
+        lower = floors.get(name, 0)
+        probe.add(expr == lower)
+        prefix.append(ObjectiveResult(metric=name, value=lower, bound=lower, proven=True))
+    tighten_exact_hours(probe, instance, floors["enrolled_hours"])
+    # Each repeat contributes to a term load of at most 30. One fewer
+    # uncertain course must outweigh every possible change in repeated hours.
+    probe.minimize(
+        cp_model.LinearExpr.weighted_sum(
+            [objectives["uncertain_courses"], objectives["repeated_hours"]],
+            [30 * prefs.terms + 1, 1],
         )
-        for name, expr in instance.objectives.items()
-    ]
+    )
+    trial = _solver(prefs.seed, min(1.4, seconds / 2))
+    if trial.solve(probe) not in {cp_model.OPTIMAL, cp_model.FEASIBLE}:
+        return Search("timeout")
+    # Only values at arithmetic lower bounds transfer from a restricted
+    # search. Leave both tie breaks to the unrestricted proof.
+    for stage in prefix:
+        instance.model.add(objectives[stage.metric] == stage.value)
+    tighten_exact_hours(instance.model, instance, floors["enrolled_hours"])
+    return Search("feasible", trial, prefix, named=trial if instance.bound else None)
 
 
 def _bound(name: str, floors: dict[str, int], instance: PlanningModel, witness) -> int:
@@ -105,20 +113,10 @@ def optimize(instance: PlanningModel, stop: float) -> Search:
     model.add(instance.objectives["enrolled_hours"] >= floors["enrolled_hours"])
     if prefs.objective == "balanced":
         model.add(instance.peak >= floors["peak"])
-    if not prefs.fixed and not prefs.flexible and not instance.request.snapshot and left >= 0.6:
-        probe = model.clone()
-        if instance.bound:
-            probe.add(instance.bound.used == 0)
-        for name, expr in instance.objectives.items():
-            probe.add(expr == floors.get(name, 0))
-        _tighten_exact_hours(probe, instance, floors["enrolled_hours"])
-        trial = _solver(prefs.seed, min(1.4, left / 3))
-        status = trial.solve(probe)
-        if status in {cp_model.OPTIMAL, cp_model.FEASIBLE}:
-            return Search("optimal", trial, _values(instance, trial))
-    best = Search("timeout")
+    best = _seed(instance, floors, left)
     metrics = list(instance.objectives.items())
-    for i, (name, expr) in enumerate(metrics):
+    start = len(best.stages)
+    for i, (name, expr) in enumerate(metrics[start:], start):
         if best.solver:
             lower = _bound(name, floors, instance, best.solver)
             if best.solver.value(expr) == lower:

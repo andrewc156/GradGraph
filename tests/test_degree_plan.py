@@ -402,3 +402,25 @@ def test_closing_before_the_horizon_checks_a_substitution_on_the_projected_compl
     assert solve_plan(req, repairs=False).status == "infeasible"
     ruling.start = ruling.until = "Summer 2030"
     assert not proof(req).assignments
+
+
+def test_completion_beyond_the_forecast_still_proves_the_course_load_without_filler():
+    req = PlanRequest(
+        record={},
+        settings={"start": "Spring 2027", "terms": 15, "cap": 15, "seed": 9, "time_limit": 8},
+    )
+    result = proof(req)
+    assert result.finish == "Fall 2029"
+    assert sum(result.loads.values()) == 120
+    assert max(result.loads.values()) == 14
+    # Eight terms include three summers. At 13 in each, the other five
+    # terms at 15 give only 114 hours. Nine terms at 13 give only 117.
+    assert sum(list(result.loads.values())[:8]) <= 114
+    metrics = {s.metric: s for s in result.objectives}
+    for metric, value in [("finish", 9), ("enrolled_hours", 120), ("peak", 14)]:
+        stage = metrics[metric]
+        assert stage.proven and stage.bound == stage.value == value
+    unknown = [item for item in result.assignments if item.offering.state == "unknown"]
+    assert unknown and metrics["uncertain_courses"].value >= len(unknown)
+    assert any("Unknown offerings" in warning for warning in result.assumptions)
+    assert all(item.requirements for item in result.assignments)
