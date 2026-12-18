@@ -73,6 +73,8 @@ def recognized(req: AuditRequest, edition: Edition):
                     f"{a.course} has {a.credits} hours. Confirm this value against the catalog."
                 )
     issues.extend(science_review(rows, edition))
+    earned_codes = {a.course for a in rows}
+    issues.extend(note for code, note in edition.cautions.items() if code in earned_codes)
     for ex in req.approvals:
         if not ex.compatible_levels:
             issues.append(

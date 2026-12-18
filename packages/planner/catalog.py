@@ -212,6 +212,9 @@ class Edition(Model):
     coverage: dict[str, str]
     progression: list[CourseCode]
     recommendations: list[str]
+    cautions: dict[CourseCode, str] = Field(
+        default_factory=dict, exclude_if=lambda value: not value
+    )
     review_leads: list[ReviewLead] = Field(default_factory=list)
     cumulative_minimum: bool = False
 
@@ -231,6 +234,8 @@ class Edition(Model):
                 raise ValueError("Review question needs a valid rule and source")
         if self.year not in YEARS or "general" not in self.pathways:
             raise ValueError("Unrecognized BSCS edition")
+        if self.cautions.keys() - self.courses.keys():
+            raise ValueError("Unknown course in degree advising guidance")
         if any(code != v.code for code, v in self.courses.items()):
             raise ValueError("Course key mismatch")
         if any(s.edition != self.year for s in self.sources):

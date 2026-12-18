@@ -64,6 +64,7 @@ def _metrics(req: PlanRequest, plan: PlanResult, unlisted: int):
         "uncertain_courses": sum(
             item.offering.state in {"unknown", "assumed"}
             or item.enrollment.coverage != "current"
+            or item.enrollment.advising_caution
             or (item.attempt.course, item.attempt.term) in conditional
             for item in plan.assignments
         ),

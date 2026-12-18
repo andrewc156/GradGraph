@@ -471,7 +471,7 @@
       "effective_until": "Summer 2025",
       "review_state": "checked",
       "format": "PDF",
-      "finding": "Count at most one of MATH 1179 and MATH 1190. MATH 1189 can complete the MATH 1179 route to Calculus II."
+      "finding": "Count at most one of MATH 1179 and MATH 1190. MATH 1189 can complete the MATH 1179 route to Calculus II. The course notes advise CS students against MATH 1179 even though the degree page includes it in the applied math guidance."
     },
     {
       "source_id": "live.2024-2025",
@@ -1548,5 +1548,8 @@
         "page": 1519
       }
     }
+  },
+  "cautions": {
+    "MATH 1179": "The BSCS page includes MATH 1179, but its course entry cautions against it for CS. MATH 1190 leads directly to Calculus II. If you already earned MATH 1179, ask about the MATH 1189 bridge."
   }
 }

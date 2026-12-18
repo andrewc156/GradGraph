@@ -153,3 +153,27 @@ def test_only_the_current_ai_prefix_offers_the_ai_programming_entry_route():
     prior = [attempt("AI 2000")]
     assert enrollment_check("AI 3642", "Spring 2027", prior, []).qualified
     assert not enrollment_check("CS 3642", "Spring 2027", prior, []).qualified
+
+
+@pytest.mark.parametrize("year", ["2023-2024", "2024-2025", "2025-2026", "2026-2027"])
+def test_accepted_calculus_credit_and_course_selection_guidance_are_independent(year):
+    degree = catalog(year)
+    assert ["MATH 1179", "MATH 1190"] in degree.exclusions
+    entry = next(s for s in degree.sources if s.source_id == f"calculus.{year}")
+    assert "1190" in entry.finding
+    cautions = [s for s in degree.recommendations if "cautions against" in s]
+    assert bool(cautions) == (year >= "2024")
+    record = passing_record(year)
+    next(a for a in record.attempts if a.course == "MATH 1190").course = "MATH 1179"
+    result = audit(record)
+    assert result.posted.validated and result.posted.complete
+    assert bool([s for s in result.posted.review if "cautions against" in s]) == bool(cautions)
+
+
+def test_current_course_caution_preserves_the_bridge_and_the_specific_program_warning():
+    admission = enrollment_check("MATH 1179", "Spring 2027", [attempt("MATH 1113")], [])
+    assert admission.qualified and admission.advising_caution
+    assert any("advises against" in n and "CS" in n for n in admission.notes)
+    assert not enrollment_check(
+        "MATH 1190", "Spring 2027", [attempt("MATH 1113")], []
+    ).advising_caution

@@ -320,6 +320,7 @@ def test_prefer_an_equally_early_full_plan_with_positive_forecasts_and_current_r
     assert sum(result.loads.values()) == 120 and max(result.loads.values()) == 17
     assert all(row.offering.state == "forecast" for row in result.assignments)
     assert all(row.enrollment.coverage == "current" for row in result.assignments)
+    assert "MATH 1190" in terms(result) and "MATH 1179" not in terms(result)
     assert result.objectives[-1].metric == "uncertain_courses"
     assert result.objectives[-1].value == 0 and result.complete_weeks == []
 

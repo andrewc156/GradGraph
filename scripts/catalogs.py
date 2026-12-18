@@ -80,6 +80,9 @@ class Facts(Model):
     sources: list[Source]
     notes: list[str]
     recommendations: list[str]
+    cautions: dict[CourseCode, str] = Field(
+        default_factory=dict, exclude_if=lambda value: not value
+    )
     coverage: dict[str, str]
 
 
@@ -404,7 +407,8 @@ def compile_edition(f: Facts) -> Edition:
             else "partial"
         },
         progression=f.progression,
-        recommendations=f.recommendations,
+        recommendations=[*f.recommendations, *f.cautions.values()],
+        cautions=f.cautions,
         review_leads=f.review_leads,
         cumulative_minimum=f.cumulative_minimum,
     )

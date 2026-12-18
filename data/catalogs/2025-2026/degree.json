@@ -1,5 +1,5 @@
 {
-  "version": "d8f2b754df7f81e3",
+  "version": "373fbd7f4e58b0ff",
   "year": "2025-2026",
   "program": "Computer Science, B.S.",
   "institution": "Kennesaw State University",
@@ -3596,6 +3596,10 @@
   },
   "exclusions": [
     [
+      "MATH 1179",
+      "MATH 1190"
+    ],
+    [
       "PHYS 1111",
       "PHYS 2211"
     ],
@@ -3677,6 +3681,19 @@
       "review_state": "checked",
       "format": "rendered text",
       "finding": "D passes under the grading scale. Apply the higher composition, field, major and programming rules separately."
+    },
+    {
+      "source_id": "calculus.2025-2026",
+      "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=129278",
+      "edition": "2025-2026",
+      "locator": "MATH 1179 / course notes",
+      "retrieved_at": "2026-12-18T02:32:48.527218+00:00",
+      "content_hash": "7e1b78d471def596e98b03abbd4f698e9193edadd654ecb9d22bdbc9d1308aa4",
+      "effective_from": "Fall 2025",
+      "effective_until": "Summer 2026",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Count at most one of MATH 1179 and MATH 1190. MATH 1189 can complete the MATH 1179 route to Calculus II. The course notes advise CS students against MATH 1179 even though the degree page includes it in the applied math guidance."
     }
   ],
   "notes": [
@@ -3684,7 +3701,8 @@
     "Only documented substitutions can change course identity. A shared number is insufficient.",
     "Confirm special topics, research and internship approval. CS 4491 and CSE 4983 require concentration-specific work when applied to a concentration.",
     "The published field and progression rules require B grades in both programming lectures and labs. Confirm any documented exception with advising.",
-    "The program’s university electives section separately specifies D and a cumulative GPA of 2.00."
+    "The program’s university electives section separately specifies D and a cumulative GPA of 2.00.",
+    "MATH 1179 and MATH 1190 cannot both earn credit. Check the MATH 1179 plus MATH 1189 route before planning Calculus II."
   ],
   "coverage": {
     "core": "checked",
@@ -3706,8 +3724,12 @@
   ],
   "recommendations": [
     "KSU recommends MATH 1113 or higher for mathematics and MATH 1179 or higher for applied mathematics.",
-    "The program recommends two four-hour labs in biology, chemistry or physics. Confirm alternative science choices with advising."
+    "The program recommends two four-hour labs in biology, chemistry or physics. Confirm alternative science choices with advising.",
+    "The BSCS page includes MATH 1179, but its course entry cautions against it for CS. MATH 1190 leads directly to Calculus II. If you already earned MATH 1179, ask about the MATH 1189 bridge."
   ],
+  "cautions": {
+    "MATH 1179": "The BSCS page includes MATH 1179, but its course entry cautions against it for CS. MATH 1190 leads directly to Calculus II. If you already earned MATH 1179, ask about the MATH 1189 bridge."
+  },
   "review_leads": [],
   "cumulative_minimum": true
 }

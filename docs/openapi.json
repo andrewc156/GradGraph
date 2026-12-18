@@ -1903,6 +1903,13 @@
             "type": "array",
             "title": "Recommendations"
           },
+          "cautions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Cautions"
+          },
           "review_leads": {
             "items": {
               "$ref": "#/components/schemas/ReviewLead"
@@ -2021,6 +2028,11 @@
             },
             "type": "array",
             "title": "Notes"
+          },
+          "advising_caution": {
+            "type": "boolean",
+            "title": "Advising Caution",
+            "default": false
           },
           "source": {
             "anyOf": [

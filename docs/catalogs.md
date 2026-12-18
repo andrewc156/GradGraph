@@ -202,7 +202,7 @@ Course descriptions checked for 113 of 113 named courses. [Dated entries and pag
 
 ## 2024-2025
 
-Revision [0b06270d38a1a193](../data/sources/editions/2024-2025.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [7f7ec1534349921e](../data/sources/editions/2024-2025.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 126 of 126 named courses. [Dated entries and page numbers](../data/sources/editions/2024-2025.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -210,7 +210,7 @@ Course descriptions checked for 126 of 126 named courses. [Dated entries and pag
 - [Core IMPACTS / I, M, P, A, C, T and S / PDF pp. 90–98](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2024-2025-undergrad-catalog.pdf#page=90) · 2026-12-17 · checked. 42 applied core hours. Science and math choices are restricted by the program and science-major instructions.
 - [CCSE curriculum sheet / general education and major](https://campus.kennesaw.edu/colleges-departments/ccse/advising/resources/docs/curriculum-sheets/bscs_2024.pdf) · 2026-12-17 · partial. The degree governs when a recommended sequence differs from the published requirements.
 - [Graduation requirements / PDF p. 73](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2024-2025-undergrad-catalog.pdf#page=73) · 2026-12-17 · checked. The archived policy confirms C in both compositions, the major and lower-division major or field courses. Current graduation checks are separate.
-- [MATH 1179 / course notes / PDF p. 1314](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2024-2025-undergrad-catalog.pdf#page=1314) · 2026-12-17 · checked. Count at most one of MATH 1179 and MATH 1190. MATH 1189 can complete the MATH 1179 route to Calculus II.
+- [MATH 1179 / course notes / PDF p. 1314](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2024-2025-undergrad-catalog.pdf#page=1314) · 2026-12-17 · checked. Count at most one of MATH 1179 and MATH 1190. MATH 1189 can complete the MATH 1179 route to Calculus II. The course notes advise CS students against MATH 1179 even though the degree page includes it in the applied math guidance.
 - [Archived online BSCS / progression, degree blocks and concentrations](https://catalog.kennesaw.edu/preview_program.php?catoid=72&poid=9573&returnto=6894) · 2026-12-18 · checked. All named program courses and the four B conditions agree with the archived PDF. Online and PDF program pages both name CSE 3801.
 - [Grading scale / PDF p. 63](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2024-2025-undergrad-catalog.pdf#page=63) · 2026-12-17 · checked. D is a passing grade. Apply higher English composition, major, field and progression minimums separately. Check approved transfer equivalencies and prerequisites before enrollment.
 
@@ -218,10 +218,11 @@ Course descriptions checked for 126 of 126 named courses. [Dated entries and pag
 - The online BSCS entry, archive PDF, course description and CCSE sheet all list CSE 3801. Verify a different prefix with advising. The C field minimum and B progression rule are separate checks.
 - Check topics and permissions for research, special topics and internships. No automatic equivalence is inferred from a changed prefix.
 - MATH 1179 and MATH 1190 cannot both earn credit. Check the MATH 1179 plus MATH 1189 route before planning Calculus II.
+- The BSCS page includes MATH 1179, but its course entry cautions against it for CS. MATH 1190 leads directly to Calculus II. If you already earned MATH 1179, ask about the MATH 1189 bridge.
 
 ## 2025-2026
 
-Revision [d8f2b754df7f81e3](../data/sources/editions/2025-2026.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [373fbd7f4e58b0ff](../data/sources/editions/2025-2026.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 0 of 144 named courses. [Dated entries and page numbers](../data/sources/editions/2025-2026.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -232,24 +233,27 @@ Unconfirmed course details include 144 codes. See the edition file for all cours
 - [BSCS advising sheet / core and major](https://www.kennesaw.edu/ccse/advising/resources/docs/curriculum-sheets/bscs-2025.pdf) · 2026-12-17 · partial. Cross-check only. The published degree controls.
 - [Graduation requirements §§5.1 and 5.11](https://catalog.kennesaw.edu/content.php?catoid=79&navoid=8256) · 2026-12-18 · checked. A C or higher is required for both English compositions and for courses in the major and core field. The program publishes additional B requirements for the four programming components.
 - [Grading System §3.1 / Final Grades](https://catalog.kennesaw.edu/content.php?catoid=79&navoid=8254) · 2026-12-18 · checked. D passes under the grading scale. Apply the higher composition, field, major and programming rules separately.
+- [MATH 1179 / course notes](https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=129278) · 2026-12-18 · checked. Count at most one of MATH 1179 and MATH 1190. MATH 1189 can complete the MATH 1179 route to Calculus II. The course notes advise CS students against MATH 1179 even though the degree page includes it in the applied math guidance.
 
 - A three-hour math course or a seven-hour science block can satisfy the core without generating its major carryover. Confirm any replacement for missing surplus.
 - Only documented substitutions can change course identity. A shared number is insufficient.
 - Confirm special topics, research and internship approval. CS 4491 and CSE 4983 require concentration-specific work when applied to a concentration.
 - The program’s university electives section separately specifies D and a cumulative GPA of 2.00.
+- MATH 1179 and MATH 1190 cannot both earn credit. Check the MATH 1179 plus MATH 1189 route before planning Calculus II.
 - KSU recommends MATH 1113 or higher for mathematics and MATH 1179 or higher for applied mathematics.
 - The program recommends two four-hour labs in biology, chemistry or physics. Confirm alternative science choices with advising.
+- The BSCS page includes MATH 1179, but its course entry cautions against it for CS. MATH 1190 leads directly to Calculus II. If you already earned MATH 1179, ask about the MATH 1189 bridge.
 
 ## 2026-2027
 
-Revision [8da54f01b6014987](../data/sources/editions/2026-2027.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [5e6864288228585f](../data/sources/editions/2026-2027.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 158 of 158 named courses. [Dated entries and page numbers](../data/sources/editions/2026-2027.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
 - [Computer Science, B.S. / Admission, progression and program course requirements](https://catalog.kennesaw.edu/preview_program.php?catoid=84&poid=11680&returnto=9371) · 2026-12-17 · checked. The program lists no special B progression condition. The current university C floor applies to field and major courses.
 - [General Education Core IMPACTS / I, M, P, A, C, T and S](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9311) · 2026-12-17 · checked. 42 hours across seven areas. A course can apply only once.
 - [Recommended IMPACTS courses](https://campus.kennesaw.edu/current-students/academics/academic-advising/explore-majors/computer-science.php) · 2026-12-17 · partial. Cross-check only. The published degree controls.
-- [MATH 1179 / course notes / PDF p. 1261](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=1261) · 2026-12-18 · checked. Count at most one of MATH 1179 and MATH 1190. MATH 1189 can complete the MATH 1179 route to Calculus II.
+- [MATH 1179 / course notes / PDF p. 1261](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=1261) · 2026-12-18 · checked. Count at most one of MATH 1179 and MATH 1190. MATH 1189 can complete the MATH 1179 route to Calculus II. The course notes advise CS students against MATH 1179 even though the degree page includes it in the applied math guidance.
 - [Core IMPACTS, BSCS and course descriptions / PDF pp. 109–117, 172–176 and individual entries](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=109) · 2026-12-18 · checked. The university archive confirms all named BSCS course hours, including ARAB and ASL. The Applied Math recommendation in the degree differs from the caution for CS majors in MATH 1179.
 - [Grading §§3.1–3.3, 3.7](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9271) · 2026-12-17 · checked. Keep posted grades, institutional repeat treatment and cumulative attempts distinct. Re-enrollment cannot clear an incomplete.
 - [Program Requirements and Graduation §§5.1–5.6, 5.9, 5.11](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9273) · 2026-12-17 · checked. University GPA, residence, upper division credit, grade floors, writing, continuous enrollment, duplicate credit and legislation.
@@ -261,7 +265,7 @@ Course descriptions checked for 158 of 158 named courses. [Dated entries and pag
 - MATH 1179 and MATH 1190 cannot both earn credit. Check the MATH 1179 plus MATH 1189 route before planning Calculus II.
 - KSU recommends MATH 1113 or higher for mathematics and MATH 1179 or higher for applied mathematics.
 - The program recommends two four-hour labs in biology, chemistry or physics. Confirm alternative science choices with advising.
-- The MATH 1179 course description cautions against it for CS. Confirm the bridge route with CCSE. MATH 1190 satisfies the Calculus II prerequisite directly.
+- The BSCS page includes MATH 1179, but its course entry cautions against it for CS. MATH 1190 leads directly to Calculus II. If you already earned MATH 1179, ask about the MATH 1189 bridge.
 
 ## Adjacent changes
 
@@ -520,7 +524,6 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 ### 2024-2025 → 2025-2026
 
 - Added to the lists · ANTH 1105, CHEM 1151, CHEM 1151L, CHEM 1152, CHEM 1152L, DATA 1501, ECON 2105, GEOG 1110, GEOG 1112K, GEOG 1113K, GEOG 1125, MATH 1001, MATH 1111, MATH 1160, SCI 1101, SCI 1102, STAT 1401, WLC 1001
-- **Cannot count together · exclusions**. MATH 1179 + MATH 1190 → —
 - **KOR 1001 · course**. Introduction to Korean Language and Culture I · 3 credits → Elementary Korean I · 3 credits
 - **Laboratory science surplus · candidates**. — → CHEM 1151L, CHEM 1152L, GEOG 1112K, GEOG 1113K, SCI 1101
 - **T · Applied mathematics · candidates**. — → DATA 1501, MATH 1113, MATH 1160, STAT 1401
@@ -536,7 +539,6 @@ For lists, the two sides are removed and added choices. See Compare in the app f
 - Removed from the lists · CS 3642, CS 4267, CS 4277, CS 4732, CS 4742, SCI 1101
 - Added to the lists · AI 3642, AI 4267, AI 4277, AI 4732, AI 4742, ARAB 1001, ARAB 1002, ASL 1001, ASL 1002, CS 4270, CS 4322, CS 4400, CS 4493, CS 4512, CS 4514, CS 4523, CS 4632, CS 4712, CS 4720, SCI 1101K
 - **B progression requirement · progression**. CSE 1321, CSE 1321L, CSE 1322, CSE 1322L → —
-- **Cannot count together · exclusions**. — → MATH 1179 + MATH 1190
 - **Laboratory science surplus · candidates**. SCI 1101 → CSE 1321L, SCI 1101K
 - **A · Humanities · candidates**. — → ARAB 1001, ARAB 1002, ASL 1001, ASL 1002
 - **T · Technology and science · rule**. T · Technology and science · core · sequence · 7 hours · minimum grade D · one four-hour lab plus three additional hours from BIOL 1107L, BIOL 1108L, CHEM 1151L, CHEM 1152L, CHEM 1211L, CHEM 1212L, PHYS 1111L, PHYS 1112L, PHYS 2211L, PHYS 2212L → T · Technology and science · core · sequence · 7 hours · minimum grade D · one four-hour lab plus three additional hours from BIOL 1107L, BIOL 1108L, CHEM 1151L, CHEM 1152L, CHEM 1211L, CHEM 1212L, CSE 1321L, PHYS 1111L, PHYS 1112L, PHYS 2211L, PHYS 2212L

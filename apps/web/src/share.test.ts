@@ -73,6 +73,7 @@ const placement: Placement = {
     rule_id: "cs",
     qualified: true,
     coverage: "current",
+    advising_caution: false,
     condition: "private condition",
     unmet: [],
     used: [],

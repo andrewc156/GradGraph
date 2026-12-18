@@ -8,7 +8,7 @@ from typing import Literal, Self
 import networkx as nx
 from pydantic import Field, model_validator
 
-from .catalog import CURRENT, DATA, Course, Source
+from .catalog import CURRENT, DATA, Course, Source, catalog
 from .gpa import posted_gpa
 from .records import POINTS, Approval, Attempt, CourseCode, Identifier, Model, Term, term_number
 
@@ -213,6 +213,10 @@ def meets_grade(row: Attempt, minimum: GradeFloor) -> bool:
     )
 
 
+def advising_caution(code: str) -> bool:
+    return code in catalog(CURRENT).cautions
+
+
 class Evidence(Model):
     rule_id: str
     course: CourseCode
@@ -223,6 +227,7 @@ class Evidence(Model):
     unmet: list[str]
     used: list[CourseCode]
     notes: list[str]
+    advising_caution: bool = False
     source: Source | None
     supplemental: list[Source] = Field(default_factory=list)
 
@@ -335,6 +340,7 @@ def enrollment_check(
         term=term,
         qualified=not unmet,
         coverage=entry.coverage,
+        advising_caution=advising_caution(course),
         condition=entry.rule.describe(),
         unmet=unmet,
         used=list(dict.fromkeys(used)),

@@ -146,9 +146,9 @@ export function Evidence({
           Each missing travel minute adds one point.
         </p>
         <p>
-          The last tiebreaker counts each course once if its registration rules
-          need confirmation, its offering is unknown or assumed, or its selected
-          section lacks open status or known timing. A positive forecast still
+          The last tiebreaker counts a course once for an advising caution,
+          provisional rules, an unknown or assumed offering, or a selected
+          section without open status or known timing. A positive forecast still
           leaves seats and times unconfirmed.
         </p>
         <Messages items={plan.limits} />

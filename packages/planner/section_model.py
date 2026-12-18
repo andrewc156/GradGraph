@@ -5,7 +5,7 @@ from collections import defaultdict
 from ortools.sat.python import cp_model
 
 from .domain import Domain, Option
-from .enrollment import PAIRS, meets_grade, permitted
+from .enrollment import PAIRS, advising_caution, meets_grade, permitted
 from .planning_data import offering
 from .scenario import PlanRequest
 from .schedule import Section
@@ -82,8 +82,8 @@ class SectionModel:
                         specific=True,
                     )
                 )
-                current = option.entry.coverage == "current"
-                if not current or availability.state in {"assumed", "unknown"}:
+                clear = option.entry.coverage == "current" and not advising_caution(code)
+                if not clear or availability.state in {"assumed", "unknown"}:
                     self.uncertain.append(chosen)
                 if availability.state != "scheduled":
                     if needs_section:
@@ -100,7 +100,7 @@ class SectionModel:
                         continue
                     decision = model.new_bool_var(f"section_{term}_{section.crn}")
                     available.append(decision)
-                    if current and (section.status != "open" or not section.timing_known):
+                    if clear and (section.status != "open" or not section.timing_known):
                         self.uncertain.append(decision)
                     components[code].append((section, decision))
                     slots.append((section, decision))
@@ -133,7 +133,7 @@ class SectionModel:
                         unlisted = model.new_bool_var("unconfirmed_section")
                         available.append(unlisted)
                         self.unlisted.append(unlisted)
-                        if current:
+                        if clear:
                             self.uncertain.append(unlisted)
                     else:
                         self.unavailable.add((code, term))

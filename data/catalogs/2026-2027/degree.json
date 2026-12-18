@@ -1,5 +1,5 @@
 {
-  "version": "8da54f01b6014987",
+  "version": "5e6864288228585f",
   "year": "2026-2027",
   "program": "Computer Science, B.S.",
   "institution": "Kennesaw State University",
@@ -4158,7 +4158,7 @@
       "effective_until": "Summer 2027",
       "review_state": "checked",
       "format": "PDF",
-      "finding": "Count at most one of MATH 1179 and MATH 1190. MATH 1189 can complete the MATH 1179 route to Calculus II."
+      "finding": "Count at most one of MATH 1179 and MATH 1190. MATH 1189 can complete the MATH 1179 route to Calculus II. The course notes advise CS students against MATH 1179 even though the degree page includes it in the applied math guidance."
     },
     {
       "source_id": "archive.2026-2027",
@@ -4224,8 +4224,11 @@
   "recommendations": [
     "KSU recommends MATH 1113 or higher for mathematics and MATH 1179 or higher for applied mathematics.",
     "The program recommends two four-hour labs in biology, chemistry or physics. Confirm alternative science choices with advising.",
-    "The MATH 1179 course description cautions against it for CS. Confirm the bridge route with CCSE. MATH 1190 satisfies the Calculus II prerequisite directly."
+    "The BSCS page includes MATH 1179, but its course entry cautions against it for CS. MATH 1190 leads directly to Calculus II. If you already earned MATH 1179, ask about the MATH 1189 bridge."
   ],
+  "cautions": {
+    "MATH 1179": "The BSCS page includes MATH 1179, but its course entry cautions against it for CS. MATH 1190 leads directly to Calculus II. If you already earned MATH 1179, ask about the MATH 1189 bridge."
+  },
   "review_leads": [],
   "cumulative_minimum": true
 }

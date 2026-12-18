@@ -684,6 +684,10 @@ export interface components {
             progression: string[];
             /** Recommendations */
             recommendations: string[];
+            /** Cautions */
+            cautions?: {
+                [key: string]: string;
+            };
             /** Review Leads */
             review_leads?: components["schemas"]["ReviewLead"][];
             /**
@@ -727,6 +731,11 @@ export interface components {
             used: string[];
             /** Notes */
             notes: string[];
+            /**
+             * Advising Caution
+             * @default false
+             */
+            advising_caution: boolean;
             source: components["schemas"]["Source"] | null;
             /** Supplemental */
             supplemental?: components["schemas"]["Source"][];
