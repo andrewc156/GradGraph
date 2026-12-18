@@ -1924,6 +1924,150 @@
     }
   },
   "later_terms": {
+    "BIOL 1107L": [
+      {
+        "source_id": "owl.202401.BIOL1107L.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=1107L&subj_code_in=BIOL",
+        "edition": "2023-2024",
+        "locator": "Owl Express · BIOL 1107L · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:01.079358+00:00",
+        "content_hash": "0de3133b30e1f0ccd73496fe2b1fd3bd67249b9237955756d00adb5f4fce2242",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Principles of Biology I Lab",
+        "hours": [
+          1
+        ]
+      },
+      {
+        "source_id": "owl.202405.BIOL1107L.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=1107L&subj_code_in=BIOL",
+        "edition": "2023-2024",
+        "locator": "Owl Express · BIOL 1107L · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:01.643625+00:00",
+        "content_hash": "9e48967a8642a0a95187d62a44ed577214b1d893d184d4180cc6c8ae77aedba2",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Principles of Biology I Lab",
+        "hours": [
+          1
+        ]
+      }
+    ],
+    "BIOL 1108L": [
+      {
+        "source_id": "owl.202401.BIOL1108L.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=1108L&subj_code_in=BIOL",
+        "edition": "2023-2024",
+        "locator": "Owl Express · BIOL 1108L · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:02.190766+00:00",
+        "content_hash": "2181843646e4432ae2e25f53bbe9cdb5152fca21eabf42e1997c3e1114d2e6f8",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Principles of Biology II Lab",
+        "hours": [
+          1
+        ]
+      },
+      {
+        "source_id": "owl.202405.BIOL1108L.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=1108L&subj_code_in=BIOL",
+        "edition": "2023-2024",
+        "locator": "Owl Express · BIOL 1108L · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:02.737753+00:00",
+        "content_hash": "a584a09fd6f81a3a21b2752ee70c7a0154cb164a373c57cd47c9e7e129628c75",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Principles of Biology II Lab",
+        "hours": [
+          1
+        ]
+      }
+    ],
+    "CHEM 1211L": [
+      {
+        "source_id": "owl.202401.CHEM1211L.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=1211L&subj_code_in=CHEM",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CHEM 1211L · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:03.287921+00:00",
+        "content_hash": "9a3a77e84a6a7d5c53371d5b6057a5b8488930ad609784c4d8b6b7a8c7ee4ab2",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Principles of Chemistry Lab I",
+        "hours": [
+          1
+        ]
+      },
+      {
+        "source_id": "owl.202405.CHEM1211L.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=1211L&subj_code_in=CHEM",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CHEM 1211L · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:03.853510+00:00",
+        "content_hash": "69d301863affc6550d493c9b0ca714aaf8c6859c5f7cf83f77314d88e7862927",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Principles of Chemistry Lab I",
+        "hours": [
+          1
+        ]
+      }
+    ],
+    "CHEM 1212L": [
+      {
+        "source_id": "owl.202401.CHEM1212L.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=1212L&subj_code_in=CHEM",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CHEM 1212L · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:04.389298+00:00",
+        "content_hash": "c1495f6abcdd06300fbd8f3f5915ed9341d3326feb4e96169923e68ccaeaaf22",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Principles of Chemistry Lab II",
+        "hours": [
+          1
+        ]
+      },
+      {
+        "source_id": "owl.202405.CHEM1212L.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=1212L&subj_code_in=CHEM",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CHEM 1212L · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:04.938085+00:00",
+        "content_hash": "227b7db807dc57f53a6a04dab90c12bce486c6d5c4ef7c1da4c6944b13c76772",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Principles of Chemistry Lab II",
+        "hours": [
+          1
+        ]
+      }
+    ],
     "CS 3305": [
       {
         "source_id": "owl.202401.CS3305.hours",
@@ -1955,6 +2099,78 @@
         "format": "HTML",
         "finding": "The semester and catalog credit options agree.",
         "title": "Data Structures",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "CS 3410": [
+      {
+        "source_id": "owl.202401.CS3410.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=3410&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 3410 · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:05.491334+00:00",
+        "content_hash": "51d96a21e7b231b27885e4e0cb4520877f57ff4c10e997aa68f3cde0bcda052e",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Intro to Database Systems",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202405.CS3410.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=3410&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 3410 · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:06.033895+00:00",
+        "content_hash": "00d4a2b764902e77ccb15dce009beb07c403e97aac052cc5597e0418b0bd12fc",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Intro to Database Systems",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "CS 3502": [
+      {
+        "source_id": "owl.202401.CS3502.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=3502&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 3502 · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:06.571126+00:00",
+        "content_hash": "99429a89d683e42035ed88b67616f1e0060a7eea554202daa54503331ada8256",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Operating Systems",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202405.CS3502.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=3502&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 3502 · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:07.113878+00:00",
+        "content_hash": "08c5ad78c6833e1555fca1166b1193a0dca19f4d6c07afa3f1bb7c2e8b136fbf",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Operating Systems",
         "hours": [
           3
         ]
@@ -1996,6 +2212,78 @@
         ]
       }
     ],
+    "CS 3622": [
+      {
+        "source_id": "owl.202401.CS3622.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=3622&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 3622 · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:07.665370+00:00",
+        "content_hash": "171dfbb9d879c5158a4eceda554627cb7fdf598701e507aefd7ed314081e3c16",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Fund of Data Communications",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202405.CS3622.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=3622&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 3622 · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:08.219889+00:00",
+        "content_hash": "4cbc88314cc88fc2660b8423fe60a9b46093e652ee14b4100616a41e74dc63c4",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Fund of Data Communications",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "CS 3626": [
+      {
+        "source_id": "owl.202401.CS3626.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=3626&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 3626 · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:08.772705+00:00",
+        "content_hash": "f74b97a2f2c2c2bf4fe1173bb13cb32041c674bc17b05a5cbcdb64e396f28259",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Cryptography",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202405.CS3626.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=3626&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 3626 · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:09.329132+00:00",
+        "content_hash": "46132eb717978ab2ca9a3359c37e408a57948bc2575aa04c7ac238d77f1927ae",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Cryptography",
+        "hours": [
+          3
+        ]
+      }
+    ],
     "CS 3642": [
       {
         "source_id": "owl.202401.CS3642.hours",
@@ -2032,6 +2320,150 @@
         ]
       }
     ],
+    "CS 4265": [
+      {
+        "source_id": "owl.202401.CS4265.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=4265&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4265 · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:09.872078+00:00",
+        "content_hash": "286850d81e7e68278da69fbb6692c944d849eb391f860893346ac924b4953e8e",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Big Data Analytics",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202405.CS4265.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=4265&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4265 · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:10.416408+00:00",
+        "content_hash": "6c2f38c9f5f0d546cd3b80d8353c3da5baad040f83007cfedfa4c3dcb93fcb6d",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Big Data Analytics",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "CS 4267": [
+      {
+        "source_id": "owl.202401.CS4267.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=4267&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4267 · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:11.046377+00:00",
+        "content_hash": "e4a75afe03d91a3c32fd9e905f508193b188cdbfb5d4a91d5f7ddf666ebbfd11",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Machine Learning",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202405.CS4267.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=4267&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4267 · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:11.596295+00:00",
+        "content_hash": "67a5e47b1d0d46b407497fb112e2eb1ebf5717d4669d1574abd58d036d5eb81e",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Machine Learning",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "CS 4277": [
+      {
+        "source_id": "owl.202401.CS4277.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=4277&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4277 · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:12.140171+00:00",
+        "content_hash": "674b516237fa73afa2d0dcaa4da8db50673971ef1f63eca418b48cbf9a3bf901",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Deep Learning",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202405.CS4277.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=4277&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4277 · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:12.696090+00:00",
+        "content_hash": "77cb0056136d6f1f0950ca55f55b5421bfbb90727123cb6783d76434890f9236",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Deep Learning",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "CS 4306": [
+      {
+        "source_id": "owl.202401.CS4306.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=4306&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4306 · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:13.249072+00:00",
+        "content_hash": "3cdc0732c567d6fd00a712a5826ae9b49df5c91eddacf0a8d92e941bb143a566",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Algorithm Analysis",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202405.CS4306.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=4306&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4306 · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:13.801457+00:00",
+        "content_hash": "e4a8e08267c88500c8fbb49440b6d27bb3d6c6001b3235955aebf2f17df7e3d3",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Algorithm Analysis",
+        "hours": [
+          3
+        ]
+      }
+    ],
     "CS 4308": [
       {
         "source_id": "owl.202401.CS4308.hours",
@@ -2063,6 +2495,474 @@
         "format": "HTML",
         "finding": "The semester and catalog credit options agree.",
         "title": "Concepts of Programming Lang",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "CS 4412": [
+      {
+        "source_id": "owl.202401.CS4412.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=4412&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4412 · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:14.350663+00:00",
+        "content_hash": "cc41af1fd94323ac6a4846f31941df8bffac6042355ecbdee90390b1d484fe69",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Data Mining",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202405.CS4412.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=4412&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4412 · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:14.891108+00:00",
+        "content_hash": "32d8e1f4c087b82d182670ccc088e50d814e5ff6d2e74bf0d7bf4d8e7a2c03a6",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Data Mining",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "CS 4422": [
+      {
+        "source_id": "owl.202401.CS4422.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=4422&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4422 · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:15.443892+00:00",
+        "content_hash": "8a73eaaeb15c342f6bad943561390becf590e9f0ad7c8e9e494830585a598a3e",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Information Retrieval",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202405.CS4422.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=4422&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4422 · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:15.990806+00:00",
+        "content_hash": "2d2074d18866099f9a02b6e2f597260f32861c62b8b1342b5239fa22e1b49fd9",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Information Retrieval",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "CS 4491": [
+      {
+        "source_id": "owl.202401.CS4491.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=4491&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4491 · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:16.532116+00:00",
+        "content_hash": "c9d007f5697fffcc07b33892cb2b836ae4c74cf1549ea679495291fa80213798",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Special Topics",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202405.CS4491.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=4491&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4491 · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:17.084724+00:00",
+        "content_hash": "be0297be7ee11dc7ca77f523756e04583ac895f663eabfc12ff87a9a7e6dc1d4",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Special Topics",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "CS 4492": [
+      {
+        "source_id": "owl.202401.CS4492.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=4492&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4492 · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:17.660376+00:00",
+        "content_hash": "821a84ee359459cf7ae3fdbf99c9f3d519ae635e2662cecb6b0e185dc6465d9f",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Undergraduate Research",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202405.CS4492.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=4492&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4492 · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:18.219335+00:00",
+        "content_hash": "ef0da13701006285d453c69c5782ecdd6ce0eac008feb19cb12c46aa8aadca71",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Undergraduate Research",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "CS 4504": [
+      {
+        "source_id": "owl.202401.CS4504.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=4504&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4504 · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:18.778445+00:00",
+        "content_hash": "eb8bb39d9003e6d184e2244fabb82af91e44a18dba0d040d5da6623229430d76",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Parallel&Distributed Computing",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202405.CS4504.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=4504&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4504 · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:19.327080+00:00",
+        "content_hash": "713168a985b08e3453c3d45d2ee1c39096aaab3533624bc020dd7c8149edffec",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Parallel&Distributed Computing",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "CS 4522": [
+      {
+        "source_id": "owl.202401.CS4522.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=4522&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4522 · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:19.955028+00:00",
+        "content_hash": "eddfb1418c60a590c80151ab23466e8a56d6b46af7094dd7e8fb0d16cbe56cd7",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Parallel Programming",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202405.CS4522.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=4522&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4522 · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:20.511168+00:00",
+        "content_hash": "c14ce9b9ed30deba37f334a393e34fc04601c975b6828b3beb617c4803b9e345",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Parallel Programming",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "CS 4524": [
+      {
+        "source_id": "owl.202401.CS4524.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=4524&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4524 · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:21.061121+00:00",
+        "content_hash": "a40785cbbf184c79c06beb06808f90f6ba1c127defb74443970cd42a89b60512",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Cloud Computing",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202405.CS4524.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=4524&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4524 · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:21.608255+00:00",
+        "content_hash": "cf71504e218afb938e0af8ec0b37809c23a620b0710660151202a5555b8c0792",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Cloud Computing",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "CS 4612": [
+      {
+        "source_id": "owl.202401.CS4612.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=4612&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4612 · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:22.160798+00:00",
+        "content_hash": "f3e143fa2d8b9bf7dd89d4e68a4598faeeb00ee1a605ce373ea877894b21f8e4",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Secure Software Development",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202405.CS4612.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=4612&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4612 · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:22.710302+00:00",
+        "content_hash": "f0eebccd6792d6271abe97d26537dd16ec1fb7f60e254e32bdb301ecb6d7b0c9",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Secure Software Development",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "CS 4622": [
+      {
+        "source_id": "owl.202401.CS4622.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=4622&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4622 · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:23.254309+00:00",
+        "content_hash": "8dc16852b9469e66d6ed144862ba43a4e25d580ca2e17b92da29a4aad868e145",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Computer Networks",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202405.CS4622.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=4622&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4622 · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:23.810129+00:00",
+        "content_hash": "464e429792169c98987d41b7ca11e63f21a6d0b74cfbe33adc089d631691822f",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Computer Networks",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "CS 4626": [
+      {
+        "source_id": "owl.202401.CS4626.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=4626&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4626 · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:24.354891+00:00",
+        "content_hash": "0076d17bd44b978e3a1aff5ef2ecbe802e847718b937061d79f20de76a73386d",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Computer & Network Security",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202405.CS4626.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=4626&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4626 · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:24.908297+00:00",
+        "content_hash": "62f5133b8b93cbd13431414f64ecc3b8278f54a8711362c99ff507122a75b4bf",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Computer & Network Security",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "CS 4722": [
+      {
+        "source_id": "owl.202401.CS4722.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=4722&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4722 · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:25.448996+00:00",
+        "content_hash": "8093aff130ca5b9e70772348e04973c1de4b415c9465d1ebf76d93d1f7b7bc71",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Computer Graphics & Multimedia",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202405.CS4722.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=4722&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4722 · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:25.999307+00:00",
+        "content_hash": "87099a189e31a4e7d98d26dbd655ffadf8bf4d1039ccd643b0f0e0e4a7857434",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Computer Graphics & Multimedia",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "CS 4732": [
+      {
+        "source_id": "owl.202401.CS4732.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=4732&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4732 · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:26.552455+00:00",
+        "content_hash": "d78f970be1cdd518c52c063f6a801d25ae1c67a2772ea30fcd5faa63c5e81b7a",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Machine Vision",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202405.CS4732.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=4732&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4732 · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:27.095332+00:00",
+        "content_hash": "5af99dacae53db8771307ebf247a0b3f4d6144ec26c47c0a635a04a7470e8345",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Machine Vision",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "CS 4742": [
+      {
+        "source_id": "owl.202401.CS4742.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=4742&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4742 · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:27.643368+00:00",
+        "content_hash": "76e077d3edd85212b470e33ef4cced4302de7c05db3d307d51d2d7278bfe5f05",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Natural Language Processing",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202405.CS4742.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=4742&subj_code_in=CS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CS 4742 · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:28.192794+00:00",
+        "content_hash": "e8bb36677d8c0e76da874b2ef27ad8268700a82228c5175e1aed7e137068f5be",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Natural Language Processing",
         "hours": [
           3
         ]
@@ -2284,6 +3184,42 @@
         ]
       }
     ],
+    "CSE 4983": [
+      {
+        "source_id": "owl.202401.CSE4983.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=4983&subj_code_in=CSE",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CSE 4983 · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:28.741412+00:00",
+        "content_hash": "b0d0e7e0f0c3ebeef085b1da28017a0c3296b4cf6cd4b70a2cc57acd2c480b73",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "CSE Computer Internship",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202405.CSE4983.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=4983&subj_code_in=CSE",
+        "edition": "2023-2024",
+        "locator": "Owl Express · CSE 4983 · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:29.293693+00:00",
+        "content_hash": "a953eef1e34fc54c1498c7e2a5eb54e80039f4911bada522f95ad2286b39cac0",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "CSE Computer Internship",
+        "hours": [
+          3
+        ]
+      }
+    ],
     "MATH 1113": [
       {
         "source_id": "owl.202401.MATH1113.hours",
@@ -2392,6 +3328,258 @@
         ]
       }
     ],
+    "MATH 2202": [
+      {
+        "source_id": "owl.202401.MATH2202.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=2202&subj_code_in=MATH",
+        "edition": "2023-2024",
+        "locator": "Owl Express · MATH 2202 · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:29.916291+00:00",
+        "content_hash": "e83e7da8f2d6eb3b100d00abb67f02e5d311bab0548d679080c0b524805e69af",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Calculus II",
+        "hours": [
+          4
+        ]
+      },
+      {
+        "source_id": "owl.202405.MATH2202.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=2202&subj_code_in=MATH",
+        "edition": "2023-2024",
+        "locator": "Owl Express · MATH 2202 · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:30.478435+00:00",
+        "content_hash": "1f886e9359b7cc93ebd1257ac08730e12e9ef43ffb4e3510212d3db0b87b34dc",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Calculus II",
+        "hours": [
+          4
+        ]
+      }
+    ],
+    "MATH 2345": [
+      {
+        "source_id": "owl.202401.MATH2345.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=2345&subj_code_in=MATH",
+        "edition": "2023-2024",
+        "locator": "Owl Express · MATH 2345 · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:31.018986+00:00",
+        "content_hash": "006133da586b88ee8eabcfda28413e9ff8bc11375f3da4e1d7bf76e0643fd262",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Discrete Mathematics",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202405.MATH2345.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=2345&subj_code_in=MATH",
+        "edition": "2023-2024",
+        "locator": "Owl Express · MATH 2345 · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:31.576827+00:00",
+        "content_hash": "0dd7a1d4b4e817c5cf4bfc57f727c5cdbd90cdb77e812aa65ab808e100fc6352",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Discrete Mathematics",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "MATH 3260": [
+      {
+        "source_id": "owl.202401.MATH3260.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=3260&subj_code_in=MATH",
+        "edition": "2023-2024",
+        "locator": "Owl Express · MATH 3260 · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:32.126315+00:00",
+        "content_hash": "5f8fc576bb21b71b1934f4d1aa1e82dcc892c32b404a25b3e24bbaf571695275",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Linear Algebra I",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202405.MATH3260.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=3260&subj_code_in=MATH",
+        "edition": "2023-2024",
+        "locator": "Owl Express · MATH 3260 · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:32.674347+00:00",
+        "content_hash": "f61b89ded832311fa873938c0267009266828531c9d6bb1673bbb9cf7a68cb76",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Linear Algebra I",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "PHYS 1111L": [
+      {
+        "source_id": "owl.202401.PHYS1111L.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=1111L&subj_code_in=PHYS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · PHYS 1111L · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:33.226637+00:00",
+        "content_hash": "6cfb724e525e64544f76ce455e1f80b57231f572399b8f00037d0dc155be7bb8",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Introductory Physics I Lab",
+        "hours": [
+          1
+        ]
+      },
+      {
+        "source_id": "owl.202405.PHYS1111L.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=1111L&subj_code_in=PHYS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · PHYS 1111L · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:33.777020+00:00",
+        "content_hash": "486e84fed1a08428c2f730b9d1e4d6d9f1327f14806c9aed6e4611c72a55e11e",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Introductory Physics I Lab",
+        "hours": [
+          1
+        ]
+      }
+    ],
+    "PHYS 1112L": [
+      {
+        "source_id": "owl.202401.PHYS1112L.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=1112L&subj_code_in=PHYS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · PHYS 1112L · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:34.313921+00:00",
+        "content_hash": "6511594a80c9c8cd2ac7af90e8fb325e543745cad17dd99a16b1ab2514e33f9d",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Introductory Physics II Lab",
+        "hours": [
+          1
+        ]
+      },
+      {
+        "source_id": "owl.202405.PHYS1112L.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=1112L&subj_code_in=PHYS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · PHYS 1112L · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:34.856188+00:00",
+        "content_hash": "9f5d0d005e107cbd86fa94cb2277604f4b5f3bb73480d76ca37b1ff9ee305d9c",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Introductory Physics II Lab",
+        "hours": [
+          1
+        ]
+      }
+    ],
+    "PHYS 2211L": [
+      {
+        "source_id": "owl.202401.PHYS2211L.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=2211L&subj_code_in=PHYS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · PHYS 2211L · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:35.430052+00:00",
+        "content_hash": "8956feb10c72eee6b671679679150e4d6e6c496d6343718992f24ca9ba4effc4",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Principles of Physics I Lab",
+        "hours": [
+          1
+        ]
+      },
+      {
+        "source_id": "owl.202405.PHYS2211L.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=2211L&subj_code_in=PHYS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · PHYS 2211L · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:35.993975+00:00",
+        "content_hash": "60cf901de3f7fa240272eb78f84118b618486034088ab40bfdaa6de546f2ba6c",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Principles of Physics I Lab",
+        "hours": [
+          1
+        ]
+      }
+    ],
+    "PHYS 2212L": [
+      {
+        "source_id": "owl.202401.PHYS2212L.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=2212L&subj_code_in=PHYS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · PHYS 2212L · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:36.543392+00:00",
+        "content_hash": "4066fdf0cd22a04fce742dab05c1ab2a710dbeda65a723295a26edb5d8a8d659",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Principles of Physics II Lab",
+        "hours": [
+          1
+        ]
+      },
+      {
+        "source_id": "owl.202405.PHYS2212L.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=2212L&subj_code_in=PHYS",
+        "edition": "2023-2024",
+        "locator": "Owl Express · PHYS 2212L · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:37.095890+00:00",
+        "content_hash": "dd78241de55db4747dc9897d679096a7cb04280e2a3f7e57688b24d9e8014a26",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Principles of Physics II Lab",
+        "hours": [
+          1
+        ]
+      }
+    ],
     "STAT 2332": [
       {
         "source_id": "owl.202401.STAT2332.hours",
@@ -2423,6 +3611,222 @@
         "format": "HTML",
         "finding": "The semester and catalog credit options agree.",
         "title": "Probability and Data Analysis",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "SWE 3313": [
+      {
+        "source_id": "owl.202401.SWE3313.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=3313&subj_code_in=SWE",
+        "edition": "2023-2024",
+        "locator": "Owl Express · SWE 3313 · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:37.657237+00:00",
+        "content_hash": "284b0568f9ce27d250a50c2fab4f81b4003324698ae1ed357847fdb353381554",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Intro to Software Engineering",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202405.SWE3313.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=3313&subj_code_in=SWE",
+        "edition": "2023-2024",
+        "locator": "Owl Express · SWE 3313 · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:38.305793+00:00",
+        "content_hash": "2d78698536a0ca42f359817e9ed1abc6827309f5a5cae78afef4c8c0cabc5f40",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Intro to Software Engineering",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "SWE 3633": [
+      {
+        "source_id": "owl.202401.SWE3633.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=3633&subj_code_in=SWE",
+        "edition": "2023-2024",
+        "locator": "Owl Express · SWE 3633 · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:38.869391+00:00",
+        "content_hash": "8e1341d9a88c3965c8552f4df67f3c268d9c6579dab0eac6b812c30604333aa6",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Sftware Archit & Design",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202405.SWE3633.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=3633&subj_code_in=SWE",
+        "edition": "2023-2024",
+        "locator": "Owl Express · SWE 3633 · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:39.423609+00:00",
+        "content_hash": "5d4d2c77e712d25f0609462e2807c4c2fa52834e051e6bd33618e58df7bddad0",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Sftware Archit & Design",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "SWE 3643": [
+      {
+        "source_id": "owl.202401.SWE3643.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=3643&subj_code_in=SWE",
+        "edition": "2023-2024",
+        "locator": "Owl Express · SWE 3643 · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:39.969280+00:00",
+        "content_hash": "6911a096b22420a8e3ef7f672252e95da487ec2f1b5c47593dee473b74182d4c",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Software Testing & QA",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202405.SWE3643.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=3643&subj_code_in=SWE",
+        "edition": "2023-2024",
+        "locator": "Owl Express · SWE 3643 · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:40.524261+00:00",
+        "content_hash": "6d2c664fb552a9163ed3b7b77d8bffb3d9dc3c9804aae6199cdc9ce1e8a952c5",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Software Testing & QA",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "SWE 3683": [
+      {
+        "source_id": "owl.202401.SWE3683.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=3683&subj_code_in=SWE",
+        "edition": "2023-2024",
+        "locator": "Owl Express · SWE 3683 · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:41.066270+00:00",
+        "content_hash": "16e0c23cb133924a237ecb9559e14ce9a00d9abeba40600164afe9f2072a459b",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Embedded Sys. Analysis and Des",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202405.SWE3683.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=3683&subj_code_in=SWE",
+        "edition": "2023-2024",
+        "locator": "Owl Express · SWE 3683 · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:41.619325+00:00",
+        "content_hash": "a7fb6443777ef264c86836bffeb051afc4c5655b0b453dc2d33eccdce27dcf95",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Embedded Sys. Analysis and Des",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "SWE 4633": [
+      {
+        "source_id": "owl.202401.SWE4633.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=4633&subj_code_in=SWE",
+        "edition": "2023-2024",
+        "locator": "Owl Express · SWE 4633 · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:42.168952+00:00",
+        "content_hash": "7e5dd63451070fb2aa02459c3061a663ecd1529755f5747c63458aa9e6becfaa",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Cloud Software Development",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202405.SWE4633.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=4633&subj_code_in=SWE",
+        "edition": "2023-2024",
+        "locator": "Owl Express · SWE 4633 · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:42.715620+00:00",
+        "content_hash": "34b22225b29421aa3556414f631e576c1e1c18d0584f58576c4890d145ef31ab",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Cloud Software Development",
+        "hours": [
+          3
+        ]
+      }
+    ],
+    "TCOM 2010": [
+      {
+        "source_id": "owl.202401.TCOM2010.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202401&crse_numb_in=2010&subj_code_in=TCOM",
+        "edition": "2023-2024",
+        "locator": "Owl Express · TCOM 2010 · Spring 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:43.263430+00:00",
+        "content_hash": "852777431195bf64dffb5c6e153ac677be0f3a1de1776b3f5c17dfa2bc3999a1",
+        "effective_from": "Spring 2024",
+        "effective_until": "Spring 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Technical Writing",
+        "hours": [
+          3
+        ]
+      },
+      {
+        "source_id": "owl.202405.TCOM2010.hours",
+        "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202405&crse_numb_in=2010&subj_code_in=TCOM",
+        "edition": "2023-2024",
+        "locator": "Owl Express · TCOM 2010 · Summer 2024 credit hours",
+        "retrieved_at": "2026-12-18T20:55:43.815378+00:00",
+        "content_hash": "788f6d2f3ed6468425ac7a8bbaf7c1f5fe461e00ebcd042056832b36e2227ef0",
+        "effective_from": "Summer 2024",
+        "effective_until": "Summer 2024",
+        "review_state": "checked",
+        "format": "HTML",
+        "finding": "The semester and catalog credit options agree.",
+        "title": "Technical Writing",
         "hours": [
           3
         ]

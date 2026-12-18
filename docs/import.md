@@ -190,7 +190,7 @@ Use the full [2026–27 KSU repository publication](https://soar.kennesaw.edu/en
 uv run python -m scripts.registration_evidence /tmp/catalog-2026.pdf --candidate
 ```
 
-The check reads the published clauses before each course description. It compares the title, hours, PDF locator when applicable and every sufficient combination of courses, grades and enrollment timing with the reviewed expression tree. It stops on unrecognized wording. No rule files change. The 2026–27 PDF matched 1,313 current entries and 1,603 routes after the separate §6.10 placement check, counting a course with no listed condition as one empty route. Five historical entries fall outside the check.
+The check reads the published clauses before each course description. It compares the title, hours, PDF locator when applicable and every sufficient combination of courses, grades and enrollment timing with the reviewed expression tree. It stops on unrecognized wording. No rule files change. The 2026–27 PDF matched 1,313 current entries and 1,605 routes after the separate §6.10 placement check, counting a course with no listed condition as one empty route. Thirty entries outside the current catalog are handled separately.
 
 To check math placement, the same PDF command also reads §6.10 on page 104. A change in the joint GPA and test conditions, earlier SAT column or eCore coverage stops the comparison. For the separate department examples, save [the guide](https://campus.kennesaw.edu/colleges-departments/csm/academics/mathematics/placement/index.php) as `math-placement.html` and [the score table](https://campus.kennesaw.edu/colleges-departments/csm/academics/mathematics/placement/interpret-results.php) as `math-results.html`. Include matching `.meta` files with the original URL, timestamp and SHA-256. Run `uv run python -m scripts.placement_evidence /tmp/placement` on the retained copies. A later capture needs a new review.
 
@@ -198,7 +198,7 @@ A passing comparison still needs judgment. Placement, permissions and equivalent
 
 ## Check programming grades
 
-The [grade table](catalogs.md#programming-grades-in-each-edition) compares 60 course entries. In Audit, open the course hours and programming grades section and choose a course marked Grades. The earlier courses are the ones whose grades matter. For CS 3305 in 2026–27, the B language applies to the two alternate engineering courses. The check does not attach that B to CSE 1322 or its lab.
+The [grade table](catalogs.md#programming-grades-in-each-edition) compares 60 course entries with 180 semester listings. For CS 3410, the minimum on the CSE 1322 route changed twice. The Fall 2018 listing says B. The listings from Spring 2019 through Fall 2020 say C. Spring 2021 returns to B. The BSCS minimum stays at B for the lecture and lab throughout those three catalog years. In Audit, open the course hours and programming grades section and choose a course marked Grades. The earlier courses are the ones whose grades matter. For CS 3305 in 2026–27, the B language applies to the two alternate engineering courses. The check does not attach that B to CSE 1322 or its lab.
 
 To replay all rows, keep the source PDF files under their academic years, such as `2018-2019.pdf`. The 2026–27 archive is `soar-2026.pdf`. For the two years with individual course pages use names such as `y16_CS1302.txt` and `y25_CSE1322.txt` with matching `.meta` files. Place the Owl Express captures described below in the same folder.
 

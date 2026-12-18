@@ -6,8 +6,12 @@
       ],
       "degree_minimum": "C",
       "stated_in_course": null,
-      "in_fall": "C",
-      "version": "a3aa1186b7127131"
+      "listings": {
+        "Fall 2016": "C",
+        "Spring 2017": "C",
+        "Summer 2017": "C"
+      },
+      "version": "3dfa892d4e5f7028"
     },
     "CS 3304": {
       "applies_to": [
@@ -15,8 +19,12 @@
       ],
       "degree_minimum": "C",
       "stated_in_course": null,
-      "in_fall": "C",
-      "version": "8d5ffadcb0c76e0b"
+      "listings": {
+        "Fall 2016": "C",
+        "Spring 2017": "C",
+        "Summer 2017": "C"
+      },
+      "version": "98fd653df06edc42"
     },
     "CS 3501": {
       "applies_to": [
@@ -24,8 +32,12 @@
       ],
       "degree_minimum": "C",
       "stated_in_course": null,
-      "in_fall": "C",
-      "version": "b367729143686266"
+      "listings": {
+        "Fall 2016": "C",
+        "Spring 2017": "C",
+        "Summer 2017": "C"
+      },
+      "version": "b89bad55a6d41a85"
     }
   },
   "2017-2018": {
@@ -35,8 +47,12 @@
       ],
       "degree_minimum": "C",
       "stated_in_course": null,
-      "in_fall": "C",
-      "version": "703c29334364165d"
+      "listings": {
+        "Fall 2017": "C",
+        "Spring 2018": "C",
+        "Summer 2018": "C"
+      },
+      "version": "65bef6652780d0b7"
     },
     "CS 3304": {
       "applies_to": [
@@ -44,8 +60,12 @@
       ],
       "degree_minimum": "C",
       "stated_in_course": null,
-      "in_fall": "C",
-      "version": "ea8a94f8e43bd234"
+      "listings": {
+        "Fall 2017": "C",
+        "Spring 2018": "C",
+        "Summer 2018": "C"
+      },
+      "version": "efd2490ed6490cb8"
     },
     "CS 3501": {
       "applies_to": [
@@ -53,8 +73,12 @@
       ],
       "degree_minimum": "C",
       "stated_in_course": null,
-      "in_fall": "C",
-      "version": "0d19bdeecf8689cc"
+      "listings": {
+        "Fall 2017": "C",
+        "Spring 2018": "C",
+        "Summer 2018": "C"
+      },
+      "version": "859fc5b907d344b5"
     }
   },
   "2018-2019": {
@@ -65,8 +89,12 @@
       ],
       "degree_minimum": "C",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "c87d7dfde6d7e54e"
+      "listings": {
+        "Fall 2018": "B",
+        "Spring 2019": "B",
+        "Summer 2019": "B"
+      },
+      "version": "54d73a2522ecc58a"
     },
     "CSE 1322L": {
       "applies_to": [
@@ -75,8 +103,12 @@
       ],
       "degree_minimum": "C",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "61f5a852b6ac7ea6"
+      "listings": {
+        "Fall 2018": "B",
+        "Spring 2019": "B",
+        "Summer 2019": "B"
+      },
+      "version": "699d943ddbb2dad1"
     },
     "CS 3305": {
       "applies_to": [
@@ -85,8 +117,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": null,
-      "in_fall": "C",
-      "version": "2a48a0f30d1f0116"
+      "listings": {
+        "Fall 2018": "C",
+        "Spring 2019": "C",
+        "Summer 2019": "C"
+      },
+      "version": "146bd90323225d5c"
     },
     "CS 3410": {
       "applies_to": [
@@ -95,8 +131,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "b4aabb91aac17dde"
+      "listings": {
+        "Fall 2018": "B",
+        "Spring 2019": "C",
+        "Summer 2019": "C"
+      },
+      "version": "1a1ca597c13e6a1c"
     },
     "CS 3503": {
       "applies_to": [
@@ -105,8 +145,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": null,
-      "in_fall": "C",
-      "version": "5ebc8cb79c2c7de3"
+      "listings": {
+        "Fall 2018": "C",
+        "Spring 2019": "C",
+        "Summer 2019": "C"
+      },
+      "version": "626a5ffd155ed514"
     },
     "SWE 3313": {
       "applies_to": [
@@ -115,8 +159,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": null,
-      "in_fall": "C",
-      "version": "b2fb7ad4cca92dd0"
+      "listings": {
+        "Fall 2018": "C",
+        "Spring 2019": "C",
+        "Summer 2019": "C"
+      },
+      "version": "16afd9a5cead94f8"
     }
   },
   "2019-2020": {
@@ -127,8 +175,12 @@
       ],
       "degree_minimum": "C",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "eaf79f8f4f2e8129"
+      "listings": {
+        "Fall 2019": "B",
+        "Spring 2020": "B",
+        "Summer 2020": "B"
+      },
+      "version": "1780d667a5e0aa42"
     },
     "CSE 1322L": {
       "applies_to": [
@@ -137,8 +189,12 @@
       ],
       "degree_minimum": "C",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "a92576a8b34f73d7"
+      "listings": {
+        "Fall 2019": "B",
+        "Spring 2020": "B",
+        "Summer 2020": "B"
+      },
+      "version": "924743ce21607830"
     },
     "CS 3305": {
       "applies_to": [
@@ -147,8 +203,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": null,
-      "in_fall": "C",
-      "version": "d7d403c0d3f0f759"
+      "listings": {
+        "Fall 2019": "C",
+        "Spring 2020": "C",
+        "Summer 2020": "C"
+      },
+      "version": "3e2d62bcfe0f35d1"
     },
     "CS 3410": {
       "applies_to": [
@@ -157,8 +217,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": "B",
-      "in_fall": "C",
-      "version": "c4677d63ba1cb1ce"
+      "listings": {
+        "Fall 2019": "C",
+        "Spring 2020": "C",
+        "Summer 2020": "C"
+      },
+      "version": "7f1cb38ebf60e59e"
     },
     "CS 3503": {
       "applies_to": [
@@ -167,8 +231,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": null,
-      "in_fall": "C",
-      "version": "b0761b61afe53cff"
+      "listings": {
+        "Fall 2019": "C",
+        "Spring 2020": "C",
+        "Summer 2020": "C"
+      },
+      "version": "cc9af0ec8620ccb2"
     },
     "SWE 3313": {
       "applies_to": [
@@ -177,8 +245,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": null,
-      "in_fall": "C",
-      "version": "c4a6a31efc46dbef"
+      "listings": {
+        "Fall 2019": "C",
+        "Spring 2020": "C",
+        "Summer 2020": "C"
+      },
+      "version": "d5646f795fbc8de3"
     }
   },
   "2020-2021": {
@@ -189,8 +261,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "6ba926c1e057ba36"
+      "listings": {
+        "Fall 2020": "B",
+        "Spring 2021": "B",
+        "Summer 2021": "B"
+      },
+      "version": "565217fd2a421bfe"
     },
     "CSE 1322L": {
       "applies_to": [
@@ -199,8 +275,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "39a041c15ad44014"
+      "listings": {
+        "Fall 2020": "B",
+        "Spring 2021": "B",
+        "Summer 2021": "B"
+      },
+      "version": "6c664af4bc47c74e"
     },
     "CS 3305": {
       "applies_to": [
@@ -209,8 +289,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "9b42e3ac51736646"
+      "listings": {
+        "Fall 2020": "B",
+        "Spring 2021": "B",
+        "Summer 2021": "B"
+      },
+      "version": "3b13a24781e7701e"
     },
     "CS 3410": {
       "applies_to": [
@@ -219,8 +303,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": "B",
-      "in_fall": "C",
-      "version": "7f42aeffa3855517"
+      "listings": {
+        "Fall 2020": "C",
+        "Spring 2021": "B",
+        "Summer 2021": "B"
+      },
+      "version": "77a9c3ccaad6a8d4"
     },
     "CS 3503": {
       "applies_to": [
@@ -229,8 +317,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "17cb6aa545e03044"
+      "listings": {
+        "Fall 2020": "B",
+        "Spring 2021": "B",
+        "Summer 2021": "B"
+      },
+      "version": "4f503261481cd95d"
     },
     "SWE 3313": {
       "applies_to": [
@@ -239,8 +331,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": null,
-      "in_fall": "C",
-      "version": "121d7388e726c065"
+      "listings": {
+        "Fall 2020": "C",
+        "Spring 2021": "C",
+        "Summer 2021": "C"
+      },
+      "version": "40f0522c3e2cf198"
     }
   },
   "2021-2022": {
@@ -251,8 +347,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "dc386a2c2a53ad88"
+      "listings": {
+        "Fall 2021": "B",
+        "Spring 2022": "B",
+        "Summer 2022": "B"
+      },
+      "version": "eb7a4ae224dbef46"
     },
     "CSE 1322L": {
       "applies_to": [
@@ -261,8 +361,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "358f0afb47b3ee95"
+      "listings": {
+        "Fall 2021": "B",
+        "Spring 2022": "B",
+        "Summer 2022": "B"
+      },
+      "version": "89b304b8f9da5a3f"
     },
     "CS 3305": {
       "applies_to": [
@@ -271,8 +375,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "613c89521cbde00b"
+      "listings": {
+        "Fall 2021": "B",
+        "Spring 2022": "B",
+        "Summer 2022": "B"
+      },
+      "version": "5b82047e961cc068"
     },
     "CS 3410": {
       "applies_to": [
@@ -281,8 +389,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "6e3cadad85b467d3"
+      "listings": {
+        "Fall 2021": "B",
+        "Spring 2022": "B",
+        "Summer 2022": "B"
+      },
+      "version": "4f0a7e3315b16d17"
     },
     "CS 3503": {
       "applies_to": [
@@ -291,8 +403,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "e84bbd3e409fac1b"
+      "listings": {
+        "Fall 2021": "B",
+        "Spring 2022": "B",
+        "Summer 2022": "B"
+      },
+      "version": "12d716798c667e62"
     },
     "SWE 3313": {
       "applies_to": [
@@ -301,8 +417,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": null,
-      "in_fall": "C",
-      "version": "11ebb3162f8d32f5"
+      "listings": {
+        "Fall 2021": "C",
+        "Spring 2022": "C",
+        "Summer 2022": "C"
+      },
+      "version": "c8d9446e4883b945"
     }
   },
   "2022-2023": {
@@ -313,8 +433,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "b6b5eb804458aac2"
+      "listings": {
+        "Fall 2022": "B",
+        "Spring 2023": "B",
+        "Summer 2023": "B"
+      },
+      "version": "0045b060d693dee7"
     },
     "CSE 1322L": {
       "applies_to": [
@@ -323,8 +447,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "50d0955e9495a921"
+      "listings": {
+        "Fall 2022": "B",
+        "Spring 2023": "B",
+        "Summer 2023": "B"
+      },
+      "version": "561bda76da94c26d"
     },
     "CS 3305": {
       "applies_to": [
@@ -333,8 +461,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "3753f5b3a25ee047"
+      "listings": {
+        "Fall 2022": "B",
+        "Spring 2023": "B",
+        "Summer 2023": "B"
+      },
+      "version": "69506954cedc17fc"
     },
     "CS 3410": {
       "applies_to": [
@@ -343,8 +475,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "f723313b257ef203"
+      "listings": {
+        "Fall 2022": "B",
+        "Spring 2023": "B",
+        "Summer 2023": "B"
+      },
+      "version": "53880c8ee223d5e5"
     },
     "CS 3503": {
       "applies_to": [
@@ -353,8 +489,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "84487915d73c24ec"
+      "listings": {
+        "Fall 2022": "B",
+        "Spring 2023": "B",
+        "Summer 2023": "B"
+      },
+      "version": "5b125fb6691c875f"
     },
     "SWE 3313": {
       "applies_to": [
@@ -363,8 +503,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": null,
-      "in_fall": "C",
-      "version": "16acfd4e7f7b35a8"
+      "listings": {
+        "Fall 2022": "C",
+        "Spring 2023": "C",
+        "Summer 2023": "C"
+      },
+      "version": "986191274ce0025e"
     }
   },
   "2023-2024": {
@@ -375,8 +519,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "d8c8c38d3c6dfe7a"
+      "listings": {
+        "Fall 2023": "B",
+        "Spring 2024": "B",
+        "Summer 2024": "B"
+      },
+      "version": "7d9fd463a28dd6f2"
     },
     "CSE 1322L": {
       "applies_to": [
@@ -385,8 +533,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "39c2adecd8e08c24"
+      "listings": {
+        "Fall 2023": "B",
+        "Spring 2024": "B",
+        "Summer 2024": "B"
+      },
+      "version": "7b96e2ed24dadd60"
     },
     "CS 3305": {
       "applies_to": [
@@ -395,8 +547,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "4e0953a9bfd6a782"
+      "listings": {
+        "Fall 2023": "B",
+        "Spring 2024": "B",
+        "Summer 2024": "B"
+      },
+      "version": "de55d187566f8ed0"
     },
     "CS 3410": {
       "applies_to": [
@@ -405,8 +561,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "92ec25b4dcce18de"
+      "listings": {
+        "Fall 2023": "B",
+        "Spring 2024": "B",
+        "Summer 2024": "B"
+      },
+      "version": "e9e3660ad0855ec7"
     },
     "CS 3503": {
       "applies_to": [
@@ -415,8 +575,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "6c445babb1a1a4ce"
+      "listings": {
+        "Fall 2023": "B",
+        "Spring 2024": "B",
+        "Summer 2024": "B"
+      },
+      "version": "222261c9c09c024d"
     },
     "SWE 3313": {
       "applies_to": [
@@ -425,8 +589,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": null,
-      "in_fall": "C",
-      "version": "e7fd923a54a4402b"
+      "listings": {
+        "Fall 2023": "C",
+        "Spring 2024": "C",
+        "Summer 2024": "C"
+      },
+      "version": "ed09292ef6ee529f"
     }
   },
   "2024-2025": {
@@ -437,8 +605,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "7130bd4ab645f87f"
+      "listings": {
+        "Fall 2024": "B",
+        "Spring 2025": "B",
+        "Summer 2025": "B"
+      },
+      "version": "c0e93ea4af6b952d"
     },
     "CSE 1322L": {
       "applies_to": [
@@ -447,8 +619,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "85a58d22ffc429e6"
+      "listings": {
+        "Fall 2024": "B",
+        "Spring 2025": "B",
+        "Summer 2025": "B"
+      },
+      "version": "f3d3e1b777c2c2ef"
     },
     "CS 3305": {
       "applies_to": [
@@ -457,8 +633,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "e44593f6ed8968e6"
+      "listings": {
+        "Fall 2024": "B",
+        "Spring 2025": "B",
+        "Summer 2025": "B"
+      },
+      "version": "2ad33f7a9c72a5d7"
     },
     "CS 3410": {
       "applies_to": [
@@ -467,8 +647,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "0743f9da12fed832"
+      "listings": {
+        "Fall 2024": "B",
+        "Spring 2025": "B",
+        "Summer 2025": "B"
+      },
+      "version": "b73e7a67749630fb"
     },
     "CS 3503": {
       "applies_to": [
@@ -477,8 +661,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "cdef9690b6937af9"
+      "listings": {
+        "Fall 2024": "B",
+        "Spring 2025": "B",
+        "Summer 2025": "B"
+      },
+      "version": "bb39f0f67d1c82de"
     },
     "SWE 3313": {
       "applies_to": [
@@ -487,8 +675,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": null,
-      "in_fall": "C",
-      "version": "2d6e6a5c6059ef23"
+      "listings": {
+        "Fall 2024": "C",
+        "Spring 2025": "C",
+        "Summer 2025": "C"
+      },
+      "version": "db112253ae4d3ad5"
     }
   },
   "2025-2026": {
@@ -499,8 +691,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "3a82bf8c69ab8ad8"
+      "listings": {
+        "Fall 2025": "B",
+        "Spring 2026": "B",
+        "Summer 2026": "B"
+      },
+      "version": "880252e32b816e0f"
     },
     "CSE 1322L": {
       "applies_to": [
@@ -509,8 +705,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "32f76782b999652d"
+      "listings": {
+        "Fall 2025": "B",
+        "Spring 2026": "B",
+        "Summer 2026": "B"
+      },
+      "version": "f70e69eb94b36e4a"
     },
     "CS 3305": {
       "applies_to": [
@@ -519,8 +719,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "d3ab4a9ac91ff719"
+      "listings": {
+        "Fall 2025": "B",
+        "Spring 2026": "B",
+        "Summer 2026": "B"
+      },
+      "version": "048486a31e566473"
     },
     "CS 3410": {
       "applies_to": [
@@ -529,8 +733,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "24221d4c2e4e2ec1"
+      "listings": {
+        "Fall 2025": "B",
+        "Spring 2026": "B",
+        "Summer 2026": "B"
+      },
+      "version": "31ecd195255f517e"
     },
     "CS 3503": {
       "applies_to": [
@@ -539,8 +747,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": "B",
-      "in_fall": "B",
-      "version": "efb677a37e4e3bab"
+      "listings": {
+        "Fall 2025": "B",
+        "Spring 2026": "B",
+        "Summer 2026": "B"
+      },
+      "version": "536209bc2f19ae05"
     },
     "SWE 3313": {
       "applies_to": [
@@ -549,8 +761,12 @@
       ],
       "degree_minimum": "B",
       "stated_in_course": null,
-      "in_fall": "C",
-      "version": "858995edcadb47c6"
+      "listings": {
+        "Fall 2025": "C",
+        "Spring 2026": "C",
+        "Summer 2026": "C"
+      },
+      "version": "6cfdaf22903d833b"
     }
   },
   "2026-2027": {
@@ -561,8 +777,12 @@
       ],
       "degree_minimum": "C",
       "stated_in_course": null,
-      "in_fall": "C",
-      "version": "e00440f8e6823e83"
+      "listings": {
+        "Fall 2026": "C",
+        "Spring 2027": "C",
+        "Summer 2027": "C"
+      },
+      "version": "6724cb346832d60a"
     },
     "CSE 1322L": {
       "applies_to": [
@@ -571,8 +791,12 @@
       ],
       "degree_minimum": "C",
       "stated_in_course": null,
-      "in_fall": "C",
-      "version": "a52033139296e562"
+      "listings": {
+        "Fall 2026": "C",
+        "Spring 2027": "C",
+        "Summer 2027": "C"
+      },
+      "version": "a09c9d8bbee6aef8"
     },
     "CS 3305": {
       "applies_to": [
@@ -581,8 +805,12 @@
       ],
       "degree_minimum": "C",
       "stated_in_course": null,
-      "in_fall": "C",
-      "version": "6e0eb268465ee4c9"
+      "listings": {
+        "Fall 2026": "C",
+        "Spring 2027": "C",
+        "Summer 2027": "C"
+      },
+      "version": "c16d837ae015eafe"
     },
     "CS 3410": {
       "applies_to": [
@@ -591,8 +819,12 @@
       ],
       "degree_minimum": "C",
       "stated_in_course": null,
-      "in_fall": "C",
-      "version": "e380ec0db93ea699"
+      "listings": {
+        "Fall 2026": "C",
+        "Spring 2027": "C",
+        "Summer 2027": "C"
+      },
+      "version": "d3757542ecd99783"
     },
     "CS 3503": {
       "applies_to": [
@@ -601,8 +833,12 @@
       ],
       "degree_minimum": "C",
       "stated_in_course": null,
-      "in_fall": "C",
-      "version": "d58de066d8b7a77e"
+      "listings": {
+        "Fall 2026": "C",
+        "Spring 2027": "C",
+        "Summer 2027": "C"
+      },
+      "version": "0d5b677bd660a24f"
     },
     "SWE 3313": {
       "applies_to": [
@@ -611,8 +847,12 @@
       ],
       "degree_minimum": "C",
       "stated_in_course": null,
-      "in_fall": "C",
-      "version": "947f37a4dbe6f609"
+      "listings": {
+        "Fall 2026": "C",
+        "Spring 2027": "C",
+        "Summer 2027": "C"
+      },
+      "version": "49d4b6404f01fa5e"
     }
   }
 }

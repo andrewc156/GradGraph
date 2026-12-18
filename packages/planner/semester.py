@@ -9,7 +9,7 @@ from typing import Literal
 from pydantic import Field, StrictInt, TypeAdapter
 
 from .catalog import DATA, YEARS, Course, CourseDirectory, Edition, Source, catalog, edition_version
-from .records import CourseCode, Model
+from .records import CourseCode, Model, Term
 
 SEASONS = {"08": "Fall", "01": "Spring", "05": "Summer"}
 
@@ -204,15 +204,21 @@ class ProgrammingGrades(Model):
     applies_to: list[CourseCode] = Field(min_length=1, max_length=2)
     degree_minimum: Literal["B", "C"]
     stated_in_course: Literal["B", "C"] | None
-    in_fall: Literal["B", "C"]
+    listings: dict[Term, Literal["B", "C"]] = Field(min_length=3, max_length=3)
     version: str = Field(pattern=r"^[0-9a-f]{16}$")
 
-    def fingerprint(self, year: str, code: str, course_hash: str, fall_hash: str) -> str:
+    def fingerprint(self, year: str, code: str, course_hash: str, hashes: dict[str, str]) -> str:
         record = self.model_dump(exclude={"version"})
-        raw = json.dumps([year, code, course_hash, fall_hash, record], sort_keys=True)
+        raw = json.dumps([year, code, course_hash, hashes, record], sort_keys=True)
         return hashlib.sha256(raw.encode()).hexdigest()[:16]
 
-    def supported_by(self, degree: Edition, code: str, course: Source, semester: Source) -> bool:
+    def supported_by(
+        self, degree: Edition, code: str, course: Source, semesters: list[Source]
+    ) -> bool:
+        terms = [term_for(t) for t in academic_terms(degree.year)]
+        if [s.effective_from for s in semesters] != terms or set(self.listings) != set(terms):
+            return False
+        hashes = {s.effective_from: s.content_hash for s in semesters}
         rules = {
             r.courses[0]: r.grade
             for r in degree.rules
@@ -221,9 +227,8 @@ class ProgrammingGrades(Model):
         return (
             len(set(self.applies_to)) == len(self.applies_to)
             and all(rules.get(c) == self.degree_minimum for c in self.applies_to)
-            and semester.review_state != "unavailable"
-            and self.version
-            == self.fingerprint(degree.year, code, course.content_hash, semester.content_hash)
+            and all(s.review_state != "unavailable" and s.content_hash for s in semesters)
+            and self.version == self.fingerprint(degree.year, code, course.content_hash, hashes)
         )
 
 
@@ -297,7 +302,7 @@ def compare_credits(year: str) -> CreditComparison:
         source = primary.get(code)
         semester = sources.get(code)
         row = grades.get(code) if semester and source else None
-        if row and not row.supported_by(degree, code, source, semester):
+        if row and not row.supported_by(degree, code, source, [semester, *later.get(code, [])]):
             row = None
         courses[code] = CourseCheck(
             course=course,

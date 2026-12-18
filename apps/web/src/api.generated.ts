@@ -1723,11 +1723,10 @@ export interface components {
             degree_minimum: "B" | "C";
             /** Stated In Course */
             stated_in_course: ("B" | "C") | null;
-            /**
-             * In Fall
-             * @enum {string}
-             */
-            in_fall: "B" | "C";
+            /** Listings */
+            listings: {
+                [key: string]: "B" | "C";
+            };
             /** Version */
             version: string;
         };

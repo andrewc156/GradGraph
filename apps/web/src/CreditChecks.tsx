@@ -8,8 +8,11 @@ type Comparison = Schema["CreditComparison"];
 function GradeComparison({ item }: { item: Schema["CourseCheck"] }) {
   const grades = item.programming;
   if (!grades || !item.semester) return null;
-  const { applies_to, degree_minimum, stated_in_course, in_fall } = grades;
-  const mismatch = stated_in_course && stated_in_course !== in_fall;
+  const { applies_to, degree_minimum, stated_in_course, listings } = grades;
+  const terms = [item.semester, ...(item.later_terms ?? [])];
+  const levels = Object.values(listings);
+  const mismatch =
+    stated_in_course && levels.some((g) => g !== stated_in_course);
   return (
     <div>
       <b>Grades for {applies_to.join(" and ")}</b>
@@ -21,10 +24,11 @@ function GradeComparison({ item }: { item: Schema["CourseCheck"] }) {
             ? stated_in_course + " or better"
             : "No grade specified for this route"}
         </li>
-        <li>
-          {item.semester.effective_from} registration listing · {in_fall} or
-          better
-        </li>
+        {terms.map(({ effective_from: term }) => (
+          <li key={term}>
+            {term} registration listing · {listings[term]} or better
+          </li>
+        ))}
       </ul>
       {mismatch && (
         <p className="note">
@@ -32,14 +36,20 @@ function GradeComparison({ item }: { item: Schema["CourseCheck"] }) {
           minimum applied to your enrollment.
         </p>
       )}
-      {degree_minimum !== in_fall && (
+      {new Set(levels).size > 1 && (
+        <p className="note">
+          The listed grade changed during this academic year. Check the term you
+          took {item.course.code}.
+        </p>
+      )}
+      {levels.some((g) => g !== degree_minimum) && (
         <p>
           A registration minimum cannot change the degree requirement. Confirm
           any progression exception with advising.
         </p>
       )}
       <small>
-        These grades describe this edition and semester. Check Graph for
+        These grades describe this edition and its semesters. Check Graph for
         registration in a planned term.
       </small>
     </div>
@@ -125,7 +135,10 @@ function CourseSelector({ data }: { data: Comparison }) {
     codes.length - conflicts.length - missing.length - matched.length;
   const gradeConflicts = codes.filter((c) => {
     const g = data.courses[c].programming;
-    return g?.stated_in_course && g.stated_in_course !== g.in_fall;
+    return (
+      g?.stated_in_course &&
+      Object.values(g.listings).some((grade) => grade !== g.stated_in_course)
+    );
   });
   const [code, setCode] = useState(
     conflicts[0] ?? missing[0] ?? gradeConflicts[0] ?? matched[0] ?? codes[0],

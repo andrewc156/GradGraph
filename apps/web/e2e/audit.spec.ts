@@ -1018,6 +1018,62 @@ test("a confirmed KSU topic uses only the semester hours for that topic", async 
   );
 });
 
+for (const [year, fall, following] of [
+  [2018, "B", "C"],
+  [2020, "C", "B"],
+] as const) {
+  const edition = year + "-" + (year + 1);
+  test(
+    "CS 3410 distinguishes the " +
+      edition +
+      " registration change from the degree minimum",
+    async ({ page }) => {
+      await page.goto("/");
+      await page.getByRole("button", { name: "New plan" }).click();
+      await page.getByLabel("Catalog on record").selectOption(edition);
+      await page.getByRole("button", { name: "Audit", exact: true }).click();
+      await page
+        .getByText(
+          "Check " + edition + " course hours and programming grades",
+          { exact: true },
+        )
+        .click();
+      const choice = page.getByLabel("Degree or core course");
+      const view = page.locator("details").filter({ has: choice });
+      await choice.selectOption("CS 3410");
+      await expect(view).toContainText("BSCS requirement · B or better");
+      await expect(view).toContainText("CS 3410 course entry · B or better");
+      await expect(view).toContainText(
+        "Fall " + year + " registration listing · " + fall + " or better",
+      );
+      await expect(view).toContainText(
+        "Spring " +
+          (year + 1) +
+          " registration listing · " +
+          following +
+          " or better",
+      );
+      await expect(view).toContainText(
+        "Summer " +
+          (year + 1) +
+          " registration listing · " +
+          following +
+          " or better",
+      );
+      await expect(view).toContainText(
+        "The listed grade changed during this academic year",
+      );
+      await expect(view).toContainText(
+        "A registration minimum cannot change the degree requirement",
+      );
+      await choice.selectOption("CS 3503");
+      await expect(view).not.toContainText(
+        "The listed grade changed during this academic year",
+      );
+    },
+  );
+}
+
 test("CS 3410 shows the 2019 registration conflict without changing the catalog", async ({
   page,
 }) => {

@@ -42,7 +42,19 @@ def test_every_course_and_component_has_independently_reviewed_grade_evidence(ye
         assert evidence == snapshots[code]
         assert evidence.degree_minimum == degree
         assert (evidence.stated_in_course or "-") == description
-        assert evidence.in_fall == semester
+        spring, summer = semester, semester
+        if year == "2018-2019" and code == "CS 3410":
+            spring, summer = "C", "C"
+        if year == "2020-2021" and code == "CS 3410":
+            spring, summer = "B", "B"
+        assert evidence.listings == {
+            "Fall " + year[:4]: semester,
+            "Spring " + year[5:]: spring,
+            "Summer " + year[5:]: summer,
+        }
+        assert [s.effective_from for s in [curr.semester, *curr.later_terms]] == list(
+            evidence.listings
+        )
         if codes == OLD:
             pair = ["CS 1301" if code == "CS 1302" else "CS 1302"]
         else:
@@ -77,6 +89,8 @@ def test_fall_grade_check_does_not_use_a_different_lab_or_omit_one_side():
         first,
         second,
         first + " and " + second[:-1] + "C",
+        first + " or " + second,
+        first + " and " + second + " or " + second[:-1] + "D",
         first + " and " + first + " and " + second,
         first + " and " + second.replace("1321L", "1322L"),
         first[:-1] + "B+" + " and " + second,
@@ -90,14 +104,36 @@ def test_the_historical_grade_evidence_is_bound_to_both_publications():
     code = "CS 3410"
     check = compare_credits(year).courses[code]
     values = check.programming
-    assert values.version == values.fingerprint(
-        year, code, check.content_hash, check.semester.content_hash
-    )
-    assert values.version != values.fingerprint(year, code, check.content_hash, "0" * 64)
-    assert values.version != values.fingerprint(year, code, "0" * 64, check.semester.content_hash)
-    altered = values.model_copy(update={"in_fall": "B"})
-    assert (
-        altered.fingerprint(year, code, check.content_hash, check.semester.content_hash)
-        != values.version
-    )
+    hashes = {s.effective_from: s.content_hash for s in [check.semester, *check.later_terms]}
+    assert values.version == values.fingerprint(year, code, check.content_hash, hashes)
+    assert values.version != values.fingerprint(year, code, "0" * 64, hashes)
+    for term in hashes:
+        wrong = hashes | {term: "0" * 64}
+        assert values.version != values.fingerprint(year, code, check.content_hash, wrong)
+        altered = values.model_copy(update={"listings": values.listings | {term: "B"}})
+        assert altered.fingerprint(year, code, check.content_hash, hashes) != values.version
     assert catalog(year).progression == ["CSE 1322", "CSE 1322L"]
+
+
+def test_partial_or_misplaced_evidence_cannot_be_displayed_as_an_annual_grade_rule():
+    from packages.planner.semester import _primary
+
+    year, code = "2018-2019", "CS 3410"
+    degree = catalog(year)
+    check = compare_credits(year).courses[code]
+    source = _primary(degree)[code]
+    row = check.programming
+    fall, spring, summer = check.semester, *check.later_terms
+    assert row.supported_by(degree, code, source, [fall, spring, summer])
+    for substitute in [
+        [fall, spring],
+        [fall, summer, spring],
+        [fall, spring, spring],
+        [fall, spring, summer.model_copy(update={"content_hash": "0" * 64})],
+        [fall, spring, summer.model_copy(update={"review_state": "unavailable"})],
+    ]:
+        assert not row.supported_by(degree, code, source, substitute)
+    bad = row.model_dump()
+    bad["listings"].pop("Spring 2019")
+    with pytest.raises(ValueError, match="listings"):
+        type(row).model_validate(bad)

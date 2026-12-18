@@ -1,4 +1,4 @@
-"""Compare programming grade statements in each publication with the actual fall listing."""
+"""Compare programming grade statements with each semester in that publication year."""
 
 import argparse
 import json
@@ -9,6 +9,7 @@ from subprocess import SubprocessError
 from packages.planner.catalog import YEARS, Edition, catalog
 from packages.planner.semester import (
     ProgrammingGrades,
+    academic_terms,
     programming_reviews,
     term_for,
 )
@@ -69,13 +70,18 @@ def semester_grade(text: str, pair: list[str]) -> str:
     if not prefix or not marker or marker in body:
         raise ValueError("Check the semester prerequisite field")
     grades = set()
+    previous = None
     for course in pair:
-        rows = re.findall(
-            rf"Undergraduate Semester level {course} Minimum Grade of ([BC])(?=\s|\)|$)", body
-        )
-        if len(rows) != 1:
+        label = rf"Undergraduate Semester level {re.escape(course)}\b"
+        if len(re.findall(label, body)) != 1:
             raise ValueError("Missing or repeated semester minimum")
-        grades.update(rows)
+        row = re.search(label + r" Minimum Grade of ([BC])(?=\s|\)|$)", body)
+        if not row:
+            raise ValueError("Unknown semester minimum")
+        if previous and body[previous.end() : row.start()].strip() != "and":
+            raise ValueError("Review how the lecture and lab grades are grouped")
+        grades.add(row[1])
+        previous = row
     if len(grades) != 1:
         raise ValueError("Lecture and lab minimums differ")
     return grades.pop()
@@ -119,17 +125,20 @@ def replay(path: Path, semester: Path, degree: Edition) -> dict[str, Programming
         if len({floors[c] for c in pair}) != 1:
             raise ValueError(f"Compare lecture and lab separately in {degree.year}")
         course_hash, fragment = entries[code]
-        period = degree.year[:4] + "08"
-        raw, _, fall_hash = read_detail(semester, period, code)
-        _, _, detail = course_detail(raw, code, term_for(period))
+        listings, hashes = {}, {}
+        for period in academic_terms(degree.year):
+            term = term_for(period)
+            raw, _, hashes[term] = read_detail(semester, period, code)
+            _, _, detail = course_detail(raw, code, term)
+            listings[term] = semester_grade(detail, pair)
         row = ProgrammingGrades(
             applies_to=pair,
             degree_minimum=floors[pair[0]],
             stated_in_course=stated(fragment, pair),
-            in_fall=semester_grade(detail, pair),
+            listings=listings,
             version="0" * 16,
         )
-        row.version = row.fingerprint(degree.year, code, course_hash, fall_hash)
+        row.version = row.fingerprint(degree.year, code, course_hash, hashes)
         results[code] = row
     return results
 

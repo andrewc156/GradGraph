@@ -5050,13 +5050,18 @@
             ],
             "title": "Stated In Course"
           },
-          "in_fall": {
-            "type": "string",
-            "enum": [
-              "B",
-              "C"
-            ],
-            "title": "In Fall"
+          "listings": {
+            "additionalProperties": {
+              "type": "string",
+              "enum": [
+                "B",
+                "C"
+              ]
+            },
+            "type": "object",
+            "maxProperties": 3,
+            "minProperties": 3,
+            "title": "Listings"
           },
           "version": {
             "type": "string",
@@ -5070,7 +5075,7 @@
           "applies_to",
           "degree_minimum",
           "stated_in_course",
-          "in_fall",
+          "listings",
           "version"
         ],
         "title": "ProgrammingGrades",

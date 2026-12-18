@@ -75,13 +75,14 @@ def programming_checks(items) -> list[str]:
             "The degree column is the BSCS minimum for the work in the second column. "
             "The course column reports only an explicit grade on that route to the next course. "
             "An entry can leave the grade unstated. Other eligibility rules can still apply. "
-            "The last column is the grade displayed in Owl Express in the opening fall. "
-            "The final two columns link to the original publications."
+            "The last three columns give the grade in each semester’s Owl Express listing. "
+            "Each value links to the corresponding publication."
         ),
         "",
         (
-            "For CS 3410 in 2019–20 and 2020–21 the description calls for B in both components while "
-            "the fall listing shows C. The degree requires B. Confirm any exception with CCSE. "
+            "For CS 3410 the 2018–19 course entry and fall listing require B in both components. "
+            "The semester listings show C from Spring 2019 through Fall 2020, then B from Spring 2021. "
+            "The course entry and BSCS minimum remained B during those semesters. Confirm any exception with CCSE. "
             "The 2026–27 Data Structures entry still names a B for the MTRE or CPE route. "
             "This table concerns only the programming route."
         ),
@@ -92,13 +93,13 @@ def programming_checks(items) -> list[str]:
             "[current enrollment checks](registration.md). [Replay the comparisons](import.md#check-programming-grades)."
         ),
         "",
-        "| Edition | Earlier work | Degree | Next course | Course | Fall listing |",
-        "|---|---|---|---|---|---|",
+        "| Edition | Earlier work | Degree | Next course | Course | Fall | Spring | Summer |",
+        "|---|---|---|---|---|---|---|---|",
     ]
     reviews = programming_reviews()
     for item in items:
         if not item.available or item.year not in reviews:
-            lines.append(f"| {item.year} | No grade comparison | | | | |")
+            lines.append(f"| {item.year} | No grade comparison | | | | | | |")
             continue
         degree = catalog(item.year)
         checked_entries = compare_credits(item.year).courses
@@ -111,9 +112,13 @@ def programming_checks(items) -> list[str]:
             if not record or record.applies_to != pair:
                 raise ValueError(f"Check both grade publications for {code} in {item.year}")
             label = record.stated_in_course or "Not specified"
+            semester_grades = " | ".join(
+                f"[{record.listings[s.effective_from]}]({s.url})"
+                for s in [evidence.semester, *evidence.later_terms]
+            )
             lines.append(
                 f"| {item.year} | {' and '.join(pair)} | {record.degree_minimum} | {code} | "
-                f"[{label}]({evidence.course.detail_url}) | [{record.in_fall}]({evidence.semester.url}) |"
+                f"[{label}]({evidence.course.detail_url}) | {semester_grades} |"
             )
     return [*lines, ""]
 
