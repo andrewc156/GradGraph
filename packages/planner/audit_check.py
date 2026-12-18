@@ -7,7 +7,7 @@ from pydantic import ValidationError
 from .audit_types import AuditRequest, AuditView
 from .catalog import catalog, upper_cs
 from .credits import credit_options, progression_approval, requirements, waiver_approval
-from .directory import directed_study
+from .directory import business_only, directed_study
 from .gpa import posted_gpa
 from .records import POINTS, term_number
 
@@ -93,6 +93,8 @@ def check_audit(request: AuditRequest, payload: dict) -> list[str]:
             if a.attempt_id not in rows:
                 return ["Unknown carryover attempt"]
             route = a.substitution.key if a.substitution else None
+            if not route and business_only(rows[a.attempt_id]):
+                errors.append("BBA-only course used without a documented degree exception")
             part = (a.applied_as, route, a.attempt_id)
             match = credits.get(part)
             if not match:

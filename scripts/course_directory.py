@@ -133,6 +133,30 @@ def extract(
     }
 
 
+BUSINESS_ONLY = re.compile(
+    r"(?:\b(?:Co-op|Internship)\s+credit\s+can\s+be\s+used\s+only|\bThis\s+course\s+may\s+only\s+be\s+used)"
+    r"\s+in\s+the\s+[“\"]?(?P<scope>Business\s+Electives)[”\"]?(?:\s+area)?\s+of\s+(?:a|the)\s+BBA\b",
+    re.IGNORECASE,
+)
+
+
+def business_restrictions(text: str, source: Source, first: int, last: int) -> dict[str, int]:
+    """The restriction can be on the page following the credit line."""
+    pages = pages_of(text, source)[first - 1 : last]
+    ends = list(accumulate(len(page) + 1 for page in pages))
+    body = "\n".join(pages)
+    headers = list(HEADING.finditer(body))
+    limits = {}
+    for i, heading in enumerate(headers):
+        stop = headers[i + 1].start() if i + 1 < len(headers) else len(body)
+        if hit := BUSINESS_ONLY.search(body, heading.end(), stop):
+            code = heading[1].upper() + " " + heading[2]
+            if code in limits:
+                raise ValueError(f"Check the duplicate business credit restriction for {code}")
+            limits[code] = first + bisect_right(ends, hit.start("scope"))
+    return limits
+
+
 def encode(entries: dict[str, CreditEntry]) -> bytes:
     target = io.StringIO()
     writer = csv.writer(target, lineterminator="\n")
@@ -192,6 +216,7 @@ def generate(path: Path, degree: Edition, first: int, last: int) -> CreditDirect
         count=len(entries),
         unresolved=unresolved,
         directed_study=directed_studies(entries, unresolved),
+        business_only=business_restrictions(text, source, first, last),
     )
     book = CreditDirectory(manifest=manifest, entries=entries)
     verify(book, degree)

@@ -1940,6 +1940,18 @@
             "type": "string",
             "pattern": "^https://(?:[\\w-]+\\.)?kennesaw\\.edu/",
             "title": "Url"
+          },
+          "business_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^https://(?:[\\w-]+\\.)?kennesaw\\.edu/"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Business Url"
           }
         },
         "additionalProperties": false,
@@ -2050,6 +2062,13 @@
             },
             "type": "array",
             "title": "Directed Study"
+          },
+          "business_only": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Business Only"
           }
         },
         "additionalProperties": false,
@@ -2061,7 +2080,8 @@
           "content_hash",
           "count",
           "unresolved",
-          "directed_study"
+          "directed_study",
+          "business_only"
         ],
         "title": "CreditManifest"
       },

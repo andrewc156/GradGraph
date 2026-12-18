@@ -10,7 +10,7 @@ from .audit_check import check_audit
 from .audit_types import AuditRequest, AuditView, Progress, Unused
 from .catalog import Edition, Source, catalog, policy_sources
 from .credits import reserved_inputs, unsupported_hours
-from .directory import CreditCitation, credit_citation, directed_study
+from .directory import CreditCitation, business_only, credit_citation, directed_study
 from .gpa import PENDING, posted_gpa
 from .graduation import Check, graduation_checks
 from .k_credit import KCreditQuestion, k_credit_questions
@@ -196,6 +196,15 @@ def ledger_view(req, progress, state, rows, gpa, review) -> AuditView:
     degree = catalog(req.year)
     reserved = reserved_inputs(progress)
     questions = unsupported_hours(rows, degree, progress)
+    restricted = {
+        a.id: (
+            f"{a.course} in {a.term} is limited to BBA business electives. "
+            "It stays on the transcript. Confirm a specific BSCS exception before applying it."
+        )
+        for a in rows
+        if a.id not in reserved and business_only(a)
+    }
+    review.extend(dict.fromkeys(restricted.values()))
     posted = [
         a
         for a in req.attempts
@@ -231,6 +240,8 @@ def ledger_view(req, progress, state, rows, gpa, review) -> AuditView:
             return "Excess from a documented substitution. Its inputs cannot be reused"
         if row.id in questions:
             return questions[row.id]
+        if row.id in restricted:
+            return "Restricted to BBA business electives"
         if directed_study(row):
             return "Unused directed study credit. Check the slot and the limits in §2.13"
         if applied[row.id]:

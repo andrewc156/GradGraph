@@ -685,6 +685,8 @@ export interface components {
             edition: string;
             /** Url */
             url: string;
+            /** Business Url */
+            business_url?: string | null;
         };
         /** CreditDirectory */
         CreditDirectory: {
@@ -720,6 +722,10 @@ export interface components {
             };
             /** Directed Study */
             directed_study: string[];
+            /** Business Only */
+            business_only: {
+                [key: string]: number;
+            };
         };
         /** Difference */
         Difference: {

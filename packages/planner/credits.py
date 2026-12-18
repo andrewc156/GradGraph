@@ -7,7 +7,7 @@ from itertools import product
 
 from .audit_types import AuditRequest, Progress, Substitution
 from .catalog import Edition, Rule
-from .directory import credit_issue, published_hours
+from .directory import business_only, credit_issue, published_hours
 from .records import POINTS, Approval, Attempt
 
 
@@ -109,7 +109,7 @@ def credit_options(rows: list[Attempt], edition: Edition, request: AuditRequest)
         # A documented substitution can recognize an unlisted input for its
         # exact target. It does not make the same input a general elective.
         sources[row.course].append(row)
-        if hours is None and not (row.credit_confirmed and row.evidence):
+        if business_only(row) or (hours is None and not (row.credit_confirmed and row.evidence)):
             continue
         yield Credit(
             row.course, ((row, row.credits),), (row,), required_major=row.course in reserved

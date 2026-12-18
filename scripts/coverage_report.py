@@ -72,6 +72,7 @@ def report() -> str:
             "| Equivalence | A shared number calls for review. Substitutions and duplicate credit have different effects. | [Approval cases](../tests/test_audit.py), [duplicate credit](../tests/test_duplicate_credit.py) |",
             "| Grade thresholds | Every requirement cites the program, graduation rules or passing scale for its own year. | [Grade evidence](../tests/test_editions.py), [browser checks](../apps/web/e2e/audit.spec.ts) |",
             "| Course details | Check source digests and PDF pages or dated course links. Require exact allowed credits. | [Checks](../tests/test_course_evidence.py), [verification instructions](import.md) |",
+            "| Credit restrictions | Zero academic hours never raise GPA or count toward graduation. Posted internships restricted to BBA business electives retain their earned hours. | [Zero hours](../tests/test_zero_hours.py), [business credit](../tests/test_business.py) |",
             "| Directed study | Up to three hours each term, ten toward the degree and three as free electives, including across waivers. | [Credit limits](../tests/test_directed_study.py) |",
             "| Catalog status | A qualifying summer counts. A missed academic year, major change or readmission limits the window. | [Eligibility](../tests/test_history.py), [comparison](../tests/test_compare.py) |",
             "| Missing evidence | Retain the original link. Keep other degrees, the active credit exclusions and registration guidance available. | [API](../tests/test_catalog_availability.py), [browser](../apps/web/e2e/history.spec.ts) |",
@@ -102,8 +103,8 @@ def report() -> str:
             "## Courses outside the degree lists",
             "",
             (
-                "The [per-edition credit indexes](../data/sources/course_hours) contain code, title, allowed hours and one-based PDF page only. "
-                "These are partial. The extractor limits itself to identifiable undergraduate headings with a credit line. "
+                "The [per-edition credit indexes](../data/sources/course_hours) include course codes, titles, allowed hours and one-based PDF pages. "
+                "Coverage is partial. A manifest flags unresolved headings and restrictions to BBA business electives for the year of instruction. "
                 "It preserves distinct options such as 3, 6 or 9 and excludes unclear statements. "
                 "Zero-credit entries cannot fill a requirement. A matching entry gives no registration permission, course equivalence or repeat authorization. "
                 "See [the extraction checks](../tests/test_course_directory.py) and [offline replay instructions](import.md)."
@@ -139,9 +140,15 @@ def report() -> str:
         lines.append("")
         if supplement:
             m = supplement.manifest
+            limit = (
+                f"{len(m.business_only)} [BBA elective restrictions]({m.source.url}#page={min(m.business_only.values())})"
+                if m.business_only
+                else "no BBA elective restrictions"
+            )
             lines.append(
                 f"The [wider credit index](../data/sources/course_hours/{e.year}.csv) covers {m.count:,} "
-                f"undergraduate entries including the named courses. The manifest marks {len(m.directed_study)} directed study entries. "
+                f"undergraduate entries including the named courses. The manifest marks {len(m.directed_study)} directed study entries "
+                f"and {limit}. "
                 f"[Archive and checksums](../data/sources/course_hours/{e.year}.json), "
                 f"[PDF pp. {m.first}–{m.last}]({m.source.url}#page={m.first}). "
                 "Headings without a clear credit entry include " + ", ".join(m.unresolved) + "."

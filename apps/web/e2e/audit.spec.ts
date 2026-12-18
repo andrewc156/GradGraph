@@ -252,6 +252,36 @@ test("record zero academic hours without turning omitted CSV amounts into zero",
   ).not.toContainText("4.00");
 });
 
+test("an internship can earn credit while its degree restriction blocks a free elective", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New plan" }).click();
+  await page.getByRole("button", { name: "Paste or import CSV" }).click();
+  await page
+    .locator("textarea")
+    .fill(
+      "course,term,credits,grade,origin,status,topic\nMKTG3397,Fall 2026,3,S,KSU,completed,",
+    );
+  await page.getByRole("button", { name: "Review courses" }).click();
+  const link = page.getByRole("link", {
+    name: "Limited to BBA business electives",
+  });
+  await expect(link).toHaveAttribute("href", /#page=1311$/);
+  await page.getByRole("button", { name: "Apply import" }).click();
+  await page.getByRole("button", { name: "Audit", exact: true }).click();
+  await expect(page.locator(".summary-total")).toContainText("0 / 120");
+  await expect(page.locator(".facts")).toContainText("3Earned");
+  await expect(
+    page.getByText(/MKTG 3397 in Fall 2026 is limited/),
+  ).toBeVisible();
+  await page.locator("summary").filter({ hasText: "Unused credit" }).click();
+  await expect(
+    page.getByRole("link", { name: /KSU course entry/ }),
+  ).toHaveAttribute("href", /#page=1310$/);
+  await expect(link).toHaveAttribute("href", /#page=1311$/);
+});
+
 test("preview before apply, remove and undo", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "New plan" }).click();

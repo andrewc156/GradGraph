@@ -37,6 +37,7 @@ export type Courses = Record<
     listed_title?: string | null;
     variable?: number[];
     hours_year?: string;
+    business_url?: string;
   }
 >;
 
@@ -50,6 +51,7 @@ export function recordCourses(
   for (const [code, entry] of Object.entries(directory.entries)) {
     if (code in named) continue;
     const amounts = entry.hours;
+    const businessPage = directory.manifest.business_only?.[code];
     courses[code] = {
       code,
       title: entry.title,
@@ -57,6 +59,9 @@ export function recordCourses(
       variable: amounts.length > 1 ? amounts : [],
       detail_url: source.url.split("#")[0] + "#page=" + entry.page,
       hours_year: source.edition,
+      business_url: businessPage
+        ? source.url.split("#")[0] + "#page=" + businessPage
+        : undefined,
     };
   }
   return courses;

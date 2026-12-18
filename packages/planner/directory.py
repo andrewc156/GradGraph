@@ -39,6 +39,7 @@ class CreditManifest(Model):
     count: int = Field(ge=1)
     unresolved: dict[CourseCode, CourseHeading | None]
     directed_study: list[CourseCode]
+    business_only: dict[CourseCode, int]
 
 
 def directed_studies(
@@ -65,6 +66,10 @@ class CreditDirectory(Model):
             or set(m.unresolved) & self.entries.keys()
             or any(item and not m.first <= item.page <= m.last for item in m.unresolved.values())
             or m.directed_study != directed_studies(self.entries, m.unresolved)
+            or any(
+                code not in self.entries or not self.entries[code].page <= page <= m.last
+                for code, page in m.business_only.items()
+            )
         ):
             raise ValueError("Inconsistent course directory")
         return self
@@ -112,6 +117,18 @@ class CreditCitation(Model):
     hours: list[int]
     edition: str
     url: str = Field(pattern=r"^https://(?:[\w-]+\.)?kennesaw\.edu/")
+    business_url: str | None = Field(
+        default=None,
+        pattern=r"^https://(?:[\w-]+\.)?kennesaw\.edu/",
+        exclude_if=lambda v: v is None,
+    )
+
+
+def business_only(row: Attempt) -> str | None:
+    directory = course_directory(instruction_year(row.term))
+    if directory and (page := directory.manifest.business_only.get(row.course)):
+        return directory.manifest.source.url.partition("#")[0] + f"#page={page}"
+    return None
 
 
 def directed_study(row: Attempt) -> bool:
@@ -158,7 +175,11 @@ def credit_citation(row: Attempt, degree: Edition) -> CreditCitation | None:
             return None
         url = directory.manifest.source.url.partition("#")[0] + f"#page={heading.page}"
         return CreditCitation(
-            title=heading.title, hours=_hours(entry) if entry else [], edition=year, url=url
+            title=heading.title,
+            hours=_hours(entry) if entry else [],
+            edition=year,
+            url=url,
+            business_url=business_only(row),
         )
     url = entry.detail_url
     if not url:
