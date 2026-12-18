@@ -97,8 +97,6 @@ def _ordered(model: cp_model.CpModel, blocks: tuple[_Block, ...], shifts: tuple[
     groups = groupby(blocks, key=lambda b: b.start)
     for start, group in chain(groups, [(1440, ())]):
         if lower < start:
-            # At a term boundary several flexible jobs can share the same date.
-            # Fill consecutive slots in time order, permitting either job first.
             previous = 1
             for _ in shifts:
                 filled = []
@@ -132,7 +130,6 @@ def _day(
     end = longest = 0
     seen = model.new_constant(0)
     last = dict.fromkeys(_OTHER_CAMPUS, 0)
-    # Attribute each gap and trip once, to the term of the arriving block.
     terms = defaultdict(lambda: ([], [], []))
     for block in _ordered(model, blocks, shifts):
         changes, gaps, shortfalls = terms[block.term]
@@ -147,7 +144,6 @@ def _day(
         model.add_max_equality(any_seen, [seen, present])
         seen = any_seen
 
-        # Only uninterrupted gaps since the last physical visit can cover a trip.
         available = model.new_int_var(0, 1440, "available")
         model.add_max_equality(available, [longest, gap])
         if block.campus not in _OTHER_CAMPUS:
@@ -217,7 +213,6 @@ def add_timetables(
             term, schedule.sections, schedule.fixed, job, shifts, sum(campus_days), 0, 0, 0
         )
 
-    # Identical dates share constraints, but each contributes to the totals.
     patterns = Counter(
         (tuple(sorted(calendar[d], key=lambda b: b.start)), tuple(workdays[d]))
         for d in sorted(calendar.keys() | workdays.keys())

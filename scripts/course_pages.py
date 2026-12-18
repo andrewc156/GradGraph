@@ -48,7 +48,6 @@ def compare(folder: Path, book: PageDirectory) -> None:
     for code, expected in book.entries.items():
         path = folder / (code.replace(" ", "") + ".txt")
         actual = inspect(path, book.edition, code)
-        # Only an explicit review changes partial to checked.
         actual.source.review_state = expected.source.review_state
         if actual != expected:
             raise ValueError(f"Review {code} in {book.edition} against the original capture")

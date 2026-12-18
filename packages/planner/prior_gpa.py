@@ -42,8 +42,6 @@ def _require(model, guards, basis, minimum, fixed, ledger, generated, unknown):
     counted = {line.attempt_id for line in ledger if getattr(line, basis)}
     prior = {row.key: row for row in fixed if row.id in counted}
 
-    # Nonnegative surplus is the exact threshold comparison, including at
-    # hundredth boundaries. A zero denominator cannot meet a minimum.
     def margin(row):
         return (100 * POINTS[row.grade] - minimum) * row.credits
 
@@ -51,8 +49,6 @@ def _require(model, guards, basis, minimum, fixed, ledger, generated, unknown):
     balance = sum(margin(row) for row in fixed if row.id in counted)
     uncertain = len(counted & unknown)
     for row, taken in generated:
-        # Every generated attempt follows any fixed attempt at that code, and
-        # at most one generated slot per credit identity can be selected.
         earlier = prior.get(row.key) if basis == "institutional" else None
         if earlier and POINTS[row.grade] < POINTS[earlier.grade]:
             continue
@@ -106,7 +102,6 @@ def add_prior_gpa(model, req: PlanRequest, data: Domain, placements, bound=None)
                 additional_enrollment=terms[extra] if extra is not None else None,
             )
             if bound is not None:
-                # An aggregate elective may change both grades and later enrollment.
                 guards = [*guards, ~bound.used]
             for bit in targets:
                 _require(

@@ -243,7 +243,6 @@ def test_every_reviewed_semester_has_individual_major_and_math_controls():
     assert "CS 4472" in first.unavailable
 
 
-# Reviewed against the returned term and course detail, including both language prefixes.
 BLANK_LISTINGS = {
     ("CS 4472", "Fall 2016"),
     ("CS 4472", "Spring 2017"),

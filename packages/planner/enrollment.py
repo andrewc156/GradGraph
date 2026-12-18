@@ -623,8 +623,6 @@ def enrollment_check(
                 ]
                 if not options:
                     break
-                # Use the first qualifying attempt, unless the decision needs
-                # the larger credit value of another qualifying attempt.
                 matched.append(
                     min(
                         options,
@@ -696,7 +694,6 @@ def enrollment_check(
             valid = [p for p in outcomes if not p.unmet]
             if not valid:
                 return _Proof(unmet=[node.describe()])
-            # Prefer a shared route to a disputed one when both are available.
             if review := entry.semester_routes:
                 for option in valid:
                     if not review.catalog_only(
@@ -800,8 +797,6 @@ def enrollment_check(
     if review := entry.semester_routes:
         required = {m.required for m in proof.matches}
         actual = {m.course for m in proof.matches}
-        # A scoped decision can satisfy the published requirement with the semester
-        # route. An unrelated permission may still be pending, as for CS 4492.
         concurrent = {
             node.course
             for node in entry.rule.leaves()

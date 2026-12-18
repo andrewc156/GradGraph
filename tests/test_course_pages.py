@@ -206,7 +206,7 @@ def test_documented_topics_follow_the_term_even_for_a_different_degree(first, co
     assert compute_gpa(GpaRequest(attempts=[a, b])).posted.institutional.display == "3.00"
     result = audit(AuditRequest(as_of="Fall 2026", attempts=[a, b]))
     assert result.posted.earned == 6 and result.posted.validated
-    assert result.posted.applied == 5  # Only five free hours are available in this degree.
+    assert result.posted.applied == 5
     source = credit_citation(a, catalog(CURRENT))
     assert (
         source.edition == year

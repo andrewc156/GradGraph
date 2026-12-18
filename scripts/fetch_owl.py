@@ -167,7 +167,6 @@ def fetch(client: httpx.Client, folder: Path, code: str, course: str) -> str:
         raise ValueError("Expected a catalog semester and canonical course code")
     key, url = locator(code, course)
     path = folder / (key.replace(".", "-") + ".html")
-    # Completed captures are immutable. A second worker can read them during a retry.
     if path.exists():
         read_detail(folder, code, course)
         return "cached"

@@ -13,7 +13,6 @@ from packages.planner.enrollment import Predicate, Rulebook, rulebook
 from scripts.course_evidence import HEADER, descriptions, pages_of, read_pdf
 from scripts.placement_evidence import check_catalog
 
-# Each route is a conjunction. Any one complete route is sufficient.
 type Routes = frozenset[frozenset[str]]
 ALWAYS: Routes = frozenset({frozenset()})
 TIMING = {"Prerequisite": "prior", "Concurrent": "prior_or_same", "Corequisite": "same_term"}
@@ -44,8 +43,6 @@ def modeled(node: Predicate) -> Routes:
     return result
 
 
-# These conditions need an individual determination, even on a course with no named
-# prerequisite. The parser checks the gate. Its detailed clearance remains a manual review.
 CLEARANCE = {
     "ARCH 1000": "ARCH Majors and Minors Only",
     "LDRS 4490": "Approval of the instructor and department chair",
@@ -68,7 +65,6 @@ CLEARANCE = {
     ),
     "MUTC 2100": "Must be a fully admitted music major or minor; placement determined by proficiency test",
 }
-# A reviewed subset of higher math courses. No inference from a larger course number.
 ECON_MATH = (1001, 1101, 1111, 1113, 1160, 1179, 1189, 1190, 1501, 2202, 2203, 2306, 2345, 3260)
 
 
@@ -153,7 +149,6 @@ def clause(code: str, timing: str, body: str) -> Routes:
         if code == "IT 4493" and line == "60 Credit Hour Completion (junior standing)":
             return one("standing.60")
         if code == "CSE 4983" and line == "Senior standing":
-            # Combine classification and the supplemental CCSE internship clearance.
             return one("standing.90", "permission")
         if code in {"ECON 2105", "ECON 2106"} and line == "MATH 1001 or higher":
             return frozenset(frozenset({f"prior/C/MATH {n}"}) for n in ECON_MATH)

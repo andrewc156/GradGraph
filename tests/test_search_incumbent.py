@@ -28,8 +28,6 @@ def test_a_later_incumbent_cannot_increase_unverified_course_count(monkeypatch):
     options = [o for o in pool.options if o.code in {"HIST 3378", "CSE 1101", "CSE 1101L"}]
     plan = PlanningModel(request, replace(pool, options=options))
     assert len(options) == 3
-    # Both choices are legal. Stop the last stage after CP-SAT finds the
-    # suggested two-course option, before it discovers the one-course plan.
     native = optimize._solver
     search_log = []
 

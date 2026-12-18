@@ -11,7 +11,6 @@ from tests.test_shared_dates import FIRST, SPRING, SUMMER, job, meet
 
 
 def calendar_cost(before, after, appointment, travel):
-    # A tuple describes the start, end and place. Both jobs recur a week later.
     shifts = [(before, before + 60, "Marietta"), (after, after + 60, "Kennesaw")]
     costs = [0, 0, 0]
     for day in (shifts + [appointment], shifts):

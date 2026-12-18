@@ -12,8 +12,6 @@ from packages.planner.predicates import EnrollmentModel
 from packages.planner.records import Attempt
 from packages.planner.scenario import PlanRequest
 
-# First two courses are required. An optional course needs a demonstrable
-# effect on a later registration. ENGL 1101 repeats accepted transfer credit.
 CODES = ["HIST 3304", "IT 4493", "ENGL 1101", "HIST 2111", "MATH 1190"]
 TERMS = range(3)
 
@@ -22,7 +20,7 @@ def enumerate_placements(rules, grade):
     def allowed(times):
         for i, (basis, minimum) in enumerate(rules):
             earlier = {j for j, t in enumerate(times) if 0 <= t < times[i]}
-            total = 3  # resident ENGL 1102
+            total = 3
             if basis == "earned" or (2 in earlier and grade in {"B", "A"}):
                 total += 3
             if 3 in earlier:

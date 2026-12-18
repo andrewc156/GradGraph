@@ -84,8 +84,6 @@ class Contribution(NamedTuple):
 
 
 def _highest(points: int, hours: int, repeats: list[list[Contribution]]) -> str | None:
-    # At a fixed hundredth each group can maximize its own surplus. A zero
-    # surplus requires a nonempty denominator, hence the tie-break on hours.
     low, high = -1, 401
     while high - low > 1:
         goal = (low + high) // 2
@@ -119,8 +117,6 @@ def least_at_least(bits: int, minimum: int) -> int | None:
 def _minimum(
     points: int, hours: int, repeats: list[list[Contribution]], ordinary: list[int], goal: int
 ) -> int | None:
-    # For each number of points earned, retain the greatest surplus toward
-    # the GPA goal. A cheaper state with at least that surplus dominates it.
     frontier = {0: (100 * points - goal * hours, hours)}
     for group in repeats:
         best = {}

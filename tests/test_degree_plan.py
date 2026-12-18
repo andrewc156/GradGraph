@@ -315,7 +315,6 @@ def test_summer_standing_crosses_a_finish_boundary_and_is_replayed():
     assert any("Summer 2027" in note and "warning" in note for note in plan.assumptions)
     assert check_plan(req, old.model_dump(mode="json"))
     req.settings.deadline = "Fall 2027"
-    # Unknown spring sections may change the deadline. A hard capacity bound cannot.
     assert solve_plan(req, repairs=False).status == "incomplete"
     req.settings.caps = {"Spring 2027": 3}
     failure = solve_plan(req, repairs=False)
@@ -413,8 +412,6 @@ def test_completion_beyond_the_forecast_still_proves_the_course_load_without_fil
     assert result.finish == "Fall 2029"
     assert sum(result.loads.values()) == 120
     assert max(result.loads.values()) == 14
-    # Eight terms include three summers. At 13 in each, the other five
-    # terms at 15 give only 114 hours. Nine terms at 13 give only 117.
     assert sum(list(result.loads.values())[:8]) <= 114
     metrics = {s.metric: s for s in result.objectives}
     for metric, value in [("finish", 9), ("enrolled_hours", 120), ("peak", 14)]:

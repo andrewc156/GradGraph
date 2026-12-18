@@ -94,7 +94,6 @@ def test_waiver_with_no_credit_still_allows_earning_the_required_120_hours(prefe
         )
     ]
     req.settings.excluded = ["CS 4850"]
-    # Keep all other requirements anchored to the student's posted credit.
     view = allocate(req.record)
     req.record.allocation_pins.update(
         {a.attempt_id: p.rule.id for p in view.progress if not p.rule.donor for a in p.evidence}
@@ -159,8 +158,6 @@ def test_an_approval_cannot_reuse_a_course_to_reach_the_credit_threshold():
 
 def test_a_legacy_code_without_current_credit_cannot_supply_its_own_reason():
     req = scenario()
-    # The archived description has three hours. A current CS 3642 offering
-    # cannot claim those hours on the new degree without a scoped decision.
     assert force(req, ["CS 3642"]) == cp_model.INFEASIBLE
     req.settings.requested = ["CS 3642"]
     assert force(req, ["CS 3642"]) == cp_model.OPTIMAL

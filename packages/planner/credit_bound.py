@@ -14,8 +14,6 @@ def _smallest(match: Match, donor: bool) -> int:
         sizes = (c.credit.hours for c in match.choices if c.credit.hours >= floor)
         return min(sizes, default=floor)
     if rule.operator == "sequence" and rule.lab_route is None:
-        # A selector requires each listed course exactly once. Two four-hour
-        # labs still require eight even if the surplus carryover is waived.
         least = {}
         for c in match.choices:
             item = c.credit
@@ -48,8 +46,6 @@ def minimum_workload(instance: PlanningModel) -> int:
     usable = set()
     deficits = 0
     for key, minimum in required.items():
-        # Optimistically allow the same past course in each individual rule.
-        # In the combined bound, still count each input only once.
         prior = {
             row.id
             for c in allocation.matches[key].choices
@@ -84,7 +80,5 @@ def tighten_exact_hours(model: cp_model.CpModel, instance: PlanningModel, enroll
     if instance.bound:
         model.add(sum(m.pooled for m in allocation.matches.values()) == sum(instance.bound.hours))
     for key, selected in instance.selected.items():
-        # A commitment can consume workload without giving degree credit.
-        # A substitution can split an input among several requirements.
         if key not in fixed:
             model.add(selected <= sum(allocation.consumed[key]))

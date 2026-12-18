@@ -46,8 +46,6 @@ def transferred_concentration(**settings):
 
 
 def test_concentration_assignments_can_change_residence_without_extra_credit():
-    # Exclude the only new unpermissioned elective. The student can meet
-    # the full 21-hour residence minimum without adding any earned hours.
     req = transferred_concentration(excluded=["CS 4722"])
     plan = solve_plan(req, repairs=False)
     assert plan.status == "optimal" and plan.validated
@@ -74,7 +72,6 @@ def test_prefer_fewer_repeated_hours_for_the_same_deadline_cost_and_evidence():
 
 
 def test_same_finish_with_fewer_repeats_cannot_displace_a_verified_section():
-    # With full coverage for 4524 and an equally early assumed 4722, prefer evidence.
     req = transferred_concentration()
     req.snapshot = PlanRequest.model_validate(
         req.model_dump()

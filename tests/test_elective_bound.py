@@ -142,8 +142,6 @@ def test_an_omitted_course_can_change_a_prior_threshold(monkeypatch, gate):
 
 
 def exhaustive(sizes, caps, minimum, objective):
-    # Two unknown-offering terms and five free hours. Every listed course
-    # already has its predecessors. Orders prefer less enrollment over extras.
     vectors = []
     for terms in product((-1, 0, 1), repeat=len(sizes)):
         loads = [sum(n for t, n in zip(terms, sizes, strict=True) if t == i) for i in range(2)]
@@ -230,7 +228,6 @@ def test_no_proof_transfers_from_omitted_courses_to_a_more_expensive_witness(pro
     assert incumbent.solve(probe) == cp_model.OPTIMAL
     assert incumbent.value(instance.bound.used)
     assert incumbent.value(instance.objectives["enrolled_hours"]) == 3
-    # Recreate interruption before any witness, after finish, or after hours.
     result = Search("timeout")
     if proven:
         result = Search("feasible", incumbent)

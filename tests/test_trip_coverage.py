@@ -77,8 +77,6 @@ def test_two_term_oracle_compares_meeting_coverage_before_travel(first, last, co
     req = request(*rows, complete=complete)
     r = solve(req)
 
-    # Each legal alternative is (credits without timing, campus days, term number).
-    # A wholly absent Spring listing and an unknown online format both lack times.
     def vector(kind, index):
         return (3 if kind in (None, "online") else 0, 2 if kind == "in_person" else 0, index)
 

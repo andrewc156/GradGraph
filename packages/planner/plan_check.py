@@ -205,8 +205,6 @@ def extra_reasons(req, projected, assignments, progress, loads):
             and r.course not in fixed
         )
     }
-    # The solver may be stopped after its first valid solution. Each extra must still
-    # have a real effect if removed, even when a second prerequisite route is valid.
     dependents = defaultdict(list)
     for source, target in _linked_reasons(req, projected, assignments):
         dependents[source].append((target.id, "Linked section for " + target.course))
@@ -405,8 +403,6 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
     errors.extend(check_weeks(req, future, plan.weeks, unlisted=unlisted))
     projected = projected_record(req, future, finish=plan.finish)
     if finish > last:
-        # Check the allocation on every earlier possible completion date. A
-        # different decision on an unrelated course cannot justify a delay.
         payload = plan.audit.model_dump(mode="json")
         for i in range(last, finish):
             date = terms[i] if i >= 0 else prior_cutoff(req)
@@ -563,8 +559,6 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
         for o in plan.objectives
     ):
         errors.append("Inconsistent objective bound")
-    # A partial solve can certify only the leading stages. A bound from a
-    # later stage would depend on an earlier optimum that has not been fixed.
     priority = {
         "earliest": (),
         "balanced": ("peak",),
@@ -583,8 +577,6 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
         errors.append("Incorrect proof status")
     if errors:
         return errors
-    # Rebuild only the finite list of eligible attempts and its limitations.
-    # No constraint model or solver is used to check the student-facing claims.
     allowed = domain(req)
     options = {opt.row.id: opt for opt in allowed.options}
     residence = set()

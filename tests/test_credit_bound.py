@@ -63,8 +63,6 @@ def test_the_eighth_science_hour_cannot_be_moved_to_a_waiver_replacement(
     record = passing_record(year, branch)
     record.attempts = [a for a in record.attempts if a.course not in missing]
     record.approvals.append(waiver("carry.science"))
-    # Two four-hour sciences still take eight hours in these editions.
-    # Waiving the surplus use leaves seven applied and one replacement hour.
     assert sum(r.credits for r in record.attempts) + sum(loads) == 121
     settings = {"start": "Fall 2030", "cap": cap, "terms": 5, "time_limit": 10}
     if branch == "data":

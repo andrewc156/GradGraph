@@ -119,7 +119,6 @@ def test_section_authorization_and_replay_identify_the_qualifying_decision():
     raw["assignments"][0]["section_approval"] = 1
     assert "Incorrect section approval" in check_plan(req, raw)
 
-    # The same section in a different authorization scope must fail even when the CRN exists.
     req.record.approvals[1].crn = "A"
     assert "Missing section permission" in check_plan(req, result.model_dump(mode="json"))
 

@@ -35,7 +35,6 @@ def synthetic_entry():
 
 
 def test_later_degree_is_discovered_without_enabling_new_policy_or_replacing_an_edition(tmp_path):
-    # Import a test-only catalog in a separate process, with no in-memory cache.
     for folder in ["packages", "scripts", "data", "fixtures"]:
         shutil.copytree(
             ROOT / folder, tmp_path / folder, ignore=shutil.ignore_patterns("__pycache__")

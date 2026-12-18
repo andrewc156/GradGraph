@@ -224,7 +224,6 @@ def verify(book: CreditDirectory, degree: Edition):
             course = degree.courses[code]
             if course != reviewed.get(code) or not course.detail_url:
                 raise ValueError(f"Missing reviewed course page for {code}")
-            # A named course absent from the PDF needs its own same-edition Acalog page.
             course_id(course.detail_url, degree.year, code)
     for code in degree.courses.keys() & book.entries.keys():
         course, entry = degree.courses[code], book.entries[code]
@@ -263,7 +262,6 @@ def generate(path: Path, degree: Edition, first: int, last: int) -> CreditDirect
 
 
 def verify_pdf(pdf: Path, degree: Edition, book: CreditDirectory) -> None:
-    # Topic listings have their own dated HTML replay in owl_evidence.
     m = book.manifest
     primary = book.model_copy(update={"manifest": m.model_copy(update={"topic_hours": {}})})
     if generate(pdf, degree, m.first, m.last) != primary:

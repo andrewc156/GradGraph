@@ -46,7 +46,6 @@ ORDERS = {
 
 
 def needs(rng):
-    # Each list is one group of alternatives. A course may have several groups.
     return [
         [[(3, rng.choice(["prior", "same_term"])), (4, "prior_or_same")]]
         if rng.random() < 0.7
@@ -70,7 +69,6 @@ def valid(terms, rules, target, removed=None):
 
 
 def justified(terms, rules, loads, minimum):
-    # Removing an optional course must break a constraint on an already needed course or term.
     remaining = {i for i in (3, 4) if terms[i] >= 0}
     justified = {0, 1, 2}
     while remaining:
@@ -89,7 +87,6 @@ def justified(terms, rules, loads, minimum):
 
 
 def enumerate_all(rules, slots, caps, minimum):
-    # Three compulsory courses, two optional courses, and three terms.
     for placement in product(range(3), range(3), range(3), range(-1, 3), range(-1, 3)):
         loads = [3 * placement.count(t) for t in range(3)]
         if any(h and not minimum <= h <= c for c, h in zip(caps, loads, strict=True)):
@@ -241,7 +238,6 @@ def test_optional_prerequisites_minima_and_all_tiebreakers_match_exhaustive_sear
             if not witnesses:
                 continue
             assert tuple(o.metric for o in actual.stages) == order
-            # This oracle requires a known meeting for every placement.
             best = min(tuple(0 if k == "untimed_hours" else w[k] for k in order) for w in witnesses)
             assert tuple(o.value for o in actual.stages) == best, (
                 case,

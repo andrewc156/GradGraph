@@ -103,7 +103,6 @@ def test_standing_cannot_come_from_invented_credit(code, amount):
 
 
 def test_an_exact_code_from_another_edition_is_a_visible_credit_assumption():
-    # The old CS prefix exists in the 2025–26 registration entry only.
     earlier = grade("CS 3642", 3, "Fall 2026")
     proof = enrollment_check("CS 4267", "Spring 2027", [earlier], [])
     assert proof.qualified

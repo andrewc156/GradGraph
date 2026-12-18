@@ -61,8 +61,6 @@ def test_active_policy_for_explicit_course_exclusions_is_checked_and_dated():
 def test_every_absent_failed_and_passing_combination_against_exhaustive_credit_subsets(
     codes, boundary
 ):
-    # A grade can differ from its neighbor. The best individual grade
-    # need not belong to the best simultaneous set.
     for values in product((None, "F", "C", "A"), repeat=len(codes)):
         rows = [grade(code, mark) for code, mark in zip(codes, values, strict=True) if mark]
         points = {a.course: {"F": 0, "C": 2, "A": 4}[a.grade] for a in rows}
@@ -203,8 +201,6 @@ def test_keep_a_real_commitment_even_when_it_cannot_earn_new_credit(status, mark
     )
     assert plan.audit.earned == plan.audit.applied == 120
     assert not check_plan(req, plan.model_dump(mode="json"))
-    # An enrollment the student already supplied is different from the
-    # planner creating the redundant course itself.
     record.attempts.pop()
     req.settings.requested = ["MATH 1179"]
     assert solve_plan(req, repairs=False).status == "infeasible"

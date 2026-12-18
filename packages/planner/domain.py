@@ -91,8 +91,6 @@ def domain(request: PlanRequest) -> Domain:
     }
     choices.update(explicit)
     choices.update(code for ex in req.approvals for code in ex.courses)
-    # A forecast constrains individual terms. Its rows cannot delimit a degree's
-    # open electives or the alternatives in a registration predicate.
     choices.update(code for code, entry in entries.items() if entry.coverage != "unconfirmed")
     for r in rules:
         for c in r.candidates:
@@ -260,8 +258,6 @@ def domain(request: PlanRequest) -> Domain:
             "At most one new attempt per documented duplicate-credit pair is searched. "
             "Both codes retain separate grades and enrollment requirements."
         )
-    # A planned or current course is a real enrollment even if it cannot
-    # earn additional hours. Resolve all such awards together at each boundary.
     by_date = defaultdict(list)
     for option in options:
         if option.fixed and option.row.earned:

@@ -29,8 +29,6 @@ from .planning_data import (
 from .records import term_number
 from .scenario import PlanRequest, credit_limit, load_notes
 
-# Avoid the extra proof pass on small registries. The threshold only changes
-# search order. Any better pooled bound must be realized by actual courses.
 POOL_THRESHOLD = 450
 
 
@@ -53,8 +51,6 @@ def _search(req, data, stop):
     best = None
     uncertain = False
     instance = None
-    # The full registry stays available if the optimistic problem has a
-    # better vector than can be attained by its individually modeled courses.
     named, pool = project(req, data) if len(data.options) > POOL_THRESHOLD else (data, None)
     for window in _windows(req):
         instance = PlanningModel(req, named, window, pool=pool)
@@ -248,7 +244,6 @@ def _missing_schedule(req, data, instance, stop):
     omitted = instance.pool and (req.settings.strict_terms or not req.settings.allow_unknown)
     if not instance.sections.unavailable and not links and not omitted:
         return False
-    # This diagnostic relaxation cannot supply a recommendation or a suggested repair.
     if stop - perf_counter() < 0.1:
         return True
     snapshot = req.snapshot

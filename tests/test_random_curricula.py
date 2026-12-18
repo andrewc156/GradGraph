@@ -15,7 +15,6 @@ from packages.planner.optimize import optimize
 from packages.planner.scenario import PlanRequest
 
 CODES = ("CS 3305", "CS 3502", "CS 4306", "CS 4504", "CS 4850")
-# The fixture fixes the other 105 hours. These are five required three-hour courses.
 TIMING = ("prior", "same_term", "prior_or_same")
 
 

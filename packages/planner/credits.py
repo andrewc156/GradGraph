@@ -106,8 +106,6 @@ def credit_options(rows: list[Attempt], edition: Edition, request: AuditRequest)
         hours = published_hours(row, edition)
         if hours is not None and row.credits not in hours:
             continue
-        # A documented substitution can recognize an unlisted input for its
-        # exact target. It does not make the same input a general elective.
         sources[row.course].append(row)
         if (
             business_only(row)
@@ -201,8 +199,6 @@ def waiver_approval(request: AuditRequest, rule: Rule) -> int | None:
 
 def requirements(request: AuditRequest, edition: Edition) -> list[Rule]:
     rules = edition.requirements(request.branch)
-    # Every waived hour has the same eligibility as an open elective. A separate
-    # bucket per waiver would force an unnecessary split of ordinary courses.
     waived = {r.id: r.hours for r in rules if waiver_approval(request, r)}
     if not waived:
         return rules

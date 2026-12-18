@@ -120,8 +120,6 @@ def _chain(request: PlanRequest, base: PlanResult, result: PlanResult, root: str
                 match.timing != "prior" and match.term == old_term
             ):
                 continue
-            # Several mandatory inputs can move together. Test one move in
-            # either direction so one still-blocked input cannot mask another.
             if eligible(row, original, after[key]) and not eligible(row, changed, before[key]):
                 continue
             graph.add_edge(

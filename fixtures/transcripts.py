@@ -3,7 +3,6 @@
 from packages.planner.audit_types import AuditRequest
 from packages.planner.records import Attempt
 
-# Statistical course, communication, fourth ordered elective, minimum for programming II.
 CASES = {
     "2016-2017": ("MATH 3332", "COM 1100", "CS 4472", "C"),
     "2017-2018": ("MATH 3332", "COM 1100", "CS 4242", "C"),

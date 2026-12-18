@@ -93,8 +93,6 @@ def _match(
             selectors.append((selector, bundle))
             model.add(count == len(bundle)).only_enforce_if([selector, met])
         if rule.lab_route:
-            # Keep the catalog's two lists separate. Materializing every triple
-            # of additional labs would produce thousands of equivalent choices.
             for first in rule.lab_route.four_hour:
                 labs = set(rule.lab_route.one_hour) - set(first)
                 if not by_code.keys() & labs:
@@ -219,12 +217,9 @@ class AllocationModel:
         total = (self.applied * (len(self.rules) + 1) + self.met) * 121 + self.specific
         earned = model.new_int_var(0, 21, "major.residence")
         model.add_min_equality(earned, [21, sum(self.major.values())])
-        # Protect a required course or one-course choice before using it
-        # in a wider pool, such as science labs or major electives.
         required = sum(
             m.hours for m in self.matches.values() if m.rule.operator in {"course", "any_of"}
         )
-        # Each multiplier exceeds the entire range of the less important objective.
         coverage = (total * 22 + earned) * 121 + required
         model.maximize(coverage * (self.available_hours + 1) - self.raw)
 
@@ -241,7 +236,6 @@ class AllocationModel:
             if receiving:
                 source = max((c for c in choices if c.carries(receiving)), key=lambda c: c.code)
             if match.rule.operator == "sequence":
-                # Leave every one-hour lab visible when the eighth hour goes unused.
                 choices.sort(key=lambda c: c.hours)
             parts = [(c, row, hours) for c in choices for row, hours in c.parts]
             if self.directed:

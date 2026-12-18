@@ -65,12 +65,8 @@ def _verify(saved: SavedPlan, label: str, notices: list[str]) -> PlanResult | No
         )
         return None
     errors = check_plan(req, prior.model_dump(mode="json"))
-    # Display-only changes are recoverable because the returned plan and all of its
-    # explanations come from a fresh solve. Never reuse an imported recommendation.
     if not prior.validated or (errors and errors != [PLAN_TEXT]):
         raise ValueError(f"{label} failed independent verification. No record was replaced.")
-    # An imported bound or explanation is not evidence of optimality. Only a new
-    # solve can renew the proof. Never trust imported labels, URLs or warnings.
     fresh = solve_plan(req, repairs=False)
     if not fresh.validated:
         notices.append(

@@ -83,7 +83,6 @@ def test_every_minimal_choice_of_extra_courses_for_university_residence(need):
 )
 def test_every_minimal_free_elective_combination(missing, need):
     record = passing_record(CURRENT)
-    # Fix all other degree slots before removing one or both free electives.
     record.allocation_pins = {"ARCH1000": "free", "PSYC1101": "free"}
     assert pin_record(record).complete
     record.attempts = [row for row in record.attempts if row.course not in missing]

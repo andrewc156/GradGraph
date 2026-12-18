@@ -129,7 +129,6 @@ def test_archived_degree_is_kept_but_the_registration_snapshot_has_an_earliest_t
 
 
 def test_upper_math_choice_cannot_bypass_a_low_linear_algebra_grade():
-    # Stress case 99. The 2019–20 upper math options are MATH 3260, 3261 and 3272.
     record = passing_record("2019-2020")
     record.attempts = [
         row for row in record.attempts if row.course not in {"ENGL 1101", "ARCH 1000"}

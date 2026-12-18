@@ -507,8 +507,6 @@ def general_education(lines: list[str], facts: Facts) -> dict[str, int]:
         if groups != {tuple(sorted(group)) for group in facts.science_pairs}:
             raise ValueError("Check the lab combinations")
         counts["labs"] = len(groups)
-        # The compiler already allows any two distinct lab courses. Combined
-        # four-hour courses therefore appear in both published lists.
         combined = [p[0] for p in facts.science_pairs if len(p) == 1]
         counts["additional"] = compare(
             "additional science",
@@ -527,7 +525,6 @@ def policies(lines: list[str]) -> dict[str, int]:
     return {"index": 1}
 
 
-# (grading, graduation) from the links in each edition's academic policy index.
 POLICY_ARTICLES = {
     "2016-2017": (2335, 2337),
     "2017-2018": (2678, 2680),

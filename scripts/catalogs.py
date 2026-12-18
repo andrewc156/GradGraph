@@ -338,8 +338,6 @@ def compile_edition(f: Facts) -> Edition:
                 locator="Area F / Science elective",
             )
         )
-    # The fourth hour comes from a four-credit math course or a lab component.
-    # In an ordered science sequence only the second lab has a surplus hour.
     math = [c for c in f.core["applied"] if courses[c].credits == 4]
     labs = [pair[-1] for pair in (f.science_sequences or f.science_pairs)]
     for slot, label, donors in (

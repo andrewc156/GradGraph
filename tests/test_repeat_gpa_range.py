@@ -45,8 +45,6 @@ def test_latest_tie_can_reduce_the_number_of_high_weight_credits():
 @pytest.mark.parametrize("target", [0, 1.755, 2.01, 2.35, 3, 3.25, 3.5, 3.79, 4])
 @pytest.mark.parametrize("transfer", [None, "Fall 2027", "Summer 2028"])
 def test_all_repeat_orders_and_two_credit_weights_match_exhaustive_search(target, transfer):
-    # Two graded courses change their repeat winner. An external A after the
-    # first retake removes any lower winner only after later KSU enrollment.
     past = [
         course("old", "CS 4400", "Fall 2026", 3, "B"),
         course("past", "CS 3305", "Fall 2026", 3, "C"),
@@ -93,7 +91,6 @@ def test_a_zero_denominator_is_not_a_successful_grade_distribution(target):
             target=target,
         )
     )
-    # A in the first attempt is the sole case with a defined institutional GPA.
     assert result.repeat_range.highest == "4.00"
     assert result.repeat_range.minimum_points == 12
     assert result.repeat_range.graded_hours == 3

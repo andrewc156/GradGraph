@@ -122,7 +122,6 @@ class PlanningModel:
         for slots in by_identity.values():
             model.add_at_most_one(slots)
         for (code, i), slots in term_codes.items():
-            # Only pre-checked, fixed topics may share a code and semester.
             if sum(r.term == terms[i] and r.repeat_credit for r in fixed[code]) < 2:
                 model.add_at_most_one(slots)
         for course, term in prefs.pins.items():
@@ -161,8 +160,6 @@ class PlanningModel:
                 model.add(load >= prefs.minimum).only_enforce_if(
                     [active, self.assumption("Active-term minimum")]
                 )
-        # A degree decision may take effect after the last class. Reaching its
-        # first valid term does not require any enrollment in that term.
         model.add_max_equality(
             self.finish, [start, *((i + 1) * x for i, x in enumerate(self.active))]
         )
@@ -232,8 +229,6 @@ class PlanningModel:
         self.allocation = allocation
         model.add(sum(allocation.major.values()) >= 21)
 
-        # The transcript keeps reported credit. An unverified claim cannot
-        # unlock a threshold unless a selected substitution documents it.
         conditional = {}
         for row in eligible:
             if credit_issue(row, data.degree):
@@ -250,12 +245,8 @@ class PlanningModel:
         ]:
             total = sum(r.credits * balance.get(r.id, 1) for r in eligible if include(r))
             if self.bound:
-                # Treat all additional hours as upper division and resident. They
-                # can never satisfy a named major or major-residence constraint.
                 total += sum(self.bound.hours)
             model.add(total >= minimum)
-            # Removing a given number of credits has the same effect on this
-            # threshold for every option with that net gain.
             by_gain = {}
             for row in future:
                 previous = earlier.get(data.identity(row))
@@ -278,8 +269,6 @@ class PlanningModel:
 
         for opt in data.options:
             if opt.companion_only:
-                # A previous pass cannot satisfy a same-term requirement. Do not start
-                # a repeat simply to replace those hours in a degree slot.
                 key = opt.row.id
                 model.add(self.selected[key] <= sum(self.enrollment.support[key]) + relaxed)
                 continue
@@ -289,13 +278,11 @@ class PlanningModel:
             necessary = model.new_bool_var("major_residence")
             model.add(allocation.major_without(model, key) < 21).only_enforce_if(necessary)
             support[key].append(necessary)
-            # Existing transfer credit already covers the academic requirement.
             model.add(
                 self.selected[key] <= sum(support[key] + self.enrollment.support[key]) + relaxed
             )
 
         if prefs.minimum:
-            # An active-term minimum can top up a necessary term, never start one.
             boundary = [model.new_int_var(0, len(data.options), "anchor_rank") for _ in self.loads]
             for i, load in enumerate(self.loads):
                 anchors = []
@@ -326,9 +313,7 @@ class PlanningModel:
                 t = prefs.calendar.index(prefs.pins[opt.code])
                 support[row.id].append(self.placements[row.id].get(t, 0))
             uses = allocation.consumed[row.id] + self.enrollment.support[row.id] + support[row.id]
-            # In the relaxation a retained course may support a pooled course.
             model.add(self.selected[row.id] <= sum(uses) + relaxed)
-        # Tight lower bound on remaining hours also improves proof on a full first-year record.
         model.add(sum(self.loads) >= 120 - sum(r.credits for r in data.earned))
 
     def _program_preferences(self):
@@ -388,7 +373,6 @@ class PlanningModel:
             ),
         }
         if prefs.objective == "trips":
-            # A section with no meeting data cannot prove a saving over a timed one.
             priorities["untimed_hours"] = sum(self.loads) - sum(section.known_hours)
         first = {
             "earliest": ["finish"],

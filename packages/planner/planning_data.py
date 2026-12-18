@@ -207,7 +207,6 @@ def simultaneous_issues(req: PlanRequest) -> list[str]:
         uncovered = sum(
             topic_override(req.record.approvals, code, term, r.topic) is None for r in planned
         )
-        # A section already in progress occupies the first, ordinary registration.
         if uncovered > int(len(planned) == len(rows)):
             issues.append(
                 f"{code} in {term} needs a department repeat override for each additional topic. "

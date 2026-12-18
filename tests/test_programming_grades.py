@@ -8,7 +8,6 @@ from scripts.programming_grades import semester_grade, stated
 
 OLD = ("CS 1302", "CS 3304", "CS 3501")
 PAIRS = ("CSE 1322", "CSE 1322L", "CS 3305", "CS 3410", "CS 3503", "SWE 3313")
-# In course descriptions a dash means no explicit grade on the named route.
 CONTROLS = {
     "2016-2017": (OLD, "CCC", "---", "CCC"),
     "2017-2018": (OLD, "CCC", "---", "CCC"),

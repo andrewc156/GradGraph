@@ -179,7 +179,6 @@ def test_invalid_five_credit_claim_is_withheld_during_planning():
 @pytest.mark.parametrize("origin", ["KSU", "transfer"])
 def test_unknown_upper_division_or_resident_credit_does_not_clear_a_threshold(origin):
     record = passing_record(CURRENT)
-    # Exactly 30 reported residence hours. Only 27 have support.
     kept = 0
     for a in record.attempts:
         if kept < 9 and a.credits == 3 and a.level >= 3000:

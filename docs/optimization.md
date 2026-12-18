@@ -16,6 +16,18 @@ Each [documented waiver](../tests/test_waiver_hours.py) releases one requirement
 
 For the [waiver cases](../tests/test_credit_bound.py), a seven-hour science requirement still needs two four-hour sciences. A waiver of the carryover creates a replacement hour. The minimum is now 121 raw credits. A student with 97 usable credits already on the record needs at least 24 more. A schedule with three eight-hour terms under a nine-hour cap demonstrates the best finish and peak.
 
+## How the audit breaks ties
+
+The [allocation model](../packages/planner/allocation.py) first maximizes applied hours. Ties favor more complete requirements, more hours outside free electives, more upper-level major hours at KSU up to 21, then more hours in required courses and single-course choices. The last tie goes to the allocation consuming the fewest raw hours. An extra three-credit course for one hour of space can leave two hours unused.
+
+Each step multiplies the previous score by one more than the range of the next score, then adds the new value. The factors for degree hours and major residence are 121 and 22. Ten extra hours in a later criterion can never compensate for losing an hour in an earlier one. The planner recalculates the allocation when it selects future courses.
+
+## Why an extra course appears
+
+Start with a course outside the degree allocation. Remove its attempt, then test every alternative of each affected prerequisite. If another route still works, the course cannot count that prerequisite as its reason. For a standing requirement, compare the earlier earned hours with and without the attempt. A three-hour repeat of a two-hour award adds only one hour if the new award replaces the old one.
+
+A chain of necessary prerequisites must lead to a real goal. [Increasing ranks](../packages/planner/predicates.py) prevent two simultaneous courses from justifying each other. A minimum load can add a course to a required term. It cannot create a term by itself. The [independent checker](../packages/planner/plan_check.py) repeats these tests against serialized attempts, including for plans stopped by a time limit. The [small timetable search](../tests/test_plan_objectives.py) enumerates 5,760 combinations of sections and checks each objective in priority order.
+
 ## How to check a balanced ledger
 
 Run `make stress-audits` for the [credit replay tests](../tests/test_audit_integrity.py). They start with the 32 [hand-built degree records](../fixtures/transcripts.py). Each exchange swaps two courses with the same number of applied hours, keeping the hours in both slots unchanged. At least one course falls outside the receiving list. A check that only adds up credits would accept every exchange.
@@ -30,6 +42,8 @@ Each course in a plan must be a real option. To avoid searching hundreds of inte
 2. Group the remaining options by credit value. In each term, integer counts represent possible additional courses. A term requiring sections gets no such courses because every imported section already has its own variable. Each count consumes the original number of hours. Without a positive forecast for that size, the model charges for uncertainty or disallows the count when unknowns are off.
 3. Only free or replacement hours can use the grouped credit. Their combined use cannot exceed the grouped enrollment. The bound optimistically allows these hours to count toward upper-level, residence, prior credit and total-hour thresholds. The major and major residence still require named courses. With a positive count, the bound also relaxes prior GPA and course justification because the omitted identities may affect either.
 4. Return a plan only with **all grouped counts zero**. If a better vector uses grouped credit, try to match each proven objective with real courses. After an interruption, leave unproved objectives free. If this fails, run the full model within the remaining time. A timeout cannot prove infeasibility.
+
+For up to 450 candidate attempts, the solver starts with the full list. This threshold changes search order only. The [bound tests](../tests/test_elective_bound.py) exercise both searches.
 
 ## Why the bound works
 

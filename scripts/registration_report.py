@@ -328,7 +328,6 @@ def report() -> str:
         raise ValueError(
             "Verify the current distinct-topic entries and their enrollment rules together"
         )
-    # The registrar's policies also cover posted courses outside the BSCS list.
     credit_pairs = [
         tuple(sorted(pair))
         for s in policy_sources()

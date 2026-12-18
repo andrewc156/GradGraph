@@ -173,8 +173,6 @@ def _enrolled(row: Attempt) -> bool:
 
 
 def _order(row: Attempt) -> tuple[int, bool, int, str]:
-    # A transfer can only supersede a KSU grade from an earlier term. In a
-    # same-term KSU tie the last row wins, so count the smaller load provisionally.
     return term_number(row.term), row.origin != "transfer", -row.credits, row.id
 
 

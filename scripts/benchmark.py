@@ -30,20 +30,25 @@ WORKLOADS = {
     ),
 }
 
-# General education, field, major, additional requirements, SWE electives and free
-# credit. Each row uses the same 93 posted hours, with no automatic renumbering.
+
+def _applied(*, core: int, field: int, major: int, additional: int = 0) -> int:
+    software_electives = 6
+    free_electives = 5
+    return core + field + major + additional + software_electives + free_electives
+
+
 APPLIED = {
-    "2016-2017": 36 + 6 + 5 + 9 + 6 + 5,
-    "2017-2018": 36 + 6 + 5 + 9 + 6 + 5,
-    "2018-2019": 36 + 14 + 11 + 9 + 6 + 5,
-    "2019-2020": 36 + 14 + 11 + 9 + 6 + 5,
-    "2020-2021": 39 + 18 + 19 + 0 + 6 + 5,
-    "2021-2022": 39 + 18 + 22 + 0 + 6 + 5,
-    "2022-2023": 42 + 18 + 22 + 0 + 6 + 5,
-    "2023-2024": 42 + 18 + 22 + 0 + 6 + 5,
-    "2024-2025": 42 + 18 + 22 + 0 + 6 + 5,
-    "2025-2026": 42 + 18 + 22 + 0 + 6 + 5,
-    "2026-2027": 42 + 18 + 22 + 0 + 6 + 5,
+    "2016-2017": _applied(core=36, field=6, major=5, additional=9),
+    "2017-2018": _applied(core=36, field=6, major=5, additional=9),
+    "2018-2019": _applied(core=36, field=14, major=11, additional=9),
+    "2019-2020": _applied(core=36, field=14, major=11, additional=9),
+    "2020-2021": _applied(core=39, field=18, major=19),
+    "2021-2022": _applied(core=39, field=18, major=22),
+    "2022-2023": _applied(core=42, field=18, major=22),
+    "2023-2024": _applied(core=42, field=18, major=22),
+    "2024-2025": _applied(core=42, field=18, major=22),
+    "2025-2026": _applied(core=42, field=18, major=22),
+    "2026-2027": _applied(core=42, field=18, major=22),
 }
 
 

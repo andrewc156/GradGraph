@@ -71,8 +71,6 @@ def _seed(instance: PlanningModel, floors: dict[str, int], seconds: float) -> Se
         probe.add(expr == lower)
         prefix.append(ObjectiveResult(metric=name, value=lower, bound=lower, proven=True))
     tighten_exact_hours(probe, instance, floors["enrolled_hours"])
-    # Each repeat contributes to a term load of at most 30. One fewer
-    # uncertain course must outweigh every possible change in repeated hours.
     probe.minimize(
         cp_model.LinearExpr.weighted_sum(
             [objectives["uncertain_courses"], objectives["repeated_hours"]],
@@ -82,8 +80,6 @@ def _seed(instance: PlanningModel, floors: dict[str, int], seconds: float) -> Se
     trial = _solver(prefs.seed, min(1.4, seconds / 2))
     if trial.solve(probe) not in {cp_model.OPTIMAL, cp_model.FEASIBLE}:
         return Search("timeout")
-    # Only values at arithmetic lower bounds transfer from a restricted
-    # search. Leave both tie breaks to the unrestricted proof.
     for stage in prefix:
         instance.model.add(objectives[stage.metric] == stage.value)
     tighten_exact_hours(instance.model, instance, floors["enrolled_hours"])
@@ -93,8 +89,6 @@ def _seed(instance: PlanningModel, floors: dict[str, int], seconds: float) -> Se
 def _bound(name: str, floors: dict[str, int], instance: PlanningModel, witness) -> int:
     if name != "peak":
         return floors.get(name, 0)
-    # When a previous stage has given us a plan, finish and hours are
-    # already fixed. A later finish can invalidate the trial's peak bound.
     finish = witness.value(instance.finish)
     hours = witness.value(instance.objectives["enrolled_hours"])
     return (hours + finish - 1) // finish if finish else 0
@@ -105,7 +99,6 @@ def optimize(instance: PlanningModel, stop: float) -> Search:
     left = stop - perf_counter()
     if left <= 0:
         return Search("timeout")
-    # A conditional peak bound is valid only at the earliest possible finish, unless peak goes first.
     floors = _floor(instance)
     if floors["finish"] > prefs.terms or floors["peak"] > 30:
         return Search("infeasible")
@@ -147,8 +140,6 @@ def optimize(instance: PlanningModel, stop: float) -> Search:
             and (best.named is None or _cost(instance, solver) < _cost(instance, best.named))
         ):
             best.named = solver
-        # A new search can time out with a worse solution than the previous
-        # stage. Preserve the best complete vector even when a hint is ignored.
         if best.solver is None or tuple(solver.value(x) for _, x in metrics[i:]) <= tuple(
             best.solver.value(x) for _, x in metrics[i:]
         ):
@@ -228,8 +219,6 @@ def realize(instance: PlanningModel, search: Search, stop: float) -> bool:
             exact.minimize(instance.objectives[stage.metric])
             break
         exact.add(instance.objectives[stage.metric] == stage.value)
-    # Only the proven prefix constrains a time-limited incumbent. A witness
-    # from this restricted model cannot certify a later stage of the full one.
     solver = _solver(instance.request.settings.seed, max(0.001, stop - perf_counter()))
     if solver.solve(exact) not in {cp_model.OPTIMAL, cp_model.FEASIBLE}:
         return False

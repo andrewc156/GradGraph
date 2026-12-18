@@ -55,8 +55,6 @@ def request(basis, retry, extra):
 def qualifies(places, basis, retry, extra):
     term = places[0]
     earlier = {i for i, t in enumerate(places) if 0 <= t < term}
-    # All three credits. The F drops after any new KSU enrollment. The D
-    # drops only after a new KSU enrollment strictly after the second transfer.
     cumulative = [4, 2, 0, 1] + [4] * extra
     institutional = [4, max(2, POINTS[retry]) if 1 in earlier else 2] + [4] * extra
     if not earlier:

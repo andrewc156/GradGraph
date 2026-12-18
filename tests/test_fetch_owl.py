@@ -221,7 +221,6 @@ def test_resume_after_three_second_worker_respects_old_reservation_and_response_
     summary = capsys.readouterr().out
     assert "3 recorded attempts. Shared minimum 0.5s." in summary
     assert "Measured waits after a response · 1. Shortest wait 0.5000s." in summary
-    # Reject a log that reserves a half-second from send instead of completion.
     events[-1]["next"] = events[-1]["start"] + 0.5
     log.write_text("".join(json.dumps(e) + "\n" for e in events))
     with pytest.raises(ValueError, match="deadline"):

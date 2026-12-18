@@ -45,9 +45,6 @@ def _limit_free(model, match: "Match", course_hours, budget):
     normal = sum((c.credit.hours - n) * c.take for c, n in course_hours) + match.pooled
     special = sum(n * c.take for c, n in course_hours)
     model.add_min_equality(match.hours, [match.rule.hours, normal + special, normal + budget])
-    # Removing any chosen course must reduce the credited total. A four-hour
-    # directed study can contribute three, leaving room for two ordinary hours.
-    # Equal amounts of ordinary and directed credit have identical effects.
     by_hours = defaultdict(list)
     for choice, n in course_hours:
         by_hours[choice.credit.hours - n, n].append(choice.take)

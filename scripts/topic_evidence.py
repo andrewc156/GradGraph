@@ -14,8 +14,6 @@ from packages.planner.records import REPEATS, RepeatEvidence
 from scripts.course_directory import HEADING, publication
 from scripts.course_evidence import pages_of, read_pdf
 
-# Deliberately limited to complete, affirmative rules for a change of topic.
-# A cap, an approval requirement or a generic repeat flag is a different policy.
 CONTENT = "Document different content for each topic"
 ENTIRE = "Document entirely different content from the previous offering"
 TOPIC = "Document a different topic for each offering"

@@ -30,7 +30,6 @@ def test_external_repeat_only_excludes_from_earlier_terms(local, external):
         assert value.qualifying_hours == 7
         assert any("same term" in note and "transfer" in note for note in value.ambiguities)
 
-    # A same-term KSU attempt is not the semester after the external repeat.
     before = posted_gpa([old, home, away])
     assert before.institutional.display == "2.00"
     assert any("next KSU enrollment" in note for note in before.ambiguities)
@@ -47,7 +46,6 @@ def test_external_repeat_never_erases_a_simultaneous_variable_grade(local, exter
     value = compute_gpa(GpaRequest(attempts=past, projected=future, target=2.4))
     assert value.projected.institutional.display == "2.14"
     assert value.institutional_target.attainable_points == 17
-    # All 25 choices keep the KSU repeat and the subsequent enrollment.
     assert value.repeat_range is None
 
 

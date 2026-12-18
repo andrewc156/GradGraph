@@ -290,8 +290,6 @@ class Attempt(Model):
     @property
     def key(self) -> str:
         if self.course.endswith("T00") and self.credit_confirmed and self.original_course:
-            # Distinct awards can share this code. Keep student-entered descriptions
-            # out of solver variable names.
             label = hashlib.sha256(_original_label(self.original_course).encode()).hexdigest()
             return f"{self.course}/{label}"
         if not self.repeat_credit:

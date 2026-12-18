@@ -25,7 +25,6 @@ type Truth = int | cp_model.IntVar
 @dataclass
 class Condition:
     valid: Truth
-    # Only attempts capable of changing this condition have a different expression here.
     without: dict[str, Truth] = field(default_factory=dict)
 
 
@@ -70,8 +69,6 @@ class EnrollmentModel:
         for option in data.options:
             self.by_code[option.code].append(option)
 
-        # A chain must lead to a degree slot or another independent reason. In particular
-        # two optional simultaneous corequisites cannot be one another's only reason.
         self.rank = {
             o.row.id: model.new_int_var(0, len(data.options), "rank") for o in data.options
         }
@@ -167,8 +164,6 @@ class EnrollmentModel:
         )
 
     def earned_before(self, t: int, hours: int, institutional: bool) -> Condition:
-        # A threshold nested in an alternative needs a full truth value, including
-        # what happens to that alternative if any contributing course is removed.
         balance = self.credit.count(t, institutional)
         if balance.low >= hours or balance.high < hours:
             return Condition(int(balance.low >= hours))

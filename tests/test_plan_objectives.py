@@ -13,7 +13,6 @@ from packages.planner.scenario import PlanRequest
 TERMS = ["Fall 2030", "Spring 2031", "Summer 2031", "Fall 2031"]
 MONDAYS = ["2030-09-09", "2031-01-13", "2031-06-09", "2031-09-08"]
 M, K = "Marietta", "Kennesaw"
-# Each section meets once for 60 minutes. Entries give term, weekday, start and campus.
 MENU = {
     "CS 3305": [(0, 0, 540, K), (0, 0, 720, M), (0, 1, 630, M), (1, 0, 660, M)],
     "CS 3503": [(0, 0, 610, M), (0, 1, 660, M), (1, 0, 730, M)],

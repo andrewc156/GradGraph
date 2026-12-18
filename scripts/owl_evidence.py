@@ -17,8 +17,6 @@ from packages.planner.records import academic_year
 from packages.planner.semester import locator, term_for
 from scripts.registration_evidence import ALWAYS, Routes, expression, modeled
 
-# Limit the controls to the six published semesters reviewed. Historical rows
-# are checks on the change in grade floors, never a historical rule engine.
 PROGRAMMING = ("CSE 1322", "CSE 1322L", "CS 3305", "CS 3410", "CS 3503", "SWE 3313")
 CURRENT_CASES = (
     *PROGRAMMING,
@@ -253,8 +251,6 @@ HISTORICAL_CODES = (
     "SCI 1101",
     "SWE 3843",
 )
-# The old course numbers still have dated listings. Retain exact titles and grade groups
-# separately from the historical catalog titles, without granting current eligibility.
 SEMESTER_ONLY = {
     "CS 4242": (
         "Artificial Intelligence",
@@ -292,8 +288,6 @@ NAME = re.compile(
 )
 
 
-# Lookups for course codes mentioned in additional registration routes and an
-# education elective. None has a verified rule in the planner's enrollment book.
 REFERENCE_HOURS = {
     "FL 1001": ("Introduction to FL I", 3),
     "JPN 1001": ("Introduction to Japanese I", 3),
@@ -338,8 +332,6 @@ def missing_cases():
                 yield code, course
 
 
-# Each string denotes a single externally verified condition. No score on a
-# transcript can satisfy one without separate clearance in the planner.
 CHEMISTRY = {"CHEM 1211", "CHEM 1211L", "CHEM 1212"}
 CHEMISTRY_PLACEMENT = "( High School GPA 2.8 and ( ACT Math 23 or MATH SECTION SCORE 570 or Math ALEKS Score for MathPrq 61) )"
 CLEARANCES = {
@@ -470,7 +462,6 @@ def expected(entry: Registration, term: str) -> Routes:
 
         extra = alternatives(review.additional, review.additional_grade)
         if entry.code == "CHEM 1212":
-            # The combined course changes just the chemistry part of each route.
             chemistry = "course/C/CHEM 1211"
             if (
                 review.additional != [["CHEM 1211K"]]

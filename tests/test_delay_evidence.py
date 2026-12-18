@@ -50,7 +50,6 @@ def test_a_later_finish_from_the_load_cap_is_not_a_prerequisite_delay():
     report = delay(req, "CS 3502")
     assert report.baseline_finish == NEXT and report.result.finish == LAST
     assert report.delta.terms == 1 and report.bottleneck
-    # The later solution uses CS 3502. The original term still permitted CS 4308.
     assert report.result.assignments[-1].enrollment.used == ["CS 3502", "SWE 3313"]
     assert not report.chain
 

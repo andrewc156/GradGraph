@@ -53,7 +53,7 @@ def extra(**kwargs):
         ({"origin": "transfer", "accepted": True}, False),
         ({"grade": "K", "approved": True, "evidence": "Exam"}, False),
         ({"course": "MATH 1179", "credits": 4}, False),
-        ({"course": "ENGL 1101"}, False),  # lower repeat than the accepted transfer
+        ({"course": "ENGL 1101"}, False),
         ({"course": "ENGL 1101", "grade": "B"}, True),
         ({"renewal": True, "evidence": "Renewal"}, False),
     ],

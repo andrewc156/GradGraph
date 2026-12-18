@@ -30,7 +30,6 @@ class PriorCredit:
         self.conditions = defaultdict(list)
 
     def prior(self, key, t):
-        # Each slot has at most one placement.
         return sum(x for i, x in self.placements[key].items() if i < t)
 
     def count(self, t: int, institutional: bool) -> Balance:
@@ -48,8 +47,6 @@ class PriorCredit:
                 return 0
             return row.credits if registration_credit(row) else 0
 
-        # Only one new slot can earn credit for each identity. Its net gain
-        # replaces prior credit, which may be external or a different amount.
         baseline = sum(hours(r) for r in prior.values())
         low = high = baseline
         gains = {}
@@ -79,10 +76,6 @@ class PriorCredit:
 
     def support(self):
         """A course can justify an extra slot only if removing that slot breaks its test."""
-        # Equal gains have the same effect on a threshold. Share that comparison
-        # between courses, then check each actual placement against the latest
-        # term where the credit is necessary. These edges strictly advance time,
-        # so they cannot create a cycle with earlier or simultaneous prerequisites.
         possible = defaultdict(list)
         for (t, institutional, minimum), targets in self.conditions.items():
             balance = self.count(t, institutional)

@@ -14,7 +14,7 @@ from .records import LEARNING_SUPPORT, CourseCode, Identifier, Model
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
-CURRENT = "2026-2027"  # Active registration and graduation policy snapshot.
+CURRENT = "2026-2027"
 
 
 class Archive(Model):

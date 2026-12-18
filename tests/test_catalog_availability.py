@@ -68,7 +68,7 @@ def test_unusable_edition_is_listed_without_an_audit_or_server_error(archive, ki
     assert all(row["available"] for row in others)
     assert client.get(f"/catalogs/{year}").status_code == 404
     record = {"year": year, "attempts": []}
-    assert client.post("/gpa", json=record).status_code == 200  # No progression check needed.
+    assert client.post("/gpa", json=record).status_code == 200
     attempt = {
         "id": "planned",
         "term": "Spring 2027",
@@ -126,8 +126,6 @@ def test_loss_of_the_current_degree_does_not_erase_current_policies(archive, dam
     assert all(row["available"] for row in inventory[:-1])
     assert not inventory[-1]["available"]
     if action == "gpa":
-        # The current exclusion still applies to the two calculus grades and
-        # the matching physics pairs, even on the oldest transcript.
         credits = {
             "MATH 1179": 4,
             "MATH 1190": 4,

@@ -63,7 +63,6 @@ function daySchedule(
       const previous = blocks[i - 1].meeting;
       const gap = meeting.start - previous.end;
       gaps += gap;
-      // Online meetings split the commute. Only one uninterrupted window counts.
       if (gap > end - start) {
         start = previous.end;
         end = meeting.start;
@@ -119,7 +118,6 @@ export function calendarWeeks(
   const blocks = commitments(week);
   if (!blocks.length) return [];
 
-  // UTC is a date counter. Meeting minutes stay on the New York wall clock.
   const first = Math.min(
     ...blocks.map(({ meeting }) => Date.parse(meeting.first)),
   );

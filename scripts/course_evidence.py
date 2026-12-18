@@ -22,7 +22,6 @@ from packages.planner.catalog import (
 from scripts.catalogs import SOURCES, Facts
 from scripts.import_catalog import TIMESTAMP, check_institution, check_publication
 
-# Match full course entries, not references inside prerequisite or degree lists.
 HEADER = re.compile(
     r"^([A-Z]{2,6})\s*([1-4]\d{3}[A-Z]?|09\d\d) *: *([^\n]{1,146}(?:\n[^\n]{1,125}){0,2}?)"
     r"\s+(?:[0-9-]+ Class Hours?\s+[0-9-]+ Laboratory Hours?\s+)?"

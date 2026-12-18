@@ -7,7 +7,6 @@ from functools import cache
 from .catalog import credit_conflicts, policy_sources
 from .records import Approval, Attempt, duplicate_codes
 
-# A change between editions is a question, never an automatic equivalence.
 CREDIT_QUESTIONS = (
     *((f"CS {number}", f"AI {number}") for number in (3642, 4267, 4277, 4732, 4742)),
     ("MATH 2332", "STAT 2332"),

@@ -82,8 +82,6 @@ class SectionModel:
                     self.unavailable.add((code, term))
                     model.add(chosen == 0)
                     continue
-                # An imported topic can only support its own listed sections.
-                # Topic-specific clearance can also support a conditional projection.
                 needs_section = (
                     bool(row.topic)
                     and not option.fixed
@@ -147,8 +145,6 @@ class SectionModel:
                             self.penalty.append(
                                 len(weekdays.intersection(prefs.avoid_days)) * decision
                             )
-                # A CRN lock forces its matching section below. A different topic
-                # of the same code may still lack a listing in a partial import.
                 if not needs_section and not availability.complete:
                     fallback = offering(request, code, term, without_section=True)
                     if term not in prefs.strict_terms and (
