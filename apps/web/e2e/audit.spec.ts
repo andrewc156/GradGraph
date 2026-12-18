@@ -158,3 +158,37 @@ test("a documented duplicate changes earned credit and preserves both grades", a
   await expect(retained).toContainText("3 earned hours");
   await expect(retained).toContainText("9 points");
 });
+
+test("grade evidence follows the selected degree, including archived PDF pages", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New plan" }).click();
+  await page.getByRole("button", { name: "Audit", exact: true }).click();
+  async function grade(
+    year: string,
+    name: string,
+    expected: string,
+    url: RegExp,
+  ) {
+    await page.getByLabel("Catalog on record").selectOption(year);
+    const row = page
+      .locator("details.requirement")
+      .filter({ has: page.locator("summary").filter({ hasText: name }) });
+    await expect(row).toHaveCount(1);
+    const link = row.getByRole("link", {
+      name: year + " grade rule",
+      includeHidden: true,
+    });
+    await expect(link).toHaveAttribute("href", url);
+    if (!(await row.evaluate((el) => el.hasAttribute("open"))))
+      await row.locator("summary").click();
+    await expect(row).toContainText("Minimum grade " + expected);
+    await expect(link).toBeVisible();
+  }
+  await grade("2026-2027", "CSE 1321 ·", "C", /catoid=84&navoid=9273$/);
+  await grade("2025-2026", "CSE 1321 ·", "B", /catoid=79&poid=10777/);
+  await grade("2017-2018", "CS 4850 ·", "C", /catalog\.pdf#page=51$/);
+  await grade("2017-2018", "Area A2 ·", "D", /catalog\.pdf#page=43$/);
+  await grade("2016-2017", "Area A2 ·", "D", /catoid=29&navoid=2335$/);
+});

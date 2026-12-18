@@ -167,6 +167,7 @@ class Rule(Model):
     count: int | None = None
     topic_for: list[CourseCode] = Field(default_factory=list)
     source_id: Identifier
+    grade_source_id: Identifier | None = Field(default=None, exclude_if=lambda value: value is None)
     locator: str
 
     @model_validator(mode="after")
@@ -245,6 +246,7 @@ class Edition(Model):
             for r in rules:
                 if (
                     r.source_id not in source_ids
+                    or (r.grade_source_id and r.grade_source_id not in source_ids)
                     or r.candidates - self.courses.keys()
                     or (r.donor and r.donor not in ids)
                 ):

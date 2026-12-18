@@ -214,3 +214,24 @@ def test_reviewed_facts_match_the_edition_url_and_locators(year):
     from scripts.import_catalog import validate_facts
 
     assert validate_facts((SOURCES / (year + ".json")).read_bytes(), year).year == year
+
+
+@pytest.mark.parametrize("year", CASES)
+def test_every_grade_threshold_has_evidence_in_its_own_edition(year):
+    degree = catalog(year)
+    sources = {source.source_id: source for source in degree.sources}
+    for branch in degree.pathways:
+        for rule in degree.requirements(branch):
+            source = sources[rule.grade_source_id]
+            assert source.edition == year and source.review_state == "checked"
+            if rule.grade == "B":
+                assert source.source_id == f"degree.{year}"
+            elif rule.grade == "C":
+                key = "graduation" if year == "2026-2027" else "historical.grades"
+                assert source.source_id == f"{key}.{year}"
+            else:
+                key = "grading" if year == "2026-2027" else "historical.passing"
+                assert source.source_id == f"{key}.{year}"
+    assert degree.coverage["grades"] == "checked"
+    record = audit(passing_record(year))
+    assert len({s.source_id for s in record.sources}) == len(record.sources)

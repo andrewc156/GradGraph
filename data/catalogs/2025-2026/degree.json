@@ -1,5 +1,5 @@
 {
-  "version": "00a05ab6f49f6a61",
+  "version": "d8f2b754df7f81e3",
   "year": "2025-2026",
   "program": "Computer Science, B.S.",
   "institution": "Kennesaw State University",
@@ -23,6 +23,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2025-2026",
+      "grade_source_id": "historical.passing.2025-2026",
       "locator": "I / Critical thinking 1"
     },
     {
@@ -52,6 +53,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2025-2026",
+      "grade_source_id": "historical.passing.2025-2026",
       "locator": "I / Critical thinking 2"
     },
     {
@@ -75,6 +77,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2025-2026",
+      "grade_source_id": "historical.passing.2025-2026",
       "locator": "M / Mathematics and quantitative skills"
     },
     {
@@ -94,6 +97,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2025-2026",
+      "grade_source_id": "historical.passing.2025-2026",
       "locator": "P / American government"
     },
     {
@@ -114,6 +118,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2025-2026",
+      "grade_source_id": "historical.passing.2025-2026",
       "locator": "P / U.S. history"
     },
     {
@@ -162,6 +167,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2025-2026",
+      "grade_source_id": "historical.passing.2025-2026",
       "locator": "A / Humanities"
     },
     {
@@ -184,6 +190,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2025-2026",
+      "grade_source_id": "historical.passing.2025-2026",
       "locator": "A / Fine arts"
     },
     {
@@ -209,6 +216,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2025-2026",
+      "grade_source_id": "historical.passing.2025-2026",
       "locator": "T / Applied mathematics"
     },
     {
@@ -230,6 +238,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2025-2026",
+      "grade_source_id": "historical.passing.2025-2026",
       "locator": "S / World history"
     },
     {
@@ -256,6 +265,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2025-2026",
+      "grade_source_id": "historical.passing.2025-2026",
       "locator": "S / Social sciences"
     },
     {
@@ -275,6 +285,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2025-2026",
+      "grade_source_id": "historical.grades.2025-2026",
       "locator": "C / Composition I"
     },
     {
@@ -294,6 +305,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2025-2026",
+      "grade_source_id": "historical.grades.2025-2026",
       "locator": "C / Composition II"
     },
     {
@@ -1595,6 +1607,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2025-2026",
+      "grade_source_id": "historical.passing.2025-2026",
       "locator": "Technology and science"
     },
     {
@@ -1614,6 +1627,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2025-2026",
+      "grade_source_id": "degree.2025-2026",
       "locator": "Field / CSE 1321"
     },
     {
@@ -1633,6 +1647,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2025-2026",
+      "grade_source_id": "degree.2025-2026",
       "locator": "Field / CSE 1321L"
     },
     {
@@ -1652,6 +1667,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2025-2026",
+      "grade_source_id": "degree.2025-2026",
       "locator": "Field / CSE 1322"
     },
     {
@@ -1671,6 +1687,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2025-2026",
+      "grade_source_id": "degree.2025-2026",
       "locator": "Field / CSE 1322L"
     },
     {
@@ -1690,6 +1707,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2025-2026",
+      "grade_source_id": "historical.grades.2025-2026",
       "locator": "Field / MATH 2202"
     },
     {
@@ -1709,6 +1727,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2025-2026",
+      "grade_source_id": "historical.grades.2025-2026",
       "locator": "Field / MATH 2345"
     },
     {
@@ -1728,6 +1747,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2025-2026",
+      "grade_source_id": "historical.grades.2025-2026",
       "locator": "Field / TCOM 2010"
     },
     {
@@ -1747,6 +1767,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2025-2026",
+      "grade_source_id": "historical.grades.2025-2026",
       "locator": "Major / CS 3305"
     },
     {
@@ -1766,6 +1787,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2025-2026",
+      "grade_source_id": "historical.grades.2025-2026",
       "locator": "Major / CS 3503"
     },
     {
@@ -1785,6 +1807,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2025-2026",
+      "grade_source_id": "historical.grades.2025-2026",
       "locator": "Major / CS 3502"
     },
     {
@@ -1804,6 +1827,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2025-2026",
+      "grade_source_id": "historical.grades.2025-2026",
       "locator": "Major / SWE 3313"
     },
     {
@@ -1823,6 +1847,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2025-2026",
+      "grade_source_id": "historical.grades.2025-2026",
       "locator": "Major / CS 3410"
     },
     {
@@ -1842,6 +1867,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2025-2026",
+      "grade_source_id": "historical.grades.2025-2026",
       "locator": "Major / CS 4306"
     },
     {
@@ -1861,6 +1887,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2025-2026",
+      "grade_source_id": "historical.grades.2025-2026",
       "locator": "Major / CS 3622"
     },
     {
@@ -1880,6 +1907,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2025-2026",
+      "grade_source_id": "historical.grades.2025-2026",
       "locator": "Major / CS 4504"
     },
     {
@@ -1899,6 +1927,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2025-2026",
+      "grade_source_id": "historical.grades.2025-2026",
       "locator": "Major / CS 4308"
     },
     {
@@ -1918,6 +1947,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2025-2026",
+      "grade_source_id": "historical.grades.2025-2026",
       "locator": "Major / CSE 3801"
     },
     {
@@ -1937,6 +1967,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2025-2026",
+      "grade_source_id": "historical.grades.2025-2026",
       "locator": "Major / CS 4850"
     },
     {
@@ -1956,6 +1987,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2025-2026",
+      "grade_source_id": "historical.grades.2025-2026",
       "locator": "Major / STAT 2332"
     },
     {
@@ -1975,6 +2007,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2025-2026",
+      "grade_source_id": "historical.grades.2025-2026",
       "locator": "Major / MATH 3260"
     },
     {
@@ -1996,6 +2029,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2025-2026",
+      "grade_source_id": "historical.grades.2025-2026",
       "locator": "Major / carryover"
     },
     {
@@ -2027,6 +2061,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2025-2026",
+      "grade_source_id": "historical.grades.2025-2026",
       "locator": "Major / carryover"
     },
     {
@@ -2044,6 +2079,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2025-2026",
+      "grade_source_id": "historical.passing.2025-2026",
       "locator": "Free electives"
     }
   ],
@@ -2070,6 +2106,7 @@
         "count": null,
         "topic_for": [],
         "source_id": "degree.2025-2026",
+        "grade_source_id": "historical.grades.2025-2026",
         "locator": "Major electives"
       }
     ],
@@ -2091,6 +2128,7 @@
         "count": null,
         "topic_for": [],
         "source_id": "degree.2025-2026",
+        "grade_source_id": "historical.grades.2025-2026",
         "locator": "Electives / CS 3642"
       },
       {
@@ -2110,6 +2148,7 @@
         "count": null,
         "topic_for": [],
         "source_id": "degree.2025-2026",
+        "grade_source_id": "historical.grades.2025-2026",
         "locator": "Electives / CS 4267"
       },
       {
@@ -2129,6 +2168,7 @@
         "count": null,
         "topic_for": [],
         "source_id": "degree.2025-2026",
+        "grade_source_id": "historical.grades.2025-2026",
         "locator": "Electives / CS 4732"
       },
       {
@@ -2148,6 +2188,7 @@
         "count": null,
         "topic_for": [],
         "source_id": "degree.2025-2026",
+        "grade_source_id": "historical.grades.2025-2026",
         "locator": "Electives / CS 4742"
       },
       {
@@ -2173,6 +2214,7 @@
           "CSE 4983"
         ],
         "source_id": "degree.2025-2026",
+        "grade_source_id": "historical.grades.2025-2026",
         "locator": "ai / elective courses"
       }
     ],
@@ -2194,6 +2236,7 @@
         "count": null,
         "topic_for": [],
         "source_id": "degree.2025-2026",
+        "grade_source_id": "historical.grades.2025-2026",
         "locator": "Electives / CS 4265"
       },
       {
@@ -2213,6 +2256,7 @@
         "count": null,
         "topic_for": [],
         "source_id": "degree.2025-2026",
+        "grade_source_id": "historical.grades.2025-2026",
         "locator": "Electives / CS 4412"
       },
       {
@@ -2232,6 +2276,7 @@
         "count": null,
         "topic_for": [],
         "source_id": "degree.2025-2026",
+        "grade_source_id": "historical.grades.2025-2026",
         "locator": "Electives / CS 4422"
       },
       {
@@ -2251,6 +2296,7 @@
         "count": null,
         "topic_for": [],
         "source_id": "degree.2025-2026",
+        "grade_source_id": "historical.grades.2025-2026",
         "locator": "Electives / CS 4522"
       },
       {
@@ -2277,6 +2323,7 @@
           "CSE 4983"
         ],
         "source_id": "degree.2025-2026",
+        "grade_source_id": "historical.grades.2025-2026",
         "locator": "data / elective courses"
       }
     ],
@@ -2298,6 +2345,7 @@
         "count": null,
         "topic_for": [],
         "source_id": "degree.2025-2026",
+        "grade_source_id": "historical.grades.2025-2026",
         "locator": "Electives / CS 3626"
       },
       {
@@ -2317,6 +2365,7 @@
         "count": null,
         "topic_for": [],
         "source_id": "degree.2025-2026",
+        "grade_source_id": "historical.grades.2025-2026",
         "locator": "Electives / CS 4612"
       },
       {
@@ -2336,6 +2385,7 @@
         "count": null,
         "topic_for": [],
         "source_id": "degree.2025-2026",
+        "grade_source_id": "historical.grades.2025-2026",
         "locator": "Electives / CS 4622"
       },
       {
@@ -2355,6 +2405,7 @@
         "count": null,
         "topic_for": [],
         "source_id": "degree.2025-2026",
+        "grade_source_id": "historical.grades.2025-2026",
         "locator": "Electives / CS 4626"
       },
       {
@@ -2384,6 +2435,7 @@
           "CSE 4983"
         ],
         "source_id": "degree.2025-2026",
+        "grade_source_id": "historical.grades.2025-2026",
         "locator": "cyber / elective courses"
       }
     ]
@@ -3599,6 +3651,32 @@
       "review_state": "partial",
       "format": "PDF",
       "finding": "Cross-check only. The published degree controls."
+    },
+    {
+      "source_id": "historical.grades.2025-2026",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=79&navoid=8256",
+      "edition": "2025-2026",
+      "locator": "Graduation requirements §§5.1 and 5.11",
+      "retrieved_at": "2026-12-18T02:28:42.811320+00:00",
+      "content_hash": "a59d6a4b4a150d87941f35f295cf1a4023f2086e63953d5245ab700deb607e37",
+      "effective_from": "Fall 2025",
+      "effective_until": "Summer 2026",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "A C or higher is required for both English compositions and for courses in the major and core field. The program publishes additional B requirements for the four programming components."
+    },
+    {
+      "source_id": "historical.passing.2025-2026",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=79&navoid=8254",
+      "edition": "2025-2026",
+      "locator": "Grading System §3.1 / Final Grades",
+      "retrieved_at": "2026-12-18T02:30:45.070461+00:00",
+      "content_hash": "05fc22b0f2b32499f14adc2f1ebe1a396ddffb3652b87018ca87a533d554bd53",
+      "effective_from": "Fall 2025",
+      "effective_until": "Summer 2026",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "D passes under the grading scale. Apply the higher composition, field, major and programming rules separately."
     }
   ],
   "notes": [

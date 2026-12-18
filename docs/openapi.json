@@ -4169,6 +4169,18 @@
             "pattern": "^[a-zA-Z0-9_.:-]{1,80}$",
             "title": "Source Id"
           },
+          "grade_source_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_.:-]{1,80}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grade Source Id"
+          },
           "locator": {
             "type": "string",
             "title": "Locator"

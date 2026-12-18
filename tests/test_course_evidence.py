@@ -161,3 +161,12 @@ def test_rendered_course_page_requires_exact_identity_and_hash(tmp_path, change)
     course = directory.entries["CSE 1321"]
     assert course.hours == [3] and course.page is None
     assert directory.sources[course.source_id].review_state == "partial"
+
+
+def test_a_missing_historical_grading_scale_downgrades_only_the_affected_rules():
+    stored = facts("2023-2024")
+    stored.sources = [s for s in stored.sources if "historical.passing" not in s.source_id]
+    edition = compile_edition(stored)
+    assert edition.coverage["grades"] == "partial"
+    for rule in edition.requirements("general"):
+        assert bool(rule.grade_source_id) is (rule.grade != "D")

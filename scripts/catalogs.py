@@ -2,12 +2,14 @@
 
 import argparse
 import json
+import re
 from itertools import combinations
 from typing import Literal
 
 from pydantic import Field
 
 from packages.planner.catalog import (
+    CURRENT,
     DATA,
     EDITIONS,
     YEARS,
@@ -19,6 +21,7 @@ from packages.planner.catalog import (
     Rule,
     Source,
     edition_version,
+    policy_sources,
 )
 from packages.planner.records import CourseCode, Model
 
@@ -174,6 +177,39 @@ def reviewed_courses(f: Facts) -> dict[str, Course]:
             listed_title=listed if entry and entry.title.casefold() != listed.casefold() else None,
         )
     return courses
+
+
+def page_link(source: Source) -> Source:
+    page = re.search(r"PDF pp?\. (\d+)", source.locator)
+    if source.format == "PDF" and page and "#" not in source.url:
+        return source.model_copy(update={"url": f"{source.url}#page={page[1]}"})
+    return source
+
+
+def grade_evidence(f: Facts, rules: list[Rule]) -> tuple[list[Source], dict[str, str]]:
+    sources = [page_link(s) for s in f.sources]
+    keys = {
+        "B": f"degree.{f.year}",
+        "C": f"historical.grades.{f.year}",
+        "D": f"historical.passing.{f.year}",
+    }
+    if f.year == CURRENT:
+        keys.update(C=f"graduation.{f.year}", D=f"grading.{f.year}")
+        existing = {s.source_id for s in sources}
+        sources.extend(
+            s
+            for s in policy_sources()
+            if s.source_id in keys.values() and s.source_id not in existing
+        )
+    checked = {s.source_id for s in sources if s.review_state == "checked"}
+    coverage = dict(f.coverage)
+    for rule in rules:
+        key = keys[rule.grade]
+        if key in checked:
+            rule.grade_source_id = key
+        else:
+            coverage["grades"] = "partial"
+    return sources, coverage
 
 
 def compile_edition(f: Facts) -> Edition:
@@ -345,6 +381,9 @@ def compile_edition(f: Facts) -> Edition:
                 locator=path + " / elective courses",
             )
         ]
+    sources, coverage = grade_evidence(
+        f, rules + [r for branch in pathways.values() for r in branch]
+    )
     edition = Edition(
         version="",
         year=f.year,
@@ -356,9 +395,9 @@ def compile_edition(f: Facts) -> Edition:
         pathways=pathways,
         courses=courses,
         exclusions=f.exclusions,
-        sources=f.sources,
+        sources=sources,
         notes=f.notes,
-        coverage=f.coverage
+        coverage=coverage
         | {
             "course_details": "checked"
             if all(c.detail_url for c in courses.values())

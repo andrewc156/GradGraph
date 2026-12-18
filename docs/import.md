@@ -77,6 +77,12 @@ Without `--candidate` the command checks an existing directory of approved facts
 
 After review, place the approved directory in `course_details` in the edition's Facts. Set each reviewed source to `checked`. Keep unresolved descriptions out of the directory. The edition retains the listing and reports partial coverage. The compiler rejects inconsistent credit sets, missing source IDs and PDF entries without page numbers. Run `make rebuild`, `make catalogs` and the [course evidence tests](../tests/test_course_evidence.py).
 
+## Cite a grade threshold
+
+The program source supports special B requirements. Preserve a checked source for the year's C minimum under `historical.grades.YYYY-YYYY` and a separate grading scale under `historical.passing.YYYY-YYYY`. Each key ends with the full edition, such as `historical.grades.2024-2025`. Give PDF locators a page such as `Graduation requirements / PDF p. 73`. The compiler adds an opening page to the displayed link while the source file retains the original URL.
+
+The current edition draws on the separately checked grading and graduation policy ledger. New editions without their own evidence show partial grade coverage and a confirmation prompt beside the affected thresholds. Check each minimum, including higher thresholds for specific programs, before publication.
+
 ## Add the next BSCS catalog
 
 The original eleven years remain in the supplied index. Add a year only after KSU publishes it. A new edition that uses the supported BSCS blocks and pathways needs no solver changes.

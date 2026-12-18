@@ -1442,6 +1442,8 @@ export interface components {
             topic_for?: string[];
             /** Source Id */
             source_id: string;
+            /** Grade Source Id */
+            grade_source_id?: string | null;
             /** Locator */
             locator: string;
         };

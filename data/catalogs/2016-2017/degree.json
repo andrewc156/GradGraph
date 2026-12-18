@@ -1,5 +1,5 @@
 {
-  "version": "328fde051f9ede09",
+  "version": "3fbb6afde8b4bec8",
   "year": "2016-2017",
   "program": "Computer Science, B.S.",
   "institution": "Kennesaw State University",
@@ -27,6 +27,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2016-2017",
+      "grade_source_id": "historical.passing.2016-2017",
       "locator": "Area A2 / Mathematics and quantitative skills"
     },
     {
@@ -46,6 +47,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2016-2017",
+      "grade_source_id": "historical.passing.2016-2017",
       "locator": "Area B1 / Institutional option"
     },
     {
@@ -85,6 +87,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2016-2017",
+      "grade_source_id": "historical.passing.2016-2017",
       "locator": "Area B2 / Institutional option"
     },
     {
@@ -113,6 +116,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2016-2017",
+      "grade_source_id": "historical.passing.2016-2017",
       "locator": "Area C1 / Humanities"
     },
     {
@@ -135,6 +139,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2016-2017",
+      "grade_source_id": "historical.passing.2016-2017",
       "locator": "Area C2 / Fine arts"
     },
     {
@@ -155,6 +160,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2016-2017",
+      "grade_source_id": "historical.passing.2016-2017",
       "locator": "Area D1 / Applied mathematics"
     },
     {
@@ -174,6 +180,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2016-2017",
+      "grade_source_id": "historical.passing.2016-2017",
       "locator": "Area E1 / American government"
     },
     {
@@ -194,6 +201,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2016-2017",
+      "grade_source_id": "historical.passing.2016-2017",
       "locator": "Area E2 / U.S. history"
     },
     {
@@ -215,6 +223,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2016-2017",
+      "grade_source_id": "historical.passing.2016-2017",
       "locator": "Area E3 / World history"
     },
     {
@@ -240,6 +249,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2016-2017",
+      "grade_source_id": "historical.passing.2016-2017",
       "locator": "Area E4 / Social sciences"
     },
     {
@@ -259,6 +269,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2016-2017",
+      "grade_source_id": "historical.grades.2016-2017",
       "locator": "Area A1 / Composition I"
     },
     {
@@ -278,6 +289,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2016-2017",
+      "grade_source_id": "historical.grades.2016-2017",
       "locator": "Area A1 / Composition II"
     },
     {
@@ -320,6 +332,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2016-2017",
+      "grade_source_id": "historical.passing.2016-2017",
       "locator": "Area D2"
     },
     {
@@ -339,6 +352,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2016-2017",
+      "grade_source_id": "historical.grades.2016-2017",
       "locator": "Field / CS 1301"
     },
     {
@@ -358,6 +372,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2016-2017",
+      "grade_source_id": "historical.grades.2016-2017",
       "locator": "Field / CS 1302"
     },
     {
@@ -377,6 +392,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2016-2017",
+      "grade_source_id": "historical.grades.2016-2017",
       "locator": "Field / MATH 2202"
     },
     {
@@ -396,6 +412,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2016-2017",
+      "grade_source_id": "historical.grades.2016-2017",
       "locator": "Major / CS 3304"
     },
     {
@@ -415,6 +432,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2016-2017",
+      "grade_source_id": "historical.grades.2016-2017",
       "locator": "Major / CS 3501"
     },
     {
@@ -434,6 +452,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2016-2017",
+      "grade_source_id": "historical.grades.2016-2017",
       "locator": "Major / CS 3502"
     },
     {
@@ -453,6 +472,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2016-2017",
+      "grade_source_id": "historical.grades.2016-2017",
       "locator": "Major / CS 4305"
     },
     {
@@ -472,6 +492,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2016-2017",
+      "grade_source_id": "historical.grades.2016-2017",
       "locator": "Major / CS 3410"
     },
     {
@@ -491,6 +512,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2016-2017",
+      "grade_source_id": "historical.grades.2016-2017",
       "locator": "Major / CS 4306"
     },
     {
@@ -510,6 +532,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2016-2017",
+      "grade_source_id": "historical.grades.2016-2017",
       "locator": "Major / CS 4308"
     },
     {
@@ -529,6 +552,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2016-2017",
+      "grade_source_id": "historical.grades.2016-2017",
       "locator": "Major / CSE 3801"
     },
     {
@@ -548,6 +572,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2016-2017",
+      "grade_source_id": "historical.grades.2016-2017",
       "locator": "Major / CS 4850"
     },
     {
@@ -567,6 +592,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2016-2017",
+      "grade_source_id": "historical.grades.2016-2017",
       "locator": "Additional / TCOM 2010"
     },
     {
@@ -586,6 +612,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2016-2017",
+      "grade_source_id": "historical.grades.2016-2017",
       "locator": "Additional / MATH 2345"
     },
     {
@@ -605,6 +632,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2016-2017",
+      "grade_source_id": "historical.grades.2016-2017",
       "locator": "Additional / MATH 3332"
     },
     {
@@ -625,6 +653,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2016-2017",
+      "grade_source_id": "historical.grades.2016-2017",
       "locator": "Major course choice"
     },
     {
@@ -646,6 +675,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2016-2017",
+      "grade_source_id": "historical.grades.2016-2017",
       "locator": "Upper-division mathematics"
     },
     {
@@ -696,6 +726,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2016-2017",
+      "grade_source_id": "historical.grades.2016-2017",
       "locator": "Area F / Science elective"
     },
     {
@@ -716,6 +747,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2016-2017",
+      "grade_source_id": "historical.grades.2016-2017",
       "locator": "Field / carryover"
     },
     {
@@ -738,6 +770,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2016-2017",
+      "grade_source_id": "historical.grades.2016-2017",
       "locator": "Field / carryover"
     },
     {
@@ -755,6 +788,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2016-2017",
+      "grade_source_id": "historical.passing.2016-2017",
       "locator": "Free electives"
     }
   ],
@@ -798,6 +832,7 @@
         "count": 4,
         "topic_for": [],
         "source_id": "degree.2016-2017",
+        "grade_source_id": "historical.grades.2016-2017",
         "locator": "Major electives"
       }
     ]
@@ -1842,6 +1877,19 @@
       "review_state": "checked",
       "format": "rendered text",
       "finding": "KSU discontinued the wellness and first-year requirements retroactively. These courses may count as free electives within the program limit."
+    },
+    {
+      "source_id": "historical.passing.2016-2017",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=29&navoid=2335",
+      "edition": "2016-2017",
+      "locator": "Grading System / Final Grades",
+      "retrieved_at": "2026-12-18T02:24:49.250505+00:00",
+      "content_hash": "466985b1b14099edd0dc72b1dbdecbd0829010910b5af617f2b02d4389f137dc",
+      "effective_from": "Fall 2016",
+      "effective_until": "Summer 2017",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "D is a passing grade. The composition, field and major minimums are checked separately."
     }
   ],
   "notes": [

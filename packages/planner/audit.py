@@ -275,5 +275,5 @@ def audit(req: AuditRequest) -> AuditResult:
             else None,
         ),
         notes=notes,
-        sources=[*degree.sources, *policy_sources()],
+        sources=list({s.source_id: s for s in (*degree.sources, *policy_sources())}.values()),
     )

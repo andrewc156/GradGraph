@@ -514,6 +514,32 @@
       "review_state": "partial",
       "format": "PDF",
       "finding": "Cross-check only. The published degree controls."
+    },
+    {
+      "source_id": "historical.grades.2025-2026",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=79&navoid=8256",
+      "edition": "2025-2026",
+      "locator": "Graduation requirements §§5.1 and 5.11",
+      "retrieved_at": "2026-12-18T02:28:42.811320+00:00",
+      "content_hash": "a59d6a4b4a150d87941f35f295cf1a4023f2086e63953d5245ab700deb607e37",
+      "effective_from": "Fall 2025",
+      "effective_until": "Summer 2026",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "A C or higher is required for both English compositions and for courses in the major and core field. The program publishes additional B requirements for the four programming components."
+    },
+    {
+      "source_id": "historical.passing.2025-2026",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=79&navoid=8254",
+      "edition": "2025-2026",
+      "locator": "Grading System §3.1 / Final Grades",
+      "retrieved_at": "2026-12-18T02:30:45.070461+00:00",
+      "content_hash": "05fc22b0f2b32499f14adc2f1ebe1a396ddffb3652b87018ca87a533d554bd53",
+      "effective_from": "Fall 2025",
+      "effective_until": "Summer 2026",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "D passes under the grading scale. Apply the higher composition, field, major and programming rules separately."
     }
   ],
   "notes": [

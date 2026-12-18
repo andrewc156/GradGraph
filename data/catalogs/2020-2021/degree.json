@@ -1,5 +1,5 @@
 {
-  "version": "1b727fee05f4832f",
+  "version": "d19a23aee447345e",
   "year": "2020-2021",
   "program": "Computer Science, B.S.",
   "institution": "Kennesaw State University",
@@ -23,6 +23,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2020-2021",
+      "grade_source_id": "historical.passing.2020-2021",
       "locator": "Area A2 / Mathematics and quantitative skills"
     },
     {
@@ -42,6 +43,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2020-2021",
+      "grade_source_id": "historical.passing.2020-2021",
       "locator": "Area B1 / Institutional option"
     },
     {
@@ -83,6 +85,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2020-2021",
+      "grade_source_id": "historical.passing.2020-2021",
       "locator": "Area B2 / Institutional option"
     },
     {
@@ -112,6 +115,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2020-2021",
+      "grade_source_id": "historical.passing.2020-2021",
       "locator": "Area C1 / Humanities"
     },
     {
@@ -134,6 +138,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2020-2021",
+      "grade_source_id": "historical.passing.2020-2021",
       "locator": "Area C2 / Fine arts"
     },
     {
@@ -153,6 +158,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2020-2021",
+      "grade_source_id": "historical.passing.2020-2021",
       "locator": "Area D1 / Applied mathematics"
     },
     {
@@ -172,6 +178,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2020-2021",
+      "grade_source_id": "historical.passing.2020-2021",
       "locator": "Area E1 / American government"
     },
     {
@@ -192,6 +199,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2020-2021",
+      "grade_source_id": "historical.passing.2020-2021",
       "locator": "Area E2 / U.S. history"
     },
     {
@@ -213,6 +221,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2020-2021",
+      "grade_source_id": "historical.passing.2020-2021",
       "locator": "Area E3 / World history"
     },
     {
@@ -238,6 +247,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2020-2021",
+      "grade_source_id": "historical.passing.2020-2021",
       "locator": "Area E4 / Social sciences"
     },
     {
@@ -257,6 +267,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2020-2021",
+      "grade_source_id": "historical.grades.2020-2021",
       "locator": "Area A1 / Composition I"
     },
     {
@@ -276,6 +287,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2020-2021",
+      "grade_source_id": "historical.grades.2020-2021",
       "locator": "Area A1 / Composition II"
     },
     {
@@ -450,6 +462,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2020-2021",
+      "grade_source_id": "historical.passing.2020-2021",
       "locator": "Area D2"
     },
     {
@@ -469,6 +482,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2020-2021",
+      "grade_source_id": "degree.2020-2021",
       "locator": "Field / CSE 1321"
     },
     {
@@ -488,6 +502,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2020-2021",
+      "grade_source_id": "degree.2020-2021",
       "locator": "Field / CSE 1321L"
     },
     {
@@ -507,6 +522,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2020-2021",
+      "grade_source_id": "degree.2020-2021",
       "locator": "Field / CSE 1322"
     },
     {
@@ -526,6 +542,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2020-2021",
+      "grade_source_id": "degree.2020-2021",
       "locator": "Field / CSE 1322L"
     },
     {
@@ -545,6 +562,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2020-2021",
+      "grade_source_id": "historical.grades.2020-2021",
       "locator": "Field / MATH 2202"
     },
     {
@@ -564,6 +582,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2020-2021",
+      "grade_source_id": "historical.grades.2020-2021",
       "locator": "Field / MATH 2345"
     },
     {
@@ -583,6 +602,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2020-2021",
+      "grade_source_id": "historical.grades.2020-2021",
       "locator": "Field / TCOM 2010"
     },
     {
@@ -602,6 +622,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2020-2021",
+      "grade_source_id": "historical.grades.2020-2021",
       "locator": "Major / CS 3305"
     },
     {
@@ -621,6 +642,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2020-2021",
+      "grade_source_id": "historical.grades.2020-2021",
       "locator": "Major / CS 3503"
     },
     {
@@ -640,6 +662,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2020-2021",
+      "grade_source_id": "historical.grades.2020-2021",
       "locator": "Major / CS 3502"
     },
     {
@@ -659,6 +682,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2020-2021",
+      "grade_source_id": "historical.grades.2020-2021",
       "locator": "Major / SWE 3313"
     },
     {
@@ -678,6 +702,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2020-2021",
+      "grade_source_id": "historical.grades.2020-2021",
       "locator": "Major / CS 3410"
     },
     {
@@ -697,6 +722,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2020-2021",
+      "grade_source_id": "historical.grades.2020-2021",
       "locator": "Major / CS 4306"
     },
     {
@@ -716,6 +742,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2020-2021",
+      "grade_source_id": "historical.grades.2020-2021",
       "locator": "Major / CS 3622"
     },
     {
@@ -735,6 +762,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2020-2021",
+      "grade_source_id": "historical.grades.2020-2021",
       "locator": "Major / CS 4504"
     },
     {
@@ -754,6 +782,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2020-2021",
+      "grade_source_id": "historical.grades.2020-2021",
       "locator": "Major / CS 4308"
     },
     {
@@ -773,6 +802,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2020-2021",
+      "grade_source_id": "historical.grades.2020-2021",
       "locator": "Major / CSE 3801"
     },
     {
@@ -792,6 +822,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2020-2021",
+      "grade_source_id": "historical.grades.2020-2021",
       "locator": "Major / CS 4850"
     },
     {
@@ -811,6 +842,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2020-2021",
+      "grade_source_id": "historical.grades.2020-2021",
       "locator": "Major / MATH 2332"
     },
     {
@@ -830,6 +862,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2020-2021",
+      "grade_source_id": "historical.grades.2020-2021",
       "locator": "Major / MATH 3260"
     },
     {
@@ -849,6 +882,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2020-2021",
+      "grade_source_id": "historical.grades.2020-2021",
       "locator": "Major / carryover"
     },
     {
@@ -875,6 +909,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2020-2021",
+      "grade_source_id": "historical.grades.2020-2021",
       "locator": "Major / carryover"
     },
     {
@@ -892,6 +927,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2020-2021",
+      "grade_source_id": "historical.passing.2020-2021",
       "locator": "Free electives"
     }
   ],
@@ -918,6 +954,7 @@
         "count": null,
         "topic_for": [],
         "source_id": "degree.2020-2021",
+        "grade_source_id": "historical.grades.2020-2021",
         "locator": "Major electives"
       }
     ],
@@ -939,6 +976,7 @@
         "count": null,
         "topic_for": [],
         "source_id": "degree.2020-2021",
+        "grade_source_id": "historical.grades.2020-2021",
         "locator": "Electives / CS 3642"
       },
       {
@@ -958,6 +996,7 @@
         "count": null,
         "topic_for": [],
         "source_id": "degree.2020-2021",
+        "grade_source_id": "historical.grades.2020-2021",
         "locator": "Electives / CS 4267"
       },
       {
@@ -977,6 +1016,7 @@
         "count": null,
         "topic_for": [],
         "source_id": "degree.2020-2021",
+        "grade_source_id": "historical.grades.2020-2021",
         "locator": "Electives / CS 4732"
       },
       {
@@ -996,6 +1036,7 @@
         "count": null,
         "topic_for": [],
         "source_id": "degree.2020-2021",
+        "grade_source_id": "historical.grades.2020-2021",
         "locator": "Electives / CS 4742"
       },
       {
@@ -1021,6 +1062,7 @@
           "CSE 4983"
         ],
         "source_id": "degree.2020-2021",
+        "grade_source_id": "historical.grades.2020-2021",
         "locator": "ai / elective courses"
       }
     ],
@@ -1042,6 +1084,7 @@
         "count": null,
         "topic_for": [],
         "source_id": "degree.2020-2021",
+        "grade_source_id": "historical.grades.2020-2021",
         "locator": "Electives / CS 4265"
       },
       {
@@ -1061,6 +1104,7 @@
         "count": null,
         "topic_for": [],
         "source_id": "degree.2020-2021",
+        "grade_source_id": "historical.grades.2020-2021",
         "locator": "Electives / CS 4412"
       },
       {
@@ -1080,6 +1124,7 @@
         "count": null,
         "topic_for": [],
         "source_id": "degree.2020-2021",
+        "grade_source_id": "historical.grades.2020-2021",
         "locator": "Electives / CS 4422"
       },
       {
@@ -1099,6 +1144,7 @@
         "count": null,
         "topic_for": [],
         "source_id": "degree.2020-2021",
+        "grade_source_id": "historical.grades.2020-2021",
         "locator": "Electives / CS 4522"
       },
       {
@@ -1125,6 +1171,7 @@
           "CSE 4983"
         ],
         "source_id": "degree.2020-2021",
+        "grade_source_id": "historical.grades.2020-2021",
         "locator": "data / elective courses"
       }
     ],
@@ -1146,6 +1193,7 @@
         "count": null,
         "topic_for": [],
         "source_id": "degree.2020-2021",
+        "grade_source_id": "historical.grades.2020-2021",
         "locator": "Electives / CS 3626"
       },
       {
@@ -1165,6 +1213,7 @@
         "count": null,
         "topic_for": [],
         "source_id": "degree.2020-2021",
+        "grade_source_id": "historical.grades.2020-2021",
         "locator": "Electives / CS 4612"
       },
       {
@@ -1184,6 +1233,7 @@
         "count": null,
         "topic_for": [],
         "source_id": "degree.2020-2021",
+        "grade_source_id": "historical.grades.2020-2021",
         "locator": "Electives / CS 4622"
       },
       {
@@ -1203,6 +1253,7 @@
         "count": null,
         "topic_for": [],
         "source_id": "degree.2020-2021",
+        "grade_source_id": "historical.grades.2020-2021",
         "locator": "Electives / CS 4626"
       },
       {
@@ -1232,6 +1283,7 @@
           "CSE 4983"
         ],
         "source_id": "degree.2020-2021",
+        "grade_source_id": "historical.grades.2020-2021",
         "locator": "cyber / elective courses"
       }
     ]
@@ -2330,7 +2382,7 @@
   "sources": [
     {
       "source_id": "degree.2020-2021",
-      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2020-2021-undergrad-catalog.pdf",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2020-2021-undergrad-catalog.pdf#page=251",
       "edition": "2020-2021",
       "locator": "Computer Science B.S. / program requirements through program total / PDF pp. 251–256",
       "retrieved_at": "2026-12-17T22:30:27.788092+00:00",
@@ -2343,7 +2395,7 @@
     },
     {
       "source_id": "core.2020-2021",
-      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2020-2021-undergrad-catalog.pdf",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2020-2021-undergrad-catalog.pdf#page=128",
       "edition": "2020-2021",
       "locator": "General education / Areas A–E / PDF pp. 128–132",
       "retrieved_at": "2026-12-17T22:30:27.788092+00:00",
@@ -2369,7 +2421,7 @@
     },
     {
       "source_id": "historical.grades.2020-2021",
-      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2020-2021-undergrad-catalog.pdf",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2020-2021-undergrad-catalog.pdf#page=71",
       "edition": "2020-2021",
       "locator": "Graduation requirements / PDF p. 71",
       "retrieved_at": "2026-12-17T22:30:27.788092+00:00",
@@ -2382,7 +2434,7 @@
     },
     {
       "source_id": "historical.passing.2020-2021",
-      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2020-2021-undergrad-catalog.pdf",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2020-2021-undergrad-catalog.pdf#page=59",
       "edition": "2020-2021",
       "locator": "Grading scale / PDF p. 59",
       "retrieved_at": "2026-12-17T22:30:27.788092+00:00",

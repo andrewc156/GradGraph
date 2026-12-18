@@ -501,6 +501,19 @@
       "review_state": "checked",
       "format": "rendered text",
       "finding": "KSU discontinued the wellness and first-year requirements retroactively. These courses may count as free electives within the program limit."
+    },
+    {
+      "source_id": "historical.passing.2016-2017",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=29&navoid=2335",
+      "edition": "2016-2017",
+      "locator": "Grading System / Final Grades",
+      "retrieved_at": "2026-12-18T02:24:49.250505+00:00",
+      "content_hash": "466985b1b14099edd0dc72b1dbdecbd0829010910b5af617f2b02d4389f137dc",
+      "effective_from": "Fall 2016",
+      "effective_until": "Summer 2017",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "D is a passing grade. The composition, field and major minimums are checked separately."
     }
   ],
   "notes": [

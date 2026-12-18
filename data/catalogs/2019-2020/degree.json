@@ -1,5 +1,5 @@
 {
-  "version": "f98174d903846ba2",
+  "version": "315f17208b0774a2",
   "year": "2019-2020",
   "program": "Computer Science, B.S.",
   "institution": "Kennesaw State University",
@@ -23,6 +23,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2019-2020",
+      "grade_source_id": "historical.passing.2019-2020",
       "locator": "Area A2 / Mathematics and quantitative skills"
     },
     {
@@ -42,6 +43,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2019-2020",
+      "grade_source_id": "historical.passing.2019-2020",
       "locator": "Area B1 / Institutional option"
     },
     {
@@ -82,6 +84,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2019-2020",
+      "grade_source_id": "historical.passing.2019-2020",
       "locator": "Area B2 / Institutional option"
     },
     {
@@ -110,6 +113,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2019-2020",
+      "grade_source_id": "historical.passing.2019-2020",
       "locator": "Area C1 / Humanities"
     },
     {
@@ -132,6 +136,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2019-2020",
+      "grade_source_id": "historical.passing.2019-2020",
       "locator": "Area C2 / Fine arts"
     },
     {
@@ -151,6 +156,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2019-2020",
+      "grade_source_id": "historical.passing.2019-2020",
       "locator": "Area D1 / Applied mathematics"
     },
     {
@@ -170,6 +176,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2019-2020",
+      "grade_source_id": "historical.passing.2019-2020",
       "locator": "Area E1 / American government"
     },
     {
@@ -190,6 +197,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2019-2020",
+      "grade_source_id": "historical.passing.2019-2020",
       "locator": "Area E2 / U.S. history"
     },
     {
@@ -211,6 +219,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2019-2020",
+      "grade_source_id": "historical.passing.2019-2020",
       "locator": "Area E3 / World history"
     },
     {
@@ -236,6 +245,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2019-2020",
+      "grade_source_id": "historical.passing.2019-2020",
       "locator": "Area E4 / Social sciences"
     },
     {
@@ -255,6 +265,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2019-2020",
+      "grade_source_id": "historical.grades.2019-2020",
       "locator": "Area A1 / Composition I"
     },
     {
@@ -274,6 +285,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2019-2020",
+      "grade_source_id": "historical.grades.2019-2020",
       "locator": "Area A1 / Composition II"
     },
     {
@@ -310,6 +322,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2019-2020",
+      "grade_source_id": "historical.passing.2019-2020",
       "locator": "Area D2"
     },
     {
@@ -329,6 +342,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2019-2020",
+      "grade_source_id": "historical.grades.2019-2020",
       "locator": "Field / CSE 1321"
     },
     {
@@ -348,6 +362,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2019-2020",
+      "grade_source_id": "historical.grades.2019-2020",
       "locator": "Field / CSE 1321L"
     },
     {
@@ -367,6 +382,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2019-2020",
+      "grade_source_id": "degree.2019-2020",
       "locator": "Field / CSE 1322"
     },
     {
@@ -386,6 +402,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2019-2020",
+      "grade_source_id": "degree.2019-2020",
       "locator": "Field / CSE 1322L"
     },
     {
@@ -405,6 +422,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2019-2020",
+      "grade_source_id": "historical.grades.2019-2020",
       "locator": "Field / MATH 2202"
     },
     {
@@ -424,6 +442,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2019-2020",
+      "grade_source_id": "historical.grades.2019-2020",
       "locator": "Major / CS 3305"
     },
     {
@@ -443,6 +462,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2019-2020",
+      "grade_source_id": "historical.grades.2019-2020",
       "locator": "Major / CS 3305L"
     },
     {
@@ -462,6 +482,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2019-2020",
+      "grade_source_id": "historical.grades.2019-2020",
       "locator": "Major / CS 3503"
     },
     {
@@ -481,6 +502,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2019-2020",
+      "grade_source_id": "historical.grades.2019-2020",
       "locator": "Major / CS 3503L"
     },
     {
@@ -500,6 +522,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2019-2020",
+      "grade_source_id": "historical.grades.2019-2020",
       "locator": "Major / CS 3502"
     },
     {
@@ -519,6 +542,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2019-2020",
+      "grade_source_id": "historical.grades.2019-2020",
       "locator": "Major / SWE 3313"
     },
     {
@@ -538,6 +562,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2019-2020",
+      "grade_source_id": "historical.grades.2019-2020",
       "locator": "Major / CS 3410"
     },
     {
@@ -557,6 +582,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2019-2020",
+      "grade_source_id": "historical.grades.2019-2020",
       "locator": "Major / CS 4306"
     },
     {
@@ -576,6 +602,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2019-2020",
+      "grade_source_id": "historical.grades.2019-2020",
       "locator": "Major / CS 4308"
     },
     {
@@ -595,6 +622,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2019-2020",
+      "grade_source_id": "historical.grades.2019-2020",
       "locator": "Major / CSE 3801"
     },
     {
@@ -614,6 +642,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2019-2020",
+      "grade_source_id": "historical.grades.2019-2020",
       "locator": "Major / CS 4850"
     },
     {
@@ -633,6 +662,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2019-2020",
+      "grade_source_id": "historical.grades.2019-2020",
       "locator": "Additional / TCOM 2010"
     },
     {
@@ -652,6 +682,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2019-2020",
+      "grade_source_id": "historical.grades.2019-2020",
       "locator": "Additional / MATH 2345"
     },
     {
@@ -671,6 +702,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2019-2020",
+      "grade_source_id": "historical.grades.2019-2020",
       "locator": "Additional / MATH 3332"
     },
     {
@@ -691,6 +723,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2019-2020",
+      "grade_source_id": "historical.grades.2019-2020",
       "locator": "Major course choice"
     },
     {
@@ -712,6 +745,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2019-2020",
+      "grade_source_id": "historical.grades.2019-2020",
       "locator": "Upper-division mathematics"
     },
     {
@@ -762,6 +796,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2019-2020",
+      "grade_source_id": "historical.grades.2019-2020",
       "locator": "Area F / Science elective"
     },
     {
@@ -781,6 +816,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2019-2020",
+      "grade_source_id": "historical.grades.2019-2020",
       "locator": "Field / carryover"
     },
     {
@@ -802,6 +838,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2019-2020",
+      "grade_source_id": "historical.grades.2019-2020",
       "locator": "Field / carryover"
     },
     {
@@ -819,6 +856,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2019-2020",
+      "grade_source_id": "historical.passing.2019-2020",
       "locator": "Free electives"
     }
   ],
@@ -866,6 +904,7 @@
         "count": 4,
         "topic_for": [],
         "source_id": "degree.2019-2020",
+        "grade_source_id": "historical.grades.2019-2020",
         "locator": "Major electives"
       }
     ]
@@ -1959,7 +1998,7 @@
   "sources": [
     {
       "source_id": "degree.2019-2020",
-      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2019-2020-undergrad-catalog.pdf",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2019-2020-undergrad-catalog.pdf#page=247",
       "edition": "2019-2020",
       "locator": "Computer Science B.S. / program requirements through program total / PDF pp. 247–250",
       "retrieved_at": "2026-12-17T22:30:29.795195+00:00",
@@ -1972,7 +2011,7 @@
     },
     {
       "source_id": "core.2019-2020",
-      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2019-2020-undergrad-catalog.pdf",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2019-2020-undergrad-catalog.pdf#page=149",
       "edition": "2019-2020",
       "locator": "General education / Areas A–E / PDF pp. 149–153",
       "retrieved_at": "2026-12-17T22:30:29.795195+00:00",
@@ -1998,7 +2037,7 @@
     },
     {
       "source_id": "historical.grades.2019-2020",
-      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2019-2020-undergrad-catalog.pdf",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2019-2020-undergrad-catalog.pdf#page=84",
       "edition": "2019-2020",
       "locator": "Graduation requirements / PDF p. 84",
       "retrieved_at": "2026-12-17T22:30:29.795195+00:00",
@@ -2011,7 +2050,7 @@
     },
     {
       "source_id": "historical.passing.2019-2020",
-      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2019-2020-undergrad-catalog.pdf",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2019-2020-undergrad-catalog.pdf#page=70",
       "edition": "2019-2020",
       "locator": "Grading scale / PDF p. 70",
       "retrieved_at": "2026-12-17T22:30:29.795195+00:00",

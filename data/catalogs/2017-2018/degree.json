@@ -1,5 +1,5 @@
 {
-  "version": "c724b48274731de7",
+  "version": "017c7d475f451ee4",
   "year": "2017-2018",
   "program": "Computer Science, B.S.",
   "institution": "Kennesaw State University",
@@ -27,6 +27,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2017-2018",
+      "grade_source_id": "historical.passing.2017-2018",
       "locator": "Area A2 / Mathematics and quantitative skills"
     },
     {
@@ -46,6 +47,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2017-2018",
+      "grade_source_id": "historical.passing.2017-2018",
       "locator": "Area B1 / Institutional option"
     },
     {
@@ -86,6 +88,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2017-2018",
+      "grade_source_id": "historical.passing.2017-2018",
       "locator": "Area B2 / Institutional option"
     },
     {
@@ -114,6 +117,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2017-2018",
+      "grade_source_id": "historical.passing.2017-2018",
       "locator": "Area C1 / Humanities"
     },
     {
@@ -136,6 +140,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2017-2018",
+      "grade_source_id": "historical.passing.2017-2018",
       "locator": "Area C2 / Fine arts"
     },
     {
@@ -156,6 +161,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2017-2018",
+      "grade_source_id": "historical.passing.2017-2018",
       "locator": "Area D1 / Applied mathematics"
     },
     {
@@ -175,6 +181,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2017-2018",
+      "grade_source_id": "historical.passing.2017-2018",
       "locator": "Area E1 / American government"
     },
     {
@@ -195,6 +202,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2017-2018",
+      "grade_source_id": "historical.passing.2017-2018",
       "locator": "Area E2 / U.S. history"
     },
     {
@@ -216,6 +224,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2017-2018",
+      "grade_source_id": "historical.passing.2017-2018",
       "locator": "Area E3 / World history"
     },
     {
@@ -241,6 +250,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2017-2018",
+      "grade_source_id": "historical.passing.2017-2018",
       "locator": "Area E4 / Social sciences"
     },
     {
@@ -260,6 +270,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2017-2018",
+      "grade_source_id": "historical.grades.2017-2018",
       "locator": "Area A1 / Composition I"
     },
     {
@@ -279,6 +290,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2017-2018",
+      "grade_source_id": "historical.grades.2017-2018",
       "locator": "Area A1 / Composition II"
     },
     {
@@ -321,6 +333,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "core.2017-2018",
+      "grade_source_id": "historical.passing.2017-2018",
       "locator": "Area D2"
     },
     {
@@ -340,6 +353,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2017-2018",
+      "grade_source_id": "historical.grades.2017-2018",
       "locator": "Field / CS 1301"
     },
     {
@@ -359,6 +373,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2017-2018",
+      "grade_source_id": "historical.grades.2017-2018",
       "locator": "Field / CS 1302"
     },
     {
@@ -378,6 +393,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2017-2018",
+      "grade_source_id": "historical.grades.2017-2018",
       "locator": "Field / MATH 2202"
     },
     {
@@ -397,6 +413,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2017-2018",
+      "grade_source_id": "historical.grades.2017-2018",
       "locator": "Major / CS 3304"
     },
     {
@@ -416,6 +433,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2017-2018",
+      "grade_source_id": "historical.grades.2017-2018",
       "locator": "Major / CS 3501"
     },
     {
@@ -435,6 +453,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2017-2018",
+      "grade_source_id": "historical.grades.2017-2018",
       "locator": "Major / CS 3502"
     },
     {
@@ -454,6 +473,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2017-2018",
+      "grade_source_id": "historical.grades.2017-2018",
       "locator": "Major / CS 4305"
     },
     {
@@ -473,6 +493,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2017-2018",
+      "grade_source_id": "historical.grades.2017-2018",
       "locator": "Major / CS 3410"
     },
     {
@@ -492,6 +513,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2017-2018",
+      "grade_source_id": "historical.grades.2017-2018",
       "locator": "Major / CS 4306"
     },
     {
@@ -511,6 +533,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2017-2018",
+      "grade_source_id": "historical.grades.2017-2018",
       "locator": "Major / CS 4308"
     },
     {
@@ -530,6 +553,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2017-2018",
+      "grade_source_id": "historical.grades.2017-2018",
       "locator": "Major / CSE 3801"
     },
     {
@@ -549,6 +573,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2017-2018",
+      "grade_source_id": "historical.grades.2017-2018",
       "locator": "Major / CS 4850"
     },
     {
@@ -568,6 +593,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2017-2018",
+      "grade_source_id": "historical.grades.2017-2018",
       "locator": "Additional / TCOM 2010"
     },
     {
@@ -587,6 +613,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2017-2018",
+      "grade_source_id": "historical.grades.2017-2018",
       "locator": "Additional / MATH 2345"
     },
     {
@@ -606,6 +633,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2017-2018",
+      "grade_source_id": "historical.grades.2017-2018",
       "locator": "Additional / MATH 3332"
     },
     {
@@ -626,6 +654,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2017-2018",
+      "grade_source_id": "historical.grades.2017-2018",
       "locator": "Major course choice"
     },
     {
@@ -647,6 +676,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2017-2018",
+      "grade_source_id": "historical.grades.2017-2018",
       "locator": "Upper-division mathematics"
     },
     {
@@ -697,6 +727,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2017-2018",
+      "grade_source_id": "historical.grades.2017-2018",
       "locator": "Area F / Science elective"
     },
     {
@@ -717,6 +748,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2017-2018",
+      "grade_source_id": "historical.grades.2017-2018",
       "locator": "Field / carryover"
     },
     {
@@ -739,6 +771,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2017-2018",
+      "grade_source_id": "historical.grades.2017-2018",
       "locator": "Field / carryover"
     },
     {
@@ -756,6 +789,7 @@
       "count": null,
       "topic_for": [],
       "source_id": "degree.2017-2018",
+      "grade_source_id": "historical.passing.2017-2018",
       "locator": "Free electives"
     }
   ],
@@ -798,6 +832,7 @@
         "count": 4,
         "topic_for": [],
         "source_id": "degree.2017-2018",
+        "grade_source_id": "historical.grades.2017-2018",
         "locator": "Major electives"
       }
     ]
@@ -1855,7 +1890,7 @@
   "sources": [
     {
       "source_id": "degree.2017-2018",
-      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf#page=158",
       "edition": "2017-2018",
       "locator": "Computer Science B.S. / program requirements through program total / PDF pp. 158–159",
       "retrieved_at": "2026-12-17T22:30:33.981461+00:00",
@@ -1868,7 +1903,7 @@
     },
     {
       "source_id": "core.2017-2018",
-      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf#page=93",
       "edition": "2017-2018",
       "locator": "General education / Areas A–E / PDF pp. 93–96",
       "retrieved_at": "2026-12-17T22:30:33.981461+00:00",
@@ -1894,7 +1929,7 @@
     },
     {
       "source_id": "historical.grades.2017-2018",
-      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf#page=51",
       "edition": "2017-2018",
       "locator": "Graduation requirements / PDF p. 51",
       "retrieved_at": "2026-12-17T22:30:33.981461+00:00",
@@ -1907,7 +1942,7 @@
     },
     {
       "source_id": "historical.entry.2017-2018",
-      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf#page=97",
       "edition": "2017-2018",
       "locator": "University-Wide Degree Requirements / PDF p. 97",
       "retrieved_at": "2026-12-17T22:30:33.981461+00:00",
@@ -1933,7 +1968,7 @@
     },
     {
       "source_id": "historical.total.2017-2018",
-      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf#page=51",
       "edition": "2017-2018",
       "locator": "Graduation Requirements / Degree Program Hours / PDF p. 51",
       "retrieved_at": "2026-12-17T22:30:33.981461+00:00",
@@ -1946,7 +1981,7 @@
     },
     {
       "source_id": "historical.passing.2017-2018",
-      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf",
+      "url": "https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf#page=43",
       "edition": "2017-2018",
       "locator": "Grading scale / PDF p. 43",
       "retrieved_at": "2026-12-17T22:30:33.981461+00:00",

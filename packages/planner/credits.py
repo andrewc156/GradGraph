@@ -162,6 +162,7 @@ def requirements(request: AuditRequest, edition: Edition) -> list[Rule]:
             operator="credits_from",
             grade="D",
             source_id=rule.source_id,
+            grade_source_id=next(r.grade_source_id for r in rules if r.id == "free"),
             locator="Program total / 120 hours",
         )
         for rule in rules

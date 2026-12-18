@@ -49,6 +49,7 @@ export function Requirement({
 }) {
   const rule = item.rule;
   const source = sources.find((s) => s.source_id === rule.source_id);
+  const gradeSource = sources.find((s) => s.source_id === rule.grade_source_id);
   const bundles = rule.bundles ?? [];
   const choices = rule.courses ?? [];
   return (
@@ -63,6 +64,13 @@ export function Requirement({
       <div className="trace">
         <p>
           Minimum grade {rule.grade}.{" "}
+          {gradeSource ? (
+            <a href={gradeSource.url} target="_blank" rel="noreferrer">
+              {gradeSource.edition} grade rule <ExternalLink size={14} />
+            </a>
+          ) : (
+            "Confirm this threshold with KSU."
+          )}{" "}
           {rule.count && "Choose " + rule.count + " courses."}{" "}
           {rule.min_cs > 0 &&
             "At least " +
