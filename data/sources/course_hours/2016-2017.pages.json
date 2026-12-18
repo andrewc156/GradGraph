@@ -90,7 +90,29 @@
       "business_only": false,
       "non_stem": false,
       "repeat_condition": null
+    },
+    "STS 4400": {
+      "title": "Topical Studies in Science and Technology",
+      "hours": [
+        3
+      ],
+      "source": {
+        "source_id": "course.STS4400.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=50641",
+        "edition": "2016-2017",
+        "locator": "STS 4400 / course description",
+        "retrieved_at": "2026-12-18T11:15:10.775963+00:00",
+        "content_hash": "993141e465ad3fa07eb15dba5a1155abf1d8e4ed1e753986f8e589911a76b7ca",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": false,
+      "non_stem": false,
+      "repeat_condition": null
     }
   },
-  "digest": "a85663c0275766105dac6bddd3175893b736fde95d55ab5ec4f6af4d57376211"
+  "digest": "569a800db9b9d31efcb62e55a396dac147f11be8ebebe182480892bd55de55c1"
 }

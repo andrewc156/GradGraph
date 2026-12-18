@@ -1,6 +1,261 @@
 {
   "edition": "2016-2017",
   "entries": {
+    "AADS 1102": {
+      "source_id": "owl.201608.AADS1102.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201608&crse_numb_in=1102&subj_code_in=AADS",
+      "edition": "2016-2017",
+      "locator": "Owl Express · AADS 1102 · Fall 2016 credit hours",
+      "retrieved_at": "2026-12-18T11:17:12.470809+00:00",
+      "content_hash": "a19cfc381e55b972678e2da04681fe5bf97fbe52542a737b5d846ddeb4b15edf",
+      "effective_from": "Fall 2016",
+      "effective_until": "Fall 2016",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Issues in African Diaspora Stu",
+      "hours": [
+        3
+      ]
+    },
+    "AMST 1102": {
+      "source_id": "owl.201608.AMST1102.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201608&crse_numb_in=1102&subj_code_in=AMST",
+      "edition": "2016-2017",
+      "locator": "Owl Express · AMST 1102 · Fall 2016 credit hours",
+      "retrieved_at": "2026-12-18T11:17:35.594654+00:00",
+      "content_hash": "f85d13ce3567d8c60c30124c27824793292a1d7f10e73e0b156292bb48a864b3",
+      "effective_from": "Fall 2016",
+      "effective_until": "Fall 2016",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "American Identities",
+      "hours": [
+        3
+      ]
+    },
+    "ANTH 1102": {
+      "source_id": "owl.201608.ANTH1102.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201608&crse_numb_in=1102&subj_code_in=ANTH",
+      "edition": "2016-2017",
+      "locator": "Owl Express · ANTH 1102 · Fall 2016 credit hours",
+      "retrieved_at": "2026-12-18T11:17:58.732635+00:00",
+      "content_hash": "dc7e52c3f98699e594f0fb5d3097ceb8fb16bcc0045a809acaf9366052302f5c",
+      "effective_from": "Fall 2016",
+      "effective_until": "Fall 2016",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Introduction to Anthropology",
+      "hours": [
+        3
+      ]
+    },
+    "ART 1107": {
+      "source_id": "owl.201608.ART1107.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201608&crse_numb_in=1107&subj_code_in=ART",
+      "edition": "2016-2017",
+      "locator": "Owl Express · ART 1107 · Fall 2016 credit hours",
+      "retrieved_at": "2026-12-18T11:18:21.838914+00:00",
+      "content_hash": "1dbc34fe04ff35372d6b2f18155f317ecba15b8d406f64af88e8d7254cd243f3",
+      "effective_from": "Fall 2016",
+      "effective_until": "Fall 2016",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Art in Society",
+      "hours": [
+        3
+      ]
+    },
+    "ASIA 1102": {
+      "source_id": "owl.201608.ASIA1102.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201608&crse_numb_in=1102&subj_code_in=ASIA",
+      "edition": "2016-2017",
+      "locator": "Owl Express · ASIA 1102 · Fall 2016 credit hours",
+      "retrieved_at": "2026-12-18T11:18:45.008863+00:00",
+      "content_hash": "23bb592756731d9f01c13b9e645c5ef92a1631cc928313ba9ad968d8ff6c2802",
+      "effective_from": "Fall 2016",
+      "effective_until": "Fall 2016",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Intro to Asian Cultures",
+      "hours": [
+        3
+      ]
+    },
+    "BIOL 1107": {
+      "source_id": "owl.201608.BIOL1107.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201608&crse_numb_in=1107&subj_code_in=BIOL",
+      "edition": "2016-2017",
+      "locator": "Owl Express · BIOL 1107 · Fall 2016 credit hours",
+      "retrieved_at": "2026-12-18T11:19:08.147928+00:00",
+      "content_hash": "5b0842ccdd67d3f38a064bd6facdaef30a52d3364cd35dca8c997462baa067f0",
+      "effective_from": "Fall 2016",
+      "effective_until": "Fall 2016",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Biological Principles I",
+      "hours": [
+        3
+      ]
+    },
+    "BIOL 1107L": {
+      "source_id": "owl.201608.BIOL1107L.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201608&crse_numb_in=1107L&subj_code_in=BIOL",
+      "edition": "2016-2017",
+      "locator": "Owl Express · BIOL 1107L · Fall 2016 credit hours",
+      "retrieved_at": "2026-12-18T11:19:31.247549+00:00",
+      "content_hash": "d263e5d50f302516022d9b8c1082e439e432eec5d0c0224605c43cfcdf797daa",
+      "effective_from": "Fall 2016",
+      "effective_until": "Fall 2016",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Biological Principles I Lab",
+      "hours": [
+        1
+      ]
+    },
+    "BIOL 1108": {
+      "source_id": "owl.201608.BIOL1108.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201608&crse_numb_in=1108&subj_code_in=BIOL",
+      "edition": "2016-2017",
+      "locator": "Owl Express · BIOL 1108 · Fall 2016 credit hours",
+      "retrieved_at": "2026-12-18T11:19:54.378369+00:00",
+      "content_hash": "9f8517eb325fbf15ab6c7faec792ea98f1e161eee65dbb9344756bd934ca3e94",
+      "effective_from": "Fall 2016",
+      "effective_until": "Fall 2016",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Biological Principles II",
+      "hours": [
+        3
+      ]
+    },
+    "BIOL 1108L": {
+      "source_id": "owl.201608.BIOL1108L.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201608&crse_numb_in=1108L&subj_code_in=BIOL",
+      "edition": "2016-2017",
+      "locator": "Owl Express · BIOL 1108L · Fall 2016 credit hours",
+      "retrieved_at": "2026-12-18T11:20:17.507009+00:00",
+      "content_hash": "96f5eb5ff35b8332410b8c3140b482ccd40f3913f9052bf978c476092097407d",
+      "effective_from": "Fall 2016",
+      "effective_until": "Fall 2016",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Biological Principles II Lab",
+      "hours": [
+        1
+      ]
+    },
+    "CGDD 4203": {
+      "source_id": "owl.201608.CGDD4203.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201608&crse_numb_in=4203&subj_code_in=CGDD",
+      "edition": "2016-2017",
+      "locator": "Owl Express · CGDD 4203 · Fall 2016 credit hours",
+      "retrieved_at": "2026-12-18T11:20:40.673533+00:00",
+      "content_hash": "646b1fc4476d896838f3fbd1667057704e81289db0fdf7258911de4c4ed54fd0",
+      "effective_from": "Fall 2016",
+      "effective_until": "Fall 2016",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Mobile & Casual Game Develop",
+      "hours": [
+        3
+      ]
+    },
+    "CHEM 1211": {
+      "source_id": "owl.201608.CHEM1211.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201608&crse_numb_in=1211&subj_code_in=CHEM",
+      "edition": "2016-2017",
+      "locator": "Owl Express · CHEM 1211 · Fall 2016 credit hours",
+      "retrieved_at": "2026-12-18T11:21:03.815210+00:00",
+      "content_hash": "e1980a7b397396c81b79655e15dc61ab7e6abf4f5b1bd13d9596dbf1a313f00b",
+      "effective_from": "Fall 2016",
+      "effective_until": "Fall 2016",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "General Chemistry I",
+      "hours": [
+        3
+      ]
+    },
+    "CHEM 1211L": {
+      "source_id": "owl.201608.CHEM1211L.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201608&crse_numb_in=1211L&subj_code_in=CHEM",
+      "edition": "2016-2017",
+      "locator": "Owl Express · CHEM 1211L · Fall 2016 credit hours",
+      "retrieved_at": "2026-12-18T11:21:27.019700+00:00",
+      "content_hash": "87479e80f2968052c05fd8d53dc7271f66f323dcf44544dbaa4c227979a6c30b",
+      "effective_from": "Fall 2016",
+      "effective_until": "Fall 2016",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "General Chemistry I Lab",
+      "hours": [
+        1
+      ]
+    },
+    "CHEM 1212": {
+      "source_id": "owl.201608.CHEM1212.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201608&crse_numb_in=1212&subj_code_in=CHEM",
+      "edition": "2016-2017",
+      "locator": "Owl Express · CHEM 1212 · Fall 2016 credit hours",
+      "retrieved_at": "2026-12-18T11:21:50.172861+00:00",
+      "content_hash": "fbd6b41501e90e7cbd625c38c5f09ca5a79b06d9693326b0ed82b8c7cbb86da2",
+      "effective_from": "Fall 2016",
+      "effective_until": "Fall 2016",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "General Chemistry II",
+      "hours": [
+        3
+      ]
+    },
+    "CHEM 1212L": {
+      "source_id": "owl.201608.CHEM1212L.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201608&crse_numb_in=1212L&subj_code_in=CHEM",
+      "edition": "2016-2017",
+      "locator": "Owl Express · CHEM 1212L · Fall 2016 credit hours",
+      "retrieved_at": "2026-12-18T11:22:13.278265+00:00",
+      "content_hash": "bf29277e089b836dc4d9b35ab47ed88408f608ac5a5c52e9ffc7382d5dd23b4f",
+      "effective_from": "Fall 2016",
+      "effective_until": "Fall 2016",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "General Chemistry II Lab",
+      "hours": [
+        1
+      ]
+    },
+    "CHNS 1002": {
+      "source_id": "owl.201608.CHNS1002.hours",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201608&crse_numb_in=1002&subj_code_in=CHNS",
+      "edition": "2016-2017",
+      "locator": "Owl Express · CHNS 1002 · Fall 2016 credit hours",
+      "retrieved_at": "2026-12-18T11:22:36.397551+00:00",
+      "content_hash": "3b947f7de659aa57a47f294bd23ff9a0220a5bf26834e3a153968caadaab312c",
+      "effective_from": "Fall 2016",
+      "effective_until": "Fall 2016",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "The semester and catalog credit options agree.",
+      "title": "Intr Chin Lang and Culture II",
+      "hours": [
+        3
+      ]
+    },
     "CS 1301": {
       "source_id": "owl.201608.CS1301.hours",
       "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=201608&crse_numb_in=1301&subj_code_in=CS",

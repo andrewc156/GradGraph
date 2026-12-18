@@ -213,9 +213,11 @@ def test_documented_topics_follow_the_term_even_for_a_different_degree(first):
 def test_open_hours_and_directed_study_come_from_individual_edition_pages(year):
     row = Attempt(id="arch", course="ARCH 1000", credits=2, term=f"Summer {year + 1}", grade="B")
     study = Attempt(id="it", course="IT 4400", credits=3, term=f"Spring {year + 1}", grade="B")
+    topical = Attempt(id="sts", course="STS 4400", credits=3, term=f"Spring {year + 1}", grade="B")
     assert not directed_study(row) and directed_study(study)
-    sources = [credit_citation(a, catalog(CURRENT)) for a in (row, study)]
-    assert [s.hours for s in sources] == [[2], [1, 2, 3]]
+    assert not directed_study(topical)
+    sources = [credit_citation(a, catalog(CURRENT)) for a in (row, study, topical)]
+    assert [s.hours for s in sources] == [[2], [1, 2, 3], [3]]
     assert all(s.edition == f"{year}-{year + 1}" for s in sources)
     assert all("preview_course_nopop.php" in s.url for s in sources)
     result = audit(AuditRequest(as_of="Fall 2026", attempts=[row, study]))

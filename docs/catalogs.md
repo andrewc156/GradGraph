@@ -53,15 +53,15 @@ Each linked record includes the original URLs, dates and SHA-256 hashes. The tab
 
 | Edition | Same hours | Different hours | No listing | Unchecked | Retrieved | Revision |
 |---|---:|---:|---:|---:|---|---|
-| [2016-2017](../data/sources/semester_credits/2016-2017.json) | 35 | 0 | 1 | 78 | 2026-12-18 | `b46d943b9ae4a772` |
+| [2016-2017](../data/sources/semester_credits/2016-2017.json) | 50 | 0 | 1 | 63 | 2026-12-18 | `975c80df47861e0f` |
 | [2017-2018](../data/sources/semester_credits/2017-2018.json) | 35 | 0 | 0 | 79 | 2026-12-18 | `f0c48a3d379fe993` |
 | [2018-2019](../data/sources/semester_credits/2018-2019.json) | 41 | 0 | 1 | 77 | 2026-12-18 | `06db53c3bdfd50d2` |
 | [2019-2020](../data/sources/semester_credits/2019-2020.json) | 42 | 0 | 0 | 76 | 2026-12-18 | `4b78bd1f2f7959e7` |
 | [2020-2021](../data/sources/semester_credits/2020-2021.json) | 47 | 0 | 0 | 72 | 2026-12-18 | `9f0330b73201156f` |
 | [2021-2022](../data/sources/semester_credits/2021-2022.json) | 47 | 0 | 0 | 65 | 2026-12-18 | `417c98ff14f03465` |
-| [2022-2023](../data/sources/semester_credits/2022-2023.json) | 28 | 0 | 0 | 84 | 2026-12-18 | `30c29dff12079ba5` |
-| [2023-2024](../data/sources/semester_credits/2023-2024.json) | 20 | 0 | 0 | 93 | 2026-12-18 | `d96c6bdadca503b0` |
-| [2024-2025](../data/sources/semester_credits/2024-2025.json) | 20 | 0 | 0 | 106 | 2026-12-18 | `4602d9dfe01d4c08` |
+| [2022-2023](../data/sources/semester_credits/2022-2023.json) | 47 | 0 | 0 | 65 | 2026-12-18 | `01ba2c6c02786768` |
+| [2023-2024](../data/sources/semester_credits/2023-2024.json) | 47 | 0 | 0 | 66 | 2026-12-18 | `a3eb5668c53ceb4f` |
+| [2024-2025](../data/sources/semester_credits/2024-2025.json) | 47 | 0 | 0 | 79 | 2026-12-18 | `f36335be44bf97aa` |
 | [2025-2026](../data/sources/semester_credits/2025-2026.json) | 47 | 0 | 0 | 97 | 2026-12-18 | `c374e6d49a71c91c` |
 | [2026-2027](../data/sources/semester_credits/2026-2027.json) | 57 | 0 | 0 | 101 | 2026-12-18 | `038eb54043791db2` |
 
@@ -182,7 +182,7 @@ Revision [3b99260e832eb142](../data/sources/editions/2016-2017.json). Options in
 
 Course descriptions checked for 114 of 114 named courses. [Dated entries and page numbers](../data/sources/editions/2016-2017.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
-The [additional course pages](../data/sources/course_hours/2016-2017.pages.json) cover 4 entries outside the degree lists. These include 1 directed studies, 0 BBA restrictions, 0 STEM exclusions, 0 zero-hour options and 1 conditional repeat rules. Confirm unlisted credit with KSU.
+The [additional course pages](../data/sources/course_hours/2016-2017.pages.json) cover 5 entries outside the degree lists. These include 1 directed studies, 0 BBA restrictions, 0 STEM exclusions, 0 zero-hour options and 1 conditional repeat rules. Confirm unlisted credit with KSU.
 
 - [Computer Science B.S. / program requirements through program total](https://catalog.kennesaw.edu/preview_program.php?catoid=29&poid=3354&returnto=2354) · 2026-12-17 · checked. The program lists CS 1301, 1302, 3304, 3501 and 4305. The revised curriculum sheet uses newer codes. Ask CCSE to document any substitution and its scope before applying it.
 - [General education / Areas A–E](https://catalog.kennesaw.edu/preview_program.php?catoid=29&poid=3434) · 2026-12-17 · checked. 42 applied core hours. Science and math choices are restricted by the program and science-major instructions.
@@ -372,7 +372,7 @@ Revision [4d8a30d07b049872](../data/sources/editions/2025-2026.json). Options in
 
 Course descriptions checked for 144 of 144 named courses. [Dated entries and page numbers](../data/sources/editions/2025-2026.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
-The [additional course pages](../data/sources/course_hours/2025-2026.pages.json) cover 5 entries outside the degree lists. These include 2 directed studies, 0 BBA restrictions, 0 STEM exclusions, 0 zero-hour options and 1 conditional repeat rules. Confirm unlisted credit with KSU.
+The [additional course pages](../data/sources/course_hours/2025-2026.pages.json) cover 6 entries outside the degree lists. These include 2 directed studies, 0 BBA restrictions, 0 STEM exclusions, 0 zero-hour options and 1 conditional repeat rules. Confirm unlisted credit with KSU.
 
 - [Computer Science, B.S. / Admission, progression and program course requirements](https://catalog.kennesaw.edu/preview_program.php?catoid=79&poid=10777&returnto=8280) · 2026-12-17 · checked. The published field and progression rules require B grades in both programming lectures and labs. Confirm any documented exception with advising.
 - [General Education Core IMPACTS / I, M, P, A, C, T and S](https://catalog.kennesaw.edu/content.php?catoid=79&navoid=8105) · 2026-12-17 · checked. 42 hours across seven areas. A course can apply only once.
