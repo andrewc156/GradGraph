@@ -9,10 +9,10 @@ from itertools import accumulate
 from pathlib import Path
 from subprocess import SubprocessError, run
 from unicodedata import normalize
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import urlsplit
 
 from packages.planner.catalog import EDITIONS, YEARS, Source
-from scripts.catalogs import SOURCES, CourseDirectory, CourseEntry, Facts
+from scripts.catalogs import SOURCES, CourseDirectory, CourseEntry, Facts, course_id
 from scripts.import_catalog import TIMESTAMP, check_institution, check_publication
 
 # Match full course entries, not references inside prerequisite or degree lists.
@@ -71,17 +71,9 @@ def evidence(path: Path, raw: bytes, year: str, code: str | None) -> Source:
         raise ValueError(f"Digest mismatch for {path.name}")
     url = meta["url"]
     parts = urlsplit(url)
-    query = parse_qs(parts.query)
     index = EDITIONS[year]
     if code:
-        if not (
-            parts.netloc == "catalog.kennesaw.edu"
-            and parts.path == "/preview_course.php"
-            and query.get("catoid") == [str(index["catoid"])]
-            and len(query.get("coid", [])) == 1
-            and query["coid"][0].isdecimal()
-        ):
-            raise ValueError(f"Wrong course URL or catalog for {code}")
+        course_id(url, year, code)
     elif index["pdf_fallback"]:
         if url != index["pdf_fallback"]["url"].partition("#")[0]:
             raise ValueError("Unexpected archive PDF")

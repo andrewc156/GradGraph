@@ -4,6 +4,7 @@ import argparse
 import json
 from itertools import combinations
 from typing import Literal
+from urllib.parse import parse_qs, urlsplit
 
 from pydantic import Field
 
@@ -143,6 +144,25 @@ def science_options(f: Facts) -> list[list[str]]:
     return options
 
 
+def course_id(url: str, year: str, code: str) -> int:
+    """Read the Acalog course identity for either public course display."""
+    parts = urlsplit(url)
+    query = parse_qs(parts.query, keep_blank_values=True)
+    value = query.get("coid", [])
+    if not (
+        parts.scheme == "https"
+        and parts.netloc == "catalog.kennesaw.edu"
+        and parts.path in {"/preview_course.php", "/preview_course_nopop.php"}
+        and query.get("catoid") == [str(EDITIONS[year]["catoid"])]
+        and len(value) == 1
+        and value[0].isascii()
+        and value[0].isdecimal()
+        and int(value[0]) > 0
+    ):
+        raise ValueError(f"Wrong course URL or catalog for {code}")
+    return int(value[0])
+
+
 def reviewed_courses(f: Facts) -> dict[str, Course]:
     directory = f.course_details
     entries = directory.entries if directory else {}
@@ -156,7 +176,18 @@ def reviewed_courses(f: Facts) -> dict[str, Course]:
                 or source.review_state != "checked"
             ):
                 raise ValueError("Course evidence must be reviewed for the same edition")
+            if source.format == "PDF" and not any(
+                ref.source_id in {f"degree.{f.year}", f"archive.{f.year}"}
+                and ref.edition == f.year
+                and ref.format == "PDF"
+                and ref.review_state == "checked"
+                and ref.url.partition("#")[0] == source.url
+                and ref.content_hash == source.content_hash
+                for ref in f.sources
+            ):
+                raise ValueError("Match the course directory PDF to a reviewed degree or archive")
     courses = {}
+    linked = set()
     for code, listed in f.titles.items():
         credits = f.credit_overrides.get(code, 3)
         variable = f.variable_credits.get(code, [])
@@ -168,7 +199,16 @@ def reviewed_courses(f: Facts) -> dict[str, Course]:
             source = directory.sources.get(entry.source_id)
             if not source or (source.format == "PDF") != (entry.page is not None):
                 raise ValueError(f"Missing source or PDF page for {code}")
-            link = source.located(f"{code} / PDF p. {entry.page}").url if entry.page else source.url
+            if entry.page:
+                link = source.located(f"{code} / PDF p. {entry.page}").url
+            else:
+                if source.source_id != f"course.{code.replace(' ', '')}.{f.year}":
+                    raise ValueError(f"Wrong course source for {code}")
+                coid = course_id(source.url, f.year, code)
+                if coid in linked:
+                    raise ValueError(f"Reused course entry for {code}")
+                linked.add(coid)
+                link = source.url
         courses[code] = Course(
             code=code,
             title=entry.title if entry else listed,

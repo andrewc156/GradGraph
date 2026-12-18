@@ -182,3 +182,59 @@ def test_the_original_cs_artificial_intelligence_course_has_its_own_last_publish
     assert entry.title == "Artificial Intelligence" and entry.hours == [3]
     assert catalog(year).courses["CS 3642"].detail_url == source.url
     assert "CS 3642" not in catalog(CURRENT).courses
+
+
+@pytest.mark.parametrize("bad", ["homepage", "wrong_year", "reused", "relabel", "blank_id"])
+def test_a_reviewed_record_cannot_send_a_student_to_an_unrelated_course_page(bad):
+    data = facts("2025-2026")
+    directory = data.course_details
+    target = directory.entries["CS 3642"]
+    source = directory.sources[target.source_id]
+    other = directory.entries["CS 3305"]
+    if bad == "homepage":
+        source.url = "https://catalog.kennesaw.edu/"
+    if bad == "wrong_year":
+        source.url = source.url.replace("catoid=79", "catoid=84")
+    if bad == "reused":
+        source.url = directory.sources[other.source_id].url
+    if bad == "relabel":
+        target.source_id, other.source_id = other.source_id, target.source_id
+    if bad == "blank_id":
+        source.url += "&coid="
+    with pytest.raises(ValueError, match="course (URL|entry|source)"):
+        compile_edition(data)
+
+
+@pytest.mark.parametrize("bad", ["url", "digest", "advising"])
+def test_a_checked_pdf_must_match_the_years_degree_or_full_archive(bad):
+    data = facts("2024-2025")
+    source = next(iter(data.course_details.sources.values()))
+    if bad == "url":
+        source.url = "https://catalog.kennesaw.edu/"
+    elif bad == "digest":
+        source.content_hash = "9" * 64
+    else:
+        advising = next(s for s in data.sources if s.source_id.startswith("advising."))
+        source.url, source.content_hash = advising.url, advising.content_hash
+    with pytest.raises(ValueError, match="course directory PDF"):
+        compile_edition(data)
+
+
+def test_all_published_course_links_are_distinct_in_2025():
+    year = "2025-2026"
+    stored = facts(year)
+    directory = stored.course_details
+    edition = catalog(year)
+    assert edition.coverage["course_details"] == "checked"
+    assert set(edition.courses) == set(directory.entries) == set(stored.titles)
+    assert len({c.detail_url for c in edition.courses.values()}) == 144
+    for code, entry in directory.entries.items():
+        source = directory.sources[entry.source_id]
+        course = edition.courses[code]
+        assert source.edition == year and source.review_state == "checked"
+        assert entry.hours == sorted({course.credits, *course.variable})
+        assert course.title == entry.title
+        assert entry.page is None and source.url == course.detail_url
+        assert source.url.startswith(
+            "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid="
+        )

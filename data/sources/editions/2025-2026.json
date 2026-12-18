@@ -1539,6 +1539,136 @@
         "format": "rendered text",
         "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
       },
+      "course.GRMN1002.2025-2026": {
+        "source_id": "course.GRMN1002.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126419",
+        "edition": "2025-2026",
+        "locator": "GRMN 1002 / course description",
+        "retrieved_at": "2026-12-18T04:09:45.613968+00:00",
+        "content_hash": "4333d27f93f997ef2e60f468e0d364893e23f5524fd785fdd340fb0485b31afe",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.GWST1102.2025-2026": {
+        "source_id": "course.GWST1102.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127366",
+        "edition": "2025-2026",
+        "locator": "GWST 1102 / course description",
+        "retrieved_at": "2026-12-18T04:11:48.084779+00:00",
+        "content_hash": "00cfc7dc61ffbc364840724ace6e9c435e572364ba7a8cdad78284ec932b6957",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.HEBR1001.2025-2026": {
+        "source_id": "course.HEBR1001.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128519",
+        "edition": "2025-2026",
+        "locator": "HEBR 1001 / course description",
+        "retrieved_at": "2026-12-18T04:13:50.606546+00:00",
+        "content_hash": "6bba3fad314fca8c693509bed17c6424c476f96c1a86fc05c07e4dfdb5c14ce1",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.HEBR1002.2025-2026": {
+        "source_id": "course.HEBR1002.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128520",
+        "edition": "2025-2026",
+        "locator": "HEBR 1002 / course description",
+        "retrieved_at": "2026-12-18T04:15:52.999461+00:00",
+        "content_hash": "b8f69e85d255d3df476d04679f72314cf00671dfd91f631c2a5bd2ad76373d14",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.HIST1100.2025-2026": {
+        "source_id": "course.HIST1100.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127592",
+        "edition": "2025-2026",
+        "locator": "HIST 1100 / course description",
+        "retrieved_at": "2026-12-18T04:17:59.807207+00:00",
+        "content_hash": "a3b033be4ed8c17869f9b9b5e574217e963e9488f63b826621939ffe81ffb557",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.HIST1111.2025-2026": {
+        "source_id": "course.HIST1111.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127688",
+        "edition": "2025-2026",
+        "locator": "HIST 1111 / course description",
+        "retrieved_at": "2026-12-18T04:20:48.345178+00:00",
+        "content_hash": "5a1bc8df19e21c3d007088c2bd29195a2f7c2535a21925398cc82e738e6d5359",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.HIST1112.2025-2026": {
+        "source_id": "course.HIST1112.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127689",
+        "edition": "2025-2026",
+        "locator": "HIST 1112 / course description",
+        "retrieved_at": "2026-12-18T04:22:54.120752+00:00",
+        "content_hash": "0d046071182bec4683018ab617c91a54e56c4564ab3d4ad1ca677fb396c20e0d",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.HIST2111.2025-2026": {
+        "source_id": "course.HIST2111.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126454",
+        "edition": "2025-2026",
+        "locator": "HIST 2111 / course description",
+        "retrieved_at": "2026-12-18T04:25:00.500462+00:00",
+        "content_hash": "f70a303008e933710b2f19773ddb2bb3b2c57ac1fb98864d44492ab8d73c0fb6",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.HIST2112.2025-2026": {
+        "source_id": "course.HIST2112.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126455",
+        "edition": "2025-2026",
+        "locator": "HIST 2112 / course description",
+        "retrieved_at": "2026-12-18T04:27:03.085283+00:00",
+        "content_hash": "d85c8dfca64760e4f950878961786a8ba88985141beec7289e6b336d74f26d4b",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.ISD2700.2025-2026": {
+        "source_id": "course.ISD2700.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=129049",
+        "edition": "2025-2026",
+        "locator": "ISD 2700 / course description",
+        "retrieved_at": "2026-12-18T04:29:05.497078+00:00",
+        "content_hash": "280b79ab5a94b693cb220da1563ab686c8ebbfffb1123f62b4ea1366f52f5cff",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
       "course.IT4823.2025-2026": {
         "source_id": "course.IT4823.2025-2026",
         "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127768",
@@ -1604,6 +1734,188 @@
         "format": "rendered text",
         "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
       },
+      "course.ITAL1001.2025-2026": {
+        "source_id": "course.ITAL1001.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126682",
+        "edition": "2025-2026",
+        "locator": "ITAL 1001 / course description",
+        "retrieved_at": "2026-12-18T04:31:08.082008+00:00",
+        "content_hash": "5453623ede7deaa98dc6887c10fd179ae508fbad72dbc091c4b4dc6597c126cc",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.ITAL1002.2025-2026": {
+        "source_id": "course.ITAL1002.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126683",
+        "edition": "2025-2026",
+        "locator": "ITAL 1002 / course description",
+        "retrieved_at": "2026-12-18T04:33:10.717709+00:00",
+        "content_hash": "373420fd5845be2aa643da883305bae7f4825850c9505669e720452a172d7b13",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.JAPN1001.2025-2026": {
+        "source_id": "course.JAPN1001.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126699",
+        "edition": "2025-2026",
+        "locator": "JAPN 1001 / course description",
+        "retrieved_at": "2026-12-18T04:35:13.252929+00:00",
+        "content_hash": "c0d9e05c75d2ef358f1b57aefdfd5c0c9b2ee7a76f9fa70fd18e6ee4e5d2cb6e",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.JAPN1002.2025-2026": {
+        "source_id": "course.JAPN1002.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126700",
+        "edition": "2025-2026",
+        "locator": "JAPN 1002 / course description",
+        "retrieved_at": "2026-12-18T04:37:15.769624+00:00",
+        "content_hash": "a037e84327eda9a0f7d337fa6ea6ca0b7c87e635efaf970ec407342e08e9df7b",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.KOR1001.2025-2026": {
+        "source_id": "course.KOR1001.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127437",
+        "edition": "2025-2026",
+        "locator": "KOR 1001 / course description",
+        "retrieved_at": "2026-12-18T04:39:21.800138+00:00",
+        "content_hash": "c803a1eefb93c6a651416eb73e8c2b124bf2320fa42ee876ea66fdaa0d230944",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.KOR1002.2025-2026": {
+        "source_id": "course.KOR1002.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127438",
+        "edition": "2025-2026",
+        "locator": "KOR 1002 / course description",
+        "retrieved_at": "2026-12-18T04:41:24.299231+00:00",
+        "content_hash": "2ae2cab6ffabdec8a2135ba2e9703e6a9f07eae684580c8b633d792d439aaf85",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.LALS1102.2025-2026": {
+        "source_id": "course.LALS1102.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127370",
+        "edition": "2025-2026",
+        "locator": "LALS 1102 / course description",
+        "retrieved_at": "2026-12-18T04:43:26.699540+00:00",
+        "content_hash": "8983e9ea02a2092d471fc83f1473495b2d38d31de67b2e399bbf90b95e60a7f1",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.LATN1001.2025-2026": {
+        "source_id": "course.LATN1001.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126709",
+        "edition": "2025-2026",
+        "locator": "LATN 1001 / course description",
+        "retrieved_at": "2026-12-18T04:45:29.265273+00:00",
+        "content_hash": "5d45e35cfc78a9b12f043d4c873a89eb826fff1facfa80bf2a7619b6a6ff02cf",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.LATN1002.2025-2026": {
+        "source_id": "course.LATN1002.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126710",
+        "edition": "2025-2026",
+        "locator": "LATN 1002 / course description",
+        "retrieved_at": "2026-12-18T04:48:44.149814+00:00",
+        "content_hash": "13abdb41d716f4941d1c5f49b8c08b7401c67cd749088af8c44af4ff2a85046a",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.LDRS2300.2025-2026": {
+        "source_id": "course.LDRS2300.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128850",
+        "edition": "2025-2026",
+        "locator": "LDRS 2300 / course description",
+        "retrieved_at": "2026-12-18T04:50:46.703496+00:00",
+        "content_hash": "e17076c123916c0c25f0afd28cdc1c20196d3b06e86b705297ab1db519d24ab9",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.MATH1001.2025-2026": {
+        "source_id": "course.MATH1001.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=129185",
+        "edition": "2025-2026",
+        "locator": "MATH 1001 / course description",
+        "retrieved_at": "2026-12-18T04:52:49.361961+00:00",
+        "content_hash": "f3362e71b99ac8fb8703ae87471bcaefc21da19896c9c6b5486a506f7a327c62",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.MATH1111.2025-2026": {
+        "source_id": "course.MATH1111.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126737",
+        "edition": "2025-2026",
+        "locator": "MATH 1111 / course description",
+        "retrieved_at": "2026-12-18T04:54:51.896261+00:00",
+        "content_hash": "14d7f48f7465e8ad9c4593f714dbb6175de1531581df4ca72702876475e5e320",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.MATH1113.2025-2026": {
+        "source_id": "course.MATH1113.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126738",
+        "edition": "2025-2026",
+        "locator": "MATH 1113 / course description",
+        "retrieved_at": "2026-12-18T04:56:54.432342+00:00",
+        "content_hash": "37b123473ed578c57476ea413873d7e6ab773369263b2c5e2556528122b5c340",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.MATH1160.2025-2026": {
+        "source_id": "course.MATH1160.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126735",
+        "edition": "2025-2026",
+        "locator": "MATH 1160 / course description",
+        "retrieved_at": "2026-12-18T04:58:57.005880+00:00",
+        "content_hash": "52511c371626a16e89f08a7557fbda1ca9d69e9e02d93f604d713d7b8d93f9bf",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
       "course.MATH1179.2025-2026": {
         "source_id": "course.MATH1179.2025-2026",
         "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=129278",
@@ -1611,6 +1923,19 @@
         "locator": "MATH 1179 / course description",
         "retrieved_at": "2026-12-18T02:32:48.527218+00:00",
         "content_hash": "7e1b78d471def596e98b03abbd4f698e9193edadd654ecb9d22bdbc9d1308aa4",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.MATH1190.2025-2026": {
+        "source_id": "course.MATH1190.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126739",
+        "edition": "2025-2026",
+        "locator": "MATH 1190 / course description",
+        "retrieved_at": "2026-12-18T05:00:59.586977+00:00",
+        "content_hash": "41e31808a62aa4f6c0d6594dc6daf4ac5b06e112938fc8093767f81c42241570",
         "effective_from": "Fall 2025",
         "effective_until": "Summer 2026",
         "review_state": "checked",
@@ -1656,6 +1981,331 @@
         "format": "rendered text",
         "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
       },
+      "course.MUSI1107.2025-2026": {
+        "source_id": "course.MUSI1107.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126902",
+        "edition": "2025-2026",
+        "locator": "MUSI 1107 / course description",
+        "retrieved_at": "2026-12-18T05:03:02.179224+00:00",
+        "content_hash": "28190cb9f7ed7002fde4dd547dc3e7881f7002443abbb7506385a6d1b79528bd",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.PAX1102.2025-2026": {
+        "source_id": "course.PAX1102.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127369",
+        "edition": "2025-2026",
+        "locator": "PAX 1102 / course description",
+        "retrieved_at": "2026-12-18T05:05:04.904048+00:00",
+        "content_hash": "b153c174f81c03db89a962d052bbd90048f7dbf32e310b6173f3ebeb0f6d26a2",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.PHIL2010.2025-2026": {
+        "source_id": "course.PHIL2010.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=129047",
+        "edition": "2025-2026",
+        "locator": "PHIL 2010 / course description",
+        "retrieved_at": "2026-12-18T05:07:07.380745+00:00",
+        "content_hash": "be3862c371fcc1d8549365ee8342beb76f84c74ad5cd784683044019cd99633e",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.PHYS1111.2025-2026": {
+        "source_id": "course.PHYS1111.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128192",
+        "edition": "2025-2026",
+        "locator": "PHYS 1111 / course description",
+        "retrieved_at": "2026-12-18T05:09:09.941727+00:00",
+        "content_hash": "01354567be647a4975372327d32a7e780bb66e9b6bb6806c09d2848a3254c6b3",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.PHYS1111L.2025-2026": {
+        "source_id": "course.PHYS1111L.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127649",
+        "edition": "2025-2026",
+        "locator": "PHYS 1111L / course description",
+        "retrieved_at": "2026-12-18T05:11:12.614567+00:00",
+        "content_hash": "248aee60eab4400d7d20c918b6a32f2b3388647169c4eab5f4dab7d55719d396",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.PHYS1112.2025-2026": {
+        "source_id": "course.PHYS1112.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127784",
+        "edition": "2025-2026",
+        "locator": "PHYS 1112 / course description",
+        "retrieved_at": "2026-12-18T05:13:15.263678+00:00",
+        "content_hash": "533f0c74f3e8568078fb490310ad9ca55d10afcf6375d281a1d5b2dc0f64e366",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.PHYS1112L.2025-2026": {
+        "source_id": "course.PHYS1112L.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127650",
+        "edition": "2025-2026",
+        "locator": "PHYS 1112L / course description",
+        "retrieved_at": "2026-12-18T05:17:22.983290+00:00",
+        "content_hash": "274a1d7063cad4c0e32a7d125a24e645be18d545d2b579ad217fa9a1cf5675a3",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.PHYS2211.2025-2026": {
+        "source_id": "course.PHYS2211.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127036",
+        "edition": "2025-2026",
+        "locator": "PHYS 2211 / course description",
+        "retrieved_at": "2026-12-18T05:17:25.409366+00:00",
+        "content_hash": "4b7e9191ce66d472417db9dc81e038d9caa68c71598d0bb8f4f3de36b518ee7c",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.PHYS2211L.2025-2026": {
+        "source_id": "course.PHYS2211L.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127651",
+        "edition": "2025-2026",
+        "locator": "PHYS 2211L / course description",
+        "retrieved_at": "2026-12-18T05:19:28.958169+00:00",
+        "content_hash": "28825acace9baf7eda38b52879fca3b2b7304b0f3b7b30d56c4db104798b87f8",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.PHYS2212.2025-2026": {
+        "source_id": "course.PHYS2212.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127785",
+        "edition": "2025-2026",
+        "locator": "PHYS 2212 / course description",
+        "retrieved_at": "2026-12-18T05:21:32.614720+00:00",
+        "content_hash": "413c733e3d18c204b777fd5857ed491de9c59799eec110662e7ab0a527036859",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.PHYS2212L.2025-2026": {
+        "source_id": "course.PHYS2212L.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127652",
+        "edition": "2025-2026",
+        "locator": "PHYS 2212L / course description",
+        "retrieved_at": "2026-12-18T05:23:35.174157+00:00",
+        "content_hash": "d4fd817b6c5779c65200d8c643dba3747ddadac3c3d920856231afaa00defbeb",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.POLS1101.2025-2026": {
+        "source_id": "course.POLS1101.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127046",
+        "edition": "2025-2026",
+        "locator": "POLS 1101 / course description",
+        "retrieved_at": "2026-12-18T05:25:37.606679+00:00",
+        "content_hash": "c09f2d44dcf41a346fa01620109cf39eb6850d93ae9d360a9362c897f7274e5d",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.POLS2401.2025-2026": {
+        "source_id": "course.POLS2401.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127683",
+        "edition": "2025-2026",
+        "locator": "POLS 2401 / course description",
+        "retrieved_at": "2026-12-18T05:27:40.005649+00:00",
+        "content_hash": "71c6347af6afb85f347c33c4ba5b238a8b5d2d8977e613bf92ae2f6e70c1b4c1",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.PORT1001.2025-2026": {
+        "source_id": "course.PORT1001.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127104",
+        "edition": "2025-2026",
+        "locator": "PORT 1001 / course description",
+        "retrieved_at": "2026-12-18T05:29:42.518025+00:00",
+        "content_hash": "b41e168f6b12332eb3c8fd13b9571c028521c5c55c9b8a5aa0aca742d2dd8aa0",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.PORT1002.2025-2026": {
+        "source_id": "course.PORT1002.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127105",
+        "edition": "2025-2026",
+        "locator": "PORT 1002 / course description",
+        "retrieved_at": "2026-12-18T05:31:45.029490+00:00",
+        "content_hash": "8dd9b0dd2e5219851d69895f924bdee1984652d69f8225cb7baf7470011115f4",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.PSYC1101.2025-2026": {
+        "source_id": "course.PSYC1101.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127108",
+        "edition": "2025-2026",
+        "locator": "PSYC 1101 / course description",
+        "retrieved_at": "2026-12-18T05:33:47.584336+00:00",
+        "content_hash": "4330b466e7f822b294caa59ac9436e65269b4f395a5168104f7f5b6c84311e12",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.RELS1102.2025-2026": {
+        "source_id": "course.RELS1102.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127368",
+        "edition": "2025-2026",
+        "locator": "RELS 1102 / course description",
+        "retrieved_at": "2026-12-18T05:35:50.130329+00:00",
+        "content_hash": "aba1c5cace9205d239aea15d66d67c2b8ee27dcbaa3001aef3a44147526a9e75",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.RUSS1001.2025-2026": {
+        "source_id": "course.RUSS1001.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127148",
+        "edition": "2025-2026",
+        "locator": "RUSS 1001 / course description",
+        "retrieved_at": "2026-12-18T05:37:52.732958+00:00",
+        "content_hash": "a05571a733d0ec6dc2775a881388db8328ae548378c3833ef8ab2199b3299caa",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.RUSS1002.2025-2026": {
+        "source_id": "course.RUSS1002.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127149",
+        "edition": "2025-2026",
+        "locator": "RUSS 1002 / course description",
+        "retrieved_at": "2026-12-18T05:40:25.028563+00:00",
+        "content_hash": "01ed1af98dcf23c8103010eb73c7a21dea804deee49f9c137c6695b87d800070",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.SCI1101.2025-2026": {
+        "source_id": "course.SCI1101.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127158",
+        "edition": "2025-2026",
+        "locator": "SCI 1101 / course description",
+        "retrieved_at": "2026-12-18T05:42:27.494190+00:00",
+        "content_hash": "68a33afd09ccfe387b94444f135c024a5b3e31da91ceb266c3a96aed66c860e4",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.SCI1102.2025-2026": {
+        "source_id": "course.SCI1102.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127159",
+        "edition": "2025-2026",
+        "locator": "SCI 1102 / course description",
+        "retrieved_at": "2026-12-18T05:44:29.966144+00:00",
+        "content_hash": "0d5a6b71e1f8458902fb8ec8dc1639676b8ce43fdc2026b26b87bb4f875d95c7",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.SOCI1101.2025-2026": {
+        "source_id": "course.SOCI1101.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127591",
+        "edition": "2025-2026",
+        "locator": "SOCI 1101 / course description",
+        "retrieved_at": "2026-12-18T05:46:33.669194+00:00",
+        "content_hash": "957d6cf8704a60d8b25f0e46ebeceb996dc27e05bc3e3a8a70fd4a890384623d",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.SPAN1001.2025-2026": {
+        "source_id": "course.SPAN1001.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127200",
+        "edition": "2025-2026",
+        "locator": "SPAN 1001 / course description",
+        "retrieved_at": "2026-12-18T05:48:36.358198+00:00",
+        "content_hash": "37869fe84b8b123cee82224e396ad5c341cbd579eb3e53eb0e9a6262b2d191eb",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.SPAN1002.2025-2026": {
+        "source_id": "course.SPAN1002.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127201",
+        "edition": "2025-2026",
+        "locator": "SPAN 1002 / course description",
+        "retrieved_at": "2026-12-18T05:50:38.778079+00:00",
+        "content_hash": "bb688d7636c20054a6736413e2b4f13981e7d92616fa7381a965f2e1360a493a",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.STAT1401.2025-2026": {
+        "source_id": "course.STAT1401.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126736",
+        "edition": "2025-2026",
+        "locator": "STAT 1401 / course description",
+        "retrieved_at": "2026-12-18T05:52:41.279582+00:00",
+        "content_hash": "ab1e2c86378114158f2f393c7bd089eb51174b243d0b1a7eafad76fa7c41b51b",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
       "course.STAT2332.2025-2026": {
         "source_id": "course.STAT2332.2025-2026",
         "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127402",
@@ -1663,6 +2313,19 @@
         "locator": "STAT 2332 / course description",
         "retrieved_at": "2026-12-18T01:24:16.413011+00:00",
         "content_hash": "39ab1ef5a12618e00f1a13a6a1f8d85a6083a2f16dd587c4b595a61a7c6e7240",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.STS1101.2025-2026": {
+        "source_id": "course.STS1101.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127795",
+        "edition": "2025-2026",
+        "locator": "STS 1101 / course description",
+        "retrieved_at": "2026-12-18T05:54:43.814998+00:00",
+        "content_hash": "dfadbed221c637b1aa192dfaa956f576f09411ba7fd5dfd2f36d1ea198b410dc",
         "effective_from": "Fall 2025",
         "effective_until": "Summer 2026",
         "review_state": "checked",
@@ -1741,6 +2404,58 @@
         "locator": "TCOM 2010 / course description",
         "retrieved_at": "2026-12-18T00:57:58.088554+00:00",
         "content_hash": "eb1380a2edcc883ece9d979aa542c1488a58a9ba3cbc01fee91bc312909d273e",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.TPS1107.2025-2026": {
+        "source_id": "course.TPS1107.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=127843",
+        "edition": "2025-2026",
+        "locator": "TPS 1107 / course description",
+        "retrieved_at": "2026-12-18T05:56:46.285202+00:00",
+        "content_hash": "3a56a5dc5acdf862f895fc3fd31634e3321c50cf96c95c87f36b1d111411088a",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.WLC1001.2025-2026": {
+        "source_id": "course.WLC1001.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126359",
+        "edition": "2025-2026",
+        "locator": "WLC 1001 / course description",
+        "retrieved_at": "2026-12-18T05:58:48.917643+00:00",
+        "content_hash": "f8f31041b17d96dd4fba7bf5b7dfbb9a5379343e779a4d366d27bc1ba79677fb",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.WLC1002.2025-2026": {
+        "source_id": "course.WLC1002.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126360",
+        "edition": "2025-2026",
+        "locator": "WLC 1002 / course description",
+        "retrieved_at": "2026-12-18T06:00:51.459280+00:00",
+        "content_hash": "909fa809d1a2119a5de3fd72000bbff5c83e2fa0fcf3e6e733e34ebe3bd7d512",
+        "effective_from": "Fall 2025",
+        "effective_until": "Summer 2026",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Course title and published credit values. Enrollment rules are evaluated separately."
+      },
+      "course.WLC2209.2025-2026": {
+        "source_id": "course.WLC2209.2025-2026",
+        "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=126363",
+        "edition": "2025-2026",
+        "locator": "WLC 2209 / course description",
+        "retrieved_at": "2026-12-18T06:02:53.991584+00:00",
+        "content_hash": "4714b6328e10aa17c8d65a2741b81507a1558b289a6e184d72051bc158cc4a23",
         "effective_from": "Fall 2025",
         "effective_until": "Summer 2026",
         "review_state": "checked",
@@ -2260,6 +2975,76 @@
         ],
         "source_id": "course.GRMN1001.2025-2026"
       },
+      "GRMN 1002": {
+        "title": "Elementary German II",
+        "hours": [
+          3
+        ],
+        "source_id": "course.GRMN1002.2025-2026"
+      },
+      "GWST 1102": {
+        "title": "Love and Sex",
+        "hours": [
+          3
+        ],
+        "source_id": "course.GWST1102.2025-2026"
+      },
+      "HEBR 1001": {
+        "title": "Elementary Hebrew I",
+        "hours": [
+          3
+        ],
+        "source_id": "course.HEBR1001.2025-2026"
+      },
+      "HEBR 1002": {
+        "title": "Elementary Hebrew II",
+        "hours": [
+          3
+        ],
+        "source_id": "course.HEBR1002.2025-2026"
+      },
+      "HIST 1100": {
+        "title": "Survey of World History",
+        "hours": [
+          3
+        ],
+        "source_id": "course.HIST1100.2025-2026"
+      },
+      "HIST 1111": {
+        "title": "Survey of World History I",
+        "hours": [
+          3
+        ],
+        "source_id": "course.HIST1111.2025-2026"
+      },
+      "HIST 1112": {
+        "title": "Survey of World History II",
+        "hours": [
+          3
+        ],
+        "source_id": "course.HIST1112.2025-2026"
+      },
+      "HIST 2111": {
+        "title": "Survey of U.S. History I",
+        "hours": [
+          3
+        ],
+        "source_id": "course.HIST2111.2025-2026"
+      },
+      "HIST 2112": {
+        "title": "Survey of U.S. History II",
+        "hours": [
+          3
+        ],
+        "source_id": "course.HIST2112.2025-2026"
+      },
+      "ISD 2700": {
+        "title": "Perspectives on the World of Work",
+        "hours": [
+          3
+        ],
+        "source_id": "course.ISD2700.2025-2026"
+      },
       "IT 4823": {
         "title": "Information Security Administration & Privacy",
         "hours": [
@@ -2295,12 +3080,117 @@
         ],
         "source_id": "course.IT4883.2025-2026"
       },
+      "ITAL 1001": {
+        "title": "Elementary Italian I",
+        "hours": [
+          3
+        ],
+        "source_id": "course.ITAL1001.2025-2026"
+      },
+      "ITAL 1002": {
+        "title": "Elementary Italian II",
+        "hours": [
+          3
+        ],
+        "source_id": "course.ITAL1002.2025-2026"
+      },
+      "JAPN 1001": {
+        "title": "Elementary Japanese I",
+        "hours": [
+          3
+        ],
+        "source_id": "course.JAPN1001.2025-2026"
+      },
+      "JAPN 1002": {
+        "title": "Elementary Japanese II",
+        "hours": [
+          3
+        ],
+        "source_id": "course.JAPN1002.2025-2026"
+      },
+      "KOR 1001": {
+        "title": "Elementary Korean I",
+        "hours": [
+          3
+        ],
+        "source_id": "course.KOR1001.2025-2026"
+      },
+      "KOR 1002": {
+        "title": "Elementary Korean II",
+        "hours": [
+          3
+        ],
+        "source_id": "course.KOR1002.2025-2026"
+      },
+      "LALS 1102": {
+        "title": "Understanding Latin America",
+        "hours": [
+          3
+        ],
+        "source_id": "course.LALS1102.2025-2026"
+      },
+      "LATN 1001": {
+        "title": "Elementary Latin I",
+        "hours": [
+          3
+        ],
+        "source_id": "course.LATN1001.2025-2026"
+      },
+      "LATN 1002": {
+        "title": "Elementary Latin II",
+        "hours": [
+          3
+        ],
+        "source_id": "course.LATN1002.2025-2026"
+      },
+      "LDRS 2300": {
+        "title": "Leadership & Intercultural Competence",
+        "hours": [
+          3
+        ],
+        "source_id": "course.LDRS2300.2025-2026"
+      },
+      "MATH 1001": {
+        "title": "Quantitative Reasoning",
+        "hours": [
+          3
+        ],
+        "source_id": "course.MATH1001.2025-2026"
+      },
+      "MATH 1111": {
+        "title": "College Algebra",
+        "hours": [
+          3
+        ],
+        "source_id": "course.MATH1111.2025-2026"
+      },
+      "MATH 1113": {
+        "title": "Precalculus",
+        "hours": [
+          3
+        ],
+        "source_id": "course.MATH1113.2025-2026"
+      },
+      "MATH 1160": {
+        "title": "Elementary Applied Calculus",
+        "hours": [
+          3
+        ],
+        "source_id": "course.MATH1160.2025-2026"
+      },
       "MATH 1179": {
         "title": "Calculus I for Life Sciences",
         "hours": [
           4
         ],
         "source_id": "course.MATH1179.2025-2026"
+      },
+      "MATH 1190": {
+        "title": "Calculus I",
+        "hours": [
+          4
+        ],
+        "source_id": "course.MATH1190.2025-2026"
       },
       "MATH 2202": {
         "title": "Calculus II",
@@ -2323,12 +3213,194 @@
         ],
         "source_id": "course.MATH3260.2025-2026"
       },
+      "MUSI 1107": {
+        "title": "Music in Society",
+        "hours": [
+          3
+        ],
+        "source_id": "course.MUSI1107.2025-2026"
+      },
+      "PAX 1102": {
+        "title": "Understanding Peace and Conflict",
+        "hours": [
+          3
+        ],
+        "source_id": "course.PAX1102.2025-2026"
+      },
+      "PHIL 2010": {
+        "title": "Introduction to Philosophy",
+        "hours": [
+          3
+        ],
+        "source_id": "course.PHIL2010.2025-2026"
+      },
+      "PHYS 1111": {
+        "title": "Introductory Physics I",
+        "hours": [
+          3
+        ],
+        "source_id": "course.PHYS1111.2025-2026"
+      },
+      "PHYS 1111L": {
+        "title": "Introductory Physics Laboratory I",
+        "hours": [
+          1
+        ],
+        "source_id": "course.PHYS1111L.2025-2026"
+      },
+      "PHYS 1112": {
+        "title": "Introductory Physics II",
+        "hours": [
+          3
+        ],
+        "source_id": "course.PHYS1112.2025-2026"
+      },
+      "PHYS 1112L": {
+        "title": "Introductory Physics Laboratory II",
+        "hours": [
+          1
+        ],
+        "source_id": "course.PHYS1112L.2025-2026"
+      },
+      "PHYS 2211": {
+        "title": "Principles of Physics I",
+        "hours": [
+          3
+        ],
+        "source_id": "course.PHYS2211.2025-2026"
+      },
+      "PHYS 2211L": {
+        "title": "Principles of Physics Laboratory I",
+        "hours": [
+          1
+        ],
+        "source_id": "course.PHYS2211L.2025-2026"
+      },
+      "PHYS 2212": {
+        "title": "Principles of Physics II",
+        "hours": [
+          3
+        ],
+        "source_id": "course.PHYS2212.2025-2026"
+      },
+      "PHYS 2212L": {
+        "title": "Principles of Physics Laboratory II",
+        "hours": [
+          1
+        ],
+        "source_id": "course.PHYS2212L.2025-2026"
+      },
+      "POLS 1101": {
+        "title": "American Government",
+        "hours": [
+          3
+        ],
+        "source_id": "course.POLS1101.2025-2026"
+      },
+      "POLS 2401": {
+        "title": "Global Issues",
+        "hours": [
+          3
+        ],
+        "source_id": "course.POLS2401.2025-2026"
+      },
+      "PORT 1001": {
+        "title": "Elementary Portuguese I",
+        "hours": [
+          3
+        ],
+        "source_id": "course.PORT1001.2025-2026"
+      },
+      "PORT 1002": {
+        "title": "Elementary Portuguese II",
+        "hours": [
+          3
+        ],
+        "source_id": "course.PORT1002.2025-2026"
+      },
+      "PSYC 1101": {
+        "title": "Introduction to General Psychology",
+        "hours": [
+          3
+        ],
+        "source_id": "course.PSYC1101.2025-2026"
+      },
+      "RELS 1102": {
+        "title": "Introduction to Religion",
+        "hours": [
+          3
+        ],
+        "source_id": "course.RELS1102.2025-2026"
+      },
+      "RUSS 1001": {
+        "title": "Elementary Russian I",
+        "hours": [
+          3
+        ],
+        "source_id": "course.RUSS1001.2025-2026"
+      },
+      "RUSS 1002": {
+        "title": "Elementary Russian II",
+        "hours": [
+          3
+        ],
+        "source_id": "course.RUSS1002.2025-2026"
+      },
+      "SCI 1101": {
+        "title": "Science, Society, and the Environment I",
+        "hours": [
+          4
+        ],
+        "source_id": "course.SCI1101.2025-2026"
+      },
+      "SCI 1102": {
+        "title": "Science, Society and the Environment II",
+        "hours": [
+          3
+        ],
+        "source_id": "course.SCI1102.2025-2026"
+      },
+      "SOCI 1101": {
+        "title": "Introduction to Sociology",
+        "hours": [
+          3
+        ],
+        "source_id": "course.SOCI1101.2025-2026"
+      },
+      "SPAN 1001": {
+        "title": "Elementary Spanish I",
+        "hours": [
+          3
+        ],
+        "source_id": "course.SPAN1001.2025-2026"
+      },
+      "SPAN 1002": {
+        "title": "Elementary Spanish II",
+        "hours": [
+          3
+        ],
+        "source_id": "course.SPAN1002.2025-2026"
+      },
+      "STAT 1401": {
+        "title": "Elementary Statistics",
+        "hours": [
+          3
+        ],
+        "source_id": "course.STAT1401.2025-2026"
+      },
       "STAT 2332": {
         "title": "Probability and Data Analysis",
         "hours": [
           3
         ],
         "source_id": "course.STAT2332.2025-2026"
+      },
+      "STS 1101": {
+        "title": "Science, Technology, and Society",
+        "hours": [
+          3
+        ],
+        "source_id": "course.STS1101.2025-2026"
       },
       "SWE 3313": {
         "title": "Introduction to Software Engineering",
@@ -2371,6 +3443,34 @@
           3
         ],
         "source_id": "course.TCOM2010.2025-2026"
+      },
+      "TPS 1107": {
+        "title": "Theatre in Society",
+        "hours": [
+          3
+        ],
+        "source_id": "course.TPS1107.2025-2026"
+      },
+      "WLC 1001": {
+        "title": "Elementary Foreign Language and Culture I",
+        "hours": [
+          3
+        ],
+        "source_id": "course.WLC1001.2025-2026"
+      },
+      "WLC 1002": {
+        "title": "Elementary World Language and Culture II",
+        "hours": [
+          3
+        ],
+        "source_id": "course.WLC1002.2025-2026"
+      },
+      "WLC 2209": {
+        "title": "World Languages and Cultures",
+        "hours": [
+          3
+        ],
+        "source_id": "course.WLC2209.2025-2026"
       }
     }
   }
