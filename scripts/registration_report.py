@@ -55,6 +55,12 @@ def report() -> str:
     }
     if department_gpa != DEPARTMENT_GPA:
         raise ValueError("Verify which course permissions can identify a GPA basis")
+    if {code for code, row in book.courses.items() if row.repeatable} != set(
+        REPEATS.get(CURRENT, {})
+    ):
+        raise ValueError(
+            "Verify the current distinct-topic entries and their enrollment rules together"
+        )
     credit_pairs = [tuple(sorted(pair)) for s in policy_sources() for pair in s.exclusions]
     cautions = [course for s in policy_sources() for course in s.cautions]
     if sorted(credit_pairs) != sorted(tuple(sorted(p)) for p in degree.exclusions) or sorted(
@@ -93,6 +99,15 @@ def report() -> str:
             "It cannot waive a prerequisite, open a different section or apply in a later term. "
             "A course-wide permission has no CRN. Course details identify the decision by number without displaying the evidence. "
             "The [approval tests](../tests/test_approval_limits.py) check these limits."
+        ),
+        "",
+        (
+            "A major or minor restriction needs specific evidence of eligibility. Enter it as a documented course permission. "
+            "The app cannot confirm enrollment in a second program. For CYBR 4490, include the Cybersecurity major "
+            "and the requirements of the named topic. It also needs junior standing, starting at 60 earned institutional "
+            "hours under [§2.16](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9270). "
+            "PHIL 4450 uses 60 earned hours including accepted transfer credit. "
+            "See the [registration boundaries](../tests/test_topic_registration.py)."
         ),
         "",
         (

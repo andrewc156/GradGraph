@@ -47,6 +47,14 @@ def modeled(node: Predicate) -> Routes:
 # prerequisite. The parser checks the gate. Its detailed clearance remains a manual review.
 CLEARANCE = {
     "ARCH 1000": "ARCH Majors and Minors Only",
+    "LDRS 4490": "Approval of the instructor and department chair",
+    "LDT 4490": (
+        "Declared Bachelor of Science in Learning, Design, and Technology major or by permission "
+        "of the School of Instructional Technology and Innovation director"
+    ),
+    "TPS 1500": "Theatre and Performance Studies, B.A. major",
+    "TPS 2203": "Theatre and Performance Studies, B.A. major",
+    "TPS 4490": "Approval of the instructor and departmental chair",
     "HPAL 2020": "Declared HPAL major",
     "HPAL 2250": "Any General Education D2 core curriculum course",
     "CS 2290": "Approval of the instructor, major area committee, and department chair",
@@ -130,6 +138,15 @@ def clause(code: str, timing: str, body: str) -> Routes:
             hours := re.fullmatch(r"Must have earned (?:at least )?(30|45) credit hours", line)
         ):
             return one(f"earned.{hours[1]}")
+        if code == "PHIL 4450" and line == "At least 60 earned credit hours":
+            return one("earned.60")
+        if code == "CYBR 4490" and line == (
+            "Junior/Senior Standing, and Cybersecurity Major. Additional requirements may vary by topic"
+        ):
+            return one("standing.60", "permission")
+        theatre = {"TPS 3403": "TPS 1500", "TPS 4323": "TPS 3403"}
+        if code in theatre and line == "TPS Major. " + theatre[code]:
+            return one("permission", "prior/C/" + theatre[code])
         if code == "IT 4493" and line == "60 Credit Hour Completion (junior standing)":
             return one("standing.60")
         if code == "CSE 4983" and line == "Senior standing":

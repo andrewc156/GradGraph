@@ -993,6 +993,21 @@
       "source_id": "catalog26",
       "locator": "ASIA 1102 / PDF p. 737"
     },
+    "ASIA 3780": {
+      "code": "ASIA 3780",
+      "id": "registration.2026-27.ASIA3780",
+      "title": "Trends in Asian Studies",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "ENGL 1102"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ASIA 3780 / PDF p. 743",
+      "repeatable": true,
+      "note": "Separate credit requires documented different content for each topic."
+    },
     "ASL 1001": {
       "code": "ASL 1001",
       "id": "registration.2026-27.ASL1001",
@@ -1171,6 +1186,36 @@
       "coverage": "current",
       "source_id": "catalog26",
       "locator": "BLCK 1102 / PDF p. 771"
+    },
+    "BLCK 4040": {
+      "code": "BLCK 4040",
+      "id": "registration.2026-27.BLCK4040",
+      "title": "Major Issues and Figures",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "ENGL 1102"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "BLCK 4040 / PDF p. 777",
+      "repeatable": true,
+      "note": "Separate credit requires documented different content for each topic."
+    },
+    "BLCK 4490": {
+      "code": "BLCK 4490",
+      "id": "registration.2026-27.BLCK4490",
+      "title": "Special Topics in Black Studies",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "ENGL 1101"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "BLCK 4490 / PDF p. 777",
+      "repeatable": true,
+      "note": "Separate credit requires documented different content for each topic."
     },
     "BUSA 1000": {
       "code": "BUSA 1000",
@@ -2938,6 +2983,37 @@
         "basis": "department",
         "good_standing": true
       }
+    },
+    "CYBR 4490": {
+      "code": "CYBR 4490",
+      "id": "registration.2026-27.CYBR4490",
+      "title": "Special Topics in Cybersecurity",
+      "credits": 1,
+      "variable": [
+        1,
+        2,
+        3
+      ],
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "standing",
+            "hours": 60
+          },
+          {
+            "operator": "permission",
+            "note": "Document the Cybersecurity major and approval of the additional requirements for this topic"
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "CYBR 4490 / PDF p. 872",
+      "repeatable": true,
+      "note": "Separate credit requires documented different content for each topic.",
+      "permission": true,
+      "topic_specific": true
     },
     "DANC 1107": {
       "code": "DANC 1107",
@@ -4808,6 +4884,21 @@
       "source_id": "catalog26",
       "locator": "ISD 2700 / PDF p. 1195"
     },
+    "ISD 3002": {
+      "code": "ISD 3002",
+      "id": "registration.2026-27.ISD3002",
+      "title": "Literacy in Interdisciplinary Studies",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "ISD 3002 / PDF p. 1195",
+      "repeatable": true,
+      "note": "Separate credit requires documented different content for each topic."
+    },
     "IT 1103": {
       "code": "IT 1103",
       "id": "registration.2026-27.IT1103",
@@ -5660,6 +5751,21 @@
       "source_id": "catalog26",
       "locator": "LALS 1102 / PDF p. 1237"
     },
+    "LALS 4490": {
+      "code": "LALS 4490",
+      "id": "registration.2026-27.LALS4490",
+      "title": "Special Topics in Latin American/Latino Studies",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "LALS 1102"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "LALS 4490 / PDF p. 1239",
+      "repeatable": true,
+      "note": "Separate credit requires documented different content for each topic."
+    },
     "LATN 1001": {
       "code": "LATN 1001",
       "id": "registration.2026-27.LATN1001",
@@ -5707,6 +5813,43 @@
       "coverage": "current",
       "source_id": "catalog26",
       "locator": "LDRS 2300 / PDF p. 1242"
+    },
+    "LDRS 4490": {
+      "code": "LDRS 4490",
+      "id": "registration.2026-27.LDRS4490",
+      "title": "Special Topics in Leadership Studies",
+      "credits": 1,
+      "variable": [
+        1,
+        2,
+        3
+      ],
+      "rule": {
+        "operator": "permission",
+        "note": "Document approval from both the instructor and the department chair"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "LDRS 4490 / PDF p. 1245",
+      "repeatable": true,
+      "note": "Separate credit requires documented different content for each topic.",
+      "permission": true
+    },
+    "LDT 4490": {
+      "code": "LDT 4490",
+      "id": "registration.2026-27.LDT4490",
+      "title": "Special Topics in Learning, Design, and Technology",
+      "credits": 3,
+      "rule": {
+        "operator": "permission",
+        "note": "Document the Learning, Design, and Technology major or permission from the School of Instructional Technology and Innovation director"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "LDT 4490 / PDF p. 1248",
+      "repeatable": true,
+      "note": "Separate credit requires documented different content for each topic.",
+      "permission": true
     },
     "MATH 1001": {
       "code": "MATH 1001",
@@ -6128,6 +6271,36 @@
       "source_id": "catalog26",
       "locator": "PAX 1102 / PDF p. 1415"
     },
+    "PAX 3780": {
+      "code": "PAX 3780",
+      "id": "registration.2026-27.PAX3780",
+      "title": "Trends in Peace Studies",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "PAX 3780 / PDF p. 1416",
+      "repeatable": true,
+      "note": "Separate credit requires documented different content for each topic."
+    },
+    "PAX 4490": {
+      "code": "PAX 4490",
+      "id": "registration.2026-27.PAX4490",
+      "title": "Special Topics in Peace Studies",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "PAX 4490 / PDF p. 1417",
+      "repeatable": true,
+      "note": "Separate credit requires documented different content for each topic."
+    },
     "PHIL 2010": {
       "code": "PHIL 2010",
       "id": "registration.2026-27.PHIL2010",
@@ -6140,6 +6313,21 @@
       "coverage": "current",
       "source_id": "catalog26",
       "locator": "PHIL 2010 / PDF p. 1423"
+    },
+    "PHIL 4450": {
+      "code": "PHIL 4450",
+      "id": "registration.2026-27.PHIL4450",
+      "title": "Major Figures in Philosophy",
+      "credits": 3,
+      "rule": {
+        "operator": "earned",
+        "hours": 60
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "PHIL 4450 / PDF p. 1427",
+      "repeatable": true,
+      "note": "Separate credit requires documented different content for each topic."
     },
     "PHYS 1111": {
       "code": "PHYS 1111",
@@ -6402,6 +6590,36 @@
       "coverage": "current",
       "source_id": "catalog26",
       "locator": "RELS 1102 / PDF p. 1482"
+    },
+    "RELS 3780": {
+      "code": "RELS 3780",
+      "id": "registration.2026-27.RELS3780",
+      "title": "Trends in Religious Studies",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "RELS 3780 / PDF p. 1483",
+      "repeatable": true,
+      "note": "Separate credit requires documented different content for each topic."
+    },
+    "RELS 4490": {
+      "code": "RELS 4490",
+      "id": "registration.2026-27.RELS4490",
+      "title": "Special Topics in Religious Studies",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": []
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "RELS 4490 / PDF p. 1483",
+      "repeatable": true,
+      "note": "Separate credit requires documented different content for each topic."
     },
     "RUSS 1001": {
       "code": "RUSS 1001",
@@ -6845,6 +7063,131 @@
       "source_id": "catalog26",
       "locator": "TPS 1107 / PDF p. 1539"
     },
+    "TPS 1500": {
+      "code": "TPS 1500",
+      "id": "registration.2026-27.TPS1500",
+      "title": "Introduction to Theatre Studies",
+      "credits": 3,
+      "rule": {
+        "operator": "permission",
+        "note": "Document eligibility as a Theatre and Performance Studies B.A. major"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "TPS 1500 / PDF p. 1539",
+      "permission": true
+    },
+    "TPS 2203": {
+      "code": "TPS 2203",
+      "id": "registration.2026-27.TPS2203",
+      "title": "Acting I: Principles of Acting",
+      "credits": 3,
+      "rule": {
+        "operator": "permission",
+        "note": "Document eligibility as a Theatre and Performance Studies B.A. major"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "TPS 2203 / PDF p. 1540",
+      "permission": true
+    },
+    "TPS 3223": {
+      "code": "TPS 3223",
+      "id": "registration.2026-27.TPS3223",
+      "title": "Acting II: Intermediate Acting",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "TPS 2203"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "TPS 3223 / PDF p. 1546"
+    },
+    "TPS 3243": {
+      "code": "TPS 3243",
+      "id": "registration.2026-27.TPS3243",
+      "title": "Acting III: Acting Styles",
+      "credits": 3,
+      "rule": {
+        "operator": "prior",
+        "course": "TPS 3223"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "TPS 3243 / PDF p. 1546",
+      "repeatable": true,
+      "note": "Separate credit requires documented different content for each topic."
+    },
+    "TPS 3403": {
+      "code": "TPS 3403",
+      "id": "registration.2026-27.TPS3403",
+      "title": "Play Analysis for Production",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "permission",
+            "note": "Confirm the required Theatre and Performance Studies major"
+          },
+          {
+            "operator": "prior",
+            "course": "TPS 1500"
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "TPS 3403 / PDF p. 1548",
+      "permission": true
+    },
+    "TPS 4323": {
+      "code": "TPS 4323",
+      "id": "registration.2026-27.TPS4323",
+      "title": "Directing Styles",
+      "credits": 3,
+      "rule": {
+        "operator": "all_of",
+        "children": [
+          {
+            "operator": "permission",
+            "note": "Confirm the required Theatre and Performance Studies major"
+          },
+          {
+            "operator": "prior",
+            "course": "TPS 3403"
+          }
+        ]
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "TPS 4323 / PDF p. 1556",
+      "repeatable": true,
+      "note": "Separate credit requires documented different content for each topic.",
+      "permission": true
+    },
+    "TPS 4490": {
+      "code": "TPS 4490",
+      "id": "registration.2026-27.TPS4490",
+      "title": "Special Topics",
+      "credits": 1,
+      "variable": [
+        1,
+        2,
+        3
+      ],
+      "rule": {
+        "operator": "permission",
+        "note": "Document approval from both the instructor and the department chair"
+      },
+      "coverage": "current",
+      "source_id": "catalog26",
+      "locator": "TPS 4490 / PDF p. 1557",
+      "repeatable": true,
+      "note": "Separate credit requires documented different content for each topic.",
+      "permission": true
+    },
     "WLC 1001": {
       "code": "WLC 1001",
       "id": "registration.2026-27.WLC1001",
@@ -6894,5 +7237,5 @@
       "locator": "WLC 2209 / PDF p. 1563"
     }
   },
-  "version": "ccab7c2e2de2aaef"
+  "version": "e82d596c409811bf"
 }

@@ -64,7 +64,8 @@ def test_commitments_preserve_topic_identity_in_solver_replay_and_gpa(code, seco
 
 def test_new_scenario_never_repeats_an_unrequested_failed_topic():
     record = passing_record("2026-2027")
-    record.attempts = [row for row in record.attempts if row.course != "MUSI 1110"]
+    record.attempts = [row for row in record.attempts if row.course != "ARCH 1000"]
+    assert sum(row.credits for row in record.attempts) == 118
     record.attempts.append(topic("AMST 3740", "A", "Fall 2026", grade="F"))
     req = PlanRequest(record=record, settings={"start": "Fall 2030", "terms": 1})
     result = solve_plan(req, repairs=False)

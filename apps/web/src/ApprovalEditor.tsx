@@ -233,7 +233,9 @@ function ApprovalForm({
                   CRN. Leave the last term blank. A section clearance cannot
                   satisfy a prerequisite. Leave the CRN blank only for
                   permission covering the course. For CS 4491, include the topic
-                  and evidence of its prerequisite clearance.
+                  and evidence of its prerequisite clearance. A major, minor or
+                  standing restriction still applies. For CYBR 4490, document
+                  the Cybersecurity major and clearance for the specific topic.
                 </small>
                 {field("crn", "Section CRN (optional)", "12345")}
                 <label className="stack">

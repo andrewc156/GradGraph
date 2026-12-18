@@ -19,7 +19,7 @@ from scripts.import_catalog import TIMESTAMP, check_institution, check_publicati
 HEADER = re.compile(
     r"^([A-Z]{2,6})\s*([1-4]\d{3}[A-Z]?) *: *([^\n]{1,146}(?:\n[^\n]{1,125}){0,2}?)"
     r"\s+(?:[0-9-]+ Class Hours?\s+[0-9-]+ Laboratory Hours?\s+)?"
-    r"(\d+(?: *- *\d+)?)\s+Credit Hours?\b",
+    r"(?:variable\s+)?(\d+(?: *- *\d+)?)\s+Credit Hours?\b",
     re.MULTILINE | re.IGNORECASE,
 )
 
