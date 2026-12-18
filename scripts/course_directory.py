@@ -26,7 +26,7 @@ from packages.planner.directory import (
     load_directory,
 )
 from packages.planner.records import LEARNING_SUPPORT, REPEATS
-from scripts.catalogs import SOURCES, Facts
+from scripts.catalogs import SOURCES, Facts, reviewed_courses
 from scripts.course_evidence import pages_of, read_pdf
 
 # Start a new segment at every heading, including a title repeated in a prerequisite.
@@ -216,11 +216,20 @@ def verify(book: CreditDirectory, degree: Edition):
         source.url,
     ):
         raise ValueError("Check the original edition and digest")
-    for code, course in degree.courses.items():
-        entry = book.entries.get(code)
+    missing = degree.courses.keys() - book.entries.keys()
+    if missing:
+        facts = Facts.model_validate_json((SOURCES / f"{degree.year}.json").read_bytes())
+        reviewed = reviewed_courses(facts)
+        for code in missing:
+            course = degree.courses[code]
+            if course != reviewed.get(code) or not course.detail_url:
+                raise ValueError(f"Missing reviewed course page for {code}")
+            # A named course absent from the PDF needs its own same-edition Acalog page.
+            course_id(course.detail_url, degree.year, code)
+    for code in degree.courses.keys() & book.entries.keys():
+        course, entry = degree.courses[code], book.entries[code]
         if (
-            not entry
-            or entry.title != course.title
+            entry.title != course.title
             or entry.hours != sorted({course.credits, *course.variable})
             or course.detail_url != actual.url + f"#page={entry.page}"
         ):

@@ -151,7 +151,11 @@ def read_pdf(path: Path, year: str, expected: Source | None = None) -> tuple[Sou
     return source, text
 
 
-def recover(path: Path, facts: Facts, prefix: str = "") -> CourseDirectory:
+def recover(
+    path: Path, facts: Facts, prefix: str = "", *, supplement: Path | None = None
+) -> CourseDirectory:
+    if supplement is not None and (path.is_dir() or not supplement.is_dir()):
+        raise ValueError("Use a PDF and a separate directory of missing course pages")
     year = facts.year
     result = CourseDirectory(sources={}, entries={})
     if path.is_dir():
@@ -174,6 +178,12 @@ def recover(path: Path, facts: Facts, prefix: str = "") -> CourseDirectory:
         source, text = read_pdf(path, year)
         result.sources[source.source_id] = source
         result.entries = descriptions(text, set(facts.titles), source)
+        if supplement is not None:
+            extra = recover(supplement, facts, prefix)
+            if overlap := result.entries.keys() & extra.entries.keys():
+                raise ValueError(f"Do not replace a PDF course entry for {sorted(overlap)}")
+            result.entries.update(extra.entries)
+            result.sources.update(extra.sources)
     if not result.entries:
         raise ValueError("No matching course entries")
     return result
@@ -204,6 +214,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("path", type=Path)
     parser.add_argument("--year", choices=YEARS, required=True)
+    parser.add_argument("--supplement", type=Path, help="Rendered entries missing from the PDF")
     parser.add_argument("--prefix", default="", help="Optional filename prefix for course text")
     parser.add_argument(
         "--candidate", type=Path, help="Write unreviewed facts to a new file instead of checking"
@@ -211,7 +222,7 @@ def main():
     args = parser.parse_args()
     try:
         facts = Facts.model_validate_json((SOURCES / f"{args.year}.json").read_bytes())
-        directory = recover(args.path, facts, args.prefix)
+        directory = recover(args.path, facts, args.prefix, supplement=args.supplement)
         missing = sorted(facts.titles.keys() - directory.entries.keys())
         if args.candidate:
             with args.candidate.open("x") as file:

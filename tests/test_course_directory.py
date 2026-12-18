@@ -199,3 +199,19 @@ def test_joined_heading_and_optional_zero_hour_footnote_keep_the_explicit_credit
     assert entries["TPS 3320"].hours == [0, 1]
     assert entries["ART 4000"].title == "Field 2"
     assert set(omitted) == {"ENED 4000", "FILM 2290", "ENGR 3398", "CS 3223", "HIST 4500"}
+
+
+def test_a_missing_pdf_credit_cannot_be_excused_with_an_unreviewed_link():
+    year = "2018-2019"
+    degree = catalog(year).model_copy(deep=True)
+    original = course_directory(year)
+    rows = dict(original.entries)
+    rows.pop("CS 3305")
+    short = original.model_copy(update={"entries": rows})
+    with pytest.raises(ValueError, match="Wrong course URL"):
+        verify(short, degree)
+    degree.courses[
+        "CS 3305"
+    ].detail_url = "https://catalog.kennesaw.edu/preview_course.php?catoid=38&coid=1"
+    with pytest.raises(ValueError, match="Missing reviewed course page"):
+        verify(short, degree)

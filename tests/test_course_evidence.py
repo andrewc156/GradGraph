@@ -284,3 +284,39 @@ def test_full_course_page_requires_its_active_publication_not_a_menu_option(
     else:
         with pytest.raises(ValueError):
             descriptions(page, {"CHNS 1002"}, source)
+
+
+def test_rendered_page_can_fill_an_archive_gap_but_never_overwrite_the_pdf(tmp_path, monkeypatch):
+    year = "2018-2019"
+    edition = facts(year)
+    archive = edition.course_details.sources["courses." + year]
+    heading = "Kennesaw State University 2018-2019 Undergraduate Catalog\n"
+    pdf_text = heading + "CS 3305: Sample course\n3 Credit Hours\n"
+    monkeypatch.setattr("scripts.course_evidence.read_pdf", lambda path, year: (archive, pdf_text))
+    path = tmp_path / "catalog.pdf"
+    folder = tmp_path / "pages"
+    folder.mkdir()
+
+    def entry(number):
+        raw = heading + f"CS {number}: Second sample\n3 Credit Hours\n"
+        text = folder / f"verified_CS{number}.txt"
+        text.write_text(raw)
+        meta = {
+            "content_hash": hashlib.sha256(raw.encode()).hexdigest(),
+            "url": f"https://catalog.kennesaw.edu/preview_course.php?catoid=38&coid={number}",
+            "retrieved_at": "2026-12-18T00:00:00+00:00",
+        }
+        text.with_suffix(".meta").write_text(json.dumps(meta))
+
+    entry("3502")
+    mixed = recover(path, edition, "verified_", supplement=folder)
+    assert set(mixed.entries) == {"CS 3305", "CS 3502"}
+    assert mixed.entries["CS 3305"].page == 1
+    assert mixed.entries["CS 3502"].page is None
+    separate = mixed.sources[mixed.entries["CS 3502"].source_id]
+    assert separate.edition == year and separate.review_state == "partial"
+    entry("3305")
+    with pytest.raises(ValueError, match="PDF course entry"):
+        recover(path, edition, "verified_", supplement=folder)
+    with pytest.raises(ValueError, match="separate directory"):
+        recover(folder, edition, supplement=folder)

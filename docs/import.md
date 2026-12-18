@@ -89,6 +89,8 @@ uv run python -m scripts.course_evidence /tmp/catalog.pdf --year 2024-2025
 uv run python -m scripts.course_evidence /tmp/course-pages --year 2025-2026 --candidate /tmp/review.json
 ```
 
+If the catalog names a course missing from the PDF, save that edition’s individual course page and metadata in a separate directory. Pass the PDF as the first argument and the directory with `--supplement`. The importer rejects overlapping codes. The credit index keeps the printed entries and checks the extra course links against the reviewed directory.
+
 Without `--candidate` the command checks an existing directory of approved facts. With it, the command writes partial evidence to a new file. Compare the source, course codes, titles, page numbers, hour ranges and list of omissions by hand. The tool does not certify a capture or derive enrollment predicates. A course detail may clarify a title without adding the course to a BSCS list.
 
 After review, place the approved directory in `course_details` in the edition's Facts. Set each reviewed source to `checked`. Keep unresolved descriptions out of the directory. The edition retains the listing and reports partial coverage. Each public course URL must identify a distinct course in the selected catalog. The compiler checks the course’s source ID and allowed credits. For PDFs, use the same URL and digest as the reviewed degree or full archive and cite a physical page. Run `make rebuild`, `make catalogs` and the [course evidence tests](../tests/test_course_evidence.py).
