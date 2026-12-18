@@ -8,8 +8,50 @@ from packages.planner.directory import load_directory
 from packages.planner.enrollment import rulebook, strict_cycles
 from packages.planner.records import DEPARTMENT_GPA, REPEATS
 from scripts.course_directory import archive
+from scripts.owl_evidence import cases, locator, term_for
 
 OUTPUT = ROOT / "docs" / "registration.md"
+
+
+def semester_review(book):
+    by_term = {}
+    for code, course in cases():
+        key, url = locator(code, course)
+        term = term_for(code)
+        source = book.semester_source(course, term)
+        if not source or source.source_id != key or source.url != url:
+            raise ValueError(f"Check the registration evidence for {course} in {term}")
+        by_term.setdefault(term, []).append(f"[{course}]({url})")
+    return [
+        "## Registration in a specific semester",
+        "",
+        (
+            "The [semester checks](../tests/test_owl_evidence.py) cover 60 public Owl Express entries. "
+            "For CSE 1322 and its lab, the first programming pair needed B in 2025–26 and C in 2026–27. "
+            "CS 3305, CS 3410 and CS 3503 show the same change for the second pair. "
+            "MTRE 2710 and CPE 3000 still need B for the alternate CS 3305 route. "
+            "These pages describe registration. They cannot amend the published progression requirement of a degree."
+        ),
+        "",
+        (
+            "SWE 3313 lists C for the programming pair in all six semesters. Owl Express also lists "
+            "CSE 1302, IT 1324 or both IT 1323 and IT 1323L. The course catalog lists only the CSE 1322 pair. "
+            "Confirm an alternate route with CCSE and enter any prerequisite substitution for SWE 3313. "
+            "For MATH 1112 or an error after a transfer substitution, see the "
+            "[CCSE bypass guidance](https://campus.kennesaw.edu/colleges-departments/ccse/advising/forms/prereq-bypass-form.php)."
+        ),
+        "",
+        (
+            "These public pages do not reliably distinguish timing. The planner uses the catalog for that distinction. "
+            "Some pages include an unexplained EXXX Y option. GradGraph grants no credit or permission from it. "
+            "[Replay the saved pages](import.md#check-a-semester-in-owl-express) to verify the named grade groups."
+        ),
+        "",
+        "| Semester | Course pages |",
+        "|---|---|",
+        *(f"| {term} | {', '.join(links)} |" for term, links in by_term.items()),
+        "",
+    ]
 
 
 def degree_options(book) -> list[str]:
@@ -166,6 +208,7 @@ def report() -> str:
             "The [integrated plan suite](../tests/test_degree_plan.py) replays eligibility and actual credit use."
         ),
         "",
+        *semester_review(book),
         *degree_options(book),
         "| Course | Hours | Coverage | Enrollment conditions | Evidence |",
         "|---|---:|---|---|---|",

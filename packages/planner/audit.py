@@ -4,6 +4,7 @@ from collections import Counter
 
 from ortools.sat.python import cp_model
 
+from .advising import registration_questions
 from .allocation import AllocationModel
 from .audit_check import check_audit
 from .audit_types import AuditRequest, AuditView, Progress, Unused
@@ -74,6 +75,7 @@ def recognized(req: AuditRequest, edition: Edition):
                 f"Has KSU accepted {a.course} for {a.credits} hours? Confirm the articulation."
             )
     issues.extend(science_review(rows, edition))
+    issues.extend(registration_questions(rows))
     earned_codes = {a.course for a in rows}
     issues.extend(note for code, note in edition.cautions.items() if code in earned_codes)
     for ex in req.approvals:

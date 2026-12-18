@@ -9,6 +9,7 @@ from typing import Literal, Self
 import networkx as nx
 from pydantic import Field, model_validator
 
+from .advising import CCSE, CCSE_BYPASS, eligible_codes, swe_question, trigonometry_question
 from .catalog import CURRENT, DATA, Course, Source, policy_sources
 from .directory import published_hours
 from .gpa import posted_gpa, unconfirmed_grades
@@ -104,7 +105,9 @@ class Predicate(Model):
             return "No listed course prerequisites"
         joiner = " or " if self.operator == "any_of" else " and "
         return joiner.join(
-            f"({child.describe()})" if len(child.children) > 1 else child.describe()
+            f"({child.describe()})"
+            if len(child.children) > 1 or child.operator == "prior_or_same"
+            else child.describe()
             for child in self.children
         )
 
@@ -140,6 +143,15 @@ class Rulebook(Model):
     def source_for(self, entry: Registration) -> Source | None:
         source = self.sources.get(entry.source_id)
         return source.located(entry.locator) if source else None
+
+    def semester_source(self, course: str, term: str) -> Source | None:
+        season, year = term.split()
+        part = {"Fall": "08", "Spring": "01", "Summer": "05"}[season]
+        key = f"owl.{year}{part}.{course.replace(' ', '')}"
+        source = self.sources.get(key)
+        if source and source.effective_from == source.effective_until == term:
+            return source
+        return None
 
     @model_validator(mode="after")
     def validate_references(self) -> Self:
@@ -578,7 +590,28 @@ def enrollment_check(
                 notes.append(f"{label} is {totals.display} against a minimum of {minimum}.")
         if snapshot.ambiguities:
             notes.append("Check repeat exclusions and the GPA used for this registration with KSU.")
-    supplemental = [rulebook().sources[key] for key in entry.supplemental]
+    book = rulebook()
+    supplemental = [book.sources[key] for key in entry.supplemental]
+    if semester := book.semester_source(course, term):
+        supplemental.append(semester)
+    if course == "SWE 3313" and proof.unmet and (question := swe_question(eligible_codes(before))):
+        notes.append(question)
+    if course.split()[0] in CCSE:
+        bypass = False
+        if course in {"CSE 1322", "CSE 1322L"} and (
+            question := trigonometry_question(eligible_codes(before) | {a.course for a in same})
+        ):
+            notes.append(question)
+            bypass = True
+        transferred = {a.id for a in before if a.origin == "transfer"}
+        if any(match.approval and match.attempt_id in transferred for match in proof.matches):
+            notes.append(
+                "CCSE cautions that a transfer substitution may still trigger a prerequisite error. "
+                "Confirm the registration bypass with CCSE."
+            )
+            bypass = True
+        if bypass:
+            supplemental.append(book.sources[CCSE_BYPASS])
     if any(node.operator in {"prior_or_same", "same_term"} for node in entry.rule.leaves()):
         timing = next(
             (s for s in policy_sources() if s.source_id == f"registration.{CURRENT}"), None

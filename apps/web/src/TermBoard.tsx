@@ -126,6 +126,9 @@ function Detail({
           <a href={source.url} target="_blank" rel="noreferrer">
             {source.locator} <ExternalLink size={14} />
           </a>
+          {source.source_id.startsWith("owl.") && (
+            <small>{source.finding}</small>
+          )}
         </p>
       ))}
       {select && (

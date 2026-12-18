@@ -139,6 +139,17 @@ The check reads the published clauses before each course description. It compare
 
 A passing comparison still needs judgment. Placement, permissions and equivalent credit require student evidence. The check compares the presence of a clearance, leaving its content for individual review. It uses the reviewed math list for the economics requirement, the paired B reading for CSE 2300, and the classification and CCSE internship sources for CSE 4983. Check those interpretations and course notes separately. See [registration evidence](registration.md) for the exact decisions.
 
+## Check a semester in Owl Express
+
+The [semester ledger](registration.md#registration-in-a-specific-semester) links the reviewed public course detail pages. The [metadata](../data/sources/registration.json) uses keys such as `owl.202701.CS3305`. Keep the original HTML outside the repository. For this example the filenames are `owl-202701-CS3305.html` and `owl-202701-CS3305.meta`. The JSON sidecar contains the exact `url`, a timezone-aware `retrieved_at` and the SHA-256 `content_hash` of the bytes.
+
+```sh
+uv run python -m scripts.owl_evidence /path/to/captures
+uv run python -m scripts.owl_evidence /path/to/captures --candidate /tmp/term-review.json
+```
+
+The first command checks the reviewed digests and dates. A fresh download can change the page date and hash. The second command writes a separate candidate when the semester, level, course, hours, grouping and named grade thresholds still match. It refuses a changed rule. Review such a change against the effective catalog and add a separate test before adopting it. Both commands stay offline. There is no need for an account, a student record or a session cookie.
+
 ## Cite a grade threshold
 
 The program source supports special B requirements. Preserve a checked source for the year's C minimum under `historical.grades.YYYY-YYYY` and a separate grading scale under `historical.passing.YYYY-YYYY`. Each key ends with the full edition, such as `historical.grades.2024-2025`. Give PDF locators a page such as `Graduation requirements / PDF p. 73`. The compiler adds an opening page to the displayed link while the source file retains the original URL.

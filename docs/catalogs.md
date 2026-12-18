@@ -59,6 +59,7 @@ The [per-edition credit indexes](../data/sources/course_hours) contain code, tit
 - [Academic Policies §6.9 / PDF p. 103](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=103) · 2026-12-18. Learning Support grades are excluded from both GPAs. §6.9 lists MATH 1101. Use MATH 1001 for MATH 0997 based on the course entry and advising guidance. Confirm the required pair and placement.
 - [Learning Support / PDF p. 89](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2022-2023-undergrad-catalog.pdf#page=89) · 2026-12-17. Archived grading exclusion for support coursework including MATH 0989 and MATH 0998. Check older records and the exact attempted semester.
 - [Learning Support Advising / LE, LM1 and LM2](https://campus.kennesaw.edu/current-students/academics/academic-advising/resources/learning-support-advising.php) · 2026-12-18. Paired registration requires designated sections. Have the advisor confirm placement, section links and any hold.
+- [CCSE / Prerequisite bypass guidance](https://campus.kennesaw.edu/colleges-departments/ccse/advising/forms/prereq-bypass-form.php) · 2026-12-18. Ask CCSE about prior MATH 1112 credit for CSE 1322 or registration trouble after a transfer substitution. This guidance offers no automatic equivalence.
 
 ## 2016-2017
 

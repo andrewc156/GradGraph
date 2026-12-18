@@ -22,6 +22,13 @@ test("full degree plan, evidence, keyboard pin, original and checked deadline re
   await expect(detail).toContainText("MATH 2345");
   await expect(detail).toContainText("CPE 3000");
   await expect(detail).toContainText("SYN-01");
+  await expect(
+    detail.getByRole("link", { name: /Owl Express · CS 3305 · Spring 2027/ }),
+  ).toHaveAttribute(
+    "href",
+    /cat_term_in=202701&crse_numb_in=3305&subj_code_in=CS$/,
+  );
+  await expect(detail).toContainText("6 graded course routes");
   await page.keyboard.press("Escape");
   const move = page.getByLabel("Move CS 3305", { exact: true });
   await move.focus();
@@ -32,6 +39,12 @@ test("full degree plan, evidence, keyboard pin, original and checked deadline re
   ).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(finish).toHaveText("Spring 2028");
+  await page.getByRole("button", { name: "Details for CS 3305" }).click();
+  await expect(
+    detail.getByRole("link", { name: /Owl Express · CS 3305 · Summer 2027/ }),
+  ).toHaveAttribute("href", /cat_term_in=202705&crse_numb_in=3305/);
+  await expect(detail).not.toContainText("CS 3305 · Spring 2027 prerequisites");
+  await page.keyboard.press("Escape");
   await page.getByRole("button", { name: /Original Fall 2027/ }).click();
   await expect(finish).toHaveText("Fall 2027");
   await expect(page.getByLabel("Move CS 3305")).toHaveCount(0);

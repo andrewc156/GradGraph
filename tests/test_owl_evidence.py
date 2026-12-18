@@ -1,0 +1,228 @@
+"""Owl Express supplies semester controls, separate from permission and the degree edition."""
+
+import hashlib
+import json
+
+import pytest
+
+from packages.planner.enrollment import enrollment_check, rulebook
+from packages.planner.records import Approval, Attempt
+from scripts.owl_evidence import cases, inspect, locator, term_for, verify
+
+
+def html(course, formula, term="Spring Semester 2027"):
+    return f"""
+    <div class="staticheaders">{term}<br>Dec 18, 2026</div>
+    <table>
+    <tr><td class="nttitle">{course} - Example</td></tr>
+    <tr><td>3.000 Credit hours<br>Levels: Undergraduate Semester
+    <span>Prerequisites:</span>{formula}</td></tr></table>""".encode()
+
+
+def mark(course, grade="C"):
+    return f"Undergraduate Semester level <a>{course}</a> Minimum Grade of {grade}"
+
+
+def cs3305():
+    return f"""EXXX Y or (({mark("MATH 2345")} or {mark("CSE 2300")}) and
+        (({mark("CSE 1322")} and {mark("CSE 1322L")}) or
+        {mark("MTRE 2710", "B")} or {mark("CPE 3000", "B")}))"""
+
+
+def test_all_six_graded_routes_are_visible_apart_from_the_unclassified_flag():
+    entry = rulebook().courses["CS 3305"]
+    assert verify(html(entry.code, cs3305()), entry, "Spring 2027") == (6, True)
+    assert verify(html(entry.code, cs3305().removeprefix("EXXX Y or ")), entry, "Spring 2027") == (
+        6,
+        False,
+    )
+
+
+@pytest.mark.parametrize(
+    "original,changed",
+    [
+        (b"Spring Semester", b"Fall Semester"),
+        (b"Undergraduate Semester", b"Graduate Semester"),
+        (b"3.000 Credit", b"4.000 Credit"),
+        (b"CS 3305 -", b"CS 3410 -"),
+        (b"Prerequisites:", b"Restrictions: contact the department. Prerequisites:"),
+        (b"EXXX Y", b"OTHER Y"),
+        (b"and", b"or"),
+        (b"CPE 3000", b"CPE 3001"),
+        (b"Grade of B", b"Grade of C"),
+        (b"Grade of C", b"Grade of B"),
+        (b"CSE 1322L", b"CSE 1322"),
+    ],
+)
+def test_changed_semester_grade_or_group_fails_closed(original, changed):
+    raw = html("CS 3305", cs3305())
+    assert original in raw
+    with pytest.raises(ValueError):
+        verify(raw.replace(original, changed, 1), rulebook().courses["CS 3305"], "Spring 2027")
+
+
+@pytest.mark.parametrize(
+    "term,grade",
+    [
+        ("Spring Semester 2026", "B"),
+        ("Summer Semester 2026", "B"),
+        ("Fall Semester 2026", "C"),
+    ],
+)
+def test_boundary_uses_the_semester_named_on_the_page(term, grade):
+    entry = rulebook().courses["CS 3503"]
+
+    def page(floor):
+        return html(entry.code, mark("CSE 1322", floor) + " and " + mark("CSE 1322L", floor), term)
+
+    display = term.replace(" Semester ", " ")
+    assert verify(page(grade), entry, display) == (1, False)
+    with pytest.raises(ValueError, match="grade"):
+        verify(page("B" if grade == "C" else "C"), entry, display)
+
+
+def test_replay_requires_the_same_bytes_and_exact_source(tmp_path):
+    entry = rulebook().courses["CS 3305"]
+    file = tmp_path / "owl-202701-CS3305.html"
+    file.write_bytes(html(entry.code, cs3305()))
+    key, url = locator("202701", entry.code)
+    details = {
+        "retrieved_at": "2026-12-18T07:00:00+00:00",
+        "url": url,
+        "content_hash": hashlib.sha256(file.read_bytes()).hexdigest(),
+    }
+
+    def review(data):
+        file.with_suffix(".meta").write_text(json.dumps(data))
+        return inspect(tmp_path, "202701", entry)
+
+    source, n = review(details)
+    assert n == 6 and source.source_id == key and source.review_state == "partial"
+    for fields in [
+        {"url": url.replace("202701", "202601")},
+        {"content_hash": "0" * 64},
+        {"retrieved_at": "2026-12-18"},
+    ]:
+        with pytest.raises(ValueError):
+            review(details | fields)
+
+
+def test_each_control_has_an_individual_dated_source():
+    book = rulebook()
+    assert len(set(cases())) == 60
+    for code, course in cases():
+        key, url = locator(code, course)
+        src = book.sources[key]
+        assert src.url == url and src.effective_from == src.effective_until == term_for(code)
+        assert src.retrieved_at and src.content_hash
+        if course == "SWE 3313":
+            assert src.review_state == "conflict" and "IT 1323L" in src.finding
+
+
+@pytest.mark.parametrize(
+    "term,semester",
+    [
+        ("Fall 2026", "202608"),
+        ("Spring 2027", "202701"),
+        ("Summer 2027", "202705"),
+        ("Fall 2027", None),
+        ("Spring 2026", None),
+    ],
+)
+def test_course_drawer_cites_only_a_matching_semester(term, semester):
+    proof = enrollment_check("CS 4504", term, [], [])
+    sources = [s for s in proof.supplemental if s.source_id.startswith("owl.")]
+    assert [s.source_id for s in sources] == ([locator(semester, "CS 4504")[0]] if semester else [])
+    assert not proof.qualified
+    if semester:
+        assert (
+            "(CS 3502 (C or better) before this course or enroll in both together)"
+            in proof.condition
+        )
+
+
+def prior(code, grade="C", origin="KSU"):
+    return Attempt(
+        id=code.replace(" ", ""),
+        course=code,
+        term="Fall 2026",
+        credits=1 if code.endswith("L") else 3,
+        grade=grade,
+        origin=origin,
+        accepted=True,
+        credit_confirmed=True,
+        evidence="Synthetic course posting",
+    )
+
+
+@pytest.mark.parametrize("route", [["IT 1324"], ["CSE 1302"], ["IT 1323", "IT 1323L"]])
+def test_wider_software_engineering_routes_require_an_individual_ruling(route):
+    attempts = [prior(c) for c in route]
+    proof = enrollment_check("SWE 3313", "Spring 2027", attempts, [])
+    assert not proof.qualified and any(
+        "Owl Express" in note and "IT 1323L" in note for note in proof.notes
+    )
+    approval = Approval(
+        kind="prerequisite",
+        courses=route,
+        substitutes_for=["CSE 1322", "CSE 1322L"],
+        rule="SWE 3313",
+        status="documented",
+        evidence="Synthetic ruling for both components",
+    )
+    accepted = enrollment_check("SWE 3313", "Spring 2027", attempts, [approval])
+    assert accepted.qualified and set(accepted.used) == set(route)
+    assert not enrollment_check("CS 3410", "Spring 2027", attempts, [approval]).qualified
+
+
+def test_one_half_of_an_unconfirmed_route_does_not_supply_the_rest():
+    for rows in [[prior("IT 1323")], [prior("CSE 1302", "D")]]:
+        evidence = enrollment_check("SWE 3313", "Spring 2027", rows, [])
+        assert not evidence.qualified
+        assert not any("IT 1323L" in note for note in evidence.notes)
+
+
+def test_a_transfer_substitution_can_still_need_a_registration_bypass():
+    code = "CS 3503"
+    decision = Approval(
+        kind="prerequisite",
+        courses=["CSE 1302"],
+        substitutes_for=["CSE 1322", "CSE 1322L"],
+        rule=code,
+        status="documented",
+        evidence="Synthetic ruling",
+    )
+    for origin in ("KSU", "transfer"):
+        proof = enrollment_check(code, "Fall 2028", [prior("CSE 1302", origin=origin)], [decision])
+        assert proof.qualified
+        assert any("transfer substitution" in note for note in proof.notes) == (
+            origin == "transfer"
+        )
+        assert any(src.source_id == "ccse.bypass" for src in proof.supplemental) == (
+            origin == "transfer"
+        )
+    regular = enrollment_check(
+        code, "Fall 2028", [prior(r, origin="transfer") for r in ["CSE 1322", "CSE 1322L"]], []
+    )
+    assert regular.qualified and not any("bypass" in note for note in regular.notes)
+
+
+def test_old_trigonometry_credit_is_a_lead_for_review_only():
+    lecture = [prior(c) for c in ("CSE 1321", "CSE 1321L", "CSE 1322L", "MATH 1112")]
+    current = enrollment_check("CSE 1322", "Spring 2027", lecture, [])
+    assert not current.qualified
+    assert any("MATH 1112" in note for note in current.notes)
+    assert any(src.source_id == "ccse.bypass" for src in current.supplemental)
+    met = enrollment_check("CSE 1322", "Spring 2027", lecture + [prior("MATH 1113")], [])
+    assert met.qualified and not any("bypass" in note for note in met.notes)
+
+
+def test_the_degree_audit_can_alert_a_student_even_when_there_is_no_plan():
+    from packages.planner.audit import AuditRequest, audit
+
+    rows = [prior("IT 1324"), prior("MATH 1112")]
+    record = AuditRequest(year="2026-2027", attempts=rows, as_of="Fall 2026")
+    posted = audit(record).posted
+    assert any("Owl Express" in note for note in posted.review)
+    assert any("MATH 1112" in note for note in posted.review)
+    assert all(p.state != "met" for p in posted.progress if p.rule.courses == ["SWE 3313"])
