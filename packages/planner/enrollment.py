@@ -17,6 +17,7 @@ from .advising import (
 )
 from .catalog import CURRENT, DATA, Course, Source, policy_sources
 from .directory import published_hours
+from .dual_credit import dual_credit
 from .gpa import posted_gpa, unconfirmed_grades
 from .records import (
     POINTS,
@@ -535,6 +536,8 @@ def enrollment_check(
             notes.append(message)
         return valid
 
+    shortfalls = []
+
     def course_credit(node: Predicate) -> _Proof:
         pool = (
             before
@@ -570,8 +573,15 @@ def enrollment_check(
                     )
                 )
             else:
-                if ex and ex.credits and sum(r.credits for r in matched) < ex.credits:
-                    continue
+                if ex and ex.credits:
+                    excluded, _ = dual_credit({r.course: r for r in matched}, approvals)
+                    hours = sum(r.credits for r in matched if r.course not in excluded)
+                    if hours < ex.credits:
+                        shortfalls.append(
+                            f"The substitution for {node.course} requires {ex.credits} distinct credit "
+                            f"hours. The qualifying courses supply {hours} after exclusions."
+                        )
+                        continue
                 return _Proof(
                     matches=[
                         PrerequisiteMatch(
@@ -627,6 +637,8 @@ def enrollment_check(
         )
 
     proof = check(entry.rule)
+    if proof.unmet:
+        notes.extend(dict.fromkeys(shortfalls))
     if entry.permission and not any(p.operator == "permission" for p in entry.rule.leaves()):
         if number := clearance("permission"):
             proof.clearances.append(number)

@@ -3,8 +3,10 @@
 from collections import defaultdict
 from dataclasses import dataclass, field
 
+import networkx as nx
 from ortools.sat.python import cp_model
 
+from .catalog import credit_conflicts
 from .domain import Domain, Option
 from .enrollment import (
     PAIRS,
@@ -26,6 +28,22 @@ class Condition:
     valid: Truth
     # Only attempts capable of changing this condition have a different expression here.
     without: dict[str, Truth] = field(default_factory=dict)
+
+
+def compatible_groups(courses: list[str], duplicates: dict[str, str]) -> list[tuple[str, ...]]:
+    """Largest eligible amounts come from maximal compatible sets of the named sources.
+
+    Every listed code must qualify. Where two designate one award, the retained
+    code has priority over the larger amount. Approvals have at most ten sources.
+    """
+    graph = nx.complete_graph(courses)
+    for left, right in credit_conflicts():
+        graph.remove_edges_from((a, b) for a in left for b in right)
+    graph.remove_edges_from(duplicates.items())
+    preferred = {kept for dropped, kept in duplicates.items() if kept in graph and dropped in graph}
+    choices = [tuple(sorted(group)) for group in nx.find_cliques(graph)]
+    priority = max(len(preferred.intersection(group)) for group in choices)
+    return sorted(group for group in choices if len(preferred.intersection(group)) == priority)
 
 
 class EnrollmentModel:
@@ -110,17 +128,17 @@ class EnrollmentModel:
         return Condition(evaluate(), {i: evaluate(i) for i in sorted(ids)})
 
     def threshold(self, groups, minimum: int) -> Condition:
-        # Count each credit identity at most once for a multi-course approval.
-        def reaches(omit=None):
-            total = 0
-            for choices in groups:
-                amounts = [credits * flag for key, credits, flag in choices if key != omit]
-                if len(amounts) > 1:
-                    maximum = self.model.new_int_var(0, 18, "matched_hours")
-                    self.model.add_max_equality(maximum, amounts)
-                    total += maximum
-                elif amounts:
-                    total += amounts[0]
+        routes = compatible_groups(list(groups), self.data.duplicates)
+
+        def amount(choices, omitted):
+            terms = [credits * flag for key, credits, flag in choices if key != omitted]
+            if len(terms) <= 1:
+                return sum(terms)
+            maximum = self.model.new_int_var(0, 18, "matched_hours")
+            self.model.add_max_equality(maximum, terms)
+            return maximum
+
+        def sufficient(total):
             if isinstance(total, int):
                 return int(total >= minimum)
             flag = self.model.new_bool_var("threshold")
@@ -128,7 +146,14 @@ class EnrollmentModel:
             self.model.add(total < minimum).only_enforce_if(~flag)
             return flag
 
-        ids = {key for choices in groups for key, _, _ in choices if key}
+        def reaches(omit=None):
+            by_code = {code: amount(choices, omit) for code, choices in groups.items()}
+            return self.gate(
+                (sufficient(sum(by_code[c] for c in route)) for route in routes),
+                any_of=True,
+            )
+
+        ids = {key for choices in groups.values() for key, _, _ in choices if key}
         return Condition(reaches(), {i: reaches(i) for i in sorted(ids)})
 
     def available(self, other: Option, t: int, timing: str) -> Truth:
@@ -205,7 +230,7 @@ class EnrollmentModel:
                 )
 
             parts = []
-            groups = []
+            groups = {}
             for code in route:
                 past = max(
                     (
@@ -235,7 +260,7 @@ class EnrollmentModel:
                             "prior_or_same" if prior and same else "prior" if prior else "same_term"
                         )
                         choices.append((row.id, row.credits, self.available(other, t, timing)))
-                groups.append(choices)
+                groups[code] = choices
                 parts.append(
                     self.group(
                         [Condition(flag, {key: 0} if key else {}) for key, _, flag in choices],

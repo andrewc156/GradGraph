@@ -248,6 +248,15 @@ def report() -> str:
         ),
         "",
         (
+            "A [minimum-credit prerequisite decision](../tests/test_prerequisite_hours.py) "
+            "needs every named source and the specified number of distinct credit hours. "
+            "For a documented duplicate, only the retained code supplies hours. "
+            "Where course exclusions overlap, the planner uses the largest compatible total "
+            "consistent with those decisions. A repeat of the same code cannot add a second award "
+            "to one prerequisite substitution."
+        ),
+        "",
+        (
             "In Record, a documented permission with a CRN covers one course and one term. "
             "It cannot waive a prerequisite, open a different section or apply in a later term. "
             "A course-wide permission has no CRN. Course details identify the decision by number without displaying the evidence. "
