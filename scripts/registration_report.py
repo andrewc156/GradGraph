@@ -6,7 +6,7 @@ from collections import Counter
 from packages.planner.catalog import CURRENT, ROOT, YEARS, catalog, policy_sources
 from packages.planner.directory import load_directory
 from packages.planner.enrollment import rulebook, strict_cycles
-from packages.planner.records import REPEATS
+from packages.planner.records import DEPARTMENT_GPA, REPEATS
 
 OUTPUT = ROOT / "docs" / "registration.md"
 
@@ -49,6 +49,11 @@ def degree_options(book) -> list[str]:
 def report() -> str:
     book = rulebook()
     degree = catalog(CURRENT)
+    department_gpa = {
+        key for key, entry in book.courses.items() if entry.gpa and entry.gpa.basis == "department"
+    }
+    if department_gpa != DEPARTMENT_GPA:
+        raise ValueError("Verify which course permissions can identify a GPA basis")
     credit_pairs = [tuple(sorted(pair)) for s in policy_sources() for pair in s.exclusions]
     cautions = [course for s in policy_sources() for course in s.cautions]
     if sorted(credit_pairs) != sorted(tuple(sorted(p)) for p in degree.exclusions) or sorted(
@@ -90,6 +95,13 @@ def report() -> str:
         ),
         "",
         (
+            "The [prior GPA checks](../tests/test_prior_gpa.py) use quality points and GPA hours from earlier terms. "
+            "CS 4400 requires a 3.00 institutional GPA. Ask KSU to confirm the separate cumulative major GPA, directed study limits and permission. "
+            "CS 4493 and CSE 4983 do not name a GPA basis. Without a documented choice, the planner conservatively checks both KSU GPAs. "
+            "A new elective solely to raise GPA must be requested. Actual registration still depends on departmental clearance."
+        ),
+        "",
+        (
             "To check the current book against the archived PDF, follow the "
             "[offline prerequisite review](import.md#replay-the-current-enrollment-conditions). "
             "The [source tests](../tests/test_registration_evidence.py) compare sufficient routes, "
@@ -123,6 +135,8 @@ def report() -> str:
         condition = entry.rule.describe()
         if entry.coverage != "current" and not list(entry.rule.leaves()):
             condition = "No modeled prerequisites. Confirm the current entry"
+        if entry.gpa:
+            condition += ". " + entry.gpa.describe()
         if entry.note:
             condition += ". " + entry.note
         extra = "".join(
@@ -131,23 +145,6 @@ def report() -> str:
         )
         lines.append(
             f"| {code} | {hours} | {entry.coverage.replace('_', ' ')} | {condition} | [{entry.locator}]({src.url}) · {src.retrieved_at[:10]}{extra} |"
-        )
-    unmodeled = sorted(
-        {
-            p.course
-            for e in book.courses.values()
-            for p in e.rule.leaves()
-            if p.course and p.course not in book.courses
-        }
-    )
-    if unmodeled:
-        lines.extend(
-            [
-                "",
-                "The following additional prerequisites can be matched on the transcript. Their own registration details are absent, so the planner does not schedule these alternatives automatically.",
-                "",
-                ", ".join(unmodeled) + ".",
-            ]
         )
     lines.extend(
         [

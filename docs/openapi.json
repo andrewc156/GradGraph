@@ -656,6 +656,21 @@
               }
             ],
             "title": "Credits"
+          },
+          "gpa_basis": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "institutional",
+                  "cumulative"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gpa Basis"
           }
         },
         "additionalProperties": false,
@@ -2810,6 +2825,36 @@
         ],
         "title": "GpaLine"
       },
+      "GpaMinimum": {
+        "properties": {
+          "hundredths": {
+            "type": "integer",
+            "maximum": 400.0,
+            "minimum": 1.0,
+            "title": "Hundredths"
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "institutional",
+              "department"
+            ],
+            "title": "Basis"
+          },
+          "good_standing": {
+            "type": "boolean",
+            "title": "Good Standing",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "hundredths",
+          "basis"
+        ],
+        "title": "GpaMinimum"
+      },
       "GpaRequest": {
         "properties": {
           "attempts": {
@@ -4341,6 +4386,16 @@
             "type": "boolean",
             "title": "Topic Specific",
             "default": false
+          },
+          "gpa": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GpaMinimum"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,

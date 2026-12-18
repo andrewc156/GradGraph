@@ -263,6 +263,8 @@ export interface components {
             topic: string;
             /** Credits */
             credits?: number | null;
+            /** Gpa Basis */
+            gpa_basis?: ("institutional" | "cumulative") | null;
         };
         /** Assignment */
         Assignment: {
@@ -968,6 +970,21 @@ export interface components {
             /** Reason */
             reason: string;
         };
+        /** GpaMinimum */
+        GpaMinimum: {
+            /** Hundredths */
+            hundredths: number;
+            /**
+             * Basis
+             * @enum {string}
+             */
+            basis: "institutional" | "department";
+            /**
+             * Good Standing
+             * @default false
+             */
+            good_standing: boolean;
+        };
         /** GpaRequest */
         GpaRequest: {
             /** Attempts */
@@ -1498,6 +1515,7 @@ export interface components {
              * @default false
              */
             topic_specific: boolean;
+            gpa?: components["schemas"]["GpaMinimum"] | null;
         };
         /** Repair */
         Repair: {

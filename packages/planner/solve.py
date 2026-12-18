@@ -102,7 +102,13 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
         section = selected.get((row.term, row.course))
         available = offering(req, row.course, row.term, without_section=section is None)
         proof = enrollment_check(
-            row.course, row.term, projected.attempts, req.record.approvals, opt.entry, row.topic
+            row.course,
+            row.term,
+            projected.attempts,
+            req.record.approvals,
+            opt.entry,
+            row.topic,
+            standing=prefs.standing.get(row.term),
         )
         for match in proof.matches:
             if row.course not in used[match.attempt_id]:

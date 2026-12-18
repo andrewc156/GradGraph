@@ -1,6 +1,32 @@
 {
   "edition": "2026-2027",
   "sources": {
+    "catalog26": {
+      "source_id": "catalog26",
+      "url": "https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download",
+      "edition": "2026-2027",
+      "locator": "Undergraduate catalog / course descriptions",
+      "retrieved_at": "2026-12-18T00:32:11.451936+00:00",
+      "content_hash": "8084ee9a45365513ee7b7eb0612e33118e0acd4a6f04d20a9c16c97bc82ad6ba",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "PDF",
+      "finding": "Confirmed course-level hours, prerequisites, grade limits and topic notes. Locators use PDF page numbers including the archival cover."
+    },
+    "ccse.internship": {
+      "source_id": "ccse.internship",
+      "url": "https://campus.kennesaw.edu/offices-services/careers/students/internship-co-op-support/college-information.php",
+      "edition": "2026-2027",
+      "locator": "College Information / Computer Science / CSE 4983",
+      "retrieved_at": "2026-12-17T23:44:11.990482+00:00",
+      "content_hash": "e42c1d262fe208fa53b500606deb4610d1cd10f881c4993d413e44b73af5afc4",
+      "effective_from": "Not stated",
+      "effective_until": "Not stated",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Verify good standing and a 2.5 GPA, 30 completed major credits and a 150-hour placement with CCSE before registration."
+    },
     "course.CS3642.2025-2026": {
       "source_id": "course.CS3642.2025-2026",
       "url": "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid=128041",
@@ -65,32 +91,6 @@
       "review_state": "checked",
       "format": "rendered text",
       "finding": "CS 3642 was the prerequisite. The historical course entry does not establish equivalence or a future offering."
-    },
-    "ccse.internship": {
-      "source_id": "ccse.internship",
-      "url": "https://campus.kennesaw.edu/offices-services/careers/students/internship-co-op-support/college-information.php",
-      "edition": "2026-2027",
-      "locator": "College Information / Computer Science / CSE 4983",
-      "retrieved_at": "2026-12-17T23:44:11.990482+00:00",
-      "content_hash": "e42c1d262fe208fa53b500606deb4610d1cd10f881c4993d413e44b73af5afc4",
-      "effective_from": "Not stated",
-      "effective_until": "Not stated",
-      "review_state": "checked",
-      "format": "HTML",
-      "finding": "Verify good standing and a 2.5 GPA, 30 completed major credits and a 150-hour placement with CCSE before registration."
-    },
-    "standing": {
-      "source_id": "standing",
-      "url": "https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9270",
-      "edition": "2026-2027",
-      "locator": "Registration / 2.16 Enrollment Classification",
-      "retrieved_at": "2026-12-17T22:38:43.552414+00:00",
-      "content_hash": "bf80e150a585aa2feb505fb0636bead5eb52ebbd53c3282cf8819373da936d8d",
-      "effective_from": "Fall 2026",
-      "effective_until": "Summer 2027",
-      "review_state": "checked",
-      "format": "rendered text",
-      "finding": "Junior standing begins at 60 earned institutional hours and senior standing at 90."
     },
     "current.AI3642": {
       "source_id": "current.AI3642",
@@ -703,18 +703,44 @@
       "format": "rendered text",
       "finding": "Checked prerequisites and concurrent enrollment conditions."
     },
-    "catalog26": {
-      "source_id": "catalog26",
-      "url": "https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download",
+    "directed": {
+      "source_id": "directed",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9270",
       "edition": "2026-2027",
-      "locator": "Undergraduate catalog / course descriptions",
-      "retrieved_at": "2026-12-18T00:32:11.451936+00:00",
-      "content_hash": "8084ee9a45365513ee7b7eb0612e33118e0acd4a6f04d20a9c16c97bc82ad6ba",
+      "locator": "Registration §2.13 Directed Study",
+      "retrieved_at": "2026-12-17T22:38:43.552414+00:00",
+      "content_hash": "bf80e150a585aa2feb505fb0636bead5eb52ebbd53c3282cf8819373da936d8d",
       "effective_from": "Fall 2026",
       "effective_until": "Summer 2027",
       "review_state": "checked",
-      "format": "PDF",
-      "finding": "Confirmed course-level hours, prerequisites, grade limits and topic notes. Locators use PDF page numbers including the archival cover."
+      "format": "rendered text",
+      "finding": "Institutional and cumulative major GPAs must each reach 3.00. Department authorization, content, term and degree credit limits also apply."
+    },
+    "grading": {
+      "source_id": "grading.2026-2027",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9271",
+      "edition": "2026-2027",
+      "locator": "Grading §§3.1–3.3, 3.7",
+      "retrieved_at": "2026-12-17T22:40:41.374342+00:00",
+      "content_hash": "480cc46ab414306d36a4562e727b82731d0a3ab2df1d9b7ff8ddf77d46f9b7fe",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Keep posted grades, institutional repeat treatment and cumulative attempts distinct. Re-enrollment cannot clear an incomplete."
+    },
+    "standing": {
+      "source_id": "standing",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9270",
+      "edition": "2026-2027",
+      "locator": "Registration / 2.16 Enrollment Classification",
+      "retrieved_at": "2026-12-17T22:38:43.552414+00:00",
+      "content_hash": "bf80e150a585aa2feb505fb0636bead5eb52ebbd53c3282cf8819373da936d8d",
+      "effective_from": "Fall 2026",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "Junior standing begins at 60 earned institutional hours and senior standing at 90."
     }
   },
   "courses": {
@@ -1952,7 +1978,7 @@
       "credits": 3,
       "rule": {
         "operator": "permission",
-        "note": "Document instructor, major committee and department chair approval."
+        "note": "Document the instructor, major committee and chair approval, including a cumulative major GPA of at least 3.00."
       },
       "coverage": "current",
       "source_id": "catalog26",
@@ -1962,8 +1988,16 @@
         2,
         3
       ],
-      "note": "At most three directed study hours may count toward the major.",
-      "permission": true
+      "note": "Confirm the separate cumulative major GPA and directed study request. At most three directed study credits per term, ten toward the degree and three each in the major and free electives.",
+      "permission": true,
+      "gpa": {
+        "hundredths": 300,
+        "basis": "institutional"
+      },
+      "supplemental": [
+        "directed",
+        "grading"
+      ]
     },
     "CS 4412": {
       "code": "CS 4412",
@@ -2151,7 +2185,14 @@
       "source_id": "catalog26",
       "locator": "CS 4493 / PDF p. 855",
       "note": "The course entry does not specify which GPA. Ask the department to confirm the 3.0 test.",
-      "permission": true
+      "permission": true,
+      "gpa": {
+        "hundredths": 300,
+        "basis": "department"
+      },
+      "supplemental": [
+        "grading"
+      ]
     },
     "CS 4504": {
       "code": "CS 4504",
@@ -2750,8 +2791,14 @@
       "permission": true,
       "supplemental": [
         "ccse.internship",
-        "standing"
-      ]
+        "standing",
+        "grading"
+      ],
+      "gpa": {
+        "hundredths": 250,
+        "basis": "department",
+        "good_standing": true
+      }
     },
     "DANC 1107": {
       "code": "DANC 1107",
@@ -5171,5 +5218,5 @@
       "locator": "WLC 2209 / PDF p. 1563"
     }
   },
-  "version": "6104f77575ba377c"
+  "version": "6d2ec58fee9485ca"
 }

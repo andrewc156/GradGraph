@@ -204,6 +204,10 @@ def compare(text: str, source: Source, book: Rulebook) -> tuple[int, int]:
             routes = printed(code, " ".join(before.split()))
         except ValueError as exc:
             raise ValueError(f"{code} needs manual review. {exc}") from exc
+        if code == "CS 4493" and (
+            rule.gpa is None or rule.gpa.hundredths != 300 or rule.gpa.basis != "department"
+        ):
+            raise ValueError("CS 4493 GPA differs from the course entry")
         if routes != modeled(rule.rule):
             raise ValueError(f"{code} prerequisite routes differ")
         route_count += len(routes)

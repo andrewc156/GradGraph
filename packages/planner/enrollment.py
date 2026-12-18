@@ -11,12 +11,13 @@ from pydantic import Field, model_validator
 
 from .catalog import CURRENT, DATA, Course, Source, policy_sources
 from .directory import published_hours
-from .gpa import posted_gpa
+from .gpa import posted_gpa, unconfirmed_grades
 from .records import (
     POINTS,
     Approval,
     Attempt,
     CourseCode,
+    GpaBasis,
     Grade,
     Identifier,
     Model,
@@ -108,6 +109,16 @@ class Predicate(Model):
         )
 
 
+class GpaMinimum(Model):
+    hundredths: int = Field(ge=1, le=400, strict=True)
+    basis: Literal["institutional", "department"]
+    good_standing: bool = False
+
+    def describe(self) -> str:
+        kind = "institutional" if self.basis == "institutional" else "department-confirmed"
+        return f"Minimum {kind} GPA of {self.hundredths / 100:.2f} before this term"
+
+
 class Registration(Course):
     id: Identifier
     rule: Predicate
@@ -117,6 +128,7 @@ class Registration(Course):
     coverage: Literal["current", "prior_edition", "unconfirmed"]
     note: str = ""
     topic_specific: bool = False
+    gpa: GpaMinimum | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class Rulebook(Model):
@@ -216,6 +228,23 @@ def permitted(
         and (not ex.rule or ex.rule == rule)
         for ex in approvals
     )
+
+
+def gpa_bases(
+    entry: Registration, term: str, topic: str, decisions: list[Approval]
+) -> tuple[list[GpaBasis], list[int]]:
+    if not entry.gpa:
+        return [], []
+    if entry.gpa.basis == "institutional":
+        return ["institutional"], []
+    active = {
+        i: ex.gpa_basis
+        for i, ex in enumerate(decisions, 1)
+        if ex.gpa_basis and permitted([ex], "permission", entry.code, term, topic, entry.id)
+    }
+    if len(set(active.values())) == 1:
+        return [next(iter(active.values()))], list(active)
+    return ["institutional", "cumulative"], list(active)
 
 
 def section_approval(approvals: list[Approval], section: Section | None, rule: str) -> int | None:
@@ -343,6 +372,8 @@ def enrollment_check(
     approvals: list[Approval],
     entry: Registration | None = None,
     topic: str = "",
+    *,
+    standing: str | None = None,
 ) -> Evidence:
     """Replay one course from posted or explicitly projected attempts, without CP-SAT."""
     entry = entry or rulebook().courses.get(course)
@@ -501,6 +532,36 @@ def enrollment_check(
             proof.clearances.append(number)
         else:
             proof.unmet.append("Document department permission for " + course)
+    condition = entry.rule.describe()
+    if entry.gpa:
+        requirement = entry.gpa
+        condition += ". " + requirement.describe()
+        if requirement.good_standing and standing and standing != "good":
+            proof.unmet.append("Good academic standing is required for this course.")
+        bases, decisions = gpa_bases(entry, term, topic, approvals)
+        proof.clearances.extend(decisions)
+        if len(bases) == 2:
+            notes.append(
+                "The GPA basis is unclear. Checking both KSU GPAs until one basis is documented "
+                "in a course permission."
+            )
+        prior = [row for row in rows if term_number(row.term) < when]
+        snapshot = posted_gpa(prior, approvals=approvals)
+        unknown = unconfirmed_grades(prior)
+        for basis in bases:
+            totals = getattr(snapshot, basis)
+            minimum = f"{requirement.hundredths / 100:.2f}"
+            label = f"{basis.capitalize()} GPA before {term}"
+            if any(line.attempt_id in unknown and getattr(line, basis) for line in snapshot.ledger):
+                proof.unmet.append(f"{label} needs verified hours to check the {minimum} minimum.")
+            elif not totals.hours:
+                proof.unmet.append(f"{label} is undefined. The minimum is {minimum}.")
+            elif 100 * totals.quality_points < requirement.hundredths * totals.hours:
+                proof.unmet.append(f"{label} is {totals.display}. The minimum is {minimum}.")
+            else:
+                notes.append(f"{label} is {totals.display} against a minimum of {minimum}.")
+        if snapshot.ambiguities:
+            notes.append("Check repeat exclusions and the GPA used for this registration with KSU.")
     supplemental = [rulebook().sources[key] for key in entry.supplemental]
     if any(node.operator in {"prior_or_same", "same_term"} for node in entry.rule.leaves()):
         timing = next(
@@ -524,7 +585,7 @@ def enrollment_check(
         qualified=not proof.unmet,
         coverage=entry.coverage,
         advising_caution=advising_caution(course),
-        condition=entry.rule.describe(),
+        condition=condition,
         unmet=proof.unmet,
         used=list(dict.fromkeys(m.course for m in proof.matches)),
         matches=proof.matches,

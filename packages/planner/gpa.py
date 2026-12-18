@@ -225,14 +225,18 @@ def duplicate_questions(codes: set[str]) -> list[str]:
 
 
 def posted_gpa(
-    rows: list[Attempt], as_of: Term | None = None, *, approvals: Sequence[Approval] = ()
+    rows: list[Attempt],
+    as_of: Term | None = None,
+    *,
+    approvals: Sequence[Approval] = (),
+    additional_enrollment: Term | None = None,
 ) -> GpaSnapshot:
     """Evaluate validated attempts, including a solver's additional attempt slots."""
     if as_of is not None:
         cutoff = term_number(as_of)
         rows = [row for row in rows if term_number(row.term) <= cutoff]
     groups = defaultdict(list)
-    enrollments = set()
+    enrollments = {term_number(additional_enrollment)} if additional_enrollment else set()
     ambiguities = []
     pending = set()
     for row in sorted(rows, key=_order):

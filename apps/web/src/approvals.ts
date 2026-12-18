@@ -35,6 +35,7 @@ export const approvalSchema = z
     substitutes_for: courses,
     rule: z.string().trim().max(90).default(""),
     crn: attemptSchema.shape.id.nullish(),
+    gpa_basis: z.enum(["institutional", "cumulative"]).nullish(),
     catalog_year: z
       .string()
       .regex(/^20\d\d-20\d\d$/)
@@ -56,6 +57,17 @@ export const approvalSchema = z
     function issue(field: keyof Schema["Approval"], message: string) {
       ctx.addIssue({ code: "custom", path: [field], message });
     }
+    if (
+      row.gpa_basis &&
+      (row.kind !== "permission" ||
+        row.crn ||
+        row.courses.length !== 1 ||
+        !["CS 4493", "CSE 4983"].includes(row.courses[0]))
+    )
+      issue(
+        "gpa_basis",
+        "Choose a GPA only for a course permission covering CS 4493 or CSE 4983 alone.",
+      );
     if (
       row.catalog_year &&
       !["degree", "progression", "waiver", "topic"].includes(row.kind)
@@ -167,6 +179,7 @@ export function readApproval(form: FormData) {
   return approvalSchema.safeParse({
     ...Object.fromEntries(form),
     ...(form.has("crn") && { crn: crn || null }),
+    ...(form.has("gpa_basis") && { gpa_basis: value("gpa_basis") || null }),
     ...(form.has("catalog_year") && {
       catalog_year: value("catalog_year") || null,
     }),

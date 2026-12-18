@@ -117,7 +117,7 @@ def test_current_ai_entry_accepts_an_alternative_without_rewriting_the_degree():
 
 def test_internship_needs_standing_and_documented_eligibility():
     codes = [r.course for r in passing_record("2026-2027").attempts if r.credits == 3][:30]
-    rows = record(*codes)
+    rows = record(*codes, grade="B")
     assert sum(r.credits for r in rows) == 90
     ex = Approval(
         kind="permission",
@@ -128,5 +128,5 @@ def test_internship_needs_standing_and_documented_eligibility():
     assert not check("CSE 4983", rows).qualified
     assert not check("CSE 4983", rows[:-1], [ex]).qualified
     evidence = check("CSE 4983", rows, [ex])
-    assert evidence.qualified and len(evidence.supplemental) == 2
+    assert evidence.qualified and len(evidence.supplemental) == 3
     assert "2.5 GPA" in evidence.notes[0] and "150 hours" in evidence.notes[0]

@@ -162,7 +162,13 @@ def extra_reasons(req, projected, assignments, progress, loads):
                 ):
                     continue
                 if not enrollment_check(
-                    target.course, target.term, remaining, req.record.approvals, entry, target.topic
+                    target.course,
+                    target.term,
+                    remaining,
+                    req.record.approvals,
+                    entry,
+                    target.topic,
+                    standing=prefs.standing.get(target.term),
                 ).qualified:
                     dependents[row.id].append((target.id, "Required for " + target.course))
             if prefs.minimum and loads[row.term] - row.credits < prefs.minimum:
@@ -330,7 +336,13 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
         ):
             errors.append("Unlisted topic lacks topic-specific permission")
         evidence = enrollment_check(
-            row.course, row.term, projected.attempts, req.record.approvals, entry, row.topic
+            row.course,
+            row.term,
+            projected.attempts,
+            req.record.approvals,
+            entry,
+            row.topic,
+            standing=prefs.standing.get(row.term),
         )
         if not evidence.qualified or item.enrollment != evidence:
             errors.append("Missing or incorrect registration evidence")

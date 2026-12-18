@@ -228,3 +228,35 @@ test("historical audits stay available before the registration snapshot starts",
   await expect(page.getByLabel("Catalog on record")).toHaveValue("2019-2020");
   await expect(page.getByText("0 / 120 applied")).toBeVisible();
 });
+
+test("department GPA basis stays scoped to one course permission", async ({
+  page,
+}) => {
+  await open(page);
+  await page.getByRole("button", { name: "Record", exact: true }).click();
+  await page.getByText(/Approvals \(0\)/).click();
+  await page.getByRole("button", { name: "Add approval" }).click();
+  const form = page.locator("form.approval-fields");
+  await form.getByLabel("Approval type").selectOption("permission");
+  await form.getByLabel("Status").selectOption("documented");
+  await form.getByLabel("Evidence").fill("Synthetic certificate");
+  const basis = form.getByLabel("GPA confirmed by department");
+  await basis.selectOption("institutional");
+  await form.getByLabel("Courses covered").fill("CS 4400");
+  await form.getByRole("button", { name: "Save approval" }).click();
+  await expect(form.getByRole("alert")).toContainText(
+    "CS 4493 or CSE 4983 alone",
+  );
+  await form.getByLabel("Courses covered").fill("CS 4493");
+  await form.getByRole("button", { name: "Save approval" }).click();
+  await expect(page.locator(".approvals")).toContainText(
+    "CS 4493 · institutional GPA",
+  );
+  await page.getByRole("button", { name: /Edit .*permission 1/i }).click();
+  await expect(basis).toHaveValue("institutional");
+  await basis.selectOption("cumulative");
+  await form.getByRole("button", { name: "Save changes" }).click();
+  await expect(page.locator(".approvals")).toContainText(
+    "CS 4493 · cumulative GPA",
+  );
+});

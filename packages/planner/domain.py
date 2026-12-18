@@ -147,6 +147,11 @@ def domain(request: PlanRequest) -> Domain:
             if code in explicit:
                 gaps.append(f"{code} has no reviewed credit value or registration entry.")
             continue
+        if code in explicit and spec.gpa:
+            limit = f"{code} · {spec.gpa.describe()}. Permission cannot waive this minimum. "
+            if spec.gpa.basis == "department":
+                limit += "Both KSU GPAs are checked unless the department confirms one in a course permission. "
+            limits.append(limit + "Request any extra course intended solely to improve GPA.")
         grade = new_grade(request, code)
         level = max(levels[code], 2 if upper_cs(code) else 1)
         if fixed[code]:

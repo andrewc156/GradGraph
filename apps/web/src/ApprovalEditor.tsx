@@ -236,6 +236,26 @@ function ApprovalForm({
                   and evidence of its prerequisite clearance.
                 </small>
                 {field("crn", "Section CRN (optional)", "12345")}
+                <label className="stack">
+                  GPA confirmed by department (optional)
+                  <select
+                    name="gpa_basis"
+                    defaultValue={initial?.gpa_basis ?? ""}
+                    aria-invalid={!!errors.gpa_basis}
+                  >
+                    <option value="">No basis confirmed</option>
+                    <option value="institutional">Institutional GPA</option>
+                    <option value="cumulative">Cumulative GPA</option>
+                  </select>
+                  <small>
+                    For CS 4493 and CSE 4983, the planner checks both GPAs until
+                    the department identifies one. A permission cannot waive the
+                    minimum.
+                  </small>
+                  {errors.gpa_basis && (
+                    <span role="alert">{errors.gpa_basis}</span>
+                  )}
+                </label>
               </>
             )}
             {substitution && (
@@ -418,6 +438,7 @@ export function Approvals({
                     rules.find((r) => r.id === row.rule)?.title ?? row.rule,
                     row.topic,
                     row.crn && "CRN " + row.crn,
+                    row.gpa_basis && row.gpa_basis + " GPA",
                     row.catalog_year && row.catalog_year + " only",
                     row.credits && row.credits + " cr",
                     row.start && "From " + row.start,

@@ -191,6 +191,10 @@ class Attempt(Model):
         )
 
 
+GpaBasis = Literal["institutional", "cumulative"]
+DEPARTMENT_GPA = frozenset({"CS 4493", "CSE 4983"})
+
+
 class Approval(Model):
     kind: Literal[
         "degree",
@@ -217,9 +221,17 @@ class Approval(Model):
     until: Term | None = None
     topic: str = Field(default="", max_length=100)
     credits: int | None = Field(default=None, ge=1, le=30)
+    gpa_basis: GpaBasis | None = Field(default=None, exclude_if=lambda value: value is None)
 
     @model_validator(mode="after")
     def scope(self) -> Self:
+        if self.gpa_basis and (
+            self.kind != "permission"
+            or self.crn
+            or len(self.courses) != 1
+            or self.courses[0] not in DEPARTMENT_GPA
+        ):
+            raise ValueError("Specify the department GPA basis for CS 4493 or CSE 4983 alone")
         if self.catalog_year:
             first, last = map(int, self.catalog_year.split("-"))
             if last != first + 1:

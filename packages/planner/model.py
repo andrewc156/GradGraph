@@ -11,6 +11,7 @@ from .domain import Domain
 from .enrollment import permitted
 from .planning_data import attempts_so_far
 from .predicates import EnrollmentModel
+from .prior_gpa import add_prior_gpa
 from .records import term_number
 from .scenario import PlanRequest, credit_limit
 from .section_model import SectionModel
@@ -144,6 +145,7 @@ class PlanningModel:
                 self.assumption("Finish by " + prefs.deadline)
             )
 
+        add_prior_gpa(model, req, data, self.placements)
         self.enrollment = EnrollmentModel(model, req, data, self.placements)
         self.sections = SectionModel(model, req, data, self.placements, self.assumption)
         self._credits(terms[end - 1] if end else req.record.as_of)

@@ -1,7 +1,7 @@
 import type { Schema } from "./profile";
 
 type Predicate = Schema["Predicate"];
-type Registration = Pick<Schema["Registration"], "rule" | "permission">;
+type Registration = Pick<Schema["Registration"], "rule" | "permission" | "gpa">;
 type Enrollment = Pick<
   Schema["Evidence"],
   "course" | "term" | "used" | "matches"
@@ -115,6 +115,14 @@ function registrationRule(
 
   let text = describe(entry.rule);
   if (entry.permission && !permission) text += " AND department permission";
+  if (entry.gpa) {
+    const basis =
+      entry.gpa.basis === "institutional"
+        ? "institutional"
+        : "department-confirmed";
+    text += ` AND ${basis} GPA of at least ${(entry.gpa.hundredths / 100).toFixed(2)} before this term`;
+    if (entry.gpa.good_standing) text += " AND good academic standing";
+  }
   return { text, links };
 }
 

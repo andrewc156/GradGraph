@@ -185,3 +185,30 @@ it("shows saved decisions and only offers pins for this pathway and direct credi
   expect(html).not.toContain('value="electives.data"');
   expect(html).not.toContain('value="carry.applied"');
 });
+
+it("limits a documented GPA basis to a single course whose department can specify it", () => {
+  const fields = {
+    kind: "permission",
+    status: "documented",
+    evidence: "Synthetic departmental decision",
+    courses: "CSE4983",
+    gpa_basis: "institutional",
+  };
+  expect(submit(fields).data?.gpa_basis).toBe("institutional");
+  expect(
+    submit({ ...fields, courses: "CS 4493", gpa_basis: "cumulative" }).success,
+  ).toBe(true);
+  expect(submit({ ...fields, courses: "CS 4400", gpa_basis: "" }).success).toBe(
+    true,
+  );
+  const invalid: Record<string, string>[] = [
+    { courses: "CS 4400" },
+    { courses: "CSE 4983, CS 4493" },
+    { crn: "123", start: "Spring 2027" },
+    { kind: "repeat" },
+    { gpa_basis: "major" },
+  ];
+  for (const changes of invalid) {
+    expect(submit({ ...fields, ...changes }).success).toBe(false);
+  }
+});

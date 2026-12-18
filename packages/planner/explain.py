@@ -93,6 +93,7 @@ def _chain(request: PlanRequest, base: PlanResult, result: PlanResult, root: str
             request.record.approvals,
             registration(row.course, degree),
             row.topic,
+            standing=request.settings.standing.get(before[row.id].term),
         ).qualified
 
     for item in result.assignments:
@@ -220,7 +221,15 @@ def _assessment(
     current = next((x for x in reversed(future) if x.course == course), None)
     topic = current.topic if current else ""
     rows = [r for r in projected.attempts if not current or r.id != current.id]
-    proof = enrollment_check(course, term, rows, request.record.approvals, entry, topic)
+    proof = enrollment_check(
+        course,
+        term,
+        rows,
+        request.record.approvals,
+        entry,
+        topic,
+        standing=prefs.standing.get(term),
+    )
     report.enrollment = proof
     report.term = term
     found = offering(request, course, term)

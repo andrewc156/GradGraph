@@ -234,6 +234,23 @@ describe("course dependencies", () => {
     ]);
   });
 
+  it("keeps prior GPA tests and standing outside the course links", () => {
+    const { links, rules } = buildGraph({
+      ...scenario,
+      enrollments: [],
+      courses: {
+        [selected]: {
+          ...entry(rule("standing", { hours: 90 })),
+          gpa: { hundredths: 250, basis: "department", good_standing: true },
+        },
+      },
+    });
+    expect(rules.get(selected)).toContain(
+      "GPA of at least 2.50 before this term AND good academic standing",
+    );
+    expect(links).toEqual([]);
+  });
+
   it("keeps standing and permission as conditions without fabricating course links", () => {
     const { links, rules } = buildGraph({
       ...scenario,
