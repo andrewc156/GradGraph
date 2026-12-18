@@ -93,10 +93,7 @@ function isoDate(time: number) {
   return new Date(time).toISOString().slice(0, 10);
 }
 
-export function calendarWeeks(
-  week: Schema["Week"],
-  travel: Settings["travel"],
-) {
+function commitments(week: Schema["Week"]) {
   const blocks: Block[] = [];
   for (const section of week.sections)
     for (const meeting of section.meetings ?? [])
@@ -105,8 +102,16 @@ export function calendarWeeks(
     blocks.push({ kind: "fixed", label, meeting });
   for (const meeting of week.shifts)
     blocks.push({ kind: "shift", label: "Proposed shift", meeting });
+  return blocks;
+}
+
+export function calendarWeeks(
+  week: Schema["Week"],
+  travel: Settings["travel"],
+  horizon: Schema["Week"][] = [],
+) {
+  const blocks = commitments(week);
   if (!blocks.length) return [];
-  blocks.sort((a, b) => a.meeting.start - b.meeting.start);
 
   // UTC is a date counter. Meeting minutes stay on the New York wall clock.
   const first = Math.min(
@@ -116,8 +121,22 @@ export function calendarWeeks(
     ...blocks.map(({ meeting }) => Date.parse(meeting.last)),
   );
   const offset = (new Date(first).getUTCDay() + 6) % 7;
+  const start = first - offset * day;
+  const end = last + ((7 - new Date(last).getUTCDay()) % 7) * day;
+  for (const other of horizon) {
+    if (other.term === week.term) continue;
+    for (const block of commitments(other)) {
+      if (
+        Date.parse(block.meeting.first) <= end &&
+        Date.parse(block.meeting.last) >= start
+      ) {
+        blocks.push({ ...block, label: block.label + " · " + other.term });
+      }
+    }
+  }
+  blocks.sort((a, b) => a.meeting.start - b.meeting.start);
   const weeks = [];
-  for (let time = first - offset * day; time <= last; time += 7 * day) {
+  for (let time = start; time <= last; time += 7 * day) {
     const days = Array.from({ length: 7 }, (_, weekday) => {
       const date = isoDate(time + weekday * day);
       const active = blocks.filter(

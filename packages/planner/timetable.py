@@ -1,4 +1,4 @@
-"""Term-local CP-SAT constraints and witnesses for recurring classes and work."""
+"""CP-SAT constraints for real calendar dates shared by classes and work."""
 
 from collections import Counter, defaultdict
 from dataclasses import dataclass, replace
@@ -15,6 +15,7 @@ type _Expr = int | cp_model.LinearExpr
 
 @dataclass(frozen=True, eq=False)
 class _Block:
+    term: str
     campus: Campus
     start: _Expr
     end: _Expr
@@ -22,11 +23,15 @@ class _Block:
 
 
 @dataclass
-class WeekVars:
+class TermSchedule:
     term: str
     sections: list[tuple[Section, cp_model.IntVar]]
     fixed: list[FixedWork]
     flexible: FlexibleWork | None
+
+
+@dataclass
+class WeekVars(TermSchedule):
     shifts: dict[int, _Block]
     campus_days: _Expr
     changes: _Expr
@@ -73,33 +78,45 @@ def _shifts(model: cp_model.CpModel, work: FlexibleWork, dates: set[date]) -> di
         model.add(length * work.grid >= work.min_minutes * present)
         model.add(length * work.grid <= work.max_minutes)
         start = work.earliest + offset * work.grid
-        shifts[day] = _Block(work.campus, start, start + length * work.grid, present)
+        shifts[day] = _Block(work.term, work.campus, start, start + length * work.grid, present)
         lengths.append(length)
     model.add(sum(lengths) * work.grid == work.target_minutes)
     model.add(sum(s.present for s in shifts.values()) <= work.max_days)
     return shifts
 
 
-def _ordered(model: cp_model.CpModel, blocks: tuple[_Block, ...], shift: _Block | None):
-    """Insert a shift once, choosing its position among distinct meeting starts."""
-    if shift is None or not blocks:
+def _ordered(model: cp_model.CpModel, blocks: tuple[_Block, ...], shifts: tuple[_Block, ...]):
+    """Each active shift occupies exactly one position among the fixed starts."""
+    if not shifts or (not blocks and len(shifts) == 1):
         yield from blocks
-        if shift:
-            yield shift
+        yield from shifts
         return
 
-    positions = []
+    positions = defaultdict(list)
     lower = 0
     groups = groupby(blocks, key=lambda b: b.start)
     for start, group in chain(groups, [(1440, ())]):
         if lower < start:
-            before = model.new_bool_var("shift_before")
-            model.add_linear_constraint(shift.start, lower, start - 1).only_enforce_if(before)
-            positions.append(before)
-            yield replace(shift, present=before)
+            # At a term boundary several flexible jobs can share the same date.
+            # Fill consecutive slots in time order, permitting either job first.
+            previous = 1
+            for _ in shifts:
+                filled = []
+                for shift in shifts:
+                    placed = model.new_bool_var("shift_before")
+                    model.add_linear_constraint(shift.start, lower, start - 1).only_enforce_if(
+                        placed
+                    )
+                    positions[shift].append(placed)
+                    filled.append(placed)
+                    yield replace(shift, present=placed)
+                if len(shifts) > 1:
+                    model.add(sum(filled) <= previous)
+                    previous = sum(filled)
         yield from group
         lower = start
-    model.add(sum(positions) == shift.present)
+    for shift in shifts:
+        model.add(sum(positions[shift]) == shift.present)
 
 
 def _select(model: cp_model.CpModel, flag: cp_model.IntVar, yes: _Expr, no: _Expr):
@@ -110,13 +127,15 @@ def _select(model: cp_model.CpModel, flag: cp_model.IntVar, yes: _Expr, no: _Exp
 
 
 def _day(
-    model: cp_model.CpModel, blocks: tuple[_Block, ...], shift: _Block | None, travel: Travel
-) -> tuple[_Expr, _Expr, _Expr]:
+    model: cp_model.CpModel, blocks: tuple[_Block, ...], shifts: tuple[_Block, ...], travel: Travel
+) -> dict[str, tuple[_Expr, _Expr, _Expr]]:
     end = longest = 0
     seen = model.new_constant(0)
     last = dict.fromkeys(_OTHER_CAMPUS, 0)
-    changes, gaps, shortfalls = [], [], []
-    for block in _ordered(model, blocks, shift):
+    # Attribute each gap and trip once, to the term of the arriving block.
+    terms = defaultdict(lambda: ([], [], []))
+    for block in _ordered(model, blocks, shifts):
+        changes, gaps, shortfalls = terms[block.term]
         present = block.present
         gap = model.new_int_var(0, 1440, "gap")
         model.add(gap == block.start - end).only_enforce_if([seen, present])
@@ -155,7 +174,61 @@ def _day(
         model.add(stayed == last[other] - change)
         last[other] = stayed
         longest = _select(model, present, 0, available)
-    return sum(changes), sum(gaps), sum(shortfalls)
+    return {
+        term: (sum(changes), sum(gaps), sum(shortfalls))
+        for term, (changes, gaps, shortfalls) in terms.items()
+    }
+
+
+def add_timetables(
+    model: cp_model.CpModel, schedules: list[TermSchedule], travel: Travel
+) -> list[WeekVars]:
+    calendar = defaultdict(list)
+    workdays = defaultdict(list)
+    weeks = {}
+    for schedule in schedules:
+        term = schedule.term
+        visits = defaultdict(set)
+        meetings = [
+            (m, selected) for section, selected in schedule.sections for m in section.meetings
+        ]
+        meetings.extend((work.meeting, model.new_constant(1)) for work in schedule.fixed)
+        for meeting, present in meetings:
+            block = _Block(term, meeting.campus, meeting.start, meeting.end, present)
+            for day in meeting.dates():
+                calendar[day].append(block)
+                if block.campus in _OTHER_CAMPUS:
+                    visits[day.weekday()].add(present)
+
+        job = schedule.flexible
+        dates = job.dates() if job else set()
+        shifts = _shifts(model, job, dates) if job else {}
+        for day in dates:
+            workdays[day].append(shifts[day.weekday()])
+        for weekday, shift in shifts.items():
+            if shift.campus in _OTHER_CAMPUS:
+                visits[weekday].add(shift.present)
+        campus_days = []
+        for _, choices in sorted(visits.items()):
+            visit = model.new_bool_var("campus_day")
+            model.add_max_equality(visit, sorted(choices, key=lambda var: var.index))
+            campus_days.append(visit)
+        weeks[term] = WeekVars(
+            term, schedule.sections, schedule.fixed, job, shifts, sum(campus_days), 0, 0, 0
+        )
+
+    # Identical dates share constraints, but each contributes to the totals.
+    patterns = Counter(
+        (tuple(sorted(calendar[d], key=lambda b: b.start)), tuple(workdays[d]))
+        for d in sorted(calendar.keys() | workdays.keys())
+    )
+    for (blocks, jobs), count in patterns.items():
+        for term, (changes, gaps, shortfall) in _day(model, blocks, jobs, travel).items():
+            week = weeks[term]
+            week.changes += count * changes
+            week.gaps += count * gaps
+            week.travel_shortfall += count * shortfall
+    return list(weeks.values())
 
 
 def add_timetable(
@@ -166,39 +239,5 @@ def add_timetable(
     flexible: FlexibleWork | None,
     travel: Travel,
 ) -> WeekVars:
-    calendar = defaultdict(list)
-    visits = defaultdict(set)
-    meetings = [(m, selected) for section, selected in sections for m in section.meetings]
-    meetings.extend((work.meeting, model.new_constant(1)) for work in fixed)
-    for meeting, present in sorted(meetings, key=lambda item: item[0].start):
-        block = _Block(meeting.campus, meeting.start, meeting.end, present)
-        for day in meeting.dates():
-            calendar[day].append(block)
-            if block.campus in _OTHER_CAMPUS:
-                visits[day.weekday()].add(present)
-
-    dates = flexible.dates() if flexible else set()
-    shifts = _shifts(model, flexible, dates) if flexible else {}
-    for weekday, shift in shifts.items():
-        if shift.campus in _OTHER_CAMPUS:
-            visits[weekday].add(shift.present)
-    campus_days = []
-    for choices in visits.values():
-        visit = model.new_bool_var("campus_day")
-        model.add_max_equality(visit, list(choices))
-        campus_days.append(visit)
-
-    # Identical dates share constraints, but each contributes to the term totals.
-    patterns = Counter(
-        (tuple(calendar[d]), shifts[d.weekday()] if d in dates else None)
-        for d in sorted(calendar.keys() | dates)
-    )
-    changes = gaps = shortfall = 0
-    for (blocks, shift), count in patterns.items():
-        trips, idle, missing = _day(model, blocks, shift, travel)
-        changes += count * trips
-        gaps += count * idle
-        shortfall += count * missing
-    return WeekVars(
-        term, sections, fixed, flexible, shifts, sum(campus_days), changes, gaps, shortfall
-    )
+    schedule = TermSchedule(term, sections, fixed, flexible)
+    return add_timetables(model, [schedule], travel)[0]

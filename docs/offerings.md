@@ -51,6 +51,12 @@ unrecognized fields, unsafe labels and invalid dates or times.
   inclusive `first` and `last` dates, and any `exceptions`. Mark unscheduled required components with `arranged`.
   Use `links` to map another course to its compatible CRNs.
 
+## Read the calendar
+
+A day follows the New York calendar, even where short sessions from different terms overlap. The Week view labels events from a neighboring term. Calendar export includes each occurrence once. The planner orders all classes, fixed work and proposed shifts on each shared day. A meeting ending at 10 a.m. leaves 30 minutes before a 10:30 a.m. commitment. A live online class in that interval splits the time available for travel.
+
+The planner counts distinct physical weekdays per term. It counts actual idle minutes and trips across the full date range, assigning each gap or transition to the term of the arriving event. See [examples at a term boundary](../tests/test_shared_dates.py) and [3,072 possible shift pairs](../tests/test_shift_orders.py) across 48 schedules.
+
 ## Interpret the dated forecast
 
 The [source record](../data/sources/forecast.json) retains the URL, capture time, SHA-256 digests,

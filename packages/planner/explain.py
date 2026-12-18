@@ -149,12 +149,16 @@ def _section_issues(request, base, report, entry, current):
             return [f"Locked section {lock} is missing from this schedule."]
         return ["This term requires an open section with verified timing."] if strict else []
 
-    fixed = [job.meeting for job in prefs.fixed if job.term == term]
+    fixed = [job.meeting for job in prefs.fixed]
     movable = []
     for week in base.weeks:
-        if week.term == term:
-            movable.extend(week.shifts)
-            movable.extend(m for s in week.sections if s.course != course for m in s.meetings)
+        movable.extend(week.shifts)
+        movable.extend(
+            m
+            for s in week.sections
+            if not current or (s.course, s.term) != (course, current.term)
+            for m in s.meetings
+        )
 
     def time(minutes):
         return f"{minutes // 60:02d}:{minutes % 60:02d}"

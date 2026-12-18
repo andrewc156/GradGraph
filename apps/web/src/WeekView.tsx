@@ -69,12 +69,17 @@ function Pattern({ meeting }: { meeting: Schema["Meeting"] }) {
 
 function Calendar({
   week,
+  horizon,
   travel,
 }: {
   week: Week;
+  horizon: Week[];
   travel: Settings["travel"];
 }) {
-  const weeks = useMemo(() => calendarWeeks(week, travel), [week, travel]);
+  const weeks = useMemo(
+    () => calendarWeeks(week, travel, horizon),
+    [week, travel, horizon],
+  );
   const [monday, setMonday] = useState("");
   const current =
     weeks.find((w) => w.monday === monday) ??
@@ -385,7 +390,12 @@ export function WeekView({ plan, settings, snapshot, onChange }: Props) {
           ))}
         </div>
       )}
-      <Calendar key={week.term} week={week} travel={settings.travel} />
+      <Calendar
+        key={week.term}
+        week={week}
+        horizon={weeks}
+        travel={settings.travel}
+      />
       {week.sections.length > 0 && (
         <>
           <h2>Sections</h2>

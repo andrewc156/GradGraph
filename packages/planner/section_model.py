@@ -9,7 +9,7 @@ from .enrollment import PAIRS, advising_caution, meets_grade, permitted
 from .planning_data import offering
 from .scenario import PlanRequest
 from .schedule import Section
-from .timetable import add_timetable
+from .timetable import TermSchedule, add_timetables
 
 
 def can_select(req: PlanRequest, section: Section, option: Option) -> bool:
@@ -50,7 +50,7 @@ class SectionModel:
         self.penalty = []
         self.unlisted = []
         self.uncertain = []
-        self.weeks = []
+        schedules = []
         self.unavailable = set()
         blocked_start = assumption("Hard start-time limit") if prefs.hard_start else None
         for i, term in enumerate(prefs.calendar):
@@ -181,8 +181,8 @@ class SectionModel:
                             model.add_at_most_one(v, w)
             fixed = [f for f in prefs.fixed if f.term == term]
             flexible = next((f for f in prefs.flexible if f.term == term), None)
-            week = add_timetable(model, term, slots, fixed, flexible, prefs.travel)
-            self.weeks.append(week)
+            schedules.append(TermSchedule(term, slots, fixed, flexible))
+        self.weeks = add_timetables(model, schedules, prefs.travel)
         self.campus_days = sum(w.campus_days for w in self.weeks)
         self.changes = sum(w.changes for w in self.weeks)
         self.gaps = sum(w.gaps for w in self.weeks)

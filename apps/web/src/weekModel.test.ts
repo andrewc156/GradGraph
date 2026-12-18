@@ -186,3 +186,39 @@ it("pins the section term, changes the CRN and releases only that lock", () => {
     pins: { ...initial.pins, "CS 3305": "Spring 2027" },
   });
 });
+
+it("shows commitments from a bordering term once and checks the actual commute", () => {
+  const summer = {
+    ...week,
+    term: "Summer 2027",
+    sections: [],
+    fixed: [],
+    shifts: [
+      {
+        ...job.meeting,
+        campus: "Kennesaw" as const,
+        days: [0],
+        first: "2027-05-03",
+        last: "2027-06-07",
+        exceptions: [],
+        start: 625,
+        end: 685,
+      },
+    ],
+  };
+  const horizon = [week, summer];
+  const fromSpring = calendarWeeks(week, travel, horizon);
+  const fromSummer = calendarWeeks(summer, travel, horizon);
+  for (const shared of [fromSpring.at(-1), fromSummer[0]]) {
+    expect(shared).toMatchObject({
+      monday: "2027-05-03",
+      gaps: 10,
+      shortfall: 35,
+      changes: 1,
+    });
+    expect(shared?.days[0].blocks).toHaveLength(2);
+  }
+  expect(fromSpring.at(-1)?.days[0].blocks[1].label).toContain("Summer 2027");
+  expect(fromSummer[0].days[0].blocks[0].label).toContain("Spring 2027");
+  expect(calendarWeeks(week, travel).at(-1)?.days[0].blocks).toHaveLength(1);
+});

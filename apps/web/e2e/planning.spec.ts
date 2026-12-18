@@ -260,3 +260,65 @@ test("department GPA basis stays scoped to one course permission", async ({
     "CS 4493 · cumulative GPA",
   );
 });
+
+test("a job in a bordering term is visible in the actual week and affects travel", async ({
+  page,
+}) => {
+  const job = {
+    label: "Orientation",
+    term: "Summer 2027",
+    meeting: {
+      first: "2027-05-03",
+      last: "2027-05-03",
+      days: [0],
+      start: 625,
+      end: 685,
+      campus: "Kennesaw",
+    },
+  };
+  const file = {
+    format: "gradgraph.plan",
+    revision: 1,
+    timeline: {},
+    inputs: {
+      ...degree,
+      settings: {
+        ...degree.settings,
+        fixed: [...degree.settings.fixed, job],
+        travel: { between: 45, local: 0, hard: false },
+      },
+    },
+  };
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open plan", exact: true }).click();
+  await page.getByLabel("Import plan JSON").setInputFiles({
+    name: "shared-day.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(file)),
+  });
+  page.once("dialog", (d) => d.accept());
+  await page.getByRole("button", { name: "Check and open plan" }).click();
+  await expect(page.getByText("93 / 120 applied")).toBeVisible();
+  await page.getByRole("button", { name: "Plan", exact: true }).click();
+  await expect(page.locator(".plan-summary h2")).toHaveText("Fall 2027");
+  await page.getByRole("button", { name: "Week", exact: true }).click();
+  await page.getByLabel("Week of").selectOption("2027-05-03");
+  await expect(page.locator(".week-calendar")).toContainText(
+    "Orientation · Summer 2027",
+  );
+  await expect(page.locator(".week-summary")).toContainText(
+    "Travel short by 35 min",
+  );
+  await page
+    .locator(".week-header")
+    .getByLabel("Term")
+    .selectOption("Summer 2027");
+  await expect(page.locator(".week-calendar")).toContainText(
+    "CS 3305 · Spring 2027",
+  );
+  await page.locator(".week-agenda summary").click();
+  await expect(page.locator(".week-agenda")).toContainText(
+    "CS 3305 · Spring 2027",
+  );
+  await expect(page.locator(".week-travel")).toContainText("10 min available");
+});
