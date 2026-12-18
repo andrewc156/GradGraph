@@ -440,7 +440,7 @@ def test_online_impacts_math_recommendations_do_not_override_the_archived_must()
             science_math_notes(change, facts)
 
 
-@pytest.mark.parametrize("year", [OLD, "2025-2026", YEAR])
+@pytest.mark.parametrize("year", [OLD, "2023-2024", "2024-2025", "2025-2026", YEAR])
 def test_grading_article_checks_each_letter_and_points(year):
     facts = edition(year)
     if year == OLD:
@@ -470,6 +470,9 @@ def test_grading_article_checks_each_letter_and_points(year):
     "year,printed,field",
     [
         (OLD, "102", "Lower Division Major Requirements"),
+        ("2023-2024", "1102", "Lower Division Major Requirements (Area F)"),
+        ("2024-2025", "1102", "the Core Field Requirements"),
+        ("2025-2026", "1102", "the Core Field Requirements"),
         (YEAR, "1102", "the Core Field Requirements"),
     ],
 )

@@ -524,6 +524,32 @@
       "effective_until": "Summer 2025",
       "review_state": "checked",
       "finding": "Verified the undergraduate policy index and graduation section for this edition. Grade thresholds have separate sources."
+    },
+    {
+      "source_id": "live.grading.2024-2025",
+      "edition": "2024-2025",
+      "locator": "3.1 / grading scale",
+      "retrieved_at": "2026-12-18T20:34:15.373723+00:00",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=72&navoid=6880",
+      "content_hash": "f75d35d7cdbd7a53c261c1ca2ee6196d789f98d5a186fd848735818c2727a999",
+      "format": "rendered text",
+      "effective_from": "Fall 2024",
+      "effective_until": "Summer 2025",
+      "review_state": "checked",
+      "finding": "The article assigns A through D four through one quality points per hour. D is passing and F earns zero points."
+    },
+    {
+      "source_id": "live.graduation.2024-2025",
+      "edition": "2024-2025",
+      "locator": "5.1 / graduation and 5.11 / campus writing",
+      "retrieved_at": "2026-12-18T20:32:11.703569+00:00",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=72&navoid=6882",
+      "content_hash": "08aa0934468130f400dbbb5008af963a1d5c995ac5f136777f5de1a15e217a84",
+      "format": "rendered text",
+      "effective_from": "Fall 2024",
+      "effective_until": "Summer 2025",
+      "review_state": "checked",
+      "finding": "ENGL 1101 and ENGL 1102 require C. The major C minimum also covers the Core Field Requirements."
     }
   ],
   "notes": [

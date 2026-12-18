@@ -357,7 +357,7 @@ The [wider credit index](../data/sources/course_hours/2022-2023.csv) covers 3,03
 
 ## 2023-2024
 
-Revision [ca94423c70673152](../data/sources/editions/2023-2024.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [e55aa95a112d7a7c](../data/sources/editions/2023-2024.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 113 of 113 named courses. [Dated entries and page numbers](../data/sources/editions/2023-2024.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -372,6 +372,8 @@ The [wider credit index](../data/sources/course_hours/2023-2024.csv) covers 3,08
 - [Online BSCS / math and lab requirements and the 40-hour major](https://catalog.kennesaw.edu/preview_program.php?catoid=68&poid=8282&returnto=5468) · 2026-12-18 · conflict. The BSCS program permits MATH 1113 or higher in A2 and MATH 1179 or higher in D1. Use two approved four-hour lab sciences. Confirm the A2 placement because the general education science note names MATH 1113.
 - [Online general education / A2, D1 and D2 for science majors](https://catalog.kennesaw.edu/content.php?catoid=68&navoid=5466) · 2026-12-18 · conflict. The core science note requires MATH 1113 in A2. The BSCS program also permits higher math. D1 permits MATH 1179 or higher. Eight science pairs and two physics exclusions apply.
 - [Academic policies / contents](https://catalog.kennesaw.edu/content.php?catoid=68&navoid=5849) · 2026-12-18 · checked. Verified the undergraduate policy index and graduation section for this edition. Grade thresholds have separate sources.
+- [3.1 / grading scale](https://catalog.kennesaw.edu/content.php?catoid=68&navoid=5844) · 2026-12-18 · checked. The article assigns A through D four through one quality points per hour. D is passing and F earns zero points.
+- [5.1 / graduation and 5.11 / campus writing](https://catalog.kennesaw.edu/content.php?catoid=68&navoid=5846) · 2026-12-18 · checked. ENGL 1101 and ENGL 1102 require C. The major C minimum also covers the lower division major requirements in Area F.
 
 - Use two distinct approved laboratory sciences. Overlapping physics sets cannot both count. Each major carryover requires a real surplus.
 - The BSCS entry permits MATH 1113 or higher for A2. The general science note names MATH 1113. Confirm a higher placement before relying on that option.
@@ -381,7 +383,7 @@ The [wider credit index](../data/sources/course_hours/2023-2024.csv) covers 3,08
 
 ## 2024-2025
 
-Revision [fbb0991a0d64520f](../data/sources/editions/2024-2025.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
+Revision [a65e584d72c93444](../data/sources/editions/2024-2025.json). Options include General electives, Artificial Intelligence, Data Science, Cyber and Network Security.
 
 Course descriptions checked for 126 of 126 named courses. [Dated entries and page numbers](../data/sources/editions/2024-2025.json) appear under `course_details`. The description supplies the display title when a list uses different wording.
 
@@ -396,6 +398,8 @@ The [wider credit index](../data/sources/course_hours/2024-2025.csv) covers 3,10
 - [Grading scale / PDF p. 63](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2024-2025-undergrad-catalog.pdf#page=63) · 2026-12-17 · checked. D is a passing grade. Apply higher English composition, major, field and progression minimums separately. Check approved transfer equivalencies and prerequisites before enrollment.
 - [Online Core IMPACTS / M, Applied Math and Natural Sciences](https://catalog.kennesaw.edu/content.php?catoid=72&navoid=6731) · 2026-12-18 · conflict. The online core recommends MATH 1113 or higher and MATH 1179 or higher for science majors. The PDF requires those minima. Both versions specify two four-hour course pairs from the eight science and engineering rows, with both physics exclusions.
 - [Academic policies / contents](https://catalog.kennesaw.edu/content.php?catoid=72&navoid=6885) · 2026-12-18 · checked. Verified the undergraduate policy index and graduation section for this edition. Grade thresholds have separate sources.
+- [3.1 / grading scale](https://catalog.kennesaw.edu/content.php?catoid=72&navoid=6880) · 2026-12-18 · checked. The article assigns A through D four through one quality points per hour. D is passing and F earns zero points.
+- [5.1 / graduation and 5.11 / campus writing](https://catalog.kennesaw.edu/content.php?catoid=72&navoid=6882) · 2026-12-18 · checked. ENGL 1101 and ENGL 1102 require C. The major C minimum also covers the Core Field Requirements.
 
 - Use two distinct approved laboratory sciences. Overlapping physics sets cannot both count. Each major carryover requires a real surplus.
 - The online BSCS entry, archive PDF, course description and CCSE sheet all list CSE 3801. Verify a different prefix with advising. The C field minimum and B progression rule are separate checks.

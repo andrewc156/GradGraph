@@ -595,6 +595,8 @@ def graduation(lines: list[str], facts: Facts) -> dict[str, int]:
         if facts.year >= "2024"
         else "Lower Division Major Requirements"
     )
+    if facts.year == "2023-2024":
+        field += " (Area F)"
     if (
         body.count(
             'Complete the chosen program of study with the grade of "C" or better in all courses listed under the major, including those listed as '
