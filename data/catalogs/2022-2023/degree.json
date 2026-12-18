@@ -1,5 +1,5 @@
 {
-  "version": "fb019500268a7ac0",
+  "version": "bb840d277047e263",
   "year": "2022-2023",
   "program": "Computer Science, B.S.",
   "institution": "Kennesaw State University",
@@ -2425,6 +2425,32 @@
       "review_state": "checked",
       "format": "rendered text",
       "finding": "Verified the undergraduate policy index and graduation section for this edition. Grade thresholds have separate sources."
+    },
+    {
+      "source_id": "live.grading.2022-2023",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=60&navoid=4496",
+      "edition": "2022-2023",
+      "locator": "Grading System / final grades and quality points",
+      "retrieved_at": "2026-12-18T20:42:30.428066+00:00",
+      "content_hash": "17376c60758a92fcf5c95bf84c57c72c3f50eff078e9518f23b4121d64711999",
+      "effective_from": "Fall 2022",
+      "effective_until": "Summer 2023",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "The article assigns A through D four through one quality points per hour. D is passing and F earns zero points."
+    },
+    {
+      "source_id": "live.graduation.2022-2023",
+      "url": "https://catalog.kennesaw.edu/content.php?catoid=60&navoid=4498",
+      "edition": "2022-2023",
+      "locator": "Graduation Requirements / ENGL 1101 and 1102, The Campus Writing Requirement",
+      "retrieved_at": "2026-12-18T20:40:26.575118+00:00",
+      "content_hash": "bde066079b54984bdd157a1c5f10528e4389b50f86a571db5facd2a0cd775842",
+      "effective_from": "Fall 2022",
+      "effective_until": "Summer 2023",
+      "review_state": "checked",
+      "format": "rendered text",
+      "finding": "ENGL 1101 and ENGL 1102 require C. The major C minimum also covers lower division major requirements."
     }
   ],
   "notes": [
