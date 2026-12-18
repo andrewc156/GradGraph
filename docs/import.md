@@ -66,9 +66,13 @@ For an independent check, save the full displayed text of the original KSU page 
 uv run python -m scripts.publication_evidence 2026-2027 degree /path/to/degree.txt
 uv run python -m scripts.publication_evidence 2026-2027 core /path/to/core.txt
 uv run python -m scripts.publication_evidence 2025-2026 policies /path/to/policies.txt
+uv run python -m scripts.publication_evidence 2026-2027 grading /path/to/grading.txt
+uv run python -m scripts.publication_evidence 2026-2027 graduation /path/to/graduation.txt
 ```
 
 The [page checks](../scripts/publication_evidence.py) match the active publication and article to the source index. The degree check compares named courses **inside** each block, including the separate required and elective lists for each concentration. The core check compares each subgroup. Where the BSCS narrows a wider university list, the check tests inclusion. For the 40-hour major the check also compares both one-hour carryovers. It distinguishes the program’s math and science floors in 2020–24 from the online Core IMPACTS recommendations. Read the core and BSCS publications together. Review all footnotes, carryover, minimum grades and mandatory versus recommended wording. The policy index establishes publication identity only. Follow the dated policy sources for the rules themselves.
+
+Follow the grading and graduation links in each policy index, including links on images. Record both navigation IDs in `POLICY_ARTICLES`. The grading check compares all five letter grades and point values. The graduation check compares composition, field and major minimums, including the separate campus writing paragraph. These checks establish grade rules for historical coursework. The [graduation checks](../packages/planner/graduation.py) for a prospective plan use the policy projected to apply at graduation.
 
 When the BSCS requires a narrower choice, keep the allowed program choices in the degree rules. Use `core_restrictions` to link the affected core requirements to the specific BSCS source. If two publications differ on a particular placement, set a `review_leads` question with `trigger` set to `applied`. It appears only when a course actually fills that slot. Omit the trigger for a possible match that still needs a decision. For example, the [2017–18 BSCS](https://catalog.kennesaw.edu/preview_program.php?catoid=34&poid=3897&returnto=2697) specifies three science sequences. Its [general STEM list](https://catalog.kennesaw.edu/preview_program.php?catoid=34&poid=3977) includes a fourth. The source file preserves both lists and a review question for introductory physics. Use `core_guidance` when the program recommends a choice without requiring it.
 

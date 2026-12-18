@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 from unicodedata import normalize
 
-from packages.planner.catalog import EDITIONS, YEARS
+from packages.planner.catalog import CURRENT, EDITIONS, YEARS, policy_sources
 from scripts.catalogs import SOURCES, Facts
 from scripts.course_evidence import active_publication
 from scripts.import_catalog import (
@@ -519,6 +519,86 @@ def policies(lines: list[str]) -> dict[str, int]:
     return {"index": 1}
 
 
+# (grading, graduation) from the links in each edition's academic policy index.
+POLICY_ARTICLES = {
+    "2016-2017": (2335, 2337),
+    "2017-2018": (2678, 2680),
+    "2018-2019": (3018, 3020),
+    "2019-2020": (3167, 3169),
+    "2020-2021": (3700, 3702),
+    "2021-2022": (3971, 3973),
+    "2022-2023": (4496, 4498),
+    "2023-2024": (5844, 5846),
+    "2024-2025": (6880, 6882),
+    "2025-2026": (8254, 8256),
+    "2026-2027": (9271, 9273),
+}
+
+
+def article_url(kind: str, year: str) -> str:
+    if kind in PAGES:
+        return EDITIONS[year][PAGES[kind]]
+    if kind not in {"grading", "graduation"} or year not in POLICY_ARTICLES:
+        raise ValueError("Review the grading and graduation links in the policy index")
+    grading_id, graduation_id = POLICY_ARTICLES[year]
+    navoid = grading_id if kind == "grading" else graduation_id
+    return f"https://catalog.kennesaw.edu/content.php?catoid={EDITIONS[year]['catoid']}&navoid={navoid}"
+
+
+def grading(lines: list[str], facts: Facts) -> dict[str, int]:
+    """Recheck the passing grade and every column of the ordinary grade scale."""
+    if "grading" not in lines[0].lower():
+        raise ValueError("Expected the grading article")
+    cells = " ".join(lines)
+    if facts.year == "2016-2017":
+        labels = [
+            "Excellent",
+            "Good",
+            "Satisfactory",
+            "Passing, but less than satisfactory",
+            "Failing",
+        ]
+    else:
+        labels = ["(Excellent)", "(Good)", "(Satisfactory)", "(Passing)", "(Failure)"]
+    rows = [
+        f"{grade} {label} {4 - i}.00"
+        for i, (grade, label) in enumerate(zip("ABCDF", labels, strict=True))
+    ]
+    if cells.count(" ".join(rows)) != 1:
+        raise ValueError("Review the grade scale and the passing value of D")
+    return {"grade scale": len(rows)}
+
+
+def graduation(lines: list[str], facts: Facts) -> dict[str, int]:
+    """Check composition and both divisions of the major, separately from current graduation."""
+    if "graduation" not in lines[0].lower():
+        raise ValueError("Expected the graduation article")
+    if not any("Campus Writing Requirement" in line and "1102" in line for line in lines):
+        raise ValueError("Missing campus writing requirement")
+    body = " ".join(lines).replace("“", '"').replace("”", '"')
+    if body.count('A grade of "C" or better is required for ENGL 1101 and ENGL 1102.') != 1:
+        raise ValueError("Check both composition minimum grades")
+    # The writing section supplies the full ENGL 1102 number in 2016–17.
+    second = "102" if facts.year == "2016-2017" else "1102"
+    if f'ENGL 1101 AND ENGL {second} require a grade of "C" or higher' not in body:
+        raise ValueError("Compare general education with the campus writing requirement")
+    field = (
+        "the Core Field Requirements"
+        if facts.year >= "2024"
+        else "Lower Division Major Requirements"
+    )
+    if (
+        body.count(
+            'Complete the chosen program of study with the grade of "C" or better in all courses listed under the major, including those listed as '
+            + field
+            + "."
+        )
+        != 1
+    ):
+        raise ValueError("Check the major and field grade minimums")
+    return {"composition": 2, "major and field": 2}
+
+
 def review(page: Path, kind: str, facts: Facts, *, candidate: bool = False) -> dict[str, int]:
     if page.suffix != ".txt" or page.stat().st_size > 1024**2:
         raise ValueError("Provide a full rendered article up to 1 MiB")
@@ -527,7 +607,7 @@ def review(page: Path, kind: str, facts: Facts, *, candidate: bool = False) -> d
         raise ValueError("Unexpected metadata size")
     raw = page.read_bytes()
     meta = json.loads(meta_file.read_text())
-    url = EDITIONS[facts.year][PAGES[kind]]
+    url = article_url(kind, facts.year)
     if (
         not matches_url(meta["url"], url)
         or meta["format"] != "rendered text"
@@ -538,7 +618,12 @@ def review(page: Path, kind: str, facts: Facts, *, candidate: bool = False) -> d
         raise TypeError("Missing retrieval timestamp")
     TIMESTAMP.validate_python(meta["retrieved_at"])
     lines = content(raw.decode(), facts.year)
-    counts = {"degree": program, "core": general_education}.get(kind)
+    counts = {
+        "degree": program,
+        "core": general_education,
+        "graduation": graduation,
+        "grading": grading,
+    }.get(kind)
     checked = counts(lines, facts) if counts else policies(lines)
     if not candidate and not any(
         ref.review_state != "unavailable"
@@ -547,7 +632,7 @@ def review(page: Path, kind: str, facts: Facts, *, candidate: bool = False) -> d
         and ref.content_hash == meta["content_hash"]
         and ref.retrieved_at == meta["retrieved_at"]
         and ref.format == meta["format"]
-        for ref in facts.sources
+        for ref in [*facts.sources, *(policy_sources() if facts.year == CURRENT else ())]
     ):
         raise ValueError("The page is not in this edition's reviewed ledger")
     return checked
@@ -556,7 +641,7 @@ def review(page: Path, kind: str, facts: Facts, *, candidate: bool = False) -> d
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("year", choices=YEARS)
-    parser.add_argument("kind", choices=PAGES)
+    parser.add_argument("kind", choices=[*PAGES, "grading", "graduation"])
     parser.add_argument("page", type=Path)
     parser.add_argument(
         "--candidate",
@@ -570,7 +655,8 @@ def main():
     except (OSError, KeyError, ValueError, TypeError) as exc:
         parser.error(str(exc))
     state = "candidate" if args.candidate else "reviewed"
-    print(f"{args.year} {args.kind} · {state} · {len(checked)} blocks checked")
+    blocks = "block" if len(checked) == 1 else "blocks"
+    print(f"{args.year} {args.kind} · {state} · {len(checked)} {blocks} checked")
 
 
 if __name__ == "__main__":

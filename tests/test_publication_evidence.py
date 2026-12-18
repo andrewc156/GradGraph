@@ -9,9 +9,12 @@ from packages.planner.catalog import EDITIONS
 from scripts.publication_evidence import (
     SOURCES,
     Facts,
+    article_url,
     content,
     early_major_requirements,
     general_education,
+    grading,
+    graduation,
     higher_math,
     major_carryovers,
     program,
@@ -435,3 +438,94 @@ def test_online_impacts_math_recommendations_do_not_override_the_archived_must()
     ]:
         with pytest.raises(ValueError, match="footnotes"):
             science_math_notes(change, facts)
+
+
+@pytest.mark.parametrize("year", [OLD, "2025-2026", YEAR])
+def test_grading_article_checks_each_letter_and_points(year):
+    facts = edition(year)
+    if year == OLD:
+        labels = [
+            "Excellent",
+            "Good",
+            "Satisfactory",
+            "Passing, but less than satisfactory",
+            "Failing",
+        ]
+    else:
+        labels = ["(Excellent)", "(Good)", "(Satisfactory)", "(Passing)", "(Failure)"]
+    body = ["Grading policies"] + [
+        f"{c} {s} {p}.00" for c, s, p in zip("ABCDF", labels, "43210", strict=True)
+    ]
+    assert grading(body, facts) == {"grade scale": 5}
+    for index in range(1, len(body)):
+        altered = body.copy()
+        altered[index] = altered[index].replace(".00", ".01")
+        with pytest.raises(ValueError, match="grade scale"):
+            grading(altered, facts)
+    with pytest.raises(ValueError):
+        grading([*body, *body], facts)
+
+
+@pytest.mark.parametrize(
+    "year,printed,field",
+    [
+        (OLD, "102", "Lower Division Major Requirements"),
+        (YEAR, "1102", "the Core Field Requirements"),
+    ],
+)
+def test_campus_writing_and_major_minimums_are_checked_independently(year, printed, field):
+    facts = edition(year)
+    article = [
+        "Graduation requirements",
+        f"ENGL 1101 AND ENGL {printed} require a grade of “C” or higher",
+        "Complete the chosen program of study with the grade of “C” or better in all courses listed under the major, including those listed as "
+        + field
+        + ".",
+        "ENGL 1101 and 1102 – Campus Writing Requirement",
+        "A grade of “C” or better is required for ENGL 1101 and ENGL 1102.",
+    ]
+    assert graduation(article, facts) == {"composition": 2, "major and field": 2}
+    for i in (1, 2, 4):
+        altered = article.copy()
+        altered[i] = altered[i].replace("“C”", "“D”")
+        with pytest.raises(ValueError):
+            graduation(altered, facts)
+    with pytest.raises(ValueError, match="field"):
+        graduation([s.replace(field, "some courses") for s in article], facts)
+    with pytest.raises(ValueError, match="composition"):
+        graduation([*article[:-1], article[-1].replace("1102", "102")], facts)
+
+
+def test_candidate_requires_the_linked_policy_article_not_just_the_right_year(tmp_path):
+    path = tmp_path / "grades.txt"
+    text = full_text(
+        [
+            "Grading Policies",
+            "A (Excellent) 4.00 B (Good) 3.00 C (Satisfactory) 2.00 D (Passing) 1.00 F (Failure) 0.00",
+        ]
+    )
+    path.write_text(text)
+
+    def check(url, candidate=True):
+        path.with_suffix(".meta").write_text(
+            json.dumps(
+                {
+                    "url": url,
+                    "content_hash": hashlib.sha256(path.read_bytes()).hexdigest(),
+                    "format": "rendered text",
+                    "retrieved_at": "2026-12-18T10:00:00Z",
+                }
+            )
+        )
+        return review(path, "grading", edition(), candidate=candidate)
+
+    assert check(article_url("grading", YEAR)) == {"grade scale": 5}
+    for other in (
+        article_url("graduation", YEAR),
+        article_url("grading", "2025-2026"),
+        article_url("policies", YEAR),
+    ):
+        with pytest.raises(ValueError, match="URL"):
+            check(other)
+    with pytest.raises(ValueError, match="ledger"):
+        check(article_url("grading", YEAR), False)
