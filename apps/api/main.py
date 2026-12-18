@@ -5,6 +5,7 @@ from typing import Literal
 from fastapi import APIRouter, FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from fastapi.routing import APIRoute
 from fastapi.staticfiles import StaticFiles
 
 from packages.planner.alternatives import ComparedPlans, ScenarioComparison, compare_plans
@@ -17,7 +18,7 @@ from packages.planner.directory import CreditDirectory, credit_directory
 from packages.planner.enrollment import Rulebook, rulebook
 from packages.planner.explain import ExplainRequest, Explanation, explain
 from packages.planner.gpa import GpaRequest, GpaResult, compute_gpa
-from packages.planner.import_limits import PLAN_FILE_BYTES, REQUEST_BYTES
+from packages.planner.import_limits import PLAN_FILE_BYTES, REQUEST_BYTES, decode_json
 from packages.planner.library import CatalogSummary, library
 from packages.planner.offerings import ImportRequest, import_sections
 from packages.planner.outcome import PlanResult
@@ -28,12 +29,31 @@ from packages.planner.semester import CreditComparison, compare_credits
 from packages.planner.solve import solve_plan
 
 
+class PlannerRequest(Request):
+    async def json(self):
+        raw = await self.body()
+        try:
+            return decode_json(raw)
+        except ValueError as exc:
+            raise HTTPException(422, detail=[{"loc": ["body"], "msg": str(exc)}]) from exc
+
+
+class PlannerRoute(APIRoute):
+    def get_route_handler(self):
+        handler = super().get_route_handler()
+
+        async def parse(request: Request):
+            return await handler(PlannerRequest(request.scope, request.receive))
+
+        return parse
+
+
 class SamplePlan(SampleRequest):
     kind: Literal["sample"]
 
 
 app = FastAPI(title="GradGraph", version="1.0.0", docs_url=None, redoc_url=None)
-api = APIRouter(max_body_size=REQUEST_BYTES)
+api = APIRouter(max_body_size=REQUEST_BYTES, route_class=PlannerRoute)
 
 
 @app.middleware("http")

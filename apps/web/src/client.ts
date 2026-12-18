@@ -9,16 +9,24 @@ const errors = z.object({
     }),
   ),
 });
-export async function api<T>(
+export function api<T>(
   path: string,
   data?: unknown,
   signal?: AbortSignal,
 ): Promise<T> {
+  return sendJson<T>(path, JSON.stringify(data), signal);
+}
+
+export async function sendJson<T>(
+  path: string,
+  body: string | undefined,
+  signal?: AbortSignal,
+): Promise<T> {
   const response = await fetch((import.meta.env.DEV ? "/api" : "") + path, {
     signal,
-    method: data === undefined ? "GET" : "POST",
+    method: body === undefined ? "GET" : "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
+    body,
   });
   if (!response.ok) {
     const result = errors.safeParse(
@@ -51,7 +59,7 @@ export function useApi<T>(
   useEffect(() => {
     if (!enabled) return;
     const task = new AbortController();
-    api<T>(path, payload ? JSON.parse(payload) : undefined, task.signal)
+    sendJson<T>(path, payload, task.signal)
       .then((value) => {
         if (!task.signal.aborted)
           setResult({ key, response: { state: "ready", value } });

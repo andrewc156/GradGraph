@@ -2,7 +2,7 @@
 
 from typing import Literal, Self
 
-from pydantic import Field, model_validator
+from pydantic import Field, field_validator, model_validator
 
 from .catalog import catalog
 from .history import Timeline
@@ -31,6 +31,13 @@ class PlanFile(SavedPlan):
     timeline: Timeline
     baseline: SavedPlan | None = None
     experiments: list[Experiment] = Field(default_factory=list, max_length=50)
+
+    @field_validator("revision", mode="before")
+    @classmethod
+    def exact_revision(cls, value: object) -> int:
+        if type(value) is not int:
+            raise ValueError("The revision must be an integer")
+        return value
 
     @model_validator(mode="after")
     def one_record(self) -> Self:

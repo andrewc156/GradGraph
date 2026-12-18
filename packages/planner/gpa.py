@@ -43,7 +43,7 @@ PENDING = {"I", "IP", "NR"}
 class GpaRequest(Record):
     year: str = CURRENT
     projected: list[Attempt] = Field(default_factory=list, max_length=300)
-    target: float | None = Field(default=None, ge=0, le=4)
+    target: float | None = Field(default=None, ge=0, le=4, strict=True)
     as_of: Term | None = None
 
     @model_validator(mode="after")

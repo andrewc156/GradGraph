@@ -3,7 +3,7 @@ from typing import Literal, Self
 from pydantic import Field, model_validator
 
 from .catalog import CURRENT, YEARS, Branch, Rule
-from .records import CourseCode, Identifier, Model, Record, Term
+from .records import CourseCode, Identifier, Model, Record, Term, UniqueMap
 
 
 class AuditRequest(Record):
@@ -11,7 +11,7 @@ class AuditRequest(Record):
     year: str = CURRENT
     branch: Branch = "general"
     as_of: Term = "Spring 2027"
-    allocation_pins: dict[Identifier, Identifier] = Field(default_factory=dict)
+    allocation_pins: UniqueMap[Identifier, Identifier] = Field(default_factory=dict)
 
     @model_validator(mode="after")
     def edition_and_pins(self) -> Self:

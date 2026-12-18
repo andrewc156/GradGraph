@@ -674,3 +674,29 @@ test("grade and term evidence distinguish an older AI prerequisite from a degree
     0,
   );
 });
+
+test("conflicting grade fields in a plan never replace the open record", async ({
+  page,
+}) => {
+  await demo(page);
+  await page.getByRole("button", { name: "Export", exact: true }).click();
+  const clean = JSON.stringify({
+    format: "gradgraph.plan",
+    revision: 1,
+    timeline: {},
+    inputs: degree,
+  });
+  const ambiguous = clean.replace('"grade":"B"', '"grade":"F","grade":"B"');
+  expect(ambiguous).not.toBe(clean);
+  await page.getByLabel("Import plan JSON").setInputFiles({
+    name: "two-grades.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(ambiguous),
+  });
+  await page.getByRole("button", { name: "Check and open plan" }).click();
+  await expect(page.locator(".plan-files")).toContainText(
+    /Current session unchanged\.\s*Duplicate JSON field/,
+  );
+  await page.getByRole("button", { name: "Plan", exact: true }).click();
+  await expect(page.locator(".plan-summary h2")).toHaveText("Fall 2027");
+});

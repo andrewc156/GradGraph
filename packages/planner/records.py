@@ -7,7 +7,7 @@ from collections import defaultdict
 from collections.abc import Sequence
 from functools import cache, lru_cache
 from pathlib import Path
-from typing import Annotated, Literal, Self
+from typing import Annotated, Literal, Self, TypeVar
 from unicodedata import normalize
 
 from pydantic import (
@@ -17,6 +17,8 @@ from pydantic import (
     Field,
     StrictBool,
     TypeAdapter,
+    ValidatorFunctionWrapHandler,
+    WrapValidator,
     model_validator,
 )
 
@@ -94,6 +96,20 @@ def academic_year(term: Term) -> int:
     return (term_number(term) - 2) // 3
 
 
+_Key = TypeVar("_Key")
+_Value = TypeVar("_Value")
+
+
+def _unique_keys(value: object, handler: ValidatorFunctionWrapHandler) -> dict:
+    result = handler(value)
+    if isinstance(value, dict) and len(value) != len(result):
+        raise ValueError("Duplicate entries after normalizing labels. Use one entry per key.")
+    return result
+
+
+UniqueMap = Annotated[dict[_Key, _Value], WrapValidator(_unique_keys)]
+
+
 class Model(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True, allow_inf_nan=False)
 
@@ -147,15 +163,15 @@ class Attempt(Model):
     origin: Literal["KSU", "transfer", "exam", "other"] = "KSU"
     status: Literal["completed", "in_progress", "planned"] = "completed"
     topic: str = Field(default="", max_length=100)
-    accepted: bool | None = None
+    accepted: StrictBool | None = None
     original_course: str = Field(default="", max_length=70)
     evidence: str = Field(default="", max_length=240)
     credit_confirmed: StrictBool = Field(
         default=False,
         description="KSU evidence confirms the course and credit amount for an unlisted entry or a reviewed, term-specific topic award.",
     )
-    repeatable: bool = False
-    renewal: bool = False
+    repeatable: StrictBool = False
+    renewal: StrictBool = False
     approved: StrictBool | Literal["C", "B", "A"] = Field(
         default=False,
         description="Highest grade minimum documented for non-letter credit. True means C. False leaves the minimum unconfirmed.",
@@ -330,7 +346,7 @@ class Approval(Model):
     start: Term | None = None
     until: Term | None = None
     topic: str = Field(default="", max_length=100)
-    credits: int | None = Field(default=None, ge=1, le=30)
+    credits: int | None = Field(default=None, ge=1, le=30, strict=True)
     gpa_basis: GpaBasis | None = Field(default=None, exclude_if=lambda value: value is None)
 
     @model_validator(mode="after")

@@ -11,6 +11,7 @@ from pydantic import ConfigDict, Field, field_validator
 
 from .catalog import DATA
 from .forecast import ForecastIndex, Rows, compile_forecast
+from .import_limits import decode_json
 from .records import LEARNING_SUPPORT, Model, normalize_course, normalize_term
 from .schedule import Availability, Coverage, Section, SectionSnapshot
 
@@ -138,13 +139,6 @@ class ImportRequest(Model):
         return value
 
 
-def _unique_object(pairs: list[tuple[str, object]]) -> dict:
-    obj = dict(pairs)
-    if len(obj) != len(pairs):
-        raise ValueError("Duplicate field")
-    return obj
-
-
 def _csv_snapshot(content: str) -> dict:
     reader = csv.reader(io.StringIO(content, newline=""), strict=True)
     headers = next(reader, [])
@@ -159,7 +153,7 @@ def _csv_snapshot(content: str) -> dict:
             raise ValueError("Too many section and coverage rows")
         row = {key: value for key, value in zip(headers, values, strict=True) if value}
         for key in structured.intersection(row):
-            row[key] = json.loads(row[key], object_pairs_hook=_unique_object)
+            row[key] = decode_json(row[key])
         for key in metadata.intersection(row):
             value = row.pop(key)
             if key in result and (type(result[key]) is not type(value) or result[key] != value):
@@ -179,14 +173,12 @@ def import_sections(request: ImportRequest) -> SectionSnapshot:
         if request.format == "csv":
             data = _csv_snapshot(content)
         else:
-            data = json.loads(content, object_pairs_hook=_unique_object)
+            data = decode_json(content)
         snapshot = SectionSnapshot.model_validate_json(json.dumps(data), strict=True)
         if not snapshot.sections and not snapshot.coverage:
             raise ValueError("Empty snapshot")
         labels = [snapshot.source]
-        for row, section in zip(data.get("sections", []), snapshot.sections, strict=True):
-            if len(row.get("links", {})) != len(section.links):
-                raise ValueError("Duplicate course in section links")
+        for section in snapshot.sections:
             labels.extend([section.part_of_term, section.topic, section.crn])
             for crns in section.links.values():
                 labels.extend(crns)

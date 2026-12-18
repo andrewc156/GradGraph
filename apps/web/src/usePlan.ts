@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { api } from "./client";
+import { sendJson } from "./client";
 import type { Inputs, LoadState, Plan, Solution } from "./planModel";
 
 export function usePlan(inputs: Inputs, enabled: boolean) {
@@ -21,7 +21,7 @@ export function usePlan(inputs: Inputs, enabled: boolean) {
     if (!needed) return;
     const task = new AbortController();
     const timer = window.setTimeout(() => {
-      api<Plan>("/plans", JSON.parse(payload), task.signal)
+      sendJson<Plan>("/plans", payload, task.signal)
         .then((value) => {
           if (!task.signal.aborted)
             setLast({ key, response: { state: "ready", value } });

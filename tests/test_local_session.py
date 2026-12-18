@@ -95,3 +95,182 @@ def test_cli_files_enforce_the_same_limits_and_keep_invalid_fields_private(tmp_p
         )
         assert result.returncode == 2 and expected in result.stderr
         assert "private-note" not in result.stderr and not result.stdout
+
+
+@pytest.mark.parametrize("path", ["/gpa", "/audit", "/plans", "/restore"])
+def test_duplicate_json_members_are_rejected_before_any_grade_can_be_selected(path):
+    body = (
+        rb'{"attempts":[{"id":"private-note","course":"CS 3305","term":"Fall 2026",'
+        rb'"credits":3,"grade":"D","gra\u0064e":"A"}]}'
+    )
+    if path == "/plans":
+        body = b'{"record":' + body + b"}"
+    elif path == "/restore":
+        body = (
+            b'{"format":"gradgraph.plan","revision":1,"timeline":{},'
+            b'"inputs":{"record":' + body + b"}}"
+        )
+    result = client.post(path, content=body, headers=JSON)
+    assert_private(result, 422)
+    assert "duplicate" in result.json()["detail"][0]["msg"].lower()
+
+
+@pytest.mark.parametrize("value", ["NaN", "Infinity", "-Infinity"])
+def test_json_numbers_must_be_finite_before_validation(value):
+    result = client.post("/gpa", content='{"target":' + value + "}", headers=JSON)
+    assert_private(result, 422)
+    assert "JSON" in result.json()["detail"][0]["msg"]
+
+
+def test_cli_rejects_duplicate_fields_and_empty_nonobject_payloads(tmp_path):
+    from packages.planner.import_limits import read_request
+
+    path = tmp_path / "inputs.json"
+    path.write_text('{"record":{"private-note":false,"private-note":true}}')
+    with pytest.raises(ValueError, match="(?i)duplicate") as rejected:
+        read_request(path, 1024)
+    assert "private-note" not in str(rejected.value)
+    path.write_text("[]")
+    with pytest.raises(TypeError, match="request object"):
+        read_request(path, 1024)
+    with pytest.raises(ValueError, match="limit"):
+        read_request(path, 1)
+    path.write_text('{"target": NaN}')
+    with pytest.raises(ValueError, match="JSON"):
+        read_request(path, 1024)
+
+
+def test_similar_names_in_distinct_rows_and_ordinary_repeated_values_remain_legal():
+    rows = [
+        {
+            "id": code,
+            "course": code,
+            "term": "Fall 2026",
+            "credits": 3,
+            "grade": "B",
+            "evidence": 'Private label with JSON punctuation such as "grade": and { or }.',
+        }
+        for code in ("CS3305", "CS3503")
+    ]
+    result = client.post("/gpa", json={"attempts": rows, "target": 3})
+    assert_private(result, 200)
+    assert result.json()["posted"]["institutional"]["quality_points"] == 18
+
+
+@pytest.mark.parametrize(
+    "settings",
+    [
+        {"pins": {"CS3305": "Spring 2027", "cs 3305": "Fall 2027"}},
+        {"grades": {"CS3305": "B", "CS 3305": "D"}},
+        {"standing": {"Summer2027": "probation", "Summer 2027": "good"}},
+        {"caps": {"Fall2027": 9, "Fall 2027": 12}},
+        {
+            "requested": ["CS 4850"],
+            "requested_after": {"CS4850": "Spring 2027", "CS 4850": "Fall 2027"},
+        },
+        {"pins": {"CS3305": "Spring 2027"}, "section_locks": {"CS3305": "A", "CS 3305": "B"}},
+    ],
+)
+def test_normalizing_course_and_term_labels_cannot_overwrite_a_student_choice(settings):
+    response = client.post(
+        "/plans", json={"record": {}, "settings": {"time_limit": 0.002, **settings}}
+    )
+    assert_private(response, 422)
+    assert "duplicate" in response.text.lower()
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {
+            "record": {
+                "attempts": [
+                    {
+                        "id": "a",
+                        "course": "CS 3305",
+                        "term": "Fall 2026",
+                        "credits": 3,
+                        "grade": "C",
+                    }
+                ],
+                "allocation_pins": {"a": "free", "a ": "major.CS3305"},
+            }
+        },
+        {
+            "record": {},
+            "snapshot": {
+                "snapshot_date": "2026-12-17",
+                "source": "Synthetic",
+                "sections": [
+                    {
+                        "course": "CSE 1321",
+                        "term": "Fall 2027",
+                        "crn": "a",
+                        "status": "open",
+                        "delivery": "asynchronous",
+                        "links": {"CSE1321L": ["b"], "CSE 1321L": ["c"]},
+                    }
+                ],
+            },
+        },
+    ],
+)
+def test_ambiguous_requirement_pins_and_linked_crns_are_rejected_in_full_plan_requests(payload):
+    response = client.post("/plans", json=payload | {"settings": {"time_limit": 0.002}})
+    assert_private(response, 422)
+    assert "duplicate" in response.text.lower()
+
+
+@pytest.mark.parametrize(
+    "settings",
+    [
+        {"caps": {"Fall 2027": False}},
+        {"hard_start": 1},
+        {"waitlist": "yes"},
+        {"time_limit": True},
+        {"travel": {"hard": "false"}},
+        {"allow_unknown": "true"},
+    ],
+)
+def test_constraint_switches_are_distinct_from_numeric_limits(settings):
+    from pydantic import ValidationError
+
+    from packages.planner.scenario import PlanSettings
+
+    with pytest.raises(ValidationError):
+        PlanSettings.model_validate(settings)
+
+
+@pytest.mark.parametrize(
+    "values",
+    [
+        {"target": True},
+        {
+            "attempts": [
+                {
+                    "id": "a",
+                    "course": "CS 3305",
+                    "term": "Fall 2026",
+                    "origin": "transfer",
+                    "credits": 3,
+                    "grade": "B",
+                    "accepted": "yes",
+                }
+            ]
+        },
+        {
+            "attempts": [
+                {
+                    "id": "a",
+                    "course": "CS 3305",
+                    "term": "Fall 2026",
+                    "credits": 3,
+                    "grade": "B",
+                    "renewal": 1,
+                }
+            ]
+        },
+    ],
+)
+def test_numbers_or_strings_cannot_implicitly_approve_credit_or_gpa_changes(values):
+    assert_private(client.post("/gpa", json=values), 422)

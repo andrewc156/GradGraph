@@ -107,7 +107,7 @@ export function PlanFiles({ data, onLoad, clear, openOnly = false }: Props) {
     setStatus("Checking the record, source revisions and saved assignments…");
     try {
       const { loaded, notices } = await readFile(
-        candidate.parsed,
+        candidate.text,
         controller.signal,
       );
       if (controller.signal.aborted) return;

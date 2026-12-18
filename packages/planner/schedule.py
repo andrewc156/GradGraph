@@ -3,9 +3,9 @@
 from datetime import date, timedelta
 from typing import Annotated, Literal, Self
 
-from pydantic import Field, model_validator
+from pydantic import Field, StrictBool, model_validator
 
-from .records import CourseCode, Identifier, Model, Term, transfer_elective
+from .records import CourseCode, Identifier, Model, Term, UniqueMap, transfer_elective
 
 Weekday = Annotated[int, Field(ge=0, le=6, strict=True)]
 Minute = Annotated[int, Field(ge=0, le=1440, strict=True)]
@@ -65,11 +65,11 @@ class Section(Model):
     delivery: Delivery
     meetings: list[Meeting] = Field(default_factory=list, max_length=16)
     part_of_term: str = Field(default="", max_length=60)
-    arranged: bool = False
-    links: dict[CourseCode, list[Identifier]] = Field(default_factory=dict, max_length=8)
-    credits: int | None = Field(default=None, ge=1, le=18)
+    arranged: StrictBool = False
+    links: UniqueMap[CourseCode, list[Identifier]] = Field(default_factory=dict, max_length=8)
+    credits: int | None = Field(default=None, ge=1, le=18, strict=True)
     topic: str = Field(default="", max_length=100)
-    permission: bool = False
+    permission: StrictBool = False
     campus_restriction: CampusRestriction | None = Field(
         default=None, exclude_if=lambda v: v is None
     )
@@ -114,7 +114,7 @@ class Coverage(Model):
     term: Term
     subject: str = Field(pattern="^[A-Z]{2,6}$")
     course: CourseCode | None = None
-    complete: bool = False
+    complete: StrictBool = False
 
     @model_validator(mode="after")
     def same_subject(self) -> Self:
@@ -128,7 +128,7 @@ class SectionSnapshot(Model):
     snapshot_date: date
     sections: list[Section] = Field(default_factory=list, max_length=2500)
     coverage: list[Coverage] = Field(default_factory=list, max_length=500)
-    synthetic: bool = False
+    synthetic: StrictBool = False
 
     def complete_for(self, course: str, term: str) -> bool | None:
         """An explicit course scope overrides its subject. None means no declaration."""
@@ -177,7 +177,7 @@ class FlexibleWork(Recurrence):
 class Travel(Model):
     between: int = Field(default=0, ge=0, le=300, strict=True)
     local: int = Field(default=0, ge=0, le=120, strict=True)
-    hard: bool = True
+    hard: StrictBool = True
 
 
 class Week(Model):

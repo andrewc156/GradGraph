@@ -2,7 +2,7 @@
 
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, StrictBool
 
 from .audit import allocate
 from .audit_types import AuditRequest
@@ -21,7 +21,7 @@ class CatalogComparison(Model):
     kind: Literal["catalogs"] = "catalogs"
     record: AuditRequest
     timeline: Timeline = Field(default_factory=Timeline)
-    general_if_missing: bool = False
+    general_if_missing: StrictBool = False
     pair: tuple[str, str] | None = None
     settings: PlanSettings | None = None
     snapshot: SectionSnapshot | None = None

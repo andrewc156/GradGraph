@@ -73,7 +73,14 @@ def test_imported_explanations_cannot_grant_certification(file):
 
 
 @pytest.mark.parametrize(
-    "field,bad", [("revision", 2), ("format", "application"), ("timeline", {"complete": "no"})]
+    "field,bad",
+    [
+        ("revision", 2),
+        ("revision", True),
+        ("revision", 1.0),
+        ("format", "application"),
+        ("timeline", {"complete": "no"}),
+    ],
 )
 def test_requires_the_exact_file_schema(file, field, bad):
     response = TestClient(app).post("/restore", json=file.model_dump(mode="json") | {field: bad})

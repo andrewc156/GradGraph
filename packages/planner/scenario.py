@@ -2,11 +2,11 @@
 
 from typing import Literal, Self
 
-from pydantic import Field, model_validator
+from pydantic import Field, StrictBool, StrictInt, model_validator
 
 from .audit_types import AuditRequest
 from .gpa import posted_gpa
-from .records import CourseCode, Identifier, Letter, Model, Term, term_at, term_number
+from .records import CourseCode, Identifier, Letter, Model, Term, UniqueMap, term_at, term_number
 from .schedule import (
     CourseTerm,
     Delivery,
@@ -28,36 +28,36 @@ class PlanSettings(Model):
     cap: int = Field(default=18, ge=1, le=30, strict=True)
     summer_cap: int = Field(default=13, ge=1, le=30, strict=True)
     minimum: int = Field(default=0, ge=0, le=30, strict=True)
-    summer: bool = True
-    caps: dict[Term, int] = Field(default_factory=dict, max_length=21)
-    standing: dict[Term, Standing] = Field(default_factory=dict, max_length=21)
+    summer: StrictBool = True
+    caps: UniqueMap[Term, StrictInt] = Field(default_factory=dict, max_length=21)
+    standing: UniqueMap[Term, Standing] = Field(default_factory=dict, max_length=21)
     blocked: list[Term] = Field(default_factory=list, max_length=21)
     deadline: Term | None = None
     objective: Objective = "earliest"
-    pins: dict[CourseCode, Term] = Field(default_factory=dict, max_length=80)
+    pins: UniqueMap[CourseCode, Term] = Field(default_factory=dict, max_length=80)
     excluded: list[CourseCode] = Field(default_factory=list, max_length=200)
     forbidden: list[CourseTerm] = Field(default_factory=list, max_length=200)
     requested: list[CourseCode] = Field(default_factory=list, max_length=80)
-    requested_after: dict[CourseCode, Term] = Field(default_factory=dict, max_length=80)
+    requested_after: UniqueMap[CourseCode, Term] = Field(default_factory=dict, max_length=80)
     assume_offered: list[CourseTerm] = Field(default_factory=list, max_length=200)
     strict_terms: list[Term] = Field(default_factory=list, max_length=21)
     online_learner: bool = Field(default=False, strict=True)
-    waitlist: bool = False
-    allow_unknown: bool = True
+    waitlist: StrictBool = False
+    allow_unknown: StrictBool = True
     grade: Letter = "B"
-    grades: dict[CourseCode, Letter] = Field(default_factory=dict, max_length=100)
-    section_locks: dict[CourseCode, Identifier] = Field(default_factory=dict, max_length=100)
+    grades: UniqueMap[CourseCode, Letter] = Field(default_factory=dict, max_length=100)
+    section_locks: UniqueMap[CourseCode, Identifier] = Field(default_factory=dict, max_length=100)
     fixed: list[FixedWork] = Field(default_factory=list, max_length=60)
     flexible: list[FlexibleWork] = Field(default_factory=list, max_length=21)
     travel: Travel = Field(default_factory=Travel)
     earliest_start: Minute = 0
-    hard_start: bool = False
+    hard_start: StrictBool = False
     avoid_days: list[Weekday] = Field(default_factory=list, max_length=7)
     preferred_campus: Literal["Kennesaw", "Marietta"] | None = None
     preferred_delivery: Delivery | None = None
-    avoid_summer: bool = False
-    prefer_program: bool = False
-    time_limit: float = Field(default=6, ge=0.001, le=60)
+    avoid_summer: StrictBool = False
+    prefer_program: StrictBool = False
+    time_limit: float = Field(default=6, ge=0.001, le=60, strict=True)
     seed: int = Field(default=0, ge=0, le=2147483647, strict=True)
 
     @property

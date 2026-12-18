@@ -7,7 +7,7 @@ from typing import Annotated, Literal
 from pydantic import AfterValidator, Field, StrictBool
 
 from .catalog import PATHS, YEARS, Branch, Course, Edition, Rule
-from .records import Model, Term, academic_year, normalize_term, term_number
+from .records import Model, Term, UniqueMap, academic_year, normalize_term, term_number
 
 
 def _year(start: int) -> str:
@@ -33,7 +33,7 @@ class Timeline(Model):
     major_change: Period | None = None
     readmission: Period | None = None
     reinstatement: Period | None = None
-    exceptions: dict[AcademicYear, Annotated[str, Field(max_length=300)]] = Field(
+    exceptions: UniqueMap[AcademicYear, Annotated[str, Field(max_length=300)]] = Field(
         default_factory=dict
     )
     terminated: StrictBool | None = False
