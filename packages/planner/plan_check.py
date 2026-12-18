@@ -11,6 +11,7 @@ from .enrollment import enrollment_check, permitted
 from .outcome import PlanResult
 from .planning_data import (
     attempts_so_far,
+    earned_rows,
     history,
     new_grade,
     offering,
@@ -53,6 +54,71 @@ def _metrics(req: PlanRequest, plan: PlanResult, unlisted: int):
         "campus_days": sum(w.campus_days for w in plan.weeks),
         "campus_changes": sum(w.changes for w in plan.weeks),
     }
+
+
+def extra_reasons(req, projected, assignments, ledger, loads):
+    """Build an independent chain of necessity from each unallocated attempt to a goal."""
+    degree = catalog(req.record.year)
+    prefs = req.settings
+    existing = {a.id for a in req.record.attempts}
+    future = [item.attempt for item in assignments]
+    fixed = {r.course for r in future if r.id in existing}
+    reasons = {
+        r.id: ""
+        for r in future
+        if (
+            ledger[r.id]
+            or r.id in existing
+            or prefs.pins.get(r.course) == r.term
+            or r.course in prefs.requested
+            and r.course not in fixed
+        )
+    }
+    # The solver may be stopped after its first valid solution. Each extra must still
+    # have a real effect if removed, even when a second prerequisite route is valid.
+    dependents = defaultdict(list)
+    for row in future:
+        if row.id in reasons:
+            continue
+        remaining = [a for a in projected.attempts if a.id != row.id]
+        earned = earned_rows(remaining)
+        if sum(a.credits for a in earned if a.instruction) < 30:
+            reasons[row.id] = "KSU residence minimum of 30 hours"
+        elif sum(a.credits for a in earned if a.level >= 3000) < 39:
+            reasons[row.id] = "Upper-division minimum of 39 hours"
+        elif sum(a.credits for a in earned) < 120:
+            reasons[row.id] = "Degree minimum of 120 hours"
+        else:
+            for item in assignments:
+                target = item.attempt
+                if target.id == row.id or term_number(target.term) < term_number(row.term):
+                    continue
+                entry = registration(target.course, degree)
+                if not entry or (
+                    row.course not in item.enrollment.used
+                    and not any(n.operator == "standing" for n in entry.rule.leaves())
+                ):
+                    continue
+                if not enrollment_check(
+                    target.course, target.term, remaining, req.record.approvals, entry, target.topic
+                ).qualified:
+                    dependents[row.id].append((target.id, "Required for " + target.course))
+            if prefs.minimum and loads[row.term] - row.credits < prefs.minimum:
+                dependents[row.id].extend(
+                    (r.id, "Active-term minimum")
+                    for r in future
+                    if r.term == row.term and r.id != row.id
+                )
+    while True:
+        n = len(reasons)
+        for source, targets in dependents.items():
+            if source not in reasons:
+                for key, reason in targets:
+                    if key in reasons:
+                        reasons[source] = reason
+                        break
+        if n == len(reasons):
+            return reasons
 
 
 def check_plan(req: PlanRequest, payload: dict) -> list[str]:
@@ -158,7 +224,6 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
             ledger[unit.attempt_id].add(p.rule.id)
     degree = catalog(req.record.year)
     crns = {(s.course, s.term): s.crn for w in plan.weeks for s in w.sections}
-    used = set()
     for item in plan.assignments:
         row = item.attempt
         earlier = [a for a in projected.attempts if term_number(a.term) < term_number(row.term)]
@@ -182,7 +247,6 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
         )
         if not evidence.qualified or item.enrollment != evidence:
             errors.append("Missing or incorrect registration evidence")
-        used.update(evidence.used)
         available = offering(req, row.course, row.term, without_section=item.crn is None)
         if (
             available.state == "not_expected"
@@ -195,15 +259,9 @@ def _replay(req: PlanRequest, plan: PlanResult) -> list[str]:
             errors.append("Section identifier mismatch")
         if set(item.requirements) != ledger[row.id]:
             errors.append("Incorrect applied requirements")
+    justified = extra_reasons(req, projected, plan.assignments, ledger, credits)
     for row in future:
-        if not (
-            ledger[row.id]
-            or row.course in used
-            or row.id in existing
-            or row.course in prefs.pins
-            or row.course in prefs.requested
-            or (prefs.minimum and credits[row.term] - row.credits < prefs.minimum)
-        ):
+        if row.id not in justified:
             errors.append("Unexplained extra enrollment")
     expected_weeks = [
         w.term

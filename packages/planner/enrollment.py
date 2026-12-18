@@ -234,7 +234,7 @@ def enrollment_check(
         )
     when = term_number(term)
     before = [r for r in rows if r.earned and term_number(r.term) < when]
-    same = [r for r in rows if r.earned and term_number(r.term) == when]
+    same = [r for r in rows if r.earned and r.course != course and term_number(r.term) == when]
     notes = [entry.note] if entry.note else []
     if entry.coverage != "current":
         notes.append("Check current registration rules. This course has partial evidence.")

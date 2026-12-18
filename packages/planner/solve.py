@@ -10,7 +10,7 @@ from .enrollment import enrollment_check
 from .model import PlanningModel
 from .optimize import Search, conflict_set, optimize
 from .outcome import Placement, PlanResult, Repair
-from .plan_check import check_plan
+from .plan_check import check_plan, extra_reasons
 from .planning_data import offering, projected_checks, projected_record, versions
 from .records import term_number
 from .scenario import PlanRequest, credit_limit
@@ -119,7 +119,7 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
         reasons = []
         if opt.fixed:
             reasons.append("Existing commitment")
-        if row.course in prefs.pins:
+        if prefs.pins.get(row.course) == row.term:
             reasons.append("Pinned term")
         if row.course in prefs.requested:
             reasons.append("Requested course")
@@ -142,12 +142,14 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
                 warnings=warnings,
             )
         )
+    loads = {t: solver.value(x) for t, x in zip(terms, instance.loads, strict=True)}
+    extra = extra_reasons(req, projected, assignments, applied, loads)
     for item in assignments:
-        if used[item.attempt.course] and item.attempt.grade in {"A", "B", "C"}:
-            reason = "Required for " + ", ".join(used[item.attempt.course])
+        reason = extra.get(item.attempt.id)
+        if not reason and used[item.attempt.course] and item.attempt.grade in {"A", "B", "C"}:
+            reason = "Used for " + ", ".join(used[item.attempt.course])
+        if reason:
             item.reason = " · ".join(filter(None, [item.reason, reason]))
-        if not item.reason:
-            item.reason = "Active-term minimum"
     counts = Counter(r.term for _, r, _ in rows)
     complete = [
         w.term
@@ -203,7 +205,7 @@ def _read(instance: PlanningModel, search: Search) -> PlanResult:
         weeks=weeks,
         finish=terms[finish - 1] if finish else None,
         finish_index=finish - 1 if finish else None,
-        loads={t: solver.value(x) for t, x in zip(terms, instance.loads, strict=True)},
+        loads=loads,
         audit=audit,
         checks=projected_checks(projected, progress),
         objectives=search.stages,

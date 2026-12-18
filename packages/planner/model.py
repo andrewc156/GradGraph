@@ -196,23 +196,53 @@ class PlanningModel:
         self.allocation = allocation
         model.add(sum(allocation.major) >= 21)
 
-        def quantity(condition):
-            return sum(r.credits * earning.get(r.id, 1) for r in eligible if condition(r))
+        support = defaultdict(list)
+        for minimum, include in [
+            (39, lambda r: r.level >= 3000),
+            (30, lambda r: r.instruction),
+            (120, lambda r: True),
+        ]:
+            total = sum(r.credits * earning.get(r.id, 1) for r in eligible if include(r))
+            model.add(total >= minimum)
+            for row in future:
+                previous = earlier.get(row.key)
+                prior_hours = previous.credits if previous and include(previous) else 0
+                gain = row.credits - prior_hours if include(row) else 0
+                if gain > 0:
+                    needed = model.new_bool_var("graduation_hours")
+                    model.add(total - gain < minimum).only_enforce_if(needed)
+                    support[row.id].append(needed)
 
-        model.add(quantity(lambda r: r.level >= 3000) >= 39)
-        model.add(quantity(lambda r: r.instruction) >= 30)
-        model.add(quantity(lambda r: True) >= 120)
-        for opt in data.options:
-            row = opt.row
-            if opt.fixed or opt.code in prefs.pins or opt.code in prefs.requested:
-                continue
-            uses = allocation.consumed[row.id] + self.enrollment.support[row.id]
-            if prefs.minimum:
-                for i, x in self.placements[row.id].items():
+        if prefs.minimum:
+            # An active-term minimum can top up a necessary term, never start one.
+            boundary = [model.new_int_var(0, len(data.options), "anchor_rank") for _ in self.loads]
+            for i, load in enumerate(self.loads):
+                anchors = []
+                for opt in data.options:
+                    row = opt.row
+                    if i not in self.placements[row.id]:
+                        continue
+                    x = self.placements[row.id][i]
+                    anchor = model.new_bool_var("term_anchor")
+                    model.add(anchor <= x)
+                    model.add(self.enrollment.rank[row.id] <= boundary[i]).only_enforce_if(anchor)
+                    anchors.append(anchor)
                     needed = model.new_bool_var("load_support")
                     model.add(needed <= x)
-                    model.add(self.loads[i] - row.credits < prefs.minimum).only_enforce_if(needed)
-                    uses.append(needed)
+                    model.add(load - row.credits < prefs.minimum).only_enforce_if(needed)
+                    model.add(self.enrollment.rank[row.id] > boundary[i]).only_enforce_if(needed)
+                    support[row.id].append(needed)
+                model.add(sum(anchors) >= self.active[i])
+
+        committed = {o.code for o in data.options if o.fixed}
+        for opt in data.options:
+            row = opt.row
+            if opt.fixed or (opt.code in prefs.requested and opt.code not in committed):
+                continue
+            if opt.code in prefs.pins:
+                t = prefs.calendar.index(prefs.pins[opt.code])
+                support[row.id].append(self.placements[row.id].get(t, 0))
+            uses = allocation.consumed[row.id] + self.enrollment.support[row.id] + support[row.id]
             model.add(self.selected[row.id] <= sum(uses))
         # Tight lower bound on remaining hours also improves proof on a full first-year record.
         model.add(sum(self.loads) >= 120 - sum(r.credits for r in data.earned))

@@ -190,6 +190,8 @@ class Approval(Model):
             raise ValueError("Documented decisions require evidence")
         if self.start and self.until and term_number(self.until) < term_number(self.start):
             raise ValueError("Approval end precedes its start")
+        if any(len(values) != len(set(values)) for values in (self.courses, self.substitutes_for)):
+            raise ValueError("List each course once on each side of a decision")
         if self.kind in {"degree", "prerequisite"} and not (self.courses and self.substitutes_for):
             raise ValueError("Specify both sides of the substitution")
         if self.kind == "waiver" and not self.rule:

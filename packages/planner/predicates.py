@@ -1,13 +1,22 @@
-"""Compile enrollment proofs for each candidate at its actual term."""
+"""Reified enrollment rules and counterfactual reasons for prerequisite-only courses."""
 
 from collections import defaultdict
+from dataclasses import dataclass, field
 
 from ortools.sat.python import cp_model
 
 from .domain import Domain, Option
 from .enrollment import PAIRS, Predicate, meets_grade, permitted, prerequisite_routes
-from .records import term_number
 from .scenario import PlanRequest
+
+type Truth = int | cp_model.IntVar
+
+
+@dataclass
+class Condition:
+    valid: Truth
+    # Only attempts capable of changing this condition have a different expression here.
+    without: dict[str, Truth] = field(default_factory=dict)
 
 
 class EnrollmentModel:
@@ -21,101 +30,167 @@ class EnrollmentModel:
         self.terms = request.settings.calendar
         self.by_code = defaultdict(list)
         self.support = defaultdict(list)
-        self.prior_hours = {}
+        self.gates = {}
+        self.prior = defaultdict(list)
+        for row in data.earlier:
+            self.prior[row.course].append(row)
         for option in data.options:
             self.by_code[option.code].append(option)
+
+        # A chain must lead to a degree slot or another independent reason. In particular
+        # two optional simultaneous corequisites cannot be one another's only reason.
+        self.rank = {
+            o.row.id: model.new_int_var(0, len(data.options), "rank") for o in data.options
+        }
         for option in data.options:
-            for t, x in placements[option.row.id].items():
-                self.require(option, t, x, option.entry.rule)
+            target = option.row.id
+            for t, active in placements[target].items():
+                condition = self.compile(option, t, option.entry.rule)
+                model.add(active <= condition.valid)
+                for source, without in condition.without.items():
+                    if isinstance(without, int) and without:
+                        continue
+                    required = model.new_bool_var("needed_predecessor")
+                    model.add(required <= active)
+                    model.add(required + without <= 1)
+                    model.add(self.rank[source] > self.rank[target]).only_enforce_if(required)
+                    self.support[source].append(required)
 
-    def standing(self, t: int):
-        if t not in self.prior_hours:
-            seen = {a.key for a in self.data.earned}
-            total = sum(
-                r.credits
-                for r in self.data.earned
-                if r.resident and r.grade not in {"K", "T", "EX"}
-            )
-            for option in self.data.options:
-                if option.row.key not in seen and option.row.earned and option.row.resident:
-                    total += sum(
-                        x * option.row.credits
-                        for i, x in self.placements[option.row.id].items()
-                        if i < t
-                    )
-            self.prior_hours[t] = total
-        return self.prior_hours[t]
+    def gate(self, values, *, any_of: bool) -> Truth:
+        decisive = int(any_of)
+        variables = {}
+        for v in values:
+            if isinstance(v, int):
+                if v == decisive:
+                    return decisive
+            else:
+                variables[v.index] = v
+        if not variables:
+            return 1 - decisive
+        if len(variables) == 1:
+            return next(iter(variables.values()))
+        key = any_of, tuple(sorted(variables))
+        if key not in self.gates:
+            value = self.model.new_bool_var("any" if any_of else "all")
+            aggregate = self.model.add_max_equality if any_of else self.model.add_min_equality
+            aggregate(value, list(variables.values()))
+            self.gates[key] = value
+        return self.gates[key]
 
-    def require(self, option: Option, t: int, active, node: Predicate):
+    def group(self, children: list[Condition], *, any_of=False) -> Condition:
+        def evaluate(omit=None):
+            return self.gate((c.without.get(omit, c.valid) for c in children), any_of=any_of)
+
+        ids = {attempt for c in children for attempt in c.without}
+        return Condition(evaluate(), {i: evaluate(i) for i in sorted(ids)})
+
+    def threshold(self, groups, minimum: int) -> Condition:
+        # A multi-course approval and standing each count a credit identity at most once.
+        def reaches(omit=None):
+            total = 0
+            for choices in groups:
+                amounts = [credits * flag for key, credits, flag in choices if key != omit]
+                if len(amounts) > 1:
+                    maximum = self.model.new_int_var(0, 18, "matched_hours")
+                    self.model.add_max_equality(maximum, amounts)
+                    total += maximum
+                elif amounts:
+                    total += amounts[0]
+            if isinstance(total, int):
+                return int(total >= minimum)
+            flag = self.model.new_bool_var("threshold")
+            self.model.add(total >= minimum).only_enforce_if(flag)
+            self.model.add(total < minimum).only_enforce_if(~flag)
+            return flag
+
+        ids = {key for choices in groups for key, _, _ in choices if key}
+        return Condition(reaches(), {i: reaches(i) for i in sorted(ids)})
+
+    def available(self, other: Option, t: int, timing: str) -> Truth:
+        return self.gate(
+            (
+                x
+                for i, x in self.placements[other.row.id].items()
+                if (i < t and timing != "same_term") or (i == t and timing != "prior")
+            ),
+            any_of=True,
+        )
+
+    def standing(self, t: int, hours: int) -> Condition:
+        groups = defaultdict(list)
+        for row in self.data.earlier:
+            if row.earned and row.resident and row.grade not in {"K", "T", "EX"}:
+                groups[row.key].append(("", row.credits, 1))
+        for other in self.data.options:
+            row = other.row
+            if row.earned and row.resident:
+                groups[row.key].append((row.id, row.credits, self.available(other, t, "prior")))
+        return self.threshold(groups.values(), hours)
+
+    def compile(self, option: Option, t: int, node: Predicate) -> Condition:
         entry = option.entry
         term = self.terms[t]
         approvals = self.request.record.approvals
-        if node.operator == "all_of":
-            for c in node.children:
-                self.require(option, t, active, c)
-            return
-        if node.operator == "any_of":
-            flags = [self.model.new_bool_var("route") for _ in node.children]
-            self.model.add(sum(flags) == active)
-            for child, flag in zip(node.children, flags, strict=True):
-                self.require(option, t, flag, child)
-            return
+        if node.operator in {"all_of", "any_of"}:
+            return self.group(
+                [self.compile(option, t, c) for c in node.children],
+                any_of=node.operator == "any_of",
+            )
         if node.operator == "permission":
-            if not permitted(
-                approvals, "permission", option.code, term, option.row.topic, entry.id
-            ):
-                self.model.add(active == 0)
-            return
+            return Condition(
+                int(
+                    permitted(
+                        approvals, "permission", option.code, term, option.row.topic, entry.id
+                    )
+                )
+            )
         if node.operator == "standing":
-            self.model.add(self.standing(t) >= node.hours).only_enforce_if(active)
-            return
+            return self.standing(t, node.hours)
         if node.course == PAIRS.get(option.code) and permitted(
             approvals, "pairing", option.code, term, option.row.topic, entry.id
         ):
-            return
-        routes = list(prerequisite_routes(node, entry, term, approvals))
-        flags = (
-            [active]
-            if len(routes) == 1
-            else [self.model.new_bool_var("approved_route") for _ in routes]
-        )
-        if len(routes) > 1:
-            self.model.add(sum(flags) == active)
-        for (route, ex), flag in zip(routes, flags, strict=True):
-            hours = 0
+            return Condition(1)
+
+        alternatives = []
+        for route, ex in prerequisite_routes(node, entry, term, approvals):
+
+            def qualifies(row, ex=ex):
+                return meets_grade(row, node.minimum_grade) and (
+                    not ex or not ex.topic or ex.topic.casefold() == row.topic.casefold()
+                )
+
+            parts = []
+            groups = []
             for code in route:
-
-                def qualifies(row, code=code, ex=ex):
-                    return (
-                        row.course == code
-                        and meets_grade(row, node.minimum_grade)
-                        and (not ex or not ex.topic or ex.topic.casefold() == row.topic.casefold())
-                    )
-
-                previous = [
-                    r.credits
-                    for r in self.data.earlier
-                    if node.operator != "same_term"
-                    and qualifies(r)
-                    and term_number(r.term) < term_number(term)
-                ]
-                if previous:
-                    hours += max(previous)
+                past = max(
+                    (
+                        a.credits
+                        for a in self.prior[code]
+                        if node.operator != "same_term" and qualifies(a)
+                    ),
+                    default=0,
+                )
+                if past and not (ex and ex.credits):
+                    parts.append(Condition(1))
                     continue
-                choices = []
+                choices = [("", past, 1)] if past else []
                 for other in self.by_code[code]:
-                    if other.row.id == option.row.id or not qualifies(other.row):
-                        continue
-                    available = [
-                        v
-                        for i, v in self.placements[other.row.id].items()
-                        if (i < t and node.operator != "same_term")
-                        or (i == t and node.operator != "prior")
-                    ]
-                    if available:
-                        self.support[other.row.id].append(flag)
-                        choices.extend(available)
-                        hours += sum(available) * other.row.credits
-                self.model.add(sum(choices) >= flag)
+                    if other.row.id != option.row.id and qualifies(other.row):
+                        choices.append(
+                            (
+                                other.row.id,
+                                other.row.credits,
+                                self.available(other, t, node.operator),
+                            )
+                        )
+                groups.append(choices)
+                parts.append(
+                    self.group(
+                        [Condition(flag, {key: 0} if key else {}) for key, _, flag in choices],
+                        any_of=True,
+                    )
+                )
             if ex and ex.credits:
-                self.model.add(hours >= ex.credits).only_enforce_if(flag)
+                parts.append(self.threshold(groups, ex.credits))
+            alternatives.append(self.group(parts))
+        return self.group(alternatives, any_of=True)

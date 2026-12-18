@@ -81,10 +81,6 @@ def credit_options(rows: list[Attempt], edition: Edition, request: AuditRequest)
             continue
         if not set(ex.substitutes_for) <= edition.courses.keys():
             continue
-        if len(set(ex.courses)) != len(ex.courses) or len(set(ex.substitutes_for)) != len(
-            ex.substitutes_for
-        ):
-            raise ValueError("A substitution must list each course once")
         matches = [
             [row for row in sources[c] if not ex.topic or ex.topic == row.topic] for c in ex.courses
         ]
