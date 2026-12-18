@@ -238,3 +238,42 @@ def test_all_published_course_links_are_distinct_in_2025():
         assert source.url.startswith(
             "https://catalog.kennesaw.edu/preview_course.php?catoid=79&coid="
         )
+
+
+@pytest.mark.parametrize(
+    "active,complete,valid",
+    [
+        ("2016-2017 Undergraduate Catalog [ARCHIVED CATALOG]", True, True),
+        ("2016-2017 Graduate Catalog [ARCHIVED CATALOG]", True, False),
+        ("2026-2027 Undergraduate Catalog", True, False),
+        ("", True, False),
+        ("2016-2017 Undergraduate Catalog [ARCHIVED CATALOG]", False, False),
+        ("Course index for 2016-2017 Undergraduate Catalog", True, False),
+    ],
+)
+def test_full_course_page_requires_its_active_publication_not_a_menu_option(
+    active, complete, valid
+):
+    source = next(iter(facts("2025-2026").course_details.sources.values())).model_copy(
+        update={
+            "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=48446",
+            "edition": "2016-2017",
+        }
+    )
+    page = (
+        "Kennesaw State University\nSelect a Publication\n"
+        "2026-2027 Undergraduate Catalog\n2026-2027 Graduate Catalog\n"
+        "2016-2017 Undergraduate Catalog [ARCHIVED CATALOG]\n"
+        "2016-2017 Graduate Catalog [ARCHIVED CATALOG]\nMicro-Credential Inventory\n"
+        + active
+        + "\n\n"
+        + ("Publication Search\n" if complete else "")
+        + "Courses\nCHNS 1002:Synthetic course title\n"
+        "3 Class Hours 0 Laboratory Hours 3 Credit Hours\n"
+    )
+    if valid:
+        entry = descriptions(page, {"CHNS 1002"}, source)["CHNS 1002"]
+        assert entry.title == "Synthetic course title" and entry.hours == [3]
+    else:
+        with pytest.raises(ValueError):
+            descriptions(page, {"CHNS 1002"}, source)

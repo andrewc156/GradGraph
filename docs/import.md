@@ -66,7 +66,7 @@ The normal rebuild uses the reviewed facts in each edition. For a second check a
 - `retrieved_at` is the actual timestamp with time zone.
 - `content_hash` is the lowercase SHA-256 digest of the exact PDF bytes or UTF-8 rendered text.
 
-For an archive, provide the complete PDF. Page numbers count from the first physical page, including a repository cover when present. KSU's repository may generate a fresh cover at download. Treat different bytes as a new revision. For saved course pages, use one file per code such as `CSE1321L.txt`, with the original catalog heading, title, hours and institutional footer. The optional `--prefix` applies to every file in that directory.
+For an archive, provide the complete PDF. Page numbers count from the first physical page, including a repository cover when present. KSU's repository may generate a fresh cover at download. Treat different bytes as a new revision. For saved course pages, use one file per code such as `CSE1321L.txt`, with the original catalog heading, title, hours and institutional footer. For a full `preview_course_nopop.php` page, retain the publication menu and search heading. The importer checks the selected catalog immediately above the search form, since the menu also lists other academic years and graduate books. The optional `--prefix` applies to every file in that directory.
 
 ```sh
 uv run python -m scripts.course_evidence /tmp/catalog.pdf --year 2024-2025

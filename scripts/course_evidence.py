@@ -24,6 +24,26 @@ HEADER = re.compile(
 )
 
 
+def publication_header(page: str, source: Source) -> str:
+    """Full course pages repeat the selected publication just above the search form."""
+    if urlsplit(source.url).path != "/preview_course_nopop.php":
+        return " ".join(page.split())[:160]
+    lines = [" ".join(s.split()) for s in page.splitlines() if s.strip()]
+    try:
+        start = lines.index("Select a Publication")
+        stop = lines.index("Publication Search", start + 1)
+    except ValueError as error:
+        raise ValueError(
+            "Capture the full course page including the publication menu and search"
+        ) from error
+    options, active = lines[start + 1 : stop - 1], lines[stop - 1]
+    if active not in options or not re.fullmatch(
+        r"\d{4}-\d{4} Undergraduate Catalog(?: \[ARCHIVED CATALOG\])?", active
+    ):
+        raise ValueError("Missing or ambiguous active undergraduate catalog")
+    return active
+
+
 def pages_of(text: str, source: Source) -> list[str]:
     text = normalize("NFKC", text).replace("‐", "-").replace("–", "-")
     pages = []
@@ -37,7 +57,7 @@ def pages_of(text: str, source: Source) -> list[str]:
                 lines.pop(edge)
         pages.append("\n".join(lines))
     check_institution(" ".join(pages[:6]))
-    check_publication(" ".join(pages[0].split())[:160], source.edition)
+    check_publication(publication_header(pages[0], source), source.edition)
     return pages
 
 
