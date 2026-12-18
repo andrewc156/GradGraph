@@ -114,7 +114,7 @@ def test_replay_requires_the_same_bytes_and_exact_source(tmp_path):
 
 def test_each_control_has_an_individual_dated_source():
     book = rulebook()
-    assert len(set(cases())) == 216
+    assert len(set(cases())) == 237
     for code, course in cases():
         key, url = locator(code, course)
         src = book.sources[key]
@@ -727,3 +727,52 @@ def test_blank_grade_list_must_agree_with_the_catalog_and_any_restrictions():
     other = rulebook().courses["IT 4323"]
     with pytest.raises(ValueError, match="eligibility"):
         verify(html(other.code, ""), other, "Spring 2027")
+
+
+@pytest.mark.parametrize("intro", ["CPE 1000", "CPE 1001L", "EE 1000"])
+def test_an_engineering_alternative_does_not_remove_the_digital_logic_requirement(intro):
+    course = "CPE 2200"
+    first = prior(intro)
+    logic = prior("EE 2501").model_copy(update={"credits": 4})
+    unconfirmed = enrollment_check(course, "Spring 2027", [first, logic], [])
+    assert not unconfirmed.qualified
+    assert any(
+        "Owl Express" in n and "EE 2501 is still required" in n and intro in n
+        for n in unconfirmed.notes
+    )
+    decision = Approval(
+        kind="prerequisite",
+        courses=[intro],
+        substitutes_for=["ENGR 1000"],
+        rule=course,
+        status="documented",
+        evidence="Synthetic engineering decision",
+    )
+    for rows in (
+        [first],
+        [first, logic.model_copy(update={"grade": "D"})],
+        [prior(intro, "D"), logic],
+    ):
+        assert not enrollment_check(course, "Spring 2027", rows, [decision]).qualified
+    resolved = enrollment_check(course, "Spring 2027", [first, logic], [decision])
+    assert resolved.qualified and set(resolved.used) == {intro, "EE 2501"}
+    assert not any("EE 2501 is still required" in n for n in resolved.notes)
+    catalog = enrollment_check(
+        course, "Spring 2027", [prior("ENGR 1000").model_copy(update={"credits": 1}), logic], []
+    )
+    assert catalog.qualified and not any("Owl Express" in n for n in catalog.notes)
+
+
+def test_engineering_grade_group_is_conjunctive_for_every_route():
+    entry = rulebook().courses["CPE 2200"]
+    intro = " or ".join(mark(c) for c in ("CPE 1000", "CPE 1001L", "EE 1000", "ENGR 1000"))
+    both = f"({intro}) and {mark('EE 2501')}"
+    assert verify(html(entry.code, both), entry, "Spring 2027") == (4, False)
+    for wrong in [
+        both.replace(" and ", " or "),
+        both.replace("CPE 1001L", "CPE 1001"),
+        both.replace("(", "").replace(")", ""),
+        both.replace("of C", "of B", 1),
+    ]:
+        with pytest.raises(ValueError):
+            verify(html(entry.code, wrong), entry, "Spring 2027")

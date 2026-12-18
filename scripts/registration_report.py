@@ -75,6 +75,9 @@ def semester_review(book):
         ),
         "",
         (
+            "For CPE 2200 the semester listings require EE 2501 on every route. They allow CPE 1000, "
+            "CPE 1001L or EE 1000 in place of ENGR 1000. The catalog names ENGR 1000. "
+            "Confirm an alternative with Computer Engineering. "
             "The three 2026–27 details for CPE 3000 require Engineering Standing in addition to four courses. "
             "For MTRE 2710 an approved placement may replace the math course. The app cannot establish "
             "placement from a self-reported test score. CSE 4983 requires senior standing. The semester "

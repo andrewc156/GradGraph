@@ -3679,6 +3679,279 @@
       "review_state": "checked",
       "format": "HTML",
       "finding": "The college lists scores of 61 or higher for MATH 1113 and 1160, and 76 or higher for MATH 1179 and 1190. Confirm placement before registration."
+    },
+    "owl.202608.CPE2200": {
+      "source_id": "owl.202608.CPE2200",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=2200&subj_code_in=CPE",
+      "edition": "2026-2027",
+      "locator": "Owl Express · CPE 2200 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T11:01:12.311424+00:00",
+      "content_hash": "1498da88bc35e2778a876e97e14464b57a0f0196a76e0609ef9b2dd0efc3cd14",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "For CPE 2200, the catalog requires ENGR 1000 and EE 2501. Owl Express also lists CPE 1000, CPE 1001L or EE 1000 in place of ENGR 1000. EE 2501 is still required. Ask Computer Engineering to confirm your route before relying on it."
+    },
+    "owl.202608.MATH1101": {
+      "source_id": "owl.202608.MATH1101",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=1101&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 1101 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T10:31:08.786208+00:00",
+      "content_hash": "52f3f89e3a354b24a2a8c49694ec4f3e80248c9996d277034c13aea3632b2ad5",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202608.MATH1189": {
+      "source_id": "owl.202608.MATH1189",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=1189&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 1189 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T10:35:23.064081+00:00",
+      "content_hash": "161dbf59350580e5a9d99d07bdc5a627e91f63c80bacf629b22c553d529e69fa",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 1 credit hour. Timing follows the catalog."
+    },
+    "owl.202608.MATH2203": {
+      "source_id": "owl.202608.MATH2203",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=2203&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 2203 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T10:37:18.594932+00:00",
+      "content_hash": "d644091817fef261deaafdef26a930c0fd7ba9b9bd87e13e20730fc9735dc405",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 4 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202608.MATH2306": {
+      "source_id": "owl.202608.MATH2306",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=2306&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 2306 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T10:38:27.933757+00:00",
+      "content_hash": "bf0891b34cbcb2c38668bb6c02a6d4139c148a042a36a60af734469ee00febb0",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202608.MATH3260": {
+      "source_id": "owl.202608.MATH3260",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=3260&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 3260 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T08:38:46.942281+00:00",
+      "content_hash": "69133ababff70315a32ea9e13f150c104f31a0e9ef40aaa7a538f7e0217fcc57",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 2 graded course routes and 3 credit hours. Timing follows the catalog."
+    },
+    "owl.202608.TCOM2010": {
+      "source_id": "owl.202608.TCOM2010",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202608&crse_numb_in=2010&subj_code_in=TCOM",
+      "edition": "2026-2027",
+      "locator": "Owl Express · TCOM 2010 · Fall 2026 prerequisites",
+      "retrieved_at": "2026-12-18T08:39:10.067026+00:00",
+      "content_hash": "7c251ea4e8a680cecfa1041ec28e0071e64156a545bcb6adf1b55bffcee15102",
+      "effective_from": "Fall 2026",
+      "effective_until": "Fall 2026",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202701.CPE2200": {
+      "source_id": "owl.202701.CPE2200",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=2200&subj_code_in=CPE",
+      "edition": "2026-2027",
+      "locator": "Owl Express · CPE 2200 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:01:35.413195+00:00",
+      "content_hash": "2fb60c1003e25b62f176ec965fad0f2410aaf81666cda63eb2dabc6a18039bb9",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "For CPE 2200, the catalog requires ENGR 1000 and EE 2501. Owl Express also lists CPE 1000, CPE 1001L or EE 1000 in place of ENGR 1000. EE 2501 is still required. Ask Computer Engineering to confirm your route before relying on it."
+    },
+    "owl.202701.MATH1101": {
+      "source_id": "owl.202701.MATH1101",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=1101&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 1101 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:31:31.918023+00:00",
+      "content_hash": "cca0bab2b908e440eac596d4df67a59557e46578efe086490966200d8f4bdf46",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202701.MATH1189": {
+      "source_id": "owl.202701.MATH1189",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=1189&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 1189 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:35:46.106654+00:00",
+      "content_hash": "0d08af81b1f8af0ed423bad79e38a8ddfc56cbc7cad846d54ebd56622acf9ab0",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 1 credit hour. Timing follows the catalog."
+    },
+    "owl.202701.MATH2203": {
+      "source_id": "owl.202701.MATH2203",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=2203&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 2203 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:37:41.722234+00:00",
+      "content_hash": "66ed280419fce3c6d737980e324f75b48712fca3235800911a91b6e835a2cefc",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 4 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202701.MATH2306": {
+      "source_id": "owl.202701.MATH2306",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=2306&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 2306 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:38:51.161241+00:00",
+      "content_hash": "9a4c3ebf1490fc7a12ba7e2c6120892f657698a9421e706a432d340d9875b1c9",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202701.MATH3260": {
+      "source_id": "owl.202701.MATH3260",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=3260&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 3260 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:39:37.348366+00:00",
+      "content_hash": "643acac9549f2b1312e2dbdb509ba59a885f862f3e2835949d523ca424fee127",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 2 graded course routes and 3 credit hours. Timing follows the catalog."
+    },
+    "owl.202701.TCOM2010": {
+      "source_id": "owl.202701.TCOM2010",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202701&crse_numb_in=2010&subj_code_in=TCOM",
+      "edition": "2026-2027",
+      "locator": "Owl Express · TCOM 2010 · Spring 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:41:09.770915+00:00",
+      "content_hash": "3348c34fa9495b681cbc63a526b77aa605dd5e012ec60f4fdc1d19d92f3a442a",
+      "effective_from": "Spring 2027",
+      "effective_until": "Spring 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202705.CPE2200": {
+      "source_id": "owl.202705.CPE2200",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=2200&subj_code_in=CPE",
+      "edition": "2026-2027",
+      "locator": "Owl Express · CPE 2200 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T11:01:58.537511+00:00",
+      "content_hash": "02649604689c75a23ca5dba0b34738dd80bebb7c2aad2cb6829baac18c40e11a",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "conflict",
+      "format": "HTML",
+      "finding": "For CPE 2200, the catalog requires ENGR 1000 and EE 2501. Owl Express also lists CPE 1000, CPE 1001L or EE 1000 in place of ENGR 1000. EE 2501 is still required. Ask Computer Engineering to confirm your route before relying on it."
+    },
+    "owl.202705.MATH1101": {
+      "source_id": "owl.202705.MATH1101",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=1101&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 1101 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:31:54.981465+00:00",
+      "content_hash": "176152a13cd66aa6f76ced89a3837afe1857e5f451dd8311b9d0af46cb1854b3",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 3 credit hours. Neither the course entry nor the semester listing names a graded course prerequisite."
+    },
+    "owl.202705.MATH1189": {
+      "source_id": "owl.202705.MATH1189",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=1189&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 1189 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:36:09.249966+00:00",
+      "content_hash": "96bf3e5ec8b2a133dbb3a60868569b5336f09c5ebb1f79688f8fefff2afdfced",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 1 credit hour. Timing follows the catalog."
+    },
+    "owl.202705.MATH2203": {
+      "source_id": "owl.202705.MATH2203",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=2203&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 2203 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:38:04.838250+00:00",
+      "content_hash": "5fd0c6b4b3453856d0411b0cb4ad6abd93eff84ff27a62e19ebf64ca751a4ca7",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 4 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202705.MATH2306": {
+      "source_id": "owl.202705.MATH2306",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=2306&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 2306 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:39:14.267814+00:00",
+      "content_hash": "1eed4df59df42406b59cbf05c45d89fa98ba4652e398071348a9c6080ecd986a",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
+    },
+    "owl.202705.MATH3260": {
+      "source_id": "owl.202705.MATH3260",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=3260&subj_code_in=MATH",
+      "edition": "2026-2027",
+      "locator": "Owl Express · MATH 3260 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:40:00.477950+00:00",
+      "content_hash": "6a9547827e48d8e19c359ad335f3f8521368e4ede7addeb24a9d52072c9be610",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "checked",
+      "format": "HTML",
+      "finding": "Checked 2 graded course routes and 3 credit hours. Timing follows the catalog."
+    },
+    "owl.202705.TCOM2010": {
+      "source_id": "owl.202705.TCOM2010",
+      "url": "https://owlexpress.kennesaw.edu/prodban/bwckctlg.p_disp_course_detail?cat_term_in=202705&crse_numb_in=2010&subj_code_in=TCOM",
+      "edition": "2026-2027",
+      "locator": "Owl Express · TCOM 2010 · Summer 2027 prerequisites",
+      "retrieved_at": "2026-12-18T10:41:32.935423+00:00",
+      "content_hash": "c5db3f081fa516aac4224f5fca18b742d98e5020c1f6ab58a191a7610595c6db",
+      "effective_from": "Summer 2027",
+      "effective_until": "Summer 2027",
+      "review_state": "partial",
+      "format": "HTML",
+      "finding": "Checked 1 graded course route and 3 credit hours. Timing follows the catalog. EXXX Y is not treated as course credit or permission."
     }
   },
   "courses": {
@@ -9496,7 +9769,24 @@
       },
       "coverage": "current",
       "source_id": "catalog26",
-      "locator": "CPE 2200 / PDF p. 838"
+      "locator": "CPE 2200 / PDF p. 838",
+      "semester_routes": {
+        "additional": [
+          [
+            "CPE 1000",
+            "EE 2501"
+          ],
+          [
+            "CPE 1001L",
+            "EE 2501"
+          ],
+          [
+            "EE 1000",
+            "EE 2501"
+          ]
+        ],
+        "question": "For CPE 2200, the catalog requires ENGR 1000 and EE 2501. Owl Express also lists CPE 1000, CPE 1001L or EE 1000 in place of ENGR 1000. EE 2501 is still required. Ask Computer Engineering to confirm your route before relying on it."
+      }
     },
     "CPE 3000": {
       "code": "CPE 3000",
@@ -26437,5 +26727,5 @@
       "locator": "WRIT 4130 / PDF p. 1577"
     }
   },
-  "version": "f73aac1513234d54"
+  "version": "8865835a9f9262ce"
 }
