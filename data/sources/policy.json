@@ -220,5 +220,18 @@
     "review_state": "checked",
     "format": "PDF",
     "finding": "Check previous failures, audits and the method of assessment before relying on prior learning credit. CLEP and DSST have specific limits."
+  },
+  {
+    "source_id": "transfer.electives",
+    "url": "https://campus.kennesaw.edu/current-students/registrar/transfer/transfer-credit.php",
+    "edition": "2026-2027",
+    "locator": "Owl Transfer Credit Database / Transfer Equivalency Guide",
+    "retrieved_at": "2026-12-18T07:26:27.606348+00:00",
+    "content_hash": "fde77dde4275192f6c5947aea8c114adc334631908990334ca5035fe6fad89cc",
+    "effective_from": "Not stated",
+    "effective_until": "Not stated",
+    "review_state": "checked",
+    "format": "HTML",
+    "finding": "An elective code gives a level and an assigned number. Computer science and other departments may need to review the posting before it can stand in for a specific course."
   }
 ]

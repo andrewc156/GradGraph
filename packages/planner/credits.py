@@ -124,7 +124,12 @@ def credit_options(rows: list[Attempt], edition: Edition, request: AuditRequest)
         if not set(ex.substitutes_for) <= edition.courses.keys():
             continue
         matches = [
-            [row for row in sources[c] if not ex.topic or ex.topic == row.topic] for c in ex.courses
+            [
+                row
+                for row in sources[c]
+                if not ex.topic or ex.topic.casefold() == row.topic.casefold()
+            ]
+            for c in ex.courses
         ]
         if not all(matches):
             continue

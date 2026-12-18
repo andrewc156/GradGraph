@@ -132,6 +132,47 @@ test("Learning Support consumes workload without adding earned hours or GPA poin
   await expect(entry).toContainText("6.9");
 });
 
+test("a confirmed CS transfer elective counts only as free credit", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "New plan" }).click();
+  await page.getByRole("button", { name: "Paste or import CSV" }).click();
+  await page
+    .locator("textarea")
+    .fill(
+      "course,term,credits,grade,origin,status,topic\ncs3t00,Fall 2026,3,A,transfer,completed,",
+    );
+  await page.getByRole("button", { name: "Review courses" }).click();
+  await expect(
+    page.getByText(/Transfer elective at the 3000 level/),
+  ).toBeVisible();
+  await page.getByLabel("KSU acceptance").selectOption("true");
+  await page.getByLabel("KSU confirmed the course code").check();
+  await page
+    .getByLabel("Evidence", { exact: true })
+    .fill("Synthetic evaluation");
+  await expect(
+    page.getByRole("button", { name: "Apply import" }),
+  ).toBeDisabled();
+  await expect(page.getByText(/Identify the original course/)).toBeVisible();
+  await page.getByLabel("Original course or exam").fill("Intro to computing");
+  const confirmed = page.getByLabel("KSU confirmed the course code");
+  await expect(confirmed).not.toBeChecked();
+  await expect(
+    page.getByText(/No elective hours will apply yet/),
+  ).toBeVisible();
+  await confirmed.check();
+  await page.getByRole("button", { name: "Apply import" }).click();
+  await expect(page.getByText("3 / 120 applied")).toBeVisible();
+  await expect(page.locator(".record-name")).toContainText("Transfer elective");
+  await page.getByRole("button", { name: "Audit", exact: true }).click();
+  await expect(page.getByText(/CS 3T00: elective credit only/)).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /Owl Transfer Credit Database/ }),
+  ).toBeVisible();
+});
+
 test("preview before apply, remove and undo", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "New plan" }).click();

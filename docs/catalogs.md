@@ -62,6 +62,7 @@ The [per-edition credit indexes](../data/sources/course_hours) contain code, tit
 - [CCSE / Prerequisite bypass guidance](https://campus.kennesaw.edu/colleges-departments/ccse/advising/forms/prereq-bypass-form.php) · 2026-12-18. Ask CCSE about prior MATH 1112 credit for CSE 1322 or registration trouble after a transfer substitution. This guidance offers no automatic equivalence.
 - [Office of the Registrar / Credit-by-Exam / Quick Guidelines](https://campus.kennesaw.edu/current-students/registrar/transfer/credit-by-exam.php) · 2026-12-18. For the same course, count one exam award at the highest hour value. A completed C or higher takes precedence. Elective codes ending in T00 can represent distinct awards.
 - [Academic policies §6.7.2 / PDF pp. 101–102](https://soar.kennesaw.edu/bitstreams/b9a4fa55-2e2e-4318-8ec9-7f2d8c008a61/download#page=101) · 2026-12-18. Check previous failures, audits and the method of assessment before relying on prior learning credit. CLEP and DSST have specific limits.
+- [Owl Transfer Credit Database / Transfer Equivalency Guide](https://campus.kennesaw.edu/current-students/registrar/transfer/transfer-credit.php) · 2026-12-18. An elective code gives a level and an assigned number. Computer science and other departments may need to review the posting before it can stand in for a specific course.
 
 ## 2016-2017
 

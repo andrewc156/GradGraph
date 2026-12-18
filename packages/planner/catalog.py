@@ -203,7 +203,7 @@ class Rule(Model):
 
 
 def upper_cs(code: str) -> bool:
-    return code.startswith(("CS 3", "CS 4"))
+    return bool(re.fullmatch(r"CS [34]\d{3}[A-Z]?", code))
 
 
 class Edition(Model):

@@ -1,13 +1,37 @@
 """Review questions that never grant academic credit or registration clearance."""
 
+from collections import Counter
 from collections.abc import Sequence
 
-from .records import Attempt
+from .records import Attempt, transfer_elective
 
 CCSE_BYPASS = "ccse.bypass"
 CCSE = {"CSE", "CS", "CGDD", "IT", "SWE", "DATA", "STAT"}
 PROGRAMMING_PAIR = {"CSE 1322", "CSE 1322L"}
 SWE_ROUTES = ({"CSE 1302"}, {"IT 1324"}, {"IT 1323", "IT 1323L"})
+
+
+def transfer_questions(rows: Sequence[Attempt], reserved: set[str]) -> list[str]:
+    electives = [a for a in rows if transfer_elective(a.course) and a.accepted is True]
+    counts = Counter(a.key for a in electives if a.earned)
+    questions = []
+    for row in electives:
+        if not row.credit_confirmed:
+            questions.append(
+                f"{row.course}: confirm the elective posting and hours in Record before applying credit."
+            )
+        elif row.earned:
+            if row.id not in reserved:
+                questions.append(
+                    f"{row.course}: elective credit only until KSU confirms a specific equivalent. "
+                    "Check departmental review before using it in the major."
+                )
+            if counts[row.key] > 1:
+                questions.append(
+                    f"{row.course}: possible duplicate elective award. Counted once. "
+                    "Check original courses and exam names against the KSU evaluation."
+                )
+    return list(dict.fromkeys(questions))
 
 
 def eligible_codes(rows: Sequence[Attempt]) -> set[str]:

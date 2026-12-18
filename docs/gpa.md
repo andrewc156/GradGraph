@@ -18,6 +18,12 @@ A Learning Support course counts toward your scheduled load. Its grade and hours
 
 Under [graduation §5.1](https://catalog.kennesaw.edu/content.php?catoid=84&navoid=9273), 30 earned, non-excluded hours of KSU coursework select the institutional GPA check. Below 30, the university checks cumulative GPA. The program can also require its own cumulative minimum. Residence and total credits are separate checks. Confirm the recorded credit values before relying on a borderline result.
 
+## Enter a transfer elective
+
+Use the code and amount on the [KSU transfer evaluation](https://campus.kennesaw.edu/current-students/registrar/transfer/transfer-credit.php). For example, CS 3T00 records upper division elective credit. Choose transfer or exam, confirm acceptance, identify the original course or exam and document the posted hours. That entry supplies no KSU residence or GPA points. A departmental decision can apply it to a specific degree requirement. Prerequisite clearance is separate.
+
+The [Registrar](https://campus.kennesaw.edu/current-students/registrar/transfer/credit-by-exam.php) allows distinct awards under the same T00 code. Use a consistent label for each award. GradGraph treats differences in case, spaces and punctuation as the same label and counts repeated copies once. Check the posted credit total, particularly when a title has changed. Other numbered electives count once per code. To apply a substitution to one of several T00 awards, give it a unique topic and copy that topic into the decision.
+
 ## What the target means
 
 The average is a threshold. The next attainable point total accounts for whole letter grades and course weights. For example, with a three-hour B posted, a target of 3.10 across six hours needs at least 10 more points. A single three-hour course can earn 9 or 12, so it takes an A.

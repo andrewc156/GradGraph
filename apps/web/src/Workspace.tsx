@@ -544,6 +544,7 @@ export function Workspace({
                 <RecordEditor
                   key={profile.synthetic ? "example" : "personal"}
                   attempts={profile.attempts}
+                  approvals={profile.approvals}
                   onChange={(attempts) =>
                     update({
                       attempts,

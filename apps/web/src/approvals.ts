@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { Schema } from "./profile";
-import { attemptSchema } from "./recordTypes";
+import { attemptSchema, awardLabel } from "./recordTypes";
 import { termNumber } from "./timeline";
 
 const { course, term } = attemptSchema.shape;
@@ -151,7 +151,13 @@ export type Approval = z.infer<typeof approvalSchema>;
 
 export function duplicateProblem(
   approvals: Approval[],
-  attempts: { course: string; repeatable?: boolean }[],
+  attempts: {
+    course: string;
+    repeatable?: boolean;
+    topic?: string;
+    original_course?: string;
+    credit_confirmed?: boolean;
+  }[],
 ) {
   const paired = approvals.flatMap((item) =>
     item.kind === "duplicate" && item.status === "documented"
@@ -162,6 +168,31 @@ export function duplicateProblem(
     return "A course may appear in only one documented duplicate-credit decision.";
   if (attempts.some((a) => a.repeatable && paired.includes(a.course)))
     return "Confirm repeatable topics separately from duplicate course codes.";
+  const awards = attempts.filter(
+    (r) => r.course.endsWith("T00") && r.credit_confirmed,
+  );
+  if (awards.some((r) => paired.includes(r.course)))
+    return "Confirm T00 awards individually before recording a duplicate course code.";
+  const distinct = (rows: typeof awards) =>
+    new Set(rows.map((r) => awardLabel(r.original_course ?? ""))).size;
+  for (const decision of approvals) {
+    if (
+      decision.status !== "documented" ||
+      !["degree", "prerequisite"].includes(decision.kind)
+    )
+      continue;
+    for (const code of decision.courses) {
+      const rows = awards.filter((r) => r.course === code);
+      if (distinct(rows) <= 1) continue;
+      const matches = rows.filter(
+        (r) => r.topic?.toUpperCase() === decision.topic.toUpperCase(),
+      );
+      if (!decision.topic || distinct(matches) !== 1)
+        return (
+          "Use a matching topic to identify one " + code + " elective award."
+        );
+    }
+  }
 }
 
 export function readApproval(form: FormData) {

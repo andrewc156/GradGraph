@@ -1,7 +1,9 @@
 """Student-entered academic records. No names or student identifiers."""
 
+import hashlib
 import json
 import re
+from collections import defaultdict
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Annotated, Literal, Self
@@ -23,8 +25,18 @@ LEARNING_SUPPORT = frozenset(
 )
 
 
+def transfer_elective(code: str) -> bool:
+    return bool(re.fullmatch(r"[A-Z]{2,6} [1-4]T\d{2}", code))
+
+
+def _original_label(value: str) -> str:
+    return "".join(c for c in normalize("NFKC", value).upper() if c.isalnum())
+
+
 def normalize_course(value: object) -> str:
-    code = re.fullmatch(r"([A-Z]{2,6})\s*([0-4]\d{3}[A-Z]?)", str(value).strip().upper())
+    code = re.fullmatch(
+        r"([A-Z]{2,6})\s*([0-4]\d{3}[A-Z]?|[1-4]T\d{2})", str(value).strip().upper()
+    )
     if not code or (code[2].startswith("0") and f"{code[1]} {code[2]}" not in LEARNING_SUPPORT):
         raise ValueError("Enter a course code such as CSE 1321L")
     return f"{code[1]} {code[2]}"
@@ -130,6 +142,15 @@ class Attempt(Model):
     def consistency(self) -> Self:
         if self.status == "completed" and self.grade is None:
             raise ValueError("Completed attempts need a grade")
+        if transfer_elective(self.course):
+            if self.origin not in {"exam", "transfer"}:
+                raise ValueError("Use transfer or exam for an elective posting")
+            if (
+                self.course.endswith("T00")
+                and self.credit_confirmed
+                and not _original_label(self.original_course)
+            ):
+                raise ValueError("Identify the original course or exam for this elective posting")
         if self.origin == "KSU" and self.accepted is False:
             raise ValueError("Use the posted KSU grade for a KSU attempt")
         if self.credit_confirmed and not self.evidence:
@@ -213,6 +234,11 @@ class Attempt(Model):
 
     @property
     def key(self) -> str:
+        if self.course.endswith("T00") and self.credit_confirmed and self.original_course:
+            # Distinct awards can share this code. Keep student-entered descriptions
+            # out of solver variable names.
+            label = hashlib.sha256(_original_label(self.original_course).encode()).hexdigest()
+            return f"{self.course}/{label}"
         if not self.repeat_credit:
             return self.course
         topic = normalize("NFC", " ".join(self.topic.split()).casefold())
@@ -228,6 +254,9 @@ class Attempt(Model):
             self.status == "completed"
             and self.recognized
             and not self.learning_support
+            and (
+                not transfer_elective(self.course) or bool(self.credit_confirmed and self.evidence)
+            )
             and (self.grade in {"A", "B", "C", "D"} or self.grade in PASSING_NONLETTERS)
         )
 
@@ -389,6 +418,23 @@ def validate_identities(rows: list[Attempt], approvals: Sequence[Approval] = ())
         raise ValueError("A course may appear in only one documented duplicate-credit decision")
     if any(row.repeat_credit and row.course in paired for row in rows):
         raise ValueError("Confirm repeatable topics separately from duplicate course codes")
+    awards = defaultdict(list)
+    for row in rows:
+        if row.course.endswith("T00") and row.credit_confirmed:
+            awards[row.course].append(row)
+    if awards.keys() & set(paired):
+        raise ValueError("Confirm T00 awards individually before recording a duplicate course code")
+    for decision in approvals:
+        if decision.kind not in {"degree", "prerequisite"} or decision.status != "documented":
+            continue
+        for code in awards.keys() & set(decision.courses):
+            if len({row.key for row in awards[code]}) <= 1:
+                continue
+            matched = {
+                row.key for row in awards[code] if row.topic.casefold() == decision.topic.casefold()
+            }
+            if not decision.topic or len(matched) != 1:
+                raise ValueError(f"Use a matching topic to identify one {code} elective award")
     if len({row.id for row in rows}) != len(rows):
         raise ValueError("Every attempt needs a unique ID")
     split = {row.course for row in rows if row.repeat_credit}

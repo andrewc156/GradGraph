@@ -91,6 +91,17 @@ export function normalizeCode(code: string) {
     .replace(/^([A-Z]{2,6})\s*(\d)/, "$1 $2");
 }
 
+export function transferElective(code: string) {
+  return /^[A-Z]{2,6} [1-4]T\d{2}$/.test(code);
+}
+
+export function awardLabel(value: string) {
+  return value
+    .normalize("NFKC")
+    .toUpperCase()
+    .replace(/[^\p{Letter}\p{Number}]/gu, "");
+}
+
 export const learningSupport = new Set([
   "ENGL 0999",
   "MATH 0989",
@@ -115,6 +126,7 @@ export const attemptSchema = z
           .refine(
             (value) =>
               learningSupport.has(value) ||
+              transferElective(value) ||
               /^[A-Z]{2,6} [1-4]\d{3}[A-Z]?$/.test(value),
             "Enter a code such as CSE 1321L.",
           ),
@@ -139,6 +151,19 @@ export const attemptSchema = z
     }
     if (row.status === "completed" && !row.grade)
       issue("grade", "Choose a grade for a completed course.");
+    if (transferElective(row.course)) {
+      if (row.origin !== "exam" && row.origin !== "transfer")
+        issue("origin", "Choose Transfer or Exam for this elective posting.");
+      if (
+        row.course.endsWith("T00") &&
+        row.credit_confirmed &&
+        !awardLabel(row.original_course)
+      )
+        issue(
+          "original_course",
+          "Identify the original course or exam for this elective posting.",
+        );
+    }
     if (row.origin === "KSU" && row.accepted === false)
       issue("accepted", "Use the posted KSU grade.");
     if (row.credit_confirmed && !row.evidence)

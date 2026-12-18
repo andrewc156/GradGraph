@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { duplicateProblem, type Approval } from "./approvals";
 import { CreditLink, type CreditSources } from "./CreditLink";
 import {
   BookOpen,
@@ -14,6 +15,7 @@ import {
   documentedMinimum,
   nonletterPass,
   learningSupport,
+  transferElective,
   grades,
   normalizeCode,
   printedHours,
@@ -44,6 +46,7 @@ type Props = {
   onChange: (next: Attempt[]) => void;
   courses: Courses;
   notes?: Record<string, string>;
+  approvals?: Approval[];
   sources?: CreditSources;
 };
 
@@ -190,6 +193,7 @@ function Fields({ row, courses, errors, update }: FieldsProps) {
       ? listing.detail_url.split("#")[0] + "#page=" + page
       : undefined;
   const suggestions = matches(row.course, courses);
+  const elective = transferElective(code);
   const outside =
     !courses[code] && attemptSchema.shape.course.safeParse(code).success;
   function choose(course: string) {
@@ -318,7 +322,21 @@ function Fields({ row, courses, errors, update }: FieldsProps) {
           ))}
         </div>
       )}
-      {outside && (
+      {elective && (
+        <small>
+          Transfer elective at the {code.split(" ")[1][0]}000 level. Enter the
+          original course or exam, select Accepted and confirm the posted hours
+          with evidence. Use the same original name for duplicate records. Named
+          requirements need a separate decision.
+        </small>
+      )}
+      {elective && row.accepted === true && !row.credit_confirmed && (
+        <small role="status">
+          No elective hours will apply yet. Confirm the code and hours below
+          after editing the original course or exam.
+        </small>
+      )}
+      {outside && !elective && (
         <label>
           <input
             type="checkbox"
@@ -333,6 +351,7 @@ function Fields({ row, courses, errors, update }: FieldsProps) {
           <label className="stack">
             Original course or exam
             <input
+              aria-invalid={!!errors.original_course}
               value={row.original_course}
               onChange={(e) => update({ original_course: e.target.value })}
             />
@@ -367,6 +386,7 @@ function Fields({ row, courses, errors, update }: FieldsProps) {
       <details
         open={
           !!(
+            elective ||
             row.topic ||
             row.evidence ||
             row.credit_confirmed ||
@@ -507,7 +527,9 @@ function Attempts({
             <summary>
               <span className="record-name">
                 <b>{row.course}</b>{" "}
-                {citation?.title ?? course?.title ?? "Unmatched course"}
+                {transferElective(row.course)
+                  ? "Transfer elective"
+                  : (citation?.title ?? course?.title ?? "Unmatched course")}
               </span>
               <span>{row.term}</span>
               <span>{row.credits} cr</span>
@@ -521,6 +543,14 @@ function Attempts({
                   <CreditLink entry={citation} />
                 ) : course ? (
                   <CatalogEntry course={course} />
+                ) : transferElective(row.course) ? (
+                  <a
+                    href="https://campus.kennesaw.edu/current-students/registrar/transfer/transfer-credit.php"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    KSU transfer elective guidance
+                  </a>
                 ) : (
                   <strong>Check this course against the catalog.</strong>
                 )}
@@ -592,17 +622,26 @@ export function RecordEditor({
   courses,
   notes,
   sources,
+  approvals = [],
 }: Props) {
   const [editor, setEditor] = useState<Editor | null>(null);
   const [undo, setUndo] = useState<{ before: Attempt[]; after: Attempt[] }>();
   const [active, setActive] = useState(0);
   const [showErrors, setShowErrors] = useState(false);
+  const [problem, setProblem] = useState<string>();
   const close = () => {
     setEditor(null);
+    setProblem(undefined);
     setShowErrors(false);
     setActive(0);
   };
+  function blocked(next: Attempt[]) {
+    const message = duplicateProblem(approvals, next);
+    setProblem(message);
+    return !!message;
+  }
   function commit(next: Attempt[]) {
+    if (blocked(next)) return;
     setUndo({ before: attempts, after: next });
     onChange(next);
     close();
@@ -629,6 +668,7 @@ export function RecordEditor({
   }
   return (
     <section className="record-editor panel" aria-label="Academic record">
+      {problem && <p role="alert">{problem}</p>}
       <div className="row">
         <h2>
           <BookOpen />
@@ -640,7 +680,7 @@ export function RecordEditor({
               className="plain"
               disabled={undo?.after !== attempts}
               onClick={() => {
-                if (undo) {
+                if (undo && !blocked(undo.before)) {
                   onChange(undo.before);
                   setUndo(undefined);
                 }
@@ -759,7 +799,7 @@ export function RecordEditor({
                         "term" in change ||
                         "origin" in change ||
                         "original_course" in change
-                          ? { credit_confirmed: false }
+                          ? { credit_confirmed: false, approved: false }
                           : {}),
                       }
                     : row,

@@ -287,6 +287,12 @@ function ApprovalForm({
                 "Courses replaced",
                 "CSE 1321, CSE 1321L",
               )}
+            {substitution && (
+              <small>
+                For multiple postings with the same T00 code, enter a distinct
+                topic on the intended award in Record and match that topic here.
+              </small>
+            )}
             {kind !== "progression" &&
               field(
                 "topic",

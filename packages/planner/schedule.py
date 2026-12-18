@@ -5,7 +5,7 @@ from typing import Annotated, Literal, Self
 
 from pydantic import Field, model_validator
 
-from .records import CourseCode, Identifier, Model, Term
+from .records import CourseCode, Identifier, Model, Term, transfer_elective
 
 Weekday = Annotated[int, Field(ge=0, le=6, strict=True)]
 Minute = Annotated[int, Field(ge=0, le=1440, strict=True)]
@@ -72,6 +72,8 @@ class Section(Model):
 
     @model_validator(mode="after")
     def coherent(self) -> Self:
+        if transfer_elective(self.course) or any(transfer_elective(c) for c in self.links):
+            raise ValueError("A transfer elective posting cannot identify a KSU section")
         if self.delivery == "asynchronous" and (self.meetings or self.arranged):
             raise ValueError("Use hybrid or synchronous for sections with required meetings")
         if self.course in self.links or any(not v or len(v) > 200 for v in self.links.values()):

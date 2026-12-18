@@ -3,6 +3,7 @@ import { academicYear } from "./timeline";
 import {
   attemptSchema,
   normalizeCode,
+  transferElective,
   printedHours,
   type Attempt,
   type Courses,
@@ -108,7 +109,12 @@ export function review({ unmatched, ...row }: Draft, courses: Courses) {
             : issue.message;
     }
   }
-  if (!unmatched && row.course && !courses[normalizeCode(row.course)]) {
+  if (
+    !unmatched &&
+    row.course &&
+    !transferElective(normalizeCode(row.course)) &&
+    !courses[normalizeCode(row.course)]
+  ) {
     const count = matches(row.course, courses).length;
     if (count)
       errors.course =

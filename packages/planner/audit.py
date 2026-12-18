@@ -4,7 +4,7 @@ from collections import Counter
 
 from ortools.sat.python import cp_model
 
-from .advising import registration_questions
+from .advising import registration_questions, transfer_questions
 from .allocation import AllocationModel
 from .audit_check import check_audit
 from .audit_types import AuditRequest, AuditView, Progress, Unused
@@ -194,13 +194,13 @@ def ledger_view(req, progress, state, rows, gpa, review) -> AuditView:
     degree = catalog(req.year)
     reserved = reserved_inputs(progress)
     questions = unsupported_hours(rows, degree, progress)
-    studies = [
+    posted = [
         a
         for a in req.attempts
-        if a.status == "completed"
-        and term_number(a.term) <= term_number(req.as_of)
-        and directed_study(a)
+        if a.status == "completed" and term_number(a.term) <= term_number(req.as_of)
     ]
+    review.extend(transfer_questions(posted, reserved))
+    studies = [a for a in posted if directed_study(a)]
     if studies:
         review.append(
             "Registration §2.13 limits directed study to 10 hours toward the degree, "
@@ -249,13 +249,7 @@ def ledger_view(req, progress, state, rows, gpa, review) -> AuditView:
         status=state,
         complete=total == 120 and all(p.state in ("met", "waived") for p in progress),
         validated=False,
-        attempted=sum(
-            a.credits
-            for a in req.attempts
-            if a.status == "completed"
-            and term_number(a.term) <= term_number(req.as_of)
-            and a.grade != "V"
-        ),
+        attempted=sum(a.credits for a in posted if a.grade != "V"),
         earned=gpa.earned_hours,
         in_progress=sum(a.credits for a in req.attempts if a.status == "in_progress"),
         applied=total,
