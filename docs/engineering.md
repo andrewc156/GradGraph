@@ -8,10 +8,12 @@ The six-course example is synthetic. The afternoon section conflicts with work. 
 
 ## What passed
 
-- On a clean export of `e843d13`, `make verify` passed formatting, catalog checks, API generation, production builds, 2,715 Python tests, 217 web unit tests and 81 Chromium tests. All 358 tracked files stayed byte-identical. The demo and CLI matched the saved example. These are local results. The [Linux workflow](../.github/workflows/ci.yml) runs on push or pull request.
+- On a clean export of `8833afc`, `make verify` passed formatting, catalog checks, API generation, production builds, 2,715 Python tests, 217 web unit tests and 81 Chromium tests. All 363 tracked files stayed byte-identical. The demo and CLI matched the saved example. One [additional regression test](import.md#verify-the-december-18-2026-timing) now checks the recorded Owl Express timings. These are local results. The [Linux workflow](../.github/workflows/ci.yml) runs on push or pull request.
 - All 81 [browser tests](../apps/web/e2e) also passed in Firefox and WebKit. They cover keyboard moves, mobile layouts, deadline recovery, GPA, import, export, reload and deletion. Automated accessibility checks cannot certify screen-reader or physical phone use.
 - [Enumeration](../tests/test_enumeration.py) checked 4,096 placements per sample scenario. The five feasible counts were 60, 6, 6, 6 and 0. Moving CS 4306 alone with the higher summer cap preserved the finish. The solver matched [100 random curricula](../tests/test_random_curricula.py) and their relaxations. All three priorities matched [independent rankings](../tests/test_plan_objectives.py) of 966 feasible assignments among 5,760 combinations.
 - `make stress-audits` rejected 18,910 invalid exchanges of equal-hour awards. In [256 stress cases](benchmarks/stress.json) across 32 pathways, 234 plans were optimal and 6 more were feasible. All 240 passed independent replay. [Giving each unresolved case 15 seconds](optimization.md#recheck-a-time-limit) proved the six remaining plans optimal with unchanged dates. Eleven cases stayed infeasible and five lacked current offerings or replacements for older courses. Proof counts can vary with system load.
+
+The [plan checker](../packages/planner/plan_check.py) rebuilds the result from serialized data without using CP-SAT. It shares the candidate set from `domain`, the credit choices from `credit_options` and the eligibility rules in `enrollment_check`. A mistake in a shared rule can survive replay. The original-source checks, separately transcribed examples and exhaustive small cases test those assumptions independently.
 
 ## Measured performance
 
@@ -27,7 +29,7 @@ Run `make benchmark` and `make benchmark-browser` separately. The [API trials](b
 
 The [catalog report](catalogs.md) links all 11 independently checked degree, core and policy sets. The [original-source replay](import.md#replay-the-original-evidence) checked 55 articles, 1,351 named course entries, 26,721 PDF index entries, 54 supplemental descriptions and 4,053 semester lookups. Nine lookups lacked a listing. Every other amount matched an allowed value. The two [Owl Express queues](import.md#check-a-semester-in-owl-express) covered 4,338 unique course and term pairs including 126 blank responses. A blank gives no evidence of cancellation or replacement.
 
-Matching the live request history with both workers’ completion logs gave 2,222 requests after the switch to 0.5 seconds. The minimum wait after a response was 0.50007 seconds overall and 0.50020 seconds across 381 changes of worker. No live throttling occurred. [Transport tests](../tests/test_fetch_owl.py) exercised the shared two-second fallback, exponential retries and longer server waits.
+Matching the [live request history](benchmarks/owl.csv) with both workers’ completion logs gave 2,222 requests after the switch to 0.5 seconds. The minimum wait after a response was 0.50007 seconds overall and 0.50020 seconds across 381 changes of worker within that setting. No live throttling occurred. [Transport tests](../tests/test_fetch_owl.py) exercised the shared two-second fallback, exponential retries and longer server waits.
 
 The synthetic 93-credit example applies 67 hours in 2016–18, 81 in 2018–20 and 87 in 2020–21. Projecting those five finishes needs decisions on older CS numbers, separate labs or MATH 2332. The 2021–22 example applies 90 hours and finishes in Spring 2028. The last five editions apply 93 and finish in Fall 2027. Only 2026–27 is on this record.
 

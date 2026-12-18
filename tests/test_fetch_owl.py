@@ -1,12 +1,15 @@
 """Observable behavior of the shared Owl Express request budget, with no live network."""
 
+import csv
 import itertools
 import json
 import time
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from datetime import UTC, datetime
+from decimal import Decimal
 from email.utils import format_datetime
 from multiprocessing import get_context
+from pathlib import Path
 from types import SimpleNamespace
 
 import httpx
@@ -229,6 +232,46 @@ def test_the_two_queues_cover_every_edition_semester_and_registration_control():
         for code in owl.catalog(year).courses:
             assert (first, code) in fall
             assert {(spring, code), (summer, code)} <= later
+
+
+def test_recorded_owl_timing_across_both_workers():
+    capture = Path(__file__).resolve().parents[1] / "docs/benchmarks/owl.csv"
+    with capture.open(newline="") as file:
+        events = list(csv.DictReader(file))
+
+    queues = {name: set(owl.targets(name)) for name in ("fall", "later")}
+    additional = {"CHEM 1211K", "FL 1001", "JPN 1001", "MATH 1501", "PHYS 1211K", "PHYS 2211K"}
+    linked = set(itertools.product(owl.academic_terms("2026-2027"), additional))
+    assert linked <= queues["later"]
+    assert linked == {
+        (e["term"], e["course"])
+        for e in events
+        if e["worker"] == "fall" and (e["term"], e["course"]) not in queues["fall"]
+    }
+    queues["fall"].update(linked)
+    assert len(events) == len({(e["term"], e["course"]) for e in events}) == 2995
+    for e in events:
+        assert (e["term"], e["course"]) in queues[e["worker"]]
+        assert e["status"] == "200" and e["throttled"] in {"false", ""}
+        start, deadline = Decimal(e["start"]), Decimal(e["next"])
+        if e["finished"]:
+            finish = Decimal(e["finished"])
+            assert start <= finish and deadline >= finish + Decimal(e["interval"])
+        else:
+            assert not e["interval"] and deadline >= start + 3
+
+    waits, handoffs = [], []
+    for previous, current in itertools.pairwise(events):
+        start = Decimal(current["start"])
+        assert start >= Decimal(previous["next"])
+        if current["interval"] == "0.5":
+            gap = start - Decimal(previous["finished"])
+            waits.append(gap)
+            if previous["interval"] == "0.5" and current["worker"] != previous["worker"]:
+                handoffs.append(gap)
+
+    assert len(waits) == 2222 and min(waits) >= Decimal("0.50007")
+    assert len(handoffs) == 381 and min(handoffs) >= Decimal("0.50020")
 
 
 def test_resume_after_three_second_worker_respects_old_reservation_and_response_time(

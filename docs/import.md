@@ -247,6 +247,14 @@ Both workers share a file lock and a deadline. After each response they wait at 
 
 A repeated run verifies and reuses the original files, including confirmed blank responses. It never refreshes a reviewed capture. Use a separate directory for a new revision and keep the old one. The offline build, CI and planner do not run the downloader. After both queues finish, repeat each command with `--check` for an offline check of the shared deadline history, hashes, course codes, terms and hours. The timing summary measures from the end of a response to the start of the next request across both queues. Older log rows without a response time contribute only their recorded deadline.
 
+### Verify the December 18, 2026 timing
+
+Run `uv run --frozen pytest -q tests/test_fetch_owl.py -k recorded_owl_timing` to check the [2,995 recorded attempts](benchmarks/owl.csv) without a KSU connection. The file records public course and semester codes, the worker that completed each request, Unix timestamps in seconds and the HTTP status. Logging began after 1,343 lookups were already cached. Older rows leave unrecorded values empty. The first 234 rows support a check of the shared deadline only.
+
+For each consecutive pair, the next start must be at or after the previous `next` deadline. Subtract the previous `finished` from the next `start` to measure the wait when both times exist. Of the 2,222 requests made at the half-second setting, the first followed a one-second reservation. Among the remaining 2,221 pairs, 381 changed workers. The fall worker completed an extra batch of 18 lookups with `--include`. Those six courses across three semesters are now in the regular second queue. The test verifies those assignments separately.
+
+### Review a specific course
+
 The [semester ledger](registration.md#registration-in-a-specific-semester) links the reviewed public course detail pages. The [additional course references](registration.md#additional-course-references) confirm hours or a blank entry for other codes. These lookups cannot approve a prerequisite. The [metadata](../data/sources/registration.json) uses keys such as `owl.202701.CS3305`. Keep the original HTML outside the repository. For this example the filenames are `owl-202701-CS3305.html` and `owl-202701-CS3305.meta`. The JSON sidecar contains the exact `url`, a timezone-aware `retrieved_at` and the SHA-256 `content_hash` of the bytes.
 
 ```sh
