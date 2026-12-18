@@ -11,6 +11,7 @@ from .audit import AuditRequest, audit
 from .comparison import CatalogComparison, compare_catalogs
 from .explain import ExplainRequest, explain
 from .gpa import GpaRequest, compute_gpa
+from .import_limits import PLAN_FILE_BYTES, REQUEST_BYTES, read_request
 from .library import library
 from .offerings import ImportRequest, import_sections
 from .sample import SampleRequest, solve_sample
@@ -61,12 +62,12 @@ def main():
     parser.add_argument("input", nargs="?", type=Path)
     args = parser.parse_args()
     try:
-        payload = json.loads(args.input.read_text()) if args.input else {}
-        if not isinstance(payload, dict):
-            raise TypeError("Provide a request object")
+        limit = PLAN_FILE_BYTES if args.command == "restore" else REQUEST_BYTES
+        payload = read_request(args.input, limit) if args.input else {}
         print(json.dumps(run(args.command, payload), indent=2))
     except ValidationError as error:
-        print(error.json(include_input=False, include_context=False), file=sys.stderr)
+        messages = [issue["msg"] for issue in error.errors()[:20]]
+        print(json.dumps(messages), file=sys.stderr)
         raise SystemExit(2)
     except (OSError, ValueError, TypeError) as error:
         print(str(error), file=sys.stderr)

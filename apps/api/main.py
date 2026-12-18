@@ -1,7 +1,8 @@
+from functools import cache
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import APIRouter, FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -14,6 +15,7 @@ from packages.planner.comparison import CatalogComparison, ComparisonResult, com
 from packages.planner.enrollment import Rulebook, rulebook
 from packages.planner.explain import ExplainRequest, Explanation, explain
 from packages.planner.gpa import GpaRequest, GpaResult, compute_gpa
+from packages.planner.import_limits import PLAN_FILE_BYTES, REQUEST_BYTES
 from packages.planner.library import CatalogSummary, library
 from packages.planner.offerings import ImportRequest, import_sections
 from packages.planner.outcome import PlanResult
@@ -28,17 +30,19 @@ class SamplePlan(SampleRequest):
 
 
 app = FastAPI(title="GradGraph", version="1.0.0")
+api = APIRouter(max_body_size=REQUEST_BYTES)
 
 
 @app.middleware("http")
 async def local_session(request: Request, call_next):
-    if request.method == "POST":
-        if request.headers.get("content-type", "").split(";")[0] != "application/json":
-            return JSONResponse(status_code=415, content={"detail": "Send JSON"})
-        limit = 12_000_000 if request.url.path == "/restore" else 2_000_000
-        if int(request.headers.get("content-length", "0")) > limit:
-            return JSONResponse(status_code=413, content={"detail": "Request too large"})
-    response = await call_next(request)
+    length = request.headers.get("content-length", "0")
+    media = request.headers.get("content-type", "").split(";")[0].strip().lower()
+    if not length.isdecimal() or len(length) > 20:
+        response = JSONResponse(status_code=400, content={"detail": "Invalid request length"})
+    elif request.method == "POST" and media != "application/json":
+        response = JSONResponse(status_code=415, content={"detail": "Send JSON"})
+    else:
+        response = await call_next(request)
     if request.method != "GET":
         response.headers["Cache-Control"] = "no-store"
     response.headers["X-Content-Type-Options"] = "nosniff"
@@ -46,12 +50,21 @@ async def local_session(request: Request, call_next):
     return response
 
 
+@cache
+def public_fields() -> set[str]:
+    schemas = app.openapi()["components"]["schemas"].values()
+    return {"body"} | {name for schema in schemas for name in schema.get("properties", {})}
+
+
 @app.exception_handler(RequestValidationError)
 async def invalid_request(_: Request, error: RequestValidationError):
-    return JSONResponse(
-        status_code=422,
-        content={"detail": [{"loc": list(e["loc"]), "msg": e["msg"]} for e in error.errors()]},
-    )
+    fields = public_fields()
+    messages = []
+    for issue in error.errors()[:20]:
+        # Unknown properties and arbitrary mapping keys can contain private text.
+        path = [k for k in issue["loc"] if isinstance(k, int) or k in fields]
+        messages.append({"loc": path, "msg": issue["msg"]})
+    return JSONResponse(status_code=422, content={"detail": messages})
 
 
 @app.exception_handler(ValueError)
@@ -61,12 +74,12 @@ async def domain_error(_: Request, error: ValueError):
     )
 
 
-@app.get("/catalogs")
+@api.get("/catalogs")
 def catalogs() -> list[CatalogSummary]:
     return library()
 
 
-@app.get("/catalogs/{year}")
+@api.get("/catalogs/{year}")
 def edition(year: str) -> Edition:
     try:
         return catalog(year)
@@ -74,50 +87,51 @@ def edition(year: str) -> Edition:
         raise HTTPException(404, "Catalog unavailable") from exc
 
 
-@app.post("/restore")
+@api.post("/restore", max_body_size=PLAN_FILE_BYTES)
 def reload_file(request: PlanFile) -> Restored:
     return restore(request)
 
 
-@app.post("/audit")
+@api.post("/audit")
 def evaluate(request: AuditRequest) -> AuditResult:
     return audit(request)
 
 
-@app.post("/compare")
+@api.post("/compare")
 def compare(request: CatalogComparison | ScenarioComparison) -> ComparisonResult | ComparedPlans:
     if isinstance(request, ScenarioComparison):
         return compare_plans(request)
     return compare_catalogs(request)
 
 
-@app.post("/explain")
+@api.post("/explain")
 def explanation(request: ExplainRequest) -> Explanation:
     return explain(request)
 
 
-@app.post("/gpa")
+@api.post("/gpa")
 def grades(request: GpaRequest) -> GpaResult:
     return compute_gpa(request)
 
 
-@app.post("/plans")
+@api.post("/plans")
 def plans(request: SamplePlan | PlanRequest) -> SampleResult | PlanResult:
     if isinstance(request, SamplePlan):
         return solve_sample(request)
     return solve_plan(request)
 
 
-@app.get("/registration")
+@api.get("/registration")
 def enrollment_rules() -> Rulebook:
     return rulebook()
 
 
-@app.post("/sections/import")
+@api.post("/sections/import")
 def sections(request: ImportRequest) -> SectionSnapshot:
     return import_sections(request)
 
 
+app.include_router(api)
 web = Path(__file__).resolve().parents[1] / "web" / "dist"
 if web.is_dir():
     app.mount("/", StaticFiles(directory=web, html=True), name="app")
