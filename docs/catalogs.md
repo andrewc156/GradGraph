@@ -1,6 +1,6 @@
 # BSCS catalog coverage
 
-The degree and general education entries were checked separately in all eleven editions. The archived KSU undergraduate PDFs supply the program and core for 2017–18 through 2024–25. For the other three years the sources are the rendered program and core entries. Each revision has a content digest and source ledger in its [source file](../data/sources/editions). A catalog on record stays visible even if attendance appears inconsistent.
+The degree and general education entries were checked separately in each reviewed edition. The archived KSU undergraduate PDFs supply the program and core for 2017–18 through 2024–25. For the other three years the sources are the rendered program and core entries. Each revision has a content digest and source ledger in its [source file](../data/sources/editions). A catalog on record stays visible even if attendance appears inconsistent.
 
 Checked means the published block was transcribed and tested with the cases below. Partial means a decision can still require confirmation. Current projection means the university's 2026–27 graduation rules apply for planning. Review [the policy ledger](../data/sources/policy.json) for dates and scopes. The [original index](../GradGraph_KSU_Catalogs.json) supplies discovery links and cross-checks.
 

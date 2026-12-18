@@ -16,10 +16,9 @@ from pydantic import AwareDatetime, TypeAdapter, ValidationError
 from pypdf import PdfReader
 from pypdf.errors import PyPdfError
 
-from packages.planner.catalog import ROOT, YEARS
-from scripts.catalogs import INDEX, Facts, compile_edition
+from packages.planner.catalog import EDITIONS, ROOT, YEARS
+from scripts.catalogs import Facts, compile_edition
 
-EDITIONS = {item["academic_year"]: item for item in INDEX["catalogs"]}
 TITLE = re.compile(r"(?:Program\s*:\s*)?Computer Science[\s,.:()–—-]+B\.?\s*S\.?\)?", re.IGNORECASE)
 OTHER_DEGREE = re.compile(r"\b(?:[BM]\.?\s*[AS]\.?\)?|Minor)$", re.IGNORECASE)
 YEAR = re.compile(r"\b(20\d\d)\s*[-–—/]\s*((?:20)?\d\d)\b")

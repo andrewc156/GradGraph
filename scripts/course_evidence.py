@@ -11,9 +11,9 @@ from subprocess import SubprocessError, run
 from unicodedata import normalize
 from urllib.parse import parse_qs, urlsplit
 
-from packages.planner.catalog import YEARS, Source
+from packages.planner.catalog import EDITIONS, YEARS, Source
 from scripts.catalogs import SOURCES, CourseDirectory, CourseEntry, Facts
-from scripts.import_catalog import EDITIONS, TIMESTAMP, check_institution, check_publication
+from scripts.import_catalog import TIMESTAMP, check_institution, check_publication
 
 # Match full course entries, not references inside prerequisite or degree lists.
 HEADER = re.compile(

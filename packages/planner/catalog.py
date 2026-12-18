@@ -1,8 +1,10 @@
 """Degree requirements and public evidence, independent of registration dates."""
 
+import json
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal, Self
+from urllib.parse import parse_qs, urlsplit
 
 from pydantic import Field, model_validator
 
@@ -10,8 +12,85 @@ from .records import CourseCode, Identifier, Model
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
-YEARS = tuple(f"{year}-{year + 1}" for year in range(2016, 2027))
-CURRENT = YEARS[-1]
+CURRENT = "2026-2027"  # Active registration and graduation policy snapshot.
+
+
+class Archive(Model):
+    url: str = Field(pattern=r"^https://(?:campus|soar)\.kennesaw\.edu/")
+    bs_cs_pdf_pages_1_based_inclusive: tuple[int, int]
+
+
+class IndexRow(Model):
+    academic_year: str = Field(pattern=r"^20\d\d-20\d\d$")
+    catoid: int = Field(gt=0, strict=True)
+    poid: int = Field(gt=0, strict=True)
+    bs_cs_url: str
+    general_education_url: str
+    academic_policies_index_url: str
+    pdf_fallback: Archive | None
+    expected_general_education_framework: Literal["areas_a_to_e", "core_impacts"]
+    expected_program_hours: Literal[120]
+    expected_bucket_hours: dict[str, int]
+    review_checkpoint: str
+
+    @model_validator(mode="after")
+    def validate_links(self) -> Self:
+        start, end = map(int, self.academic_year.split("-"))
+        if end != start + 1:
+            raise ValueError("Expected consecutive years")
+        hours = self.expected_bucket_hours
+        base = {"general_education", "field", "major", "free"}
+        if (
+            hours.keys()
+            not in (
+                base | {"major_electives_or_concentration"},
+                base | {"additional", "major_electives"},
+            )
+            or sum(hours.values()) != self.expected_program_hours
+            or min(hours.values()) <= 0
+        ):
+            raise ValueError("Check program and bucket totals")
+        if self.pdf_fallback:
+            first, last = self.pdf_fallback.bs_cs_pdf_pages_1_based_inclusive
+            if not 1 <= first <= last:
+                raise ValueError("Invalid degree page range")
+        for link in (self.bs_cs_url, self.general_education_url, self.academic_policies_index_url):
+            url = urlsplit(link)
+            query = parse_qs(url.query)
+            if (
+                url.scheme != "https"
+                or url.netloc != "catalog.kennesaw.edu"
+                or query.get("catoid") != [str(self.catoid)]
+                or url.path not in {"/content.php", "/preview_program.php"}
+            ):
+                raise ValueError("Check the catalog edition and URL")
+        program = urlsplit(self.bs_cs_url)
+        if program.path != "/preview_program.php" or parse_qs(program.query).get("poid") != [
+            str(self.poid)
+        ]:
+            raise ValueError("Check the BSCS program URL")
+        return self
+
+
+def read_inventory(extra: Path = DATA / "sources" / "inventory") -> dict[str, dict]:
+    """Extend the original index without changing policy or replacing a year."""
+    entries = json.loads((ROOT / "GradGraph_KSU_Catalogs.json").read_text())["catalogs"]
+    for path in sorted(extra.glob("*.json")):
+        entry = IndexRow.model_validate_json(path.read_bytes())
+        if path.stem != entry.academic_year:
+            raise ValueError("Catalog year does not match the inventory filename")
+        entries.append(entry)
+    rows = {}
+    for raw in entries:
+        item = IndexRow.model_validate(raw)
+        if item.academic_year in rows:
+            raise ValueError("Duplicate catalog edition")
+        rows[item.academic_year] = item.model_dump(mode="json")
+    return dict(sorted(rows.items()))
+
+
+EDITIONS = read_inventory()
+YEARS = tuple(EDITIONS)
 Branch = Literal["general", "ai", "data", "cyber"]
 PATHS: dict[Branch, str] = {
     "general": "General electives",
@@ -161,10 +240,10 @@ class Edition(Model):
         return self
 
 
-@lru_cache(maxsize=11)
+@lru_cache(maxsize=len(YEARS))
 def catalog(year: str) -> Edition:
     if year not in YEARS:
-        raise ValueError("Choose a catalog from 2016-2017 through 2026-2027")
+        raise ValueError("Choose an edition in the BSCS source inventory")
     data = Edition.model_validate_json((DATA / "catalogs" / year / "degree.json").read_bytes())
     if data.year != year:
         raise ValueError("Wrong edition in catalog file")
@@ -185,7 +264,5 @@ def credit_conflicts(edition: Edition):
 
 @lru_cache(maxsize=1)
 def policy_sources() -> tuple[Source, ...]:
-    import json
-
     policies = json.loads((DATA / "sources" / "policy.json").read_text())
     return tuple(Source.model_validate(item) for item in policies)

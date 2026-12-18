@@ -10,7 +10,7 @@ from pydantic import Field
 
 from packages.planner.catalog import (
     DATA,
-    ROOT,
+    EDITIONS,
     YEARS,
     Branch,
     Course,
@@ -21,7 +21,6 @@ from packages.planner.catalog import (
 )
 from packages.planner.records import CourseCode, Model
 
-INDEX = json.loads((ROOT / "GradGraph_KSU_Catalogs.json").read_text())
 SOURCES = DATA / "sources" / "editions"
 
 
@@ -176,7 +175,7 @@ def reviewed_courses(f: Facts) -> dict[str, Course]:
 
 
 def compile_edition(f: Facts) -> Edition:
-    entry = next(c for c in INDEX["catalogs"] if c["academic_year"] == f.year)
+    entry = EDITIONS[f.year]
     if set(f.core) != CORE.keys() or entry["expected_general_education_framework"] != f.framework:
         raise ValueError("Wrong core distribution")
     if set(f.titles) & set(f.credit_overrides) != set(f.credit_overrides):

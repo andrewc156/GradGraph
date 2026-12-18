@@ -5,11 +5,11 @@ import json
 
 import pytest
 
-from packages.planner.catalog import CURRENT, YEARS, catalog
+from packages.planner.catalog import CURRENT, catalog
 from scripts.catalogs import SOURCES, Facts, compile_edition
 from scripts.course_evidence import descriptions, recover, verify
 
-PDF_YEARS = [*YEARS[1:-2], CURRENT]
+PDF_YEARS = [f"{year}-{year + 1}" for year in range(2017, 2025)] + [CURRENT]
 
 
 def facts(year):

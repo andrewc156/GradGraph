@@ -28,7 +28,7 @@ def report() -> str:
         "# BSCS catalog coverage",
         "",
         (
-            "The degree and general education entries were checked separately in all eleven editions. "
+            "The degree and general education entries were checked separately in each reviewed edition. "
             "The archived KSU undergraduate PDFs supply the program and core for 2017–18 through 2024–25. "
             "For the other three years the sources are the rendered program and core entries. "
             "Each revision has a content digest and source ledger in its [source file](../data/sources/editions). "
@@ -57,7 +57,7 @@ def report() -> str:
             "## Tests and interpretation",
             "",
             (
-                "The [32 passing ledgers](../fixtures/transcripts.py) are specified independently of the catalog compiler. "
+                f"The [{sum(len(item.pathways) for item in items)} passing ledgers](../fixtures/transcripts.py) are specified independently of the catalog compiler. "
                 "They demonstrate allocation, without claiming the historical sections ran. "
                 "[Edition tests](../tests/test_editions.py) require 120 hours with no unused credit in every pathway. "
                 "Each year also faces an unrelated replacement for CS 4850 and a grade immediately below its published threshold."
@@ -132,6 +132,11 @@ def report() -> str:
     )
     for year, next_year in pairwise(YEARS):
         lines.extend([f"### {year} → {next_year}", ""])
+        if any(not i.available for i in items if i.year in {year, next_year}):
+            lines.extend(
+                ["One edition lacks a reviewed rule file. Compare the original catalog pages.", ""]
+            )
+            continue
         before_codes = catalog(year).courses.keys()
         after_codes = catalog(next_year).courses.keys()
         if before_codes != after_codes:

@@ -1,8 +1,6 @@
 """Offline catalog inventory. Never substitute an edition that happens to be present."""
 
-import json
-
-from .catalog import DATA, PATHS, ROOT, Edition, Source, catalog
+from .catalog import DATA, EDITIONS, PATHS, Edition, Source, catalog
 from .records import Model
 
 
@@ -33,10 +31,8 @@ def summarize(edition: Edition, url: str) -> CatalogSummary:
 
 
 def library() -> list[CatalogSummary]:
-    index = json.loads((ROOT / "GradGraph_KSU_Catalogs.json").read_text())
     summaries = []
-    for entry in index["catalogs"]:
-        year = entry["academic_year"]
+    for year, entry in EDITIONS.items():
         url = entry["bs_cs_url"]
         if (DATA / "catalogs" / year / "degree.json").exists():
             summaries.append(summarize(catalog(year), url))
