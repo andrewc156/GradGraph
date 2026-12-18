@@ -67,6 +67,30 @@
       "non_stem": false,
       "repeat_condition": "Document different content for each topic"
     },
+    "ACCT 3396": {
+      "title": "Cooperative Study",
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source": {
+        "source_id": "course.ACCT3396.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=48171",
+        "edition": "2016-2017",
+        "locator": "ACCT 3396 / course description",
+        "retrieved_at": "2026-12-18T22:16:21.746221+00:00",
+        "content_hash": "91054796f9d135c541458598a585038f558d344e3d2260b10587bbbafb4a5e7c",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": true,
+      "non_stem": false,
+      "repeat_condition": null
+    },
     "ACCT 3398": {
       "title": "Internship",
       "hours": [
@@ -251,6 +275,30 @@
       "non_stem": false,
       "repeat_condition": null
     },
+    "ECON 3396": {
+      "title": "Cooperative Study",
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source": {
+        "source_id": "course.ECON3396.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=48623",
+        "edition": "2016-2017",
+        "locator": "ECON 3396 / course description",
+        "retrieved_at": "2026-12-18T22:18:25.429625+00:00",
+        "content_hash": "1e1d869a64783314822430333ef31932d07d0c2e32684393d8ac279b541465f8",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": true,
+      "non_stem": false,
+      "repeat_condition": null
+    },
     "ECON 3398": {
       "title": "Internship",
       "hours": [
@@ -274,6 +322,30 @@
         "locator": "ECON 3398 / course description",
         "retrieved_at": "2026-12-18T21:23:14.864476+00:00",
         "content_hash": "e0b13b095e111de16008787bd054dc020e4aff42918728e1dc4adf583b8c4a3d",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": true,
+      "non_stem": false,
+      "repeat_condition": null
+    },
+    "FIN 3396": {
+      "title": "Cooperative Study",
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source": {
+        "source_id": "course.FIN3396.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=48727",
+        "edition": "2016-2017",
+        "locator": "FIN 3396 / course description",
+        "retrieved_at": "2026-12-18T22:20:29.108876+00:00",
+        "content_hash": "ef504155a77dd3eac8dc5df7479a6776c4fab8738df8cc3eee3d71cf16e5c83b",
         "effective_from": "Fall 2016",
         "effective_until": "Summer 2017",
         "review_state": "checked",
@@ -317,6 +389,30 @@
       "non_stem": false,
       "repeat_condition": null
     },
+    "IS 3396": {
+      "title": "Cooperative Study",
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source": {
+        "source_id": "course.IS3396.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=49032",
+        "edition": "2016-2017",
+        "locator": "IS 3396 / course description",
+        "retrieved_at": "2026-12-18T22:24:36.543060+00:00",
+        "content_hash": "47f66cf9920e7060b00ad066124f825ff2ab5650129d0a6edf4e7fcfa6b50f4d",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": true,
+      "non_stem": false,
+      "repeat_condition": null
+    },
     "IS 3398": {
       "title": "Internship",
       "hours": [
@@ -337,6 +433,28 @@
         "locator": "IS 3398 / course description",
         "retrieved_at": "2026-12-18T21:30:12.854139+00:00",
         "content_hash": "c357eb835688da4b6f7257e61ea0f72dd0ac4a51a60fb4877519fd4445eac5f3",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": true,
+      "non_stem": false,
+      "repeat_condition": null
+    },
+    "ISA 3396": {
+      "title": "Cooperative Study in Information Security and Assurance",
+      "hours": [
+        3
+      ],
+      "source": {
+        "source_id": "course.ISA3396.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=49050",
+        "edition": "2016-2017",
+        "locator": "ISA 3396 / course description",
+        "retrieved_at": "2026-12-18T22:22:32.822189+00:00",
+        "content_hash": "993f0f4ebaa838cc39e0ae7f559bec5c6ee22940ea8dfc50a686433e34988175",
         "effective_from": "Fall 2016",
         "effective_until": "Summer 2017",
         "review_state": "checked",
@@ -398,6 +516,30 @@
       "non_stem": false,
       "repeat_condition": null
     },
+    "MGT 3396": {
+      "title": "Cooperative Study",
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source": {
+        "source_id": "course.MGT3396.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=49163",
+        "edition": "2016-2017",
+        "locator": "MGT 3396 / course description",
+        "retrieved_at": "2026-12-18T22:26:40.446815+00:00",
+        "content_hash": "06a4db5e43bbabcd7fe003d23d80d561e89d51f2de82162c360190e2ad61943b",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": true,
+      "non_stem": false,
+      "repeat_condition": null
+    },
     "MGT 3398": {
       "title": "Internship",
       "hours": [
@@ -418,6 +560,30 @@
         "locator": "MGT 3398 / course description",
         "retrieved_at": "2026-12-18T21:32:16.587892+00:00",
         "content_hash": "07b6484f8b754d2e61c284e9381f3555a83629289b179d63d1f6a702cc6a8189",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": true,
+      "non_stem": false,
+      "repeat_condition": null
+    },
+    "MKTG 3396": {
+      "title": "Cooperative Study",
+      "hours": [
+        1,
+        2,
+        3
+      ],
+      "source": {
+        "source_id": "course.MKTG3396.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=49203",
+        "edition": "2016-2017",
+        "locator": "MKTG 3396 / course description",
+        "retrieved_at": "2026-12-18T22:28:44.180011+00:00",
+        "content_hash": "209141f632e8275ff45431050b0fd44c4d5f06c7c9c795928b116681036a7fd3",
         "effective_from": "Fall 2016",
         "effective_until": "Summer 2017",
         "review_state": "checked",
@@ -532,5 +698,5 @@
       "repeat_condition": null
     }
   },
-  "digest": "c3589032d3ca2531f71ddfe0f13a8acba1fb3532ea4b86eadf4125366193d69c"
+  "digest": "2833680468e3019fbda2c40ff456227fcfbe907591466d9a66230240f99da188"
 }

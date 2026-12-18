@@ -6,7 +6,8 @@ from fixtures.transcripts import passing_record
 from packages.planner.audit import AuditRequest, audit
 from packages.planner.audit_check import check_audit
 from packages.planner.catalog import CURRENT, YEARS
-from packages.planner.directory import course_directory
+from packages.planner.course_pages import PageDirectory
+from packages.planner.directory import credit_directory
 from packages.planner.gpa import posted_gpa
 from packages.planner.plan_check import check_plan
 from packages.planner.records import Approval, Attempt
@@ -26,9 +27,9 @@ def posted(code, term="Fall 2026", hours=3):
     )
 
 
-@pytest.mark.parametrize("year", (*YEARS[1:9], CURRENT))
+@pytest.mark.parametrize("year", YEARS)
 def test_every_bba_only_statement_is_scoped_to_its_own_course_and_year(year):
-    book = course_directory(year)
+    book = credit_directory(year)
     if year < "2023-2024":
         expected = {
             f"{subject} {number}"
@@ -46,11 +47,12 @@ def test_every_bba_only_statement_is_scoped_to_its_own_course_and_year(year):
             "MGT 3397",
             "MKTG 3397",
         }
-    limits = book.manifest.business_only
-    assert set(limits) == expected
-    for code, page in limits.items():
+    if isinstance(book, PageDirectory):
+        assert {code for code, row in book.entries.items() if row.business_only} == expected
+    else:
+        assert set(book.manifest.business_only) == expected
+    for code in sorted(expected):
         entry = book.entries[code]
-        assert 0 <= page - entry.page <= 1
         hours = 3 if 3 in entry.hours else max(entry.hours)
         record = AuditRequest(attempts=[posted(code, "Fall " + year[:4], hours)])
         result = audit(record)
@@ -64,8 +66,13 @@ def test_every_bba_only_statement_is_scoped_to_its_own_course_and_year(year):
         )
         assert not check_audit(record, result.posted.model_dump(mode="json"))
         citation = result.credit_sources["work"]
-        assert citation.business_url.endswith(f"#page={page}")
-        assert citation.url.endswith(f"#page={entry.page}")
+        if isinstance(book, PageDirectory):
+            assert citation.business_url == citation.url == entry.source.url
+        else:
+            page = book.manifest.business_only[code]
+            assert 0 <= page - entry.page <= 1
+            assert citation.business_url.endswith(f"#page={page}")
+            assert citation.url.endswith(f"#page={entry.page}")
 
 
 @pytest.mark.parametrize("code", ["IS 3397", "ISA 3397", "CYBR 3397", "CSE 4983"])

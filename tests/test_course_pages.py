@@ -401,3 +401,18 @@ def test_separate_engineering_entry_confirms_four_hours_for_a_programming_altern
     assert source.edition == "2025-2026" and source.hours == [4]
     assert source.url == load_pages(YEAR).entries["CPE 3000"].source.url
     assert not credit_issue(entry, catalog(CURRENT))
+
+
+@pytest.mark.parametrize("subject", ["ACCT", "ECON", "FIN", "IS", "ISA", "MGT", "MKTG"])
+def test_coop_hours_are_earned_but_reserved_for_business_electives_in_the_earliest_catalog(subject):
+    course = f"{subject} 3396"
+    entry = load_pages("2016-2017").entries[course]
+    assert entry.hours == ([3] if subject == "ISA" else [1, 2, 3])
+    for hours in entry.hours:
+        row = Attempt(id="coop", course=course, term="Summer 2017", credits=hours, grade="S")
+        result = audit(AuditRequest(year="2016-2017", attempts=[row]))
+        assert result.posted.validated and result.posted.applied == 0
+        assert result.posted.earned == result.posted.resident == hours
+        assert result.posted.unused[0].hours == hours and "BBA" in result.posted.unused[0].reason
+        source = result.credit_sources[row.id]
+        assert source.hours == entry.hours and source.business_url == source.url == entry.source.url
