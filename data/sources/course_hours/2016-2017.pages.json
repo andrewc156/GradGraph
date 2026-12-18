@@ -1,6 +1,72 @@
 {
   "edition": "2016-2017",
   "entries": {
+    "AADS 3780": {
+      "title": "Trends in African and African Diaspora Studies",
+      "hours": [
+        3
+      ],
+      "source": {
+        "source_id": "course.AADS3780.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=49865",
+        "edition": "2016-2017",
+        "locator": "AADS 3780 / course description",
+        "retrieved_at": "2026-12-18T21:36:24.097787+00:00",
+        "content_hash": "1744a9ae242b2edb70462d846f0f7b7d4791270cf02a8c034997d22cd0935341",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": false,
+      "non_stem": false,
+      "repeat_condition": "Document different content for each topic"
+    },
+    "AADS 4040": {
+      "title": "Major Issues and Figures",
+      "hours": [
+        3
+      ],
+      "source": {
+        "source_id": "course.AADS4040.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=49863",
+        "edition": "2016-2017",
+        "locator": "AADS 4040 / course description",
+        "retrieved_at": "2026-12-18T21:38:27.745216+00:00",
+        "content_hash": "1cb890e2c02d5abb63a5400cde9790521ba3c4dcfe8df6145872cff348bd84f4",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": false,
+      "non_stem": false,
+      "repeat_condition": "Document different content for each topic"
+    },
+    "AADS 4490": {
+      "title": "Special Topics in African and African Diaspora Studies",
+      "hours": [
+        3
+      ],
+      "source": {
+        "source_id": "course.AADS4490.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=49866",
+        "edition": "2016-2017",
+        "locator": "AADS 4490 / course description",
+        "retrieved_at": "2026-12-18T21:40:31.681196+00:00",
+        "content_hash": "e589aa0246c96e6cb21340af2089da375aac57ebf5fdd3d10e4d286dc5628ec3",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": false,
+      "non_stem": false,
+      "repeat_condition": "Document different content for each topic"
+    },
     "ACCT 3398": {
       "title": "Internship",
       "hours": [
@@ -74,6 +140,28 @@
       "business_only": false,
       "non_stem": false,
       "repeat_condition": "Document entirely different content from the previous offering"
+    },
+    "AMST 3760": {
+      "title": "Advanced Studies in American Identities",
+      "hours": [
+        3
+      ],
+      "source": {
+        "source_id": "course.AMST3760.2016-2017",
+        "url": "https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=48188",
+        "edition": "2016-2017",
+        "locator": "AMST 3760 / course description",
+        "retrieved_at": "2026-12-18T21:42:35.316391+00:00",
+        "content_hash": "b29d8aa302bac488b7a58fbef72f8b50fd8ffcf99960634a59b4a13a9b611845",
+        "effective_from": "Fall 2016",
+        "effective_until": "Summer 2017",
+        "review_state": "checked",
+        "format": "rendered text",
+        "finding": "Published title, hours and credit restrictions. Confirm enrollment separately."
+      },
+      "business_only": false,
+      "non_stem": false,
+      "repeat_condition": "Document different content for each topic"
     },
     "AMST 4490": {
       "title": "Special Topics in American Studies",
@@ -444,5 +532,5 @@
       "repeat_condition": null
     }
   },
-  "digest": "59763e670ee706149716d77abb21fad033ab5c08e60223623e24e93d05c9c320"
+  "digest": "c3589032d3ca2531f71ddfe0f13a8acba1fb3532ea4b86eadf4125366193d69c"
 }

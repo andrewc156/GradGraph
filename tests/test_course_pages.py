@@ -175,8 +175,12 @@ def test_directed_course_restrictions_are_specific_to_the_attempt_year(tmp_path,
 @pytest.mark.parametrize(
     "first,course",
     [
+        (2016, "AADS 3780"),
+        (2016, "AADS 4040"),
+        (2016, "AADS 4490"),
         (2016, "AMST 3740"),
         (2016, "AMST 3750"),
+        (2016, "AMST 3760"),
         (2016, "AMST 4490"),
         (2025, "AMST 3740"),
         (2025, "AMST 4490"),

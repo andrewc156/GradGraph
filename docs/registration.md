@@ -1707,8 +1707,12 @@ Use the year of the attempt. [Replay the source checks](import.md#verify-distinc
 
 | Attempt year | Course and rule location | Hours | Evidence needed |
 |---|---|---|---|
+| 2016-2017 | [AADS 3780 / Repeat credit](https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=49865) | 3 | Document different content for each topic |
+| 2016-2017 | [AADS 4040 / Repeat credit](https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=49863) | 3 | Document different content for each topic |
+| 2016-2017 | [AADS 4490 / Repeat credit](https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=49866) | 3 | Document different content for each topic |
 | 2016-2017 | [AMST 3740 / Repeat credit](https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=48186) | 3 | Document entirely different content from the previous offering |
 | 2016-2017 | [AMST 3750 / Repeat credit](https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=48187) | 3 | Document entirely different content from the previous offering |
+| 2016-2017 | [AMST 3760 / Repeat credit](https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=48188) | 3 | Document different content for each topic |
 | 2016-2017 | [AMST 4490 / Repeat credit](https://catalog.kennesaw.edu/preview_course_nopop.php?catoid=29&coid=48191) | 3 | Document entirely different content from the previous offering |
 | 2017-2018 | [AADS 3780 / Repeat credit / PDF p. 409](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf#page=409) | 3 | Document different content for each topic |
 | 2017-2018 | [AADS 4040 / Repeat credit / PDF p. 410](https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/academic-program-planning-development/docs/2017-2018-undergrad-catalog.pdf#page=410) | 3 | Document different content for each topic |

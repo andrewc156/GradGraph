@@ -1,5 +1,29 @@
 {
   "2016-2017": {
+    "AADS 3780": {
+      "hours": [
+        3
+      ],
+      "source_id": "course.AADS3780.2016-2017",
+      "locator": "AADS 3780 / Repeat credit",
+      "condition": "Document different content for each topic"
+    },
+    "AADS 4040": {
+      "hours": [
+        3
+      ],
+      "source_id": "course.AADS4040.2016-2017",
+      "locator": "AADS 4040 / Repeat credit",
+      "condition": "Document different content for each topic"
+    },
+    "AADS 4490": {
+      "hours": [
+        3
+      ],
+      "source_id": "course.AADS4490.2016-2017",
+      "locator": "AADS 4490 / Repeat credit",
+      "condition": "Document different content for each topic"
+    },
     "AMST 3740": {
       "hours": [
         3
@@ -15,6 +39,14 @@
       "source_id": "course.AMST3750.2016-2017",
       "locator": "AMST 3750 / Repeat credit",
       "condition": "Document entirely different content from the previous offering"
+    },
+    "AMST 3760": {
+      "hours": [
+        3
+      ],
+      "source_id": "course.AMST3760.2016-2017",
+      "locator": "AMST 3760 / Repeat credit",
+      "condition": "Document different content for each topic"
     },
     "AMST 4490": {
       "hours": [
