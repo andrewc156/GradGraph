@@ -47,6 +47,13 @@ def _valid_shifts(job: FlexibleWork | None, shifts: list[Meeting]) -> bool:
 def _check_times(week: Week, travel: Travel) -> list[str]:
     meetings = [work.meeting for work in week.fixed] + week.shifts
     meetings.extend(m for section in week.sections for m in section.meetings)
+    return check_meetings(meetings, travel, reported=week)
+
+
+def check_meetings(
+    meetings: list[Meeting], travel: Travel, *, reported: Week | None = None
+) -> list[str]:
+    """Replay actual dates for a complete week or a proposed section."""
     calendar: dict[date, list[Meeting]] = defaultdict(list)
     for meeting in meetings:
         dates = _dates(meeting)
@@ -81,7 +88,12 @@ def _check_times(week: Week, travel: Travel) -> list[str]:
     errors = []
     if travel.hard and shortfall:
         errors.append("Insufficient uninterrupted travel time")
-    if (week.campus_days, week.changes, week.gaps, week.travel_shortfall) != (
+    if reported and (
+        reported.campus_days,
+        reported.changes,
+        reported.gaps,
+        reported.travel_shortfall,
+    ) != (
         len(campus_days),
         changes,
         gaps,

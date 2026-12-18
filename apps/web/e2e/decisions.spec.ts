@@ -88,3 +88,21 @@ test("compare fewer trips and a smaller peak only inside a chosen deadline", asy
   await page.getByRole("button", { name: "Restore original" }).click();
   await expect(page.locator(".plan-summary h2")).toHaveText("Fall 2027");
 });
+
+test("why not this term names both blocked sections without the work label", async ({
+  page,
+}) => {
+  await page.getByText("Class preferences", { exact: true }).click();
+  await page.getByLabel("Require this start or later").check();
+  await expect(page.locator(".plan-summary h2")).toHaveText("Spring 2028");
+  await page.getByRole("button", { name: "Details for CS 3305" }).click();
+  await page.getByRole("button", { name: "View dependency graph" }).click();
+  await page.getByLabel("Term to test").selectOption("Spring 2027");
+  await page.getByRole("button", { name: "Why not in Spring 2027?" }).click();
+  const result = page.locator(".measured");
+  await expect(result).toContainText(
+    "SYN-01 starts at 09:00, before the 10:00 limit",
+  );
+  await expect(result).toContainText("SYN-02 overlaps a fixed commitment");
+  await expect(result).not.toContainText("Marietta job");
+});

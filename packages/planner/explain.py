@@ -16,6 +16,7 @@ from .records import CourseCode, Model, Term, term_number
 from .scenario import PlanRequest, PlanSettings, credit_limit
 from .schedule import Availability, CourseTerm
 from .solve import solve_plan
+from .week_check import check_meetings
 
 
 class ExplainRequest(Model):
@@ -107,6 +108,80 @@ def _chain(request: PlanRequest, base: PlanResult, result: PlanResult, root: str
     return [graph.edges[a, b]["link"] for a, b in itertools.pairwise(path)]
 
 
+def _section_issues(request, base, report, entry, current):
+    """Identify direct obstacles. A conflict with a movable course is conditional."""
+    prefs = request.settings
+    term, course = report.term, report.course
+    strict = term in prefs.strict_terms
+    lock = prefs.section_locks.get(course) if prefs.pins.get(course) == term else None
+    sections = [
+        s
+        for s in (request.snapshot.sections if request.snapshot else [])
+        if s.course == course
+        and s.term == term
+        and (s.crn == lock if lock else s.status != "canceled")
+    ]
+    if not sections:
+        if lock:
+            return [f"Locked section {lock} is missing from this schedule."]
+        return ["This term requires an open section with verified timing."] if strict else []
+
+    fixed = [job.meeting for job in prefs.fixed if job.term == term]
+    movable = []
+    for week in base.weeks:
+        if week.term == term:
+            movable.extend(week.shifts)
+            movable.extend(m for s in week.sections if s.course != course for m in s.meetings)
+
+    def time(minutes):
+        return f"{minutes // 60:02d}:{minutes % 60:02d}"
+
+    def reason(s):
+        if s.status in {"full", "closed", "canceled"}:
+            return f"is {s.status}"
+        if s.status == "waitlisted" and not prefs.waitlist:
+            return "is waitlisted and the plan excludes waitlists"
+        if strict and (s.status != "open" or not s.timing_known):
+            return "needs a confirmed open seat and verified timing"
+        if (s.permission or s.status == "permission") and not permitted(
+            request.record.approvals, "permission", course, term, s.topic, entry.id if entry else ""
+        ):
+            return "needs section permission"
+        if current and current.topic.casefold() != s.topic.casefold():
+            return "has a different topic from the planned attempt"
+        if s.credits and entry and s.credits not in [entry.credits, *entry.variable]:
+            return "has an unsupported credit value"
+        if prefs.hard_start and s.meetings:
+            first = min(m.start for m in s.meetings)
+            if first < prefs.earliest_start:
+                return f"starts at {time(first)}, before the {time(prefs.earliest_start)} limit"
+        problems = check_meetings([*s.meetings, *fixed], prefs.travel)
+        if problems:
+            if check_meetings(s.meetings, prefs.travel):
+                return "has an internal meeting or travel conflict"
+            return (
+                "overlaps a fixed commitment"
+                if "Overlapping commitments" in problems
+                else "leaves too little travel time around a fixed commitment"
+            )
+        if movable and check_meetings([*s.meetings, *fixed, *movable], prefs.travel):
+            return "conflicts with the displayed schedule. Other classes or shifts may need to move"
+        return None
+
+    issues = []
+    for section in sections:
+        obstacle = reason(section)
+        if not obstacle:
+            return []
+        if len(issues) < 6:
+            issues.append(f"Section {section.crn} {obstacle}.")
+    if len(sections) > len(issues):
+        issues.append(f"{len(sections) - len(issues)} other listed sections also have conflicts.")
+    if not report.offering.complete and not lock:
+        issues.append("This is a partial listing. Other sections may be available.")
+    return issues
+
+
 def _assessment(
     request: PlanRequest, base: PlanResult, course: str, term: str, report: Explanation
 ):
@@ -114,7 +189,7 @@ def _assessment(
     future = [x.attempt for x in base.assignments]
     projected = projected_record(request, future)
     entry = registration(course, catalog(request.record.year))
-    current = next((x for x in future if x.course == course), None)
+    current = next((x for x in reversed(future) if x.course == course), None)
     topic = current.topic if current else ""
     rows = [r for r in projected.attempts if not current or r.id != current.id]
     proof = enrollment_check(course, term, rows, request.record.approvals, entry, topic)
@@ -139,7 +214,7 @@ def _assessment(
     if not credit_limit(request, term):
         issues.append("This term has no available credit capacity.")
     elif entry:
-        load = sum(x.credits for x in future if x.term == term and x.course != course)
+        load = sum(x.credits for x in future if x.term == term and x != current)
         if load + min([entry.credits, *entry.variable]) > credit_limit(request, term):
             issues.append(
                 "The displayed term would exceed its credit limit. Other courses may need to move."
@@ -153,25 +228,7 @@ def _assessment(
         issues.append("Document permission for a third KSU attempt.")
     if found.state == "not_expected" or (found.state == "unknown" and not prefs.allow_unknown):
         issues.append(found.detail)
-    if term in prefs.strict_terms:
-        sections = (
-            [s for s in request.snapshot.sections if s.term == term and s.course == course]
-            if request.snapshot
-            else []
-        )
-        if not any(s.timing_known and s.status == "open" for s in sections):
-            issues.append("This term requires an open section with verified timing.")
-    if found.state == "scheduled" and request.snapshot:
-        entries = [
-            s
-            for s in request.snapshot.sections
-            if s.term == term and s.course == course and s.status != "canceled"
-        ]
-        if entries and all(
-            s.status in {"closed", "full"} or (s.status == "waitlisted" and not prefs.waitlist)
-            for s in entries
-        ):
-            issues.append("No listed section has an allowed seat status.")
+    issues.extend(_section_issues(request, base, report, entry, current))
     for ex in request.record.approvals:
         if (
             ex.kind == "prerequisite"

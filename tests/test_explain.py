@@ -129,3 +129,59 @@ def test_eleven_plans_use_identical_inputs_without_promoting_ineligible_editions
     assert result.rows[-1].eligibility.label == "Current record"
     assert result.rows[-1].finish == "Fall 2027" and result.rows[-1].remaining_load == 27
     assert result.rows[-1].conditional_terms == ["Summer 2027", "Fall 2027"]
+
+
+def inspect_spring(scenario):
+    return explain(
+        ExplainRequest(scenario=scenario, course="CS 3305", term="Spring 2027", action="why_not")
+    )
+
+
+def test_why_not_distinguishes_the_two_timed_sections(scenario):
+    scenario.settings.hard_start = True
+    report = inspect_spring(scenario)
+    assert report.proposed == "Summer 2027"
+    assert any("SYN-01" in i and "09:00" in i and "10:00" in i for i in report.issues)
+    assert any("SYN-02" in i and "overlap" in i.lower() and "fixed" in i for i in report.issues)
+    assert "Marietta job" not in str(report.issues)
+    assert report.result is None and not report.bottleneck
+
+
+def test_do_not_rule_out_a_term_because_a_partial_listing_fails(scenario):
+    scenario.settings.hard_start = True
+    scenario.snapshot.coverage[0].complete = False
+    scenario.settings.strict_terms = []
+    report = inspect_spring(scenario)
+    assert any("partial" in i.lower() for i in report.issues)
+    assert report.proposed == "Spring 2027"
+    assert not report.delta
+
+
+def test_work_travel_uses_real_dates_and_does_not_block_a_section_when_the_session_ends(scenario):
+    scenario.settings.hard_start = True
+    job = scenario.settings.fixed[0].meeting
+    job.start, job.end = 600, 770
+    job.campus = "Kennesaw"
+    scenario.settings.travel.between = 45
+    report = inspect_spring(scenario)
+    assert any("SYN-02" in i and "travel" in i for i in report.issues), report.issues
+    job.last = job.first.replace(day=9)
+    job.first = job.last.replace(day=1)
+    job.exceptions = []
+    report = inspect_spring(scenario)
+    assert report.proposed == "Spring 2027" and not report.issues
+
+
+def test_check_a_locked_closed_section_even_if_another_section_is_open(scenario):
+    scenario.settings.pins = {"CS 3305": "Spring 2027"}
+    scenario.settings.section_locks = {"CS 3305": "SYN-02"}
+    scenario.snapshot.sections[1].status = "closed"
+    issues = inspect_spring(scenario).issues
+    assert any("SYN-02" in i and "closed" in i for i in issues)
+
+
+def test_section_specific_permission_visible_without_removing_fixed_work(scenario):
+    scenario.snapshot.sections[0].permission = True
+    report = inspect_spring(scenario)
+    assert any("SYN-01" in i and "permission" in i for i in report.issues)
+    assert any("SYN-02" in i and "overlap" in i for i in report.issues)
