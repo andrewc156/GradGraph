@@ -72,19 +72,22 @@ test("a canceled queue entry never reaches the solver", async () => {
   await expect(fresh).resolves.toBe(3);
 });
 
-test("canceling a solve starts the next request in a new worker and ignores a late reply", async () => {
-  const controller = new AbortController();
-  const old = planInBrowser("/plans", "old", controller.signal);
-  workers[0].send({ ready: true });
-  const current = planInBrowser("/plans", "changed");
-  controller.abort();
-  await expect(old).rejects.toMatchObject({ name: "AbortError" });
-  expect(workers[0].terminate).toHaveBeenCalledOnce();
-  workers[1].send({ ready: true });
-  workers[0].send({ value: "stale" });
-  workers[1].send({ value: "checked" });
-  await expect(current).resolves.toBe("checked");
-});
+test.each(["/plans", "/restore"])(
+  "canceling %s starts the next request in a new worker and ignores a late reply",
+  async (path) => {
+    const controller = new AbortController();
+    const old = planInBrowser(path, "old", controller.signal);
+    workers[0].send({ ready: true });
+    const current = planInBrowser("/plans", "changed");
+    controller.abort();
+    await expect(old).rejects.toMatchObject({ name: "AbortError" });
+    expect(workers[0].terminate).toHaveBeenCalledOnce();
+    workers[1].send({ ready: true });
+    workers[0].send({ value: "stale" });
+    workers[1].send({ value: "checked" });
+    await expect(current).resolves.toBe("checked");
+  },
+);
 
 test("clearing stops active work and drops pending private inputs", async () => {
   const active = planInBrowser("/audit", "record");

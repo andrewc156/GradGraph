@@ -227,3 +227,64 @@ print(json.dumps([
     });
   }
 });
+
+test("plan verification blocks tab switches until confirmation or cancellation", async ({
+  site: page,
+}) => {
+  let release!: () => void;
+  const held = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/worker.js", async (route) => {
+    await held;
+    await route.continue();
+  });
+  const file = {
+    format: "gradgraph.plan",
+    revision: 1,
+    timeline: { attended: ["2017-2018"] },
+    inputs: {
+      kind: "degree",
+      record: {
+        year: "2017-2018",
+        branch: "general",
+        as_of: "Spring 2027",
+        synthetic: true,
+        attempts: [],
+      },
+      settings: { start: "Spring 2027", terms: 1 },
+    },
+  };
+  await button(page, "Open plan").click();
+  const select = () =>
+    page.getByLabel("Import plan JSON").setInputFiles({
+      name: "history.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify(file)),
+    });
+  const check = button(page, "Check and open plan");
+  const compare = button(page, "Compare");
+  try {
+    await select();
+    await check.click();
+    await expect(
+      page.getByText(/Checking the record, source revisions/),
+    ).toBeVisible();
+    await expect(compare).toBeDisabled({ timeout: 3000 });
+    await expect(button(page, "GPA")).toBeDisabled();
+    await expect(button(page, "Graph")).toBeDisabled();
+    await button(page, "Cancel import").click();
+    await expect(compare).toBeEnabled();
+    await select();
+    page.once("dialog", (d) => d.accept());
+    await check.click();
+    await expect(compare).toBeDisabled();
+  } finally {
+    release();
+  }
+  await compare.click();
+  await expect(
+    page.getByRole("checkbox", { name: "2017-2018", exact: true }),
+  ).toBeChecked();
+  await expect(page.locator("tr.on-record")).toContainText("2017-2018");
+});

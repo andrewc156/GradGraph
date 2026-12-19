@@ -29,12 +29,20 @@ type Props = {
   data: Saved;
   onLoad: (data: Saved, notices: string[]) => void;
   clear: ClearSession;
+  busy: boolean;
+  setBusy: (busy: boolean) => void;
   openOnly?: boolean;
 };
-export function PlanFiles({ data, onLoad, clear, openOnly = false }: Props) {
+export function PlanFiles({
+  data,
+  onLoad,
+  clear,
+  busy,
+  setBusy,
+  openOnly = false,
+}: Props) {
   const [saved, setSaved] = useState(available);
   const [candidate, setCandidate] = useState<ReturnType<typeof preview>>();
-  const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
   const operation = useRef<AbortController | null>(null);
   useEffect(() => () => operation.current?.abort(), []);

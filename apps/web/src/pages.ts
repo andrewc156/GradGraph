@@ -127,7 +127,7 @@ export async function planInBrowser<T>(
         if (index >= 0) waiting.splice(index, 1);
         if (
           job === active &&
-          ["/plans", "/compare", "/explain"].includes(path)
+          ["/plans", "/compare", "/explain", "/restore"].includes(path)
         ) {
           stopWorker();
           pump();

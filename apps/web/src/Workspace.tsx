@@ -85,6 +85,7 @@ export function Workspace({
   const [profile, set] = useState<Profile>(emptyProfile);
   const [timeline, setTimeline] = useState(() => timelineSchema.parse({}));
   const [tab, selectTab] = useState(opening ? "open" : "record");
+  const [checkingFile, setCheckingFile] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
   function setTab(next: string) {
     if (tab !== next) setDetailsOpen(false);
@@ -153,6 +154,13 @@ export function Workspace({
     timeline,
     baseline: planner.baseline,
     experiments,
+  };
+  const fileControls = {
+    data: saved,
+    onLoad: loadFile,
+    clear,
+    busy: checkingFile,
+    setBusy: setCheckingFile,
   };
   function applyGrades(next: typeof settings) {
     planner.freeze();
@@ -307,14 +315,19 @@ export function Workspace({
           { id: "compare", label: "Compare", icon: Columns2 },
           { id: "export", label: "Export", icon: FileDown },
         ].map(({ id, label, icon: Icon }) => (
-          <button key={id} aria-pressed={tab === id} onClick={() => setTab(id)}>
+          <button
+            key={id}
+            disabled={checkingFile}
+            aria-pressed={tab === id}
+            onClick={() => setTab(id)}
+          >
             <Icon size={17} />
             {label}
           </button>
         ))}
       </nav>
       {tab === "open" ? (
-        <PlanFiles data={saved} onLoad={loadFile} clear={clear} openOnly />
+        <PlanFiles {...fileControls} openOnly />
       ) : tab === "gpa" ? (
         <div className="results">
           {planner.response.state === "loading" && (
@@ -340,7 +353,7 @@ export function Workspace({
         </div>
       ) : tab === "export" ? (
         <div className="results">
-          <PlanFiles data={saved} onLoad={loadFile} clear={clear} />
+          <PlanFiles {...fileControls} />
           {planner.response.state === "loading" && (
             <p role="status">Checking the schedule before sharing…</p>
           )}
