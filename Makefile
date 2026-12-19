@@ -1,5 +1,5 @@
 WEB = npm --prefix apps/web
-.PHONY: install types build demo test e2e
+.PHONY: install types build demo test e2e pages test-pages
 install:
 	uv sync --frozen
 	$(WEB) ci --no-audit --no-fund
@@ -11,6 +11,13 @@ types:
 
 build:
 	$(WEB) run build
+
+pages:
+	npm --prefix apps/pages ci --ignore-scripts --no-audit --no-fund
+	uv run --frozen python -m scripts.build_pages
+
+test-pages: pages
+	$(WEB) run e2e -- --config=playwright.pages.config.ts
 
 demo: build
 	uv run uvicorn apps.api.main:app --host 127.0.0.1 --port 8000 --no-access-log
@@ -27,7 +34,7 @@ e2e: build
 lint:
 	uv run ruff check
 	uv run ruff format --check
-	cd apps/web && npx prettier --check 'src/**/*.{ts,tsx,css}' '!src/api.generated.ts' 'e2e/*.ts'
+	cd apps/web && npx prettier --check 'src/**/*.{ts,tsx,css}' '!src/api.generated.ts' 'e2e/*.ts' 'pages-tests/*.ts' playwright.pages.config.ts ../pages/worker.js
 
 verify:
 	uv lock --check

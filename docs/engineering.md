@@ -1,5 +1,22 @@
 # GradGraph engineering report
 
+## Use GitHub Pages
+
+[Open GradGraph](https://andrewc156.github.io/GradGraph/). The landing page includes two checked sample results, the original and the summer move. A new scenario or a full plan starts a Web Worker. It loads about 27 MiB of assets before HTTP compression, including the Python runtime, course data and WebAssembly solver. All calculations run in the browser. An interrupted download can be retried by opening the planner again.
+
+The [build](../scripts/build_pages.py) packages the same Python planner, rules and independent replay used by the CLI. Pyodide runs the planner and the [model adapter](../apps/pages/cp_model.py) encodes integer constraints for CP-SAT. The [model checks](../tests/test_pages.py) compare the browser and native protobufs, including signs, objectives and assumptions. The [site tests](../apps/web/pages-tests/site.spec.ts) exercise the app from a project subdirectory with no API server. They import all 32 complete synthetic transcripts and check missing-project and low-grade cases in every year.
+
+The hosted default search budget is 20 seconds per plan. The first search on a cold WebKit worker took about 1.6 seconds to prove the initial lower bounds, exceeding the native 1.4-second limit for that step. The WebAssembly build allows up to four seconds for this step within the overall budget. The local default remains six seconds per plan. A slow device can time out. The app displays the resulting proof status. Moving a private plan file between solver versions preserves the inputs and requires a fresh solve.
+
+Browser saving is optional and unencrypted. Other sites on the same origin can access a saved browser copy. For sensitive work, use the local installation or keep the session unsaved. Never send private plan files to the repository.
+
+After `make install`, run `make test-pages` to build and test locally. The build uses npm lockfiles and checks the SHA-256 of each downloaded Python wheel and license. It copies only the static site into `apps/pages/dist`. The [workflow](../.github/workflows/ci.yml) runs both the local and Pages tests. Successful pushes or manual runs on `main` publish that artifact to the `github-pages` environment. A pull request runs the checks without deploying. To check a deployment with synthetic records, run the following from the repository root.
+
+```sh
+GRADGRAPH_PAGES_URL=https://andrewc156.github.io/GradGraph/ \
+  npm --prefix apps/web run e2e -- --config=playwright.pages.config.ts
+```
+
 ## Run the local release
 
 Run `make install`, then `make demo`. Open [GradGraph](http://127.0.0.1:8000) and follow the [walkthrough](../README.md). The app, CLI and API use the same local planner. After installation they run offline without credentials.
@@ -8,12 +25,12 @@ The six-course example is synthetic. The afternoon section conflicts with work. 
 
 ## What passed
 
-- On a clean export of `8833afc`, `make verify` passed formatting, catalog checks, API generation, production builds, 2,715 Python tests, 217 web unit tests and 81 Chromium tests. All 363 tracked files stayed byte-identical. The demo and CLI matched the saved example. One [additional regression test](import.md#verify-the-december-18-2026-timing) now checks the recorded Owl Express timings. These are local results. The [Linux workflow](../.github/workflows/ci.yml) runs on push or pull request.
+- On a clean export of `d556d63`, `make verify` passed formatting, catalog checks, API generation, production builds, 2,716 Python tests, 217 web unit tests and 81 Chromium tests. All 364 tracked files stayed byte-identical. The [Linux workflow](https://github.com/andrewc156/GradGraph/actions/runs/50412044811) passed on that same commit.
 - All 81 [browser tests](../apps/web/e2e) also passed in Firefox and WebKit. They cover keyboard moves, mobile layouts, deadline recovery, GPA, import, export, reload and deletion. Automated accessibility checks cannot certify screen-reader or physical phone use.
 - [Enumeration](../tests/test_enumeration.py) checked 4,096 placements per sample scenario. The five feasible counts were 60, 6, 6, 6 and 0. Moving CS 4306 alone with the higher summer cap preserved the finish. The solver matched [100 random curricula](../tests/test_random_curricula.py) and their relaxations. All three priorities matched [independent rankings](../tests/test_plan_objectives.py) of 966 feasible assignments among 5,760 combinations.
 - `make stress-audits` rejected 18,910 invalid exchanges of equal-hour awards. In [256 stress cases](benchmarks/stress.json) across 32 pathways, 234 plans were optimal and 6 more were feasible. All 240 passed independent replay. [Giving each unresolved case 15 seconds](optimization.md#recheck-a-time-limit) proved the six remaining plans optimal with unchanged dates. Eleven cases stayed infeasible and five lacked current offerings or replacements for older courses. Proof counts can vary with system load.
 
-The [plan checker](../packages/planner/plan_check.py) rebuilds the result from serialized data without using CP-SAT. It shares the candidate set from `domain`, the credit choices from `credit_options` and the eligibility rules in `enrollment_check`. A mistake in a shared rule can survive replay. The original-source checks, separately transcribed examples and exhaustive small cases test those assumptions independently.
+The [plan checker](../packages/planner/plan_check.py) rebuilds the result from serialized data without using CP-SAT. Some academic logic is shared, including the candidate set, credit choices, enrollment eligibility, term limits and duplicate credit rules. A mistake in a shared rule can survive replay. The original-source checks, separately transcribed examples and exhaustive small cases test those assumptions independently.
 
 ## Measured performance
 

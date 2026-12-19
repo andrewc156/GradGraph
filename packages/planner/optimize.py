@@ -1,5 +1,6 @@
 """Bounded lexicographic search. A witness at a mathematical lower bound is optimal."""
 
+import sys
 from dataclasses import dataclass, field
 from time import perf_counter
 
@@ -9,6 +10,8 @@ from .credit_bound import minimum_workload, tighten_exact_hours
 from .model import PlanningModel
 from .outcome import ObjectiveResult, Status
 from .scenario import credit_limit
+
+SEED_LIMIT_SECONDS = 4.0 if sys.platform == "emscripten" else 1.4
 
 
 @dataclass
@@ -76,7 +79,7 @@ def _seed(instance: PlanningModel, floors: dict[str, int], seconds: float) -> Se
             [30 * prefs.terms + 1, 1],
         )
     )
-    trial = _solver(prefs.seed, min(1.4, seconds / 2))
+    trial = _solver(prefs.seed, min(SEED_LIMIT_SECONDS, seconds / 2))
     if trial.solve(probe) not in {cp_model.OPTIMAL, cp_model.FEASIBLE}:
         return Search("timeout")
     for stage in prefix:

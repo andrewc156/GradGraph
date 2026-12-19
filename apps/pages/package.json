@@ -1,0 +1,10 @@
+{
+  "name": "gradgraph-pages",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "cp-sat-wasm": "2.2.1",
+    "pyodide": "0.29.5"
+  }
+}

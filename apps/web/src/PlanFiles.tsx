@@ -142,9 +142,11 @@ export function PlanFiles({ data, onLoad, clear, openOnly = false }: Props) {
         {openOnly ? "Open a plan" : "Private plan files"}
       </h2>
       <p>
-        GradGraph computes on your device using the local server. Private files
-        include grades, notes, approvals, schedules and work hours. Store them
-        only on a device you trust.
+        {import.meta.env.MODE === "pages"
+          ? "GradGraph calculates in this browser. Your records are never uploaded."
+          : "GradGraph computes on your device using the local server."}{" "}
+        Private files include grades, notes, approvals, schedules and work
+        hours. Store them only on a device you trust.
       </p>
       {!openOnly && (
         <>
@@ -173,6 +175,8 @@ export function PlanFiles({ data, onLoad, clear, openOnly = false }: Props) {
                 : "Saves the inputs only. There is no current validated result."}{" "}
               Browser storage is unencrypted and available to other users of
               this browser profile.
+              {import.meta.env.MODE === "pages" &&
+                " Other sites hosted at the same origin can also read saved plans."}
             </small>
           </p>
         </>

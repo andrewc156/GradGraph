@@ -1,6 +1,10 @@
 # GradGraph
 
-GradGraph plans a Kennesaw State University B.S. in Computer Science on your own computer. It checks all eleven degree catalogs from 2016–17 through 2026–27.
+**[Open GradGraph on GitHub Pages](https://andrewc156.github.io/GradGraph/)**
+
+GradGraph plans a Kennesaw State University B.S. in Computer Science. It checks all eleven degree catalogs from 2016–17 through 2026–27.
+
+Try the sample student without installing anything. Open a full plan or change the sample constraints to load the solver and catalogs in your browser. The first download can take a moment. Your records stay on your device.
 
 **Can I finish by Fall 2027, work ten hours in Marietta and avoid morning classes? What happens if I take Data Structures in summer?**
 
@@ -33,6 +37,7 @@ Sessions start unsaved. Under **Export**, browser storage is opt-in. Private JSO
 uv run python -m packages.planner plans fixtures/move.json
 uv run python -m packages.planner plans fixtures/degree.json
 make test       # Python, web units, production build and Chromium
+make test-pages # Build and test the static site under /GradGraph/
 make catalogs   # Check the catalog, forecast and registration outputs
 make rebuild    # Regenerate public data and reports from local snapshots
 make verify     # Check locks and formatting, regenerate API types and run tests

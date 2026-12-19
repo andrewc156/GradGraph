@@ -114,7 +114,11 @@ const fields = z.strictObject({
     .default(null),
   avoid_summer: z.boolean().default(false),
   prefer_program: z.boolean().default(false),
-  time_limit: z.number().min(0.001).max(60).default(6),
+  time_limit: z
+    .number()
+    .min(0.001)
+    .max(60)
+    .default(import.meta.env.MODE === "pages" ? 20 : 6),
   seed: z.int().min(0).max(2147483647).default(0),
 });
 export type Settings = z.infer<typeof fields>;

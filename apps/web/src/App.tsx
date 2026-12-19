@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { Sample } from "./Sample";
+import { closePlanner, useStartingPlanner } from "./pages";
 import { useApi } from "./client";
 import type { components } from "./api.generated";
 import { termName } from "./sampleModel";
@@ -24,7 +25,7 @@ const Workspace = lazy(() =>
 function Brand({ home }: { home: () => void }) {
   return (
     <button className="brand plain" onClick={home} aria-label="GradGraph home">
-      <img src="/mark.svg" alt="" />
+      <img src={import.meta.env.BASE_URL + "mark.svg"} alt="" />
       GradGraph
     </button>
   );
@@ -140,6 +141,16 @@ function Start({
   );
 }
 
+function PlannerStatus() {
+  const starting = useStartingPlanner();
+  return starting ? (
+    <p className="notice" role="status">
+      Loading the planner in your browser. The first calculation downloads the
+      solver and catalogs. Your records stay on this device.
+    </p>
+  ) : null;
+}
+
 export function App() {
   const [sample, setSample] = useState<
     "baseline" | "move" | "personal" | "open" | null
@@ -153,8 +164,10 @@ export function App() {
       window.confirm(
         "Leave this plan? Unsaved changes will be lost. A saved browser copy will stay on this device.",
       )
-    )
+    ) {
+      if (import.meta.env.MODE === "pages") closePlanner();
       setSample(null);
+    }
   }
   return (
     <>
@@ -183,6 +196,7 @@ export function App() {
         </div>
       </header>
       <div className="wrap">
+        {import.meta.env.MODE === "pages" && <PlannerStatus />}
         {!sample && storageBlocked && (
           <p className="notice" role="alert">
             This session was cleared. Browser storage was blocked, so a saved
@@ -195,6 +209,7 @@ export function App() {
             <Workspace
               opening={sample === "open"}
               clear={(status) => {
+                if (import.meta.env.MODE === "pages") closePlanner();
                 setStorageBlocked(status === "blocked");
                 setSample(null);
               }}

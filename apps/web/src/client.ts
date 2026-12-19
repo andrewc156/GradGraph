@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { z } from "zod";
+import { planInBrowser } from "./pages";
 
 const errors = z.object({
   detail: z.array(
@@ -22,6 +23,8 @@ export async function sendJson<T>(
   body: string | undefined,
   signal?: AbortSignal,
 ): Promise<T> {
+  if (import.meta.env.MODE === "pages")
+    return planInBrowser<T>(path, body, signal);
   const response = await fetch((import.meta.env.DEV ? "/api" : "") + path, {
     signal,
     method: body === undefined ? "GET" : "POST",
